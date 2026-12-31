@@ -8,68 +8,100 @@ part of 'meta.dart';
 class Root implements SdkJsonModel {
   /// Required `uri-template`-formatted value serialized in the `current_user_url` wire field.
   final String currentUserUrl;
+
   /// Required `uri-template`-formatted value serialized in the `current_user_authorizations_html_url` wire field.
   final String currentUserAuthorizationsHtmlUrl;
+
   /// Required `uri-template`-formatted value serialized in the `authorizations_url` wire field.
   final String authorizationsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `code_search_url` wire field.
   final String codeSearchUrl;
+
   /// Required `uri-template`-formatted value serialized in the `commit_search_url` wire field.
   final String commitSearchUrl;
+
   /// Required `uri-template`-formatted value serialized in the `emails_url` wire field.
   final String emailsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `emojis_url` wire field.
   final String emojisUrl;
+
   /// Required `uri-template`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `feeds_url` wire field.
   final String feedsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `followers_url` wire field.
   final String followersUrl;
+
   /// Required `uri-template`-formatted value serialized in the `following_url` wire field.
   final String followingUrl;
+
   /// Required `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String gistsUrl;
+
   /// Optional `uri-template`-formatted value serialized in the `hub_url` wire field.
   final String? hubUrl;
+
   /// Required `uri-template`-formatted value serialized in the `issue_search_url` wire field.
   final String issueSearchUrl;
+
   /// Required `uri-template`-formatted value serialized in the `issues_url` wire field.
   final String issuesUrl;
+
   /// Required `uri-template`-formatted value serialized in the `keys_url` wire field.
   final String keysUrl;
+
   /// Required `uri-template`-formatted value serialized in the `label_search_url` wire field.
   final String labelSearchUrl;
+
   /// Required `uri-template`-formatted value serialized in the `notifications_url` wire field.
   final String notificationsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `organization_url` wire field.
   final String organizationUrl;
+
   /// Required `uri-template`-formatted value serialized in the `organization_repositories_url` wire field.
   final String organizationRepositoriesUrl;
+
   /// Required `uri-template`-formatted value serialized in the `organization_teams_url` wire field.
   final String organizationTeamsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `public_gists_url` wire field.
   final String publicGistsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `rate_limit_url` wire field.
   final String rateLimitUrl;
+
   /// Required `uri-template`-formatted value serialized in the `repository_url` wire field.
   final String repositoryUrl;
+
   /// Required `uri-template`-formatted value serialized in the `repository_search_url` wire field.
   final String repositorySearchUrl;
+
   /// Required `uri-template`-formatted value serialized in the `current_user_repositories_url` wire field.
   final String currentUserRepositoriesUrl;
+
   /// Required `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String starredUrl;
+
   /// Required `uri-template`-formatted value serialized in the `starred_gists_url` wire field.
   final String starredGistsUrl;
+
   /// Optional `uri-template`-formatted value serialized in the `topic_search_url` wire field.
   final String? topicSearchUrl;
+
   /// Required `uri-template`-formatted value serialized in the `user_url` wire field.
   final String userUrl;
+
   /// Required `uri-template`-formatted value serialized in the `user_organizations_url` wire field.
   final String userOrganizationsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `user_repositories_url` wire field.
   final String userRepositoriesUrl;
+
   /// Required `uri-template`-formatted value serialized in the `user_search_url` wire field.
   final String userSearchUrl;
 
@@ -179,145 +211,243 @@ class Root implements SdkJsonModel {
     Object? userOrganizationsUrl = sdkOmittedValue,
     Object? userRepositoriesUrl = sdkOmittedValue,
     Object? userSearchUrl = sdkOmittedValue,
-  }) => Root(
-    currentUserUrl: identical(currentUserUrl, sdkOmittedValue) ? this.currentUserUrl : currentUserUrl as String,
-    currentUserAuthorizationsHtmlUrl: identical(
-      currentUserAuthorizationsHtmlUrl,
-      sdkOmittedValue,
-    ) ? this.currentUserAuthorizationsHtmlUrl : currentUserAuthorizationsHtmlUrl as String,
-    authorizationsUrl: identical(
-      authorizationsUrl,
-      sdkOmittedValue,
-    ) ? this.authorizationsUrl : authorizationsUrl as String,
-    codeSearchUrl: identical(codeSearchUrl, sdkOmittedValue) ? this.codeSearchUrl : codeSearchUrl as String,
-    commitSearchUrl: identical(commitSearchUrl, sdkOmittedValue) ? this.commitSearchUrl : commitSearchUrl as String,
-    emailsUrl: identical(emailsUrl, sdkOmittedValue) ? this.emailsUrl : emailsUrl as String,
-    emojisUrl: identical(emojisUrl, sdkOmittedValue) ? this.emojisUrl : emojisUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    feedsUrl: identical(feedsUrl, sdkOmittedValue) ? this.feedsUrl : feedsUrl as String,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String,
-    hubUrl: identical(hubUrl, sdkOmittedValue) ? this.hubUrl : hubUrl as String?,
-    issueSearchUrl: identical(issueSearchUrl, sdkOmittedValue) ? this.issueSearchUrl : issueSearchUrl as String,
-    issuesUrl: identical(issuesUrl, sdkOmittedValue) ? this.issuesUrl : issuesUrl as String,
-    keysUrl: identical(keysUrl, sdkOmittedValue) ? this.keysUrl : keysUrl as String,
-    labelSearchUrl: identical(labelSearchUrl, sdkOmittedValue) ? this.labelSearchUrl : labelSearchUrl as String,
-    notificationsUrl: identical(notificationsUrl, sdkOmittedValue) ? this.notificationsUrl : notificationsUrl as String,
-    organizationUrl: identical(organizationUrl, sdkOmittedValue) ? this.organizationUrl : organizationUrl as String,
-    organizationRepositoriesUrl: identical(
-      organizationRepositoriesUrl,
-      sdkOmittedValue,
-    ) ? this.organizationRepositoriesUrl : organizationRepositoriesUrl as String,
-    organizationTeamsUrl: identical(
-      organizationTeamsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationTeamsUrl : organizationTeamsUrl as String,
-    publicGistsUrl: identical(publicGistsUrl, sdkOmittedValue) ? this.publicGistsUrl : publicGistsUrl as String,
-    rateLimitUrl: identical(rateLimitUrl, sdkOmittedValue) ? this.rateLimitUrl : rateLimitUrl as String,
-    repositoryUrl: identical(repositoryUrl, sdkOmittedValue) ? this.repositoryUrl : repositoryUrl as String,
-    repositorySearchUrl: identical(
-      repositorySearchUrl,
-      sdkOmittedValue,
-    ) ? this.repositorySearchUrl : repositorySearchUrl as String,
-    currentUserRepositoriesUrl: identical(
-      currentUserRepositoriesUrl,
-      sdkOmittedValue,
-    ) ? this.currentUserRepositoriesUrl : currentUserRepositoriesUrl as String,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String,
-    starredGistsUrl: identical(starredGistsUrl, sdkOmittedValue) ? this.starredGistsUrl : starredGistsUrl as String,
-    topicSearchUrl: identical(topicSearchUrl, sdkOmittedValue) ? this.topicSearchUrl : topicSearchUrl as String?,
-    userUrl: identical(userUrl, sdkOmittedValue) ? this.userUrl : userUrl as String,
-    userOrganizationsUrl: identical(
-      userOrganizationsUrl,
-      sdkOmittedValue,
-    ) ? this.userOrganizationsUrl : userOrganizationsUrl as String,
-    userRepositoriesUrl: identical(
-      userRepositoriesUrl,
-      sdkOmittedValue,
-    ) ? this.userRepositoriesUrl : userRepositoriesUrl as String,
-    userSearchUrl: identical(userSearchUrl, sdkOmittedValue) ? this.userSearchUrl : userSearchUrl as String,
-  );
+  }) =>
+      Root(
+        currentUserUrl: identical(currentUserUrl, sdkOmittedValue)
+            ? this.currentUserUrl
+            : currentUserUrl as String,
+        currentUserAuthorizationsHtmlUrl: identical(
+          currentUserAuthorizationsHtmlUrl,
+          sdkOmittedValue,
+        )
+            ? this.currentUserAuthorizationsHtmlUrl
+            : currentUserAuthorizationsHtmlUrl as String,
+        authorizationsUrl: identical(
+          authorizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.authorizationsUrl
+            : authorizationsUrl as String,
+        codeSearchUrl: identical(codeSearchUrl, sdkOmittedValue)
+            ? this.codeSearchUrl
+            : codeSearchUrl as String,
+        commitSearchUrl: identical(commitSearchUrl, sdkOmittedValue)
+            ? this.commitSearchUrl
+            : commitSearchUrl as String,
+        emailsUrl: identical(emailsUrl, sdkOmittedValue)
+            ? this.emailsUrl
+            : emailsUrl as String,
+        emojisUrl: identical(emojisUrl, sdkOmittedValue)
+            ? this.emojisUrl
+            : emojisUrl as String,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        feedsUrl: identical(feedsUrl, sdkOmittedValue)
+            ? this.feedsUrl
+            : feedsUrl as String,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String,
+        hubUrl: identical(hubUrl, sdkOmittedValue)
+            ? this.hubUrl
+            : hubUrl as String?,
+        issueSearchUrl: identical(issueSearchUrl, sdkOmittedValue)
+            ? this.issueSearchUrl
+            : issueSearchUrl as String,
+        issuesUrl: identical(issuesUrl, sdkOmittedValue)
+            ? this.issuesUrl
+            : issuesUrl as String,
+        keysUrl: identical(keysUrl, sdkOmittedValue)
+            ? this.keysUrl
+            : keysUrl as String,
+        labelSearchUrl: identical(labelSearchUrl, sdkOmittedValue)
+            ? this.labelSearchUrl
+            : labelSearchUrl as String,
+        notificationsUrl: identical(notificationsUrl, sdkOmittedValue)
+            ? this.notificationsUrl
+            : notificationsUrl as String,
+        organizationUrl: identical(organizationUrl, sdkOmittedValue)
+            ? this.organizationUrl
+            : organizationUrl as String,
+        organizationRepositoriesUrl: identical(
+          organizationRepositoriesUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationRepositoriesUrl
+            : organizationRepositoriesUrl as String,
+        organizationTeamsUrl: identical(
+          organizationTeamsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationTeamsUrl
+            : organizationTeamsUrl as String,
+        publicGistsUrl: identical(publicGistsUrl, sdkOmittedValue)
+            ? this.publicGistsUrl
+            : publicGistsUrl as String,
+        rateLimitUrl: identical(rateLimitUrl, sdkOmittedValue)
+            ? this.rateLimitUrl
+            : rateLimitUrl as String,
+        repositoryUrl: identical(repositoryUrl, sdkOmittedValue)
+            ? this.repositoryUrl
+            : repositoryUrl as String,
+        repositorySearchUrl: identical(
+          repositorySearchUrl,
+          sdkOmittedValue,
+        )
+            ? this.repositorySearchUrl
+            : repositorySearchUrl as String,
+        currentUserRepositoriesUrl: identical(
+          currentUserRepositoriesUrl,
+          sdkOmittedValue,
+        )
+            ? this.currentUserRepositoriesUrl
+            : currentUserRepositoriesUrl as String,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String,
+        starredGistsUrl: identical(starredGistsUrl, sdkOmittedValue)
+            ? this.starredGistsUrl
+            : starredGistsUrl as String,
+        topicSearchUrl: identical(topicSearchUrl, sdkOmittedValue)
+            ? this.topicSearchUrl
+            : topicSearchUrl as String?,
+        userUrl: identical(userUrl, sdkOmittedValue)
+            ? this.userUrl
+            : userUrl as String,
+        userOrganizationsUrl: identical(
+          userOrganizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.userOrganizationsUrl
+            : userOrganizationsUrl as String,
+        userRepositoriesUrl: identical(
+          userRepositoriesUrl,
+          sdkOmittedValue,
+        )
+            ? this.userRepositoriesUrl
+            : userRepositoriesUrl as String,
+        userSearchUrl: identical(userSearchUrl, sdkOmittedValue)
+            ? this.userSearchUrl
+            : userSearchUrl as String,
+      );
 
-  factory Root.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Root(
-    currentUserUrl: sdkRequired<String>(json['current_user_url'] as String?, 'current_user_url'),
-    currentUserAuthorizationsHtmlUrl: sdkRequired<String>(
-      json['current_user_authorizations_html_url'] as String?,
-      'current_user_authorizations_html_url',
-    ),
-    authorizationsUrl: sdkRequired<String>(json['authorizations_url'] as String?, 'authorizations_url'),
-    codeSearchUrl: sdkRequired<String>(json['code_search_url'] as String?, 'code_search_url'),
-    commitSearchUrl: sdkRequired<String>(json['commit_search_url'] as String?, 'commit_search_url'),
-    emailsUrl: sdkRequired<String>(json['emails_url'] as String?, 'emails_url'),
-    emojisUrl: sdkRequired<String>(json['emojis_url'] as String?, 'emojis_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    feedsUrl: sdkRequired<String>(json['feeds_url'] as String?, 'feeds_url'),
-    followersUrl: sdkRequired<String>(json['followers_url'] as String?, 'followers_url'),
-    followingUrl: sdkRequired<String>(json['following_url'] as String?, 'following_url'),
-    gistsUrl: sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
-    hubUrl: json['hub_url'] as String?,
-    issueSearchUrl: sdkRequired<String>(json['issue_search_url'] as String?, 'issue_search_url'),
-    issuesUrl: sdkRequired<String>(json['issues_url'] as String?, 'issues_url'),
-    keysUrl: sdkRequired<String>(json['keys_url'] as String?, 'keys_url'),
-    labelSearchUrl: sdkRequired<String>(json['label_search_url'] as String?, 'label_search_url'),
-    notificationsUrl: sdkRequired<String>(json['notifications_url'] as String?, 'notifications_url'),
-    organizationUrl: sdkRequired<String>(json['organization_url'] as String?, 'organization_url'),
-    organizationRepositoriesUrl: sdkRequired<String>(
-      json['organization_repositories_url'] as String?,
-      'organization_repositories_url',
-    ),
-    organizationTeamsUrl: sdkRequired<String>(json['organization_teams_url'] as String?, 'organization_teams_url'),
-    publicGistsUrl: sdkRequired<String>(json['public_gists_url'] as String?, 'public_gists_url'),
-    rateLimitUrl: sdkRequired<String>(json['rate_limit_url'] as String?, 'rate_limit_url'),
-    repositoryUrl: sdkRequired<String>(json['repository_url'] as String?, 'repository_url'),
-    repositorySearchUrl: sdkRequired<String>(json['repository_search_url'] as String?, 'repository_search_url'),
-    currentUserRepositoriesUrl: sdkRequired<String>(
-      json['current_user_repositories_url'] as String?,
-      'current_user_repositories_url',
-    ),
-    starredUrl: sdkRequired<String>(json['starred_url'] as String?, 'starred_url'),
-    starredGistsUrl: sdkRequired<String>(json['starred_gists_url'] as String?, 'starred_gists_url'),
-    topicSearchUrl: json['topic_search_url'] as String?,
-    userUrl: sdkRequired<String>(json['user_url'] as String?, 'user_url'),
-    userOrganizationsUrl: sdkRequired<String>(json['user_organizations_url'] as String?, 'user_organizations_url'),
-    userRepositoriesUrl: sdkRequired<String>(json['user_repositories_url'] as String?, 'user_repositories_url'),
-    userSearchUrl: sdkRequired<String>(json['user_search_url'] as String?, 'user_search_url'),
-  ), json);
+  factory Root.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Root(
+        currentUserUrl: sdkRequired<String>(
+            json['current_user_url'] as String?, 'current_user_url'),
+        currentUserAuthorizationsHtmlUrl: sdkRequired<String>(
+          json['current_user_authorizations_html_url'] as String?,
+          'current_user_authorizations_html_url',
+        ),
+        authorizationsUrl: sdkRequired<String>(
+            json['authorizations_url'] as String?, 'authorizations_url'),
+        codeSearchUrl: sdkRequired<String>(
+            json['code_search_url'] as String?, 'code_search_url'),
+        commitSearchUrl: sdkRequired<String>(
+            json['commit_search_url'] as String?, 'commit_search_url'),
+        emailsUrl:
+            sdkRequired<String>(json['emails_url'] as String?, 'emails_url'),
+        emojisUrl:
+            sdkRequired<String>(json['emojis_url'] as String?, 'emojis_url'),
+        eventsUrl:
+            sdkRequired<String>(json['events_url'] as String?, 'events_url'),
+        feedsUrl:
+            sdkRequired<String>(json['feeds_url'] as String?, 'feeds_url'),
+        followersUrl: sdkRequired<String>(
+            json['followers_url'] as String?, 'followers_url'),
+        followingUrl: sdkRequired<String>(
+            json['following_url'] as String?, 'following_url'),
+        gistsUrl:
+            sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
+        hubUrl: json['hub_url'] as String?,
+        issueSearchUrl: sdkRequired<String>(
+            json['issue_search_url'] as String?, 'issue_search_url'),
+        issuesUrl:
+            sdkRequired<String>(json['issues_url'] as String?, 'issues_url'),
+        keysUrl: sdkRequired<String>(json['keys_url'] as String?, 'keys_url'),
+        labelSearchUrl: sdkRequired<String>(
+            json['label_search_url'] as String?, 'label_search_url'),
+        notificationsUrl: sdkRequired<String>(
+            json['notifications_url'] as String?, 'notifications_url'),
+        organizationUrl: sdkRequired<String>(
+            json['organization_url'] as String?, 'organization_url'),
+        organizationRepositoriesUrl: sdkRequired<String>(
+          json['organization_repositories_url'] as String?,
+          'organization_repositories_url',
+        ),
+        organizationTeamsUrl: sdkRequired<String>(
+            json['organization_teams_url'] as String?,
+            'organization_teams_url'),
+        publicGistsUrl: sdkRequired<String>(
+            json['public_gists_url'] as String?, 'public_gists_url'),
+        rateLimitUrl: sdkRequired<String>(
+            json['rate_limit_url'] as String?, 'rate_limit_url'),
+        repositoryUrl: sdkRequired<String>(
+            json['repository_url'] as String?, 'repository_url'),
+        repositorySearchUrl: sdkRequired<String>(
+            json['repository_search_url'] as String?, 'repository_search_url'),
+        currentUserRepositoriesUrl: sdkRequired<String>(
+          json['current_user_repositories_url'] as String?,
+          'current_user_repositories_url',
+        ),
+        starredUrl:
+            sdkRequired<String>(json['starred_url'] as String?, 'starred_url'),
+        starredGistsUrl: sdkRequired<String>(
+            json['starred_gists_url'] as String?, 'starred_gists_url'),
+        topicSearchUrl: json['topic_search_url'] as String?,
+        userUrl: sdkRequired<String>(json['user_url'] as String?, 'user_url'),
+        userOrganizationsUrl: sdkRequired<String>(
+            json['user_organizations_url'] as String?,
+            'user_organizations_url'),
+        userRepositoriesUrl: sdkRequired<String>(
+            json['user_repositories_url'] as String?, 'user_repositories_url'),
+        userSearchUrl: sdkRequired<String>(
+            json['user_search_url'] as String?, 'user_search_url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'current_user_url': currentUserUrl,
-    'current_user_authorizations_html_url': currentUserAuthorizationsHtmlUrl,
-    'authorizations_url': authorizationsUrl,
-    'code_search_url': codeSearchUrl,
-    'commit_search_url': commitSearchUrl,
-    'emails_url': emailsUrl,
-    'emojis_url': emojisUrl,
-    'events_url': eventsUrl,
-    'feeds_url': feedsUrl,
-    'followers_url': followersUrl,
-    'following_url': followingUrl,
-    'gists_url': gistsUrl,
-    if (hubUrl case final value?) 'hub_url': value,
-    'issue_search_url': issueSearchUrl,
-    'issues_url': issuesUrl,
-    'keys_url': keysUrl,
-    'label_search_url': labelSearchUrl,
-    'notifications_url': notificationsUrl,
-    'organization_url': organizationUrl,
-    'organization_repositories_url': organizationRepositoriesUrl,
-    'organization_teams_url': organizationTeamsUrl,
-    'public_gists_url': publicGistsUrl,
-    'rate_limit_url': rateLimitUrl,
-    'repository_url': repositoryUrl,
-    'repository_search_url': repositorySearchUrl,
-    'current_user_repositories_url': currentUserRepositoriesUrl,
-    'starred_url': starredUrl,
-    'starred_gists_url': starredGistsUrl,
-    if (topicSearchUrl case final value?) 'topic_search_url': value,
-    'user_url': userUrl,
-    'user_organizations_url': userOrganizationsUrl,
-    'user_repositories_url': userRepositoriesUrl,
-    'user_search_url': userSearchUrl,
-  };
+        'current_user_url': currentUserUrl,
+        'current_user_authorizations_html_url':
+            currentUserAuthorizationsHtmlUrl,
+        'authorizations_url': authorizationsUrl,
+        'code_search_url': codeSearchUrl,
+        'commit_search_url': commitSearchUrl,
+        'emails_url': emailsUrl,
+        'emojis_url': emojisUrl,
+        'events_url': eventsUrl,
+        'feeds_url': feedsUrl,
+        'followers_url': followersUrl,
+        'following_url': followingUrl,
+        'gists_url': gistsUrl,
+        if (hubUrl case final value?) 'hub_url': value,
+        'issue_search_url': issueSearchUrl,
+        'issues_url': issuesUrl,
+        'keys_url': keysUrl,
+        'label_search_url': labelSearchUrl,
+        'notifications_url': notificationsUrl,
+        'organization_url': organizationUrl,
+        'organization_repositories_url': organizationRepositoriesUrl,
+        'organization_teams_url': organizationTeamsUrl,
+        'public_gists_url': publicGistsUrl,
+        'rate_limit_url': rateLimitUrl,
+        'repository_url': repositoryUrl,
+        'repository_search_url': repositorySearchUrl,
+        'current_user_repositories_url': currentUserRepositoriesUrl,
+        'starred_url': starredUrl,
+        'starred_gists_url': starredGistsUrl,
+        if (topicSearchUrl case final value?) 'topic_search_url': value,
+        'user_url': userUrl,
+        'user_organizations_url': userOrganizationsUrl,
+        'user_repositories_url': userRepositoriesUrl,
+        'user_search_url': userSearchUrl,
+      };
 }

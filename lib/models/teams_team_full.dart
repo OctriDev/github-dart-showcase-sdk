@@ -8,46 +8,67 @@ part of 'teams.dart';
 class TeamFull implements SdkJsonModel {
   /// Unique identifier of the team
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// URL for the team
   final String url;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Name of the team
   final String name;
+
   /// Required `string` value serialized in the `slug` wire field.
   final String slug;
+
   /// Required `string` value serialized in the `description` wire field.
   final String? description;
+
   /// The level of privacy this team should have
   final TeamFullPrivacy? privacy;
+
   /// The notification setting the team has set
   final TeamFullNotificationSetting? notificationSetting;
+
   /// Permission that the team will have for its repositories
   final String permission;
+
   /// Required `string` value serialized in the `members_url` wire field.
   final String membersUrl;
+
   /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
   final String repositoriesUrl;
+
   /// Groups of organization members that gives permissions on specified repositories.
   final NullableTeamSimple? parent;
+
   /// Required `integer` value serialized in the `members_count` wire field.
   final int membersCount;
+
   /// Required `integer` value serialized in the `repos_count` wire field.
   final int reposCount;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// Team Organization
   final TeamOrganization organization;
+
   /// The [distinguished name](https://www.ldap.com/ldap-dns-and-rdns) (DN) of the LDAP entry to map to a team.
   final String? ldapDn;
+
   /// The ownership type of the team
   final TeamFullType type;
+
   /// Unique identifier of the organization to which this team belongs
   final int? organizationId;
+
   /// Unique identifier of the enterprise to which this team belongs
   final int? enterpriseId;
 
@@ -124,90 +145,146 @@ class TeamFull implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? enterpriseId = sdkOmittedValue,
-  }) => TeamFull(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    privacy: identical(privacy, sdkOmittedValue) ? this.privacy : privacy as TeamFullPrivacy?,
-    notificationSetting: identical(
-      notificationSetting,
-      sdkOmittedValue,
-    ) ? this.notificationSetting : notificationSetting as TeamFullNotificationSetting?,
-    permission: identical(permission, sdkOmittedValue) ? this.permission : permission as String,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String,
-    repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue) ? this.repositoriesUrl : repositoriesUrl as String,
-    parent: identical(parent, sdkOmittedValue) ? this.parent : parent as NullableTeamSimple?,
-    membersCount: identical(membersCount, sdkOmittedValue) ? this.membersCount : membersCount as int,
-    reposCount: identical(reposCount, sdkOmittedValue) ? this.reposCount : reposCount as int,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    organization: identical(organization, sdkOmittedValue) ? this.organization : organization as TeamOrganization,
-    ldapDn: identical(ldapDn, sdkOmittedValue) ? this.ldapDn : ldapDn as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as TeamFullType,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as int?,
-    enterpriseId: identical(enterpriseId, sdkOmittedValue) ? this.enterpriseId : enterpriseId as int?,
-  );
+  }) =>
+      TeamFull(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        privacy: identical(privacy, sdkOmittedValue)
+            ? this.privacy
+            : privacy as TeamFullPrivacy?,
+        notificationSetting: identical(
+          notificationSetting,
+          sdkOmittedValue,
+        )
+            ? this.notificationSetting
+            : notificationSetting as TeamFullNotificationSetting?,
+        permission: identical(permission, sdkOmittedValue)
+            ? this.permission
+            : permission as String,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String,
+        repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue)
+            ? this.repositoriesUrl
+            : repositoriesUrl as String,
+        parent: identical(parent, sdkOmittedValue)
+            ? this.parent
+            : parent as NullableTeamSimple?,
+        membersCount: identical(membersCount, sdkOmittedValue)
+            ? this.membersCount
+            : membersCount as int,
+        reposCount: identical(reposCount, sdkOmittedValue)
+            ? this.reposCount
+            : reposCount as int,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        organization: identical(organization, sdkOmittedValue)
+            ? this.organization
+            : organization as TeamOrganization,
+        ldapDn: identical(ldapDn, sdkOmittedValue)
+            ? this.ldapDn
+            : ldapDn as String?,
+        type:
+            identical(type, sdkOmittedValue) ? this.type : type as TeamFullType,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as int?,
+        enterpriseId: identical(enterpriseId, sdkOmittedValue)
+            ? this.enterpriseId
+            : enterpriseId as int?,
+      );
 
-  factory TeamFull.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TeamFull(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    description: json['description'] as String?,
-    privacy: json['privacy'] != null ? TeamFullPrivacy.fromJson(json['privacy'] as String) : null,
-    notificationSetting: json['notification_setting'] != null
-      ? TeamFullNotificationSetting.fromJson(json['notification_setting'] as String)
-      : null,
-    permission: sdkRequired<String>(json['permission'] as String?, 'permission'),
-    membersUrl: sdkRequired<String>(json['members_url'] as String?, 'members_url'),
-    repositoriesUrl: sdkRequired<String>(json['repositories_url'] as String?, 'repositories_url'),
-    parent: json['parent'] != null ? NullableTeamSimple.fromJson(json['parent'] as Map<String, dynamic>) : null,
-    membersCount: sdkRequired<int>((json['members_count'] as num?)?.toInt(), 'members_count'),
-    reposCount: sdkRequired<int>((json['repos_count'] as num?)?.toInt(), 'repos_count'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    organization: sdkRequired<TeamOrganization>(
-      json['organization'] != null ? TeamOrganization.fromJson(json['organization'] as Map<String, dynamic>) : null,
-      'organization',
-    ),
-    ldapDn: json['ldap_dn'] as String?,
-    type: sdkRequired<TeamFullType>(
-      json['type'] != null ? TeamFullType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    organizationId: (json['organization_id'] as num?)?.toInt(),
-    enterpriseId: (json['enterprise_id'] as num?)?.toInt(),
-  ), json);
+  factory TeamFull.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TeamFull(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+        description: json['description'] as String?,
+        privacy: json['privacy'] != null
+            ? TeamFullPrivacy.fromJson(json['privacy'] as String)
+            : null,
+        notificationSetting: json['notification_setting'] != null
+            ? TeamFullNotificationSetting.fromJson(
+                json['notification_setting'] as String)
+            : null,
+        permission:
+            sdkRequired<String>(json['permission'] as String?, 'permission'),
+        membersUrl:
+            sdkRequired<String>(json['members_url'] as String?, 'members_url'),
+        repositoriesUrl: sdkRequired<String>(
+            json['repositories_url'] as String?, 'repositories_url'),
+        parent: json['parent'] != null
+            ? NullableTeamSimple.fromJson(
+                json['parent'] as Map<String, dynamic>)
+            : null,
+        membersCount: sdkRequired<int>(
+            (json['members_count'] as num?)?.toInt(), 'members_count'),
+        reposCount: sdkRequired<int>(
+            (json['repos_count'] as num?)?.toInt(), 'repos_count'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        organization: sdkRequired<TeamOrganization>(
+          json['organization'] != null
+              ? TeamOrganization.fromJson(
+                  json['organization'] as Map<String, dynamic>)
+              : null,
+          'organization',
+        ),
+        ldapDn: json['ldap_dn'] as String?,
+        type: sdkRequired<TeamFullType>(
+          json['type'] != null
+              ? TeamFullType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        organizationId: (json['organization_id'] as num?)?.toInt(),
+        enterpriseId: (json['enterprise_id'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'html_url': htmlUrl,
-    'name': name,
-    'slug': slug,
-    'description': description,
-    if (privacy case final value?) 'privacy': value.toJson(),
-    if (notificationSetting case final value?) 'notification_setting': value.toJson(),
-    'permission': permission,
-    'members_url': membersUrl,
-    'repositories_url': repositoriesUrl,
-    if (parent case final value?) 'parent': value.toJson(),
-    'members_count': membersCount,
-    'repos_count': reposCount,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'organization': organization.toJson(),
-    if (ldapDn case final value?) 'ldap_dn': value,
-    'type': type.toJson(),
-    if (organizationId case final value?) 'organization_id': value,
-    if (enterpriseId case final value?) 'enterprise_id': value,
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'html_url': htmlUrl,
+        'name': name,
+        'slug': slug,
+        'description': description,
+        if (privacy case final value?) 'privacy': value.toJson(),
+        if (notificationSetting case final value?)
+          'notification_setting': value.toJson(),
+        'permission': permission,
+        'members_url': membersUrl,
+        'repositories_url': repositoriesUrl,
+        if (parent case final value?) 'parent': value.toJson(),
+        'members_count': membersCount,
+        'repos_count': reposCount,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'organization': organization.toJson(),
+        if (ldapDn case final value?) 'ldap_dn': value,
+        'type': type.toJson(),
+        if (organizationId case final value?) 'organization_id': value,
+        if (enterpriseId case final value?) 'enterprise_id': value,
+      };
 }

@@ -8,36 +8,52 @@ part of 'projects.dart';
 class ProjectsV2 implements SdkJsonModel {
   /// The unique identifier of the project.
   final double id;
+
   /// The node ID of the project.
   final String nodeId;
+
   /// A GitHub user.
   final SimpleUser owner;
+
   /// A GitHub user.
   final SimpleUser creator;
+
   /// The project title.
   final String title;
+
   /// A short description of the project.
   final String? description;
+
   /// Whether the project is visible to anyone with access to the owner.
   final bool public;
+
   /// The time when the project was closed.
   final String? closedAt;
+
   /// The time when the project was created.
   final String createdAt;
+
   /// The time when the project was last updated.
   final String updatedAt;
+
   /// The project number.
   final int number;
+
   /// A concise summary of the project.
   final String? shortDescription;
+
   /// The time when the project was deleted.
   final String? deletedAt;
+
   /// A GitHub user.
   final NullableSimpleUser? deletedBy;
+
   /// The current state of the project.
   final ProjectsV2State? state;
+
   /// An status update belonging to a project
   final NullableProjectsV2StatusUpdate? latestStatusUpdate;
+
   /// Whether this project is a template
   final bool? isTemplate;
 
@@ -99,80 +115,121 @@ class ProjectsV2 implements SdkJsonModel {
     Object? state = sdkOmittedValue,
     Object? latestStatusUpdate = sdkOmittedValue,
     Object? isTemplate = sdkOmittedValue,
-  }) => ProjectsV2(
-    id: identical(id, sdkOmittedValue) ? this.id : id as double,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as SimpleUser,
-    creator: identical(creator, sdkOmittedValue) ? this.creator : creator as SimpleUser,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    public: identical(public, sdkOmittedValue) ? this.public : public as bool,
-    closedAt: identical(closedAt, sdkOmittedValue) ? this.closedAt : closedAt as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    shortDescription: identical(
-      shortDescription,
-      sdkOmittedValue,
-    ) ? this.shortDescription : shortDescription as String?,
-    deletedAt: identical(deletedAt, sdkOmittedValue) ? this.deletedAt : deletedAt as String?,
-    deletedBy: identical(deletedBy, sdkOmittedValue) ? this.deletedBy : deletedBy as NullableSimpleUser?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as ProjectsV2State?,
-    latestStatusUpdate: identical(
-      latestStatusUpdate,
-      sdkOmittedValue,
-    ) ? this.latestStatusUpdate : latestStatusUpdate as NullableProjectsV2StatusUpdate?,
-    isTemplate: identical(isTemplate, sdkOmittedValue) ? this.isTemplate : isTemplate as bool?,
-  );
+  }) =>
+      ProjectsV2(
+        id: identical(id, sdkOmittedValue) ? this.id : id as double,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as SimpleUser,
+        creator: identical(creator, sdkOmittedValue)
+            ? this.creator
+            : creator as SimpleUser,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        public:
+            identical(public, sdkOmittedValue) ? this.public : public as bool,
+        closedAt: identical(closedAt, sdkOmittedValue)
+            ? this.closedAt
+            : closedAt as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        shortDescription: identical(
+          shortDescription,
+          sdkOmittedValue,
+        )
+            ? this.shortDescription
+            : shortDescription as String?,
+        deletedAt: identical(deletedAt, sdkOmittedValue)
+            ? this.deletedAt
+            : deletedAt as String?,
+        deletedBy: identical(deletedBy, sdkOmittedValue)
+            ? this.deletedBy
+            : deletedBy as NullableSimpleUser?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as ProjectsV2State?,
+        latestStatusUpdate: identical(
+          latestStatusUpdate,
+          sdkOmittedValue,
+        )
+            ? this.latestStatusUpdate
+            : latestStatusUpdate as NullableProjectsV2StatusUpdate?,
+        isTemplate: identical(isTemplate, sdkOmittedValue)
+            ? this.isTemplate
+            : isTemplate as bool?,
+      );
 
-  factory ProjectsV2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectsV2(
-    id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    owner: sdkRequired<SimpleUser>(
-      json['owner'] != null ? SimpleUser.fromJson(json['owner'] as Map<String, dynamic>) : null,
-      'owner',
-    ),
-    creator: sdkRequired<SimpleUser>(
-      json['creator'] != null ? SimpleUser.fromJson(json['creator'] as Map<String, dynamic>) : null,
-      'creator',
-    ),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    description: json['description'] as String?,
-    public: sdkRequired<bool>(json['public'] as bool?, 'public'),
-    closedAt: json['closed_at'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    shortDescription: json['short_description'] as String?,
-    deletedAt: json['deleted_at'] as String?,
-    deletedBy: json['deleted_by'] != null ? NullableSimpleUser.fromJson(
-      json['deleted_by'] as Map<String, dynamic>
-    ) : null,
-    state: json['state'] != null ? ProjectsV2State.fromJson(json['state'] as String) : null,
-    latestStatusUpdate: json['latest_status_update'] != null ? NullableProjectsV2StatusUpdate.fromJson(
-      json['latest_status_update'] as Map<String, dynamic>
-    ) : null,
-    isTemplate: json['is_template'] as bool?,
-  ), json);
+  factory ProjectsV2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ProjectsV2(
+        id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        owner: sdkRequired<SimpleUser>(
+          json['owner'] != null
+              ? SimpleUser.fromJson(json['owner'] as Map<String, dynamic>)
+              : null,
+          'owner',
+        ),
+        creator: sdkRequired<SimpleUser>(
+          json['creator'] != null
+              ? SimpleUser.fromJson(json['creator'] as Map<String, dynamic>)
+              : null,
+          'creator',
+        ),
+        title: sdkRequired<String>(json['title'] as String?, 'title'),
+        description: json['description'] as String?,
+        public: sdkRequired<bool>(json['public'] as bool?, 'public'),
+        closedAt: json['closed_at'] as String?,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+        shortDescription: json['short_description'] as String?,
+        deletedAt: json['deleted_at'] as String?,
+        deletedBy: json['deleted_by'] != null
+            ? NullableSimpleUser.fromJson(
+                json['deleted_by'] as Map<String, dynamic>)
+            : null,
+        state: json['state'] != null
+            ? ProjectsV2State.fromJson(json['state'] as String)
+            : null,
+        latestStatusUpdate: json['latest_status_update'] != null
+            ? NullableProjectsV2StatusUpdate.fromJson(
+                json['latest_status_update'] as Map<String, dynamic>)
+            : null,
+        isTemplate: json['is_template'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'owner': owner.toJson(),
-    'creator': creator.toJson(),
-    'title': title,
-    'description': description,
-    'public': public,
-    'closed_at': closedAt,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'number': number,
-    'short_description': shortDescription,
-    'deleted_at': deletedAt,
-    'deleted_by': deletedBy?.toJson(),
-    if (state case final value?) 'state': value.toJson(),
-    if (latestStatusUpdate case final value?) 'latest_status_update': value.toJson(),
-    if (isTemplate case final value?) 'is_template': value,
-  };
+        'id': id,
+        'node_id': nodeId,
+        'owner': owner.toJson(),
+        'creator': creator.toJson(),
+        'title': title,
+        'description': description,
+        'public': public,
+        'closed_at': closedAt,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'number': number,
+        'short_description': shortDescription,
+        'deleted_at': deletedAt,
+        'deleted_by': deletedBy?.toJson(),
+        if (state case final value?) 'state': value.toJson(),
+        if (latestStatusUpdate case final value?)
+          'latest_status_update': value.toJson(),
+        if (isTemplate case final value?) 'is_template': value,
+      };
 }

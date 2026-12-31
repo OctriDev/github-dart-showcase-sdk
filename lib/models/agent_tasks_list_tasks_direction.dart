@@ -5,22 +5,25 @@ part of 'agent_tasks.dart';
 
 // agent_tasks domain models
 final class AgentTasksListTasksDirection {
-
   final String value;
 
   const AgentTasksListTasksDirection._(this.value);
 
-  factory AgentTasksListTasksDirection.fromJson(String value) => AgentTasksListTasksDirection._(value);
+  factory AgentTasksListTasksDirection.fromJson(String value) =>
+      AgentTasksListTasksDirection._(value);
 
   static const asc = AgentTasksListTasksDirection._('asc');
   static const desc = AgentTasksListTasksDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AgentTasksListTasksDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AgentTasksListTasksDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

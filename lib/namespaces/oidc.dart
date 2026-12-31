@@ -6,12 +6,14 @@ part of '../git_hub.dart';
 class OidcNamespace {
   final ClientConfig _config;
   OidcNamespace(ClientConfig config) : _config = config;
+
   /// Lists the repository custom properties that are included in the OIDC token for repository actions in an
   /// enterprise. OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this
   /// endpoint. &gt; [!NOTE] &gt; The "Enterprise administration" fine-grained permission is not available to callers.
   /// To use this API, you must use an OAuth app token or a personal access token (classic).
-  Future<List<OidcCustomPropertyInclusion>> listOidcCustomPropertyInclusionsForEnterprise(
-      {required String enterprise, RequestOptions? requestOptions}) async {
+  Future<List<OidcCustomPropertyInclusion>>
+      listOidcCustomPropertyInclusionsForEnterprise(
+          {required String enterprise, RequestOptions? requestOptions}) async {
     return oidc_methods.oidcListOidcCustomPropertyInclusionsForEnterprise(
       _config,
       enterprise: enterprise,
@@ -55,18 +57,19 @@ class OidcNamespace {
   /// Lists the repository custom properties that are included in the OIDC token for repository actions in an
   /// organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this
   /// endpoint.
-  Future<List<OidcCustomPropertyInclusion>> listOidcCustomPropertyInclusionsForOrg(
-      {required String org, RequestOptions? requestOptions}) async {
-    return oidc_methods.oidcListOidcCustomPropertyInclusionsForOrg(_config, org: org, requestOptions: requestOptions);
+  Future<List<OidcCustomPropertyInclusion>>
+      listOidcCustomPropertyInclusionsForOrg(
+          {required String org, RequestOptions? requestOptions}) async {
+    return oidc_methods.oidcListOidcCustomPropertyInclusionsForOrg(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Adds a repository custom property to be included in the OIDC token for repository actions in an organization.
   /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-  Future<OidcCustomPropertyInclusion>
-      createOidcCustomPropertyInclusionForOrg(
-          {required String org,
-          required String customPropertyName,
-          RequestOptions? requestOptions}) async {
+  Future<OidcCustomPropertyInclusion> createOidcCustomPropertyInclusionForOrg(
+      {required String org,
+      required String customPropertyName,
+      RequestOptions? requestOptions}) async {
     return oidc_methods.oidcCreateOidcCustomPropertyInclusionForOrg(
       _config,
       org: org,
@@ -94,7 +97,8 @@ class OidcNamespace {
   /// tokens (classic) need the `read:org` scope to use this endpoint.
   Future<OidcCustomSub> getOidcCustomSubTemplateForOrg(
       {required String org, RequestOptions? requestOptions}) async {
-    return oidc_methods.oidcGetOidcCustomSubTemplateForOrg(_config, org: org, requestOptions: requestOptions);
+    return oidc_methods.oidcGetOidcCustomSubTemplateForOrg(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Creates or updates the customization template for an OpenID Connect (OIDC) subject claim. OAuth app tokens and
@@ -112,5 +116,4 @@ class OidcNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

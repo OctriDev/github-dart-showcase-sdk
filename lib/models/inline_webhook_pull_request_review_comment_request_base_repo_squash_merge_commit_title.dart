@@ -9,79 +9,106 @@ part of 'inline.dart';
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle {
-
   final String value;
 
-  const WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle._(this.value);
+  const WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle._(
+      this.value);
 
-  factory WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle.fromJson(String value) =>
-    WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle._(value);
+  factory WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle.fromJson(
+          String value) =>
+      WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle
+          ._(value);
 
-  static const prTitle = WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const prTitle =
+      WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle
+          ._('PR_TITLE');
+  static const commitOrPrTitle =
+      WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle
+          ._('COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle && other.value == value;
+      other
+          is WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `visibility` wire field.
 final class WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility {
-
   final String value;
 
-  const WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility._(this.value);
+  const WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility._(
+      this.value);
 
-  factory WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility.fromJson(String value) =>
-    WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility._(value);
+  factory WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility.fromJson(
+          String value) =>
+      WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility._(
+          value);
 
-  static const public = WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility._('public');
-  static const private = WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility._('private');
-  static const internal = WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility._('internal');
+  static const public =
+      WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility._(
+          'public');
+  static const private =
+      WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility._(
+          'private');
+  static const internal =
+      WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility._(
+          'internal');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility && other.value == value;
+      other
+          is WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType {
-
   final String value;
 
-  const WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType._(this.value);
+  const WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType._(
+      this.value);
 
-  factory WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType.fromJson(String value) =>
-    WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType._(value);
+  factory WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType.fromJson(
+          String value) =>
+      WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType._(value);
 
-  static const bot = WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType._('Bot');
-  static const user = WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType._('User');
-  static const organization = WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType._('Organization');
+  static const bot =
+      WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType._('Bot');
+  static const user =
+      WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType._('User');
+  static const organization =
+      WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType._(
+          'Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType && other.value == value;
+      other is WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit message.
@@ -89,28 +116,39 @@ final class WebhookPullRequestReviewCommentCreatedPullRequestBaseUserType {
 /// - `PR_BODY` - default to the pull request's body.
 /// - `BLANK` - default to a blank commit message.
 final class WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage {
-
   final String value;
 
-  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage._(this.value);
+  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage._(
+      this.value);
 
-  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage.fromJson(String value) =>
-    WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage._(value);
+  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage.fromJson(
+          String value) =>
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage
+          ._(value);
 
-  static const prBody = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage._('PR_BODY');
-  static const prTitle = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage._('PR_TITLE');
-  static const blank = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage._('BLANK');
+  static const prBody =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage
+          ._('PR_BODY');
+  static const prTitle =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage
+          ._('PR_TITLE');
+  static const blank =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage
+          ._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage && other.value == value;
+      other
+          is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit title.
@@ -118,79 +156,107 @@ final class WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommit
 /// - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
 ///   branch-name).
 final class WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle {
-
   final String value;
 
-  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle._(this.value);
+  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle._(
+      this.value);
 
-  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle.fromJson(String value) =>
-    WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle._(value);
+  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle.fromJson(
+          String value) =>
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle
+          ._(value);
 
-  static const prTitle = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle._('PR_TITLE');
-  static const mergeMessage = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle._('MERGE_MESSAGE');
+  static const prTitle =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle
+          ._('PR_TITLE');
+  static const mergeMessage =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle
+          ._('MERGE_MESSAGE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle && other.value == value;
+      other
+          is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType {
-
   final String value;
 
-  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType._(this.value);
+  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType._(
+      this.value);
 
-  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType.fromJson(String value) =>
-    WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType._(value);
+  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType.fromJson(
+          String value) =>
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType._(
+          value);
 
-  static const bot = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType._('Bot');
-  static const user = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType._('User');
-  static const organization = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType._('Organization');
+  static const bot =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType._(
+          'Bot');
+  static const user =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType._(
+          'User');
+  static const organization =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType._(
+          'Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType && other.value == value;
+      other
+          is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoOwnerType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The policy controlling who can create pull requests: all or collaborators_only.
 final class WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy {
-
   final String value;
 
-  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy._(this.value);
+  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy._(
+      this.value);
 
-  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy.fromJson(String value) =>
-    WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy._(value);
+  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy.fromJson(
+          String value) =>
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy
+          ._(value);
 
-  static const all = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy._('all');
+  static const all =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy
+          ._('all');
   static const collaboratorsOnly =
-    WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy._('collaborators_only');
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy
+          ._('collaborators_only');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy && other.value == value;
+      other
+          is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequestCreationPolicy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit message:
@@ -198,28 +264,39 @@ final class WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPullRequest
 /// - `COMMIT_MESSAGES` - default to the branch's commit messages.
 /// - `BLANK` - default to a blank commit message.
 final class WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage {
-
   final String value;
 
-  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage._(this.value);
+  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage._(
+      this.value);
 
-  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage.fromJson(String value) =>
-    WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage._(value);
+  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage.fromJson(
+          String value) =>
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage
+          ._(value);
 
-  static const prBody = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage._('PR_BODY');
-  static const commitMessages = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage._('COMMIT_MESSAGES');
-  static const blank = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage._('BLANK');
+  static const prBody =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage
+          ._('PR_BODY');
+  static const commitMessages =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage
+          ._('COMMIT_MESSAGES');
+  static const blank =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage
+          ._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage && other.value == value;
+      other
+          is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit title:
@@ -227,104 +304,144 @@ final class WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMerge
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle {
-
   final String value;
 
-  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle._(this.value);
+  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle._(
+      this.value);
 
-  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle.fromJson(String value) =>
-    WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle._(value);
+  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle.fromJson(
+          String value) =>
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle
+          ._(value);
 
-  static const prTitle = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const prTitle =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle
+          ._('PR_TITLE');
+  static const commitOrPrTitle =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle
+          ._('COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle && other.value == value;
+      other
+          is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoSquashMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `visibility` wire field.
 final class WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility {
-
   final String value;
 
-  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility._(this.value);
+  const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility._(
+      this.value);
 
-  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility.fromJson(String value) =>
-    WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility._(value);
+  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility.fromJson(
+          String value) =>
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility._(
+          value);
 
-  static const public = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility._('public');
-  static const private = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility._('private');
-  static const internal = WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility._('internal');
+  static const public =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility._(
+          'public');
+  static const private =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility._(
+          'private');
+  static const internal =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility._(
+          'internal');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility && other.value == value;
+      other
+          is WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType {
-
   final String value;
 
-  const WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType._(this.value);
+  const WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType._(
+      this.value);
 
-  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType.fromJson(String value) =>
-    WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType._(value);
+  factory WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType.fromJson(
+          String value) =>
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType._(value);
 
-  static const bot = WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType._('Bot');
-  static const user = WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType._('User');
-  static const organization = WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType._('Organization');
+  static const bot =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType._('Bot');
+  static const user =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType._('User');
+  static const organization =
+      WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType._(
+          'Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType && other.value == value;
+      other is WebhookPullRequestReviewCommentCreatedPullRequestHeadUserType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType {
-
   final String value;
 
-  const WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType._(this.value);
+  const WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType._(
+      this.value);
 
-  factory WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType.fromJson(String value) =>
-    WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType._(value);
+  factory WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType.fromJson(
+          String value) =>
+      WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType._(
+          value);
 
-  static const bot = WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType._('Bot');
-  static const user = WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType._('User');
-  static const organization = WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType._('Organization');
-  static const mannequin = WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType._('Mannequin');
+  static const bot =
+      WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType._(
+          'Bot');
+  static const user =
+      WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType._(
+          'User');
+  static const organization =
+      WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType._(
+          'Organization');
+  static const mannequin =
+      WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType._(
+          'Mannequin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType && other.value == value;
+      other
+          is WebhookPullRequestReviewCommentCreatedPullRequestMilestoneCreatorType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

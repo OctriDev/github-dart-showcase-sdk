@@ -8,60 +8,82 @@ part of 'repos_check.dart';
 class CheckAutomatedSecurityFixes implements SdkJsonModel {
   /// Whether Dependabot security updates are enabled for the repository.
   final bool enabled;
+
   /// Whether Dependabot security updates are paused for the repository.
   final bool paused;
 
-  const CheckAutomatedSecurityFixes({required this.enabled, required this.paused});
+  const CheckAutomatedSecurityFixes(
+      {required this.enabled, required this.paused});
 
-  CheckAutomatedSecurityFixes Function({bool enabled, bool paused}) get copyWith => _copyWith;
+  CheckAutomatedSecurityFixes Function({bool enabled, bool paused})
+      get copyWith => _copyWith;
 
   CheckAutomatedSecurityFixes _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? paused = sdkOmittedValue,
-  }) => CheckAutomatedSecurityFixes(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    paused: identical(paused, sdkOmittedValue) ? this.paused : paused as bool,
-  );
+  }) =>
+      CheckAutomatedSecurityFixes(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        paused:
+            identical(paused, sdkOmittedValue) ? this.paused : paused as bool,
+      );
 
-  factory CheckAutomatedSecurityFixes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CheckAutomatedSecurityFixes(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    paused: sdkRequired<bool>(json['paused'] as bool?, 'paused'),
-  ), json);
+  factory CheckAutomatedSecurityFixes.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CheckAutomatedSecurityFixes(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            paused: sdkRequired<bool>(json['paused'] as bool?, 'paused'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    'paused': paused,
-  };
+        'enabled': enabled,
+        'paused': paused,
+      };
 }
 
 /// Check immutable releases
 class CheckImmutableReleases implements SdkJsonModel {
   /// Whether immutable releases are enabled for the repository.
   final bool enabled;
+
   /// Whether immutable releases are enforced by the repository owner.
   final bool enforcedByOwner;
 
-  const CheckImmutableReleases({required this.enabled, required this.enforcedByOwner});
+  const CheckImmutableReleases(
+      {required this.enabled, required this.enforcedByOwner});
 
-  CheckImmutableReleases Function({bool enabled, bool enforcedByOwner}) get copyWith => _copyWith;
+  CheckImmutableReleases Function({bool enabled, bool enforcedByOwner})
+      get copyWith => _copyWith;
 
   CheckImmutableReleases _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? enforcedByOwner = sdkOmittedValue,
-  }) => CheckImmutableReleases(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    enforcedByOwner: identical(enforcedByOwner, sdkOmittedValue) ? this.enforcedByOwner : enforcedByOwner as bool,
-  );
+  }) =>
+      CheckImmutableReleases(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        enforcedByOwner: identical(enforcedByOwner, sdkOmittedValue)
+            ? this.enforcedByOwner
+            : enforcedByOwner as bool,
+      );
 
-  factory CheckImmutableReleases.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CheckImmutableReleases(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    enforcedByOwner: sdkRequired<bool>(json['enforced_by_owner'] as bool?, 'enforced_by_owner'),
-  ), json);
+  factory CheckImmutableReleases.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CheckImmutableReleases(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            enforcedByOwner: sdkRequired<bool>(
+                json['enforced_by_owner'] as bool?, 'enforced_by_owner'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    'enforced_by_owner': enforcedByOwner,
-  };
+        'enabled': enabled,
+        'enforced_by_owner': enforcedByOwner,
+      };
 }

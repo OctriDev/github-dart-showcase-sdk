@@ -8,14 +8,18 @@ part of 'search.dart';
 class TopicSearchResultItemRelatedItemTopicRelation implements SdkJsonModel {
   /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `integer` value serialized in the `topic_id` wire field.
   final int? topicId;
+
   /// Optional `string` value serialized in the `relation_type` wire field.
   final String? relationType;
 
-  const TopicSearchResultItemRelatedItemTopicRelation({this.id, this.name, this.topicId, this.relationType});
+  const TopicSearchResultItemRelatedItemTopicRelation(
+      {this.id, this.name, this.topicId, this.relationType});
 
   TopicSearchResultItemRelatedItemTopicRelation Function({
     int? id,
@@ -29,28 +33,36 @@ class TopicSearchResultItemRelatedItemTopicRelation implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? topicId = sdkOmittedValue,
     Object? relationType = sdkOmittedValue,
-  }) => TopicSearchResultItemRelatedItemTopicRelation(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    topicId: identical(topicId, sdkOmittedValue) ? this.topicId : topicId as int?,
-    relationType: identical(relationType, sdkOmittedValue) ? this.relationType : relationType as String?,
-  );
+  }) =>
+      TopicSearchResultItemRelatedItemTopicRelation(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        topicId: identical(topicId, sdkOmittedValue)
+            ? this.topicId
+            : topicId as int?,
+        relationType: identical(relationType, sdkOmittedValue)
+            ? this.relationType
+            : relationType as String?,
+      );
 
-  factory TopicSearchResultItemRelatedItemTopicRelation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TopicSearchResultItemRelatedItemTopicRelation(
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    topicId: (json['topic_id'] as num?)?.toInt(),
-    relationType: json['relation_type'] as String?,
-  ), json);
+  factory TopicSearchResultItemRelatedItemTopicRelation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TopicSearchResultItemRelatedItemTopicRelation(
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            topicId: (json['topic_id'] as num?)?.toInt(),
+            relationType: json['relation_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (topicId case final value?) 'topic_id': value,
-    if (relationType case final value?) 'relation_type': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (topicId case final value?) 'topic_id': value,
+        if (relationType case final value?) 'relation_type': value,
+      };
 }
 
 /// Required object value serialized in the `related[]` wire field.
@@ -60,44 +72,54 @@ class TopicSearchResultItemRelatedItem implements SdkJsonModel {
 
   const TopicSearchResultItemRelatedItem({this.topicRelation});
 
-  TopicSearchResultItemRelatedItem Function({
-    TopicSearchResultItemRelatedItemTopicRelation? topicRelation
-  }) get copyWith => _copyWith;
+  TopicSearchResultItemRelatedItem Function(
+          {TopicSearchResultItemRelatedItemTopicRelation? topicRelation})
+      get copyWith => _copyWith;
 
   TopicSearchResultItemRelatedItem _copyWith(
-    {Object? topicRelation = sdkOmittedValue}
-  ) => TopicSearchResultItemRelatedItem(
-    topicRelation: identical(
-      topicRelation,
-      sdkOmittedValue,
-    ) ? this.topicRelation : topicRelation as TopicSearchResultItemRelatedItemTopicRelation?,
-  );
+          {Object? topicRelation = sdkOmittedValue}) =>
+      TopicSearchResultItemRelatedItem(
+        topicRelation: identical(
+          topicRelation,
+          sdkOmittedValue,
+        )
+            ? this.topicRelation
+            : topicRelation as TopicSearchResultItemRelatedItemTopicRelation?,
+      );
 
-  factory TopicSearchResultItemRelatedItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TopicSearchResultItemRelatedItem(
-    topicRelation: json['topic_relation'] != null ? TopicSearchResultItemRelatedItemTopicRelation.fromJson(
-      json['topic_relation'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory TopicSearchResultItemRelatedItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TopicSearchResultItemRelatedItem(
+            topicRelation: json['topic_relation'] != null
+                ? TopicSearchResultItemRelatedItemTopicRelation.fromJson(
+                    json['topic_relation'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (topicRelation case final value?) 'topic_relation': value.toJson(),
-  };
+        if (topicRelation case final value?) 'topic_relation': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `topic_relation` wire field.
 class TopicSearchResultItemAliasesItemTopicRelation implements SdkJsonModel {
   /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `integer` value serialized in the `topic_id` wire field.
   final int? topicId;
+
   /// Optional `string` value serialized in the `relation_type` wire field.
   final String? relationType;
 
-  const TopicSearchResultItemAliasesItemTopicRelation({this.id, this.name, this.topicId, this.relationType});
+  const TopicSearchResultItemAliasesItemTopicRelation(
+      {this.id, this.name, this.topicId, this.relationType});
 
   TopicSearchResultItemAliasesItemTopicRelation Function({
     int? id,
@@ -111,28 +133,36 @@ class TopicSearchResultItemAliasesItemTopicRelation implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? topicId = sdkOmittedValue,
     Object? relationType = sdkOmittedValue,
-  }) => TopicSearchResultItemAliasesItemTopicRelation(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    topicId: identical(topicId, sdkOmittedValue) ? this.topicId : topicId as int?,
-    relationType: identical(relationType, sdkOmittedValue) ? this.relationType : relationType as String?,
-  );
+  }) =>
+      TopicSearchResultItemAliasesItemTopicRelation(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        topicId: identical(topicId, sdkOmittedValue)
+            ? this.topicId
+            : topicId as int?,
+        relationType: identical(relationType, sdkOmittedValue)
+            ? this.relationType
+            : relationType as String?,
+      );
 
-  factory TopicSearchResultItemAliasesItemTopicRelation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TopicSearchResultItemAliasesItemTopicRelation(
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    topicId: (json['topic_id'] as num?)?.toInt(),
-    relationType: json['relation_type'] as String?,
-  ), json);
+  factory TopicSearchResultItemAliasesItemTopicRelation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TopicSearchResultItemAliasesItemTopicRelation(
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            topicId: (json['topic_id'] as num?)?.toInt(),
+            relationType: json['relation_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (topicId case final value?) 'topic_id': value,
-    if (relationType case final value?) 'relation_type': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (topicId case final value?) 'topic_id': value,
+        if (relationType case final value?) 'relation_type': value,
+      };
 }
 
 /// Required object value serialized in the `aliases[]` wire field.
@@ -142,64 +172,85 @@ class TopicSearchResultItemAliasesItem implements SdkJsonModel {
 
   const TopicSearchResultItemAliasesItem({this.topicRelation});
 
-  TopicSearchResultItemAliasesItem Function({
-    TopicSearchResultItemAliasesItemTopicRelation? topicRelation
-  }) get copyWith => _copyWith;
+  TopicSearchResultItemAliasesItem Function(
+          {TopicSearchResultItemAliasesItemTopicRelation? topicRelation})
+      get copyWith => _copyWith;
 
   TopicSearchResultItemAliasesItem _copyWith(
-    {Object? topicRelation = sdkOmittedValue}
-  ) => TopicSearchResultItemAliasesItem(
-    topicRelation: identical(
-      topicRelation,
-      sdkOmittedValue,
-    ) ? this.topicRelation : topicRelation as TopicSearchResultItemAliasesItemTopicRelation?,
-  );
+          {Object? topicRelation = sdkOmittedValue}) =>
+      TopicSearchResultItemAliasesItem(
+        topicRelation: identical(
+          topicRelation,
+          sdkOmittedValue,
+        )
+            ? this.topicRelation
+            : topicRelation as TopicSearchResultItemAliasesItemTopicRelation?,
+      );
 
-  factory TopicSearchResultItemAliasesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TopicSearchResultItemAliasesItem(
-    topicRelation: json['topic_relation'] != null ? TopicSearchResultItemAliasesItemTopicRelation.fromJson(
-      json['topic_relation'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory TopicSearchResultItemAliasesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TopicSearchResultItemAliasesItem(
+            topicRelation: json['topic_relation'] != null
+                ? TopicSearchResultItemAliasesItemTopicRelation.fromJson(
+                    json['topic_relation'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (topicRelation case final value?) 'topic_relation': value.toJson(),
-  };
+        if (topicRelation case final value?) 'topic_relation': value.toJson(),
+      };
 }
 
 /// Topic Search Result Item
 class TopicSearchResultItem implements SdkJsonModel {
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `string` value serialized in the `display_name` wire field.
   final String? displayName;
+
   /// Required `string` value serialized in the `short_description` wire field.
   final String? shortDescription;
+
   /// Required `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Required `string` value serialized in the `created_by` wire field.
   final String? createdBy;
+
   /// Required `string` value serialized in the `released` wire field.
   final String? released;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// Required `boolean` value serialized in the `featured` wire field.
   final bool featured;
+
   /// Required `boolean` value serialized in the `curated` wire field.
   final bool curated;
+
   /// Required `number` value serialized in the `score` wire field.
   final double score;
+
   /// Optional `integer` value serialized in the `repository_count` wire field.
   final int? repositoryCount;
+
   /// Optional `uri`-formatted value serialized in the `logo_url` wire field.
   final String? logoUrl;
+
   /// Optional array value serialized in the `text_matches` wire field.
   final List<SearchResultTextMatchesItem>? textMatches;
+
   /// Optional array value serialized in the `related` wire field.
   final List<TopicSearchResultItemRelatedItem>? related;
+
   /// Optional array value serialized in the `aliases` wire field.
   final List<TopicSearchResultItemAliasesItem>? aliases;
 
@@ -258,73 +309,114 @@ class TopicSearchResultItem implements SdkJsonModel {
     Object? textMatches = sdkOmittedValue,
     Object? related = sdkOmittedValue,
     Object? aliases = sdkOmittedValue,
-  }) => TopicSearchResultItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    shortDescription: identical(
-      shortDescription,
-      sdkOmittedValue,
-    ) ? this.shortDescription : shortDescription as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String?,
-    released: identical(released, sdkOmittedValue) ? this.released : released as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    featured: identical(featured, sdkOmittedValue) ? this.featured : featured as bool,
-    curated: identical(curated, sdkOmittedValue) ? this.curated : curated as bool,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double,
-    repositoryCount: identical(repositoryCount, sdkOmittedValue) ? this.repositoryCount : repositoryCount as int?,
-    logoUrl: identical(logoUrl, sdkOmittedValue) ? this.logoUrl : logoUrl as String?,
-    textMatches: identical(
-      textMatches,
-      sdkOmittedValue,
-    ) ? this.textMatches : textMatches as List<SearchResultTextMatchesItem>?,
-    related: identical(related, sdkOmittedValue) ? this.related : related as List<TopicSearchResultItemRelatedItem>?,
-    aliases: identical(aliases, sdkOmittedValue) ? this.aliases : aliases as List<TopicSearchResultItemAliasesItem>?,
-  );
+  }) =>
+      TopicSearchResultItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        shortDescription: identical(
+          shortDescription,
+          sdkOmittedValue,
+        )
+            ? this.shortDescription
+            : shortDescription as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String?,
+        released: identical(released, sdkOmittedValue)
+            ? this.released
+            : released as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        featured: identical(featured, sdkOmittedValue)
+            ? this.featured
+            : featured as bool,
+        curated: identical(curated, sdkOmittedValue)
+            ? this.curated
+            : curated as bool,
+        score: identical(score, sdkOmittedValue) ? this.score : score as double,
+        repositoryCount: identical(repositoryCount, sdkOmittedValue)
+            ? this.repositoryCount
+            : repositoryCount as int?,
+        logoUrl: identical(logoUrl, sdkOmittedValue)
+            ? this.logoUrl
+            : logoUrl as String?,
+        textMatches: identical(
+          textMatches,
+          sdkOmittedValue,
+        )
+            ? this.textMatches
+            : textMatches as List<SearchResultTextMatchesItem>?,
+        related: identical(related, sdkOmittedValue)
+            ? this.related
+            : related as List<TopicSearchResultItemRelatedItem>?,
+        aliases: identical(aliases, sdkOmittedValue)
+            ? this.aliases
+            : aliases as List<TopicSearchResultItemAliasesItem>?,
+      );
 
-  factory TopicSearchResultItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TopicSearchResultItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    displayName: json['display_name'] as String?,
-    shortDescription: json['short_description'] as String?,
-    description: json['description'] as String?,
-    createdBy: json['created_by'] as String?,
-    released: json['released'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    featured: sdkRequired<bool>(json['featured'] as bool?, 'featured'),
-    curated: sdkRequired<bool>(json['curated'] as bool?, 'curated'),
-    score: sdkRequired<double>((json['score'] as num?)?.toDouble(), 'score'),
-    repositoryCount: (json['repository_count'] as num?)?.toInt(),
-    logoUrl: json['logo_url'] as String?,
-    textMatches: (json['text_matches'] as List?)?.map(
-      (e) => SearchResultTextMatchesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    related: (json['related'] as List?)?.map(
-      (e) => TopicSearchResultItemRelatedItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    aliases: (json['aliases'] as List?)?.map(
-      (e) => TopicSearchResultItemAliasesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory TopicSearchResultItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TopicSearchResultItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            displayName: json['display_name'] as String?,
+            shortDescription: json['short_description'] as String?,
+            description: json['description'] as String?,
+            createdBy: json['created_by'] as String?,
+            released: json['released'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            featured: sdkRequired<bool>(json['featured'] as bool?, 'featured'),
+            curated: sdkRequired<bool>(json['curated'] as bool?, 'curated'),
+            score: sdkRequired<double>(
+                (json['score'] as num?)?.toDouble(), 'score'),
+            repositoryCount: (json['repository_count'] as num?)?.toInt(),
+            logoUrl: json['logo_url'] as String?,
+            textMatches: (json['text_matches'] as List?)
+                ?.map((e) => SearchResultTextMatchesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            related: (json['related'] as List?)
+                ?.map((e) => TopicSearchResultItemRelatedItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            aliases: (json['aliases'] as List?)
+                ?.map((e) => TopicSearchResultItemAliasesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'display_name': displayName,
-    'short_description': shortDescription,
-    'description': description,
-    'created_by': createdBy,
-    'released': released,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'featured': featured,
-    'curated': curated,
-    'score': score,
-    if (repositoryCount case final value?) 'repository_count': value,
-    if (logoUrl case final value?) 'logo_url': value,
-    if (textMatches case final value?) 'text_matches': value.map((item) => item.toJson()).toList(),
-    if (related case final value?) 'related': value.map((item) => item.toJson()).toList(),
-    if (aliases case final value?) 'aliases': value.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        'display_name': displayName,
+        'short_description': shortDescription,
+        'description': description,
+        'created_by': createdBy,
+        'released': released,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'featured': featured,
+        'curated': curated,
+        'score': score,
+        if (repositoryCount case final value?) 'repository_count': value,
+        if (logoUrl case final value?) 'logo_url': value,
+        if (textMatches case final value?)
+          'text_matches': value.map((item) => item.toJson()).toList(),
+        if (related case final value?)
+          'related': value.map((item) => item.toJson()).toList(),
+        if (aliases case final value?)
+          'aliases': value.map((item) => item.toJson()).toList(),
+      };
 }

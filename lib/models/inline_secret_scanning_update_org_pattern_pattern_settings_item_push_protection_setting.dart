@@ -6,105 +6,141 @@ part of 'inline.dart';
 // Inline operation models
 /// Push protection setting to set for the pattern.
 final class SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting {
-
   final String value;
 
-  const SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting._(this.value);
+  const SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting._(
+      this.value);
 
-  factory SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting.fromJson(String value) =>
-    SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting._(value);
+  factory SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting.fromJson(
+          String value) =>
+      SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting
+          ._(value);
 
-  static const notSet = SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting._('not-set');
-  static const disabled = SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting._('disabled');
-  static const enabled = SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting._('enabled');
+  static const notSet =
+      SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting
+          ._('not-set');
+  static const disabled =
+      SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting
+          ._('disabled');
+  static const enabled =
+      SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting
+          ._('enabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting
-      && other.value == value;
+      other
+          is SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItemPushProtectionSetting &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The policy that controls how immutable releases are enforced in the organization.
 final class OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories {
-
   final String value;
 
-  const OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories._(this.value);
+  const OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories._(
+      this.value);
 
-  factory OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories.fromJson(String value) =>
-    OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories._(value);
+  factory OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories.fromJson(
+          String value) =>
+      OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories._(value);
 
-  static const all = OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories._('all');
-  static const none = OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories._('none');
-  static const selected = OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories._('selected');
+  static const all =
+      OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories._('all');
+  static const none =
+      OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories._('none');
+  static const selected =
+      OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories._(
+          'selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories && other.value == value;
+      other
+          is OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The hosted compute service to use for the network configuration.
 final class HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService {
-
   final String value;
 
-  const HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService._(this.value);
+  const HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService._(
+      this.value);
 
-  factory HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService.fromJson(String value) =>
-    HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService._(value);
+  factory HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService.fromJson(
+          String value) =>
+      HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService._(
+          value);
 
-  static const none = HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService._('none');
-  static const actions = HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService._('actions');
+  static const none =
+      HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService._(
+          'none');
+  static const actions =
+      HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService._(
+          'actions');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService && other.value == value;
+      other
+          is HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The hosted compute service to use for the network configuration.
 final class HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService {
-
   final String value;
 
-  const HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService._(this.value);
+  const HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService._(
+      this.value);
 
-  factory HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService.fromJson(String value) =>
-    HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService._(value);
+  factory HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService.fromJson(
+          String value) =>
+      HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService._(
+          value);
 
-  static const none = HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService._('none');
-  static const actions = HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService._('actions');
+  static const none =
+      HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService._(
+          'none');
+  static const actions =
+      HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService._(
+          'actions');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService && other.value == value;
+      other
+          is HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The notification setting the team has chosen. The options are:
@@ -112,48 +148,55 @@ final class HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeServi
 ///  * `notifications_disabled` - no one receives notifications.
 /// Default: `notifications_enabled`
 final class TeamsCreateRequestBodyNotificationSetting {
-
   final String value;
 
   const TeamsCreateRequestBodyNotificationSetting._(this.value);
 
   factory TeamsCreateRequestBodyNotificationSetting.fromJson(String value) =>
-    TeamsCreateRequestBodyNotificationSetting._(value);
+      TeamsCreateRequestBodyNotificationSetting._(value);
 
-  static const notificationsEnabled = TeamsCreateRequestBodyNotificationSetting._('notifications_enabled');
-  static const notificationsDisabled = TeamsCreateRequestBodyNotificationSetting._('notifications_disabled');
+  static const notificationsEnabled =
+      TeamsCreateRequestBodyNotificationSetting._('notifications_enabled');
+  static const notificationsDisabled =
+      TeamsCreateRequestBodyNotificationSetting._('notifications_disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is TeamsCreateRequestBodyNotificationSetting && other.value == value;
+  bool operator ==(Object other) =>
+      other is TeamsCreateRequestBodyNotificationSetting &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// **Closing down notice**. The permission that new repositories will be added to the team with when none is specified.
 final class TeamsCreateRequestBodyPermission {
-
   final String value;
 
   const TeamsCreateRequestBodyPermission._(this.value);
 
-  factory TeamsCreateRequestBodyPermission.fromJson(String value) => TeamsCreateRequestBodyPermission._(value);
+  factory TeamsCreateRequestBodyPermission.fromJson(String value) =>
+      TeamsCreateRequestBodyPermission._(value);
 
   static const pull = TeamsCreateRequestBodyPermission._('pull');
   static const push = TeamsCreateRequestBodyPermission._('push');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamsCreateRequestBodyPermission && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeamsCreateRequestBodyPermission && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of privacy this team should have. The options are:
@@ -165,24 +208,27 @@ final class TeamsCreateRequestBodyPermission {
 ///  * `closed` - visible to all members of this organization.
 /// Default for child team: `closed`
 final class TeamsCreateRequestBodyPrivacy {
-
   final String value;
 
   const TeamsCreateRequestBodyPrivacy._(this.value);
 
-  factory TeamsCreateRequestBodyPrivacy.fromJson(String value) => TeamsCreateRequestBodyPrivacy._(value);
+  factory TeamsCreateRequestBodyPrivacy.fromJson(String value) =>
+      TeamsCreateRequestBodyPrivacy._(value);
 
   static const secret = TeamsCreateRequestBodyPrivacy._('secret');
   static const closed = TeamsCreateRequestBodyPrivacy._('closed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamsCreateRequestBodyPrivacy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeamsCreateRequestBodyPrivacy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The notification setting the team has chosen. Editing teams without specifying this parameter leaves
@@ -190,37 +236,42 @@ final class TeamsCreateRequestBodyPrivacy {
 ///  * `notifications_enabled` - team members receive notifications when the team is @mentioned.
 ///  * `notifications_disabled` - no one receives notifications.
 final class TeamsUpdateInOrgRequestBodyNotificationSetting {
-
   final String value;
 
   const TeamsUpdateInOrgRequestBodyNotificationSetting._(this.value);
 
-  factory TeamsUpdateInOrgRequestBodyNotificationSetting.fromJson(String value) =>
-    TeamsUpdateInOrgRequestBodyNotificationSetting._(value);
+  factory TeamsUpdateInOrgRequestBodyNotificationSetting.fromJson(
+          String value) =>
+      TeamsUpdateInOrgRequestBodyNotificationSetting._(value);
 
-  static const notificationsEnabled = TeamsUpdateInOrgRequestBodyNotificationSetting._('notifications_enabled');
-  static const notificationsDisabled = TeamsUpdateInOrgRequestBodyNotificationSetting._('notifications_disabled');
+  static const notificationsEnabled =
+      TeamsUpdateInOrgRequestBodyNotificationSetting._('notifications_enabled');
+  static const notificationsDisabled =
+      TeamsUpdateInOrgRequestBodyNotificationSetting._(
+          'notifications_disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is TeamsUpdateInOrgRequestBodyNotificationSetting && other.value == value;
+  bool operator ==(Object other) =>
+      other is TeamsUpdateInOrgRequestBodyNotificationSetting &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// **Closing down notice**. The permission that new repositories will be added to the team with when none is specified.
 final class TeamsUpdateInOrgRequestBodyPermission {
-
   final String value;
 
   const TeamsUpdateInOrgRequestBodyPermission._(this.value);
 
   factory TeamsUpdateInOrgRequestBodyPermission.fromJson(String value) =>
-    TeamsUpdateInOrgRequestBodyPermission._(value);
+      TeamsUpdateInOrgRequestBodyPermission._(value);
 
   static const pull = TeamsUpdateInOrgRequestBodyPermission._('pull');
   static const push = TeamsUpdateInOrgRequestBodyPermission._('push');
@@ -228,12 +279,15 @@ final class TeamsUpdateInOrgRequestBodyPermission {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamsUpdateInOrgRequestBodyPermission && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeamsUpdateInOrgRequestBodyPermission && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of privacy this team should have. Editing teams without specifying this parameter leaves `privacy` intact.
@@ -244,49 +298,56 @@ final class TeamsUpdateInOrgRequestBodyPermission {
 /// **For a parent or child team:**
 ///  * `closed` - visible to all members of this organization.
 final class TeamsUpdateInOrgRequestBodyPrivacy {
-
   final String value;
 
   const TeamsUpdateInOrgRequestBodyPrivacy._(this.value);
 
-  factory TeamsUpdateInOrgRequestBodyPrivacy.fromJson(String value) => TeamsUpdateInOrgRequestBodyPrivacy._(value);
+  factory TeamsUpdateInOrgRequestBodyPrivacy.fromJson(String value) =>
+      TeamsUpdateInOrgRequestBodyPrivacy._(value);
 
   static const secret = TeamsUpdateInOrgRequestBodyPrivacy._('secret');
   static const closed = TeamsUpdateInOrgRequestBodyPrivacy._('closed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamsUpdateInOrgRequestBodyPrivacy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeamsUpdateInOrgRequestBodyPrivacy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The role that this user should have in the team.
 final class TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole {
-
   final String value;
 
   const TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole._(this.value);
 
-  factory TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole.fromJson(String value) =>
-    TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole._(value);
+  factory TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole.fromJson(
+          String value) =>
+      TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole._(value);
 
-  static const member = TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole._('member');
-  static const maintainer = TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole._('maintainer');
+  static const member =
+      TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole._('member');
+  static const maintainer =
+      TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole._('maintainer');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole && other.value == value;
+      other is TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit message.
@@ -294,13 +355,12 @@ final class TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole {
 /// - `PR_BODY` - default to the pull request's body.
 /// - `BLANK` - default to a blank commit message.
 final class ReposUpdateRequestBodyMergeCommitMessage {
-
   final String value;
 
   const ReposUpdateRequestBodyMergeCommitMessage._(this.value);
 
   factory ReposUpdateRequestBodyMergeCommitMessage.fromJson(String value) =>
-    ReposUpdateRequestBodyMergeCommitMessage._(value);
+      ReposUpdateRequestBodyMergeCommitMessage._(value);
 
   static const prBody = ReposUpdateRequestBodyMergeCommitMessage._('PR_BODY');
   static const prTitle = ReposUpdateRequestBodyMergeCommitMessage._('PR_TITLE');
@@ -308,10 +368,13 @@ final class ReposUpdateRequestBodyMergeCommitMessage {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposUpdateRequestBodyMergeCommitMessage && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposUpdateRequestBodyMergeCommitMessage && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -8,14 +8,19 @@ part of 'shared_nullable.dart';
 class NullableLicenseSimple implements SdkJsonModel {
   /// Required `string` value serialized in the `key` wire field.
   final String key;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String? url;
+
   /// Required `string` value serialized in the `spdx_id` wire field.
   final String? spdxId;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
 
@@ -44,31 +49,40 @@ class NullableLicenseSimple implements SdkJsonModel {
     Object? spdxId = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => NullableLicenseSimple(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    spdxId: identical(spdxId, sdkOmittedValue) ? this.spdxId : spdxId as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      NullableLicenseSimple(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        spdxId: identical(spdxId, sdkOmittedValue)
+            ? this.spdxId
+            : spdxId as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory NullableLicenseSimple.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NullableLicenseSimple(
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: json['url'] as String?,
-    spdxId: json['spdx_id'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory NullableLicenseSimple.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableLicenseSimple(
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            url: json['url'] as String?,
+            spdxId: json['spdx_id'] as String?,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            htmlUrl: json['html_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key,
-    'name': name,
-    'url': url,
-    'spdx_id': spdxId,
-    'node_id': nodeId,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        'key': key,
+        'name': name,
+        'url': url,
+        'spdx_id': spdxId,
+        'node_id': nodeId,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }

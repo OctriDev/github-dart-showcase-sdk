@@ -6,36 +6,39 @@ part of 'inline.dart';
 // Inline operation models
 /// Whether to approve or reject deployment to the specified environments.
 final class ReviewCustomGatesStateRequiredState {
-
   final String value;
 
   const ReviewCustomGatesStateRequiredState._(this.value);
 
-  factory ReviewCustomGatesStateRequiredState.fromJson(String value) => ReviewCustomGatesStateRequiredState._(value);
+  factory ReviewCustomGatesStateRequiredState.fromJson(String value) =>
+      ReviewCustomGatesStateRequiredState._(value);
 
   static const approved = ReviewCustomGatesStateRequiredState._('approved');
   static const rejected = ReviewCustomGatesStateRequiredState._('rejected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReviewCustomGatesStateRequiredState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReviewCustomGatesStateRequiredState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The result of the rule evaluations for rules with the `active` and `evaluate` enforcement statuses, demonstrating
 /// whether rules would pass or fail if all rules in the rule suite were `active`. Null if no rules with `evaluate`
 /// enforcement status were run.
 final class RuleSuiteEvaluationResult {
-
   final String value;
 
   const RuleSuiteEvaluationResult._(this.value);
 
-  factory RuleSuiteEvaluationResult.fromJson(String value) => RuleSuiteEvaluationResult._(value);
+  factory RuleSuiteEvaluationResult.fromJson(String value) =>
+      RuleSuiteEvaluationResult._(value);
 
   static const pass = RuleSuiteEvaluationResult._('pass');
   static const fail = RuleSuiteEvaluationResult._('fail');
@@ -43,17 +46,19 @@ final class RuleSuiteEvaluationResult {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RuleSuiteEvaluationResult && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RuleSuiteEvaluationResult && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The result of the rule evaluations for rules with the `active` enforcement status.
 final class RuleSuiteResult {
-
   final String value;
 
   const RuleSuiteResult._(this.value);
@@ -66,58 +71,67 @@ final class RuleSuiteResult {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RuleSuiteResult && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RuleSuiteResult && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enforcement level of this rule source.
 final class RuleSuiteRuleEvaluationsItemEnforcement {
-
   final String value;
 
   const RuleSuiteRuleEvaluationsItemEnforcement._(this.value);
 
   factory RuleSuiteRuleEvaluationsItemEnforcement.fromJson(String value) =>
-    RuleSuiteRuleEvaluationsItemEnforcement._(value);
+      RuleSuiteRuleEvaluationsItemEnforcement._(value);
 
   static const active = RuleSuiteRuleEvaluationsItemEnforcement._('active');
   static const evaluate = RuleSuiteRuleEvaluationsItemEnforcement._('evaluate');
-  static const deletedRuleset = RuleSuiteRuleEvaluationsItemEnforcement._('deleted ruleset');
+  static const deletedRuleset =
+      RuleSuiteRuleEvaluationsItemEnforcement._('deleted ruleset');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RuleSuiteRuleEvaluationsItemEnforcement && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RuleSuiteRuleEvaluationsItemEnforcement && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The result of the evaluation of the individual rule.
 final class RuleSuiteRuleEvaluationsItemResult {
-
   final String value;
 
   const RuleSuiteRuleEvaluationsItemResult._(this.value);
 
-  factory RuleSuiteRuleEvaluationsItemResult.fromJson(String value) => RuleSuiteRuleEvaluationsItemResult._(value);
+  factory RuleSuiteRuleEvaluationsItemResult.fromJson(String value) =>
+      RuleSuiteRuleEvaluationsItemResult._(value);
 
   static const pass = RuleSuiteRuleEvaluationsItemResult._('pass');
   static const fail = RuleSuiteRuleEvaluationsItemResult._('fail');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RuleSuiteRuleEvaluationsItemResult && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RuleSuiteRuleEvaluationsItemResult && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `rule_type` wire field.
@@ -126,14 +140,17 @@ enum RuleSuitePullRequestRuleType {
 
   static RuleSuitePullRequestRuleType fromJson(String value) {
     switch (value) {
-      case 'pull_request': return RuleSuitePullRequestRuleType.pullRequest;
-      default: throw ArgumentError('Unknown RuleSuitePullRequestRuleType: $value');
+      case 'pull_request':
+        return RuleSuitePullRequestRuleType.pullRequest;
+      default:
+        throw ArgumentError('Unknown RuleSuitePullRequestRuleType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RuleSuitePullRequestRuleType.pullRequest: return 'pull_request';
+      case RuleSuitePullRequestRuleType.pullRequest:
+        return 'pull_request';
     }
   }
 
@@ -147,14 +164,18 @@ enum RuleSuiteRequiredStatusChecksRuleType {
 
   static RuleSuiteRequiredStatusChecksRuleType fromJson(String value) {
     switch (value) {
-      case 'required_status_checks': return RuleSuiteRequiredStatusChecksRuleType.requiredStatusChecks;
-      default: throw ArgumentError('Unknown RuleSuiteRequiredStatusChecksRuleType: $value');
+      case 'required_status_checks':
+        return RuleSuiteRequiredStatusChecksRuleType.requiredStatusChecks;
+      default:
+        throw ArgumentError(
+            'Unknown RuleSuiteRequiredStatusChecksRuleType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RuleSuiteRequiredStatusChecksRuleType.requiredStatusChecks: return 'required_status_checks';
+      case RuleSuiteRequiredStatusChecksRuleType.requiredStatusChecks:
+        return 'required_status_checks';
     }
   }
 
@@ -165,12 +186,12 @@ enum RuleSuiteRequiredStatusChecksRuleType {
 /// The result of the rule evaluations for rules with the `active` and `evaluate` enforcement statuses, demonstrating
 /// whether rules would pass or fail if all rules in the rule suite were `active`.
 final class RuleSuitesItemEvaluationResult {
-
   final String value;
 
   const RuleSuitesItemEvaluationResult._(this.value);
 
-  factory RuleSuitesItemEvaluationResult.fromJson(String value) => RuleSuitesItemEvaluationResult._(value);
+  factory RuleSuitesItemEvaluationResult.fromJson(String value) =>
+      RuleSuitesItemEvaluationResult._(value);
 
   static const pass = RuleSuitesItemEvaluationResult._('pass');
   static const fail = RuleSuitesItemEvaluationResult._('fail');
@@ -178,22 +199,25 @@ final class RuleSuitesItemEvaluationResult {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RuleSuitesItemEvaluationResult && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RuleSuitesItemEvaluationResult && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The result of the rule evaluations for rules with the `active` enforcement status.
 final class RuleSuitesItemResult {
-
   final String value;
 
   const RuleSuitesItemResult._(this.value);
 
-  factory RuleSuitesItemResult.fromJson(String value) => RuleSuitesItemResult._(value);
+  factory RuleSuitesItemResult.fromJson(String value) =>
+      RuleSuitesItemResult._(value);
 
   static const pass = RuleSuitesItemResult._('pass');
   static const fail = RuleSuitesItemResult._('fail');
@@ -201,17 +225,19 @@ final class RuleSuitesItemResult {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RuleSuitesItemResult && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RuleSuitesItemResult && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of label. Read-only labels are applied automatically when the runner is configured.
 final class RunnerLabelType {
-
   final String value;
 
   const RunnerLabelType._(this.value);
@@ -223,22 +249,25 @@ final class RunnerLabelType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RunnerLabelType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RunnerLabelType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The token status as of the latest validity check.
 final class SecretScanningAlertValidity {
-
   final String value;
 
   const SecretScanningAlertValidity._(this.value);
 
-  factory SecretScanningAlertValidity.fromJson(String value) => SecretScanningAlertValidity._(value);
+  factory SecretScanningAlertValidity.fromJson(String value) =>
+      SecretScanningAlertValidity._(value);
 
   static const active = SecretScanningAlertValidity._('active');
   static const inactive = SecretScanningAlertValidity._('inactive');
@@ -246,34 +275,39 @@ final class SecretScanningAlertValidity {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SecretScanningAlertValidity && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SecretScanningAlertValidity && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The category of the detected secret. `default` covers specific provider patterns and custom patterns; `generic`
 /// covers non-specific patterns and AI-detected secrets.
 final class SecretScanningAlertWebhookSecretCategory {
-
   final String value;
 
   const SecretScanningAlertWebhookSecretCategory._(this.value);
 
   factory SecretScanningAlertWebhookSecretCategory.fromJson(String value) =>
-    SecretScanningAlertWebhookSecretCategory._(value);
+      SecretScanningAlertWebhookSecretCategory._(value);
 
   static const default_ = SecretScanningAlertWebhookSecretCategory._('default');
   static const generic = SecretScanningAlertWebhookSecretCategory._('generic');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SecretScanningAlertWebhookSecretCategory && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SecretScanningAlertWebhookSecretCategory && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

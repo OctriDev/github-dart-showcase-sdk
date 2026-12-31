@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class CopilotNamespace {
   final ClientConfig _config;
   CopilotNamespace(ClientConfig config) : _config = config;
+
   /// Use this endpoint to retrieve download links for the Copilot enterprise usage metrics report for a specific day.
   /// The report provides comprehensive usage data for Copilot features across the enterprise. The report contains
   /// aggregated metrics for the specified day, including usage statistics for various Copilot features, user engagement
@@ -16,11 +17,10 @@ class CopilotNamespace {
   /// date. Enterprise owners, billing managers, and authorized users with fine-grained "View Enterprise Copilot
   /// Metrics" permission can retrieve Copilot metrics reports for the enterprise. OAuth app tokens and personal access
   /// tokens (classic) need either the `manage_billing:copilot` or `read:enterprise` scopes to use this endpoint.
-  Future<CopilotUsageMetrics1DayReport>
-      copilotEnterpriseOneDayUsageMetrics(
-          {required String enterprise,
-          required String day,
-          RequestOptions? requestOptions}) async {
+  Future<CopilotUsageMetrics1DayReport> copilotEnterpriseOneDayUsageMetrics(
+      {required String enterprise,
+      required String day,
+      RequestOptions? requestOptions}) async {
     return copilot_methods.copilotCopilotEnterpriseOneDayUsageMetrics(
       _config,
       enterprise: enterprise,
@@ -58,11 +58,10 @@ class CopilotNamespace {
   /// managers, and authorized users with fine-grained "View Enterprise Copilot Metrics" permission can retrieve Copilot
   /// metrics reports for the enterprise. OAuth app tokens and personal access tokens (classic) need either the
   /// `manage_billing:copilot` or `read:enterprise` scopes to use this endpoint.
-  Future<CopilotUsageMetrics1DayReport>
-      copilotEnterpriseReposOneDayReport(
-          {required String enterprise,
-          required String day,
-          RequestOptions? requestOptions}) async {
+  Future<CopilotUsageMetrics1DayReport> copilotEnterpriseReposOneDayReport(
+      {required String enterprise,
+      required String day,
+      RequestOptions? requestOptions}) async {
     return copilot_methods.copilotCopilotEnterpriseReposOneDayReport(
       _config,
       enterprise: enterprise,
@@ -80,11 +79,10 @@ class CopilotNamespace {
   /// processed. Enterprise owners, billing managers, and authorized users with fine-grained "View Enterprise Copilot
   /// Metrics" permission can retrieve Copilot metrics reports for the enterprise. OAuth app tokens and personal access
   /// tokens (classic) need either the `manage_billing:copilot` or `read:enterprise` scopes to use this endpoint.
-  Future<CopilotUsageMetrics1DayReport>
-      copilotEnterpriseUserTeamsOneDayReport(
-          {required String enterprise,
-          required String day,
-          RequestOptions? requestOptions}) async {
+  Future<CopilotUsageMetrics1DayReport> copilotEnterpriseUserTeamsOneDayReport(
+      {required String enterprise,
+      required String day,
+      RequestOptions? requestOptions}) async {
     return copilot_methods.copilotCopilotEnterpriseUserTeamsOneDayReport(
       _config,
       enterprise: enterprise,
@@ -145,7 +143,8 @@ class CopilotNamespace {
   /// `manage_billing:copilot` or `admin:enterprise` scopes to use this endpoint.
   Future<void> setEnterpriseCodingAgentPolicy(
       {required String enterprise,
-      required CopilotSetEnterpriseCodingAgentPolicyRequestBodyPolicyState policyState,
+      required CopilotSetEnterpriseCodingAgentPolicyRequestBodyPolicyState
+          policyState,
       RequestOptions? requestOptions}) async {
     return copilot_methods.copilotSetEnterpriseCodingAgentPolicy(
       _config,
@@ -164,7 +163,8 @@ class CopilotNamespace {
   Future<void> addOrganizationsToEnterpriseCodingAgentPolicy(
       {required String enterprise,
       List<String>? organizations,
-      List<CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem>? customProperties,
+      List<CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem>?
+          customProperties,
       RequestOptions? requestOptions}) async {
     return copilot_methods.copilotAddOrganizationsToEnterpriseCodingAgentPolicy(
       _config,
@@ -184,9 +184,11 @@ class CopilotNamespace {
   Future<void> removeOrganizationsFromEnterpriseCodingAgentPolicy(
       {required String enterprise,
       List<String>? organizations,
-      List<CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem>? customProperties,
+      List<CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem>?
+          customProperties,
       RequestOptions? requestOptions}) async {
-    return copilot_methods.copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(
+    return copilot_methods
+        .copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(
       _config,
       enterprise: enterprise,
       organizations: organizations,
@@ -209,7 +211,8 @@ class CopilotNamespace {
   /// `read:org` scopes to use this endpoint.
   Future<CopilotOrganizationDetails> getCopilotOrganizationDetails(
       {required String org, RequestOptions? requestOptions}) async {
-    return copilot_methods.copilotGetCopilotOrganizationDetails(_config, org: org, requestOptions: requestOptions);
+    return copilot_methods.copilotGetCopilotOrganizationDetails(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Lists all Copilot seats for which
@@ -347,8 +350,9 @@ class CopilotNamespace {
   /// configure whether Copilot cloud agent is enabled for all repositories, selected repositories, or no repositories
   /// owned by organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
   /// this endpoint.
-  Future<CopilotGetCopilotCodingAgentPermissionsOrganizationResponse> getCopilotCodingAgentPermissionsOrganization(
-      {required String org, RequestOptions? requestOptions}) async {
+  Future<CopilotGetCopilotCodingAgentPermissionsOrganizationResponse>
+      getCopilotCodingAgentPermissionsOrganization(
+          {required String org, RequestOptions? requestOptions}) async {
     return copilot_methods.copilotGetCopilotCodingAgentPermissionsOrganization(
       _config,
       org: org,
@@ -362,7 +366,8 @@ class CopilotNamespace {
   /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
   Future<void> setCopilotCodingAgentPermissionsOrganization(
       {required String org,
-      required CopilotSetCopilotCodingAgentPermissionsOrganizationRequestBodyEnabledRepositories enabledRepositories,
+      required CopilotSetCopilotCodingAgentPermissionsOrganizationRequestBodyEnabledRepositories
+          enabledRepositories,
       RequestOptions? requestOptions}) async {
     return copilot_methods.copilotSetCopilotCodingAgentPermissionsOrganization(
       _config,
@@ -382,7 +387,8 @@ class CopilotNamespace {
           int? perPage,
           int? page,
           RequestOptions? requestOptions}) async {
-    return copilot_methods.copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
+    return copilot_methods
+        .copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
       _config,
       org: org,
       perPage: perPage,
@@ -399,7 +405,8 @@ class CopilotNamespace {
       {required String org,
       required List<int> selectedRepositoryIds,
       RequestOptions? requestOptions}) async {
-    return copilot_methods.copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
+    return copilot_methods
+        .copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
       _config,
       org: org,
       selectedRepositoryIds: selectedRepositoryIds,
@@ -415,7 +422,8 @@ class CopilotNamespace {
       {required String org,
       required int repositoryId,
       RequestOptions? requestOptions}) async {
-    return copilot_methods.copilotEnableCopilotCodingAgentForRepositoryInOrganization(
+    return copilot_methods
+        .copilotEnableCopilotCodingAgentForRepositoryInOrganization(
       _config,
       org: org,
       repositoryId: repositoryId,
@@ -431,7 +439,8 @@ class CopilotNamespace {
       {required String org,
       required int repositoryId,
       RequestOptions? requestOptions}) async {
-    return copilot_methods.copilotDisableCopilotCodingAgentForRepositoryInOrganization(
+    return copilot_methods
+        .copilotDisableCopilotCodingAgentForRepositoryInOrganization(
       _config,
       org: org,
       repositoryId: repositoryId,
@@ -478,7 +487,11 @@ class CopilotNamespace {
   Future<CopilotSetCopilotContentExclusionForOrganizationResponse>
       setCopilotContentExclusionForOrganization(
           {required String org,
-          required Map<String, List<CopilotSetCopilotContentExclusionForOrganizationBodyValueItem>> body,
+          required Map<
+                  String,
+                  List<
+                      CopilotSetCopilotContentExclusionForOrganizationBodyValueItem>>
+              body,
           RequestOptions? requestOptions}) async {
     return copilot_methods.copilotSetCopilotContentExclusionForOrganization(
       _config,
@@ -499,11 +512,10 @@ class CopilotNamespace {
   /// scope to use this endpoint. For more information about organization metrics attribution, see [How are metrics
   /// attributed across
   /// organizations](https://docs.github.com/copilot/concepts/copilot-metrics#how-are-metrics-attributed-across-organizations).
-  Future<CopilotUsageMetrics1DayReport>
-      copilotOrganizationOneDayUsageMetrics(
-          {required String org,
-          required String day,
-          RequestOptions? requestOptions}) async {
+  Future<CopilotUsageMetrics1DayReport> copilotOrganizationOneDayUsageMetrics(
+      {required String org,
+      required String day,
+      RequestOptions? requestOptions}) async {
     return copilot_methods.copilotCopilotOrganizationOneDayUsageMetrics(
       _config,
       org: org,
@@ -525,7 +537,8 @@ class CopilotNamespace {
   /// organizations](https://docs.github.com/copilot/concepts/copilot-metrics#how-are-metrics-attributed-across-organizations).
   Future<CopilotUsageMetrics28DayReport> copilotOrganizationUsageMetrics(
       {required String org, RequestOptions? requestOptions}) async {
-    return copilot_methods.copilotCopilotOrganizationUsageMetrics(_config, org: org, requestOptions: requestOptions);
+    return copilot_methods.copilotCopilotOrganizationUsageMetrics(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Use this endpoint to retrieve download links for the Copilot organization repository report for a specific day.
@@ -539,11 +552,10 @@ class CopilotNamespace {
   /// the organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this
   /// endpoint. For more information about organization metrics attribution, see [How are metrics attributed across
   /// organizations](https://docs.github.com/copilot/concepts/copilot-metrics#how-are-metrics-attributed-across-organizations).
-  Future<CopilotUsageMetrics1DayReport>
-      copilotOrganizationReposOneDayReport(
-          {required String org,
-          required String day,
-          RequestOptions? requestOptions}) async {
+  Future<CopilotUsageMetrics1DayReport> copilotOrganizationReposOneDayReport(
+      {required String org,
+      required String day,
+      RequestOptions? requestOptions}) async {
     return copilot_methods.copilotCopilotOrganizationReposOneDayReport(
       _config,
       org: org,
@@ -660,5 +672,4 @@ class CopilotNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -11,33 +11,41 @@ class RepositoryRuleCodeScanningParameters implements SdkJsonModel {
 
   const RepositoryRuleCodeScanningParameters({required this.codeScanningTools});
 
-  RepositoryRuleCodeScanningParameters Function({
-    List<RepositoryRuleParamsCodeScanningTool> codeScanningTools
-  }) get copyWith => _copyWith;
+  RepositoryRuleCodeScanningParameters Function(
+          {List<RepositoryRuleParamsCodeScanningTool> codeScanningTools})
+      get copyWith => _copyWith;
 
-  RepositoryRuleCodeScanningParameters _copyWith({
-    Object? codeScanningTools = sdkOmittedValue
-  }) => RepositoryRuleCodeScanningParameters(
-    codeScanningTools: identical(
-      codeScanningTools,
-      sdkOmittedValue,
-    ) ? this.codeScanningTools : codeScanningTools as List<RepositoryRuleParamsCodeScanningTool>,
-  );
+  RepositoryRuleCodeScanningParameters _copyWith(
+          {Object? codeScanningTools = sdkOmittedValue}) =>
+      RepositoryRuleCodeScanningParameters(
+        codeScanningTools: identical(
+          codeScanningTools,
+          sdkOmittedValue,
+        )
+            ? this.codeScanningTools
+            : codeScanningTools as List<RepositoryRuleParamsCodeScanningTool>,
+      );
 
-  factory RepositoryRuleCodeScanningParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleCodeScanningParameters(
-    codeScanningTools: sdkRequired<List<RepositoryRuleParamsCodeScanningTool>>(
-      (json['code_scanning_tools'] as List?)?.map(
-        (e) => RepositoryRuleParamsCodeScanningTool.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'code_scanning_tools',
-    ),
-  ), json);
+  factory RepositoryRuleCodeScanningParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleCodeScanningParameters(
+            codeScanningTools:
+                sdkRequired<List<RepositoryRuleParamsCodeScanningTool>>(
+              (json['code_scanning_tools'] as List?)
+                  ?.map((e) => RepositoryRuleParamsCodeScanningTool.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'code_scanning_tools',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code_scanning_tools': codeScanningTools.map((item) => item.toJson()).toList(),
-  };
+        'code_scanning_tools':
+            codeScanningTools.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Choose which tools must provide code scanning results before the reference is updated. When configured, code
@@ -45,6 +53,7 @@ class RepositoryRuleCodeScanningParameters implements SdkJsonModel {
 class RepositoryRuleCodeScanning implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCodeScanningType type;
+
   /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCodeScanningParameters? parameters;
 
@@ -58,27 +67,39 @@ class RepositoryRuleCodeScanning implements SdkJsonModel {
   RepositoryRuleCodeScanning _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleCodeScanning(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleCodeScanningType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleCodeScanningParameters?,
-  );
+  }) =>
+      RepositoryRuleCodeScanning(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleCodeScanningType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleCodeScanningParameters?,
+      );
 
-  factory RepositoryRuleCodeScanning.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRuleCodeScanning(
-    type: sdkRequired<RepositoryRuleCodeScanningType>(
-      json['type'] != null ? RepositoryRuleCodeScanningType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleCodeScanningParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRuleCodeScanning.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleCodeScanning(
+            type: sdkRequired<RepositoryRuleCodeScanningType>(
+              json['type'] != null
+                  ? RepositoryRuleCodeScanningType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleCodeScanningParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

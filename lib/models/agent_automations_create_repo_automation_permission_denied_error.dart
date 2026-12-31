@@ -5,57 +5,79 @@ part of 'agent_automations.dart';
 
 // agent_automations domain models
 /// A single validation error
-class AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem
+    implements SdkJsonModel {
   /// Machine-readable error code
-  final AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItemCode code;
+  final AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItemCode
+      code;
+
   /// Human-readable message (populated when code is "custom")
   final String? message;
 
-  const AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem({required this.code, this.message});
+  const AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem(
+      {required this.code, this.message});
 
   AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem Function({
-    AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItemCode code,
+    AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItemCode
+        code,
     String? message,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem _copyWith({
+  AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem
+      _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem(
-    code: identical(
-      code,
-      sdkOmittedValue,
-    ) ? this.code : code as AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItemCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem(
+            code: identical(
+              code,
+              sdkOmittedValue,
+            )
+                ? this.code
+                : code
+                    as AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItemCode,
+            message: identical(message, sdkOmittedValue)
+                ? this.message
+                : message as String?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem(
-    code: sdkRequired<AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItemCode>(
-      json['code'] != null
-        ? AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItemCode.fromJson(json['code'] as String)
-        : null,
-      'code',
-    ),
-    message: json['message'] as String?,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem(
+            code: sdkRequired<
+                AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItemCode>(
+              json['code'] != null
+                  ? AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItemCode
+                      .fromJson(json['code'] as String)
+                  : null,
+              'code',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'code': code.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Structured error response following GitHub REST API conventions.
 /// For 422 Unprocessable Entity the errors array contains validation
 /// details; for other error status codes only message and
 /// documentation_url are returned.
-class AgentAutomationsCreateRepoAutomationPermissionDeniedError implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationPermissionDeniedError
+    implements SdkJsonModel {
   /// Summary message (e.g. "Validation Failed", "Not Found")
   final String message;
+
   /// List of validation errors (present only for 422 responses)
-  final List<AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem>? errors;
+  final List<
+          AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem>?
+      errors;
+
   /// URL to relevant API documentation
   final String documentationUrl;
 
@@ -67,7 +89,8 @@ class AgentAutomationsCreateRepoAutomationPermissionDeniedError implements SdkJs
 
   AgentAutomationsCreateRepoAutomationPermissionDeniedError Function({
     String message,
-    List<AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem>? errors,
+    List<AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem>?
+        errors,
     String documentationUrl,
   }) get copyWith => _copyWith;
 
@@ -75,28 +98,43 @@ class AgentAutomationsCreateRepoAutomationPermissionDeniedError implements SdkJs
     Object? message = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationPermissionDeniedError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    errors: identical(
-      errors,
-      sdkOmittedValue,
-    ) ? this.errors : errors as List<AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem>?,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-  );
+  }) =>
+      AgentAutomationsCreateRepoAutomationPermissionDeniedError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        errors: identical(
+          errors,
+          sdkOmittedValue,
+        )
+            ? this.errors
+            : errors as List<
+                AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem>?,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+      );
 
-  factory AgentAutomationsCreateRepoAutomationPermissionDeniedError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationPermissionDeniedError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationPermissionDeniedError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationPermissionDeniedError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            errors: (json['errors'] as List?)
+                ?.map((e) =>
+                    AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-    'documentation_url': documentationUrl,
-  };
+        'message': message,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+        'documentation_url': documentationUrl,
+      };
 }

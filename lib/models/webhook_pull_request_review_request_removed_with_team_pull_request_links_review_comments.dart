@@ -4,93 +4,114 @@
 part of 'webhook_pull_request_review_request_removed.dart';
 
 // webhook_pull_request_review_request_removed domain models
-class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments implements SdkJsonModel {
+class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments({required this.href});
+  const WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments(
+      {required this.href});
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments Function(
-    {String href}
-  ) get copyWith => _copyWith;
+  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments
+      Function({String href}) get copyWith => _copyWith;
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments
+      _copyWith({Object? href = sdkOmittedValue}) =>
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments(
+            href: identical(href, sdkOmittedValue) ? this.href : href as String,
+          );
 
-  factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf implements SdkJsonModel {
+class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf({required this.href});
+  const WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf(
+      {required this.href});
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf Function(
-    {String href}
-  ) get copyWith => _copyWith;
+  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf
+      Function({String href}) get copyWith => _copyWith;
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf
+      _copyWith({Object? href = sdkOmittedValue}) =>
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf(
+            href: identical(href, sdkOmittedValue) ? this.href : href as String,
+          );
 
-  factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses implements SdkJsonModel {
+class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses({required this.href});
+  const WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses(
+      {required this.href});
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses Function(
-    {String href}
-  ) get copyWith => _copyWith;
+  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses
+      Function({String href}) get copyWith => _copyWith;
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses
+      _copyWith({Object? href = sdkOmittedValue}) =>
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses(
+            href: identical(href, sdkOmittedValue) ? this.href : href as String,
+          );
 
-  factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks implements SdkJsonModel {
-  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments comments;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksCommits commits;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksHtml html;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksIssue issue;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComment reviewComment;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments reviewComments;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf self;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses statuses;
+class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks
+    implements SdkJsonModel {
+  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments
+      comments;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksCommits
+      commits;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksHtml
+      html;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksIssue
+      issue;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComment
+      reviewComment;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments
+      reviewComments;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf
+      self;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses
+      statuses;
 
   const WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks({
     required this.comments,
@@ -103,18 +124,28 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks im
     required this.statuses,
   });
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks Function({
-    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments comments,
-    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksCommits commits,
-    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksHtml html,
-    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksIssue issue,
-    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComment reviewComment,
-    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments reviewComments,
-    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf self,
-    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses statuses,
+  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks
+      Function({
+    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments
+        comments,
+    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksCommits
+        commits,
+    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksHtml
+        html,
+    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksIssue
+        issue,
+    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComment
+        reviewComment,
+    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments
+        reviewComments,
+    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf
+        self,
+    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses
+        statuses,
   }) get copyWith => _copyWith;
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks _copyWith({
+  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks
+      _copyWith({
     Object? comments = sdkOmittedValue,
     Object? commits = sdkOmittedValue,
     Object? html = sdkOmittedValue,
@@ -123,115 +154,152 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks im
     Object? reviewComments = sdkOmittedValue,
     Object? self = sdkOmittedValue,
     Object? statuses = sdkOmittedValue,
-  }) => WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks(
-    comments: identical(
-      comments,
-      sdkOmittedValue,
-    ) ? this.comments : comments as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments,
-    commits: identical(
-      commits,
-      sdkOmittedValue,
-    ) ? this.commits : commits as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksCommits,
-    html: identical(
-      html,
-      sdkOmittedValue,
-    ) ? this.html : html as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksHtml,
-    issue: identical(
-      issue,
-      sdkOmittedValue,
-    ) ? this.issue : issue as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksIssue,
-    reviewComment: identical(
-      reviewComment,
-      sdkOmittedValue,
-    )
-      ? this.reviewComment
-      : reviewComment as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComment,
-    reviewComments: identical(
-      reviewComments,
-      sdkOmittedValue,
-    )
-      ? this.reviewComments
-      : reviewComments as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments,
-    self: identical(
-      self,
-      sdkOmittedValue,
-    ) ? this.self : self as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf,
-    statuses: identical(
-      statuses,
-      sdkOmittedValue,
-    ) ? this.statuses : statuses as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses,
-  );
+  }) =>
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks(
+            comments: identical(
+              comments,
+              sdkOmittedValue,
+            )
+                ? this.comments
+                : comments
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments,
+            commits: identical(
+              commits,
+              sdkOmittedValue,
+            )
+                ? this.commits
+                : commits
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksCommits,
+            html: identical(
+              html,
+              sdkOmittedValue,
+            )
+                ? this.html
+                : html
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksHtml,
+            issue: identical(
+              issue,
+              sdkOmittedValue,
+            )
+                ? this.issue
+                : issue
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksIssue,
+            reviewComment: identical(
+              reviewComment,
+              sdkOmittedValue,
+            )
+                ? this.reviewComment
+                : reviewComment
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComment,
+            reviewComments: identical(
+              reviewComments,
+              sdkOmittedValue,
+            )
+                ? this.reviewComments
+                : reviewComments
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments,
+            self: identical(
+              self,
+              sdkOmittedValue,
+            )
+                ? this.self
+                : self
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf,
+            statuses: identical(
+              statuses,
+              sdkOmittedValue,
+            )
+                ? this.statuses
+                : statuses
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses,
+          );
 
-  factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks(
-    comments: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments>(
-      json['comments'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments.fromJson(
-        json['comments'] as Map<String, dynamic>
-      ) : null,
-      'comments',
-    ),
-    commits: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksCommits>(
-      json['commits'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksCommits.fromJson(json['commits'] as Map<String, dynamic>)
-        : null,
-      'commits',
-    ),
-    html: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksHtml>(
-      json['html'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksHtml.fromJson(json['html'] as Map<String, dynamic>)
-        : null,
-      'html',
-    ),
-    issue: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksIssue>(
-      json['issue'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksIssue.fromJson(json['issue'] as Map<String, dynamic>)
-        : null,
-      'issue',
-    ),
-    reviewComment: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComment>(
-      json['review_comment'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComment.fromJson(
-        json['review_comment'] as Map<String, dynamic>
-      ) : null,
-      'review_comment',
-    ),
-    reviewComments: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments>(
-      json['review_comments'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments.fromJson(
-        json['review_comments'] as Map<String, dynamic>
-      ) : null,
-      'review_comments',
-    ),
-    self: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf>(
-      json['self'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf.fromJson(json['self'] as Map<String, dynamic>)
-        : null,
-      'self',
-    ),
-    statuses: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses>(
-      json['statuses'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses.fromJson(
-        json['statuses'] as Map<String, dynamic>
-      ) : null,
-      'statuses',
-    ),
-  ), json);
+  factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks(
+            comments: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments>(
+              json['comments'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments
+                      .fromJson(json['comments'] as Map<String, dynamic>)
+                  : null,
+              'comments',
+            ),
+            commits: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksCommits>(
+              json['commits'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksCommits
+                      .fromJson(json['commits'] as Map<String, dynamic>)
+                  : null,
+              'commits',
+            ),
+            html: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksHtml>(
+              json['html'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksHtml
+                      .fromJson(json['html'] as Map<String, dynamic>)
+                  : null,
+              'html',
+            ),
+            issue: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksIssue>(
+              json['issue'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksIssue
+                      .fromJson(json['issue'] as Map<String, dynamic>)
+                  : null,
+              'issue',
+            ),
+            reviewComment: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComment>(
+              json['review_comment'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComment
+                      .fromJson(json['review_comment'] as Map<String, dynamic>)
+                  : null,
+              'review_comment',
+            ),
+            reviewComments: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments>(
+              json['review_comments'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments
+                      .fromJson(json['review_comments'] as Map<String, dynamic>)
+                  : null,
+              'review_comments',
+            ),
+            self: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf>(
+              json['self'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf
+                      .fromJson(json['self'] as Map<String, dynamic>)
+                  : null,
+              'self',
+            ),
+            statuses: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses>(
+              json['statuses'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses
+                      .fromJson(json['statuses'] as Map<String, dynamic>)
+                  : null,
+              'statuses',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'comments': comments.toJson(),
-    'commits': commits.toJson(),
-    'html': html.toJson(),
-    'issue': issue.toJson(),
-    'review_comment': reviewComment.toJson(),
-    'review_comments': reviewComments.toJson(),
-    'self': self.toJson(),
-    'statuses': statuses.toJson(),
-  };
+        'comments': comments.toJson(),
+        'commits': commits.toJson(),
+        'html': html.toJson(),
+        'issue': issue.toJson(),
+        'review_comment': reviewComment.toJson(),
+        'review_comments': reviewComments.toJson(),
+        'self': self.toJson(),
+        'statuses': statuses.toJson(),
+      };
 }
 
-class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee implements SdkJsonModel {
+class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee
+    implements SdkJsonModel {
   final String? avatarUrl;
   final bool? deleted;
   final String? email;
@@ -251,7 +319,8 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee
   final bool? siteAdmin;
   final String? starredUrl;
   final String? subscriptionsUrl;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssigneeType? type;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssigneeType?
+      type;
   final String? url;
   final String? userViewType;
 
@@ -280,7 +349,8 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee
     this.userViewType,
   });
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee Function({
+  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee
+      Function({
     String? avatarUrl,
     bool? deleted,
     String? email,
@@ -300,12 +370,14 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee
     bool? siteAdmin,
     String? starredUrl,
     String? subscriptionsUrl,
-    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssigneeType? type,
+    WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssigneeType?
+        type,
     String? url,
     String? userViewType,
   }) get copyWith => _copyWith;
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee _copyWith({
+  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee
+      _copyWith({
     Object? avatarUrl = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
     Object? email = sdkOmittedValue,
@@ -328,94 +400,139 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssigneeType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee(
+            avatarUrl: identical(avatarUrl, sdkOmittedValue)
+                ? this.avatarUrl
+                : avatarUrl as String?,
+            deleted: identical(deleted, sdkOmittedValue)
+                ? this.deleted
+                : deleted as bool?,
+            email: identical(email, sdkOmittedValue)
+                ? this.email
+                : email as String?,
+            eventsUrl: identical(eventsUrl, sdkOmittedValue)
+                ? this.eventsUrl
+                : eventsUrl as String?,
+            followersUrl: identical(followersUrl, sdkOmittedValue)
+                ? this.followersUrl
+                : followersUrl as String?,
+            followingUrl: identical(followingUrl, sdkOmittedValue)
+                ? this.followingUrl
+                : followingUrl as String?,
+            gistsUrl: identical(gistsUrl, sdkOmittedValue)
+                ? this.gistsUrl
+                : gistsUrl as String?,
+            gravatarId: identical(gravatarId, sdkOmittedValue)
+                ? this.gravatarId
+                : gravatarId as String?,
+            htmlUrl: identical(htmlUrl, sdkOmittedValue)
+                ? this.htmlUrl
+                : htmlUrl as String?,
+            id: identical(id, sdkOmittedValue) ? this.id : id as int,
+            login: identical(login, sdkOmittedValue)
+                ? this.login
+                : login as String,
+            name:
+                identical(name, sdkOmittedValue) ? this.name : name as String?,
+            nodeId: identical(nodeId, sdkOmittedValue)
+                ? this.nodeId
+                : nodeId as String?,
+            organizationsUrl: identical(
+              organizationsUrl,
+              sdkOmittedValue,
+            )
+                ? this.organizationsUrl
+                : organizationsUrl as String?,
+            receivedEventsUrl: identical(
+              receivedEventsUrl,
+              sdkOmittedValue,
+            )
+                ? this.receivedEventsUrl
+                : receivedEventsUrl as String?,
+            reposUrl: identical(reposUrl, sdkOmittedValue)
+                ? this.reposUrl
+                : reposUrl as String?,
+            siteAdmin: identical(siteAdmin, sdkOmittedValue)
+                ? this.siteAdmin
+                : siteAdmin as bool?,
+            starredUrl: identical(starredUrl, sdkOmittedValue)
+                ? this.starredUrl
+                : starredUrl as String?,
+            subscriptionsUrl: identical(
+              subscriptionsUrl,
+              sdkOmittedValue,
+            )
+                ? this.subscriptionsUrl
+                : subscriptionsUrl as String?,
+            type: identical(
+              type,
+              sdkOmittedValue,
+            )
+                ? this.type
+                : type
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssigneeType?,
+            url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+            userViewType: identical(userViewType, sdkOmittedValue)
+                ? this.userViewType
+                : userViewType as String?,
+          );
 
-  factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null
-      ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssigneeType.fromJson(json['type'] as String)
-      : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssigneeType
+                    .fromJson(json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }

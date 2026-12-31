@@ -7,7 +7,6 @@ part of 'inline.dart';
 /// The phase of the lifecycle that the check is currently in. Statuses of waiting, requested, and pending are reserved
 /// for GitHub Actions check runs.
 final class CheckRunStatus {
-
   final String value;
 
   const CheckRunStatus._(this.value);
@@ -23,54 +22,62 @@ final class CheckRunStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CheckRunStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CheckRunStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `conclusion` wire field.
 final class CheckRunWithSimpleCheckSuiteConclusion {
-
   final String value;
 
   const CheckRunWithSimpleCheckSuiteConclusion._(this.value);
 
   factory CheckRunWithSimpleCheckSuiteConclusion.fromJson(String value) =>
-    CheckRunWithSimpleCheckSuiteConclusion._(value);
+      CheckRunWithSimpleCheckSuiteConclusion._(value);
 
   static const waiting = CheckRunWithSimpleCheckSuiteConclusion._('waiting');
   static const pending = CheckRunWithSimpleCheckSuiteConclusion._('pending');
-  static const startupFailure = CheckRunWithSimpleCheckSuiteConclusion._('startup_failure');
+  static const startupFailure =
+      CheckRunWithSimpleCheckSuiteConclusion._('startup_failure');
   static const stale = CheckRunWithSimpleCheckSuiteConclusion._('stale');
   static const success = CheckRunWithSimpleCheckSuiteConclusion._('success');
   static const failure = CheckRunWithSimpleCheckSuiteConclusion._('failure');
   static const neutral = CheckRunWithSimpleCheckSuiteConclusion._('neutral');
-  static const cancelled = CheckRunWithSimpleCheckSuiteConclusion._('cancelled');
+  static const cancelled =
+      CheckRunWithSimpleCheckSuiteConclusion._('cancelled');
   static const skipped = CheckRunWithSimpleCheckSuiteConclusion._('skipped');
   static const timedOut = CheckRunWithSimpleCheckSuiteConclusion._('timed_out');
-  static const actionRequired = CheckRunWithSimpleCheckSuiteConclusion._('action_required');
+  static const actionRequired =
+      CheckRunWithSimpleCheckSuiteConclusion._('action_required');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CheckRunWithSimpleCheckSuiteConclusion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CheckRunWithSimpleCheckSuiteConclusion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The phase of the lifecycle that the check is currently in.
 final class CheckRunWithSimpleCheckSuiteStatus {
-
   final String value;
 
   const CheckRunWithSimpleCheckSuiteStatus._(this.value);
 
-  factory CheckRunWithSimpleCheckSuiteStatus.fromJson(String value) => CheckRunWithSimpleCheckSuiteStatus._(value);
+  factory CheckRunWithSimpleCheckSuiteStatus.fromJson(String value) =>
+      CheckRunWithSimpleCheckSuiteStatus._(value);
 
   static const queued = CheckRunWithSimpleCheckSuiteStatus._('queued');
   static const inProgress = CheckRunWithSimpleCheckSuiteStatus._('in_progress');
@@ -79,22 +86,25 @@ final class CheckRunWithSimpleCheckSuiteStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CheckRunWithSimpleCheckSuiteStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CheckRunWithSimpleCheckSuiteStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `conclusion` wire field.
 final class CheckSuiteConclusion {
-
   final String value;
 
   const CheckSuiteConclusion._(this.value);
 
-  factory CheckSuiteConclusion.fromJson(String value) => CheckSuiteConclusion._(value);
+  factory CheckSuiteConclusion.fromJson(String value) =>
+      CheckSuiteConclusion._(value);
 
   static const success = CheckSuiteConclusion._('success');
   static const failure = CheckSuiteConclusion._('failure');
@@ -108,18 +118,20 @@ final class CheckSuiteConclusion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CheckSuiteConclusion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CheckSuiteConclusion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The phase of the lifecycle that the check suite is currently in. Statuses of waiting, requested, and pending are
 /// reserved for GitHub Actions check suites.
 final class CheckSuiteStatus {
-
   final String value;
 
   const CheckSuiteStatus._(this.value);
@@ -135,26 +147,30 @@ final class CheckSuiteStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CheckSuiteStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CheckSuiteStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of the check.
 /// **Note:** Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot change a
 /// check run conclusion to `stale`, only GitHub can set this.
 final class ChecksUpdateBodyCompletedConclusion {
-
   final String value;
 
   const ChecksUpdateBodyCompletedConclusion._(this.value);
 
-  factory ChecksUpdateBodyCompletedConclusion.fromJson(String value) => ChecksUpdateBodyCompletedConclusion._(value);
+  factory ChecksUpdateBodyCompletedConclusion.fromJson(String value) =>
+      ChecksUpdateBodyCompletedConclusion._(value);
 
-  static const actionRequired = ChecksUpdateBodyCompletedConclusion._('action_required');
+  static const actionRequired =
+      ChecksUpdateBodyCompletedConclusion._('action_required');
   static const cancelled = ChecksUpdateBodyCompletedConclusion._('cancelled');
   static const failure = ChecksUpdateBodyCompletedConclusion._('failure');
   static const neutral = ChecksUpdateBodyCompletedConclusion._('neutral');
@@ -165,136 +181,173 @@ final class ChecksUpdateBodyCompletedConclusion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChecksUpdateBodyCompletedConclusion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChecksUpdateBodyCompletedConclusion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of the annotation.
 final class ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel {
-
   final String value;
 
-  const ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel._(this.value);
+  const ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel._(
+      this.value);
 
-  factory ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel.fromJson(String value) =>
-    ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel._(value);
+  factory ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel.fromJson(
+          String value) =>
+      ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel._(value);
 
-  static const notice = ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel._('notice');
-  static const warning = ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel._('warning');
-  static const failure = ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel._('failure');
+  static const notice =
+      ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel._('notice');
+  static const warning =
+      ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel._(
+          'warning');
+  static const failure =
+      ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel._(
+          'failure');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel && other.value == value;
+      other is ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ChecksUpdateBodyCompletedStatus {
-
   final String value;
 
   const ChecksUpdateBodyCompletedStatus._(this.value);
 
-  factory ChecksUpdateBodyCompletedStatus.fromJson(String value) => ChecksUpdateBodyCompletedStatus._(value);
+  factory ChecksUpdateBodyCompletedStatus.fromJson(String value) =>
+      ChecksUpdateBodyCompletedStatus._(value);
 
   static const completed = ChecksUpdateBodyCompletedStatus._('completed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChecksUpdateBodyCompletedStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChecksUpdateBodyCompletedStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of the check.
 /// **Note:** Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot change a
 /// check run conclusion to `stale`, only GitHub can set this.
 final class ChecksUpdateBodyWithStatusQueuedConclusion {
-
   final String value;
 
   const ChecksUpdateBodyWithStatusQueuedConclusion._(this.value);
 
   factory ChecksUpdateBodyWithStatusQueuedConclusion.fromJson(String value) =>
-    ChecksUpdateBodyWithStatusQueuedConclusion._(value);
+      ChecksUpdateBodyWithStatusQueuedConclusion._(value);
 
-  static const actionRequired = ChecksUpdateBodyWithStatusQueuedConclusion._('action_required');
-  static const cancelled = ChecksUpdateBodyWithStatusQueuedConclusion._('cancelled');
-  static const failure = ChecksUpdateBodyWithStatusQueuedConclusion._('failure');
-  static const neutral = ChecksUpdateBodyWithStatusQueuedConclusion._('neutral');
-  static const success = ChecksUpdateBodyWithStatusQueuedConclusion._('success');
-  static const skipped = ChecksUpdateBodyWithStatusQueuedConclusion._('skipped');
+  static const actionRequired =
+      ChecksUpdateBodyWithStatusQueuedConclusion._('action_required');
+  static const cancelled =
+      ChecksUpdateBodyWithStatusQueuedConclusion._('cancelled');
+  static const failure =
+      ChecksUpdateBodyWithStatusQueuedConclusion._('failure');
+  static const neutral =
+      ChecksUpdateBodyWithStatusQueuedConclusion._('neutral');
+  static const success =
+      ChecksUpdateBodyWithStatusQueuedConclusion._('success');
+  static const skipped =
+      ChecksUpdateBodyWithStatusQueuedConclusion._('skipped');
   static const stale = ChecksUpdateBodyWithStatusQueuedConclusion._('stale');
-  static const timedOut = ChecksUpdateBodyWithStatusQueuedConclusion._('timed_out');
+  static const timedOut =
+      ChecksUpdateBodyWithStatusQueuedConclusion._('timed_out');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ChecksUpdateBodyWithStatusQueuedConclusion && other.value == value;
+  bool operator ==(Object other) =>
+      other is ChecksUpdateBodyWithStatusQueuedConclusion &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of the annotation.
 final class ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel {
-
   final String value;
 
-  const ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel._(this.value);
+  const ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel._(
+      this.value);
 
-  factory ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel.fromJson(String value) =>
-    ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel._(value);
+  factory ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel.fromJson(
+          String value) =>
+      ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel._(
+          value);
 
-  static const notice = ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel._('notice');
-  static const warning = ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel._('warning');
-  static const failure = ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel._('failure');
+  static const notice =
+      ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel._(
+          'notice');
+  static const warning =
+      ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel._(
+          'warning');
+  static const failure =
+      ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel._(
+          'failure');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel && other.value == value;
+      other
+          is ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ChecksUpdateBodyWithStatusQueuedStatus {
-
   final String value;
 
   const ChecksUpdateBodyWithStatusQueuedStatus._(this.value);
 
   factory ChecksUpdateBodyWithStatusQueuedStatus.fromJson(String value) =>
-    ChecksUpdateBodyWithStatusQueuedStatus._(value);
+      ChecksUpdateBodyWithStatusQueuedStatus._(value);
 
   static const queued = ChecksUpdateBodyWithStatusQueuedStatus._('queued');
-  static const inProgress = ChecksUpdateBodyWithStatusQueuedStatus._('in_progress');
+  static const inProgress =
+      ChecksUpdateBodyWithStatusQueuedStatus._('in_progress');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChecksUpdateBodyWithStatusQueuedStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChecksUpdateBodyWithStatusQueuedStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

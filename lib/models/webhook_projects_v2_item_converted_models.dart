@@ -8,32 +8,38 @@ part of 'webhook_projects_v2_item_converted.dart';
 class WebhookProjectsV2ItemConvertedChangesContentType implements SdkJsonModel {
   /// Optional `string` value serialized in the `from` wire field.
   final String? from;
+
   /// Optional `string` value serialized in the `to` wire field.
   final String? to;
 
   const WebhookProjectsV2ItemConvertedChangesContentType({this.from, this.to});
 
-  WebhookProjectsV2ItemConvertedChangesContentType Function({String? from, String? to}) get copyWith => _copyWith;
+  WebhookProjectsV2ItemConvertedChangesContentType Function(
+      {String? from, String? to}) get copyWith => _copyWith;
 
   WebhookProjectsV2ItemConvertedChangesContentType _copyWith({
     Object? from = sdkOmittedValue,
     Object? to = sdkOmittedValue,
-  }) => WebhookProjectsV2ItemConvertedChangesContentType(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-    to: identical(to, sdkOmittedValue) ? this.to : to as String?,
-  );
+  }) =>
+      WebhookProjectsV2ItemConvertedChangesContentType(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+        to: identical(to, sdkOmittedValue) ? this.to : to as String?,
+      );
 
-  factory WebhookProjectsV2ItemConvertedChangesContentType.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectsV2ItemConvertedChangesContentType(
-    from: json['from'] as String?,
-    to: json['to'] as String?,
-  ), json);
+  factory WebhookProjectsV2ItemConvertedChangesContentType.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProjectsV2ItemConvertedChangesContentType(
+            from: json['from'] as String?,
+            to: json['to'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-    if (to case final value?) 'to': value,
-  };
+        if (from case final value?) 'from': value,
+        if (to case final value?) 'to': value,
+      };
 }
 
 /// Required object value serialized in the `changes` wire field.
@@ -43,48 +49,59 @@ class WebhookProjectsV2ItemConvertedChanges implements SdkJsonModel {
 
   const WebhookProjectsV2ItemConvertedChanges({this.contentType});
 
-  WebhookProjectsV2ItemConvertedChanges Function({
-    WebhookProjectsV2ItemConvertedChangesContentType? contentType
-  }) get copyWith => _copyWith;
+  WebhookProjectsV2ItemConvertedChanges Function(
+          {WebhookProjectsV2ItemConvertedChangesContentType? contentType})
+      get copyWith => _copyWith;
 
   WebhookProjectsV2ItemConvertedChanges _copyWith(
-    {Object? contentType = sdkOmittedValue}
-  ) => WebhookProjectsV2ItemConvertedChanges(
-    contentType: identical(
-      contentType,
-      sdkOmittedValue,
-    ) ? this.contentType : contentType as WebhookProjectsV2ItemConvertedChangesContentType?,
-  );
+          {Object? contentType = sdkOmittedValue}) =>
+      WebhookProjectsV2ItemConvertedChanges(
+        contentType: identical(
+          contentType,
+          sdkOmittedValue,
+        )
+            ? this.contentType
+            : contentType as WebhookProjectsV2ItemConvertedChangesContentType?,
+      );
 
-  factory WebhookProjectsV2ItemConvertedChanges.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectsV2ItemConvertedChanges(
-    contentType: json['content_type'] != null ? WebhookProjectsV2ItemConvertedChangesContentType.fromJson(
-      json['content_type'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhookProjectsV2ItemConvertedChanges.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProjectsV2ItemConvertedChanges(
+            contentType: json['content_type'] != null
+                ? WebhookProjectsV2ItemConvertedChangesContentType.fromJson(
+                    json['content_type'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (contentType case final value?) 'content_type': value.toJson(),
-  };
+        if (contentType case final value?) 'content_type': value.toJson(),
+      };
 }
 
 /// Typed representation of the `WebhookProjectsV2ItemConverted` API schema.
 class WebhookProjectsV2ItemConverted implements SdkJsonModel {
   /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectsV2ItemConvertedAction action;
+
   /// Required object value serialized in the `changes` wire field.
   final WebhookProjectsV2ItemConvertedChanges changes;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks organization;
+
   /// An item belonging to a project
   final ProjectsV2Item projectsV2Item;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -113,58 +130,82 @@ class WebhookProjectsV2ItemConverted implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? projectsV2Item = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookProjectsV2ItemConverted(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookProjectsV2ItemConvertedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookProjectsV2ItemConvertedChanges,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks,
-    projectsV2Item: identical(projectsV2Item, sdkOmittedValue) ? this.projectsV2Item : projectsV2Item as ProjectsV2Item,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookProjectsV2ItemConverted(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookProjectsV2ItemConvertedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookProjectsV2ItemConvertedChanges,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks,
+        projectsV2Item: identical(projectsV2Item, sdkOmittedValue)
+            ? this.projectsV2Item
+            : projectsV2Item as ProjectsV2Item,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
   factory WebhookProjectsV2ItemConverted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectsV2ItemConverted(
-    action: sdkRequired<WebhookProjectsV2ItemConvertedAction>(
-      json['action'] != null ? WebhookProjectsV2ItemConvertedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: sdkRequired<WebhookProjectsV2ItemConvertedChanges>(
-      json['changes'] != null
-        ? WebhookProjectsV2ItemConvertedChanges.fromJson(json['changes'] as Map<String, dynamic>)
-        : null,
-      'changes',
-    ),
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: sdkRequired<OrganizationSimpleWebhooks>(
-      json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-        json['organization'] as Map<String, dynamic>
-      ) : null,
-      'organization',
-    ),
-    projectsV2Item: sdkRequired<ProjectsV2Item>(
-      json['projects_v2_item'] != null ? ProjectsV2Item.fromJson(
-        json['projects_v2_item'] as Map<String, dynamic>
-      ) : null,
-      'projects_v2_item',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          WebhookProjectsV2ItemConverted(
+            action: sdkRequired<WebhookProjectsV2ItemConvertedAction>(
+              json['action'] != null
+                  ? WebhookProjectsV2ItemConvertedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: sdkRequired<WebhookProjectsV2ItemConvertedChanges>(
+              json['changes'] != null
+                  ? WebhookProjectsV2ItemConvertedChanges.fromJson(
+                      json['changes'] as Map<String, dynamic>)
+                  : null,
+              'changes',
+            ),
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: sdkRequired<OrganizationSimpleWebhooks>(
+              json['organization'] != null
+                  ? OrganizationSimpleWebhooks.fromJson(
+                      json['organization'] as Map<String, dynamic>)
+                  : null,
+              'organization',
+            ),
+            projectsV2Item: sdkRequired<ProjectsV2Item>(
+              json['projects_v2_item'] != null
+                  ? ProjectsV2Item.fromJson(
+                      json['projects_v2_item'] as Map<String, dynamic>)
+                  : null,
+              'projects_v2_item',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'changes': changes.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'organization': organization.toJson(),
-    'projects_v2_item': projectsV2Item.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        'changes': changes.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'organization': organization.toJson(),
+        'projects_v2_item': projectsV2Item.toJson(),
+        'sender': sender.toJson(),
+      };
 }

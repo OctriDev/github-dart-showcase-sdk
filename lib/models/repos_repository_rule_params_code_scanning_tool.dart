@@ -10,10 +10,13 @@ class RepositoryRuleParamsCodeScanningTool implements SdkJsonModel {
   /// on alert severity levels, see "[About code scanning
   /// alerts](https://docs.github.com/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts#about-alert-severity-and-security-severity-levels)."
   final RepositoryRuleParamsCodeScanningToolAlertsThreshold alertsThreshold;
+
   /// The severity level at which code scanning results that raise security alerts block a reference update. For more
   /// information on security severity levels, see "[About code scanning
   /// alerts](https://docs.github.com/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts#about-alert-severity-and-security-severity-levels)."
-  final RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold securityAlertsThreshold;
+  final RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold
+      securityAlertsThreshold;
+
   /// The name of a code scanning tool
   final String tool;
 
@@ -25,7 +28,8 @@ class RepositoryRuleParamsCodeScanningTool implements SdkJsonModel {
 
   RepositoryRuleParamsCodeScanningTool Function({
     RepositoryRuleParamsCodeScanningToolAlertsThreshold alertsThreshold,
-    RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold securityAlertsThreshold,
+    RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold
+        securityAlertsThreshold,
     String tool,
   }) get copyWith => _copyWith;
 
@@ -33,41 +37,53 @@ class RepositoryRuleParamsCodeScanningTool implements SdkJsonModel {
     Object? alertsThreshold = sdkOmittedValue,
     Object? securityAlertsThreshold = sdkOmittedValue,
     Object? tool = sdkOmittedValue,
-  }) => RepositoryRuleParamsCodeScanningTool(
-    alertsThreshold: identical(
-      alertsThreshold,
-      sdkOmittedValue,
-    ) ? this.alertsThreshold : alertsThreshold as RepositoryRuleParamsCodeScanningToolAlertsThreshold,
-    securityAlertsThreshold: identical(
-      securityAlertsThreshold,
-      sdkOmittedValue,
-    )
-      ? this.securityAlertsThreshold
-      : securityAlertsThreshold as RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold,
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String,
-  );
+  }) =>
+      RepositoryRuleParamsCodeScanningTool(
+        alertsThreshold: identical(
+          alertsThreshold,
+          sdkOmittedValue,
+        )
+            ? this.alertsThreshold
+            : alertsThreshold
+                as RepositoryRuleParamsCodeScanningToolAlertsThreshold,
+        securityAlertsThreshold: identical(
+          securityAlertsThreshold,
+          sdkOmittedValue,
+        )
+            ? this.securityAlertsThreshold
+            : securityAlertsThreshold
+                as RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold,
+        tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String,
+      );
 
-  factory RepositoryRuleParamsCodeScanningTool.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleParamsCodeScanningTool(
-    alertsThreshold: sdkRequired<RepositoryRuleParamsCodeScanningToolAlertsThreshold>(
-      json['alerts_threshold'] != null
-        ? RepositoryRuleParamsCodeScanningToolAlertsThreshold.fromJson(json['alerts_threshold'] as String)
-        : null,
-      'alerts_threshold',
-    ),
-    securityAlertsThreshold: sdkRequired<RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold>(
-      json['security_alerts_threshold'] != null ? RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold.fromJson(
-        json['security_alerts_threshold'] as String
-      ) : null,
-      'security_alerts_threshold',
-    ),
-    tool: sdkRequired<String>(json['tool'] as String?, 'tool'),
-  ), json);
+  factory RepositoryRuleParamsCodeScanningTool.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleParamsCodeScanningTool(
+            alertsThreshold: sdkRequired<
+                RepositoryRuleParamsCodeScanningToolAlertsThreshold>(
+              json['alerts_threshold'] != null
+                  ? RepositoryRuleParamsCodeScanningToolAlertsThreshold
+                      .fromJson(json['alerts_threshold'] as String)
+                  : null,
+              'alerts_threshold',
+            ),
+            securityAlertsThreshold: sdkRequired<
+                RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold>(
+              json['security_alerts_threshold'] != null
+                  ? RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold
+                      .fromJson(json['security_alerts_threshold'] as String)
+                  : null,
+              'security_alerts_threshold',
+            ),
+            tool: sdkRequired<String>(json['tool'] as String?, 'tool'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'alerts_threshold': alertsThreshold.toJson(),
-    'security_alerts_threshold': securityAlertsThreshold.toJson(),
-    'tool': tool,
-  };
+        'alerts_threshold': alertsThreshold.toJson(),
+        'security_alerts_threshold': securityAlertsThreshold.toJson(),
+        'tool': tool,
+      };
 }

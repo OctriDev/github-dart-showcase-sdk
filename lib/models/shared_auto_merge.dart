@@ -8,10 +8,13 @@ part of 'shared.dart';
 class AutoMerge implements SdkJsonModel {
   /// A GitHub user.
   final SimpleUser enabledBy;
+
   /// The merge method to use.
   final AutoMergeMergeMethod mergeMethod;
+
   /// Title for the merge commit message.
   final String commitTitle;
+
   /// Commit message for the merge commit.
   final String commitMessage;
 
@@ -34,31 +37,48 @@ class AutoMerge implements SdkJsonModel {
     Object? mergeMethod = sdkOmittedValue,
     Object? commitTitle = sdkOmittedValue,
     Object? commitMessage = sdkOmittedValue,
-  }) => AutoMerge(
-    enabledBy: identical(enabledBy, sdkOmittedValue) ? this.enabledBy : enabledBy as SimpleUser,
-    mergeMethod: identical(mergeMethod, sdkOmittedValue) ? this.mergeMethod : mergeMethod as AutoMergeMergeMethod,
-    commitTitle: identical(commitTitle, sdkOmittedValue) ? this.commitTitle : commitTitle as String,
-    commitMessage: identical(commitMessage, sdkOmittedValue) ? this.commitMessage : commitMessage as String,
-  );
+  }) =>
+      AutoMerge(
+        enabledBy: identical(enabledBy, sdkOmittedValue)
+            ? this.enabledBy
+            : enabledBy as SimpleUser,
+        mergeMethod: identical(mergeMethod, sdkOmittedValue)
+            ? this.mergeMethod
+            : mergeMethod as AutoMergeMergeMethod,
+        commitTitle: identical(commitTitle, sdkOmittedValue)
+            ? this.commitTitle
+            : commitTitle as String,
+        commitMessage: identical(commitMessage, sdkOmittedValue)
+            ? this.commitMessage
+            : commitMessage as String,
+      );
 
-  factory AutoMerge.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AutoMerge(
-    enabledBy: sdkRequired<SimpleUser>(
-      json['enabled_by'] != null ? SimpleUser.fromJson(json['enabled_by'] as Map<String, dynamic>) : null,
-      'enabled_by',
-    ),
-    mergeMethod: sdkRequired<AutoMergeMergeMethod>(
-      json['merge_method'] != null ? AutoMergeMergeMethod.fromJson(json['merge_method'] as String) : null,
-      'merge_method',
-    ),
-    commitTitle: sdkRequired<String>(json['commit_title'] as String?, 'commit_title'),
-    commitMessage: sdkRequired<String>(json['commit_message'] as String?, 'commit_message'),
-  ), json);
+  factory AutoMerge.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AutoMerge(
+        enabledBy: sdkRequired<SimpleUser>(
+          json['enabled_by'] != null
+              ? SimpleUser.fromJson(json['enabled_by'] as Map<String, dynamic>)
+              : null,
+          'enabled_by',
+        ),
+        mergeMethod: sdkRequired<AutoMergeMergeMethod>(
+          json['merge_method'] != null
+              ? AutoMergeMergeMethod.fromJson(json['merge_method'] as String)
+              : null,
+          'merge_method',
+        ),
+        commitTitle: sdkRequired<String>(
+            json['commit_title'] as String?, 'commit_title'),
+        commitMessage: sdkRequired<String>(
+            json['commit_message'] as String?, 'commit_message'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled_by': enabledBy.toJson(),
-    'merge_method': mergeMethod.toJson(),
-    'commit_title': commitTitle,
-    'commit_message': commitMessage,
-  };
+        'enabled_by': enabledBy.toJson(),
+        'merge_method': mergeMethod.toJson(),
+        'commit_title': commitTitle,
+        'commit_message': commitMessage,
+      };
 }

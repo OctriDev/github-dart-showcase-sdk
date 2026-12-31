@@ -8,12 +8,16 @@ part of 'orgs_organization.dart';
 class OrganizationFullPlan implements SdkJsonModel {
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `integer` value serialized in the `space` wire field.
   final int space;
+
   /// Required `integer` value serialized in the `private_repos` wire field.
   final int privateRepos;
+
   /// Optional `integer` value serialized in the `filled_seats` wire field.
   final int? filledSeats;
+
   /// Optional `integer` value serialized in the `seats` wire field.
   final int? seats;
 
@@ -39,28 +43,37 @@ class OrganizationFullPlan implements SdkJsonModel {
     Object? privateRepos = sdkOmittedValue,
     Object? filledSeats = sdkOmittedValue,
     Object? seats = sdkOmittedValue,
-  }) => OrganizationFullPlan(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    space: identical(space, sdkOmittedValue) ? this.space : space as int,
-    privateRepos: identical(privateRepos, sdkOmittedValue) ? this.privateRepos : privateRepos as int,
-    filledSeats: identical(filledSeats, sdkOmittedValue) ? this.filledSeats : filledSeats as int?,
-    seats: identical(seats, sdkOmittedValue) ? this.seats : seats as int?,
-  );
+  }) =>
+      OrganizationFullPlan(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        space: identical(space, sdkOmittedValue) ? this.space : space as int,
+        privateRepos: identical(privateRepos, sdkOmittedValue)
+            ? this.privateRepos
+            : privateRepos as int,
+        filledSeats: identical(filledSeats, sdkOmittedValue)
+            ? this.filledSeats
+            : filledSeats as int?,
+        seats: identical(seats, sdkOmittedValue) ? this.seats : seats as int?,
+      );
 
-  factory OrganizationFullPlan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrganizationFullPlan(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    space: sdkRequired<int>((json['space'] as num?)?.toInt(), 'space'),
-    privateRepos: sdkRequired<int>((json['private_repos'] as num?)?.toInt(), 'private_repos'),
-    filledSeats: (json['filled_seats'] as num?)?.toInt(),
-    seats: (json['seats'] as num?)?.toInt(),
-  ), json);
+  factory OrganizationFullPlan.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationFullPlan(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            space: sdkRequired<int>((json['space'] as num?)?.toInt(), 'space'),
+            privateRepos: sdkRequired<int>(
+                (json['private_repos'] as num?)?.toInt(), 'private_repos'),
+            filledSeats: (json['filled_seats'] as num?)?.toInt(),
+            seats: (json['seats'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'space': space,
-    'private_repos': privateRepos,
-    if (filledSeats case final value?) 'filled_seats': value,
-    if (seats case final value?) 'seats': value,
-  };
+        'name': name,
+        'space': space,
+        'private_repos': privateRepos,
+        if (filledSeats case final value?) 'filled_seats': value,
+        if (seats case final value?) 'seats': value,
+      };
 }

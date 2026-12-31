@@ -8,10 +8,12 @@ part of 'repos_repository_rule.dart';
 class RepositoryRuleCopilotCodeReviewParameters implements SdkJsonModel {
   /// Copilot automatically reviews draft pull requests before they are marked as ready for review.
   final bool? reviewDraftPullRequests;
+
   /// Copilot automatically reviews each new push to the pull request.
   final bool? reviewOnPush;
 
-  const RepositoryRuleCopilotCodeReviewParameters({this.reviewDraftPullRequests, this.reviewOnPush});
+  const RepositoryRuleCopilotCodeReviewParameters(
+      {this.reviewDraftPullRequests, this.reviewOnPush});
 
   RepositoryRuleCopilotCodeReviewParameters Function({
     bool? reviewDraftPullRequests,
@@ -21,25 +23,35 @@ class RepositoryRuleCopilotCodeReviewParameters implements SdkJsonModel {
   RepositoryRuleCopilotCodeReviewParameters _copyWith({
     Object? reviewDraftPullRequests = sdkOmittedValue,
     Object? reviewOnPush = sdkOmittedValue,
-  }) => RepositoryRuleCopilotCodeReviewParameters(
-    reviewDraftPullRequests: identical(
-      reviewDraftPullRequests,
-      sdkOmittedValue,
-    ) ? this.reviewDraftPullRequests : reviewDraftPullRequests as bool?,
-    reviewOnPush: identical(reviewOnPush, sdkOmittedValue) ? this.reviewOnPush : reviewOnPush as bool?,
-  );
+  }) =>
+      RepositoryRuleCopilotCodeReviewParameters(
+        reviewDraftPullRequests: identical(
+          reviewDraftPullRequests,
+          sdkOmittedValue,
+        )
+            ? this.reviewDraftPullRequests
+            : reviewDraftPullRequests as bool?,
+        reviewOnPush: identical(reviewOnPush, sdkOmittedValue)
+            ? this.reviewOnPush
+            : reviewOnPush as bool?,
+      );
 
-  factory RepositoryRuleCopilotCodeReviewParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleCopilotCodeReviewParameters(
-    reviewDraftPullRequests: json['review_draft_pull_requests'] as bool?,
-    reviewOnPush: json['review_on_push'] as bool?,
-  ), json);
+  factory RepositoryRuleCopilotCodeReviewParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleCopilotCodeReviewParameters(
+            reviewDraftPullRequests:
+                json['review_draft_pull_requests'] as bool?,
+            reviewOnPush: json['review_on_push'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reviewDraftPullRequests case final value?) 'review_draft_pull_requests': value,
-    if (reviewOnPush case final value?) 'review_on_push': value,
-  };
+        if (reviewDraftPullRequests case final value?)
+          'review_draft_pull_requests': value,
+        if (reviewOnPush case final value?) 'review_on_push': value,
+      };
 }
 
 /// Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and
@@ -47,6 +59,7 @@ class RepositoryRuleCopilotCodeReviewParameters implements SdkJsonModel {
 class RepositoryRuleCopilotCodeReview implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCopilotCodeReviewType type;
+
   /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCopilotCodeReviewParameters? parameters;
 
@@ -60,28 +73,39 @@ class RepositoryRuleCopilotCodeReview implements SdkJsonModel {
   RepositoryRuleCopilotCodeReview _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleCopilotCodeReview(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleCopilotCodeReviewType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleCopilotCodeReviewParameters?,
-  );
+  }) =>
+      RepositoryRuleCopilotCodeReview(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleCopilotCodeReviewType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleCopilotCodeReviewParameters?,
+      );
 
   factory RepositoryRuleCopilotCodeReview.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleCopilotCodeReview(
-    type: sdkRequired<RepositoryRuleCopilotCodeReviewType>(
-      json['type'] != null ? RepositoryRuleCopilotCodeReviewType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleCopilotCodeReviewParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          RepositoryRuleCopilotCodeReview(
+            type: sdkRequired<RepositoryRuleCopilotCodeReviewType>(
+              json['type'] != null
+                  ? RepositoryRuleCopilotCodeReviewType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleCopilotCodeReviewParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

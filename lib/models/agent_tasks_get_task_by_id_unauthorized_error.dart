@@ -8,10 +8,12 @@ part of 'agent_tasks.dart';
 class AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem implements SdkJsonModel {
   /// Machine-readable error code
   final AgentTasksGetTaskByIdUnauthorizedErrorErrorsItemCode code;
+
   /// Human-readable message (populated when code is "custom")
   final String? message;
 
-  const AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem({required this.code, this.message});
+  const AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem(
+      {required this.code, this.message});
 
   AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem Function({
     AgentTasksGetTaskByIdUnauthorizedErrorErrorsItemCode code,
@@ -21,27 +23,37 @@ class AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem implements SdkJsonModel {
   AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem(
-    code: identical(code, sdkOmittedValue) ? this.code : code as AgentTasksGetTaskByIdUnauthorizedErrorErrorsItemCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem(
+        code: identical(code, sdkOmittedValue)
+            ? this.code
+            : code as AgentTasksGetTaskByIdUnauthorizedErrorErrorsItemCode,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem(
-    code: sdkRequired<AgentTasksGetTaskByIdUnauthorizedErrorErrorsItemCode>(
-      json['code'] != null
-        ? AgentTasksGetTaskByIdUnauthorizedErrorErrorsItemCode.fromJson(json['code'] as String)
-        : null,
-      'code',
-    ),
-    message: json['message'] as String?,
-  ), json);
+  factory AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem(
+            code: sdkRequired<
+                AgentTasksGetTaskByIdUnauthorizedErrorErrorsItemCode>(
+              json['code'] != null
+                  ? AgentTasksGetTaskByIdUnauthorizedErrorErrorsItemCode
+                      .fromJson(json['code'] as String)
+                  : null,
+              'code',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'code': code.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Structured error response following GitHub REST API conventions.
@@ -51,12 +63,15 @@ class AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem implements SdkJsonModel {
 class AgentTasksGetTaskByIdUnauthorizedError implements SdkJsonModel {
   /// Summary message (e.g. "Validation Failed", "Not Found")
   final String message;
+
   /// List of validation errors (present only for 422 responses)
   final List<AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem>? errors;
+
   /// URL to relevant API documentation
   final String documentationUrl;
 
-  const AgentTasksGetTaskByIdUnauthorizedError({required this.message, this.errors, required this.documentationUrl});
+  const AgentTasksGetTaskByIdUnauthorizedError(
+      {required this.message, this.errors, required this.documentationUrl});
 
   AgentTasksGetTaskByIdUnauthorizedError Function({
     String message,
@@ -68,28 +83,42 @@ class AgentTasksGetTaskByIdUnauthorizedError implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => AgentTasksGetTaskByIdUnauthorizedError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    errors: identical(
-      errors,
-      sdkOmittedValue,
-    ) ? this.errors : errors as List<AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem>?,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-  );
+  }) =>
+      AgentTasksGetTaskByIdUnauthorizedError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        errors: identical(
+          errors,
+          sdkOmittedValue,
+        )
+            ? this.errors
+            : errors as List<AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem>?,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+      );
 
-  factory AgentTasksGetTaskByIdUnauthorizedError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksGetTaskByIdUnauthorizedError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-  ), json);
+  factory AgentTasksGetTaskByIdUnauthorizedError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksGetTaskByIdUnauthorizedError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            errors: (json['errors'] as List?)
+                ?.map((e) =>
+                    AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-    'documentation_url': documentationUrl,
-  };
+        'message': message,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+        'documentation_url': documentationUrl,
+      };
 }

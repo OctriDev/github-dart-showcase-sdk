@@ -8,22 +8,31 @@ part of 'webhooks_deploy.dart';
 class WebhooksDeployKey implements SdkJsonModel {
   /// Optional `string` value serialized in the `added_by` wire field.
   final String? addedBy;
+
   /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `key` wire field.
   final String key;
+
   /// Optional `string` value serialized in the `last_used` wire field.
   final String? lastUsed;
+
   /// Required `boolean` value serialized in the `read_only` wire field.
   final bool readOnly;
+
   /// Required `string` value serialized in the `title` wire field.
   final String title;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `boolean` value serialized in the `verified` wire field.
   final bool verified;
+
   /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
@@ -64,45 +73,63 @@ class WebhooksDeployKey implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? verified = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => WebhooksDeployKey(
-    addedBy: identical(addedBy, sdkOmittedValue) ? this.addedBy : addedBy as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    lastUsed: identical(lastUsed, sdkOmittedValue) ? this.lastUsed : lastUsed as String?,
-    readOnly: identical(readOnly, sdkOmittedValue) ? this.readOnly : readOnly as bool,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  }) =>
+      WebhooksDeployKey(
+        addedBy: identical(addedBy, sdkOmittedValue)
+            ? this.addedBy
+            : addedBy as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        lastUsed: identical(lastUsed, sdkOmittedValue)
+            ? this.lastUsed
+            : lastUsed as String?,
+        readOnly: identical(readOnly, sdkOmittedValue)
+            ? this.readOnly
+            : readOnly as bool,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory WebhooksDeployKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksDeployKey(
-    addedBy: json['added_by'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    lastUsed: json['last_used'] as String?,
-    readOnly: sdkRequired<bool>(json['read_only'] as bool?, 'read_only'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory WebhooksDeployKey.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksDeployKey(
+            addedBy: json['added_by'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            lastUsed: json['last_used'] as String?,
+            readOnly:
+                sdkRequired<bool>(json['read_only'] as bool?, 'read_only'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (addedBy case final value?) 'added_by': value,
-    'created_at': createdAt,
-    'id': id,
-    'key': key,
-    if (lastUsed case final value?) 'last_used': value,
-    'read_only': readOnly,
-    'title': title,
-    'url': url,
-    'verified': verified,
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (addedBy case final value?) 'added_by': value,
+        'created_at': createdAt,
+        'id': id,
+        'key': key,
+        if (lastUsed case final value?) 'last_used': value,
+        'read_only': readOnly,
+        'title': title,
+        'url': url,
+        'verified': verified,
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 // WebhooksDeployPusherType = String

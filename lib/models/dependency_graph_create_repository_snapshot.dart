@@ -8,18 +8,27 @@ part of 'dependency_graph.dart';
 class Dependency implements SdkJsonModel {
   /// Package-url (PURL) of dependency. See https://github.com/package-url/purl-spec for more details.
   final String? packageUrl;
+
   /// User-defined metadata to store domain-specific information limited to 8 keys with scalar values.
   final Map<String, dynamic>? metadata;
+
   /// A notation of whether a dependency is requested directly by this manifest or is a dependency of another
   /// dependency.
   final DependencyRelationship? relationship;
+
   /// A notation of whether the dependency is required for the primary build artifact (runtime) or is only used for
   /// development. Future versions of this specification may allow for more granular scopes.
   final DependencyScope? scope;
+
   /// Array of package-url (PURLs) of direct child dependencies.
   final List<String>? dependencies;
 
-  const Dependency({this.packageUrl, this.metadata, this.relationship, this.scope, this.dependencies});
+  const Dependency(
+      {this.packageUrl,
+      this.metadata,
+      this.relationship,
+      this.scope,
+      this.dependencies});
 
   Dependency Function({
     String? packageUrl,
@@ -35,33 +44,53 @@ class Dependency implements SdkJsonModel {
     Object? relationship = sdkOmittedValue,
     Object? scope = sdkOmittedValue,
     Object? dependencies = sdkOmittedValue,
-  }) => Dependency(
-    packageUrl: identical(packageUrl, sdkOmittedValue) ? this.packageUrl : packageUrl as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    relationship: identical(
-      relationship,
-      sdkOmittedValue,
-    ) ? this.relationship : relationship as DependencyRelationship?,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as DependencyScope?,
-    dependencies: identical(dependencies, sdkOmittedValue) ? this.dependencies : dependencies as List<String>?,
-  );
+  }) =>
+      Dependency(
+        packageUrl: identical(packageUrl, sdkOmittedValue)
+            ? this.packageUrl
+            : packageUrl as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        relationship: identical(
+          relationship,
+          sdkOmittedValue,
+        )
+            ? this.relationship
+            : relationship as DependencyRelationship?,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as DependencyScope?,
+        dependencies: identical(dependencies, sdkOmittedValue)
+            ? this.dependencies
+            : dependencies as List<String>?,
+      );
 
-  factory Dependency.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Dependency(
-    packageUrl: json['package_url'] as String?,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    relationship: json['relationship'] != null ? DependencyRelationship.fromJson(json['relationship'] as String) : null,
-    scope: json['scope'] != null ? DependencyScope.fromJson(json['scope'] as String) : null,
-    dependencies: (json['dependencies'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory Dependency.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Dependency(
+        packageUrl: json['package_url'] as String?,
+        metadata: json['metadata'] == null
+            ? null
+            : json['metadata'] as Map<String, dynamic>,
+        relationship: json['relationship'] != null
+            ? DependencyRelationship.fromJson(json['relationship'] as String)
+            : null,
+        scope: json['scope'] != null
+            ? DependencyScope.fromJson(json['scope'] as String)
+            : null,
+        dependencies:
+            (json['dependencies'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (packageUrl case final value?) 'package_url': value,
-    if (metadata case final value?) 'metadata': value,
-    if (relationship case final value?) 'relationship': value.toJson(),
-    if (scope case final value?) 'scope': value.toJson(),
-    if (dependencies case final value?) 'dependencies': value,
-  };
+        if (packageUrl case final value?) 'package_url': value,
+        if (metadata case final value?) 'metadata': value,
+        if (relationship case final value?) 'relationship': value.toJson(),
+        if (scope case final value?) 'scope': value.toJson(),
+        if (dependencies case final value?) 'dependencies': value,
+      };
 }
 
 /// Optional object value serialized in the `file` wire field.
@@ -73,28 +102,36 @@ class ManifestFile implements SdkJsonModel {
 
   ManifestFile Function({String? sourceLocation}) get copyWith => _copyWith;
 
-  ManifestFile _copyWith({Object? sourceLocation = sdkOmittedValue}) => ManifestFile(
-    sourceLocation: identical(sourceLocation, sdkOmittedValue) ? this.sourceLocation : sourceLocation as String?,
-  );
+  ManifestFile _copyWith({Object? sourceLocation = sdkOmittedValue}) =>
+      ManifestFile(
+        sourceLocation: identical(sourceLocation, sdkOmittedValue)
+            ? this.sourceLocation
+            : sourceLocation as String?,
+      );
 
-  factory ManifestFile.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ManifestFile(
-    sourceLocation: json['source_location'] as String?,
-  ), json);
+  factory ManifestFile.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ManifestFile(
+        sourceLocation: json['source_location'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sourceLocation case final value?) 'source_location': value,
-  };
+        if (sourceLocation case final value?) 'source_location': value,
+      };
 }
 
 /// Typed representation of the `Manifest` API schema.
 class Manifest implements SdkJsonModel {
   /// The name of the manifest.
   final String name;
+
   /// Optional object value serialized in the `file` wire field.
   final ManifestFile? file;
+
   /// User-defined metadata to store domain-specific information limited to 8 keys with scalar values.
   final Map<String, dynamic>? metadata;
+
   /// A collection of resolved package dependencies.
   final Map<String, Dependency>? resolved;
 
@@ -112,29 +149,45 @@ class Manifest implements SdkJsonModel {
     Object? file = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
     Object? resolved = sdkOmittedValue,
-  }) => Manifest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    file: identical(file, sdkOmittedValue) ? this.file : file as ManifestFile?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    resolved: identical(resolved, sdkOmittedValue) ? this.resolved : resolved as Map<String, Dependency>?,
-  );
+  }) =>
+      Manifest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        file: identical(file, sdkOmittedValue)
+            ? this.file
+            : file as ManifestFile?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        resolved: identical(resolved, sdkOmittedValue)
+            ? this.resolved
+            : resolved as Map<String, Dependency>?,
+      );
 
-  factory Manifest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Manifest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    file: json['file'] != null ? ManifestFile.fromJson(json['file'] as Map<String, dynamic>) : null,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    resolved: json['resolved'] == null ? null : Map<String, dynamic>.from(json['resolved'] as Map).map(
-      (key, value) => MapEntry(key, Dependency.fromJson(value as Map<String, dynamic>))
-    ),
-  ), json);
+  factory Manifest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Manifest(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        file: json['file'] != null
+            ? ManifestFile.fromJson(json['file'] as Map<String, dynamic>)
+            : null,
+        metadata: json['metadata'] == null
+            ? null
+            : json['metadata'] as Map<String, dynamic>,
+        resolved: json['resolved'] == null
+            ? null
+            : Map<String, dynamic>.from(json['resolved'] as Map).map(
+                (key, value) => MapEntry(
+                    key, Dependency.fromJson(value as Map<String, dynamic>))),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (file case final value?) 'file': value.toJson(),
-    if (metadata case final value?) 'metadata': value,
-    if (resolved case final value?) 'resolved': value.map((key, value) => MapEntry(key, value.toJson())),
-  };
+        'name': name,
+        if (file case final value?) 'file': value.toJson(),
+        if (metadata case final value?) 'metadata': value,
+        if (resolved case final value?)
+          'resolved': value.map((key, value) => MapEntry(key, value.toJson())),
+      };
 }
 
 /// User-defined metadata to store domain-specific information limited to 8 keys with scalar values.
@@ -144,12 +197,12 @@ class Metadata {
   const Metadata({this.value = const <String, dynamic>{}});
 
   factory Metadata.fromJson(Map<String, dynamic> json) => Metadata(
-    value: json.map((key, value) => MapEntry(key, value)),
-  );
+        value: json.map((key, value) => MapEntry(key, value)),
+      );
 
   Map<String, dynamic> toJson() => value.map(
-    (key, value) => MapEntry(key, value),
-  );
+        (key, value) => MapEntry(key, value),
+      );
 
   dynamic operator [](String key) => value[key];
   Iterable<String> get keys => value.keys;
@@ -158,9 +211,15 @@ class Metadata {
 sealed class MetadataValue extends SdkUnion {
   const MetadataValue();
   factory MetadataValue.fromJson(Object? json) {
-    if (json is String) { return MetadataValueString(json); }
-    if (json is num) { return MetadataValueDouble(json.toDouble()); }
-    if (json is bool) { return MetadataValueBool(json); }
+    if (json is String) {
+      return MetadataValueString(json);
+    }
+    if (json is num) {
+      return MetadataValueDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return MetadataValueBool(json);
+    }
     throw FormatException("No variant matched for MetadataValue");
   }
 }
@@ -168,25 +227,29 @@ sealed class MetadataValue extends SdkUnion {
 final class MetadataValueString extends MetadataValue {
   final String value;
   const MetadataValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class MetadataValueDouble extends MetadataValue {
   final double value;
   const MetadataValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class MetadataValueBool extends MetadataValue {
   final bool value;
   const MetadataValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Required object value serialized in the `job` wire field.
 class SnapshotJob implements SdkJsonModel {
   /// The external ID of the job.
   final String id;
+
   /// Correlator provides a key that is used to group snapshots submitted over time. Only the "latest" submitted
   /// snapshot for a given combination of `job.correlator` and `detector.name` will be considered when calculating a
   /// repository's current dependencies. Correlator should be as unique as it takes to distinguish all detection runs
@@ -194,91 +257,118 @@ class SnapshotJob implements SdkJsonModel {
   /// the environment variables GITHUB_WORKFLOW and GITHUB_JOB concatenated together. If you're using a build matrix,
   /// then you'll also need to add additional key(s) to distinguish between each submission inside a matrix variation.
   final String correlator;
+
   /// The url for the job.
   final String? htmlUrl;
 
   const SnapshotJob({required this.id, required this.correlator, this.htmlUrl});
 
-  SnapshotJob Function({String id, String correlator, String? htmlUrl}) get copyWith => _copyWith;
+  SnapshotJob Function({String id, String correlator, String? htmlUrl})
+      get copyWith => _copyWith;
 
   SnapshotJob _copyWith({
     Object? id = sdkOmittedValue,
     Object? correlator = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => SnapshotJob(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    correlator: identical(correlator, sdkOmittedValue) ? this.correlator : correlator as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      SnapshotJob(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        correlator: identical(correlator, sdkOmittedValue)
+            ? this.correlator
+            : correlator as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory SnapshotJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SnapshotJob(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    correlator: sdkRequired<String>(json['correlator'] as String?, 'correlator'),
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory SnapshotJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SnapshotJob(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        correlator:
+            sdkRequired<String>(json['correlator'] as String?, 'correlator'),
+        htmlUrl: json['html_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'correlator': correlator,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        'id': id,
+        'correlator': correlator,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }
 
 /// A description of the detector used.
 class SnapshotDetector implements SdkJsonModel {
   /// The name of the detector used.
   final String name;
+
   /// The version of the detector used.
   final String version;
+
   /// The url of the detector used.
   final String url;
 
-  const SnapshotDetector({required this.name, required this.version, required this.url});
+  const SnapshotDetector(
+      {required this.name, required this.version, required this.url});
 
-  SnapshotDetector Function({String name, String version, String url}) get copyWith => _copyWith;
+  SnapshotDetector Function({String name, String version, String url})
+      get copyWith => _copyWith;
 
   SnapshotDetector _copyWith({
     Object? name = sdkOmittedValue,
     Object? version = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => SnapshotDetector(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      SnapshotDetector(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory SnapshotDetector.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SnapshotDetector(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    version: sdkRequired<String>(json['version'] as String?, 'version'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory SnapshotDetector.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SnapshotDetector(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            version: sdkRequired<String>(json['version'] as String?, 'version'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'version': version,
-    'url': url,
-  };
+        'name': name,
+        'version': version,
+        'url': url,
+      };
 }
 
 /// Create a new snapshot of a repository's dependencies.
 class Snapshot implements SdkJsonModel {
   /// The version of the repository snapshot submission.
   final int version;
+
   /// Required object value serialized in the `job` wire field.
   final SnapshotJob job;
+
   /// The commit SHA associated with this dependency snapshot. Maximum length: 64 characters.
   final String sha;
+
   /// The repository branch that triggered this snapshot.
   final String ref;
+
   /// A description of the detector used.
   final SnapshotDetector detector;
+
   /// User-defined metadata to store domain-specific information limited to 8 keys with scalar values.
   final Map<String, dynamic>? metadata;
+
   /// A collection of package manifests, which are a collection of related dependencies declared in a file or
   /// representing a logical group of dependencies.
   final Map<String, Manifest>? manifests;
+
   /// The time at which the snapshot was scanned.
   final String scanned;
 
@@ -313,45 +403,68 @@ class Snapshot implements SdkJsonModel {
     Object? metadata = sdkOmittedValue,
     Object? manifests = sdkOmittedValue,
     Object? scanned = sdkOmittedValue,
-  }) => Snapshot(
-    version: identical(version, sdkOmittedValue) ? this.version : version as int,
-    job: identical(job, sdkOmittedValue) ? this.job : job as SnapshotJob,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    detector: identical(detector, sdkOmittedValue) ? this.detector : detector as SnapshotDetector,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    manifests: identical(manifests, sdkOmittedValue) ? this.manifests : manifests as Map<String, Manifest>?,
-    scanned: identical(scanned, sdkOmittedValue) ? this.scanned : scanned as String,
-  );
+  }) =>
+      Snapshot(
+        version:
+            identical(version, sdkOmittedValue) ? this.version : version as int,
+        job: identical(job, sdkOmittedValue) ? this.job : job as SnapshotJob,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        detector: identical(detector, sdkOmittedValue)
+            ? this.detector
+            : detector as SnapshotDetector,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        manifests: identical(manifests, sdkOmittedValue)
+            ? this.manifests
+            : manifests as Map<String, Manifest>?,
+        scanned: identical(scanned, sdkOmittedValue)
+            ? this.scanned
+            : scanned as String,
+      );
 
-  factory Snapshot.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Snapshot(
-    version: sdkRequired<int>((json['version'] as num?)?.toInt(), 'version'),
-    job: sdkRequired<SnapshotJob>(
-      json['job'] != null ? SnapshotJob.fromJson(json['job'] as Map<String, dynamic>) : null,
-      'job',
-    ),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    detector: sdkRequired<SnapshotDetector>(
-      json['detector'] != null ? SnapshotDetector.fromJson(json['detector'] as Map<String, dynamic>) : null,
-      'detector',
-    ),
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    manifests: json['manifests'] == null ? null : Map<String, dynamic>.from(json['manifests'] as Map).map(
-      (key, value) => MapEntry(key, Manifest.fromJson(value as Map<String, dynamic>))
-    ),
-    scanned: sdkRequired<String>(json['scanned'] as String?, 'scanned'),
-  ), json);
+  factory Snapshot.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Snapshot(
+        version:
+            sdkRequired<int>((json['version'] as num?)?.toInt(), 'version'),
+        job: sdkRequired<SnapshotJob>(
+          json['job'] != null
+              ? SnapshotJob.fromJson(json['job'] as Map<String, dynamic>)
+              : null,
+          'job',
+        ),
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+        detector: sdkRequired<SnapshotDetector>(
+          json['detector'] != null
+              ? SnapshotDetector.fromJson(
+                  json['detector'] as Map<String, dynamic>)
+              : null,
+          'detector',
+        ),
+        metadata: json['metadata'] == null
+            ? null
+            : json['metadata'] as Map<String, dynamic>,
+        manifests: json['manifests'] == null
+            ? null
+            : Map<String, dynamic>.from(json['manifests'] as Map).map(
+                (key, value) => MapEntry(
+                    key, Manifest.fromJson(value as Map<String, dynamic>))),
+        scanned: sdkRequired<String>(json['scanned'] as String?, 'scanned'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'version': version,
-    'job': job.toJson(),
-    'sha': sha,
-    'ref': ref,
-    'detector': detector.toJson(),
-    if (metadata case final value?) 'metadata': value,
-    if (manifests case final value?) 'manifests': value.map((key, value) => MapEntry(key, value.toJson())),
-    'scanned': scanned,
-  };
+        'version': version,
+        'job': job.toJson(),
+        'sha': sha,
+        'ref': ref,
+        'detector': detector.toJson(),
+        if (metadata case final value?) 'metadata': value,
+        if (manifests case final value?)
+          'manifests': value.map((key, value) => MapEntry(key, value.toJson())),
+        'scanned': scanned,
+      };
 }

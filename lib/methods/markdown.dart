@@ -33,7 +33,6 @@ Future<String> markdownRender(ClientConfig config,
       .data;
 }
 
-
 /// Renders Markdown submitted as plain text into HTML. Send the Markdown in the request body with a `Content-Type` of
 /// `text/plain` or `text/x-markdown`; raw mode does not support GitHub Flavored Markdown, and the content must be 400
 /// KB or less.

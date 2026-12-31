@@ -10,28 +10,36 @@ class IssuesAddBlockedByDependencyRequestBody implements SdkJsonModel {
 
   const IssuesAddBlockedByDependencyRequestBody({required this.issueId});
 
-  IssuesAddBlockedByDependencyRequestBody Function({int issueId}) get copyWith => _copyWith;
+  IssuesAddBlockedByDependencyRequestBody Function({int issueId})
+      get copyWith => _copyWith;
 
   IssuesAddBlockedByDependencyRequestBody _copyWith(
-    {Object? issueId = sdkOmittedValue}
-  ) => IssuesAddBlockedByDependencyRequestBody(
-    issueId: identical(issueId, sdkOmittedValue) ? this.issueId : issueId as int,
-  );
+          {Object? issueId = sdkOmittedValue}) =>
+      IssuesAddBlockedByDependencyRequestBody(
+        issueId:
+            identical(issueId, sdkOmittedValue) ? this.issueId : issueId as int,
+      );
 
-  factory IssuesAddBlockedByDependencyRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesAddBlockedByDependencyRequestBody(
-    issueId: sdkRequired<int>((json['issue_id'] as num?)?.toInt(), 'issue_id'),
-  ), json);
+  factory IssuesAddBlockedByDependencyRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesAddBlockedByDependencyRequestBody(
+            issueId: sdkRequired<int>(
+                (json['issue_id'] as num?)?.toInt(), 'issue_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'issue_id': issueId,
-  };
+        'issue_id': issueId,
+      };
 }
 
-class IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem implements SdkJsonModel {
+class IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem
+    implements SdkJsonModel {
   /// The ID of the issue field to set
   final int fieldId;
+
   /// The value to set for the field. The type depends on the field's data type:
   /// - For text fields: provide a string value
   /// - For single_select fields: provide the option name as a string (must match an existing option)
@@ -40,7 +48,8 @@ class IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem implements SdkJso
   /// - For date fields: provide an ISO 8601 date string
   final IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue value;
 
-  const IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem({required this.fieldId, required this.value});
+  const IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem(
+      {required this.fieldId, required this.value});
 
   IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem Function({
     int fieldId,
@@ -50,66 +59,90 @@ class IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem implements SdkJso
   IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem _copyWith({
     Object? fieldId = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem(
-    fieldId: identical(fieldId, sdkOmittedValue) ? this.fieldId : fieldId as int,
-    value: identical(
-      value,
-      sdkOmittedValue,
-    ) ? this.value : value as IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue,
-  );
+  }) =>
+      IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem(
+        fieldId:
+            identical(fieldId, sdkOmittedValue) ? this.fieldId : fieldId as int,
+        value: identical(
+          value,
+          sdkOmittedValue,
+        )
+            ? this.value
+            : value as IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue,
+      );
 
-  factory IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem(
-    fieldId: sdkRequired<int>((json['field_id'] as num?)?.toInt(), 'field_id'),
-    value: sdkRequired<IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue>(
-      json['value'] != null ? IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue.fromJson(json['value']) : null,
-      'value',
-    ),
-  ), json);
+  factory IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem(
+            fieldId: sdkRequired<int>(
+                (json['field_id'] as num?)?.toInt(), 'field_id'),
+            value: sdkRequired<
+                IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue>(
+              json['value'] != null
+                  ? IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue
+                      .fromJson(json['value'])
+                  : null,
+              'value',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'field_id': fieldId,
-    'value': value.toJson(),
-  };
+        'field_id': fieldId,
+        'value': value.toJson(),
+      };
 }
 
 class IssuesAddIssueFieldValuesRequestBody implements SdkJsonModel {
   /// An array of issue field values to add to this issue. Each field value must include the field ID and the value to
   /// set.
-  final List<IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem>? issueFieldValues;
+  final List<IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem>?
+      issueFieldValues;
 
   const IssuesAddIssueFieldValuesRequestBody({this.issueFieldValues});
 
-  IssuesAddIssueFieldValuesRequestBody Function({
-    List<IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem>? issueFieldValues
-  }) get copyWith => _copyWith;
+  IssuesAddIssueFieldValuesRequestBody Function(
+      {List<IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem>?
+          issueFieldValues}) get copyWith => _copyWith;
 
-  IssuesAddIssueFieldValuesRequestBody _copyWith({
-    Object? issueFieldValues = sdkOmittedValue
-  }) => IssuesAddIssueFieldValuesRequestBody(
-    issueFieldValues: identical(
-      issueFieldValues,
-      sdkOmittedValue,
-    ) ? this.issueFieldValues : issueFieldValues as List<IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem>?,
-  );
+  IssuesAddIssueFieldValuesRequestBody _copyWith(
+          {Object? issueFieldValues = sdkOmittedValue}) =>
+      IssuesAddIssueFieldValuesRequestBody(
+        issueFieldValues: identical(
+          issueFieldValues,
+          sdkOmittedValue,
+        )
+            ? this.issueFieldValues
+            : issueFieldValues as List<
+                IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem>?,
+      );
 
-  factory IssuesAddIssueFieldValuesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesAddIssueFieldValuesRequestBody(
-    issueFieldValues: (json['issue_field_values'] as List?)?.map(
-      (e) => IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory IssuesAddIssueFieldValuesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesAddIssueFieldValuesRequestBody(
+            issueFieldValues: (json['issue_field_values'] as List?)
+                ?.map((e) =>
+                    IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (issueFieldValues case final value?) 'issue_field_values': value.map((item) => item.toJson()).toList(),
-  };
+        if (issueFieldValues case final value?)
+          'issue_field_values': value.map((item) => item.toJson()).toList(),
+      };
 }
 
-class IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem implements SdkJsonModel {
+class IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem
+    implements SdkJsonModel {
   /// The ID of the issue field to set
   final int fieldId;
+
   /// The value to set for the field. The type depends on the field's data type:
   /// - For text fields: provide a string value
   /// - For single_select fields: provide the option name as a string (must match an existing option)
@@ -117,7 +150,8 @@ class IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem implements SdkJso
   /// - For date fields: provide an ISO 8601 date string
   final IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue value;
 
-  const IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem({required this.fieldId, required this.value});
+  const IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem(
+      {required this.fieldId, required this.value});
 
   IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem Function({
     int fieldId,
@@ -127,61 +161,83 @@ class IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem implements SdkJso
   IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem _copyWith({
     Object? fieldId = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem(
-    fieldId: identical(fieldId, sdkOmittedValue) ? this.fieldId : fieldId as int,
-    value: identical(
-      value,
-      sdkOmittedValue,
-    ) ? this.value : value as IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue,
-  );
+  }) =>
+      IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem(
+        fieldId:
+            identical(fieldId, sdkOmittedValue) ? this.fieldId : fieldId as int,
+        value: identical(
+          value,
+          sdkOmittedValue,
+        )
+            ? this.value
+            : value as IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue,
+      );
 
-  factory IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem(
-    fieldId: sdkRequired<int>((json['field_id'] as num?)?.toInt(), 'field_id'),
-    value: sdkRequired<IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue>(
-      json['value'] != null ? IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue.fromJson(json['value']) : null,
-      'value',
-    ),
-  ), json);
+  factory IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem(
+            fieldId: sdkRequired<int>(
+                (json['field_id'] as num?)?.toInt(), 'field_id'),
+            value: sdkRequired<
+                IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue>(
+              json['value'] != null
+                  ? IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue
+                      .fromJson(json['value'])
+                  : null,
+              'value',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'field_id': fieldId,
-    'value': value.toJson(),
-  };
+        'field_id': fieldId,
+        'value': value.toJson(),
+      };
 }
 
 class IssuesSetIssueFieldValuesRequestBody implements SdkJsonModel {
   /// An array of issue field values to set for this issue. Each field value must include the field ID and the value to
   /// set. All existing field values will be replaced.
-  final List<IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem>? issueFieldValues;
+  final List<IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem>?
+      issueFieldValues;
 
   const IssuesSetIssueFieldValuesRequestBody({this.issueFieldValues});
 
-  IssuesSetIssueFieldValuesRequestBody Function({
-    List<IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem>? issueFieldValues
-  }) get copyWith => _copyWith;
+  IssuesSetIssueFieldValuesRequestBody Function(
+      {List<IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem>?
+          issueFieldValues}) get copyWith => _copyWith;
 
-  IssuesSetIssueFieldValuesRequestBody _copyWith({
-    Object? issueFieldValues = sdkOmittedValue
-  }) => IssuesSetIssueFieldValuesRequestBody(
-    issueFieldValues: identical(
-      issueFieldValues,
-      sdkOmittedValue,
-    ) ? this.issueFieldValues : issueFieldValues as List<IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem>?,
-  );
+  IssuesSetIssueFieldValuesRequestBody _copyWith(
+          {Object? issueFieldValues = sdkOmittedValue}) =>
+      IssuesSetIssueFieldValuesRequestBody(
+        issueFieldValues: identical(
+          issueFieldValues,
+          sdkOmittedValue,
+        )
+            ? this.issueFieldValues
+            : issueFieldValues as List<
+                IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem>?,
+      );
 
-  factory IssuesSetIssueFieldValuesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesSetIssueFieldValuesRequestBody(
-    issueFieldValues: (json['issue_field_values'] as List?)?.map(
-      (e) => IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory IssuesSetIssueFieldValuesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesSetIssueFieldValuesRequestBody(
+            issueFieldValues: (json['issue_field_values'] as List?)
+                ?.map((e) =>
+                    IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (issueFieldValues case final value?) 'issue_field_values': value.map((item) => item.toJson()).toList(),
-  };
+        if (issueFieldValues case final value?)
+          'issue_field_values': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class IssuesLockRequestBody implements SdkJsonModel {
@@ -195,25 +251,33 @@ class IssuesLockRequestBody implements SdkJsonModel {
 
   const IssuesLockRequestBody({this.lockReason});
 
-  IssuesLockRequestBody Function({IssuesLockRequestBodyLockReason? lockReason}) get copyWith => _copyWith;
+  IssuesLockRequestBody Function({IssuesLockRequestBodyLockReason? lockReason})
+      get copyWith => _copyWith;
 
-  IssuesLockRequestBody _copyWith({Object? lockReason = sdkOmittedValue}) => IssuesLockRequestBody(
-    lockReason: identical(
-      lockReason,
-      sdkOmittedValue,
-    ) ? this.lockReason : lockReason as IssuesLockRequestBodyLockReason?,
-  );
+  IssuesLockRequestBody _copyWith({Object? lockReason = sdkOmittedValue}) =>
+      IssuesLockRequestBody(
+        lockReason: identical(
+          lockReason,
+          sdkOmittedValue,
+        )
+            ? this.lockReason
+            : lockReason as IssuesLockRequestBodyLockReason?,
+      );
 
-  factory IssuesLockRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssuesLockRequestBody(
-    lockReason: json['lock_reason'] != null
-      ? IssuesLockRequestBodyLockReason.fromJson(json['lock_reason'] as String)
-      : null,
-  ), json);
+  factory IssuesLockRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesLockRequestBody(
+            lockReason: json['lock_reason'] != null
+                ? IssuesLockRequestBodyLockReason.fromJson(
+                    json['lock_reason'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (lockReason case final value?) 'lock_reason': value.toJson(),
-  };
+        if (lockReason case final value?) 'lock_reason': value.toJson(),
+      };
 }
 
 class IssuesAddRelatesToRequestBody implements SdkJsonModel {
@@ -222,21 +286,28 @@ class IssuesAddRelatesToRequestBody implements SdkJsonModel {
 
   const IssuesAddRelatesToRequestBody({required this.issueId});
 
-  IssuesAddRelatesToRequestBody Function({int issueId}) get copyWith => _copyWith;
+  IssuesAddRelatesToRequestBody Function({int issueId}) get copyWith =>
+      _copyWith;
 
-  IssuesAddRelatesToRequestBody _copyWith({Object? issueId = sdkOmittedValue}) => IssuesAddRelatesToRequestBody(
-    issueId: identical(issueId, sdkOmittedValue) ? this.issueId : issueId as int,
-  );
+  IssuesAddRelatesToRequestBody _copyWith(
+          {Object? issueId = sdkOmittedValue}) =>
+      IssuesAddRelatesToRequestBody(
+        issueId:
+            identical(issueId, sdkOmittedValue) ? this.issueId : issueId as int,
+      );
 
   factory IssuesAddRelatesToRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesAddRelatesToRequestBody(
-    issueId: sdkRequired<int>((json['issue_id'] as num?)?.toInt(), 'issue_id'),
-  ), json);
+      sdkKeepRawJson(
+          IssuesAddRelatesToRequestBody(
+            issueId: sdkRequired<int>(
+                (json['issue_id'] as num?)?.toInt(), 'issue_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'issue_id': issueId,
-  };
+        'issue_id': issueId,
+      };
 }
 
 class IssuesRemoveSubIssueRequestBody implements SdkJsonModel {
@@ -245,63 +316,85 @@ class IssuesRemoveSubIssueRequestBody implements SdkJsonModel {
 
   const IssuesRemoveSubIssueRequestBody({required this.subIssueId});
 
-  IssuesRemoveSubIssueRequestBody Function({int subIssueId}) get copyWith => _copyWith;
+  IssuesRemoveSubIssueRequestBody Function({int subIssueId}) get copyWith =>
+      _copyWith;
 
-  IssuesRemoveSubIssueRequestBody _copyWith({Object? subIssueId = sdkOmittedValue}) => IssuesRemoveSubIssueRequestBody(
-    subIssueId: identical(subIssueId, sdkOmittedValue) ? this.subIssueId : subIssueId as int,
-  );
+  IssuesRemoveSubIssueRequestBody _copyWith(
+          {Object? subIssueId = sdkOmittedValue}) =>
+      IssuesRemoveSubIssueRequestBody(
+        subIssueId: identical(subIssueId, sdkOmittedValue)
+            ? this.subIssueId
+            : subIssueId as int,
+      );
 
   factory IssuesRemoveSubIssueRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesRemoveSubIssueRequestBody(
-    subIssueId: sdkRequired<int>((json['sub_issue_id'] as num?)?.toInt(), 'sub_issue_id'),
-  ), json);
+      sdkKeepRawJson(
+          IssuesRemoveSubIssueRequestBody(
+            subIssueId: sdkRequired<int>(
+                (json['sub_issue_id'] as num?)?.toInt(), 'sub_issue_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sub_issue_id': subIssueId,
-  };
+        'sub_issue_id': subIssueId,
+      };
 }
 
 class IssuesAddSubIssueRequestBody implements SdkJsonModel {
   /// The id of the sub-issue to add. The sub-issue must belong to the same repository owner as the parent issue
   final int subIssueId;
+
   /// Option that, when true, instructs the operation to replace the sub-issues current parent issue
   final bool? replaceParent;
 
-  const IssuesAddSubIssueRequestBody({required this.subIssueId, this.replaceParent});
+  const IssuesAddSubIssueRequestBody(
+      {required this.subIssueId, this.replaceParent});
 
-  IssuesAddSubIssueRequestBody Function({int subIssueId, bool? replaceParent}) get copyWith => _copyWith;
+  IssuesAddSubIssueRequestBody Function({int subIssueId, bool? replaceParent})
+      get copyWith => _copyWith;
 
   IssuesAddSubIssueRequestBody _copyWith({
     Object? subIssueId = sdkOmittedValue,
     Object? replaceParent = sdkOmittedValue,
-  }) => IssuesAddSubIssueRequestBody(
-    subIssueId: identical(subIssueId, sdkOmittedValue) ? this.subIssueId : subIssueId as int,
-    replaceParent: identical(replaceParent, sdkOmittedValue) ? this.replaceParent : replaceParent as bool?,
-  );
+  }) =>
+      IssuesAddSubIssueRequestBody(
+        subIssueId: identical(subIssueId, sdkOmittedValue)
+            ? this.subIssueId
+            : subIssueId as int,
+        replaceParent: identical(replaceParent, sdkOmittedValue)
+            ? this.replaceParent
+            : replaceParent as bool?,
+      );
 
   factory IssuesAddSubIssueRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesAddSubIssueRequestBody(
-    subIssueId: sdkRequired<int>((json['sub_issue_id'] as num?)?.toInt(), 'sub_issue_id'),
-    replaceParent: json['replace_parent'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          IssuesAddSubIssueRequestBody(
+            subIssueId: sdkRequired<int>(
+                (json['sub_issue_id'] as num?)?.toInt(), 'sub_issue_id'),
+            replaceParent: json['replace_parent'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sub_issue_id': subIssueId,
-    if (replaceParent case final value?) 'replace_parent': value,
-  };
+        'sub_issue_id': subIssueId,
+        if (replaceParent case final value?) 'replace_parent': value,
+      };
 }
 
 class IssuesReprioritizeSubIssueRequestBody implements SdkJsonModel {
   /// The id of the sub-issue to reprioritize
   final int subIssueId;
+
   /// The id of the sub-issue to be prioritized after (either positional argument after OR before should be specified).
   final int? afterId;
+
   /// The id of the sub-issue to be prioritized before (either positional argument after OR before should be specified).
   final int? beforeId;
 
-  const IssuesReprioritizeSubIssueRequestBody({required this.subIssueId, this.afterId, this.beforeId});
+  const IssuesReprioritizeSubIssueRequestBody(
+      {required this.subIssueId, this.afterId, this.beforeId});
 
   IssuesReprioritizeSubIssueRequestBody Function({
     int subIssueId,
@@ -313,25 +406,36 @@ class IssuesReprioritizeSubIssueRequestBody implements SdkJsonModel {
     Object? subIssueId = sdkOmittedValue,
     Object? afterId = sdkOmittedValue,
     Object? beforeId = sdkOmittedValue,
-  }) => IssuesReprioritizeSubIssueRequestBody(
-    subIssueId: identical(subIssueId, sdkOmittedValue) ? this.subIssueId : subIssueId as int,
-    afterId: identical(afterId, sdkOmittedValue) ? this.afterId : afterId as int?,
-    beforeId: identical(beforeId, sdkOmittedValue) ? this.beforeId : beforeId as int?,
-  );
+  }) =>
+      IssuesReprioritizeSubIssueRequestBody(
+        subIssueId: identical(subIssueId, sdkOmittedValue)
+            ? this.subIssueId
+            : subIssueId as int,
+        afterId: identical(afterId, sdkOmittedValue)
+            ? this.afterId
+            : afterId as int?,
+        beforeId: identical(beforeId, sdkOmittedValue)
+            ? this.beforeId
+            : beforeId as int?,
+      );
 
-  factory IssuesReprioritizeSubIssueRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesReprioritizeSubIssueRequestBody(
-    subIssueId: sdkRequired<int>((json['sub_issue_id'] as num?)?.toInt(), 'sub_issue_id'),
-    afterId: (json['after_id'] as num?)?.toInt(),
-    beforeId: (json['before_id'] as num?)?.toInt(),
-  ), json);
+  factory IssuesReprioritizeSubIssueRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesReprioritizeSubIssueRequestBody(
+            subIssueId: sdkRequired<int>(
+                (json['sub_issue_id'] as num?)?.toInt(), 'sub_issue_id'),
+            afterId: (json['after_id'] as num?)?.toInt(),
+            beforeId: (json['before_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sub_issue_id': subIssueId,
-    if (afterId case final value?) 'after_id': value,
-    if (beforeId case final value?) 'before_id': value,
-  };
+        'sub_issue_id': subIssueId,
+        if (afterId case final value?) 'after_id': value,
+        if (beforeId case final value?) 'before_id': value,
+      };
 }
 
 class IssuesCreateLabelRequestBody implements SdkJsonModel {
@@ -340,36 +444,48 @@ class IssuesCreateLabelRequestBody implements SdkJsonModel {
   /// ![:strawberry:](https://github.githubassets.com/images/icons/emoji/unicode/1f353.png ":strawberry:"). For a full
   /// list of available emoji and codes, see "[Emoji cheat sheet](https://github.com/ikatyang/emoji-cheat-sheet)."
   final String name;
+
   /// The [hexadecimal color code](http://www.color-hex.com/) for the label, without the leading `#`.
   final String? color;
+
   /// A short description of the label. Must be 100 characters or fewer.
   final String? description;
 
-  const IssuesCreateLabelRequestBody({required this.name, this.color, this.description});
+  const IssuesCreateLabelRequestBody(
+      {required this.name, this.color, this.description});
 
-  IssuesCreateLabelRequestBody Function({String name, String? color, String? description}) get copyWith => _copyWith;
+  IssuesCreateLabelRequestBody Function(
+      {String name,
+      String? color,
+      String? description}) get copyWith => _copyWith;
 
   IssuesCreateLabelRequestBody _copyWith({
     Object? name = sdkOmittedValue,
     Object? color = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => IssuesCreateLabelRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      IssuesCreateLabelRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        color:
+            identical(color, sdkOmittedValue) ? this.color : color as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
   factory IssuesCreateLabelRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesCreateLabelRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    color: json['color'] as String?,
-    description: json['description'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          IssuesCreateLabelRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            color: json['color'] as String?,
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (color case final value?) 'color': value,
-    if (description case final value?) 'description': value,
-  };
+        'name': name,
+        if (color case final value?) 'color': value,
+        if (description case final value?) 'description': value,
+      };
 }

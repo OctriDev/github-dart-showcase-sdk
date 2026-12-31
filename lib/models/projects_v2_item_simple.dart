@@ -8,22 +8,31 @@ part of 'projects.dart';
 class ProjectsV2ItemSimple implements SdkJsonModel {
   /// The unique identifier of the project item.
   final double id;
+
   /// The node ID of the project item.
   final String? nodeId;
+
   /// The content represented by the item.
   final ProjectsV2ItemSimpleContent? content;
+
   /// The type of content tracked in a project item
   final ProjectsV2ItemContentType contentType;
+
   /// A GitHub user.
   final SimpleUser? creator;
+
   /// The time when the item was created.
   final String createdAt;
+
   /// The time when the item was last updated.
   final String updatedAt;
+
   /// The time when the item was archived.
   final String? archivedAt;
+
   /// The URL of the project this item belongs to.
   final String? projectUrl;
+
   /// The URL of the item in the project.
   final String? itemUrl;
 
@@ -64,46 +73,77 @@ class ProjectsV2ItemSimple implements SdkJsonModel {
     Object? archivedAt = sdkOmittedValue,
     Object? projectUrl = sdkOmittedValue,
     Object? itemUrl = sdkOmittedValue,
-  }) => ProjectsV2ItemSimple(
-    id: identical(id, sdkOmittedValue) ? this.id : id as double,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as ProjectsV2ItemSimpleContent?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as ProjectsV2ItemContentType,
-    creator: identical(creator, sdkOmittedValue) ? this.creator : creator as SimpleUser?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    projectUrl: identical(projectUrl, sdkOmittedValue) ? this.projectUrl : projectUrl as String?,
-    itemUrl: identical(itemUrl, sdkOmittedValue) ? this.itemUrl : itemUrl as String?,
-  );
+  }) =>
+      ProjectsV2ItemSimple(
+        id: identical(id, sdkOmittedValue) ? this.id : id as double,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as ProjectsV2ItemSimpleContent?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as ProjectsV2ItemContentType,
+        creator: identical(creator, sdkOmittedValue)
+            ? this.creator
+            : creator as SimpleUser?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        projectUrl: identical(projectUrl, sdkOmittedValue)
+            ? this.projectUrl
+            : projectUrl as String?,
+        itemUrl: identical(itemUrl, sdkOmittedValue)
+            ? this.itemUrl
+            : itemUrl as String?,
+      );
 
-  factory ProjectsV2ItemSimple.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectsV2ItemSimple(
-    id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
-    nodeId: json['node_id'] as String?,
-    content: json['content'] != null ? ProjectsV2ItemSimpleContent.fromJson(json['content']) : null,
-    contentType: sdkRequired<ProjectsV2ItemContentType>(
-      json['content_type'] != null ? ProjectsV2ItemContentType.fromJson(json['content_type'] as String) : null,
-      'content_type',
-    ),
-    creator: json['creator'] != null ? SimpleUser.fromJson(json['creator'] as Map<String, dynamic>) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    archivedAt: json['archived_at'] as String?,
-    projectUrl: json['project_url'] as String?,
-    itemUrl: json['item_url'] as String?,
-  ), json);
+  factory ProjectsV2ItemSimple.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsV2ItemSimple(
+            id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
+            nodeId: json['node_id'] as String?,
+            content: json['content'] != null
+                ? ProjectsV2ItemSimpleContent.fromJson(json['content'])
+                : null,
+            contentType: sdkRequired<ProjectsV2ItemContentType>(
+              json['content_type'] != null
+                  ? ProjectsV2ItemContentType.fromJson(
+                      json['content_type'] as String)
+                  : null,
+              'content_type',
+            ),
+            creator: json['creator'] != null
+                ? SimpleUser.fromJson(json['creator'] as Map<String, dynamic>)
+                : null,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            archivedAt: json['archived_at'] as String?,
+            projectUrl: json['project_url'] as String?,
+            itemUrl: json['item_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (nodeId case final value?) 'node_id': value,
-    if (content case final value?) 'content': value.toJson(),
-    'content_type': contentType.toJson(),
-    if (creator case final value?) 'creator': value.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'archived_at': archivedAt,
-    if (projectUrl case final value?) 'project_url': value,
-    if (itemUrl case final value?) 'item_url': value,
-  };
+        'id': id,
+        if (nodeId case final value?) 'node_id': value,
+        if (content case final value?) 'content': value.toJson(),
+        'content_type': contentType.toJson(),
+        if (creator case final value?) 'creator': value.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'archived_at': archivedAt,
+        if (projectUrl case final value?) 'project_url': value,
+        if (itemUrl case final value?) 'item_url': value,
+      };
 }

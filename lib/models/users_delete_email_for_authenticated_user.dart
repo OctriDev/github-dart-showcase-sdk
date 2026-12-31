@@ -13,55 +13,73 @@ class UsersDeleteEmailForAuthenticatedUserBodyObject implements SdkJsonModel {
 
   const UsersDeleteEmailForAuthenticatedUserBodyObject({required this.emails});
 
-  UsersDeleteEmailForAuthenticatedUserBodyObject Function({List<String> emails}) get copyWith => _copyWith;
+  UsersDeleteEmailForAuthenticatedUserBodyObject Function({List<String> emails})
+      get copyWith => _copyWith;
 
   UsersDeleteEmailForAuthenticatedUserBodyObject _copyWith(
-    {Object? emails = sdkOmittedValue}
-  ) => UsersDeleteEmailForAuthenticatedUserBodyObject(
-    emails: identical(emails, sdkOmittedValue) ? this.emails : emails as List<String>,
-  );
+          {Object? emails = sdkOmittedValue}) =>
+      UsersDeleteEmailForAuthenticatedUserBodyObject(
+        emails: identical(emails, sdkOmittedValue)
+            ? this.emails
+            : emails as List<String>,
+      );
 
-  factory UsersDeleteEmailForAuthenticatedUserBodyObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersDeleteEmailForAuthenticatedUserBodyObject(
-    emails: sdkRequired<List<String>>((json['emails'] as List?)?.map((e) => e as String).toList(), 'emails'),
-  ), json);
+  factory UsersDeleteEmailForAuthenticatedUserBodyObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersDeleteEmailForAuthenticatedUserBodyObject(
+            emails: sdkRequired<List<String>>(
+                (json['emails'] as List?)?.map((e) => e as String).toList(),
+                'emails'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'emails': emails,
-  };
+        'emails': emails,
+      };
 }
 
 sealed class UsersDeleteEmailForAuthenticatedUserBody extends SdkUnion {
   const UsersDeleteEmailForAuthenticatedUserBody();
   factory UsersDeleteEmailForAuthenticatedUserBody.fromJson(Object? json) {
-    if (json is String) { return UsersDeleteEmailForAuthenticatedUserBodyString(json); }
+    if (json is String) {
+      return UsersDeleteEmailForAuthenticatedUserBodyString(json);
+    }
     if (json is List) {
-      return UsersDeleteEmailForAuthenticatedUserBodyList(json.map((item) => item as String).toList());
+      return UsersDeleteEmailForAuthenticatedUserBodyList(
+          json.map((item) => item as String).toList());
     }
     try {
       return UsersDeleteEmailForAuthenticatedUserBodyObjectModel(
-        UsersDeleteEmailForAuthenticatedUserBodyObject.fromJson(json as Map<String, dynamic>)
-      );
+          UsersDeleteEmailForAuthenticatedUserBodyObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for UsersDeleteEmailForAuthenticatedUserBody");
+    throw FormatException(
+        "No variant matched for UsersDeleteEmailForAuthenticatedUserBody");
   }
 }
 
-final class UsersDeleteEmailForAuthenticatedUserBodyObjectModel extends UsersDeleteEmailForAuthenticatedUserBody {
+final class UsersDeleteEmailForAuthenticatedUserBodyObjectModel
+    extends UsersDeleteEmailForAuthenticatedUserBody {
   final UsersDeleteEmailForAuthenticatedUserBodyObject value;
   const UsersDeleteEmailForAuthenticatedUserBodyObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsersDeleteEmailForAuthenticatedUserBodyList extends UsersDeleteEmailForAuthenticatedUserBody {
+final class UsersDeleteEmailForAuthenticatedUserBodyList
+    extends UsersDeleteEmailForAuthenticatedUserBody {
   final List<String> value;
   const UsersDeleteEmailForAuthenticatedUserBodyList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class UsersDeleteEmailForAuthenticatedUserBodyString extends UsersDeleteEmailForAuthenticatedUserBody {
+final class UsersDeleteEmailForAuthenticatedUserBodyString
+    extends UsersDeleteEmailForAuthenticatedUserBody {
   final String value;
   const UsersDeleteEmailForAuthenticatedUserBodyString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

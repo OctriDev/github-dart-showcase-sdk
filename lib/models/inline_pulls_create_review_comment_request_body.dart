@@ -7,17 +7,21 @@ part of 'inline.dart';
 class PullsCreateReviewCommentRequestBody implements SdkJsonModel {
   /// The text of the review comment.
   final String body;
+
   /// The SHA of the commit needing a comment. Not using the latest commit SHA may render your comment outdated if a
   /// subsequent commit modifies the line you specify as the `position`.
   final String commitId;
+
   /// The relative path to the file that necessitates a comment.
   final String path;
+
   /// **This parameter is closing down. Use `line` instead**. The position in the diff where you want to add a review
   /// comment. Note this value is not the same as the line number in the file. The position value equals the number of
   /// lines down from the first "@@" hunk header in the file you want to add a comment. The line just below the "@@"
   /// line is position 1, the next line is position 2, and so on. The position in the diff continues to increase through
   /// lines of whitespace and additional hunks until the beginning of a new file.
   final int? position;
+
   /// In a split diff view, the side of the diff that the pull request's changes appear on. Can be `LEFT` or `RIGHT`.
   /// Use `LEFT` for deletions that appear in red. Use `RIGHT` for additions that appear in green or unchanged lines
   /// that appear in white and are shown for context. For a multi-line comment, side represents whether the last line of
@@ -25,24 +29,29 @@ class PullsCreateReviewCommentRequestBody implements SdkJsonModel {
   /// options](https://docs.github.com/articles/about-comparing-branches-in-pull-requests#diff-view-options)" in the
   /// GitHub Help documentation.
   final PullsCreateReviewCommentRequestBodySide? side;
+
   /// **Required unless using `subject_type:file`**. The line of the blob in the pull request diff that the comment
   /// applies to. For a multi-line comment, the last line of the range that your comment applies to.
   final int? line;
+
   /// **Required when using multi-line comments unless using `in_reply_to`**. The `start_line` is the first line in the
   /// pull request diff that your multi-line comment applies to. To learn more about multi-line comments, see
   /// "[Commenting on a pull
   /// request](https://docs.github.com/articles/commenting-on-a-pull-request#adding-line-comments-to-a-pull-request)" in
   /// the GitHub Help documentation.
   final int? startLine;
+
   /// **Required when using multi-line comments unless using `in_reply_to`**. The `start_side` is the starting side of
   /// the diff that the comment applies to. Can be `LEFT` or `RIGHT`. To learn more about multi-line comments, see
   /// "[Commenting on a pull
   /// request](https://docs.github.com/articles/commenting-on-a-pull-request#adding-line-comments-to-a-pull-request)" in
   /// the GitHub Help documentation. See `side` in this table for additional context.
   final PullsCreateReviewCommentRequestBodyStartSide? startSide;
+
   /// The ID of the review comment to reply to. To find the ID of a review comment with "List review comments on a pull
   /// request". When specified, all parameters other than `body` in the request body are ignored.
   final int? inReplyTo;
+
   /// The level at which the comment is targeted.
   final PullsCreateReviewCommentRequestBodySubjectType? subjectType;
 
@@ -83,56 +92,80 @@ class PullsCreateReviewCommentRequestBody implements SdkJsonModel {
     Object? startSide = sdkOmittedValue,
     Object? inReplyTo = sdkOmittedValue,
     Object? subjectType = sdkOmittedValue,
-  }) => PullsCreateReviewCommentRequestBody(
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    position: identical(position, sdkOmittedValue) ? this.position : position as int?,
-    side: identical(side, sdkOmittedValue) ? this.side : side as PullsCreateReviewCommentRequestBodySide?,
-    line: identical(line, sdkOmittedValue) ? this.line : line as int?,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int?,
-    startSide: identical(
-      startSide,
-      sdkOmittedValue,
-    ) ? this.startSide : startSide as PullsCreateReviewCommentRequestBodyStartSide?,
-    inReplyTo: identical(inReplyTo, sdkOmittedValue) ? this.inReplyTo : inReplyTo as int?,
-    subjectType: identical(
-      subjectType,
-      sdkOmittedValue,
-    ) ? this.subjectType : subjectType as PullsCreateReviewCommentRequestBodySubjectType?,
-  );
+  }) =>
+      PullsCreateReviewCommentRequestBody(
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        position: identical(position, sdkOmittedValue)
+            ? this.position
+            : position as int?,
+        side: identical(side, sdkOmittedValue)
+            ? this.side
+            : side as PullsCreateReviewCommentRequestBodySide?,
+        line: identical(line, sdkOmittedValue) ? this.line : line as int?,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int?,
+        startSide: identical(
+          startSide,
+          sdkOmittedValue,
+        )
+            ? this.startSide
+            : startSide as PullsCreateReviewCommentRequestBodyStartSide?,
+        inReplyTo: identical(inReplyTo, sdkOmittedValue)
+            ? this.inReplyTo
+            : inReplyTo as int?,
+        subjectType: identical(
+          subjectType,
+          sdkOmittedValue,
+        )
+            ? this.subjectType
+            : subjectType as PullsCreateReviewCommentRequestBodySubjectType?,
+      );
 
-  factory PullsCreateReviewCommentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullsCreateReviewCommentRequestBody(
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    commitId: sdkRequired<String>(json['commit_id'] as String?, 'commit_id'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    position: (json['position'] as num?)?.toInt(),
-    side: json['side'] != null ? PullsCreateReviewCommentRequestBodySide.fromJson(json['side'] as String) : null,
-    line: (json['line'] as num?)?.toInt(),
-    startLine: (json['start_line'] as num?)?.toInt(),
-    startSide: json['start_side'] != null
-      ? PullsCreateReviewCommentRequestBodyStartSide.fromJson(json['start_side'] as String)
-      : null,
-    inReplyTo: (json['in_reply_to'] as num?)?.toInt(),
-    subjectType: json['subject_type'] != null
-      ? PullsCreateReviewCommentRequestBodySubjectType.fromJson(json['subject_type'] as String)
-      : null,
-  ), json);
+  factory PullsCreateReviewCommentRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullsCreateReviewCommentRequestBody(
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+            commitId:
+                sdkRequired<String>(json['commit_id'] as String?, 'commit_id'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            position: (json['position'] as num?)?.toInt(),
+            side: json['side'] != null
+                ? PullsCreateReviewCommentRequestBodySide.fromJson(
+                    json['side'] as String)
+                : null,
+            line: (json['line'] as num?)?.toInt(),
+            startLine: (json['start_line'] as num?)?.toInt(),
+            startSide: json['start_side'] != null
+                ? PullsCreateReviewCommentRequestBodyStartSide.fromJson(
+                    json['start_side'] as String)
+                : null,
+            inReplyTo: (json['in_reply_to'] as num?)?.toInt(),
+            subjectType: json['subject_type'] != null
+                ? PullsCreateReviewCommentRequestBodySubjectType.fromJson(
+                    json['subject_type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'body': body,
-    'commit_id': commitId,
-    'path': path,
-    if (position case final value?) 'position': value,
-    if (side case final value?) 'side': value.toJson(),
-    if (line case final value?) 'line': value,
-    if (startLine case final value?) 'start_line': value,
-    if (startSide case final value?) 'start_side': value.toJson(),
-    if (inReplyTo case final value?) 'in_reply_to': value,
-    if (subjectType case final value?) 'subject_type': value.toJson(),
-  };
+        'body': body,
+        'commit_id': commitId,
+        'path': path,
+        if (position case final value?) 'position': value,
+        if (side case final value?) 'side': value.toJson(),
+        if (line case final value?) 'line': value,
+        if (startLine case final value?) 'start_line': value,
+        if (startSide case final value?) 'start_side': value.toJson(),
+        if (inReplyTo case final value?) 'in_reply_to': value,
+        if (subjectType case final value?) 'subject_type': value.toJson(),
+      };
 }
 
 class PullsCreateReplyForReviewCommentRequestBody implements SdkJsonModel {
@@ -141,36 +174,44 @@ class PullsCreateReplyForReviewCommentRequestBody implements SdkJsonModel {
 
   const PullsCreateReplyForReviewCommentRequestBody({required this.body});
 
-  PullsCreateReplyForReviewCommentRequestBody Function({String body}) get copyWith => _copyWith;
+  PullsCreateReplyForReviewCommentRequestBody Function({String body})
+      get copyWith => _copyWith;
 
   PullsCreateReplyForReviewCommentRequestBody _copyWith(
-    {Object? body = sdkOmittedValue}
-  ) => PullsCreateReplyForReviewCommentRequestBody(
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-  );
+          {Object? body = sdkOmittedValue}) =>
+      PullsCreateReplyForReviewCommentRequestBody(
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+      );
 
-  factory PullsCreateReplyForReviewCommentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullsCreateReplyForReviewCommentRequestBody(
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-  ), json);
+  factory PullsCreateReplyForReviewCommentRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullsCreateReplyForReviewCommentRequestBody(
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'body': body,
-  };
+        'body': body,
+      };
 }
 
 class PullsMergeRequestBody implements SdkJsonModel {
   /// Title for the automatic commit message.
   final String? commitTitle;
+
   /// Extra detail to append to automatic commit message.
   final String? commitMessage;
+
   /// SHA that pull request head must match to allow merge.
   final String? sha;
+
   /// The merge method to use.
   final PullsMergeRequestBodyMergeMethod? mergeMethod;
 
-  const PullsMergeRequestBody({this.commitTitle, this.commitMessage, this.sha, this.mergeMethod});
+  const PullsMergeRequestBody(
+      {this.commitTitle, this.commitMessage, this.sha, this.mergeMethod});
 
   PullsMergeRequestBody Function({
     String? commitTitle,
@@ -184,49 +225,65 @@ class PullsMergeRequestBody implements SdkJsonModel {
     Object? commitMessage = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
     Object? mergeMethod = sdkOmittedValue,
-  }) => PullsMergeRequestBody(
-    commitTitle: identical(commitTitle, sdkOmittedValue) ? this.commitTitle : commitTitle as String?,
-    commitMessage: identical(commitMessage, sdkOmittedValue) ? this.commitMessage : commitMessage as String?,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
-    mergeMethod: identical(
-      mergeMethod,
-      sdkOmittedValue,
-    ) ? this.mergeMethod : mergeMethod as PullsMergeRequestBodyMergeMethod?,
-  );
+  }) =>
+      PullsMergeRequestBody(
+        commitTitle: identical(commitTitle, sdkOmittedValue)
+            ? this.commitTitle
+            : commitTitle as String?,
+        commitMessage: identical(commitMessage, sdkOmittedValue)
+            ? this.commitMessage
+            : commitMessage as String?,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
+        mergeMethod: identical(
+          mergeMethod,
+          sdkOmittedValue,
+        )
+            ? this.mergeMethod
+            : mergeMethod as PullsMergeRequestBodyMergeMethod?,
+      );
 
-  factory PullsMergeRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullsMergeRequestBody(
-    commitTitle: json['commit_title'] as String?,
-    commitMessage: json['commit_message'] as String?,
-    sha: json['sha'] as String?,
-    mergeMethod: json['merge_method'] != null
-      ? PullsMergeRequestBodyMergeMethod.fromJson(json['merge_method'] as String)
-      : null,
-  ), json);
+  factory PullsMergeRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullsMergeRequestBody(
+            commitTitle: json['commit_title'] as String?,
+            commitMessage: json['commit_message'] as String?,
+            sha: json['sha'] as String?,
+            mergeMethod: json['merge_method'] != null
+                ? PullsMergeRequestBodyMergeMethod.fromJson(
+                    json['merge_method'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (commitTitle case final value?) 'commit_title': value,
-    if (commitMessage case final value?) 'commit_message': value,
-    if (sha case final value?) 'sha': value,
-    if (mergeMethod case final value?) 'merge_method': value.toJson(),
-  };
+        if (commitTitle case final value?) 'commit_title': value,
+        if (commitMessage case final value?) 'commit_message': value,
+        if (sha case final value?) 'sha': value,
+        if (mergeMethod case final value?) 'merge_method': value.toJson(),
+      };
 }
 
 class PullsMergeAsyncRequestBody implements SdkJsonModel {
   /// Title for the automatic commit message. Only supported for direct merges.
   final String? commitTitle;
+
   /// Extra detail to append to automatic commit message. Only supported for direct merges.
   final String? commitMessage;
+
   /// SHA that pull request head must match to allow merge. If not provided, the current head of the PR at the time of
   /// the request will be used; if the PR is pushed in between the merge being requested and being executed, the merge
   /// will be cancelled.
   final String? sha;
+
   /// The merge method to use for a direct merge. Only supported for direct merges.
   final PullsMergeAsyncRequestBodyMergeMethod? mergeMethod;
+
   /// The action that will be taken to merge the pull request. `direct_merge` merges the pull request directly without
   /// using a merge queue; `merge_queue` adds the pull request to a merge queue; `default` uses a merge queue if one is
   /// configured for the target branch, or merges directly otherwise. If omitted, defaults to `default`.
   final PullsMergeAsyncRequestBodyMergeAction? mergeAction;
+
   /// Whether to bypass repository rules that the authenticated actor is permitted to bypass.
   final bool? bypassRules;
 
@@ -255,48 +312,65 @@ class PullsMergeAsyncRequestBody implements SdkJsonModel {
     Object? mergeMethod = sdkOmittedValue,
     Object? mergeAction = sdkOmittedValue,
     Object? bypassRules = sdkOmittedValue,
-  }) => PullsMergeAsyncRequestBody(
-    commitTitle: identical(commitTitle, sdkOmittedValue) ? this.commitTitle : commitTitle as String?,
-    commitMessage: identical(commitMessage, sdkOmittedValue) ? this.commitMessage : commitMessage as String?,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
-    mergeMethod: identical(
-      mergeMethod,
-      sdkOmittedValue,
-    ) ? this.mergeMethod : mergeMethod as PullsMergeAsyncRequestBodyMergeMethod?,
-    mergeAction: identical(
-      mergeAction,
-      sdkOmittedValue,
-    ) ? this.mergeAction : mergeAction as PullsMergeAsyncRequestBodyMergeAction?,
-    bypassRules: identical(bypassRules, sdkOmittedValue) ? this.bypassRules : bypassRules as bool?,
-  );
+  }) =>
+      PullsMergeAsyncRequestBody(
+        commitTitle: identical(commitTitle, sdkOmittedValue)
+            ? this.commitTitle
+            : commitTitle as String?,
+        commitMessage: identical(commitMessage, sdkOmittedValue)
+            ? this.commitMessage
+            : commitMessage as String?,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
+        mergeMethod: identical(
+          mergeMethod,
+          sdkOmittedValue,
+        )
+            ? this.mergeMethod
+            : mergeMethod as PullsMergeAsyncRequestBodyMergeMethod?,
+        mergeAction: identical(
+          mergeAction,
+          sdkOmittedValue,
+        )
+            ? this.mergeAction
+            : mergeAction as PullsMergeAsyncRequestBodyMergeAction?,
+        bypassRules: identical(bypassRules, sdkOmittedValue)
+            ? this.bypassRules
+            : bypassRules as bool?,
+      );
 
-  factory PullsMergeAsyncRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullsMergeAsyncRequestBody(
-    commitTitle: json['commit_title'] as String?,
-    commitMessage: json['commit_message'] as String?,
-    sha: json['sha'] as String?,
-    mergeMethod: json['merge_method'] != null
-      ? PullsMergeAsyncRequestBodyMergeMethod.fromJson(json['merge_method'] as String)
-      : null,
-    mergeAction: json['merge_action'] != null
-      ? PullsMergeAsyncRequestBodyMergeAction.fromJson(json['merge_action'] as String)
-      : null,
-    bypassRules: json['bypass_rules'] as bool?,
-  ), json);
+  factory PullsMergeAsyncRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullsMergeAsyncRequestBody(
+            commitTitle: json['commit_title'] as String?,
+            commitMessage: json['commit_message'] as String?,
+            sha: json['sha'] as String?,
+            mergeMethod: json['merge_method'] != null
+                ? PullsMergeAsyncRequestBodyMergeMethod.fromJson(
+                    json['merge_method'] as String)
+                : null,
+            mergeAction: json['merge_action'] != null
+                ? PullsMergeAsyncRequestBodyMergeAction.fromJson(
+                    json['merge_action'] as String)
+                : null,
+            bypassRules: json['bypass_rules'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (commitTitle case final value?) 'commit_title': value,
-    if (commitMessage case final value?) 'commit_message': value,
-    if (sha case final value?) 'sha': value,
-    if (mergeMethod case final value?) 'merge_method': value.toJson(),
-    if (mergeAction case final value?) 'merge_action': value.toJson(),
-    if (bypassRules case final value?) 'bypass_rules': value,
-  };
+        if (commitTitle case final value?) 'commit_title': value,
+        if (commitMessage case final value?) 'commit_message': value,
+        if (sha case final value?) 'sha': value,
+        if (mergeMethod case final value?) 'merge_method': value.toJson(),
+        if (mergeAction case final value?) 'merge_action': value.toJson(),
+        if (bypassRules case final value?) 'bypass_rules': value,
+      };
 }
 
 class PullsRequestReviewersRequestBody implements SdkJsonModel {
   /// An array of user `login`s that will be requested.
   final List<String>? reviewers;
+
   /// An array of team `slug`s that will be requested.
   final List<String>? teamReviewers;
 
@@ -310,31 +384,44 @@ class PullsRequestReviewersRequestBody implements SdkJsonModel {
   PullsRequestReviewersRequestBody _copyWith({
     Object? reviewers = sdkOmittedValue,
     Object? teamReviewers = sdkOmittedValue,
-  }) => PullsRequestReviewersRequestBody(
-    reviewers: identical(reviewers, sdkOmittedValue) ? this.reviewers : reviewers as List<String>?,
-    teamReviewers: identical(teamReviewers, sdkOmittedValue) ? this.teamReviewers : teamReviewers as List<String>?,
-  );
+  }) =>
+      PullsRequestReviewersRequestBody(
+        reviewers: identical(reviewers, sdkOmittedValue)
+            ? this.reviewers
+            : reviewers as List<String>?,
+        teamReviewers: identical(teamReviewers, sdkOmittedValue)
+            ? this.teamReviewers
+            : teamReviewers as List<String>?,
+      );
 
-  factory PullsRequestReviewersRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullsRequestReviewersRequestBody(
-    reviewers: (json['reviewers'] as List?)?.map((e) => e as String).toList(),
-    teamReviewers: (json['team_reviewers'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory PullsRequestReviewersRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullsRequestReviewersRequestBody(
+            reviewers:
+                (json['reviewers'] as List?)?.map((e) => e as String).toList(),
+            teamReviewers: (json['team_reviewers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reviewers case final value?) 'reviewers': value,
-    if (teamReviewers case final value?) 'team_reviewers': value,
-  };
+        if (reviewers case final value?) 'reviewers': value,
+        if (teamReviewers case final value?) 'team_reviewers': value,
+      };
 }
 
 class PullsRemoveRequestedReviewersRequestBody implements SdkJsonModel {
   /// An array of user `login`s that will be removed.
   final List<String> reviewers;
+
   /// An array of team `slug`s that will be removed.
   final List<String>? teamReviewers;
 
-  const PullsRemoveRequestedReviewersRequestBody({required this.reviewers, this.teamReviewers});
+  const PullsRemoveRequestedReviewersRequestBody(
+      {required this.reviewers, this.teamReviewers});
 
   PullsRemoveRequestedReviewersRequestBody Function({
     List<String> reviewers,
@@ -344,31 +431,45 @@ class PullsRemoveRequestedReviewersRequestBody implements SdkJsonModel {
   PullsRemoveRequestedReviewersRequestBody _copyWith({
     Object? reviewers = sdkOmittedValue,
     Object? teamReviewers = sdkOmittedValue,
-  }) => PullsRemoveRequestedReviewersRequestBody(
-    reviewers: identical(reviewers, sdkOmittedValue) ? this.reviewers : reviewers as List<String>,
-    teamReviewers: identical(teamReviewers, sdkOmittedValue) ? this.teamReviewers : teamReviewers as List<String>?,
-  );
+  }) =>
+      PullsRemoveRequestedReviewersRequestBody(
+        reviewers: identical(reviewers, sdkOmittedValue)
+            ? this.reviewers
+            : reviewers as List<String>,
+        teamReviewers: identical(teamReviewers, sdkOmittedValue)
+            ? this.teamReviewers
+            : teamReviewers as List<String>?,
+      );
 
-  factory PullsRemoveRequestedReviewersRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullsRemoveRequestedReviewersRequestBody(
-    reviewers: sdkRequired<List<String>>((json['reviewers'] as List?)?.map((e) => e as String).toList(), 'reviewers'),
-    teamReviewers: (json['team_reviewers'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory PullsRemoveRequestedReviewersRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullsRemoveRequestedReviewersRequestBody(
+            reviewers: sdkRequired<List<String>>(
+                (json['reviewers'] as List?)?.map((e) => e as String).toList(),
+                'reviewers'),
+            teamReviewers: (json['team_reviewers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'reviewers': reviewers,
-    if (teamReviewers case final value?) 'team_reviewers': value,
-  };
+        'reviewers': reviewers,
+        if (teamReviewers case final value?) 'team_reviewers': value,
+      };
 }
 
 class PullsRerequestReviewersRequestBody implements SdkJsonModel {
   /// An array of user `login`s whose reviews will be rerequested.
   final List<String>? reviewers;
+
   /// An array of team `slug`s whose reviews will be rerequested.
   final List<String>? teamReviewers;
 
-  const PullsRerequestReviewersRequestBody({this.reviewers, this.teamReviewers});
+  const PullsRerequestReviewersRequestBody(
+      {this.reviewers, this.teamReviewers});
 
   PullsRerequestReviewersRequestBody Function({
     List<String>? reviewers,
@@ -378,20 +479,31 @@ class PullsRerequestReviewersRequestBody implements SdkJsonModel {
   PullsRerequestReviewersRequestBody _copyWith({
     Object? reviewers = sdkOmittedValue,
     Object? teamReviewers = sdkOmittedValue,
-  }) => PullsRerequestReviewersRequestBody(
-    reviewers: identical(reviewers, sdkOmittedValue) ? this.reviewers : reviewers as List<String>?,
-    teamReviewers: identical(teamReviewers, sdkOmittedValue) ? this.teamReviewers : teamReviewers as List<String>?,
-  );
+  }) =>
+      PullsRerequestReviewersRequestBody(
+        reviewers: identical(reviewers, sdkOmittedValue)
+            ? this.reviewers
+            : reviewers as List<String>?,
+        teamReviewers: identical(teamReviewers, sdkOmittedValue)
+            ? this.teamReviewers
+            : teamReviewers as List<String>?,
+      );
 
-  factory PullsRerequestReviewersRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullsRerequestReviewersRequestBody(
-    reviewers: (json['reviewers'] as List?)?.map((e) => e as String).toList(),
-    teamReviewers: (json['team_reviewers'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory PullsRerequestReviewersRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullsRerequestReviewersRequestBody(
+            reviewers:
+                (json['reviewers'] as List?)?.map((e) => e as String).toList(),
+            teamReviewers: (json['team_reviewers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reviewers case final value?) 'reviewers': value,
-    if (teamReviewers case final value?) 'team_reviewers': value,
-  };
+        if (reviewers case final value?) 'reviewers': value,
+        if (teamReviewers case final value?) 'team_reviewers': value,
+      };
 }

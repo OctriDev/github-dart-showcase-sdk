@@ -8,35 +8,46 @@ part of 'actions.dart';
 class PublicIp implements SdkJsonModel {
   /// Whether public IP is enabled.
   final bool? enabled;
+
   /// The prefix for the public IP.
   final String? prefix;
+
   /// The length of the IP prefix.
   final int? length;
 
   const PublicIp({this.enabled, this.prefix, this.length});
 
-  PublicIp Function({bool? enabled, String? prefix, int? length}) get copyWith => _copyWith;
+  PublicIp Function({bool? enabled, String? prefix, int? length})
+      get copyWith => _copyWith;
 
   PublicIp _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? prefix = sdkOmittedValue,
     Object? length = sdkOmittedValue,
-  }) => PublicIp(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    prefix: identical(prefix, sdkOmittedValue) ? this.prefix : prefix as String?,
-    length: identical(length, sdkOmittedValue) ? this.length : length as int?,
-  );
+  }) =>
+      PublicIp(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        prefix: identical(prefix, sdkOmittedValue)
+            ? this.prefix
+            : prefix as String?,
+        length:
+            identical(length, sdkOmittedValue) ? this.length : length as int?,
+      );
 
-  factory PublicIp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PublicIp(
-    enabled: json['enabled'] as bool?,
-    prefix: json['prefix'] as String?,
-    length: (json['length'] as num?)?.toInt(),
-  ), json);
+  factory PublicIp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PublicIp(
+        enabled: json['enabled'] as bool?,
+        prefix: json['prefix'] as String?,
+        length: (json['length'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-    if (prefix case final value?) 'prefix': value,
-    if (length case final value?) 'length': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+        if (prefix case final value?) 'prefix': value,
+        if (length case final value?) 'length': value,
+      };
 }

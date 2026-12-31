@@ -8,20 +8,28 @@ part of 'webhooks_label.dart';
 class WebhooksLabel implements SdkJsonModel {
   /// 6-character hex code, without the leading #, identifying the color
   final String color;
+
   /// Required `boolean` value serialized in the `default` wire field.
   final bool default_;
+
   /// Required `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Timestamp indicating when the label was archived, or `null` if it has not been archived.
   final String? archivedAt;
+
   /// The user who archived the label, or `null` if it has not been archived.
   final SimpleUser? archivedBy;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// The name of the label.
   final String name;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// URL for the label
   final String url;
 
@@ -59,62 +67,84 @@ class WebhooksLabel implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhooksLabel(
-    color: identical(color, sdkOmittedValue) ? this.color : color as String,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    archivedBy: identical(archivedBy, sdkOmittedValue) ? this.archivedBy : archivedBy as SimpleUser?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhooksLabel(
+        color: identical(color, sdkOmittedValue) ? this.color : color as String,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        archivedBy: identical(archivedBy, sdkOmittedValue)
+            ? this.archivedBy
+            : archivedBy as SimpleUser?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhooksLabel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksLabel(
-    color: sdkRequired<String>(json['color'] as String?, 'color'),
-    default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
-    description: json['description'] as String?,
-    archivedAt: json['archived_at'] as String?,
-    archivedBy: json['archived_by'] != null ? SimpleUser.fromJson(json['archived_by'] as Map<String, dynamic>) : null,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhooksLabel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebhooksLabel(
+        color: sdkRequired<String>(json['color'] as String?, 'color'),
+        default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
+        description: json['description'] as String?,
+        archivedAt: json['archived_at'] as String?,
+        archivedBy: json['archived_by'] != null
+            ? SimpleUser.fromJson(json['archived_by'] as Map<String, dynamic>)
+            : null,
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'color': color,
-    'default': default_,
-    'description': description,
-    'archived_at': archivedAt,
-    'archived_by': archivedBy?.toJson(),
-    'id': id,
-    'name': name,
-    'node_id': nodeId,
-    'url': url,
-  };
+        'color': color,
+        'default': default_,
+        'description': description,
+        'archived_at': archivedAt,
+        'archived_by': archivedBy?.toJson(),
+        'id': id,
+        'name': name,
+        'node_id': nodeId,
+        'url': url,
+      };
 }
 
 /// Typed representation of the `WebhooksLabelArchived` API schema.
 class WebhooksLabelArchived implements SdkJsonModel {
   /// 6-character hex code, without the leading #, identifying the color
   final String color;
+
   /// Required `boolean` value serialized in the `default` wire field.
   final bool default_;
+
   /// Required `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Timestamp indicating when the label was archived.
   final String archivedAt;
+
   /// The user who archived the label.
   final SimpleUser archivedBy;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// The name of the label.
   final String name;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// URL for the label
   final String url;
 
@@ -152,65 +182,90 @@ class WebhooksLabelArchived implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhooksLabelArchived(
-    color: identical(color, sdkOmittedValue) ? this.color : color as String,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String,
-    archivedBy: identical(archivedBy, sdkOmittedValue) ? this.archivedBy : archivedBy as SimpleUser,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhooksLabelArchived(
+        color: identical(color, sdkOmittedValue) ? this.color : color as String,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String,
+        archivedBy: identical(archivedBy, sdkOmittedValue)
+            ? this.archivedBy
+            : archivedBy as SimpleUser,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhooksLabelArchived.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksLabelArchived(
-    color: sdkRequired<String>(json['color'] as String?, 'color'),
-    default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
-    description: json['description'] as String?,
-    archivedAt: sdkRequired<String>(json['archived_at'] as String?, 'archived_at'),
-    archivedBy: sdkRequired<SimpleUser>(
-      json['archived_by'] != null ? SimpleUser.fromJson(json['archived_by'] as Map<String, dynamic>) : null,
-      'archived_by',
-    ),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhooksLabelArchived.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksLabelArchived(
+            color: sdkRequired<String>(json['color'] as String?, 'color'),
+            default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
+            description: json['description'] as String?,
+            archivedAt: sdkRequired<String>(
+                json['archived_at'] as String?, 'archived_at'),
+            archivedBy: sdkRequired<SimpleUser>(
+              json['archived_by'] != null
+                  ? SimpleUser.fromJson(
+                      json['archived_by'] as Map<String, dynamic>)
+                  : null,
+              'archived_by',
+            ),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'color': color,
-    'default': default_,
-    'description': description,
-    'archived_at': archivedAt,
-    'archived_by': archivedBy.toJson(),
-    'id': id,
-    'name': name,
-    'node_id': nodeId,
-    'url': url,
-  };
+        'color': color,
+        'default': default_,
+        'description': description,
+        'archived_at': archivedAt,
+        'archived_by': archivedBy.toJson(),
+        'id': id,
+        'name': name,
+        'node_id': nodeId,
+        'url': url,
+      };
 }
 
 /// Typed representation of the `WebhooksLabelUnarchived` API schema.
 class WebhooksLabelUnarchived implements SdkJsonModel {
   /// 6-character hex code, without the leading #, identifying the color
   final String color;
+
   /// Required `boolean` value serialized in the `default` wire field.
   final bool default_;
+
   /// Required `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Timestamp indicating when the label was archived. This is `null` after the label is unarchived.
   final String? archivedAt;
+
   /// The user who archived the label. This is `null` after the label is unarchived.
   final SimpleUser? archivedBy;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// The name of the label.
   final String name;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// URL for the label
   final String url;
 
@@ -248,40 +303,56 @@ class WebhooksLabelUnarchived implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhooksLabelUnarchived(
-    color: identical(color, sdkOmittedValue) ? this.color : color as String,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    archivedBy: identical(archivedBy, sdkOmittedValue) ? this.archivedBy : archivedBy as SimpleUser?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhooksLabelUnarchived(
+        color: identical(color, sdkOmittedValue) ? this.color : color as String,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        archivedBy: identical(archivedBy, sdkOmittedValue)
+            ? this.archivedBy
+            : archivedBy as SimpleUser?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhooksLabelUnarchived.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksLabelUnarchived(
-    color: sdkRequired<String>(json['color'] as String?, 'color'),
-    default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
-    description: json['description'] as String?,
-    archivedAt: json['archived_at'] as String?,
-    archivedBy: json['archived_by'] != null ? SimpleUser.fromJson(json['archived_by'] as Map<String, dynamic>) : null,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhooksLabelUnarchived.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksLabelUnarchived(
+            color: sdkRequired<String>(json['color'] as String?, 'color'),
+            default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
+            description: json['description'] as String?,
+            archivedAt: json['archived_at'] as String?,
+            archivedBy: json['archived_by'] != null
+                ? SimpleUser.fromJson(
+                    json['archived_by'] as Map<String, dynamic>)
+                : null,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'color': color,
-    'default': default_,
-    'description': description,
-    'archived_at': archivedAt,
-    'archived_by': archivedBy?.toJson(),
-    'id': id,
-    'name': name,
-    'node_id': nodeId,
-    'url': url,
-  };
+        'color': color,
+        'default': default_,
+        'description': description,
+        'archived_at': archivedAt,
+        'archived_by': archivedBy?.toJson(),
+        'id': id,
+        'name': name,
+        'node_id': nodeId,
+        'url': url,
+      };
 }

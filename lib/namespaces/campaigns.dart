@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class CampaignsNamespace {
   final ClientConfig _config;
   CampaignsNamespace(ClientConfig config) : _config = config;
+
   /// Lists campaigns in an organization. The authenticated user must be an owner or security manager for the
   /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
   /// `security_events` scope to use this endpoint.
@@ -41,7 +42,8 @@ class CampaignsNamespace {
       List<String>? managers,
       List<String>? teamManagers,
       String? contactLink,
-      List<CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem>? codeScanningAlerts,
+      List<CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem>?
+          codeScanningAlerts,
       bool? generateIssues,
       RequestOptions? requestOptions}) async {
     return campaigns_methods.campaignsCreateCampaign(
@@ -117,5 +119,4 @@ class CampaignsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

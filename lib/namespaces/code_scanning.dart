@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class CodeScanningNamespace {
   final ClientConfig _config;
   CodeScanningNamespace(ClientConfig config) : _config = config;
+
   /// Gets the AI Scan setting stored on an organization. The response reports the value stored on the organization.
   /// Organization respects enterprise policy. The authenticated user must be an owner or security manager for the
   /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`,
@@ -24,11 +25,10 @@ class CodeScanningNamespace {
   /// enabling is rejected when the enterprise disallows AI Scan. OAuth app tokens and personal access tokens (classic)
   /// need the `admin:org`, `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org`
   /// or `repo`; security managers need `write:org`.
-  Future<CodeScanningAiScanOrgSettings>
-      updateAiScanEnablementForOrg(
-          {required String org,
-          CodeScanningAiScanOrgEnablementUpdatePrScan? prScan,
-          RequestOptions? requestOptions}) async {
+  Future<CodeScanningAiScanOrgSettings> updateAiScanEnablementForOrg(
+      {required String org,
+      CodeScanningAiScanOrgEnablementUpdatePrScan? prScan,
+      RequestOptions? requestOptions}) async {
     return code_scanning_methods.codeScanningUpdateAiScanEnablementForOrg(
       _config,
       org: org,
@@ -484,14 +484,13 @@ class CodeScanningNamespace {
   /// Gets the analysis status of a repository in a CodeQL variant analysis. OAuth app tokens and personal access tokens
   /// (classic) need the `security_events` scope to use this endpoint with private or public repositories, or the
   /// `public_repo` scope to use this endpoint with only public repositories.
-  Future<CodeScanningVariantAnalysisRepoTask>
-      getVariantAnalysisRepoTask(
-          {required String owner,
-          required String repo,
-          required int codeqlVariantAnalysisId,
-          required String repoOwner,
-          required String repoName,
-          RequestOptions? requestOptions}) async {
+  Future<CodeScanningVariantAnalysisRepoTask> getVariantAnalysisRepoTask(
+      {required String owner,
+      required String repo,
+      required int codeqlVariantAnalysisId,
+      required String repoOwner,
+      required String repoName,
+      RequestOptions? requestOptions}) async {
     return code_scanning_methods.codeScanningGetVariantAnalysisRepoTask(
       _config,
       owner: owner,
@@ -607,5 +606,4 @@ class CodeScanningNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

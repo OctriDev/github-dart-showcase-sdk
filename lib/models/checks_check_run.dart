@@ -8,12 +8,16 @@ part of 'checks.dart';
 class CheckRunOutput implements SdkJsonModel {
   /// Required `string` value serialized in the `title` wire field.
   final String? title;
+
   /// Required `string` value serialized in the `summary` wire field.
   final String? summary;
+
   /// Required `string` value serialized in the `text` wire field.
   final String? text;
+
   /// Required `integer` value serialized in the `annotations_count` wire field.
   final int annotationsCount;
+
   /// Required `uri`-formatted value serialized in the `annotations_url` wire field.
   final String annotationsUrl;
 
@@ -39,30 +43,42 @@ class CheckRunOutput implements SdkJsonModel {
     Object? text = sdkOmittedValue,
     Object? annotationsCount = sdkOmittedValue,
     Object? annotationsUrl = sdkOmittedValue,
-  }) => CheckRunOutput(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as String?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    annotationsCount: identical(annotationsCount, sdkOmittedValue) ? this.annotationsCount : annotationsCount as int,
-    annotationsUrl: identical(annotationsUrl, sdkOmittedValue) ? this.annotationsUrl : annotationsUrl as String,
-  );
+  }) =>
+      CheckRunOutput(
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as String?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        annotationsCount: identical(annotationsCount, sdkOmittedValue)
+            ? this.annotationsCount
+            : annotationsCount as int,
+        annotationsUrl: identical(annotationsUrl, sdkOmittedValue)
+            ? this.annotationsUrl
+            : annotationsUrl as String,
+      );
 
-  factory CheckRunOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CheckRunOutput(
-    title: json['title'] as String?,
-    summary: json['summary'] as String?,
-    text: json['text'] as String?,
-    annotationsCount: sdkRequired<int>((json['annotations_count'] as num?)?.toInt(), 'annotations_count'),
-    annotationsUrl: sdkRequired<String>(json['annotations_url'] as String?, 'annotations_url'),
-  ), json);
+  factory CheckRunOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CheckRunOutput(
+        title: json['title'] as String?,
+        summary: json['summary'] as String?,
+        text: json['text'] as String?,
+        annotationsCount: sdkRequired<int>(
+            (json['annotations_count'] as num?)?.toInt(), 'annotations_count'),
+        annotationsUrl: sdkRequired<String>(
+            json['annotations_url'] as String?, 'annotations_url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'title': title,
-    'summary': summary,
-    'text': text,
-    'annotations_count': annotationsCount,
-    'annotations_url': annotationsUrl,
-  };
+        'title': title,
+        'summary': summary,
+        'text': text,
+        'annotations_count': annotationsCount,
+        'annotations_url': annotationsUrl,
+      };
 }
 
 /// Required object value serialized in the `check_suite` wire field.
@@ -74,58 +90,78 @@ class CheckRunCheckSuite implements SdkJsonModel {
 
   CheckRunCheckSuite Function({int id}) get copyWith => _copyWith;
 
-  CheckRunCheckSuite _copyWith({Object? id = sdkOmittedValue}) => CheckRunCheckSuite(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-  );
+  CheckRunCheckSuite _copyWith({Object? id = sdkOmittedValue}) =>
+      CheckRunCheckSuite(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+      );
 
-  factory CheckRunCheckSuite.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CheckRunCheckSuite(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-  ), json);
+  factory CheckRunCheckSuite.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CheckRunCheckSuite(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 /// A check performed on the code of a given code change
 class CheckRun implements SdkJsonModel {
   /// The id of the check.
   final int id;
+
   /// The SHA of the commit that is being checked.
   final String headSha;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `string` value serialized in the `external_id` wire field.
   final String? externalId;
+
   /// Required `string` value serialized in the `url` wire field.
   final String url;
+
   /// Required `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Required `string` value serialized in the `details_url` wire field.
   final String? detailsUrl;
+
   /// The phase of the lifecycle that the check is currently in. Statuses of waiting, requested, and pending are
   /// reserved for GitHub Actions check runs.
   final CheckRunStatus status;
+
   /// Required enumerated value serialized in the `conclusion` wire field.
   final CheckRunConclusion? conclusion;
+
   /// Required `date-time`-formatted value serialized in the `started_at` wire field.
   final String? startedAt;
+
   /// Required `date-time`-formatted value serialized in the `completed_at` wire field.
   final String? completedAt;
+
   /// Required object value serialized in the `output` wire field.
   final CheckRunOutput output;
+
   /// The name of the check.
   final String name;
+
   /// Required object value serialized in the `check_suite` wire field.
   final CheckRunCheckSuite? checkSuite;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final NullableIntegration? app;
+
   /// Pull requests that are open with a `head_sha` or `head_branch` that matches the check. The returned pull requests
   /// do not necessarily indicate pull requests that triggered the check.
   final List<PullRequestMinimal> pullRequests;
+
   /// A deployment created as the result of an Actions check run from a workflow that references an environment
   final DeploymentSimple? deployment;
 
@@ -187,80 +223,123 @@ class CheckRun implements SdkJsonModel {
     Object? app = sdkOmittedValue,
     Object? pullRequests = sdkOmittedValue,
     Object? deployment = sdkOmittedValue,
-  }) => CheckRun(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    headSha: identical(headSha, sdkOmittedValue) ? this.headSha : headSha as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    detailsUrl: identical(detailsUrl, sdkOmittedValue) ? this.detailsUrl : detailsUrl as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as CheckRunStatus,
-    conclusion: identical(conclusion, sdkOmittedValue) ? this.conclusion : conclusion as CheckRunConclusion?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as CheckRunOutput,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    checkSuite: identical(checkSuite, sdkOmittedValue) ? this.checkSuite : checkSuite as CheckRunCheckSuite?,
-    app: identical(app, sdkOmittedValue) ? this.app : app as NullableIntegration?,
-    pullRequests: identical(
-      pullRequests,
-      sdkOmittedValue,
-    ) ? this.pullRequests : pullRequests as List<PullRequestMinimal>,
-    deployment: identical(deployment, sdkOmittedValue) ? this.deployment : deployment as DeploymentSimple?,
-  );
+  }) =>
+      CheckRun(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        headSha: identical(headSha, sdkOmittedValue)
+            ? this.headSha
+            : headSha as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        detailsUrl: identical(detailsUrl, sdkOmittedValue)
+            ? this.detailsUrl
+            : detailsUrl as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as CheckRunStatus,
+        conclusion: identical(conclusion, sdkOmittedValue)
+            ? this.conclusion
+            : conclusion as CheckRunConclusion?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as CheckRunOutput,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        checkSuite: identical(checkSuite, sdkOmittedValue)
+            ? this.checkSuite
+            : checkSuite as CheckRunCheckSuite?,
+        app: identical(app, sdkOmittedValue)
+            ? this.app
+            : app as NullableIntegration?,
+        pullRequests: identical(
+          pullRequests,
+          sdkOmittedValue,
+        )
+            ? this.pullRequests
+            : pullRequests as List<PullRequestMinimal>,
+        deployment: identical(deployment, sdkOmittedValue)
+            ? this.deployment
+            : deployment as DeploymentSimple?,
+      );
 
-  factory CheckRun.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CheckRun(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    headSha: sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    externalId: json['external_id'] as String?,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: json['html_url'] as String?,
-    detailsUrl: json['details_url'] as String?,
-    status: sdkRequired<CheckRunStatus>(
-      json['status'] != null ? CheckRunStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    conclusion: json['conclusion'] != null ? CheckRunConclusion.fromJson(json['conclusion'] as String) : null,
-    startedAt: json['started_at'] as String?,
-    completedAt: json['completed_at'] as String?,
-    output: sdkRequired<CheckRunOutput>(
-      json['output'] != null ? CheckRunOutput.fromJson(json['output'] as Map<String, dynamic>) : null,
-      'output',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    checkSuite: json['check_suite'] != null ? CheckRunCheckSuite.fromJson(
-      json['check_suite'] as Map<String, dynamic>
-    ) : null,
-    app: json['app'] != null ? NullableIntegration.fromJson(json['app'] as Map<String, dynamic>) : null,
-    pullRequests: sdkRequired<List<PullRequestMinimal>>(
-      (json['pull_requests'] as List?)?.map((e) => PullRequestMinimal.fromJson(e as Map<String, dynamic>)).toList(),
-      'pull_requests',
-    ),
-    deployment: json['deployment'] != null ? DeploymentSimple.fromJson(
-      json['deployment'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CheckRun.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CheckRun(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        headSha: sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        externalId: json['external_id'] as String?,
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        htmlUrl: json['html_url'] as String?,
+        detailsUrl: json['details_url'] as String?,
+        status: sdkRequired<CheckRunStatus>(
+          json['status'] != null
+              ? CheckRunStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        conclusion: json['conclusion'] != null
+            ? CheckRunConclusion.fromJson(json['conclusion'] as String)
+            : null,
+        startedAt: json['started_at'] as String?,
+        completedAt: json['completed_at'] as String?,
+        output: sdkRequired<CheckRunOutput>(
+          json['output'] != null
+              ? CheckRunOutput.fromJson(json['output'] as Map<String, dynamic>)
+              : null,
+          'output',
+        ),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        checkSuite: json['check_suite'] != null
+            ? CheckRunCheckSuite.fromJson(
+                json['check_suite'] as Map<String, dynamic>)
+            : null,
+        app: json['app'] != null
+            ? NullableIntegration.fromJson(json['app'] as Map<String, dynamic>)
+            : null,
+        pullRequests: sdkRequired<List<PullRequestMinimal>>(
+          (json['pull_requests'] as List?)
+              ?.map(
+                  (e) => PullRequestMinimal.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'pull_requests',
+        ),
+        deployment: json['deployment'] != null
+            ? DeploymentSimple.fromJson(
+                json['deployment'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'head_sha': headSha,
-    'node_id': nodeId,
-    'external_id': externalId,
-    'url': url,
-    'html_url': htmlUrl,
-    'details_url': detailsUrl,
-    'status': status.toJson(),
-    'conclusion': conclusion?.toJson(),
-    'started_at': startedAt,
-    'completed_at': completedAt,
-    'output': output.toJson(),
-    'name': name,
-    'check_suite': checkSuite?.toJson(),
-    'app': app?.toJson(),
-    'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
-    if (deployment case final value?) 'deployment': value.toJson(),
-  };
+        'id': id,
+        'head_sha': headSha,
+        'node_id': nodeId,
+        'external_id': externalId,
+        'url': url,
+        'html_url': htmlUrl,
+        'details_url': detailsUrl,
+        'status': status.toJson(),
+        'conclusion': conclusion?.toJson(),
+        'started_at': startedAt,
+        'completed_at': completedAt,
+        'output': output.toJson(),
+        'name': name,
+        'check_suite': checkSuite?.toJson(),
+        'app': app?.toJson(),
+        'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
+        if (deployment case final value?) 'deployment': value.toJson(),
+      };
 }

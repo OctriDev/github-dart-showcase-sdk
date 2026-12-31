@@ -11,23 +11,27 @@ class WebhookPullRequestEditedChangesBaseRef implements SdkJsonModel {
 
   const WebhookPullRequestEditedChangesBaseRef({required this.from});
 
-  WebhookPullRequestEditedChangesBaseRef Function({String from}) get copyWith => _copyWith;
+  WebhookPullRequestEditedChangesBaseRef Function({String from}) get copyWith =>
+      _copyWith;
 
   WebhookPullRequestEditedChangesBaseRef _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookPullRequestEditedChangesBaseRef(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookPullRequestEditedChangesBaseRef(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhookPullRequestEditedChangesBaseRef.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestEditedChangesBaseRef(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhookPullRequestEditedChangesBaseRef.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestEditedChangesBaseRef(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 /// Required object value serialized in the `sha` wire field.
@@ -37,33 +41,39 @@ class WebhookPullRequestEditedChangesBaseSha implements SdkJsonModel {
 
   const WebhookPullRequestEditedChangesBaseSha({required this.from});
 
-  WebhookPullRequestEditedChangesBaseSha Function({String from}) get copyWith => _copyWith;
+  WebhookPullRequestEditedChangesBaseSha Function({String from}) get copyWith =>
+      _copyWith;
 
   WebhookPullRequestEditedChangesBaseSha _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookPullRequestEditedChangesBaseSha(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookPullRequestEditedChangesBaseSha(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhookPullRequestEditedChangesBaseSha.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestEditedChangesBaseSha(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhookPullRequestEditedChangesBaseSha.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestEditedChangesBaseSha(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 /// Optional object value serialized in the `base` wire field.
 class WebhookPullRequestEditedChangesBase implements SdkJsonModel {
   /// Required object value serialized in the `ref` wire field.
   final WebhookPullRequestEditedChangesBaseRef ref;
+
   /// Required object value serialized in the `sha` wire field.
   final WebhookPullRequestEditedChangesBaseSha sha;
 
-  const WebhookPullRequestEditedChangesBase({required this.ref, required this.sha});
+  const WebhookPullRequestEditedChangesBase(
+      {required this.ref, required this.sha});
 
   WebhookPullRequestEditedChangesBase Function({
     WebhookPullRequestEditedChangesBaseRef ref,
@@ -73,28 +83,42 @@ class WebhookPullRequestEditedChangesBase implements SdkJsonModel {
   WebhookPullRequestEditedChangesBase _copyWith({
     Object? ref = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => WebhookPullRequestEditedChangesBase(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as WebhookPullRequestEditedChangesBaseRef,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as WebhookPullRequestEditedChangesBaseSha,
-  );
+  }) =>
+      WebhookPullRequestEditedChangesBase(
+        ref: identical(ref, sdkOmittedValue)
+            ? this.ref
+            : ref as WebhookPullRequestEditedChangesBaseRef,
+        sha: identical(sha, sdkOmittedValue)
+            ? this.sha
+            : sha as WebhookPullRequestEditedChangesBaseSha,
+      );
 
-  factory WebhookPullRequestEditedChangesBase.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestEditedChangesBase(
-    ref: sdkRequired<WebhookPullRequestEditedChangesBaseRef>(
-      json['ref'] != null ? WebhookPullRequestEditedChangesBaseRef.fromJson(json['ref'] as Map<String, dynamic>) : null,
-      'ref',
-    ),
-    sha: sdkRequired<WebhookPullRequestEditedChangesBaseSha>(
-      json['sha'] != null ? WebhookPullRequestEditedChangesBaseSha.fromJson(json['sha'] as Map<String, dynamic>) : null,
-      'sha',
-    ),
-  ), json);
+  factory WebhookPullRequestEditedChangesBase.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestEditedChangesBase(
+            ref: sdkRequired<WebhookPullRequestEditedChangesBaseRef>(
+              json['ref'] != null
+                  ? WebhookPullRequestEditedChangesBaseRef.fromJson(
+                      json['ref'] as Map<String, dynamic>)
+                  : null,
+              'ref',
+            ),
+            sha: sdkRequired<WebhookPullRequestEditedChangesBaseSha>(
+              json['sha'] != null
+                  ? WebhookPullRequestEditedChangesBaseSha.fromJson(
+                      json['sha'] as Map<String, dynamic>)
+                  : null,
+              'sha',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref.toJson(),
-    'sha': sha.toJson(),
-  };
+        'ref': ref.toJson(),
+        'sha': sha.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `body` wire field.
@@ -104,23 +128,27 @@ class WebhookPullRequestEditedChangesBody implements SdkJsonModel {
 
   const WebhookPullRequestEditedChangesBody({required this.from});
 
-  WebhookPullRequestEditedChangesBody Function({String from}) get copyWith => _copyWith;
+  WebhookPullRequestEditedChangesBody Function({String from}) get copyWith =>
+      _copyWith;
 
   WebhookPullRequestEditedChangesBody _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookPullRequestEditedChangesBody(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookPullRequestEditedChangesBody(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhookPullRequestEditedChangesBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestEditedChangesBody(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhookPullRequestEditedChangesBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestEditedChangesBody(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 /// Optional object value serialized in the `title` wire field.
@@ -130,31 +158,37 @@ class WebhookPullRequestEditedChangesTitle implements SdkJsonModel {
 
   const WebhookPullRequestEditedChangesTitle({required this.from});
 
-  WebhookPullRequestEditedChangesTitle Function({String from}) get copyWith => _copyWith;
+  WebhookPullRequestEditedChangesTitle Function({String from}) get copyWith =>
+      _copyWith;
 
   WebhookPullRequestEditedChangesTitle _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookPullRequestEditedChangesTitle(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookPullRequestEditedChangesTitle(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhookPullRequestEditedChangesTitle.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestEditedChangesTitle(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhookPullRequestEditedChangesTitle.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestEditedChangesTitle(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 /// The changes to the comment if the action was `edited`.
 class WebhookPullRequestEditedChanges implements SdkJsonModel {
   /// Optional object value serialized in the `base` wire field.
   final WebhookPullRequestEditedChangesBase? base;
+
   /// Optional object value serialized in the `body` wire field.
   final WebhookPullRequestEditedChangesBody? body;
+
   /// Optional object value serialized in the `title` wire field.
   final WebhookPullRequestEditedChangesTitle? title;
 
@@ -170,58 +204,78 @@ class WebhookPullRequestEditedChanges implements SdkJsonModel {
     Object? base = sdkOmittedValue,
     Object? body = sdkOmittedValue,
     Object? title = sdkOmittedValue,
-  }) => WebhookPullRequestEditedChanges(
-    base: identical(base, sdkOmittedValue) ? this.base : base as WebhookPullRequestEditedChangesBase?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as WebhookPullRequestEditedChangesBody?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as WebhookPullRequestEditedChangesTitle?,
-  );
+  }) =>
+      WebhookPullRequestEditedChanges(
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as WebhookPullRequestEditedChangesBase?,
+        body: identical(body, sdkOmittedValue)
+            ? this.body
+            : body as WebhookPullRequestEditedChangesBody?,
+        title: identical(title, sdkOmittedValue)
+            ? this.title
+            : title as WebhookPullRequestEditedChangesTitle?,
+      );
 
   factory WebhookPullRequestEditedChanges.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestEditedChanges(
-    base: json['base'] != null
-      ? WebhookPullRequestEditedChangesBase.fromJson(json['base'] as Map<String, dynamic>)
-      : null,
-    body: json['body'] != null
-      ? WebhookPullRequestEditedChangesBody.fromJson(json['body'] as Map<String, dynamic>)
-      : null,
-    title: json['title'] != null
-      ? WebhookPullRequestEditedChangesTitle.fromJson(json['title'] as Map<String, dynamic>)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          WebhookPullRequestEditedChanges(
+            base: json['base'] != null
+                ? WebhookPullRequestEditedChangesBase.fromJson(
+                    json['base'] as Map<String, dynamic>)
+                : null,
+            body: json['body'] != null
+                ? WebhookPullRequestEditedChangesBody.fromJson(
+                    json['body'] as Map<String, dynamic>)
+                : null,
+            title: json['title'] != null
+                ? WebhookPullRequestEditedChangesTitle.fromJson(
+                    json['title'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (base case final value?) 'base': value.toJson(),
-    if (body case final value?) 'body': value.toJson(),
-    if (title case final value?) 'title': value.toJson(),
-  };
+        if (base case final value?) 'base': value.toJson(),
+        if (body case final value?) 'body': value.toJson(),
+        if (title case final value?) 'title': value.toJson(),
+      };
 }
 
 /// Typed representation of the `WebhookPullRequestEdited` API schema.
 class WebhookPullRequestEdited implements SdkJsonModel {
   /// Required enumerated value serialized in the `action` wire field.
   final WebhookPullRequestEditedAction action;
+
   /// The changes to the comment if the action was `edited`.
   final WebhookPullRequestEditedChanges changes;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// The pull request number.
   final int number;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// Required API value serialized in the `pull_request` wire field.
   final PullRequestWebhook pullRequest;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -259,66 +313,103 @@ class WebhookPullRequestEdited implements SdkJsonModel {
     Object? pullRequest = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookPullRequestEdited(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookPullRequestEditedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookPullRequestEditedChanges,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    pullRequest: identical(pullRequest, sdkOmittedValue) ? this.pullRequest : pullRequest as PullRequestWebhook,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookPullRequestEdited(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookPullRequestEditedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookPullRequestEditedChanges,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        pullRequest: identical(pullRequest, sdkOmittedValue)
+            ? this.pullRequest
+            : pullRequest as PullRequestWebhook,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookPullRequestEdited.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookPullRequestEdited(
-    action: sdkRequired<WebhookPullRequestEditedAction>(
-      json['action'] != null ? WebhookPullRequestEditedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: sdkRequired<WebhookPullRequestEditedChanges>(
-      json['changes'] != null
-        ? WebhookPullRequestEditedChanges.fromJson(json['changes'] as Map<String, dynamic>)
-        : null,
-      'changes',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    pullRequest: sdkRequired<PullRequestWebhook>(
-      json['pull_request'] != null ? PullRequestWebhook.fromJson(json['pull_request'] as Map<String, dynamic>) : null,
-      'pull_request',
-    ),
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookPullRequestEdited.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestEdited(
+            action: sdkRequired<WebhookPullRequestEditedAction>(
+              json['action'] != null
+                  ? WebhookPullRequestEditedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: sdkRequired<WebhookPullRequestEditedChanges>(
+              json['changes'] != null
+                  ? WebhookPullRequestEditedChanges.fromJson(
+                      json['changes'] as Map<String, dynamic>)
+                  : null,
+              'changes',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            pullRequest: sdkRequired<PullRequestWebhook>(
+              json['pull_request'] != null
+                  ? PullRequestWebhook.fromJson(
+                      json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'changes': changes.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'number': number,
-    if (organization case final value?) 'organization': value.toJson(),
-    'pull_request': pullRequest.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        'changes': changes.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'number': number,
+        if (organization case final value?) 'organization': value.toJson(),
+        'pull_request': pullRequest.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+      };
 }

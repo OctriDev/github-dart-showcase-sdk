@@ -4,31 +4,38 @@
 part of 'codespaces.dart';
 
 // codespaces domain models
-sealed class CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem extends SdkUnion {
+sealed class CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem
+    extends SdkUnion {
   const CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem();
-  factory CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem.fromJson(Object? json) {
+  factory CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem.fromJson(
+      Object? json) {
     if (json is String) {
-      return CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItemString(json);
+      return CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItemString(
+          json);
     }
     if (json is num) {
-      return CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItemInt(json.toInt());
+      return CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItemInt(
+          json.toInt());
     }
     throw FormatException(
-      "No variant matched for CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem"
-    );
+        "No variant matched for CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem");
   }
 }
 
 final class CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItemInt
-  extends CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem {
+    extends CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem {
   final int value;
-  const CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItemInt(this.value);
-  @override Object? toJson() => value;
+  const CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItemInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItemString
-  extends CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem {
+    extends CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem {
   final String value;
-  const CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItemString(this.value);
-  @override Object? toJson() => value;
+  const CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItemString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

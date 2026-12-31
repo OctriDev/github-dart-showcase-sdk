@@ -8,56 +8,82 @@ part of 'activity.dart';
 class ReleaseEventRelease implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `uri`-formatted value serialized in the `assets_url` wire field.
   final String assetsUrl;
+
   /// Required `string` value serialized in the `upload_url` wire field.
   final String uploadUrl;
+
   /// Required `uri`-formatted value serialized in the `tarball_url` wire field.
   final String? tarballUrl;
+
   /// Required `uri`-formatted value serialized in the `zipball_url` wire field.
   final String? zipballUrl;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// The name of the tag.
   final String tagName;
+
   /// Specifies the commitish value that determines where the Git tag is created from.
   final String targetCommitish;
+
   /// Required `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `string` value serialized in the `body` wire field.
   final String? body;
+
   /// true to create a draft (unpublished) release, false to create a published one.
   final bool draft;
+
   /// Whether to identify the release as a prerelease or a full release.
   final bool prerelease;
+
   /// Whether or not the release is immutable.
   final bool? immutable;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `date-time`-formatted value serialized in the `published_at` wire field.
   final String? publishedAt;
+
   /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
+
   /// A GitHub user.
   final SimpleUser author;
+
   /// Required array value serialized in the `assets` wire field.
   final List<ReleaseAsset> assets;
+
   /// Optional `string` value serialized in the `body_html` wire field.
   final String? bodyHtml;
+
   /// Optional `string` value serialized in the `body_text` wire field.
   final String? bodyText;
+
   /// Optional `integer` value serialized in the `mentions_count` wire field.
   final int? mentionsCount;
+
   /// The URL of the release discussion.
   final String? discussionUrl;
+
   /// Optional object value serialized in the `reactions` wire field.
   final ReactionRollup? reactions;
+
   /// Optional `boolean` value serialized in the `is_short_description_html_truncated` wire field.
   final bool? isShortDescriptionHtmlTruncated;
+
   /// Optional `string` value serialized in the `short_description_html` wire field.
   final String? shortDescriptionHtml;
 
@@ -149,137 +175,214 @@ class ReleaseEventRelease implements SdkJsonModel {
     Object? reactions = sdkOmittedValue,
     Object? isShortDescriptionHtmlTruncated = sdkOmittedValue,
     Object? shortDescriptionHtml = sdkOmittedValue,
-  }) => ReleaseEventRelease(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    assetsUrl: identical(assetsUrl, sdkOmittedValue) ? this.assetsUrl : assetsUrl as String,
-    uploadUrl: identical(uploadUrl, sdkOmittedValue) ? this.uploadUrl : uploadUrl as String,
-    tarballUrl: identical(tarballUrl, sdkOmittedValue) ? this.tarballUrl : tarballUrl as String?,
-    zipballUrl: identical(zipballUrl, sdkOmittedValue) ? this.zipballUrl : zipballUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    tagName: identical(tagName, sdkOmittedValue) ? this.tagName : tagName as String,
-    targetCommitish: identical(targetCommitish, sdkOmittedValue) ? this.targetCommitish : targetCommitish as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
-    prerelease: identical(prerelease, sdkOmittedValue) ? this.prerelease : prerelease as bool,
-    immutable: identical(immutable, sdkOmittedValue) ? this.immutable : immutable as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    publishedAt: identical(publishedAt, sdkOmittedValue) ? this.publishedAt : publishedAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    author: identical(author, sdkOmittedValue) ? this.author : author as SimpleUser,
-    assets: identical(assets, sdkOmittedValue) ? this.assets : assets as List<ReleaseAsset>,
-    bodyHtml: identical(bodyHtml, sdkOmittedValue) ? this.bodyHtml : bodyHtml as String?,
-    bodyText: identical(bodyText, sdkOmittedValue) ? this.bodyText : bodyText as String?,
-    mentionsCount: identical(mentionsCount, sdkOmittedValue) ? this.mentionsCount : mentionsCount as int?,
-    discussionUrl: identical(discussionUrl, sdkOmittedValue) ? this.discussionUrl : discussionUrl as String?,
-    reactions: identical(reactions, sdkOmittedValue) ? this.reactions : reactions as ReactionRollup?,
-    isShortDescriptionHtmlTruncated: identical(
-      isShortDescriptionHtmlTruncated,
-      sdkOmittedValue,
-    ) ? this.isShortDescriptionHtmlTruncated : isShortDescriptionHtmlTruncated as bool?,
-    shortDescriptionHtml: identical(
-      shortDescriptionHtml,
-      sdkOmittedValue,
-    ) ? this.shortDescriptionHtml : shortDescriptionHtml as String?,
-  );
+  }) =>
+      ReleaseEventRelease(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        assetsUrl: identical(assetsUrl, sdkOmittedValue)
+            ? this.assetsUrl
+            : assetsUrl as String,
+        uploadUrl: identical(uploadUrl, sdkOmittedValue)
+            ? this.uploadUrl
+            : uploadUrl as String,
+        tarballUrl: identical(tarballUrl, sdkOmittedValue)
+            ? this.tarballUrl
+            : tarballUrl as String?,
+        zipballUrl: identical(zipballUrl, sdkOmittedValue)
+            ? this.zipballUrl
+            : zipballUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        tagName: identical(tagName, sdkOmittedValue)
+            ? this.tagName
+            : tagName as String,
+        targetCommitish: identical(targetCommitish, sdkOmittedValue)
+            ? this.targetCommitish
+            : targetCommitish as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
+        prerelease: identical(prerelease, sdkOmittedValue)
+            ? this.prerelease
+            : prerelease as bool,
+        immutable: identical(immutable, sdkOmittedValue)
+            ? this.immutable
+            : immutable as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        publishedAt: identical(publishedAt, sdkOmittedValue)
+            ? this.publishedAt
+            : publishedAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as SimpleUser,
+        assets: identical(assets, sdkOmittedValue)
+            ? this.assets
+            : assets as List<ReleaseAsset>,
+        bodyHtml: identical(bodyHtml, sdkOmittedValue)
+            ? this.bodyHtml
+            : bodyHtml as String?,
+        bodyText: identical(bodyText, sdkOmittedValue)
+            ? this.bodyText
+            : bodyText as String?,
+        mentionsCount: identical(mentionsCount, sdkOmittedValue)
+            ? this.mentionsCount
+            : mentionsCount as int?,
+        discussionUrl: identical(discussionUrl, sdkOmittedValue)
+            ? this.discussionUrl
+            : discussionUrl as String?,
+        reactions: identical(reactions, sdkOmittedValue)
+            ? this.reactions
+            : reactions as ReactionRollup?,
+        isShortDescriptionHtmlTruncated: identical(
+          isShortDescriptionHtmlTruncated,
+          sdkOmittedValue,
+        )
+            ? this.isShortDescriptionHtmlTruncated
+            : isShortDescriptionHtmlTruncated as bool?,
+        shortDescriptionHtml: identical(
+          shortDescriptionHtml,
+          sdkOmittedValue,
+        )
+            ? this.shortDescriptionHtml
+            : shortDescriptionHtml as String?,
+      );
 
-  factory ReleaseEventRelease.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReleaseEventRelease(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    assetsUrl: sdkRequired<String>(json['assets_url'] as String?, 'assets_url'),
-    uploadUrl: sdkRequired<String>(json['upload_url'] as String?, 'upload_url'),
-    tarballUrl: json['tarball_url'] as String?,
-    zipballUrl: json['zipball_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    tagName: sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
-    targetCommitish: sdkRequired<String>(json['target_commitish'] as String?, 'target_commitish'),
-    name: json['name'] as String?,
-    body: json['body'] as String?,
-    draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
-    prerelease: sdkRequired<bool>(json['prerelease'] as bool?, 'prerelease'),
-    immutable: json['immutable'] as bool?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    publishedAt: json['published_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    author: sdkRequired<SimpleUser>(
-      json['author'] != null ? SimpleUser.fromJson(json['author'] as Map<String, dynamic>) : null,
-      'author',
-    ),
-    assets: sdkRequired<List<ReleaseAsset>>(
-      (json['assets'] as List?)?.map((e) => ReleaseAsset.fromJson(e as Map<String, dynamic>)).toList(),
-      'assets',
-    ),
-    bodyHtml: json['body_html'] as String?,
-    bodyText: json['body_text'] as String?,
-    mentionsCount: (json['mentions_count'] as num?)?.toInt(),
-    discussionUrl: json['discussion_url'] as String?,
-    reactions: json['reactions'] != null ? ReactionRollup.fromJson(json['reactions'] as Map<String, dynamic>) : null,
-    isShortDescriptionHtmlTruncated: json['is_short_description_html_truncated'] as bool?,
-    shortDescriptionHtml: json['short_description_html'] as String?,
-  ), json);
+  factory ReleaseEventRelease.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReleaseEventRelease(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            assetsUrl: sdkRequired<String>(
+                json['assets_url'] as String?, 'assets_url'),
+            uploadUrl: sdkRequired<String>(
+                json['upload_url'] as String?, 'upload_url'),
+            tarballUrl: json['tarball_url'] as String?,
+            zipballUrl: json['zipball_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            tagName:
+                sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
+            targetCommitish: sdkRequired<String>(
+                json['target_commitish'] as String?, 'target_commitish'),
+            name: json['name'] as String?,
+            body: json['body'] as String?,
+            draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
+            prerelease:
+                sdkRequired<bool>(json['prerelease'] as bool?, 'prerelease'),
+            immutable: json['immutable'] as bool?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            publishedAt: json['published_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            author: sdkRequired<SimpleUser>(
+              json['author'] != null
+                  ? SimpleUser.fromJson(json['author'] as Map<String, dynamic>)
+                  : null,
+              'author',
+            ),
+            assets: sdkRequired<List<ReleaseAsset>>(
+              (json['assets'] as List?)
+                  ?.map((e) => ReleaseAsset.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'assets',
+            ),
+            bodyHtml: json['body_html'] as String?,
+            bodyText: json['body_text'] as String?,
+            mentionsCount: (json['mentions_count'] as num?)?.toInt(),
+            discussionUrl: json['discussion_url'] as String?,
+            reactions: json['reactions'] != null
+                ? ReactionRollup.fromJson(
+                    json['reactions'] as Map<String, dynamic>)
+                : null,
+            isShortDescriptionHtmlTruncated:
+                json['is_short_description_html_truncated'] as bool?,
+            shortDescriptionHtml: json['short_description_html'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'html_url': htmlUrl,
-    'assets_url': assetsUrl,
-    'upload_url': uploadUrl,
-    'tarball_url': tarballUrl,
-    'zipball_url': zipballUrl,
-    'id': id,
-    'node_id': nodeId,
-    'tag_name': tagName,
-    'target_commitish': targetCommitish,
-    'name': name,
-    if (body case final value?) 'body': value,
-    'draft': draft,
-    'prerelease': prerelease,
-    if (immutable case final value?) 'immutable': value,
-    'created_at': createdAt,
-    'published_at': publishedAt,
-    if (updatedAt case final value?) 'updated_at': value,
-    'author': author.toJson(),
-    'assets': assets.map((item) => item.toJson()).toList(),
-    if (bodyHtml case final value?) 'body_html': value,
-    if (bodyText case final value?) 'body_text': value,
-    if (mentionsCount case final value?) 'mentions_count': value,
-    if (discussionUrl case final value?) 'discussion_url': value,
-    if (reactions case final value?) 'reactions': value.toJson(),
-    if (isShortDescriptionHtmlTruncated case final value?) 'is_short_description_html_truncated': value,
-    if (shortDescriptionHtml case final value?) 'short_description_html': value,
-  };
+        'url': url,
+        'html_url': htmlUrl,
+        'assets_url': assetsUrl,
+        'upload_url': uploadUrl,
+        'tarball_url': tarballUrl,
+        'zipball_url': zipballUrl,
+        'id': id,
+        'node_id': nodeId,
+        'tag_name': tagName,
+        'target_commitish': targetCommitish,
+        'name': name,
+        if (body case final value?) 'body': value,
+        'draft': draft,
+        'prerelease': prerelease,
+        if (immutable case final value?) 'immutable': value,
+        'created_at': createdAt,
+        'published_at': publishedAt,
+        if (updatedAt case final value?) 'updated_at': value,
+        'author': author.toJson(),
+        'assets': assets.map((item) => item.toJson()).toList(),
+        if (bodyHtml case final value?) 'body_html': value,
+        if (bodyText case final value?) 'body_text': value,
+        if (mentionsCount case final value?) 'mentions_count': value,
+        if (discussionUrl case final value?) 'discussion_url': value,
+        if (reactions case final value?) 'reactions': value.toJson(),
+        if (isShortDescriptionHtmlTruncated case final value?)
+          'is_short_description_html_truncated': value,
+        if (shortDescriptionHtml case final value?)
+          'short_description_html': value,
+      };
 }
 
 /// Typed representation of the `ReleaseEvent` API schema.
 class ReleaseEvent implements SdkJsonModel {
   /// Required `string` value serialized in the `action` wire field.
   final String action;
+
   /// Required object value serialized in the `release` wire field.
   final ReleaseEventRelease release;
 
   const ReleaseEvent({required this.action, required this.release});
 
-  ReleaseEvent Function({String action, ReleaseEventRelease release}) get copyWith => _copyWith;
+  ReleaseEvent Function({String action, ReleaseEventRelease release})
+      get copyWith => _copyWith;
 
-  ReleaseEvent _copyWith({Object? action = sdkOmittedValue, Object? release = sdkOmittedValue}) => ReleaseEvent(
-    action: identical(action, sdkOmittedValue) ? this.action : action as String,
-    release: identical(release, sdkOmittedValue) ? this.release : release as ReleaseEventRelease,
-  );
+  ReleaseEvent _copyWith(
+          {Object? action = sdkOmittedValue,
+          Object? release = sdkOmittedValue}) =>
+      ReleaseEvent(
+        action:
+            identical(action, sdkOmittedValue) ? this.action : action as String,
+        release: identical(release, sdkOmittedValue)
+            ? this.release
+            : release as ReleaseEventRelease,
+      );
 
-  factory ReleaseEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReleaseEvent(
-    action: sdkRequired<String>(json['action'] as String?, 'action'),
-    release: sdkRequired<ReleaseEventRelease>(
-      json['release'] != null ? ReleaseEventRelease.fromJson(json['release'] as Map<String, dynamic>) : null,
-      'release',
-    ),
-  ), json);
+  factory ReleaseEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ReleaseEvent(
+        action: sdkRequired<String>(json['action'] as String?, 'action'),
+        release: sdkRequired<ReleaseEventRelease>(
+          json['release'] != null
+              ? ReleaseEventRelease.fromJson(
+                  json['release'] as Map<String, dynamic>)
+              : null,
+          'release',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action,
-    'release': release.toJson(),
-  };
+        'action': action,
+        'release': release.toJson(),
+      };
 }

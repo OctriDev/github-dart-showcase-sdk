@@ -4,64 +4,88 @@
 part of 'inline.dart';
 
 // Inline operation models
-class CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem implements SdkJsonModel {
+class CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem
+    implements SdkJsonModel {
   /// The type of resource.
-  final CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType? resourceType;
-  /// Metadata specific to the resource type.
-  final CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata? metadata;
+  final CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType?
+      resourceType;
 
-  const CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem({this.resourceType, this.metadata});
+  /// Metadata specific to the resource type.
+  final CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata?
+      metadata;
+
+  const CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem(
+      {this.resourceType, this.metadata});
 
   CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem Function({
-    CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType? resourceType,
-    CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata? metadata,
+    CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType?
+        resourceType,
+    CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata?
+        metadata,
   }) get copyWith => _copyWith;
 
   CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem _copyWith({
     Object? resourceType = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem(
-    resourceType: identical(
-      resourceType,
-      sdkOmittedValue,
-    ) ? this.resourceType : resourceType as CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType?,
-    metadata: identical(
-      metadata,
-      sdkOmittedValue,
-    ) ? this.metadata : metadata as CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata?,
-  );
+  }) =>
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem(
+        resourceType: identical(
+          resourceType,
+          sdkOmittedValue,
+        )
+            ? this.resourceType
+            : resourceType
+                as CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType?,
+        metadata: identical(
+          metadata,
+          sdkOmittedValue,
+        )
+            ? this.metadata
+            : metadata
+                as CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata?,
+      );
 
-  factory CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem(
-    resourceType: json['resource_type'] != null
-      ? CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType.fromJson(json['resource_type'] as String)
-      : null,
-    metadata: json['metadata'] != null ? CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata.fromJson(
-      json['metadata'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem(
+            resourceType: json['resource_type'] != null
+                ? CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+                    .fromJson(json['resource_type'] as String)
+                : null,
+            metadata: json['metadata'] != null
+                ? CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata
+                    .fromJson(json['metadata'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resourceType case final value?) 'resource_type': value.toJson(),
-    if (metadata case final value?) 'metadata': value.toJson(),
-  };
+        if (resourceType case final value?) 'resource_type': value.toJson(),
+        if (metadata case final value?) 'metadata': value.toJson(),
+      };
 }
 
 class CopilotSpacesCreateForUserRequestBody implements SdkJsonModel {
   /// The name of the Copilot Space.
   final String name;
+
   /// A description of the Copilot Space.
   final String? description;
+
   /// General instructions for the Copilot Space.
   final String? generalInstructions;
+
   /// The base role that determines default permissions for the space.
   /// - `no_access`: No default access (default)
   /// - `reader`: Makes the space publicly readable
   /// Note: User spaces do not support writer or admin base roles.
   final CopilotSpacesCreateForUserRequestBodyBaseRole? baseRole;
+
   /// Resources to attach to the space.
-  final List<CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem>? resourcesAttributes;
+  final List<CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem>?
+      resourcesAttributes;
 
   const CopilotSpacesCreateForUserRequestBody({
     required this.name,
@@ -76,7 +100,8 @@ class CopilotSpacesCreateForUserRequestBody implements SdkJsonModel {
     String? description,
     String? generalInstructions,
     CopilotSpacesCreateForUserRequestBodyBaseRole? baseRole,
-    List<CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem>? resourcesAttributes,
+    List<CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem>?
+        resourcesAttributes,
   }) get copyWith => _copyWith;
 
   CopilotSpacesCreateForUserRequestBody _copyWith({
@@ -85,58 +110,79 @@ class CopilotSpacesCreateForUserRequestBody implements SdkJsonModel {
     Object? generalInstructions = sdkOmittedValue,
     Object? baseRole = sdkOmittedValue,
     Object? resourcesAttributes = sdkOmittedValue,
-  }) => CopilotSpacesCreateForUserRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    generalInstructions: identical(
-      generalInstructions,
-      sdkOmittedValue,
-    ) ? this.generalInstructions : generalInstructions as String?,
-    baseRole: identical(
-      baseRole,
-      sdkOmittedValue,
-    ) ? this.baseRole : baseRole as CopilotSpacesCreateForUserRequestBodyBaseRole?,
-    resourcesAttributes: identical(
-      resourcesAttributes,
-      sdkOmittedValue,
-    )
-      ? this.resourcesAttributes
-      : resourcesAttributes as List<CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem>?,
-  );
+  }) =>
+      CopilotSpacesCreateForUserRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        generalInstructions: identical(
+          generalInstructions,
+          sdkOmittedValue,
+        )
+            ? this.generalInstructions
+            : generalInstructions as String?,
+        baseRole: identical(
+          baseRole,
+          sdkOmittedValue,
+        )
+            ? this.baseRole
+            : baseRole as CopilotSpacesCreateForUserRequestBodyBaseRole?,
+        resourcesAttributes: identical(
+          resourcesAttributes,
+          sdkOmittedValue,
+        )
+            ? this.resourcesAttributes
+            : resourcesAttributes as List<
+                CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem>?,
+      );
 
-  factory CopilotSpacesCreateForUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpacesCreateForUserRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    generalInstructions: json['general_instructions'] as String?,
-    baseRole: json['base_role'] != null
-      ? CopilotSpacesCreateForUserRequestBodyBaseRole.fromJson(json['base_role'] as String)
-      : null,
-    resourcesAttributes: (json['resources_attributes'] as List?)?.map(
-      (e) => CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CopilotSpacesCreateForUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpacesCreateForUserRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            generalInstructions: json['general_instructions'] as String?,
+            baseRole: json['base_role'] != null
+                ? CopilotSpacesCreateForUserRequestBodyBaseRole.fromJson(
+                    json['base_role'] as String)
+                : null,
+            resourcesAttributes: (json['resources_attributes'] as List?)
+                ?.map((e) =>
+                    CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (description case final value?) 'description': value,
-    if (generalInstructions case final value?) 'general_instructions': value,
-    if (baseRole case final value?) 'base_role': value.toJson(),
-    if (resourcesAttributes case final value?) 'resources_attributes': value.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        if (description case final value?) 'description': value,
+        if (generalInstructions case final value?)
+          'general_instructions': value,
+        if (baseRole case final value?) 'base_role': value.toJson(),
+        if (resourcesAttributes case final value?)
+          'resources_attributes': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Metadata specific to the resource type.
-class CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata implements SdkJsonModel {
+class CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata
+    implements SdkJsonModel {
   /// Repository ID for repository or file resources.
   final int? repositoryId;
+
   /// File path for file resources.
   final String? filePath;
+
   /// Text content for free text resources.
   final String? text;
+
   /// Name for the resource.
   final String? name;
+
   /// Issue or PR number.
   final int? number;
 
@@ -148,7 +194,8 @@ class CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata imple
     this.number,
   });
 
-  CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata Function({
+  CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata
+      Function({
     int? repositoryId,
     String? filePath,
     String? text,
@@ -156,97 +203,134 @@ class CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata imple
     int? number,
   }) get copyWith => _copyWith;
 
-  CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata _copyWith({
+  CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata
+      _copyWith({
     Object? repositoryId = sdkOmittedValue,
     Object? filePath = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? number = sdkOmittedValue,
-  }) => CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata(
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int?,
-    filePath: identical(filePath, sdkOmittedValue) ? this.filePath : filePath as String?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int?,
-  );
+  }) =>
+          CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata(
+            repositoryId: identical(repositoryId, sdkOmittedValue)
+                ? this.repositoryId
+                : repositoryId as int?,
+            filePath: identical(filePath, sdkOmittedValue)
+                ? this.filePath
+                : filePath as String?,
+            text:
+                identical(text, sdkOmittedValue) ? this.text : text as String?,
+            name:
+                identical(name, sdkOmittedValue) ? this.name : name as String?,
+            number: identical(number, sdkOmittedValue)
+                ? this.number
+                : number as int?,
+          );
 
-  factory CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata(
-    repositoryId: (json['repository_id'] as num?)?.toInt(),
-    filePath: json['file_path'] as String?,
-    text: json['text'] as String?,
-    name: json['name'] as String?,
-    number: (json['number'] as num?)?.toInt(),
-  ), json);
+  factory CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata(
+            repositoryId: (json['repository_id'] as num?)?.toInt(),
+            filePath: json['file_path'] as String?,
+            text: json['text'] as String?,
+            name: json['name'] as String?,
+            number: (json['number'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (repositoryId case final value?) 'repository_id': value,
-    if (filePath case final value?) 'file_path': value,
-    if (text case final value?) 'text': value,
-    if (name case final value?) 'name': value,
-    if (number case final value?) 'number': value,
-  };
+        if (repositoryId case final value?) 'repository_id': value,
+        if (filePath case final value?) 'file_path': value,
+        if (text case final value?) 'text': value,
+        if (name case final value?) 'name': value,
+        if (number case final value?) 'number': value,
+      };
 }
 
-class CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem implements SdkJsonModel {
+class CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem
+    implements SdkJsonModel {
   /// The type of resource.
-  final CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType? resourceType;
-  /// Metadata specific to the resource type.
-  final CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata? metadata;
+  final CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType?
+      resourceType;
 
-  const CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem({this.resourceType, this.metadata});
+  /// Metadata specific to the resource type.
+  final CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata?
+      metadata;
+
+  const CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem(
+      {this.resourceType, this.metadata});
 
   CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem Function({
-    CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType? resourceType,
-    CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata? metadata,
+    CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType?
+        resourceType,
+    CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata?
+        metadata,
   }) get copyWith => _copyWith;
 
   CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem _copyWith({
     Object? resourceType = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem(
-    resourceType: identical(
-      resourceType,
-      sdkOmittedValue,
-    ) ? this.resourceType : resourceType as CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType?,
-    metadata: identical(
-      metadata,
-      sdkOmittedValue,
-    ) ? this.metadata : metadata as CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata?,
-  );
+  }) =>
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem(
+        resourceType: identical(
+          resourceType,
+          sdkOmittedValue,
+        )
+            ? this.resourceType
+            : resourceType
+                as CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType?,
+        metadata: identical(
+          metadata,
+          sdkOmittedValue,
+        )
+            ? this.metadata
+            : metadata
+                as CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata?,
+      );
 
-  factory CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem(
-    resourceType: json['resource_type'] != null
-      ? CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType.fromJson(json['resource_type'] as String)
-      : null,
-    metadata: json['metadata'] != null ? CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata.fromJson(
-      json['metadata'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem(
+            resourceType: json['resource_type'] != null
+                ? CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+                    .fromJson(json['resource_type'] as String)
+                : null,
+            metadata: json['metadata'] != null
+                ? CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata
+                    .fromJson(json['metadata'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resourceType case final value?) 'resource_type': value.toJson(),
-    if (metadata case final value?) 'metadata': value.toJson(),
-  };
+        if (resourceType case final value?) 'resource_type': value.toJson(),
+        if (metadata case final value?) 'metadata': value.toJson(),
+      };
 }
 
 class CopilotSpacesUpdateForUserRequestBody implements SdkJsonModel {
   /// The name of the Copilot Space.
   final String? name;
+
   /// A description of the Copilot Space.
   final String? description;
+
   /// General instructions for the Copilot Space.
   final String? generalInstructions;
+
   /// The base role that determines default permissions for the space. Changing this field requires admin permissions.
   /// - `no_access`: No default access (default)
   /// - `reader`: Makes the space publicly readable
   /// Note: User spaces do not support writer or admin base roles.
   final CopilotSpacesUpdateForUserRequestBodyBaseRole? baseRole;
+
   /// Resources to attach to the space.
-  final List<CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem>? resourcesAttributes;
+  final List<CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem>?
+      resourcesAttributes;
 
   const CopilotSpacesUpdateForUserRequestBody({
     this.name,
@@ -261,7 +345,8 @@ class CopilotSpacesUpdateForUserRequestBody implements SdkJsonModel {
     String? description,
     String? generalInstructions,
     CopilotSpacesUpdateForUserRequestBodyBaseRole? baseRole,
-    List<CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem>? resourcesAttributes,
+    List<CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem>?
+        resourcesAttributes,
   }) get copyWith => _copyWith;
 
   CopilotSpacesUpdateForUserRequestBody _copyWith({
@@ -270,86 +355,111 @@ class CopilotSpacesUpdateForUserRequestBody implements SdkJsonModel {
     Object? generalInstructions = sdkOmittedValue,
     Object? baseRole = sdkOmittedValue,
     Object? resourcesAttributes = sdkOmittedValue,
-  }) => CopilotSpacesUpdateForUserRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    generalInstructions: identical(
-      generalInstructions,
-      sdkOmittedValue,
-    ) ? this.generalInstructions : generalInstructions as String?,
-    baseRole: identical(
-      baseRole,
-      sdkOmittedValue,
-    ) ? this.baseRole : baseRole as CopilotSpacesUpdateForUserRequestBodyBaseRole?,
-    resourcesAttributes: identical(
-      resourcesAttributes,
-      sdkOmittedValue,
-    )
-      ? this.resourcesAttributes
-      : resourcesAttributes as List<CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem>?,
-  );
+  }) =>
+      CopilotSpacesUpdateForUserRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        generalInstructions: identical(
+          generalInstructions,
+          sdkOmittedValue,
+        )
+            ? this.generalInstructions
+            : generalInstructions as String?,
+        baseRole: identical(
+          baseRole,
+          sdkOmittedValue,
+        )
+            ? this.baseRole
+            : baseRole as CopilotSpacesUpdateForUserRequestBodyBaseRole?,
+        resourcesAttributes: identical(
+          resourcesAttributes,
+          sdkOmittedValue,
+        )
+            ? this.resourcesAttributes
+            : resourcesAttributes as List<
+                CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem>?,
+      );
 
-  factory CopilotSpacesUpdateForUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpacesUpdateForUserRequestBody(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    generalInstructions: json['general_instructions'] as String?,
-    baseRole: json['base_role'] != null
-      ? CopilotSpacesUpdateForUserRequestBodyBaseRole.fromJson(json['base_role'] as String)
-      : null,
-    resourcesAttributes: (json['resources_attributes'] as List?)?.map(
-      (e) => CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CopilotSpacesUpdateForUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpacesUpdateForUserRequestBody(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            generalInstructions: json['general_instructions'] as String?,
+            baseRole: json['base_role'] != null
+                ? CopilotSpacesUpdateForUserRequestBodyBaseRole.fromJson(
+                    json['base_role'] as String)
+                : null,
+            resourcesAttributes: (json['resources_attributes'] as List?)
+                ?.map((e) =>
+                    CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (generalInstructions case final value?) 'general_instructions': value,
-    if (baseRole case final value?) 'base_role': value.toJson(),
-    if (resourcesAttributes case final value?) 'resources_attributes': value.map((item) => item.toJson()).toList(),
-  };
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (generalInstructions case final value?)
+          'general_instructions': value,
+        if (baseRole case final value?) 'base_role': value.toJson(),
+        if (resourcesAttributes case final value?)
+          'resources_attributes': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class CopilotSpacesListCollaboratorsForUserResponse implements SdkJsonModel {
   /// The list of collaborators for this Copilot Space.
   final List<CopilotSpaceCollaborator> collaborators;
 
-  const CopilotSpacesListCollaboratorsForUserResponse({required this.collaborators});
+  const CopilotSpacesListCollaboratorsForUserResponse(
+      {required this.collaborators});
 
-  CopilotSpacesListCollaboratorsForUserResponse Function({
-    List<CopilotSpaceCollaborator> collaborators
-  }) get copyWith => _copyWith;
+  CopilotSpacesListCollaboratorsForUserResponse Function(
+      {List<CopilotSpaceCollaborator> collaborators}) get copyWith => _copyWith;
 
   CopilotSpacesListCollaboratorsForUserResponse _copyWith(
-    {Object? collaborators = sdkOmittedValue}
-  ) => CopilotSpacesListCollaboratorsForUserResponse(
-    collaborators: identical(
-      collaborators,
-      sdkOmittedValue,
-    ) ? this.collaborators : collaborators as List<CopilotSpaceCollaborator>,
-  );
+          {Object? collaborators = sdkOmittedValue}) =>
+      CopilotSpacesListCollaboratorsForUserResponse(
+        collaborators: identical(
+          collaborators,
+          sdkOmittedValue,
+        )
+            ? this.collaborators
+            : collaborators as List<CopilotSpaceCollaborator>,
+      );
 
-  factory CopilotSpacesListCollaboratorsForUserResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpacesListCollaboratorsForUserResponse(
-    collaborators: sdkRequired<List<CopilotSpaceCollaborator>>(
-      (json['collaborators'] as List?)?.map((e) => CopilotSpaceCollaborator.fromJson(e)).toList(),
-      'collaborators',
-    ),
-  ), json);
+  factory CopilotSpacesListCollaboratorsForUserResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpacesListCollaboratorsForUserResponse(
+            collaborators: sdkRequired<List<CopilotSpaceCollaborator>>(
+              (json['collaborators'] as List?)
+                  ?.map((e) => CopilotSpaceCollaborator.fromJson(e))
+                  .toList(),
+              'collaborators',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'collaborators': collaborators.map((item) => item.toJson()).toList(),
-  };
+        'collaborators': collaborators.map((item) => item.toJson()).toList(),
+      };
 }
 
 class CopilotSpacesAddCollaboratorForUserRequestBody implements SdkJsonModel {
   /// The type of actor (must be `User` for user-owned spaces; `Team` will be rejected).
   final CopilotSpacesAddCollaboratorForUserRequestBodyActorType actorType;
+
   /// The username of the collaborator. The numeric user ID is also accepted.
   final String actorIdentifier;
+
   /// The role to grant to the collaborator.
   final CopilotSpacesAddCollaboratorForUserRequestBodyRole role;
 
@@ -369,68 +479,94 @@ class CopilotSpacesAddCollaboratorForUserRequestBody implements SdkJsonModel {
     Object? actorType = sdkOmittedValue,
     Object? actorIdentifier = sdkOmittedValue,
     Object? role = sdkOmittedValue,
-  }) => CopilotSpacesAddCollaboratorForUserRequestBody(
-    actorType: identical(
-      actorType,
-      sdkOmittedValue,
-    ) ? this.actorType : actorType as CopilotSpacesAddCollaboratorForUserRequestBodyActorType,
-    actorIdentifier: identical(actorIdentifier, sdkOmittedValue) ? this.actorIdentifier : actorIdentifier as String,
-    role: identical(role, sdkOmittedValue) ? this.role : role as CopilotSpacesAddCollaboratorForUserRequestBodyRole,
-  );
+  }) =>
+      CopilotSpacesAddCollaboratorForUserRequestBody(
+        actorType: identical(
+          actorType,
+          sdkOmittedValue,
+        )
+            ? this.actorType
+            : actorType
+                as CopilotSpacesAddCollaboratorForUserRequestBodyActorType,
+        actorIdentifier: identical(actorIdentifier, sdkOmittedValue)
+            ? this.actorIdentifier
+            : actorIdentifier as String,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as CopilotSpacesAddCollaboratorForUserRequestBodyRole,
+      );
 
-  factory CopilotSpacesAddCollaboratorForUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpacesAddCollaboratorForUserRequestBody(
-    actorType: sdkRequired<CopilotSpacesAddCollaboratorForUserRequestBodyActorType>(
-      json['actor_type'] != null
-        ? CopilotSpacesAddCollaboratorForUserRequestBodyActorType.fromJson(json['actor_type'] as String)
-        : null,
-      'actor_type',
-    ),
-    actorIdentifier: sdkRequired<String>(json['actor_identifier'] as String?, 'actor_identifier'),
-    role: sdkRequired<CopilotSpacesAddCollaboratorForUserRequestBodyRole>(
-      json['role'] != null ? CopilotSpacesAddCollaboratorForUserRequestBodyRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-  ), json);
+  factory CopilotSpacesAddCollaboratorForUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpacesAddCollaboratorForUserRequestBody(
+            actorType: sdkRequired<
+                CopilotSpacesAddCollaboratorForUserRequestBodyActorType>(
+              json['actor_type'] != null
+                  ? CopilotSpacesAddCollaboratorForUserRequestBodyActorType
+                      .fromJson(json['actor_type'] as String)
+                  : null,
+              'actor_type',
+            ),
+            actorIdentifier: sdkRequired<String>(
+                json['actor_identifier'] as String?, 'actor_identifier'),
+            role:
+                sdkRequired<CopilotSpacesAddCollaboratorForUserRequestBodyRole>(
+              json['role'] != null
+                  ? CopilotSpacesAddCollaboratorForUserRequestBodyRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'actor_type': actorType.toJson(),
-    'actor_identifier': actorIdentifier,
-    'role': role.toJson(),
-  };
+        'actor_type': actorType.toJson(),
+        'actor_identifier': actorIdentifier,
+        'role': role.toJson(),
+      };
 }
 
-class CopilotSpacesUpdateCollaboratorForUserRequestBody implements SdkJsonModel {
+class CopilotSpacesUpdateCollaboratorForUserRequestBody
+    implements SdkJsonModel {
   /// The new role to grant to the collaborator. Use `no_access` to remove the collaborator.
   final CopilotSpacesUpdateCollaboratorForUserRequestBodyRole role;
 
   const CopilotSpacesUpdateCollaboratorForUserRequestBody({required this.role});
 
-  CopilotSpacesUpdateCollaboratorForUserRequestBody Function({
-    CopilotSpacesUpdateCollaboratorForUserRequestBodyRole role
-  }) get copyWith => _copyWith;
+  CopilotSpacesUpdateCollaboratorForUserRequestBody Function(
+          {CopilotSpacesUpdateCollaboratorForUserRequestBodyRole role})
+      get copyWith => _copyWith;
 
   CopilotSpacesUpdateCollaboratorForUserRequestBody _copyWith(
-    {Object? role = sdkOmittedValue}
-  ) => CopilotSpacesUpdateCollaboratorForUserRequestBody(
-    role: identical(role, sdkOmittedValue) ? this.role : role as CopilotSpacesUpdateCollaboratorForUserRequestBodyRole,
-  );
+          {Object? role = sdkOmittedValue}) =>
+      CopilotSpacesUpdateCollaboratorForUserRequestBody(
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as CopilotSpacesUpdateCollaboratorForUserRequestBodyRole,
+      );
 
-  factory CopilotSpacesUpdateCollaboratorForUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpacesUpdateCollaboratorForUserRequestBody(
-    role: sdkRequired<CopilotSpacesUpdateCollaboratorForUserRequestBodyRole>(
-      json['role'] != null
-        ? CopilotSpacesUpdateCollaboratorForUserRequestBodyRole.fromJson(json['role'] as String)
-        : null,
-      'role',
-    ),
-  ), json);
+  factory CopilotSpacesUpdateCollaboratorForUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpacesUpdateCollaboratorForUserRequestBody(
+            role: sdkRequired<
+                CopilotSpacesUpdateCollaboratorForUserRequestBodyRole>(
+              json['role'] != null
+                  ? CopilotSpacesUpdateCollaboratorForUserRequestBodyRole
+                      .fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'role': role.toJson(),
-  };
+        'role': role.toJson(),
+      };
 }
 
 class CopilotSpacesListResourcesForUserResponse implements SdkJsonModel {
@@ -439,24 +575,33 @@ class CopilotSpacesListResourcesForUserResponse implements SdkJsonModel {
 
   const CopilotSpacesListResourcesForUserResponse({required this.resources});
 
-  CopilotSpacesListResourcesForUserResponse Function({List<CopilotSpaceResource> resources}) get copyWith => _copyWith;
+  CopilotSpacesListResourcesForUserResponse Function(
+      {List<CopilotSpaceResource> resources}) get copyWith => _copyWith;
 
   CopilotSpacesListResourcesForUserResponse _copyWith(
-    {Object? resources = sdkOmittedValue}
-  ) => CopilotSpacesListResourcesForUserResponse(
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as List<CopilotSpaceResource>,
-  );
+          {Object? resources = sdkOmittedValue}) =>
+      CopilotSpacesListResourcesForUserResponse(
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as List<CopilotSpaceResource>,
+      );
 
-  factory CopilotSpacesListResourcesForUserResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpacesListResourcesForUserResponse(
-    resources: sdkRequired<List<CopilotSpaceResource>>(
-      (json['resources'] as List?)?.map((e) => CopilotSpaceResource.fromJson(e as Map<String, dynamic>)).toList(),
-      'resources',
-    ),
-  ), json);
+  factory CopilotSpacesListResourcesForUserResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpacesListResourcesForUserResponse(
+            resources: sdkRequired<List<CopilotSpaceResource>>(
+              (json['resources'] as List?)
+                  ?.map((e) =>
+                      CopilotSpaceResource.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'resources',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'resources': resources.map((item) => item.toJson()).toList(),
-  };
+        'resources': resources.map((item) => item.toJson()).toList(),
+      };
 }

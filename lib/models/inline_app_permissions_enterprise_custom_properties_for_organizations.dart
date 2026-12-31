@@ -7,298 +7,339 @@ part of 'inline.dart';
 /// The level of permission to grant the access token for organization custom properties management at the enterprise
 /// level.
 final class AppPermissionsEnterpriseCustomPropertiesForOrganizations {
-
   final String value;
 
   const AppPermissionsEnterpriseCustomPropertiesForOrganizations._(this.value);
 
-  factory AppPermissionsEnterpriseCustomPropertiesForOrganizations.fromJson(String value) =>
-    AppPermissionsEnterpriseCustomPropertiesForOrganizations._(value);
+  factory AppPermissionsEnterpriseCustomPropertiesForOrganizations.fromJson(
+          String value) =>
+      AppPermissionsEnterpriseCustomPropertiesForOrganizations._(value);
 
-  static const read = AppPermissionsEnterpriseCustomPropertiesForOrganizations._('read');
-  static const write = AppPermissionsEnterpriseCustomPropertiesForOrganizations._('write');
-  static const admin = AppPermissionsEnterpriseCustomPropertiesForOrganizations._('admin');
+  static const read =
+      AppPermissionsEnterpriseCustomPropertiesForOrganizations._('read');
+  static const write =
+      AppPermissionsEnterpriseCustomPropertiesForOrganizations._('write');
+  static const admin =
+      AppPermissionsEnterpriseCustomPropertiesForOrganizations._('admin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AppPermissionsEnterpriseCustomPropertiesForOrganizations && other.value == value;
+      other is AppPermissionsEnterpriseCustomPropertiesForOrganizations &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token for managing repository environments.
 final class AppPermissionsEnvironments {
-
   final String value;
 
   const AppPermissionsEnvironments._(this.value);
 
-  factory AppPermissionsEnvironments.fromJson(String value) => AppPermissionsEnvironments._(value);
+  factory AppPermissionsEnvironments.fromJson(String value) =>
+      AppPermissionsEnvironments._(value);
 
   static const read = AppPermissionsEnvironments._('read');
   static const write = AppPermissionsEnvironments._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsEnvironments && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsEnvironments && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token to manage the followers belonging to a user.
 final class AppPermissionsFollowers {
-
   final String value;
 
   const AppPermissionsFollowers._(this.value);
 
-  factory AppPermissionsFollowers.fromJson(String value) => AppPermissionsFollowers._(value);
+  factory AppPermissionsFollowers.fromJson(String value) =>
+      AppPermissionsFollowers._(value);
 
   static const read = AppPermissionsFollowers._('read');
   static const write = AppPermissionsFollowers._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsFollowers && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsFollowers && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token to manage git SSH keys.
 final class AppPermissionsGitSshKeys {
-
   final String value;
 
   const AppPermissionsGitSshKeys._(this.value);
 
-  factory AppPermissionsGitSshKeys.fromJson(String value) => AppPermissionsGitSshKeys._(value);
+  factory AppPermissionsGitSshKeys.fromJson(String value) =>
+      AppPermissionsGitSshKeys._(value);
 
   static const read = AppPermissionsGitSshKeys._('read');
   static const write = AppPermissionsGitSshKeys._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsGitSshKeys && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsGitSshKeys && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token to view and manage GPG keys belonging to a user.
 final class AppPermissionsGpgKeys {
-
   final String value;
 
   const AppPermissionsGpgKeys._(this.value);
 
-  factory AppPermissionsGpgKeys.fromJson(String value) => AppPermissionsGpgKeys._(value);
+  factory AppPermissionsGpgKeys.fromJson(String value) =>
+      AppPermissionsGpgKeys._(value);
 
   static const read = AppPermissionsGpgKeys._('read');
   static const write = AppPermissionsGpgKeys._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsGpgKeys && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsGpgKeys && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token to view and manage interaction limits on a repository.
 final class AppPermissionsInteractionLimits {
-
   final String value;
 
   const AppPermissionsInteractionLimits._(this.value);
 
-  factory AppPermissionsInteractionLimits.fromJson(String value) => AppPermissionsInteractionLimits._(value);
+  factory AppPermissionsInteractionLimits.fromJson(String value) =>
+      AppPermissionsInteractionLimits._(value);
 
   static const read = AppPermissionsInteractionLimits._('read');
   static const write = AppPermissionsInteractionLimits._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsInteractionLimits && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsInteractionLimits && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token for issues and related comments, assignees, labels, and
 /// milestones.
 final class AppPermissionsIssues {
-
   final String value;
 
   const AppPermissionsIssues._(this.value);
 
-  factory AppPermissionsIssues.fromJson(String value) => AppPermissionsIssues._(value);
+  factory AppPermissionsIssues.fromJson(String value) =>
+      AppPermissionsIssues._(value);
 
   static const read = AppPermissionsIssues._('read');
   static const write = AppPermissionsIssues._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsIssues && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsIssues && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token for organization teams and members.
 final class AppPermissionsMembers {
-
   final String value;
 
   const AppPermissionsMembers._(this.value);
 
-  factory AppPermissionsMembers.fromJson(String value) => AppPermissionsMembers._(value);
+  factory AppPermissionsMembers.fromJson(String value) =>
+      AppPermissionsMembers._(value);
 
   static const read = AppPermissionsMembers._('read');
   static const write = AppPermissionsMembers._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsMembers && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsMembers && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token to manage the merge queues for a repository.
 final class AppPermissionsMergeQueues {
-
   final String value;
 
   const AppPermissionsMergeQueues._(this.value);
 
-  factory AppPermissionsMergeQueues.fromJson(String value) => AppPermissionsMergeQueues._(value);
+  factory AppPermissionsMergeQueues.fromJson(String value) =>
+      AppPermissionsMergeQueues._(value);
 
   static const read = AppPermissionsMergeQueues._('read');
   static const write = AppPermissionsMergeQueues._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsMergeQueues && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsMergeQueues && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token to search repositories, list collaborators, and access repository
 /// metadata.
 final class AppPermissionsMetadata {
-
   final String value;
 
   const AppPermissionsMetadata._(this.value);
 
-  factory AppPermissionsMetadata.fromJson(String value) => AppPermissionsMetadata._(value);
+  factory AppPermissionsMetadata.fromJson(String value) =>
+      AppPermissionsMetadata._(value);
 
   static const read = AppPermissionsMetadata._('read');
   static const write = AppPermissionsMetadata._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsMetadata && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsMetadata && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token to manage access to an organization.
 final class AppPermissionsOrganizationAdministration {
-
   final String value;
 
   const AppPermissionsOrganizationAdministration._(this.value);
 
   factory AppPermissionsOrganizationAdministration.fromJson(String value) =>
-    AppPermissionsOrganizationAdministration._(value);
+      AppPermissionsOrganizationAdministration._(value);
 
   static const read = AppPermissionsOrganizationAdministration._('read');
   static const write = AppPermissionsOrganizationAdministration._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsOrganizationAdministration && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsOrganizationAdministration && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token to view and manage announcement banners for an organization.
 final class AppPermissionsOrganizationAnnouncementBanners {
-
   final String value;
 
   const AppPermissionsOrganizationAnnouncementBanners._(this.value);
 
-  factory AppPermissionsOrganizationAnnouncementBanners.fromJson(String value) =>
-    AppPermissionsOrganizationAnnouncementBanners._(value);
+  factory AppPermissionsOrganizationAnnouncementBanners.fromJson(
+          String value) =>
+      AppPermissionsOrganizationAnnouncementBanners._(value);
 
   static const read = AppPermissionsOrganizationAnnouncementBanners._('read');
   static const write = AppPermissionsOrganizationAnnouncementBanners._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is AppPermissionsOrganizationAnnouncementBanners && other.value == value;
+  bool operator ==(Object other) =>
+      other is AppPermissionsOrganizationAnnouncementBanners &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token to view and manage Copilot cloud agent settings for an
 /// organization.
 final class AppPermissionsOrganizationCopilotAgentSettings {
-
   final String value;
 
   const AppPermissionsOrganizationCopilotAgentSettings._(this.value);
 
-  factory AppPermissionsOrganizationCopilotAgentSettings.fromJson(String value) =>
-    AppPermissionsOrganizationCopilotAgentSettings._(value);
+  factory AppPermissionsOrganizationCopilotAgentSettings.fromJson(
+          String value) =>
+      AppPermissionsOrganizationCopilotAgentSettings._(value);
 
   static const read = AppPermissionsOrganizationCopilotAgentSettings._('read');
-  static const write = AppPermissionsOrganizationCopilotAgentSettings._('write');
+  static const write =
+      AppPermissionsOrganizationCopilotAgentSettings._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is AppPermissionsOrganizationCopilotAgentSettings && other.value == value;
+  bool operator ==(Object other) =>
+      other is AppPermissionsOrganizationCopilotAgentSettings &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

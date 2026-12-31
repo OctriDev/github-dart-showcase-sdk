@@ -31,21 +31,23 @@ Future<List<Reaction>> reactionsListForCommitComment(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Reaction>>('GET',
+  return (await sdkRequest<List<Reaction>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/reactions',
+              '/${SdkUtils.pathSegment('repo', repo)}/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/reactions',
           config: config,
           query: {'content': content, 'per_page': perPage, 'page': page},
           operationId: 'reactionsListForCommitComment',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Reaction.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Reaction.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Create a reaction to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment). A
 /// response with an HTTP `200` status means that you already added the reaction type to this commit comment.
@@ -63,19 +65,23 @@ Future<Reaction> reactionsCreateForCommitComment(ClientConfig config,
     required int commentId,
     required ReactionsCreateForCommitCommentRequestBodyContent content,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Reaction>('POST',
+  return (await sdkRequest<Reaction>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/reactions',
+              '/${SdkUtils.pathSegment('repo', repo)}/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/reactions',
           config: config,
           body: {'content': content},
           operationId: 'reactionsCreateForCommitComment',
-          fromJsonRaw: (value) => Reaction.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Reaction.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; You can also specify a repository by `repository_id` using the route `DELETE
 /// /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to a [commit
@@ -92,18 +98,18 @@ Future<void> reactionsDeleteForCommitComment(ClientConfig config,
     required int commentId,
     required int reactionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/reactions'
-'/${SdkUtils.pathSegment('reaction_id', reactionId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/reactions'
+              '/${SdkUtils.pathSegment('reaction_id', reactionId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reactionsDeleteForCommitComment',
           options: requestOptions))
       .data;
 }
-
 
 /// List the reactions to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
 ///
@@ -130,21 +136,23 @@ Future<List<Reaction>> reactionsListForIssueComment(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Reaction>>('GET',
+  return (await sdkRequest<List<Reaction>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/reactions',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/reactions',
           config: config,
           query: {'content': content, 'per_page': perPage, 'page': page},
           operationId: 'reactionsListForIssueComment',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Reaction.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Reaction.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Create a reaction to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment). A
 /// response with an HTTP `200` status means that you already added the reaction type to this issue comment.
@@ -162,19 +170,23 @@ Future<Reaction> reactionsCreateForIssueComment(ClientConfig config,
     required int commentId,
     required ReactionsCreateForIssueCommentRequestBodyContent content,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Reaction>('POST',
+  return (await sdkRequest<Reaction>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/reactions',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/reactions',
           config: config,
           body: {'content': content},
           operationId: 'reactionsCreateForIssueComment',
-          fromJsonRaw: (value) => Reaction.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Reaction.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; You can also specify a repository by `repository_id` using the route `DELETE delete
 /// /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to an [issue
@@ -191,18 +203,18 @@ Future<void> reactionsDeleteForIssueComment(ClientConfig config,
     required int commentId,
     required int reactionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/reactions'
-'/${SdkUtils.pathSegment('reaction_id', reactionId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/reactions'
+              '/${SdkUtils.pathSegment('reaction_id', reactionId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reactionsDeleteForIssueComment',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit it to
 /// list all reactions; use `page` and `per_page` to paginate the results.
@@ -232,24 +244,26 @@ Future<List<Reaction>> reactionsListForIssue(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Reaction>>('GET',
+  return (await sdkRequest<List<Reaction>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/reactions',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/reactions',
           config: config,
           query: {'content': content, 'per_page': perPage, 'page': page},
           operationId: 'reactionsListForIssue',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Reaction.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Reaction.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Create a reaction to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue). A response with an HTTP
 /// `200` status means that you already added the reaction type to this issue.
@@ -267,19 +281,23 @@ Future<Reaction> reactionsCreateForIssue(ClientConfig config,
     required int issueNumber,
     required ReactionsCreateForIssueRequestBodyContent content,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Reaction>('POST',
+  return (await sdkRequest<Reaction>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/reactions',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/reactions',
           config: config,
           body: {'content': content},
           operationId: 'reactionsCreateForIssue',
-          fromJsonRaw: (value) => Reaction.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Reaction.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; You can also specify a repository by `repository_id` using the route `DELETE
 /// /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`. Delete a reaction to an
@@ -296,18 +314,18 @@ Future<void> reactionsDeleteForIssue(ClientConfig config,
     required int issueNumber,
     required int reactionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/reactions'
-'/${SdkUtils.pathSegment('reaction_id', reactionId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/reactions'
+              '/${SdkUtils.pathSegment('reaction_id', reactionId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reactionsDeleteForIssue',
           options: requestOptions))
       .data;
 }
-
 
 /// List the reactions to a [pull request review
 /// comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
@@ -327,30 +345,32 @@ Future<void> reactionsDeleteForIssue(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<Reaction>>
-    reactionsListForPullRequestReviewComment(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int commentId,
-        ReactionsListForPullRequestReviewCommentContent? content,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Reaction>>('GET',
+Future<List<Reaction>> reactionsListForPullRequestReviewComment(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int commentId,
+    ReactionsListForPullRequestReviewCommentContent? content,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<Reaction>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/reactions',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/reactions',
           config: config,
           query: {'content': content, 'per_page': perPage, 'page': page},
           operationId: 'reactionsListForPullRequestReviewComment',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Reaction.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Reaction.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Create a reaction to a [pull request review
 /// comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request). A response with an
@@ -367,21 +387,26 @@ Future<Reaction> reactionsCreateForPullRequestReviewComment(ClientConfig config,
     {required String owner,
     required String repo,
     required int commentId,
-    required ReactionsCreateForPullRequestReviewCommentRequestBodyContent content,
+    required ReactionsCreateForPullRequestReviewCommentRequestBodyContent
+        content,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Reaction>('POST',
+  return (await sdkRequest<Reaction>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/reactions',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/reactions',
           config: config,
           body: {'content': content},
           operationId: 'reactionsCreateForPullRequestReviewComment',
-          fromJsonRaw: (value) => Reaction.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Reaction.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; You can also specify a repository by `repository_id` using the route `DELETE
 /// /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.` Delete a reaction to a [pull
@@ -398,18 +423,18 @@ Future<void> reactionsDeleteForPullRequestComment(ClientConfig config,
     required int commentId,
     required int reactionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/reactions'
-'/${SdkUtils.pathSegment('reaction_id', reactionId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/reactions'
+              '/${SdkUtils.pathSegment('reaction_id', reactionId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reactionsDeleteForPullRequestComment',
           options: requestOptions))
       .data;
 }
-
 
 /// List the reactions to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
 ///
@@ -436,21 +461,23 @@ Future<List<Reaction>> reactionsListForRelease(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Reaction>>('GET',
+  return (await sdkRequest<List<Reaction>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/releases'
-'/${SdkUtils.pathSegment('release_id', releaseId)}/reactions',
+              '/${SdkUtils.pathSegment('repo', repo)}/releases'
+              '/${SdkUtils.pathSegment('release_id', releaseId)}/reactions',
           config: config,
           query: {'content': content, 'per_page': perPage, 'page': page},
           operationId: 'reactionsListForRelease',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Reaction.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Reaction.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Create a reaction to a [release](https://docs.github.com/rest/releases/releases#get-a-release). A response with a
 /// `Status: 200 OK` means that you already added the reaction type to this release.
@@ -468,19 +495,23 @@ Future<Reaction> reactionsCreateForRelease(ClientConfig config,
     required int releaseId,
     required ReactionsCreateForReleaseRequestBodyContent content,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Reaction>('POST',
+  return (await sdkRequest<Reaction>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/releases'
-'/${SdkUtils.pathSegment('release_id', releaseId)}/reactions',
+              '/${SdkUtils.pathSegment('repo', repo)}/releases'
+              '/${SdkUtils.pathSegment('release_id', releaseId)}/reactions',
           config: config,
           body: {'content': content},
           operationId: 'reactionsCreateForRelease',
-          fromJsonRaw: (value) => Reaction.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Reaction.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; You can also specify a repository by `repository_id` using the route `DELETE delete
 /// /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`. Delete a reaction to a
@@ -497,11 +528,12 @@ Future<void> reactionsDeleteForRelease(ClientConfig config,
     required int releaseId,
     required int reactionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/releases'
-'/${SdkUtils.pathSegment('release_id', releaseId)}/reactions'
-'/${SdkUtils.pathSegment('reaction_id', reactionId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/releases'
+              '/${SdkUtils.pathSegment('release_id', releaseId)}/reactions'
+              '/${SdkUtils.pathSegment('reaction_id', reactionId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reactionsDeleteForRelease',

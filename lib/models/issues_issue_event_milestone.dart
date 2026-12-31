@@ -13,16 +13,20 @@ class IssueEventMilestone implements SdkJsonModel {
 
   IssueEventMilestone Function({String title}) get copyWith => _copyWith;
 
-  IssueEventMilestone _copyWith({Object? title = sdkOmittedValue}) => IssueEventMilestone(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-  );
+  IssueEventMilestone _copyWith({Object? title = sdkOmittedValue}) =>
+      IssueEventMilestone(
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+      );
 
-  factory IssueEventMilestone.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueEventMilestone(
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-  ), json);
+  factory IssueEventMilestone.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssueEventMilestone(
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'title': title,
-  };
+        'title': title,
+      };
 }

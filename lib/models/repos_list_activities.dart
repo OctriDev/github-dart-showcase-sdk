@@ -8,18 +8,25 @@ part of 'repos.dart';
 class Activity implements SdkJsonModel {
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// The SHA of the commit before the activity.
   final String before;
+
   /// The SHA of the commit after the activity.
   final String after;
+
   /// The full Git reference, formatted as `refs/heads/&lt;branch name&gt;`.
   final String ref;
+
   /// The time when the activity occurred.
   final String timestamp;
+
   /// The type of the activity that was performed.
   final ActivityActivityType activityType;
+
   /// A GitHub user.
   final NullableSimpleUser? actor;
 
@@ -54,40 +61,56 @@ class Activity implements SdkJsonModel {
     Object? timestamp = sdkOmittedValue,
     Object? activityType = sdkOmittedValue,
     Object? actor = sdkOmittedValue,
-  }) => Activity(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    before: identical(before, sdkOmittedValue) ? this.before : before as String,
-    after: identical(after, sdkOmittedValue) ? this.after : after as String,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String,
-    activityType: identical(activityType, sdkOmittedValue) ? this.activityType : activityType as ActivityActivityType,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as NullableSimpleUser?,
-  );
+  }) =>
+      Activity(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        before:
+            identical(before, sdkOmittedValue) ? this.before : before as String,
+        after: identical(after, sdkOmittedValue) ? this.after : after as String,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String,
+        activityType: identical(activityType, sdkOmittedValue)
+            ? this.activityType
+            : activityType as ActivityActivityType,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as NullableSimpleUser?,
+      );
 
-  factory Activity.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Activity(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    before: sdkRequired<String>(json['before'] as String?, 'before'),
-    after: sdkRequired<String>(json['after'] as String?, 'after'),
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    timestamp: sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
-    activityType: sdkRequired<ActivityActivityType>(
-      json['activity_type'] != null ? ActivityActivityType.fromJson(json['activity_type'] as String) : null,
-      'activity_type',
-    ),
-    actor: json['actor'] != null ? NullableSimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Activity.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Activity(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        before: sdkRequired<String>(json['before'] as String?, 'before'),
+        after: sdkRequired<String>(json['after'] as String?, 'after'),
+        ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+        timestamp:
+            sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
+        activityType: sdkRequired<ActivityActivityType>(
+          json['activity_type'] != null
+              ? ActivityActivityType.fromJson(json['activity_type'] as String)
+              : null,
+          'activity_type',
+        ),
+        actor: json['actor'] != null
+            ? NullableSimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'before': before,
-    'after': after,
-    'ref': ref,
-    'timestamp': timestamp,
-    'activity_type': activityType.toJson(),
-    'actor': actor?.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'before': before,
+        'after': after,
+        'ref': ref,
+        'timestamp': timestamp,
+        'activity_type': activityType.toJson(),
+        'actor': actor?.toJson(),
+      };
 }

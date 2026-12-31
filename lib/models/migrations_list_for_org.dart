@@ -6,21 +6,24 @@ part of 'migrations.dart';
 // migrations domain models
 /// Allowed values that can be passed to the exclude param.
 final class MigrationsListForOrgExclude {
-
   final String value;
 
   const MigrationsListForOrgExclude._(this.value);
 
-  factory MigrationsListForOrgExclude.fromJson(String value) => MigrationsListForOrgExclude._(value);
+  factory MigrationsListForOrgExclude.fromJson(String value) =>
+      MigrationsListForOrgExclude._(value);
 
   static const repositories = MigrationsListForOrgExclude._('repositories');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MigrationsListForOrgExclude && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MigrationsListForOrgExclude && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

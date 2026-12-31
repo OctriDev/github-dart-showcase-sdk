@@ -6,16 +6,16 @@ part of '../git_hub.dart';
 class CodeSecurityNamespace {
   final ClientConfig _config;
   CodeSecurityNamespace(ClientConfig config) : _config = config;
+
   /// Lists all code security configurations available in an enterprise. The authenticated user must be an administrator
   /// of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
   /// `read:enterprise` scope to use this endpoint.
-  Future<List<CodeSecurityConfiguration>>
-      getConfigurationsForEnterprise(
-          {required String enterprise,
-          int? perPage,
-          String? before,
-          String? after,
-          RequestOptions? requestOptions}) async {
+  Future<List<CodeSecurityConfiguration>> getConfigurationsForEnterprise(
+      {required String enterprise,
+      int? perPage,
+      String? before,
+      String? after,
+      RequestOptions? requestOptions}) async {
     return code_security_methods.codeSecurityGetConfigurationsForEnterprise(
       _config,
       enterprise: enterprise,
@@ -29,33 +29,51 @@ class CodeSecurityNamespace {
   /// Creates a code security configuration in an enterprise. The authenticated user must be an administrator of the
   /// enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
   /// `admin:enterprise` scope to use this endpoint.
-  Future<CodeSecurityConfiguration>
-      createConfigurationForEnterprise(
-          {required String enterprise,
-          required String name,
-          String? description,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodyAdvancedSecurity? advancedSecurity,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeSecurity? codeSecurity,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph? dependencyGraph,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction? dependencyGraphAutosubmitAction,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitActionOptions? dependencyGraphAutosubmitActionOptions,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotAlerts? dependabotAlerts,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates? dependabotSecurityUpdates,
-          CodeScanningOptions? codeScanningOptions,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeScanningDefaultSetup? codeScanningDefaultSetup,
-          CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeScanningDelegatedAlertDismissal? codeScanningDelegatedAlertDismissal,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection? secretProtection,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning? secretScanning,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection? secretScanningPushProtection,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningValidityChecks? secretScanningValidityChecks,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns? secretScanningNonProviderPatterns,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets? secretScanningGenericSecrets,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata? secretScanningExtendedMetadata,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting? privateVulnerabilityReporting,
-          CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement? enforcement,
-          RequestOptions? requestOptions}) async {
+  Future<CodeSecurityConfiguration> createConfigurationForEnterprise(
+      {required String enterprise,
+      required String name,
+      String? description,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyAdvancedSecurity?
+          advancedSecurity,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeSecurity?
+          codeSecurity,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph?
+          dependencyGraph,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction?
+          dependencyGraphAutosubmitAction,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitActionOptions?
+          dependencyGraphAutosubmitActionOptions,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotAlerts?
+          dependabotAlerts,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates?
+          dependabotSecurityUpdates,
+      CodeScanningOptions? codeScanningOptions,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeScanningDefaultSetup?
+          codeScanningDefaultSetup,
+      CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeScanningDelegatedAlertDismissal?
+          codeScanningDelegatedAlertDismissal,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection?
+          secretProtection,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning?
+          secretScanning,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection?
+          secretScanningPushProtection,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningValidityChecks?
+          secretScanningValidityChecks,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns?
+          secretScanningNonProviderPatterns,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets?
+          secretScanningGenericSecrets,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal?
+          secretScanningDelegatedAlertDismissal,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata?
+          secretScanningExtendedMetadata,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting?
+          privateVulnerabilityReporting,
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement?
+          enforcement,
+      RequestOptions? requestOptions}) async {
     return code_security_methods.codeSecurityCreateConfigurationForEnterprise(
       _config,
       enterprise: enterprise,
@@ -65,7 +83,8 @@ class CodeSecurityNamespace {
       codeSecurity: codeSecurity,
       dependencyGraph: dependencyGraph,
       dependencyGraphAutosubmitAction: dependencyGraphAutosubmitAction,
-      dependencyGraphAutosubmitActionOptions: dependencyGraphAutosubmitActionOptions,
+      dependencyGraphAutosubmitActionOptions:
+          dependencyGraphAutosubmitActionOptions,
       dependabotAlerts: dependabotAlerts,
       dependabotSecurityUpdates: dependabotSecurityUpdates,
       codeScanningOptions: codeScanningOptions,
@@ -78,7 +97,8 @@ class CodeSecurityNamespace {
       secretScanningValidityChecks: secretScanningValidityChecks,
       secretScanningNonProviderPatterns: secretScanningNonProviderPatterns,
       secretScanningGenericSecrets: secretScanningGenericSecrets,
-      secretScanningDelegatedAlertDismissal: secretScanningDelegatedAlertDismissal,
+      secretScanningDelegatedAlertDismissal:
+          secretScanningDelegatedAlertDismissal,
       secretScanningExtendedMetadata: secretScanningExtendedMetadata,
       privateVulnerabilityReporting: privateVulnerabilityReporting,
       enforcement: enforcement,
@@ -89,9 +109,11 @@ class CodeSecurityNamespace {
   /// Lists the default code security configurations for an enterprise. The authenticated user must be an administrator
   /// of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
   /// `read:enterprise` scope to use this endpoint.
-  Future<List<CodeSecurityDefaultConfigurationsItem>> getDefaultConfigurationsForEnterprise(
-      {required String enterprise, RequestOptions? requestOptions}) async {
-    return code_security_methods.codeSecurityGetDefaultConfigurationsForEnterprise(
+  Future<List<CodeSecurityDefaultConfigurationsItem>>
+      getDefaultConfigurationsForEnterprise(
+          {required String enterprise, RequestOptions? requestOptions}) async {
+    return code_security_methods
+        .codeSecurityGetDefaultConfigurationsForEnterprise(
       _config,
       enterprise: enterprise,
       requestOptions: requestOptions,
@@ -101,12 +123,12 @@ class CodeSecurityNamespace {
   /// Gets a code security configuration available in an enterprise. The authenticated user must be an administrator of
   /// the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
   /// `read:enterprise` scope to use this endpoint.
-  Future<CodeSecurityConfiguration>
-      getSingleConfigurationForEnterprise(
-          {required String enterprise,
-          required int configurationId,
-          RequestOptions? requestOptions}) async {
-    return code_security_methods.codeSecurityGetSingleConfigurationForEnterprise(
+  Future<CodeSecurityConfiguration> getSingleConfigurationForEnterprise(
+      {required String enterprise,
+      required int configurationId,
+      RequestOptions? requestOptions}) async {
+    return code_security_methods
+        .codeSecurityGetSingleConfigurationForEnterprise(
       _config,
       enterprise: enterprise,
       configurationId: configurationId,
@@ -122,27 +144,46 @@ class CodeSecurityNamespace {
       required int configurationId,
       String? name,
       String? description,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodyAdvancedSecurity? advancedSecurity,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeSecurity? codeSecurity,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraph? dependencyGraph,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitAction? dependencyGraphAutosubmitAction,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitActionOptions? dependencyGraphAutosubmitActionOptions,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependabotAlerts? dependabotAlerts,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependabotSecurityUpdates? dependabotSecurityUpdates,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeScanningDefaultSetup? codeScanningDefaultSetup,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodyAdvancedSecurity?
+          advancedSecurity,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeSecurity?
+          codeSecurity,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraph?
+          dependencyGraph,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitAction?
+          dependencyGraphAutosubmitAction,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitActionOptions?
+          dependencyGraphAutosubmitActionOptions,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependabotAlerts?
+          dependabotAlerts,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependabotSecurityUpdates?
+          dependabotSecurityUpdates,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeScanningDefaultSetup?
+          codeScanningDefaultSetup,
       CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
       CodeScanningOptions? codeScanningOptions,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeScanningDelegatedAlertDismissal? codeScanningDelegatedAlertDismissal,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretProtection? secretProtection,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanning? secretScanning,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningPushProtection? secretScanningPushProtection,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningValidityChecks? secretScanningValidityChecks,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningNonProviderPatterns? secretScanningNonProviderPatterns,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningGenericSecrets? secretScanningGenericSecrets,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningExtendedMetadata? secretScanningExtendedMetadata,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodyPrivateVulnerabilityReporting? privateVulnerabilityReporting,
-      CodeSecurityUpdateEnterpriseConfigurationRequestBodyEnforcement? enforcement,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeScanningDelegatedAlertDismissal?
+          codeScanningDelegatedAlertDismissal,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretProtection?
+          secretProtection,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanning?
+          secretScanning,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningPushProtection?
+          secretScanningPushProtection,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningValidityChecks?
+          secretScanningValidityChecks,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningNonProviderPatterns?
+          secretScanningNonProviderPatterns,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningGenericSecrets?
+          secretScanningGenericSecrets,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningDelegatedAlertDismissal?
+          secretScanningDelegatedAlertDismissal,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningExtendedMetadata?
+          secretScanningExtendedMetadata,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodyPrivateVulnerabilityReporting?
+          privateVulnerabilityReporting,
+      CodeSecurityUpdateEnterpriseConfigurationRequestBodyEnforcement?
+          enforcement,
       RequestOptions? requestOptions}) async {
     return code_security_methods.codeSecurityUpdateEnterpriseConfiguration(
       _config,
@@ -154,7 +195,8 @@ class CodeSecurityNamespace {
       codeSecurity: codeSecurity,
       dependencyGraph: dependencyGraph,
       dependencyGraphAutosubmitAction: dependencyGraphAutosubmitAction,
-      dependencyGraphAutosubmitActionOptions: dependencyGraphAutosubmitActionOptions,
+      dependencyGraphAutosubmitActionOptions:
+          dependencyGraphAutosubmitActionOptions,
       dependabotAlerts: dependabotAlerts,
       dependabotSecurityUpdates: dependabotSecurityUpdates,
       codeScanningDefaultSetup: codeScanningDefaultSetup,
@@ -167,7 +209,8 @@ class CodeSecurityNamespace {
       secretScanningValidityChecks: secretScanningValidityChecks,
       secretScanningNonProviderPatterns: secretScanningNonProviderPatterns,
       secretScanningGenericSecrets: secretScanningGenericSecrets,
-      secretScanningDelegatedAlertDismissal: secretScanningDelegatedAlertDismissal,
+      secretScanningDelegatedAlertDismissal:
+          secretScanningDelegatedAlertDismissal,
       secretScanningExtendedMetadata: secretScanningExtendedMetadata,
       privateVulnerabilityReporting: privateVulnerabilityReporting,
       enforcement: enforcement,
@@ -219,9 +262,11 @@ class CodeSecurityNamespace {
       setConfigurationAsDefaultForEnterprise(
           {required String enterprise,
           required int configurationId,
-          CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBodyDefaultForNewRepos? defaultForNewRepos,
+          CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBodyDefaultForNewRepos?
+              defaultForNewRepos,
           RequestOptions? requestOptions}) async {
-    return code_security_methods.codeSecuritySetConfigurationAsDefaultForEnterprise(
+    return code_security_methods
+        .codeSecuritySetConfigurationAsDefaultForEnterprise(
       _config,
       enterprise: enterprise,
       configurationId: configurationId,
@@ -242,7 +287,8 @@ class CodeSecurityNamespace {
           String? after,
           String? status,
           RequestOptions? requestOptions}) async {
-    return code_security_methods.codeSecurityGetRepositoriesForEnterpriseConfiguration(
+    return code_security_methods
+        .codeSecurityGetRepositoriesForEnterpriseConfiguration(
       _config,
       enterprise: enterprise,
       configurationId: configurationId,
@@ -282,29 +328,48 @@ class CodeSecurityNamespace {
       {required String org,
       required String name,
       String? description,
-      CodeSecurityCreateConfigurationRequestBodyAdvancedSecurity? advancedSecurity,
+      CodeSecurityCreateConfigurationRequestBodyAdvancedSecurity?
+          advancedSecurity,
       CodeSecurityCreateConfigurationRequestBodyCodeSecurity? codeSecurity,
-      CodeSecurityCreateConfigurationRequestBodyDependencyGraph? dependencyGraph,
-      CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitAction? dependencyGraphAutosubmitAction,
-      CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions? dependencyGraphAutosubmitActionOptions,
-      CodeSecurityCreateConfigurationRequestBodyDependabotAlerts? dependabotAlerts,
-      CodeSecurityCreateConfigurationRequestBodyDependabotSecurityUpdates? dependabotSecurityUpdates,
-      CodeSecurityCreateConfigurationRequestBodyDependabotDelegatedAlertDismissal? dependabotDelegatedAlertDismissal,
+      CodeSecurityCreateConfigurationRequestBodyDependencyGraph?
+          dependencyGraph,
+      CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitAction?
+          dependencyGraphAutosubmitAction,
+      CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions?
+          dependencyGraphAutosubmitActionOptions,
+      CodeSecurityCreateConfigurationRequestBodyDependabotAlerts?
+          dependabotAlerts,
+      CodeSecurityCreateConfigurationRequestBodyDependabotSecurityUpdates?
+          dependabotSecurityUpdates,
+      CodeSecurityCreateConfigurationRequestBodyDependabotDelegatedAlertDismissal?
+          dependabotDelegatedAlertDismissal,
       CodeScanningOptions? codeScanningOptions,
-      CodeSecurityCreateConfigurationRequestBodyCodeScanningDefaultSetup? codeScanningDefaultSetup,
+      CodeSecurityCreateConfigurationRequestBodyCodeScanningDefaultSetup?
+          codeScanningDefaultSetup,
       CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
-      CodeSecurityCreateConfigurationRequestBodyCodeScanningDelegatedAlertDismissal? codeScanningDelegatedAlertDismissal,
-      CodeSecurityCreateConfigurationRequestBodySecretProtection? secretProtection,
+      CodeSecurityCreateConfigurationRequestBodyCodeScanningDelegatedAlertDismissal?
+          codeScanningDelegatedAlertDismissal,
+      CodeSecurityCreateConfigurationRequestBodySecretProtection?
+          secretProtection,
       CodeSecurityCreateConfigurationRequestBodySecretScanning? secretScanning,
-      CodeSecurityCreateConfigurationRequestBodySecretScanningPushProtection? secretScanningPushProtection,
-      CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypass? secretScanningDelegatedBypass,
-      CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptions? secretScanningDelegatedBypassOptions,
-      CodeSecurityCreateConfigurationRequestBodySecretScanningValidityChecks? secretScanningValidityChecks,
-      CodeSecurityCreateConfigurationRequestBodySecretScanningNonProviderPatterns? secretScanningNonProviderPatterns,
-      CodeSecurityCreateConfigurationRequestBodySecretScanningGenericSecrets? secretScanningGenericSecrets,
-      CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal,
-      CodeSecurityCreateConfigurationRequestBodySecretScanningExtendedMetadata? secretScanningExtendedMetadata,
-      CodeSecurityCreateConfigurationRequestBodyPrivateVulnerabilityReporting? privateVulnerabilityReporting,
+      CodeSecurityCreateConfigurationRequestBodySecretScanningPushProtection?
+          secretScanningPushProtection,
+      CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypass?
+          secretScanningDelegatedBypass,
+      CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptions?
+          secretScanningDelegatedBypassOptions,
+      CodeSecurityCreateConfigurationRequestBodySecretScanningValidityChecks?
+          secretScanningValidityChecks,
+      CodeSecurityCreateConfigurationRequestBodySecretScanningNonProviderPatterns?
+          secretScanningNonProviderPatterns,
+      CodeSecurityCreateConfigurationRequestBodySecretScanningGenericSecrets?
+          secretScanningGenericSecrets,
+      CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedAlertDismissal?
+          secretScanningDelegatedAlertDismissal,
+      CodeSecurityCreateConfigurationRequestBodySecretScanningExtendedMetadata?
+          secretScanningExtendedMetadata,
+      CodeSecurityCreateConfigurationRequestBodyPrivateVulnerabilityReporting?
+          privateVulnerabilityReporting,
       CodeSecurityCreateConfigurationRequestBodyEnforcement? enforcement,
       RequestOptions? requestOptions}) async {
     return code_security_methods.codeSecurityCreateConfiguration(
@@ -316,7 +381,8 @@ class CodeSecurityNamespace {
       codeSecurity: codeSecurity,
       dependencyGraph: dependencyGraph,
       dependencyGraphAutosubmitAction: dependencyGraphAutosubmitAction,
-      dependencyGraphAutosubmitActionOptions: dependencyGraphAutosubmitActionOptions,
+      dependencyGraphAutosubmitActionOptions:
+          dependencyGraphAutosubmitActionOptions,
       dependabotAlerts: dependabotAlerts,
       dependabotSecurityUpdates: dependabotSecurityUpdates,
       dependabotDelegatedAlertDismissal: dependabotDelegatedAlertDismissal,
@@ -328,11 +394,13 @@ class CodeSecurityNamespace {
       secretScanning: secretScanning,
       secretScanningPushProtection: secretScanningPushProtection,
       secretScanningDelegatedBypass: secretScanningDelegatedBypass,
-      secretScanningDelegatedBypassOptions: secretScanningDelegatedBypassOptions,
+      secretScanningDelegatedBypassOptions:
+          secretScanningDelegatedBypassOptions,
       secretScanningValidityChecks: secretScanningValidityChecks,
       secretScanningNonProviderPatterns: secretScanningNonProviderPatterns,
       secretScanningGenericSecrets: secretScanningGenericSecrets,
-      secretScanningDelegatedAlertDismissal: secretScanningDelegatedAlertDismissal,
+      secretScanningDelegatedAlertDismissal:
+          secretScanningDelegatedAlertDismissal,
       secretScanningExtendedMetadata: secretScanningExtendedMetadata,
       privateVulnerabilityReporting: privateVulnerabilityReporting,
       enforcement: enforcement,
@@ -395,29 +463,48 @@ class CodeSecurityNamespace {
       required int configurationId,
       String? name,
       String? description,
-      CodeSecurityUpdateConfigurationRequestBodyAdvancedSecurity? advancedSecurity,
+      CodeSecurityUpdateConfigurationRequestBodyAdvancedSecurity?
+          advancedSecurity,
       CodeSecurityUpdateConfigurationRequestBodyCodeSecurity? codeSecurity,
-      CodeSecurityUpdateConfigurationRequestBodyDependencyGraph? dependencyGraph,
-      CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitAction? dependencyGraphAutosubmitAction,
-      CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions? dependencyGraphAutosubmitActionOptions,
-      CodeSecurityUpdateConfigurationRequestBodyDependabotAlerts? dependabotAlerts,
-      CodeSecurityUpdateConfigurationRequestBodyDependabotSecurityUpdates? dependabotSecurityUpdates,
-      CodeSecurityUpdateConfigurationRequestBodyDependabotDelegatedAlertDismissal? dependabotDelegatedAlertDismissal,
-      CodeSecurityUpdateConfigurationRequestBodyCodeScanningDefaultSetup? codeScanningDefaultSetup,
+      CodeSecurityUpdateConfigurationRequestBodyDependencyGraph?
+          dependencyGraph,
+      CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitAction?
+          dependencyGraphAutosubmitAction,
+      CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions?
+          dependencyGraphAutosubmitActionOptions,
+      CodeSecurityUpdateConfigurationRequestBodyDependabotAlerts?
+          dependabotAlerts,
+      CodeSecurityUpdateConfigurationRequestBodyDependabotSecurityUpdates?
+          dependabotSecurityUpdates,
+      CodeSecurityUpdateConfigurationRequestBodyDependabotDelegatedAlertDismissal?
+          dependabotDelegatedAlertDismissal,
+      CodeSecurityUpdateConfigurationRequestBodyCodeScanningDefaultSetup?
+          codeScanningDefaultSetup,
       CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
       CodeScanningOptions? codeScanningOptions,
-      CodeSecurityUpdateConfigurationRequestBodyCodeScanningDelegatedAlertDismissal? codeScanningDelegatedAlertDismissal,
-      CodeSecurityUpdateConfigurationRequestBodySecretProtection? secretProtection,
+      CodeSecurityUpdateConfigurationRequestBodyCodeScanningDelegatedAlertDismissal?
+          codeScanningDelegatedAlertDismissal,
+      CodeSecurityUpdateConfigurationRequestBodySecretProtection?
+          secretProtection,
       CodeSecurityUpdateConfigurationRequestBodySecretScanning? secretScanning,
-      CodeSecurityUpdateConfigurationRequestBodySecretScanningPushProtection? secretScanningPushProtection,
-      CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypass? secretScanningDelegatedBypass,
-      CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptions? secretScanningDelegatedBypassOptions,
-      CodeSecurityUpdateConfigurationRequestBodySecretScanningValidityChecks? secretScanningValidityChecks,
-      CodeSecurityUpdateConfigurationRequestBodySecretScanningNonProviderPatterns? secretScanningNonProviderPatterns,
-      CodeSecurityUpdateConfigurationRequestBodySecretScanningGenericSecrets? secretScanningGenericSecrets,
-      CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal,
-      CodeSecurityUpdateConfigurationRequestBodySecretScanningExtendedMetadata? secretScanningExtendedMetadata,
-      CodeSecurityUpdateConfigurationRequestBodyPrivateVulnerabilityReporting? privateVulnerabilityReporting,
+      CodeSecurityUpdateConfigurationRequestBodySecretScanningPushProtection?
+          secretScanningPushProtection,
+      CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypass?
+          secretScanningDelegatedBypass,
+      CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptions?
+          secretScanningDelegatedBypassOptions,
+      CodeSecurityUpdateConfigurationRequestBodySecretScanningValidityChecks?
+          secretScanningValidityChecks,
+      CodeSecurityUpdateConfigurationRequestBodySecretScanningNonProviderPatterns?
+          secretScanningNonProviderPatterns,
+      CodeSecurityUpdateConfigurationRequestBodySecretScanningGenericSecrets?
+          secretScanningGenericSecrets,
+      CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedAlertDismissal?
+          secretScanningDelegatedAlertDismissal,
+      CodeSecurityUpdateConfigurationRequestBodySecretScanningExtendedMetadata?
+          secretScanningExtendedMetadata,
+      CodeSecurityUpdateConfigurationRequestBodyPrivateVulnerabilityReporting?
+          privateVulnerabilityReporting,
       CodeSecurityUpdateConfigurationRequestBodyEnforcement? enforcement,
       RequestOptions? requestOptions}) async {
     return code_security_methods.codeSecurityUpdateConfiguration(
@@ -430,7 +517,8 @@ class CodeSecurityNamespace {
       codeSecurity: codeSecurity,
       dependencyGraph: dependencyGraph,
       dependencyGraphAutosubmitAction: dependencyGraphAutosubmitAction,
-      dependencyGraphAutosubmitActionOptions: dependencyGraphAutosubmitActionOptions,
+      dependencyGraphAutosubmitActionOptions:
+          dependencyGraphAutosubmitActionOptions,
       dependabotAlerts: dependabotAlerts,
       dependabotSecurityUpdates: dependabotSecurityUpdates,
       dependabotDelegatedAlertDismissal: dependabotDelegatedAlertDismissal,
@@ -442,11 +530,13 @@ class CodeSecurityNamespace {
       secretScanning: secretScanning,
       secretScanningPushProtection: secretScanningPushProtection,
       secretScanningDelegatedBypass: secretScanningDelegatedBypass,
-      secretScanningDelegatedBypassOptions: secretScanningDelegatedBypassOptions,
+      secretScanningDelegatedBypassOptions:
+          secretScanningDelegatedBypassOptions,
       secretScanningValidityChecks: secretScanningValidityChecks,
       secretScanningNonProviderPatterns: secretScanningNonProviderPatterns,
       secretScanningGenericSecrets: secretScanningGenericSecrets,
-      secretScanningDelegatedAlertDismissal: secretScanningDelegatedAlertDismissal,
+      secretScanningDelegatedAlertDismissal:
+          secretScanningDelegatedAlertDismissal,
       secretScanningExtendedMetadata: secretScanningExtendedMetadata,
       privateVulnerabilityReporting: privateVulnerabilityReporting,
       enforcement: enforcement,
@@ -510,7 +600,8 @@ class CodeSecurityNamespace {
       setConfigurationAsDefault(
           {required String org,
           required int configurationId,
-          CodeSecuritySetConfigurationAsDefaultRequestBodyDefaultForNewRepos? defaultForNewRepos,
+          CodeSecuritySetConfigurationAsDefaultRequestBodyDefaultForNewRepos?
+              defaultForNewRepos,
           RequestOptions? requestOptions}) async {
     return code_security_methods.codeSecuritySetConfigurationAsDefault(
       _config,
@@ -548,11 +639,10 @@ class CodeSecurityNamespace {
   /// Get the code security configuration that manages a repository's code security settings. The authenticated user
   /// must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and
   /// personal access tokens (classic) need the `repo` scope to use this endpoint.
-  Future<CodeSecurityConfigurationForRepository>
-      getConfigurationForRepository(
-          {required String owner,
-          required String repo,
-          RequestOptions? requestOptions}) async {
+  Future<CodeSecurityConfigurationForRepository> getConfigurationForRepository(
+      {required String owner,
+      required String repo,
+      RequestOptions? requestOptions}) async {
     return code_security_methods.codeSecurityGetConfigurationForRepository(
       _config,
       owner: owner,
@@ -560,5 +650,4 @@ class CodeSecurityNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

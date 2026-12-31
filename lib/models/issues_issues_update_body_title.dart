@@ -7,8 +7,12 @@ part of 'issues_issues.dart';
 sealed class IssuesUpdateBodyTitle extends SdkUnion {
   const IssuesUpdateBodyTitle();
   factory IssuesUpdateBodyTitle.fromJson(Object? json) {
-    if (json is String) { return IssuesUpdateBodyTitleString(json); }
-    if (json is num) { return IssuesUpdateBodyTitleInt(json.toInt()); }
+    if (json is String) {
+      return IssuesUpdateBodyTitleString(json);
+    }
+    if (json is num) {
+      return IssuesUpdateBodyTitleInt(json.toInt());
+    }
     throw FormatException("No variant matched for IssuesUpdateBodyTitle");
   }
 }
@@ -16,11 +20,13 @@ sealed class IssuesUpdateBodyTitle extends SdkUnion {
 final class IssuesUpdateBodyTitleString extends IssuesUpdateBodyTitle {
   final String value;
   const IssuesUpdateBodyTitleString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class IssuesUpdateBodyTitleInt extends IssuesUpdateBodyTitle {
   final int value;
   const IssuesUpdateBodyTitleInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/methods/licenses.dart' as licenses_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -10,18 +11,21 @@ void main() {
   groupMethodTests('licenses', (config) {
     test('licensesGet', () async {
       final example = MethodExample('licensesGet');
-      final actual = await licenses_methods.licensesGet(config, license: 'license');
+      final actual =
+          await licenses_methods.licensesGet(config, license: 'license');
       example.expectAnswer(actual);
     });
 
     test('licensesGet answers 403 with its declared error body', () async {
       final example = MethodExample('licensesGet', '403');
-      await example.expectError(403, () => licenses_methods.licensesGet(config, license: 'license'));
+      await example.expectError(
+          403, () => licenses_methods.licensesGet(config, license: 'license'));
     });
 
     test('licensesGetAllCommonlyUsed', () async {
       final example = MethodExample('licensesGetAllCommonlyUsed');
-      final actual = await licenses_methods.licensesGetAllCommonlyUsed(config, featured: false, perPage: 30, page: 1);
+      final actual = await licenses_methods.licensesGetAllCommonlyUsed(config,
+          featured: false, perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
@@ -36,11 +40,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('licensesGetForRepo answers 404 with its declared error body', () async {
+    test('licensesGetForRepo answers 404 with its declared error body',
+        () async {
       final example = MethodExample('licensesGetForRepo', '404');
       await example.expectError(
         404,
-        () => licenses_methods.licensesGetForRepo(config, owner: 'octocat', repo: 'Hello-World', ref: 'ref'),
+        () => licenses_methods.licensesGetForRepo(config,
+            owner: 'octocat', repo: 'Hello-World', ref: 'ref'),
       );
     });
   });

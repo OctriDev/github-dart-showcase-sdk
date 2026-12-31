@@ -8,12 +8,16 @@ part of 'shared.dart';
 class FullRepositoryPermissions implements SdkJsonModel {
   /// Required `boolean` value serialized in the `admin` wire field.
   final bool admin;
+
   /// Optional `boolean` value serialized in the `maintain` wire field.
   final bool? maintain;
+
   /// Required `boolean` value serialized in the `push` wire field.
   final bool push;
+
   /// Optional `boolean` value serialized in the `triage` wire field.
   final bool? triage;
+
   /// Required `boolean` value serialized in the `pull` wire field.
   final bool pull;
 
@@ -39,28 +43,35 @@ class FullRepositoryPermissions implements SdkJsonModel {
     Object? push = sdkOmittedValue,
     Object? triage = sdkOmittedValue,
     Object? pull = sdkOmittedValue,
-  }) => FullRepositoryPermissions(
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
-    maintain: identical(maintain, sdkOmittedValue) ? this.maintain : maintain as bool?,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool,
-    triage: identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
-  );
+  }) =>
+      FullRepositoryPermissions(
+        admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
+        maintain: identical(maintain, sdkOmittedValue)
+            ? this.maintain
+            : maintain as bool?,
+        push: identical(push, sdkOmittedValue) ? this.push : push as bool,
+        triage:
+            identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
+        pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
+      );
 
-  factory FullRepositoryPermissions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FullRepositoryPermissions(
-    admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
-    maintain: json['maintain'] as bool?,
-    push: sdkRequired<bool>(json['push'] as bool?, 'push'),
-    triage: json['triage'] as bool?,
-    pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
-  ), json);
+  factory FullRepositoryPermissions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FullRepositoryPermissions(
+            admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
+            maintain: json['maintain'] as bool?,
+            push: sdkRequired<bool>(json['push'] as bool?, 'push'),
+            triage: json['triage'] as bool?,
+            pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'admin': admin,
-    if (maintain case final value?) 'maintain': value,
-    'push': push,
-    if (triage case final value?) 'triage': value,
-    'pull': pull,
-  };
+        'admin': admin,
+        if (maintain case final value?) 'maintain': value,
+        'push': push,
+        if (triage case final value?) 'triage': value,
+        'pull': pull,
+      };
 }

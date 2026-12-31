@@ -8,33 +8,41 @@ part of 'code_scanning_code_scanning_alert.dart';
 class CodeScanningAlertInstanceMessage implements SdkJsonModel {
   /// Optional `string` value serialized in the `text` wire field.
   final String? text;
+
   /// The message text as GitHub-flavored Markdown, with placeholder links for related locations replaced by links to
   /// the relevant code. Only populated when related locations are available for the alert instance.
   final String? markdown;
 
   const CodeScanningAlertInstanceMessage({this.text, this.markdown});
 
-  CodeScanningAlertInstanceMessage Function({String? text, String? markdown}) get copyWith => _copyWith;
+  CodeScanningAlertInstanceMessage Function({String? text, String? markdown})
+      get copyWith => _copyWith;
 
   CodeScanningAlertInstanceMessage _copyWith({
     Object? text = sdkOmittedValue,
     Object? markdown = sdkOmittedValue,
-  }) => CodeScanningAlertInstanceMessage(
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    markdown: identical(markdown, sdkOmittedValue) ? this.markdown : markdown as String?,
-  );
+  }) =>
+      CodeScanningAlertInstanceMessage(
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        markdown: identical(markdown, sdkOmittedValue)
+            ? this.markdown
+            : markdown as String?,
+      );
 
-  factory CodeScanningAlertInstanceMessage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningAlertInstanceMessage(
-    text: json['text'] as String?,
-    markdown: json['markdown'] as String?,
-  ), json);
+  factory CodeScanningAlertInstanceMessage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningAlertInstanceMessage(
+            text: json['text'] as String?,
+            markdown: json['markdown'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (text case final value?) 'text': value,
-    if (markdown case final value?) 'markdown': value,
-  };
+        if (text case final value?) 'text': value,
+        if (markdown case final value?) 'markdown': value,
+      };
 }
 
 /// Typed representation of the `CodeScanningAlertInstance` API schema.
@@ -42,25 +50,34 @@ class CodeScanningAlertInstance implements SdkJsonModel {
   /// The Git reference, formatted as `refs/pull/&lt;number&gt;/merge`, `refs/pull/&lt;number&gt;/head`,
   /// `refs/heads/&lt;branch name&gt;` or simply `&lt;branch name&gt;`.
   final String? ref;
+
   /// Identifies the configuration under which the analysis was executed. For example, in GitHub Actions this includes
   /// the workflow filename and job name.
   final String? analysisKey;
+
   /// Identifies the variable values associated with the environment in which the analysis that generated this alert
   /// instance was performed, such as the language that was analyzed.
   final String? environment;
+
   /// Identifies the configuration under which the analysis was executed. Used to distinguish between multiple analyses
   /// for the same tool and commit, but performed on different languages or different parts of the code.
   final String? category;
+
   /// State of a code scanning alert.
   final CodeScanningAlertState? state;
+
   /// Optional `string` value serialized in the `commit_sha` wire field.
   final String? commitSha;
+
   /// Optional object value serialized in the `message` wire field.
   final CodeScanningAlertInstanceMessage? message;
+
   /// Describe a region within a file for the alert.
   final CodeScanningAlertLocation? location;
+
   /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Classifications that have been applied to the file that triggered the alert.
   /// For example identifying it as documentation, or a generated file.
   final List<CodeScanningAlertClassification?>? classifications;
@@ -102,52 +119,81 @@ class CodeScanningAlertInstance implements SdkJsonModel {
     Object? location = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
     Object? classifications = sdkOmittedValue,
-  }) => CodeScanningAlertInstance(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
-    analysisKey: identical(analysisKey, sdkOmittedValue) ? this.analysisKey : analysisKey as String?,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as String?,
-    category: identical(category, sdkOmittedValue) ? this.category : category as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as CodeScanningAlertState?,
-    commitSha: identical(commitSha, sdkOmittedValue) ? this.commitSha : commitSha as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as CodeScanningAlertInstanceMessage?,
-    location: identical(location, sdkOmittedValue) ? this.location : location as CodeScanningAlertLocation?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    classifications: identical(
-      classifications,
-      sdkOmittedValue,
-    ) ? this.classifications : classifications as List<CodeScanningAlertClassification?>?,
-  );
+  }) =>
+      CodeScanningAlertInstance(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
+        analysisKey: identical(analysisKey, sdkOmittedValue)
+            ? this.analysisKey
+            : analysisKey as String?,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as String?,
+        category: identical(category, sdkOmittedValue)
+            ? this.category
+            : category as String?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as CodeScanningAlertState?,
+        commitSha: identical(commitSha, sdkOmittedValue)
+            ? this.commitSha
+            : commitSha as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as CodeScanningAlertInstanceMessage?,
+        location: identical(location, sdkOmittedValue)
+            ? this.location
+            : location as CodeScanningAlertLocation?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        classifications: identical(
+          classifications,
+          sdkOmittedValue,
+        )
+            ? this.classifications
+            : classifications as List<CodeScanningAlertClassification?>?,
+      );
 
-  factory CodeScanningAlertInstance.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeScanningAlertInstance(
-    ref: json['ref'] as String?,
-    analysisKey: json['analysis_key'] as String?,
-    environment: json['environment'] as String?,
-    category: json['category'] as String?,
-    state: json['state'] != null ? CodeScanningAlertState.fromJson(json['state'] as String) : null,
-    commitSha: json['commit_sha'] as String?,
-    message: json['message'] != null
-      ? CodeScanningAlertInstanceMessage.fromJson(json['message'] as Map<String, dynamic>)
-      : null,
-    location: json['location'] != null ? CodeScanningAlertLocation.fromJson(
-      json['location'] as Map<String, dynamic>
-    ) : null,
-    htmlUrl: json['html_url'] as String?,
-    classifications: (json['classifications'] as List?)?.map(
-      (e) => e == null ? null : CodeScanningAlertClassification.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory CodeScanningAlertInstance.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningAlertInstance(
+            ref: json['ref'] as String?,
+            analysisKey: json['analysis_key'] as String?,
+            environment: json['environment'] as String?,
+            category: json['category'] as String?,
+            state: json['state'] != null
+                ? CodeScanningAlertState.fromJson(json['state'] as String)
+                : null,
+            commitSha: json['commit_sha'] as String?,
+            message: json['message'] != null
+                ? CodeScanningAlertInstanceMessage.fromJson(
+                    json['message'] as Map<String, dynamic>)
+                : null,
+            location: json['location'] != null
+                ? CodeScanningAlertLocation.fromJson(
+                    json['location'] as Map<String, dynamic>)
+                : null,
+            htmlUrl: json['html_url'] as String?,
+            classifications: (json['classifications'] as List?)
+                ?.map((e) => e == null
+                    ? null
+                    : CodeScanningAlertClassification.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ref case final value?) 'ref': value,
-    if (analysisKey case final value?) 'analysis_key': value,
-    if (environment case final value?) 'environment': value,
-    if (category case final value?) 'category': value,
-    if (state case final value?) 'state': value.toJson(),
-    if (commitSha case final value?) 'commit_sha': value,
-    if (message case final value?) 'message': value.toJson(),
-    if (location case final value?) 'location': value.toJson(),
-    if (htmlUrl case final value?) 'html_url': value,
-    if (classifications case final value?) 'classifications': value.map((item) => item?.toJson()).toList(),
-  };
+        if (ref case final value?) 'ref': value,
+        if (analysisKey case final value?) 'analysis_key': value,
+        if (environment case final value?) 'environment': value,
+        if (category case final value?) 'category': value,
+        if (state case final value?) 'state': value.toJson(),
+        if (commitSha case final value?) 'commit_sha': value,
+        if (message case final value?) 'message': value.toJson(),
+        if (location case final value?) 'location': value.toJson(),
+        if (htmlUrl case final value?) 'html_url': value,
+        if (classifications case final value?)
+          'classifications': value.map((item) => item?.toJson()).toList(),
+      };
 }

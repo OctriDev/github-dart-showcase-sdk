@@ -8,28 +8,40 @@ part of 'repos_branch.dart';
 class BranchRestrictionPolicyAppsItem implements SdkJsonModel {
   /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
+
   /// Optional `string` value serialized in the `slug` wire field.
   final String? slug;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// Optional object value serialized in the `owner` wire field.
   final BranchRestrictionPolicyAppsItemOwner? owner;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `string` value serialized in the `client_id` wire field.
   final String? clientId;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Optional `string` value serialized in the `external_url` wire field.
   final String? externalUrl;
+
   /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Optional `string` value serialized in the `created_at` wire field.
   final String? createdAt;
+
   /// Optional `string` value serialized in the `updated_at` wire field.
   final String? updatedAt;
+
   /// Optional object value serialized in the `permissions` wire field.
   final BranchRestrictionPolicyAppsItemPermissions? permissions;
+
   /// Optional array value serialized in the `events` wire field.
   final List<String>? events;
 
@@ -79,78 +91,109 @@ class BranchRestrictionPolicyAppsItem implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? permissions = sdkOmittedValue,
     Object? events = sdkOmittedValue,
-  }) => BranchRestrictionPolicyAppsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as BranchRestrictionPolicyAppsItemOwner?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    clientId: identical(clientId, sdkOmittedValue) ? this.clientId : clientId as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    externalUrl: identical(externalUrl, sdkOmittedValue) ? this.externalUrl : externalUrl as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    permissions: identical(
-      permissions,
-      sdkOmittedValue,
-    ) ? this.permissions : permissions as BranchRestrictionPolicyAppsItemPermissions?,
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<String>?,
-  );
+  }) =>
+      BranchRestrictionPolicyAppsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as BranchRestrictionPolicyAppsItemOwner?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        clientId: identical(clientId, sdkOmittedValue)
+            ? this.clientId
+            : clientId as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        externalUrl: identical(externalUrl, sdkOmittedValue)
+            ? this.externalUrl
+            : externalUrl as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        permissions: identical(
+          permissions,
+          sdkOmittedValue,
+        )
+            ? this.permissions
+            : permissions as BranchRestrictionPolicyAppsItemPermissions?,
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<String>?,
+      );
 
   factory BranchRestrictionPolicyAppsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BranchRestrictionPolicyAppsItem(
-    id: (json['id'] as num?)?.toInt(),
-    slug: json['slug'] as String?,
-    nodeId: json['node_id'] as String?,
-    owner: json['owner'] != null
-      ? BranchRestrictionPolicyAppsItemOwner.fromJson(json['owner'] as Map<String, dynamic>)
-      : null,
-    name: json['name'] as String?,
-    clientId: json['client_id'] as String?,
-    description: json['description'] as String?,
-    externalUrl: json['external_url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    permissions: json['permissions'] != null ? BranchRestrictionPolicyAppsItemPermissions.fromJson(
-      json['permissions'] as Map<String, dynamic>
-    ) : null,
-    events: (json['events'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          BranchRestrictionPolicyAppsItem(
+            id: (json['id'] as num?)?.toInt(),
+            slug: json['slug'] as String?,
+            nodeId: json['node_id'] as String?,
+            owner: json['owner'] != null
+                ? BranchRestrictionPolicyAppsItemOwner.fromJson(
+                    json['owner'] as Map<String, dynamic>)
+                : null,
+            name: json['name'] as String?,
+            clientId: json['client_id'] as String?,
+            description: json['description'] as String?,
+            externalUrl: json['external_url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            permissions: json['permissions'] != null
+                ? BranchRestrictionPolicyAppsItemPermissions.fromJson(
+                    json['permissions'] as Map<String, dynamic>)
+                : null,
+            events: (json['events'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (slug case final value?) 'slug': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (owner case final value?) 'owner': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (clientId case final value?) 'client_id': value,
-    if (description case final value?) 'description': value,
-    if (externalUrl case final value?) 'external_url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (permissions case final value?) 'permissions': value.toJson(),
-    if (events case final value?) 'events': value,
-  };
+        if (id case final value?) 'id': value,
+        if (slug case final value?) 'slug': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (owner case final value?) 'owner': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (clientId case final value?) 'client_id': value,
+        if (description case final value?) 'description': value,
+        if (externalUrl case final value?) 'external_url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (permissions case final value?) 'permissions': value.toJson(),
+        if (events case final value?) 'events': value,
+      };
 }
 
 /// Branch Restriction Policy
 class BranchRestrictionPolicy implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `users_url` wire field.
   final String usersUrl;
+
   /// Required `uri`-formatted value serialized in the `teams_url` wire field.
   final String teamsUrl;
+
   /// Required `uri`-formatted value serialized in the `apps_url` wire field.
   final String appsUrl;
+
   /// Required array value serialized in the `users` wire field.
   final List<BranchRestrictionPolicyUsersItem> users;
+
   /// Required array value serialized in the `teams` wire field.
   final List<Team> teams;
+
   /// Required array value serialized in the `apps` wire field.
   final List<BranchRestrictionPolicyAppsItem> apps;
 
@@ -182,45 +225,70 @@ class BranchRestrictionPolicy implements SdkJsonModel {
     Object? users = sdkOmittedValue,
     Object? teams = sdkOmittedValue,
     Object? apps = sdkOmittedValue,
-  }) => BranchRestrictionPolicy(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    usersUrl: identical(usersUrl, sdkOmittedValue) ? this.usersUrl : usersUrl as String,
-    teamsUrl: identical(teamsUrl, sdkOmittedValue) ? this.teamsUrl : teamsUrl as String,
-    appsUrl: identical(appsUrl, sdkOmittedValue) ? this.appsUrl : appsUrl as String,
-    users: identical(users, sdkOmittedValue) ? this.users : users as List<BranchRestrictionPolicyUsersItem>,
-    teams: identical(teams, sdkOmittedValue) ? this.teams : teams as List<Team>,
-    apps: identical(apps, sdkOmittedValue) ? this.apps : apps as List<BranchRestrictionPolicyAppsItem>,
-  );
+  }) =>
+      BranchRestrictionPolicy(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        usersUrl: identical(usersUrl, sdkOmittedValue)
+            ? this.usersUrl
+            : usersUrl as String,
+        teamsUrl: identical(teamsUrl, sdkOmittedValue)
+            ? this.teamsUrl
+            : teamsUrl as String,
+        appsUrl: identical(appsUrl, sdkOmittedValue)
+            ? this.appsUrl
+            : appsUrl as String,
+        users: identical(users, sdkOmittedValue)
+            ? this.users
+            : users as List<BranchRestrictionPolicyUsersItem>,
+        teams: identical(teams, sdkOmittedValue)
+            ? this.teams
+            : teams as List<Team>,
+        apps: identical(apps, sdkOmittedValue)
+            ? this.apps
+            : apps as List<BranchRestrictionPolicyAppsItem>,
+      );
 
-  factory BranchRestrictionPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BranchRestrictionPolicy(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    usersUrl: sdkRequired<String>(json['users_url'] as String?, 'users_url'),
-    teamsUrl: sdkRequired<String>(json['teams_url'] as String?, 'teams_url'),
-    appsUrl: sdkRequired<String>(json['apps_url'] as String?, 'apps_url'),
-    users: sdkRequired<List<BranchRestrictionPolicyUsersItem>>(
-      (json['users'] as List?)?.map(
-        (e) => BranchRestrictionPolicyUsersItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'users',
-    ),
-    teams: sdkRequired<List<Team>>(
-      (json['teams'] as List?)?.map((e) => Team.fromJson(e as Map<String, dynamic>)).toList(),
-      'teams',
-    ),
-    apps: sdkRequired<List<BranchRestrictionPolicyAppsItem>>(
-      (json['apps'] as List?)?.map((e) => BranchRestrictionPolicyAppsItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'apps',
-    ),
-  ), json);
+  factory BranchRestrictionPolicy.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BranchRestrictionPolicy(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            usersUrl:
+                sdkRequired<String>(json['users_url'] as String?, 'users_url'),
+            teamsUrl:
+                sdkRequired<String>(json['teams_url'] as String?, 'teams_url'),
+            appsUrl:
+                sdkRequired<String>(json['apps_url'] as String?, 'apps_url'),
+            users: sdkRequired<List<BranchRestrictionPolicyUsersItem>>(
+              (json['users'] as List?)
+                  ?.map((e) => BranchRestrictionPolicyUsersItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'users',
+            ),
+            teams: sdkRequired<List<Team>>(
+              (json['teams'] as List?)
+                  ?.map((e) => Team.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'teams',
+            ),
+            apps: sdkRequired<List<BranchRestrictionPolicyAppsItem>>(
+              (json['apps'] as List?)
+                  ?.map((e) => BranchRestrictionPolicyAppsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'apps',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'users_url': usersUrl,
-    'teams_url': teamsUrl,
-    'apps_url': appsUrl,
-    'users': users.map((item) => item.toJson()).toList(),
-    'teams': teams.map((item) => item.toJson()).toList(),
-    'apps': apps.map((item) => item.toJson()).toList(),
-  };
+        'url': url,
+        'users_url': usersUrl,
+        'teams_url': teamsUrl,
+        'apps_url': appsUrl,
+        'users': users.map((item) => item.toJson()).toList(),
+        'teams': teams.map((item) => item.toJson()).toList(),
+        'apps': apps.map((item) => item.toJson()).toList(),
+      };
 }

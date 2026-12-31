@@ -11,33 +11,39 @@ class RepositoryRuleCodeQualityParameters implements SdkJsonModel {
 
   const RepositoryRuleCodeQualityParameters({required this.severity});
 
-  RepositoryRuleCodeQualityParameters Function({
-    RepositoryRuleCodeQualityParametersSeverity severity
-  }) get copyWith => _copyWith;
+  RepositoryRuleCodeQualityParameters Function(
+          {RepositoryRuleCodeQualityParametersSeverity severity})
+      get copyWith => _copyWith;
 
   RepositoryRuleCodeQualityParameters _copyWith(
-    {Object? severity = sdkOmittedValue}
-  ) => RepositoryRuleCodeQualityParameters(
-    severity: identical(
-      severity,
-      sdkOmittedValue,
-    ) ? this.severity : severity as RepositoryRuleCodeQualityParametersSeverity,
-  );
+          {Object? severity = sdkOmittedValue}) =>
+      RepositoryRuleCodeQualityParameters(
+        severity: identical(
+          severity,
+          sdkOmittedValue,
+        )
+            ? this.severity
+            : severity as RepositoryRuleCodeQualityParametersSeverity,
+      );
 
-  factory RepositoryRuleCodeQualityParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleCodeQualityParameters(
-    severity: sdkRequired<RepositoryRuleCodeQualityParametersSeverity>(
-      json['severity'] != null
-        ? RepositoryRuleCodeQualityParametersSeverity.fromJson(json['severity'] as String)
-        : null,
-      'severity',
-    ),
-  ), json);
+  factory RepositoryRuleCodeQualityParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleCodeQualityParameters(
+            severity: sdkRequired<RepositoryRuleCodeQualityParametersSeverity>(
+              json['severity'] != null
+                  ? RepositoryRuleCodeQualityParametersSeverity.fromJson(
+                      json['severity'] as String)
+                  : null,
+              'severity',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'severity': severity.toJson(),
-  };
+        'severity': severity.toJson(),
+      };
 }
 
 /// Choose which severity levels of code quality results should block pull request merges. When configured, a code
@@ -45,6 +51,7 @@ class RepositoryRuleCodeQualityParameters implements SdkJsonModel {
 class RepositoryRuleCodeQuality implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCodeQualityType type;
+
   /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCodeQualityParameters? parameters;
 
@@ -58,27 +65,39 @@ class RepositoryRuleCodeQuality implements SdkJsonModel {
   RepositoryRuleCodeQuality _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleCodeQuality(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleCodeQualityType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleCodeQualityParameters?,
-  );
+  }) =>
+      RepositoryRuleCodeQuality(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleCodeQualityType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleCodeQualityParameters?,
+      );
 
-  factory RepositoryRuleCodeQuality.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRuleCodeQuality(
-    type: sdkRequired<RepositoryRuleCodeQualityType>(
-      json['type'] != null ? RepositoryRuleCodeQualityType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleCodeQualityParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRuleCodeQuality.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleCodeQuality(
+            type: sdkRequired<RepositoryRuleCodeQualityType>(
+              json['type'] != null
+                  ? RepositoryRuleCodeQualityType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleCodeQualityParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

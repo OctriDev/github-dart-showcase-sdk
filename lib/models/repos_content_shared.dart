@@ -8,67 +8,88 @@ part of 'repos_content.dart';
 class ContentFileLinks implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `git` wire field.
   final String? git;
+
   /// Required `uri`-formatted value serialized in the `html` wire field.
   final String? html;
+
   /// Required `uri`-formatted value serialized in the `self` wire field.
   final String self;
 
-  const ContentFileLinks({required this.git, required this.html, required this.self});
+  const ContentFileLinks(
+      {required this.git, required this.html, required this.self});
 
-  ContentFileLinks Function({String? git, String? html, String self}) get copyWith => _copyWith;
+  ContentFileLinks Function({String? git, String? html, String self})
+      get copyWith => _copyWith;
 
   ContentFileLinks _copyWith({
     Object? git = sdkOmittedValue,
     Object? html = sdkOmittedValue,
     Object? self = sdkOmittedValue,
-  }) => ContentFileLinks(
-    git: identical(git, sdkOmittedValue) ? this.git : git as String?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String?,
-    self: identical(self, sdkOmittedValue) ? this.self : self as String,
-  );
+  }) =>
+      ContentFileLinks(
+        git: identical(git, sdkOmittedValue) ? this.git : git as String?,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String?,
+        self: identical(self, sdkOmittedValue) ? this.self : self as String,
+      );
 
-  factory ContentFileLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentFileLinks(
-    git: json['git'] as String?,
-    html: json['html'] as String?,
-    self: sdkRequired<String>(json['self'] as String?, 'self'),
-  ), json);
+  factory ContentFileLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentFileLinks(
+            git: json['git'] as String?,
+            html: json['html'] as String?,
+            self: sdkRequired<String>(json['self'] as String?, 'self'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'git': git,
-    'html': html,
-    'self': self,
-  };
+        'git': git,
+        'html': html,
+        'self': self,
+      };
 }
 
 /// Content File
 class ContentFile implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final ContentFileType type;
+
   /// Required `string` value serialized in the `encoding` wire field.
   final String encoding;
+
   /// Required `integer` value serialized in the `size` wire field.
   final int size;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `string` value serialized in the `path` wire field.
   final String path;
+
   /// Required `string` value serialized in the `content` wire field.
   final String content;
+
   /// Required `string` value serialized in the `sha` wire field.
   final String sha;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `git_url` wire field.
   final String? gitUrl;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Required `uri`-formatted value serialized in the `download_url` wire field.
   final String? downloadUrl;
+
   /// Required object value serialized in the `_links` wire field.
   final ContentFileLinks links;
+
   /// Optional `string` value serialized in the `target` wire field.
   final String? target;
+
   /// Optional `string` value serialized in the `submodule_git_url` wire field.
   final String? submoduleGitUrl;
 
@@ -121,61 +142,87 @@ class ContentFile implements SdkJsonModel {
     Object? links = sdkOmittedValue,
     Object? target = sdkOmittedValue,
     Object? submoduleGitUrl = sdkOmittedValue,
-  }) => ContentFile(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContentFileType,
-    encoding: identical(encoding, sdkOmittedValue) ? this.encoding : encoding as String,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    gitUrl: identical(gitUrl, sdkOmittedValue) ? this.gitUrl : gitUrl as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ContentFileLinks,
-    target: identical(target, sdkOmittedValue) ? this.target : target as String?,
-    submoduleGitUrl: identical(submoduleGitUrl, sdkOmittedValue) ? this.submoduleGitUrl : submoduleGitUrl as String?,
-  );
+  }) =>
+      ContentFile(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContentFileType,
+        encoding: identical(encoding, sdkOmittedValue)
+            ? this.encoding
+            : encoding as String,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        gitUrl: identical(gitUrl, sdkOmittedValue)
+            ? this.gitUrl
+            : gitUrl as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as ContentFileLinks,
+        target: identical(target, sdkOmittedValue)
+            ? this.target
+            : target as String?,
+        submoduleGitUrl: identical(submoduleGitUrl, sdkOmittedValue)
+            ? this.submoduleGitUrl
+            : submoduleGitUrl as String?,
+      );
 
-  factory ContentFile.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentFile(
-    type: sdkRequired<ContentFileType>(
-      json['type'] != null ? ContentFileType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    encoding: sdkRequired<String>(json['encoding'] as String?, 'encoding'),
-    size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    gitUrl: json['git_url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    downloadUrl: json['download_url'] as String?,
-    links: sdkRequired<ContentFileLinks>(
-      json['_links'] != null ? ContentFileLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-    target: json['target'] as String?,
-    submoduleGitUrl: json['submodule_git_url'] as String?,
-  ), json);
+  factory ContentFile.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContentFile(
+        type: sdkRequired<ContentFileType>(
+          json['type'] != null
+              ? ContentFileType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        encoding: sdkRequired<String>(json['encoding'] as String?, 'encoding'),
+        size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        path: sdkRequired<String>(json['path'] as String?, 'path'),
+        content: sdkRequired<String>(json['content'] as String?, 'content'),
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        gitUrl: json['git_url'] as String?,
+        htmlUrl: json['html_url'] as String?,
+        downloadUrl: json['download_url'] as String?,
+        links: sdkRequired<ContentFileLinks>(
+          json['_links'] != null
+              ? ContentFileLinks.fromJson(
+                  json['_links'] as Map<String, dynamic>)
+              : null,
+          '_links',
+        ),
+        target: json['target'] as String?,
+        submoduleGitUrl: json['submodule_git_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'encoding': encoding,
-    'size': size,
-    'name': name,
-    'path': path,
-    'content': content,
-    'sha': sha,
-    'url': url,
-    'git_url': gitUrl,
-    'html_url': htmlUrl,
-    'download_url': downloadUrl,
-    '_links': links.toJson(),
-    if (target case final value?) 'target': value,
-    if (submoduleGitUrl case final value?) 'submodule_git_url': value,
-  };
+        'type': type.toJson(),
+        'encoding': encoding,
+        'size': size,
+        'name': name,
+        'path': path,
+        'content': content,
+        'sha': sha,
+        'url': url,
+        'git_url': gitUrl,
+        'html_url': htmlUrl,
+        'download_url': downloadUrl,
+        '_links': links.toJson(),
+        if (target case final value?) 'target': value,
+        if (submoduleGitUrl case final value?) 'submodule_git_url': value,
+      };
 }

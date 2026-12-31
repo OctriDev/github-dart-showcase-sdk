@@ -5,7 +5,6 @@ part of 'issues_issues.dart';
 
 // issues_issues domain models
 final class IssuesListFilter {
-
   final String value;
 
   const IssuesListFilter._(this.value);
@@ -21,16 +20,18 @@ final class IssuesListFilter {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListFilter && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListFilter && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class IssuesListSort {
-
   final String value;
 
   const IssuesListSort._(this.value);
@@ -43,16 +44,18 @@ final class IssuesListSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class IssuesListState {
-
   final String value;
 
   const IssuesListState._(this.value);
@@ -65,10 +68,13 @@ final class IssuesListState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -8,74 +8,91 @@ part of 'projects.dart';
 class ProjectsV2SingleSelectOptionsName implements SdkJsonModel {
   /// Required `string` value serialized in the `raw` wire field.
   final String raw;
+
   /// Required `string` value serialized in the `html` wire field.
   final String html;
 
-  const ProjectsV2SingleSelectOptionsName({required this.raw, required this.html});
+  const ProjectsV2SingleSelectOptionsName(
+      {required this.raw, required this.html});
 
-  ProjectsV2SingleSelectOptionsName Function({String raw, String html}) get copyWith => _copyWith;
+  ProjectsV2SingleSelectOptionsName Function({String raw, String html})
+      get copyWith => _copyWith;
 
   ProjectsV2SingleSelectOptionsName _copyWith({
     Object? raw = sdkOmittedValue,
     Object? html = sdkOmittedValue,
-  }) => ProjectsV2SingleSelectOptionsName(
-    raw: identical(raw, sdkOmittedValue) ? this.raw : raw as String,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String,
-  );
+  }) =>
+      ProjectsV2SingleSelectOptionsName(
+        raw: identical(raw, sdkOmittedValue) ? this.raw : raw as String,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String,
+      );
 
-  factory ProjectsV2SingleSelectOptionsName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectsV2SingleSelectOptionsName(
-    raw: sdkRequired<String>(json['raw'] as String?, 'raw'),
-    html: sdkRequired<String>(json['html'] as String?, 'html'),
-  ), json);
+  factory ProjectsV2SingleSelectOptionsName.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsV2SingleSelectOptionsName(
+            raw: sdkRequired<String>(json['raw'] as String?, 'raw'),
+            html: sdkRequired<String>(json['html'] as String?, 'html'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'raw': raw,
-    'html': html,
-  };
+        'raw': raw,
+        'html': html,
+      };
 }
 
 /// The description of the option, in raw text and HTML formats.
 class ProjectsV2SingleSelectOptionsDescription implements SdkJsonModel {
   /// Required `string` value serialized in the `raw` wire field.
   final String raw;
+
   /// Required `string` value serialized in the `html` wire field.
   final String html;
 
-  const ProjectsV2SingleSelectOptionsDescription({required this.raw, required this.html});
+  const ProjectsV2SingleSelectOptionsDescription(
+      {required this.raw, required this.html});
 
-  ProjectsV2SingleSelectOptionsDescription Function({String raw, String html}) get copyWith => _copyWith;
+  ProjectsV2SingleSelectOptionsDescription Function({String raw, String html})
+      get copyWith => _copyWith;
 
   ProjectsV2SingleSelectOptionsDescription _copyWith({
     Object? raw = sdkOmittedValue,
     Object? html = sdkOmittedValue,
-  }) => ProjectsV2SingleSelectOptionsDescription(
-    raw: identical(raw, sdkOmittedValue) ? this.raw : raw as String,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String,
-  );
+  }) =>
+      ProjectsV2SingleSelectOptionsDescription(
+        raw: identical(raw, sdkOmittedValue) ? this.raw : raw as String,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String,
+      );
 
-  factory ProjectsV2SingleSelectOptionsDescription.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectsV2SingleSelectOptionsDescription(
-    raw: sdkRequired<String>(json['raw'] as String?, 'raw'),
-    html: sdkRequired<String>(json['html'] as String?, 'html'),
-  ), json);
+  factory ProjectsV2SingleSelectOptionsDescription.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsV2SingleSelectOptionsDescription(
+            raw: sdkRequired<String>(json['raw'] as String?, 'raw'),
+            html: sdkRequired<String>(json['html'] as String?, 'html'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'raw': raw,
-    'html': html,
-  };
+        'raw': raw,
+        'html': html,
+      };
 }
 
 /// An option for a single select field
 class ProjectsV2SingleSelectOptions implements SdkJsonModel {
   /// The unique identifier of the option.
   final String id;
+
   /// The display name of the option, in raw text and HTML formats.
   final ProjectsV2SingleSelectOptionsName name;
+
   /// The description of the option, in raw text and HTML formats.
   final ProjectsV2SingleSelectOptionsDescription description;
+
   /// The color associated with the option.
   final String color;
 
@@ -98,37 +115,48 @@ class ProjectsV2SingleSelectOptions implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? color = sdkOmittedValue,
-  }) => ProjectsV2SingleSelectOptions(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as ProjectsV2SingleSelectOptionsName,
-    description: identical(
-      description,
-      sdkOmittedValue,
-    ) ? this.description : description as ProjectsV2SingleSelectOptionsDescription,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String,
-  );
+  }) =>
+      ProjectsV2SingleSelectOptions(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as ProjectsV2SingleSelectOptionsName,
+        description: identical(
+          description,
+          sdkOmittedValue,
+        )
+            ? this.description
+            : description as ProjectsV2SingleSelectOptionsDescription,
+        color: identical(color, sdkOmittedValue) ? this.color : color as String,
+      );
 
   factory ProjectsV2SingleSelectOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectsV2SingleSelectOptions(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<ProjectsV2SingleSelectOptionsName>(
-      json['name'] != null ? ProjectsV2SingleSelectOptionsName.fromJson(json['name'] as Map<String, dynamic>) : null,
-      'name',
-    ),
-    description: sdkRequired<ProjectsV2SingleSelectOptionsDescription>(
-      json['description'] != null ? ProjectsV2SingleSelectOptionsDescription.fromJson(
-        json['description'] as Map<String, dynamic>
-      ) : null,
-      'description',
-    ),
-    color: sdkRequired<String>(json['color'] as String?, 'color'),
-  ), json);
+      sdkKeepRawJson(
+          ProjectsV2SingleSelectOptions(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<ProjectsV2SingleSelectOptionsName>(
+              json['name'] != null
+                  ? ProjectsV2SingleSelectOptionsName.fromJson(
+                      json['name'] as Map<String, dynamic>)
+                  : null,
+              'name',
+            ),
+            description: sdkRequired<ProjectsV2SingleSelectOptionsDescription>(
+              json['description'] != null
+                  ? ProjectsV2SingleSelectOptionsDescription.fromJson(
+                      json['description'] as Map<String, dynamic>)
+                  : null,
+              'description',
+            ),
+            color: sdkRequired<String>(json['color'] as String?, 'color'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name.toJson(),
-    'description': description.toJson(),
-    'color': color,
-  };
+        'id': id,
+        'name': name.toJson(),
+        'description': description.toJson(),
+        'color': color,
+      };
 }

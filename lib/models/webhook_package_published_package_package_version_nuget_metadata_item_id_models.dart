@@ -4,25 +4,38 @@
 part of 'webhook_package_published_package_package_version_nuget_metadata_item_id.dart';
 
 // webhook_package_published_package_package_version_nuget_metadata_item_id domain models
-sealed class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId extends SdkUnion {
+sealed class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId
+    extends SdkUnion {
   const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId();
-  factory WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId.fromJson(Object? json) {
-    if (json is String) { return WebhookPackagePublishedPackagePackageVersionNugetMetadataItemIdString(json); }
-    if (json is num) { return WebhookPackagePublishedPackagePackageVersionNugetMetadataItemIdInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId");
+  factory WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPackagePublishedPackagePackageVersionNugetMetadataItemIdString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPackagePublishedPackagePackageVersionNugetMetadataItemIdInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId");
   }
 }
 
 final class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemIdInt
-  extends WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId {
+    extends WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId {
   final int value;
-  const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemIdInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemIdInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemIdString
-  extends WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId {
+    extends WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId {
   final String value;
-  const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemIdString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemIdString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

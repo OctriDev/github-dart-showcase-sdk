@@ -7,27 +7,41 @@ part of 'webhook_issues_field_removed_issue_field_value_value.dart';
 sealed class WebhookIssuesFieldRemovedIssueFieldValueValue extends SdkUnion {
   const WebhookIssuesFieldRemovedIssueFieldValueValue();
   factory WebhookIssuesFieldRemovedIssueFieldValueValue.fromJson(Object? json) {
-    if (json is String) { return WebhookIssuesFieldRemovedIssueFieldValueValueString(json); }
-    if (json is int) { return WebhookIssuesFieldRemovedIssueFieldValueValueInt(json); }
-    if (json is num) { return WebhookIssuesFieldRemovedIssueFieldValueValueDouble(json.toDouble()); }
-    throw FormatException("No variant matched for WebhookIssuesFieldRemovedIssueFieldValueValue");
+    if (json is String) {
+      return WebhookIssuesFieldRemovedIssueFieldValueValueString(json);
+    }
+    if (json is int) {
+      return WebhookIssuesFieldRemovedIssueFieldValueValueInt(json);
+    }
+    if (json is num) {
+      return WebhookIssuesFieldRemovedIssueFieldValueValueDouble(
+          json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for WebhookIssuesFieldRemovedIssueFieldValueValue");
   }
 }
 
-final class WebhookIssuesFieldRemovedIssueFieldValueValueString extends WebhookIssuesFieldRemovedIssueFieldValueValue {
+final class WebhookIssuesFieldRemovedIssueFieldValueValueString
+    extends WebhookIssuesFieldRemovedIssueFieldValueValue {
   final String value;
   const WebhookIssuesFieldRemovedIssueFieldValueValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class WebhookIssuesFieldRemovedIssueFieldValueValueDouble extends WebhookIssuesFieldRemovedIssueFieldValueValue {
+final class WebhookIssuesFieldRemovedIssueFieldValueValueDouble
+    extends WebhookIssuesFieldRemovedIssueFieldValueValue {
   final double value;
   const WebhookIssuesFieldRemovedIssueFieldValueValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class WebhookIssuesFieldRemovedIssueFieldValueValueInt extends WebhookIssuesFieldRemovedIssueFieldValueValue {
+final class WebhookIssuesFieldRemovedIssueFieldValueValueInt
+    extends WebhookIssuesFieldRemovedIssueFieldValueValue {
   final int value;
   const WebhookIssuesFieldRemovedIssueFieldValueValueInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

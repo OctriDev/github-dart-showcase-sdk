@@ -24,13 +24,13 @@ Future<List<OrganizationSimple>> orgsList(ClientConfig config,
           config: config,
           query: {'since': since, 'per_page': perPage},
           operationId: 'orgsList',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrganizationSimple.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  OrganizationSimple.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets information about an organization. When the value of `two_factor_requirement_enabled` is `true`, the
 /// organization requires all members, billing managers, outside collaborators, guest collaborators, repository
@@ -47,12 +47,14 @@ Future<OrganizationFull> orgsGet(ClientConfig config,
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}',
           config: config,
           operationId: 'orgsGet',
-          fromJsonRaw: (value) => OrganizationFull.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationFull.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Updates an organization's profile and member privileges. Use the profile fields and repository-creation settings to
 /// change organization details and member permissions; `members_allowed_repository_creation_type` is closing down in
@@ -223,12 +225,14 @@ Future<OrganizationFull> orgsUpdate(ClientConfig config,
     String? description,
     bool? hasOrganizationProjects,
     bool? hasRepositoryProjects,
-    OrgsUpdateRequestBodyDefaultRepositoryPermission? defaultRepositoryPermission,
+    OrgsUpdateRequestBodyDefaultRepositoryPermission?
+        defaultRepositoryPermission,
     bool? membersCanCreateRepositories,
     bool? membersCanCreateInternalRepositories,
     bool? membersCanCreatePrivateRepositories,
     bool? membersCanCreatePublicRepositories,
-    OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType? membersAllowedRepositoryCreationType,
+    OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType?
+        membersAllowedRepositoryCreationType,
     bool? membersCanCreatePages,
     bool? membersCanCreatePublicPages,
     bool? membersCanCreatePrivatePages,
@@ -256,52 +260,66 @@ Future<OrganizationFull> orgsUpdate(ClientConfig config,
             'location': SdkUtils.optional(location),
             'name': SdkUtils.optional(name),
             'description': SdkUtils.optional(description),
-            'has_organization_projects': SdkUtils.optional(hasOrganizationProjects),
+            'has_organization_projects':
+                SdkUtils.optional(hasOrganizationProjects),
             'has_repository_projects': SdkUtils.optional(hasRepositoryProjects),
-            'default_repository_permission': SdkUtils.optional(defaultRepositoryPermission),
-            'members_can_create_repositories': SdkUtils.optional(membersCanCreateRepositories),
-            'members_can_create_internal_repositories': SdkUtils.optional(membersCanCreateInternalRepositories),
-            'members_can_create_private_repositories': SdkUtils.optional(membersCanCreatePrivateRepositories),
-            'members_can_create_public_repositories': SdkUtils.optional(membersCanCreatePublicRepositories),
-            'members_allowed_repository_creation_type': SdkUtils.optional(membersAllowedRepositoryCreationType),
-            'members_can_create_pages': SdkUtils.optional(membersCanCreatePages),
-            'members_can_create_public_pages': SdkUtils.optional(membersCanCreatePublicPages),
-            'members_can_create_private_pages': SdkUtils.optional(membersCanCreatePrivatePages),
-            'members_can_fork_private_repositories': SdkUtils.optional(membersCanForkPrivateRepositories),
-            'web_commit_signoff_required': SdkUtils.optional(webCommitSignoffRequired),
+            'default_repository_permission':
+                SdkUtils.optional(defaultRepositoryPermission),
+            'members_can_create_repositories':
+                SdkUtils.optional(membersCanCreateRepositories),
+            'members_can_create_internal_repositories':
+                SdkUtils.optional(membersCanCreateInternalRepositories),
+            'members_can_create_private_repositories':
+                SdkUtils.optional(membersCanCreatePrivateRepositories),
+            'members_can_create_public_repositories':
+                SdkUtils.optional(membersCanCreatePublicRepositories),
+            'members_allowed_repository_creation_type':
+                SdkUtils.optional(membersAllowedRepositoryCreationType),
+            'members_can_create_pages':
+                SdkUtils.optional(membersCanCreatePages),
+            'members_can_create_public_pages':
+                SdkUtils.optional(membersCanCreatePublicPages),
+            'members_can_create_private_pages':
+                SdkUtils.optional(membersCanCreatePrivatePages),
+            'members_can_fork_private_repositories':
+                SdkUtils.optional(membersCanForkPrivateRepositories),
+            'web_commit_signoff_required':
+                SdkUtils.optional(webCommitSignoffRequired),
             'blog': SdkUtils.optional(blog),
-            'advanced_security_enabled_for_new_repositories': SdkUtils.optional(
-              advancedSecurityEnabledForNewRepositories
-            ),
-            'dependabot_alerts_enabled_for_new_repositories': SdkUtils.optional(
-              dependabotAlertsEnabledForNewRepositories
-            ),
-            'dependabot_security_updates_enabled_for_new_repositories': SdkUtils.optional(
-              dependabotSecurityUpdatesEnabledForNewRepositories
-            ),
-            'dependency_graph_enabled_for_new_repositories': SdkUtils.optional(
-              dependencyGraphEnabledForNewRepositories
-            ),
-            'secret_scanning_enabled_for_new_repositories': SdkUtils.optional(secretScanningEnabledForNewRepositories),
-            'secret_scanning_push_protection_enabled_for_new_repositories': SdkUtils.optional(
-              secretScanningPushProtectionEnabledForNewRepositories
-            ),
-            'secret_scanning_push_protection_custom_link_enabled': SdkUtils.optional(
-              secretScanningPushProtectionCustomLinkEnabled
-            ),
-            'secret_scanning_push_protection_custom_link': SdkUtils.optional(secretScanningPushProtectionCustomLink),
-            'deploy_keys_enabled_for_repositories': SdkUtils.optional(deployKeysEnabledForRepositories)
+            'advanced_security_enabled_for_new_repositories':
+                SdkUtils.optional(advancedSecurityEnabledForNewRepositories),
+            'dependabot_alerts_enabled_for_new_repositories':
+                SdkUtils.optional(dependabotAlertsEnabledForNewRepositories),
+            'dependabot_security_updates_enabled_for_new_repositories':
+                SdkUtils.optional(
+                    dependabotSecurityUpdatesEnabledForNewRepositories),
+            'dependency_graph_enabled_for_new_repositories':
+                SdkUtils.optional(dependencyGraphEnabledForNewRepositories),
+            'secret_scanning_enabled_for_new_repositories':
+                SdkUtils.optional(secretScanningEnabledForNewRepositories),
+            'secret_scanning_push_protection_enabled_for_new_repositories':
+                SdkUtils.optional(
+                    secretScanningPushProtectionEnabledForNewRepositories),
+            'secret_scanning_push_protection_custom_link_enabled':
+                SdkUtils.optional(
+                    secretScanningPushProtectionCustomLinkEnabled),
+            'secret_scanning_push_protection_custom_link':
+                SdkUtils.optional(secretScanningPushProtectionCustomLink),
+            'deploy_keys_enabled_for_repositories':
+                SdkUtils.optional(deployKeysEnabledForRepositories)
           },
           operationId: 'orgsUpdate',
-          fromJsonRaw: (value) => OrganizationFull.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationFull.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => OrgsUpdateUnprocessableEntityError.fromJson(value),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                OrgsUpdateUnprocessableEntityError.fromJson(value),
           }))
       .data;
 }
-
 
 /// Deletes an organization and all its repositories. The organization login will be unavailable for 90 days after
 /// deletion. Please review the Terms of Service regarding account deletion before using this endpoint:
@@ -317,12 +335,11 @@ Future<Map<String, dynamic>> orgsDelete(ClientConfig config,
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Create or update deployment records for an artifact associated with an organization. This endpoint allows you to
 /// record information about a specific artifact, such as its name, digest, environments, cluster, and deployment. The
@@ -366,7 +383,8 @@ Future<OrgsCreateArtifactDeploymentRecordResponse>
         String? physicalEnvironment,
         String? cluster,
         Map<String, String>? tags,
-        List<OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem>? runtimeRisks,
+        List<OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem>?
+            runtimeRisks,
         String? githubRepository,
         bool? returnRecords,
         RequestOptions? requestOptions}) async {
@@ -389,12 +407,14 @@ Future<OrgsCreateArtifactDeploymentRecordResponse>
   }
   if (githubRepository != null) {
     validateLength('github_repository', githubRepository, min: 1, max: 100);
-    sdkValidatePattern('github_repository', githubRepository, '^[A-Za-z0-9.\\-_]+\$');
+    sdkValidatePattern(
+        'github_repository', githubRepository, '^[A-Za-z0-9.\\-_]+\$');
   }
 
-  return (await sdkRequest<OrgsCreateArtifactDeploymentRecordResponse>('POST',
+  return (await sdkRequest<OrgsCreateArtifactDeploymentRecordResponse>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/artifacts/metadata'
-'/deployment-record',
+              '/deployment-record',
           config: config,
           body: {
             'name': name,
@@ -411,15 +431,18 @@ Future<OrgsCreateArtifactDeploymentRecordResponse>
             'return_records': SdkUtils.optional(returnRecords)
           },
           operationId: 'orgsCreateArtifactDeploymentRecord',
-          fromJsonRaw: (value) => OrgsCreateArtifactDeploymentRecordResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgsCreateArtifactDeploymentRecordResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Set deployment records for a given cluster. If proposed records in the 'deployments' field have identical 'cluster',
 /// 'logical_environment', 'physical_environment', and 'deployment_name' values as existing records, the existing
@@ -442,16 +465,17 @@ Future<OrgsCreateArtifactDeploymentRecordResponse>
 ///   lacks write access, or no matching attestation can be found.
 /// [returnRecords] If true, the endpoint will return the set records in the
 ///   response body
-Future<OrgsSetClusterDeploymentRecordsResponse>
-    orgsSetClusterDeploymentRecords(ClientConfig config,
-        {required String org,
-        required String cluster,
-        required String logicalEnvironment,
-        required List<OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem> deployments,
-        String? physicalEnvironment,
-        bool? partialSuccess,
-        bool? returnRecords,
-        RequestOptions? requestOptions}) async {
+Future<OrgsSetClusterDeploymentRecordsResponse> orgsSetClusterDeploymentRecords(
+    ClientConfig config,
+    {required String org,
+    required String cluster,
+    required String logicalEnvironment,
+    required List<OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem>
+        deployments,
+    String? physicalEnvironment,
+    bool? partialSuccess,
+    bool? returnRecords,
+    RequestOptions? requestOptions}) async {
   validateLength('cluster', cluster, min: 1, max: 128);
   sdkValidatePattern('cluster', cluster, '^[a-zA-Z0-9._-]+\$');
   validateLength('logical_environment', logicalEnvironment, min: 1, max: 128);
@@ -460,10 +484,11 @@ Future<OrgsSetClusterDeploymentRecordsResponse>
     validateLength('physical_environment', physicalEnvironment, max: 128);
   }
 
-  return (await sdkRequest<OrgsSetClusterDeploymentRecordsResponse>('POST',
+  return (await sdkRequest<OrgsSetClusterDeploymentRecordsResponse>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/artifacts/metadata'
-'/deployment-record/cluster'
-'/${SdkUtils.pathSegment('cluster', cluster)}',
+              '/deployment-record/cluster'
+              '/${SdkUtils.pathSegment('cluster', cluster)}',
           config: config,
           body: {
             'logical_environment': logicalEnvironment,
@@ -473,15 +498,18 @@ Future<OrgsSetClusterDeploymentRecordsResponse>
             'return_records': SdkUtils.optional(returnRecords)
           },
           operationId: 'orgsSetClusterDeploymentRecords',
-          fromJsonRaw: (value) => OrgsSetClusterDeploymentRecordsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgsSetClusterDeploymentRecordsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Create a background job to set deployment records for a given cluster. Performs validation and permission checks
 /// synchronously, returning rejected deployments immediately, then enqueues a background job for the actual deployment
@@ -497,7 +525,9 @@ Future<OrgsCreateClusterDeploymentRecordsJobResponse>
         {required String org,
         required String cluster,
         required String logicalEnvironment,
-        required List<OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem> deployments,
+        required List<
+                OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem>
+            deployments,
         String? physicalEnvironment,
         RequestOptions? requestOptions}) async {
   validateLength('cluster', cluster, min: 1, max: 128);
@@ -508,10 +538,11 @@ Future<OrgsCreateClusterDeploymentRecordsJobResponse>
     validateLength('physical_environment', physicalEnvironment, max: 128);
   }
 
-  return (await sdkRequest<OrgsCreateClusterDeploymentRecordsJobResponse>('POST',
+  return (await sdkRequest<OrgsCreateClusterDeploymentRecordsJobResponse>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/artifacts/metadata'
-'/deployment-record/cluster'
-'/${SdkUtils.pathSegment('cluster', cluster)}/jobs',
+              '/deployment-record/cluster'
+              '/${SdkUtils.pathSegment('cluster', cluster)}/jobs',
           config: config,
           body: {
             'logical_environment': logicalEnvironment,
@@ -519,17 +550,22 @@ Future<OrgsCreateClusterDeploymentRecordsJobResponse>
             'physical_environment': SdkUtils.optional(physicalEnvironment)
           },
           operationId: 'orgsCreateClusterDeploymentRecordsJob',
-          fromJsonRaw: (value) => OrgsCreateClusterDeploymentRecordsJobResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgsCreateClusterDeploymentRecordsJobResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Get the status and results of a previously created cluster deployment records job.
 ///
@@ -545,19 +581,23 @@ Future<OrgsGetClusterDeploymentRecordsJobResponse>
   validateLength('cluster', cluster, min: 1, max: 128);
   sdkValidatePattern('cluster', cluster, '^[a-zA-Z0-9._-]+\$');
 
-  return (await sdkRequest<OrgsGetClusterDeploymentRecordsJobResponse>('GET',
+  return (await sdkRequest<OrgsGetClusterDeploymentRecordsJobResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/artifacts/metadata'
-'/deployment-record/cluster'
-'/${SdkUtils.pathSegment('cluster', cluster)}/jobs'
-'/${SdkUtils.pathSegment('job_id', jobId)}',
+              '/deployment-record/cluster'
+              '/${SdkUtils.pathSegment('cluster', cluster)}/jobs'
+              '/${SdkUtils.pathSegment('job_id', jobId)}',
           config: config,
           operationId: 'orgsGetClusterDeploymentRecordsJob',
-          fromJsonRaw: (value) => OrgsGetClusterDeploymentRecordsJobResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgsGetClusterDeploymentRecordsJobResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Create metadata storage records for artifacts associated with an organization. This endpoint will create a new
 /// artifact storage record on behalf of any artifact matching the provided digest and associated with a repository
@@ -580,20 +620,20 @@ Future<OrgsGetClusterDeploymentRecordsJobResponse>
 ///   attestation instead of this parameter.
 /// [returnRecords] If true, the endpoint will return the created record in the
 ///   response body.
-Future<OrgsCreateArtifactStorageRecordResponse>
-    orgsCreateArtifactStorageRecord(ClientConfig config,
-        {required String org,
-        required String name,
-        required String digest,
-        required String registryUrl,
-        String? version,
-        String? artifactUrl,
-        String? path,
-        String? repository,
-        OrgsCreateArtifactStorageRecordRequestBodyStatus? status,
-        String? githubRepository,
-        bool? returnRecords,
-        RequestOptions? requestOptions}) async {
+Future<OrgsCreateArtifactStorageRecordResponse> orgsCreateArtifactStorageRecord(
+    ClientConfig config,
+    {required String org,
+    required String name,
+    required String digest,
+    required String registryUrl,
+    String? version,
+    String? artifactUrl,
+    String? path,
+    String? repository,
+    OrgsCreateArtifactStorageRecordRequestBodyStatus? status,
+    String? githubRepository,
+    bool? returnRecords,
+    RequestOptions? requestOptions}) async {
   validateLength('name', name, min: 1, max: 256);
   validateLength('digest', digest, min: 71, max: 71);
   sdkValidatePattern('digest', digest, '^sha256:[a-f0-9]{64}\$');
@@ -617,12 +657,14 @@ Future<OrgsCreateArtifactStorageRecordResponse>
   }
   if (githubRepository != null) {
     validateLength('github_repository', githubRepository, min: 1, max: 100);
-    sdkValidatePattern('github_repository', githubRepository, '^[A-Za-z0-9.\\-_]+\$');
+    sdkValidatePattern(
+        'github_repository', githubRepository, '^[A-Za-z0-9.\\-_]+\$');
   }
 
-  return (await sdkRequest<OrgsCreateArtifactStorageRecordResponse>('POST',
+  return (await sdkRequest<OrgsCreateArtifactStorageRecordResponse>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/artifacts/metadata'
-'/storage-record',
+              '/storage-record',
           config: config,
           body: {
             'name': name,
@@ -637,15 +679,18 @@ Future<OrgsCreateArtifactStorageRecordResponse>
             'return_records': SdkUtils.optional(returnRecords)
           },
           operationId: 'orgsCreateArtifactStorageRecord',
-          fromJsonRaw: (value) => OrgsCreateArtifactStorageRecordResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgsCreateArtifactStorageRecordResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List deployment records for an artifact metadata associated with an organization.
 ///
@@ -660,17 +705,19 @@ Future<OrgsListArtifactDeploymentRecordsResponse>
   validateLength('subject_digest', subjectDigest, min: 71, max: 71);
   sdkValidatePattern('subject_digest', subjectDigest, '^sha256:[a-f0-9]{64}\$');
 
-  return (await sdkRequest<OrgsListArtifactDeploymentRecordsResponse>('GET',
+  return (await sdkRequest<OrgsListArtifactDeploymentRecordsResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/artifacts'
-'/${SdkUtils.pathSegment('subject_digest', subjectDigest)}/metadata'
-'/deployment-records',
+              '/${SdkUtils.pathSegment('subject_digest', subjectDigest)}/metadata'
+              '/deployment-records',
           config: config,
           operationId: 'orgsListArtifactDeploymentRecords',
-          fromJsonRaw: (value) => OrgsListArtifactDeploymentRecordsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgsListArtifactDeploymentRecordsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// List artifact storage records with a given subject digest for repositories owned by an organization. Results are
 /// filtered by the authenticated user's permissions; records for repositories the user cannot read are omitted.
@@ -679,25 +726,27 @@ Future<OrgsListArtifactDeploymentRecordsResponse>
 /// [org] The organization name. The name is not case sensitive.
 /// [subjectDigest] The parameter should be set to the attestation's subject's
 ///   SHA256 digest, in the form `sha256:HEX_DIGEST`.
-Future<OrgsListArtifactStorageRecordsResponse>
-    orgsListArtifactStorageRecords(ClientConfig config,
-        {required String org,
-        required String subjectDigest,
-        RequestOptions? requestOptions}) async {
+Future<OrgsListArtifactStorageRecordsResponse> orgsListArtifactStorageRecords(
+    ClientConfig config,
+    {required String org,
+    required String subjectDigest,
+    RequestOptions? requestOptions}) async {
   validateLength('subject_digest', subjectDigest, min: 71, max: 71);
   sdkValidatePattern('subject_digest', subjectDigest, '^sha256:[a-f0-9]{64}\$');
 
-  return (await sdkRequest<OrgsListArtifactStorageRecordsResponse>('GET',
+  return (await sdkRequest<OrgsListArtifactStorageRecordsResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/artifacts'
-'/${SdkUtils.pathSegment('subject_digest', subjectDigest)}/metadata'
-'/storage-records',
+              '/${SdkUtils.pathSegment('subject_digest', subjectDigest)}/metadata'
+              '/storage-records',
           config: config,
           operationId: 'orgsListArtifactStorageRecords',
-          fromJsonRaw: (value) => OrgsListArtifactStorageRecordsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgsListArtifactStorageRecordsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// List a collection of artifact attestations associated with any entry in a list of subject digests owned by an
 /// organization. The collection of attestations returned by this endpoint is filtered according to the authenticated
@@ -731,15 +780,15 @@ Future<OrgsListArtifactStorageRecordsResponse>
 /// [predicateType] Optional filter for fetching attestations with a given
 ///   predicate type. This option accepts `provenance`, `sbom`, `release`, or
 ///   freeform text for custom predicate types.
-Future<OrgsListAttestationsBulkResponse>
-    orgsListAttestationsBulk(ClientConfig config,
-        {required String org,
-        required List<String> subjectDigests,
-        int? perPage,
-        String? before,
-        String? after,
-        String? predicateType,
-        RequestOptions? requestOptions}) async {
+Future<OrgsListAttestationsBulkResponse> orgsListAttestationsBulk(
+    ClientConfig config,
+    {required String org,
+    required List<String> subjectDigests,
+    int? perPage,
+    String? before,
+    String? after,
+    String? predicateType,
+    RequestOptions? requestOptions}) async {
   validateItems('subject_digests', subjectDigests, min: 1, max: 1024);
 
   return (await sdkRequest<OrgsListAttestationsBulkResponse>('POST',
@@ -751,11 +800,11 @@ Future<OrgsListAttestationsBulkResponse>
             'predicate_type': SdkUtils.optional(predicateType)
           },
           operationId: 'orgsListAttestationsBulk',
-          fromJsonRaw: (value) => OrgsListAttestationsBulkResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => OrgsListAttestationsBulkResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes artifact attestations in bulk by subject digest or unique attestation ID. Provide one of `subject_digests`
 /// or `attestation_ids` to identify the attestations to remove, but not both. A 200 response confirms the bulk deletion
@@ -768,18 +817,20 @@ Future<void> orgsDeleteAttestationsBulk(ClientConfig config,
     {required String org,
     required OrgsDeleteAttestationsBulkBody body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/attestations'
-'/delete-request',
+              '/delete-request',
           config: config,
           body: body,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsDeleteAttestationsBulk',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Deletes artifact attestations associated with a subject digest. Use `org` and `subject_digest` to identify the
 /// organization and the artifact whose attestations you want to remove.
@@ -792,17 +843,19 @@ Future<void> orgsDeleteAttestationsBySubjectDigest(ClientConfig config,
     {required String org,
     required String subjectDigest,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/attestations/digest'
-'/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
+              '/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsDeleteAttestationsBySubjectDigest',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// List repositories owned by the provided organization that have created at least one attested artifact Results will
 /// be sorted in ascending order by repository ID
@@ -835,7 +888,8 @@ Future<List<OrgsListAttestationRepositoriesResponseItem>>
         String? after,
         String? predicateType,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<OrgsListAttestationRepositoriesResponseItem>>('GET',
+  return (await sdkRequest<List<OrgsListAttestationRepositoriesResponseItem>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/attestations/repositories',
           config: config,
           query: {
@@ -845,13 +899,14 @@ Future<List<OrgsListAttestationRepositoriesResponseItem>>
             'predicate_type': predicateType
           },
           operationId: 'orgsListAttestationRepositories',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrgsListAttestationRepositoriesResponseItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  OrgsListAttestationRepositoriesResponseItem.fromJson(
+                      item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Delete an artifact attestation by unique ID that is associated with a repository owned by an org.
 ///
@@ -861,20 +916,20 @@ Future<void> orgsDeleteAttestationsById(ClientConfig config,
     {required String org,
     required int attestationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/attestations'
-'/${SdkUtils.pathSegment('attestation_id', attestationId)}',
+              '/${SdkUtils.pathSegment('attestation_id', attestationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsDeleteAttestationsById',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List a collection of artifact attestations with a given subject digest that are associated with repositories owned
 /// by an organization. The collection of attestations returned by this endpoint is filtered according to the
@@ -917,9 +972,10 @@ Future<OrgsListAttestationsResponse> orgsListAttestations(ClientConfig config,
     String? after,
     String? predicateType,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrgsListAttestationsResponse>('GET',
+  return (await sdkRequest<OrgsListAttestationsResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/attestations'
-'/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
+              '/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
           config: config,
           query: {
             'per_page': perPage,
@@ -928,11 +984,11 @@ Future<OrgsListAttestationsResponse> orgsListAttestations(ClientConfig config,
             'predicate_type': predicateType
           },
           operationId: 'orgsListAttestations',
-          fromJsonRaw: (value) => OrgsListAttestationsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => OrgsListAttestationsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists users blocked by an organization. Use `per_page` and `page` to paginate the results.
 ///
@@ -957,13 +1013,12 @@ Future<List<SimpleUser>> orgsListBlockedUsers(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsListBlockedUsers',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Returns a 204 if the given user is blocked by the given organization. Returns a 404 if the organization is not
 /// blocking the user, or if the user account has been identified as spam by GitHub.
@@ -974,17 +1029,19 @@ Future<void> orgsCheckBlockedUser(ClientConfig config,
     {required String org,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/blocks'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsCheckBlockedUser',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Blocks the given user on behalf of the specified organization and returns a 204. If the organization cannot block
 /// the given user a 422 is returned.
@@ -995,17 +1052,20 @@ Future<void> orgsBlockUser(ClientConfig config,
     {required String org,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/blocks'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsBlockUser',
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Unblocks the given user on behalf of the specified organization.
 ///
@@ -1015,16 +1075,16 @@ Future<void> orgsUnblockUser(ClientConfig config,
     {required String org,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/blocks'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsUnblockUser',
           options: requestOptions))
       .data;
 }
-
 
 /// The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
 /// failed and the reason for the failure.
@@ -1038,25 +1098,27 @@ Future<void> orgsUnblockUser(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<OrganizationInvitation>>
-    orgsListFailedInvitations(ClientConfig config,
-        {required String org,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<OrganizationInvitation>> orgsListFailedInvitations(
+    ClientConfig config,
+    {required String org,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<OrganizationInvitation>>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/failed_invitations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsListFailedInvitations',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrganizationInvitation.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  OrganizationInvitation.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// List webhooks for an organization. The authenticated user must be an organization owner to use this endpoint. OAuth
 /// app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit
@@ -1081,14 +1143,15 @@ Future<List<OrgHook>> orgsListWebhooks(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsListWebhooks',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrgHook.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => OrgHook.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Create a hook that posts payloads in JSON format. You must be an organization owner to use this endpoint. OAuth app
 /// tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit
@@ -1119,15 +1182,17 @@ Future<OrgHook> orgsCreateWebhook(ClientConfig config,
             'active': SdkUtils.optional(active)
           },
           operationId: 'orgsCreateWebhook',
-          fromJsonRaw: (value) => OrgHook.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgHook.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns a webhook configured in an organization. To get only the webhook `config` properties, see "Get a webhook
 /// configuration for an organization. You must be an organization owner to use this endpoint. OAuth app tokens and
@@ -1141,17 +1206,20 @@ Future<OrgHook> orgsGetWebhook(ClientConfig config,
     {required String org,
     required int hookId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrgHook>('GET',
+  return (await sdkRequest<OrgHook>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/hooks'
-'/${SdkUtils.pathSegment('hook_id', hookId)}',
+              '/${SdkUtils.pathSegment('hook_id', hookId)}',
           config: config,
           operationId: 'orgsGetWebhook',
-          fromJsonRaw: (value) => OrgHook.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgHook.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Updates an organization webhook, including its delivery URL, subscribed events, active state, and configuration. If
 /// you previously set a `secret`, provide the same secret or a new one; otherwise, the secret is removed. You must be
@@ -1181,9 +1249,10 @@ Future<OrgHook> orgsUpdateWebhook(ClientConfig config,
     bool? active,
     String? name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrgHook>('PATCH',
+  return (await sdkRequest<OrgHook>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/hooks'
-'/${SdkUtils.pathSegment('hook_id', hookId)}',
+              '/${SdkUtils.pathSegment('hook_id', hookId)}',
           config: config,
           body: {
             'config': SdkUtils.optional(config_),
@@ -1192,15 +1261,17 @@ Future<OrgHook> orgsUpdateWebhook(ClientConfig config,
             'name': SdkUtils.optional(name)
           },
           operationId: 'orgsUpdateWebhook',
-          fromJsonRaw: (value) => OrgHook.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgHook.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Delete a webhook for an organization. The authenticated user must be an organization owner to use this endpoint.
 /// OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or
@@ -1214,17 +1285,19 @@ Future<void> orgsDeleteWebhook(ClientConfig config,
     {required String org,
     required int hookId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/hooks'
-'/${SdkUtils.pathSegment('hook_id', hookId)}',
+              '/${SdkUtils.pathSegment('hook_id', hookId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsDeleteWebhook',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Returns the webhook configuration for an organization. To get more information about the webhook, including the
 /// `active` state and `events`, use "Get an organization webhook ." You must be an organization owner to use this
@@ -1239,16 +1312,17 @@ Future<WebhookConfig> orgsGetWebhookConfigForOrg(ClientConfig config,
     {required String org,
     required int hookId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WebhookConfig>('GET',
+  return (await sdkRequest<WebhookConfig>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/hooks'
-'/${SdkUtils.pathSegment('hook_id', hookId)}/config',
+              '/${SdkUtils.pathSegment('hook_id', hookId)}/config',
           config: config,
           operationId: 'orgsGetWebhookConfigForOrg',
-          fromJsonRaw: (value) => WebhookConfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WebhookConfig.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Updates the configuration used to deliver an organization webhook's payloads. Set `url`, `content_type`, `secret`,
 /// or `insecure_ssl` without changing the webhook's active state or subscribed events. You must be an organization
@@ -1281,9 +1355,10 @@ Future<WebhookConfig> orgsUpdateWebhookConfigForOrg(ClientConfig config,
     sdkValidateUri('url', url);
   }
 
-  return (await sdkRequest<WebhookConfig>('PATCH',
+  return (await sdkRequest<WebhookConfig>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/hooks'
-'/${SdkUtils.pathSegment('hook_id', hookId)}/config',
+              '/${SdkUtils.pathSegment('hook_id', hookId)}/config',
           config: config,
           body: {
             'url': SdkUtils.optional(url),
@@ -1292,11 +1367,11 @@ Future<WebhookConfig> orgsUpdateWebhookConfigForOrg(ClientConfig config,
             'insecure_ssl': SdkUtils.optional(insecureSsl)
           },
           operationId: 'orgsUpdateWebhookConfigForOrg',
-          fromJsonRaw: (value) => WebhookConfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WebhookConfig.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Returns a list of webhook deliveries for a webhook configured in an organization. You must be an organization owner
 /// to use this endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps
@@ -1325,23 +1400,26 @@ Future<List<HookDeliveryItem>> orgsListWebhookDeliveries(ClientConfig config,
     String? cursor,
     AppsListWebhookDeliveriesStatus? status,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<HookDeliveryItem>>('GET',
+  return (await sdkRequest<List<HookDeliveryItem>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/hooks'
-'/${SdkUtils.pathSegment('hook_id', hookId)}/deliveries',
+              '/${SdkUtils.pathSegment('hook_id', hookId)}/deliveries',
           config: config,
           query: {'per_page': perPage, 'cursor': cursor, 'status': status},
           operationId: 'orgsListWebhookDeliveries',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => HookDeliveryItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  HookDeliveryItem.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a delivery for a webhook configured in an organization. Use `hook_id` and `delivery_id` to identify the
 /// webhook and delivery whose details you need. You must be an organization owner, and OAuth app tokens and personal
@@ -1360,21 +1438,23 @@ Future<HookDelivery> orgsGetWebhookDelivery(ClientConfig config,
     required int hookId,
     required int deliveryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<HookDelivery>('GET',
+  return (await sdkRequest<HookDelivery>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/hooks'
-'/${SdkUtils.pathSegment('hook_id', hookId)}/deliveries'
-'/${SdkUtils.pathSegment('delivery_id', deliveryId)}',
+              '/${SdkUtils.pathSegment('hook_id', hookId)}/deliveries'
+              '/${SdkUtils.pathSegment('delivery_id', deliveryId)}',
           config: config,
           operationId: 'orgsGetWebhookDelivery',
-          fromJsonRaw: (value) => HookDelivery.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HookDelivery.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Triggers a redelivery attempt for a delivery made by a webhook configured in an organization. Use `hook_id` and
 /// `delivery_id` to identify the webhook and delivery to redeliver. You must be an organization owner, and OAuth app
@@ -1393,21 +1473,22 @@ Future<Map<String, dynamic>> orgsRedeliverWebhookDelivery(ClientConfig config,
     required int hookId,
     required int deliveryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/hooks'
-'/${SdkUtils.pathSegment('hook_id', hookId)}/deliveries'
-'/${SdkUtils.pathSegment('delivery_id', deliveryId)}/attempts',
+              '/${SdkUtils.pathSegment('hook_id', hookId)}/deliveries'
+              '/${SdkUtils.pathSegment('delivery_id', deliveryId)}/attempts',
           config: config,
           operationId: 'orgsRedeliverWebhookDelivery',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// This will trigger a [ping event](https://docs.github.com/webhooks/#ping-event) to be sent to the hook. You must be
 /// an organization owner to use this endpoint. OAuth app tokens and personal access tokens (classic) need
@@ -1421,17 +1502,19 @@ Future<void> orgsPingWebhook(ClientConfig config,
     {required String org,
     required int hookId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/hooks'
-'/${SdkUtils.pathSegment('hook_id', hookId)}/pings',
+              '/${SdkUtils.pathSegment('hook_id', hookId)}/pings',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsPingWebhook',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Get API request count statistics for an actor broken down by route within a specified time frame. Under normal
 /// conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents or periods
@@ -1459,23 +1542,24 @@ Future<void> orgsPingWebhook(ClientConfig config,
 /// [sort] The property to sort the results by.
 /// [apiRouteSubstring] Providing a substring will filter results where the API
 ///   route contains the substring. This is a case-insensitive search.
-Future<List<ApiInsightsRouteStatsItem>>
-    apiInsightsGetRouteStatsByActor(ClientConfig config,
-        {required String org,
-        required ApiInsightsGetRouteStatsByActorActorType actorType,
-        required int actorId,
-        required String minTimestamp,
-        String? maxTimestamp,
-        int? page,
-        int? perPage,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        List<ApiInsightsGetRouteStatsByActorSort>? sort,
-        String? apiRouteSubstring,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ApiInsightsRouteStatsItem>>('GET',
+Future<List<ApiInsightsRouteStatsItem>> apiInsightsGetRouteStatsByActor(
+    ClientConfig config,
+    {required String org,
+    required ApiInsightsGetRouteStatsByActorActorType actorType,
+    required int actorId,
+    required String minTimestamp,
+    String? maxTimestamp,
+    int? page,
+    int? perPage,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    List<ApiInsightsGetRouteStatsByActorSort>? sort,
+    String? apiRouteSubstring,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<ApiInsightsRouteStatsItem>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/insights/api/route-stats'
-'/${SdkUtils.pathSegment('actor_type', actorType)}'
-'/${SdkUtils.pathSegment('actor_id', actorId)}',
+              '/${SdkUtils.pathSegment('actor_type', actorType)}'
+              '/${SdkUtils.pathSegment('actor_id', actorId)}',
           config: config,
           query: {
             'min_timestamp': minTimestamp,
@@ -1487,13 +1571,13 @@ Future<List<ApiInsightsRouteStatsItem>>
             'api_route_substring': apiRouteSubstring
           },
           operationId: 'apiInsightsGetRouteStatsByActor',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ApiInsightsRouteStatsItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ApiInsightsRouteStatsItem.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Get API request statistics for all subjects within an organization within a specified time frame. Subjects can be
 /// users or GitHub Apps. Under normal conditions, you can expect API data to appear within 4–6 hours after making a
@@ -1519,17 +1603,17 @@ Future<List<ApiInsightsRouteStatsItem>>
 /// [sort] The property to sort the results by.
 /// [subjectNameSubstring] Providing a substring will filter results where the
 ///   subject name contains the substring. This is a case-insensitive search.
-Future<List<ApiInsightsSubjectStatsItem>>
-    apiInsightsGetSubjectStats(ClientConfig config,
-        {required String org,
-        required String minTimestamp,
-        String? maxTimestamp,
-        int? page,
-        int? perPage,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        List<ApiInsightsGetSubjectStatsSort>? sort,
-        String? subjectNameSubstring,
-        RequestOptions? requestOptions}) async {
+Future<List<ApiInsightsSubjectStatsItem>> apiInsightsGetSubjectStats(
+    ClientConfig config,
+    {required String org,
+    required String minTimestamp,
+    String? maxTimestamp,
+    int? page,
+    int? perPage,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    List<ApiInsightsGetSubjectStatsSort>? sort,
+    String? subjectNameSubstring,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<ApiInsightsSubjectStatsItem>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/insights/api/subject-stats',
           config: config,
@@ -1543,13 +1627,13 @@ Future<List<ApiInsightsSubjectStatsItem>>
             'subject_name_substring': subjectNameSubstring
           },
           operationId: 'apiInsightsGetSubjectStats',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ApiInsightsSubjectStatsItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ApiInsightsSubjectStatsItem.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Get overall statistics of API requests made within an organization by all users and apps within a specified time
 /// frame. Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
@@ -1573,11 +1657,11 @@ Future<ApiInsightsSummaryStats> apiInsightsGetSummaryStats(ClientConfig config,
           config: config,
           query: {'min_timestamp': minTimestamp, 'max_timestamp': maxTimestamp},
           operationId: 'apiInsightsGetSummaryStats',
-          fromJsonRaw: (value) => ApiInsightsSummaryStats.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiInsightsSummaryStats.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Get overall statistics of API requests within the organization for a user. Under normal conditions, you can expect
 /// API data to appear within 4–6 hours after making a request. During incidents or periods of unusually high volume, it
@@ -1592,24 +1676,25 @@ Future<ApiInsightsSummaryStats> apiInsightsGetSummaryStats(ClientConfig config,
 ///   time 30 days ago. This is a timestamp in [ISO
 ///   8601](https://en.wikipedia.org/wiki/ISO_8601) format:
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
-Future<ApiInsightsSummaryStats>
-    apiInsightsGetSummaryStatsByUser(ClientConfig config,
-        {required String org,
-        required String userId,
-        required String minTimestamp,
-        String? maxTimestamp,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiInsightsSummaryStats>('GET',
+Future<ApiInsightsSummaryStats> apiInsightsGetSummaryStatsByUser(
+    ClientConfig config,
+    {required String org,
+    required String userId,
+    required String minTimestamp,
+    String? maxTimestamp,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiInsightsSummaryStats>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/insights/api/summary-stats'
-'/users/${SdkUtils.pathSegment('user_id', userId)}',
+              '/users/${SdkUtils.pathSegment('user_id', userId)}',
           config: config,
           query: {'min_timestamp': minTimestamp, 'max_timestamp': maxTimestamp},
           operationId: 'apiInsightsGetSummaryStatsByUser',
-          fromJsonRaw: (value) => ApiInsightsSummaryStats.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiInsightsSummaryStats.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Get overall statistics of API requests within the organization made by a specific actor. Actors can be GitHub App
 /// installations, OAuth apps or other tokens on behalf of a user. Under normal conditions, you can expect API data to
@@ -1626,26 +1711,27 @@ Future<ApiInsightsSummaryStats>
 ///   time 30 days ago. This is a timestamp in [ISO
 ///   8601](https://en.wikipedia.org/wiki/ISO_8601) format:
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
-Future<ApiInsightsSummaryStats>
-    apiInsightsGetSummaryStatsByActor(ClientConfig config,
-        {required String org,
-        required ApiInsightsGetRouteStatsByActorActorType actorType,
-        required int actorId,
-        required String minTimestamp,
-        String? maxTimestamp,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiInsightsSummaryStats>('GET',
+Future<ApiInsightsSummaryStats> apiInsightsGetSummaryStatsByActor(
+    ClientConfig config,
+    {required String org,
+    required ApiInsightsGetRouteStatsByActorActorType actorType,
+    required int actorId,
+    required String minTimestamp,
+    String? maxTimestamp,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiInsightsSummaryStats>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/insights/api/summary-stats'
-'/${SdkUtils.pathSegment('actor_type', actorType)}'
-'/${SdkUtils.pathSegment('actor_id', actorId)}',
+              '/${SdkUtils.pathSegment('actor_type', actorType)}'
+              '/${SdkUtils.pathSegment('actor_id', actorId)}',
           config: config,
           query: {'min_timestamp': minTimestamp, 'max_timestamp': maxTimestamp},
           operationId: 'apiInsightsGetSummaryStatsByActor',
-          fromJsonRaw: (value) => ApiInsightsSummaryStats.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiInsightsSummaryStats.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Get the number of API requests and rate-limited requests made within an organization over a specified time period.
 /// Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents
@@ -1661,13 +1747,13 @@ Future<ApiInsightsSummaryStats>
 ///   time 30 days ago. This is a timestamp in [ISO
 ///   8601](https://en.wikipedia.org/wiki/ISO_8601) format:
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
-Future<List<ApiInsightsTimeStatsItem>>
-    apiInsightsGetTimeStats(ClientConfig config,
-        {required String org,
-        required String minTimestamp,
-        required String timestampIncrement,
-        String? maxTimestamp,
-        RequestOptions? requestOptions}) async {
+Future<List<ApiInsightsTimeStatsItem>> apiInsightsGetTimeStats(
+    ClientConfig config,
+    {required String org,
+    required String minTimestamp,
+    required String timestampIncrement,
+    String? maxTimestamp,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<ApiInsightsTimeStatsItem>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/insights/api/time-stats',
           config: config,
@@ -1677,13 +1763,13 @@ Future<List<ApiInsightsTimeStatsItem>>
             'max_timestamp': maxTimestamp
           },
           operationId: 'apiInsightsGetTimeStats',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ApiInsightsTimeStatsItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ApiInsightsTimeStatsItem.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Get the number of API requests and rate-limited requests made within an organization by a specific user over a
 /// specified time period. Under normal conditions, you can expect API data to appear within 4–6 hours after making a
@@ -1700,17 +1786,18 @@ Future<List<ApiInsightsTimeStatsItem>>
 ///   time 30 days ago. This is a timestamp in [ISO
 ///   8601](https://en.wikipedia.org/wiki/ISO_8601) format:
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
-Future<List<ApiInsightsTimeStatsItem>>
-    apiInsightsGetTimeStatsByUser(ClientConfig config,
-        {required String org,
-        required String userId,
-        required String minTimestamp,
-        required String timestampIncrement,
-        String? maxTimestamp,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ApiInsightsTimeStatsItem>>('GET',
+Future<List<ApiInsightsTimeStatsItem>> apiInsightsGetTimeStatsByUser(
+    ClientConfig config,
+    {required String org,
+    required String userId,
+    required String minTimestamp,
+    required String timestampIncrement,
+    String? maxTimestamp,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<ApiInsightsTimeStatsItem>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/insights/api/time-stats'
-'/users/${SdkUtils.pathSegment('user_id', userId)}',
+              '/users/${SdkUtils.pathSegment('user_id', userId)}',
           config: config,
           query: {
             'min_timestamp': minTimestamp,
@@ -1718,13 +1805,13 @@ Future<List<ApiInsightsTimeStatsItem>>
             'max_timestamp': maxTimestamp
           },
           operationId: 'apiInsightsGetTimeStatsByUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ApiInsightsTimeStatsItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ApiInsightsTimeStatsItem.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Get the number of API requests and rate-limited requests made within an organization by a specific actor within a
 /// specified time period. Under normal conditions, you can expect API data to appear within 4–6 hours after making a
@@ -1742,19 +1829,20 @@ Future<List<ApiInsightsTimeStatsItem>>
 ///   time 30 days ago. This is a timestamp in [ISO
 ///   8601](https://en.wikipedia.org/wiki/ISO_8601) format:
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
-Future<List<ApiInsightsTimeStatsItem>>
-    apiInsightsGetTimeStatsByActor(ClientConfig config,
-        {required String org,
-        required ApiInsightsGetRouteStatsByActorActorType actorType,
-        required int actorId,
-        required String minTimestamp,
-        required String timestampIncrement,
-        String? maxTimestamp,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ApiInsightsTimeStatsItem>>('GET',
+Future<List<ApiInsightsTimeStatsItem>> apiInsightsGetTimeStatsByActor(
+    ClientConfig config,
+    {required String org,
+    required ApiInsightsGetRouteStatsByActorActorType actorType,
+    required int actorId,
+    required String minTimestamp,
+    required String timestampIncrement,
+    String? maxTimestamp,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<ApiInsightsTimeStatsItem>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/insights/api/time-stats'
-'/${SdkUtils.pathSegment('actor_type', actorType)}'
-'/${SdkUtils.pathSegment('actor_id', actorId)}',
+              '/${SdkUtils.pathSegment('actor_type', actorType)}'
+              '/${SdkUtils.pathSegment('actor_id', actorId)}',
           config: config,
           query: {
             'min_timestamp': minTimestamp,
@@ -1762,13 +1850,13 @@ Future<List<ApiInsightsTimeStatsItem>>
             'max_timestamp': maxTimestamp
           },
           operationId: 'apiInsightsGetTimeStatsByActor',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ApiInsightsTimeStatsItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ApiInsightsTimeStatsItem.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Get API usage statistics within an organization for a user broken down by the type of access. Under normal
 /// conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents or periods
@@ -1795,21 +1883,22 @@ Future<List<ApiInsightsTimeStatsItem>>
 /// [sort] The property to sort the results by.
 /// [actorNameSubstring] Providing a substring will filter results where the
 ///   actor name contains the substring. This is a case-insensitive search.
-Future<List<ApiInsightsUserStatsItem>>
-    apiInsightsGetUserStats(ClientConfig config,
-        {required String org,
-        required String userId,
-        required String minTimestamp,
-        String? maxTimestamp,
-        int? page,
-        int? perPage,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        List<ApiInsightsGetSubjectStatsSort>? sort,
-        String? actorNameSubstring,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ApiInsightsUserStatsItem>>('GET',
+Future<List<ApiInsightsUserStatsItem>> apiInsightsGetUserStats(
+    ClientConfig config,
+    {required String org,
+    required String userId,
+    required String minTimestamp,
+    String? maxTimestamp,
+    int? page,
+    int? perPage,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    List<ApiInsightsGetSubjectStatsSort>? sort,
+    String? actorNameSubstring,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<ApiInsightsUserStatsItem>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/insights/api/user-stats'
-'/${SdkUtils.pathSegment('user_id', userId)}',
+              '/${SdkUtils.pathSegment('user_id', userId)}',
           config: config,
           query: {
             'min_timestamp': minTimestamp,
@@ -1821,13 +1910,13 @@ Future<List<ApiInsightsUserStatsItem>>
             'actor_name_substring': actorNameSubstring
           },
           operationId: 'apiInsightsGetUserStats',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ApiInsightsUserStatsItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ApiInsightsUserStatsItem.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps installed on repositories
 /// in the organization. The authenticated user must be an organization owner to use this endpoint. OAuth app tokens and
@@ -1842,22 +1931,22 @@ Future<List<ApiInsightsUserStatsItem>>
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<OrgsListAppInstallationsResponse>
-    orgsListAppInstallations(ClientConfig config,
-        {required String org,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<OrgsListAppInstallationsResponse> orgsListAppInstallations(
+    ClientConfig config,
+    {required String org,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<OrgsListAppInstallationsResponse>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/installations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsListAppInstallations',
-          fromJsonRaw: (value) => OrgsListAppInstallationsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => OrgsListAppInstallationsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
 /// following values: `direct_member`, `admin`, `billing_manager`, or `hiring_manager`. If the invitee is not a GitHub
@@ -1874,14 +1963,14 @@ Future<OrgsListAppInstallationsResponse>
 ///   -rest-api)."
 /// [role] Filter invitations by their member role.
 /// [invitationSource] Filter invitations by their invitation source.
-Future<List<OrganizationInvitation>>
-    orgsListPendingInvitations(ClientConfig config,
-        {required String org,
-        int? perPage,
-        int? page,
-        OrgsListPendingInvitationsRole? role,
-        OrgsListPendingInvitationsInvitationSource? invitationSource,
-        RequestOptions? requestOptions}) async {
+Future<List<OrganizationInvitation>> orgsListPendingInvitations(
+    ClientConfig config,
+    {required String org,
+    int? perPage,
+    int? page,
+    OrgsListPendingInvitationsRole? role,
+    OrgsListPendingInvitationsInvitationSource? invitationSource,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<OrganizationInvitation>>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/invitations',
           config: config,
@@ -1892,14 +1981,16 @@ Future<List<OrganizationInvitation>>
             'invitation_source': invitationSource
           },
           operationId: 'orgsListPendingInvitations',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrganizationInvitation.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  OrganizationInvitation.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Invite people to an organization by using their GitHub user ID or their email address. In order to create
 /// invitations in an organization, the authenticated user must be an organization owner. This endpoint triggers
@@ -1942,15 +2033,17 @@ Future<OrganizationInvitation> orgsCreateInvitation(ClientConfig config,
             'team_ids': SdkUtils.optional(teamIds)
           },
           operationId: 'orgsCreateInvitation',
-          fromJsonRaw: (value) => OrganizationInvitation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationInvitation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Cancel an organization invitation. In order to cancel an organization invitation, the authenticated user must be an
 /// organization owner. This endpoint triggers
@@ -1962,20 +2055,21 @@ Future<void> orgsCancelInvitation(ClientConfig config,
     {required String org,
     required int invitationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/invitations'
-'/${SdkUtils.pathSegment('invitation_id', invitationId)}',
+              '/${SdkUtils.pathSegment('invitation_id', invitationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsCancelInvitation',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List all teams associated with an invitation. In order to see invitations in an organization, the authenticated user
 /// must be an organization owner.
@@ -1996,18 +2090,22 @@ Future<List<Team>> orgsListInvitationTeams(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Team>>('GET',
+  return (await sdkRequest<List<Team>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/invitations'
-'/${SdkUtils.pathSegment('invitation_id', invitationId)}/teams',
+              '/${SdkUtils.pathSegment('invitation_id', invitationId)}/teams',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsListInvitationTeams',
-          fromJsonRaw: (value) => (value as List).map((item) => Team.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Team.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Lists all issue fields for an organization. OAuth app tokens and personal access tokens (classic) need the read:org
 /// scope to use this endpoint.
@@ -2019,14 +2117,17 @@ Future<List<IssueField?>> orgsListIssueFields(ClientConfig config,
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/issue-fields',
           config: config,
           operationId: 'orgsListIssueFields',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => item == null ? null : IssueField.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => item == null
+                  ? null
+                  : IssueField.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Creates a new issue field for an organization. You can find out more about issue fields in [Managing issue fields in
 /// an
@@ -2063,15 +2164,17 @@ Future<IssueField> orgsCreateIssueField(ClientConfig config,
             'options': SdkUtils.optional(options)
           },
           operationId: 'orgsCreateIssueField',
-          fromJsonRaw: (value) => IssueField.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IssueField.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Updates an issue field for an organization. You can find out more about issue fields in [Managing issue fields in an
 /// organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
@@ -2100,9 +2203,10 @@ Future<IssueField> orgsUpdateIssueField(ClientConfig config,
     OrganizationUpdateIssueFieldVisibility? visibility,
     List<OrganizationUpdateIssueFieldOptionsItem>? options,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<IssueField>('PATCH',
+  return (await sdkRequest<IssueField>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/issue-fields'
-'/${SdkUtils.pathSegment('issue_field_id', issueFieldId)}',
+              '/${SdkUtils.pathSegment('issue_field_id', issueFieldId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -2111,15 +2215,17 @@ Future<IssueField> orgsUpdateIssueField(ClientConfig config,
             'options': SdkUtils.optional(options)
           },
           operationId: 'orgsUpdateIssueField',
-          fromJsonRaw: (value) => IssueField.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IssueField.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes an issue field for an organization. You can find out more about issue fields in [Managing issue fields in an
 /// organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
@@ -2132,20 +2238,21 @@ Future<void> orgsDeleteIssueField(ClientConfig config,
     {required String org,
     required int issueFieldId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/issue-fields'
-'/${SdkUtils.pathSegment('issue_field_id', issueFieldId)}',
+              '/${SdkUtils.pathSegment('issue_field_id', issueFieldId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsDeleteIssueField',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists all issue types for an organization. OAuth app tokens and personal access tokens (classic) need the read:org
 /// scope to use this endpoint.
@@ -2157,14 +2264,17 @@ Future<List<IssueType?>> orgsListIssueTypes(ClientConfig config,
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/issue-types',
           config: config,
           operationId: 'orgsListIssueTypes',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => item == null ? null : IssueType.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => item == null
+                  ? null
+                  : IssueType.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Create a new issue type for an organization. You can find out more about issue types in [Managing issue types in an
 /// organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
@@ -2194,15 +2304,17 @@ Future<IssueType> orgsCreateIssueType(ClientConfig config,
             'color': SdkUtils.optional(color)
           },
           operationId: 'orgsCreateIssueType',
-          fromJsonRaw: (value) => IssueType.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IssueType.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Updates an issue type for an organization. You can find out more about issue types in [Managing issue types in an
 /// organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
@@ -2224,9 +2336,10 @@ Future<IssueType> orgsUpdateIssueType(ClientConfig config,
     String? description,
     OrganizationUpdateIssueTypeColor? color,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<IssueType>('PUT',
+  return (await sdkRequest<IssueType>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/issue-types'
-'/${SdkUtils.pathSegment('issue_type_id', issueTypeId)}',
+              '/${SdkUtils.pathSegment('issue_type_id', issueTypeId)}',
           config: config,
           body: {
             'name': name,
@@ -2235,15 +2348,17 @@ Future<IssueType> orgsUpdateIssueType(ClientConfig config,
             'color': SdkUtils.optional(color)
           },
           operationId: 'orgsUpdateIssueType',
-          fromJsonRaw: (value) => IssueType.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IssueType.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes an issue type for an organization. You can find out more about issue types in [Managing issue types in an
 /// organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
@@ -2256,20 +2371,21 @@ Future<void> orgsDeleteIssueType(ClientConfig config,
     {required String org,
     required int issueTypeId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/issue-types'
-'/${SdkUtils.pathSegment('issue_type_id', issueTypeId)}',
+              '/${SdkUtils.pathSegment('issue_type_id', issueTypeId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsDeleteIssueType',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List all users who are members of an organization. If the authenticated user is also a member of this organization
 /// then both concealed and public members will be returned.
@@ -2311,14 +2427,16 @@ Future<List<SimpleUser>> orgsListMembers(ClientConfig config,
             'page': page
           },
           operationId: 'orgsListMembers',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Check if a user is, publicly or privately, a member of the organization.
 ///
@@ -2328,16 +2446,16 @@ Future<void> orgsCheckMembershipForUser(ClientConfig config,
     {required String org,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/members'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsCheckMembershipForUser',
           options: requestOptions))
       .data;
 }
-
 
 /// Removing a user from this list will remove them from all teams and they will no longer have any access to the
 /// organization's repositories. &gt; [!NOTE] &gt; If a user has both direct membership in the organization as well as
@@ -2350,17 +2468,19 @@ Future<void> orgsRemoveMember(ClientConfig config,
     {required String org,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/members'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsRemoveMember',
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// In order to get a user's membership with an organization, the authenticated user must be an organization member. The
 /// `state` parameter in the response can be used to identify the user's membership status.
@@ -2371,20 +2491,21 @@ Future<OrgMembership> orgsGetMembershipForUser(ClientConfig config,
     {required String org,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrgMembership>('GET',
+  return (await sdkRequest<OrgMembership>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/memberships'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           operationId: 'orgsGetMembershipForUser',
-          fromJsonRaw: (value) => OrgMembership.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgMembership.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Only authenticated organization owners can add a member to the organization or update the member's role. * If the
 /// authenticated user is _adding_ a member to the organization, the invited user will receive an email inviting them to
@@ -2407,21 +2528,24 @@ Future<OrgMembership> orgsSetMembershipForUser(ClientConfig config,
     required String username,
     OrgsSetMembershipForUserRequestBodyRole? role,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrgMembership>('PUT',
+  return (await sdkRequest<OrgMembership>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/memberships'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           body: {'role': SdkUtils.optional(role)},
           operationId: 'orgsSetMembershipForUser',
-          fromJsonRaw: (value) => OrgMembership.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgMembership.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// In order to remove a user's membership with an organization, the authenticated user must be an organization owner.
 /// If the specified user is an active member of the organization, this will remove them from the organization. If the
@@ -2436,20 +2560,20 @@ Future<void> orgsRemoveMembershipForUser(ClientConfig config,
     {required String org,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/memberships'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsRemoveMembershipForUser',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists the organization roles available in this organization. For more information on organization roles, see "[Using
 /// organization
@@ -2468,15 +2592,16 @@ Future<OrgsListOrgRolesResponse> orgsListOrgRoles(ClientConfig config,
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/organization-roles',
           config: config,
           operationId: 'orgsListOrgRoles',
-          fromJsonRaw: (value) => OrgsListOrgRolesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgsListOrgRolesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Removes all assigned organization roles from a team. For more information on organization roles, see "[Using
 /// organization
@@ -2490,16 +2615,16 @@ Future<void> orgsRevokeAllOrgRolesTeam(ClientConfig config,
     {required String org,
     required String teamSlug,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/organization-roles/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsRevokeAllOrgRolesTeam',
           options: requestOptions))
       .data;
 }
-
 
 /// Assigns an organization role to a team in an organization. For more information on organization roles, see "[Using
 /// organization
@@ -2515,17 +2640,17 @@ Future<void> orgsAssignTeamToOrgRole(ClientConfig config,
     required String teamSlug,
     required int roleId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/organization-roles/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}'
-'/${SdkUtils.pathSegment('role_id', roleId)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}'
+              '/${SdkUtils.pathSegment('role_id', roleId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsAssignTeamToOrgRole',
           options: requestOptions))
       .data;
 }
-
 
 /// Removes an organization role from a team. For more information on organization roles, see "[Using organization
 /// roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
@@ -2540,17 +2665,17 @@ Future<void> orgsRevokeOrgRoleTeam(ClientConfig config,
     required String teamSlug,
     required int roleId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/organization-roles/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}'
-'/${SdkUtils.pathSegment('role_id', roleId)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}'
+              '/${SdkUtils.pathSegment('role_id', roleId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsRevokeOrgRoleTeam',
           options: requestOptions))
       .data;
 }
-
 
 /// Revokes all assigned organization roles from a user. For more information on organization roles, see "[Using
 /// organization
@@ -2564,16 +2689,16 @@ Future<void> orgsRevokeAllOrgRolesUser(ClientConfig config,
     {required String org,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/organization-roles/users'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsRevokeAllOrgRolesUser',
           options: requestOptions))
       .data;
 }
-
 
 /// Assigns an organization role to a member of an organization. For more information on organization roles, see "[Using
 /// organization
@@ -2589,17 +2714,17 @@ Future<void> orgsAssignUserToOrgRole(ClientConfig config,
     required String username,
     required int roleId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/organization-roles/users'
-'/${SdkUtils.pathSegment('username', username)}'
-'/${SdkUtils.pathSegment('role_id', roleId)}',
+              '/${SdkUtils.pathSegment('username', username)}'
+              '/${SdkUtils.pathSegment('role_id', roleId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsAssignUserToOrgRole',
           options: requestOptions))
       .data;
 }
-
 
 /// Remove an organization role from a user. For more information on organization roles, see "[Using organization
 /// roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
@@ -2614,17 +2739,17 @@ Future<void> orgsRevokeOrgRoleUser(ClientConfig config,
     required String username,
     required int roleId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/organization-roles/users'
-'/${SdkUtils.pathSegment('username', username)}'
-'/${SdkUtils.pathSegment('role_id', roleId)}',
+              '/${SdkUtils.pathSegment('username', username)}'
+              '/${SdkUtils.pathSegment('role_id', roleId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsRevokeOrgRoleUser',
           options: requestOptions))
       .data;
 }
-
 
 /// Gets an organization role that is available to this organization. For more information on organization roles, see
 /// "[Using organization
@@ -2642,20 +2767,22 @@ Future<OrganizationRole> orgsGetOrgRole(ClientConfig config,
     {required String org,
     required int roleId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrganizationRole>('GET',
+  return (await sdkRequest<OrganizationRole>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/organization-roles'
-'/${SdkUtils.pathSegment('role_id', roleId)}',
+              '/${SdkUtils.pathSegment('role_id', roleId)}',
           config: config,
           operationId: 'orgsGetOrgRole',
-          fromJsonRaw: (value) => OrganizationRole.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationRole.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists the teams that are assigned to an organization role. For more information on organization roles, see "[Using
 /// organization
@@ -2679,19 +2806,20 @@ Future<List<TeamRoleAssignment>> orgsListOrgRoleTeams(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<TeamRoleAssignment>>('GET',
+  return (await sdkRequest<List<TeamRoleAssignment>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/organization-roles'
-'/${SdkUtils.pathSegment('role_id', roleId)}/teams',
+              '/${SdkUtils.pathSegment('role_id', roleId)}/teams',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsListOrgRoleTeams',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => TeamRoleAssignment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  TeamRoleAssignment.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists organization members that are assigned to an organization role. For more information on organization roles,
 /// see "[Using organization
@@ -2715,19 +2843,20 @@ Future<List<UserRoleAssignment>> orgsListOrgRoleUsers(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<UserRoleAssignment>>('GET',
+  return (await sdkRequest<List<UserRoleAssignment>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/organization-roles'
-'/${SdkUtils.pathSegment('role_id', roleId)}/users',
+              '/${SdkUtils.pathSegment('role_id', roleId)}/users',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsListOrgRoleUsers',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => UserRoleAssignment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  UserRoleAssignment.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// List all users who are outside collaborators of an organization.
 ///
@@ -2760,13 +2889,12 @@ Future<List<SimpleUser>> orgsListOutsideCollaborators(ClientConfig config,
           config: config,
           query: {'filter': filter, 'per_page': perPage, 'page': page},
           operationId: 'orgsListOutsideCollaborators',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// When an organization member is converted to an outside collaborator, they'll only have access to the repositories
 /// that their current team membership allows. The user will no longer be a member of the organization. For more
@@ -2780,24 +2908,26 @@ Future<List<SimpleUser>> orgsListOutsideCollaborators(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 /// [async_] When set to `true`, the request will be performed asynchronously.
 ///   Returns a 202 status code when the job is successfully queued.
-Future<Map<String, dynamic>>
-    orgsConvertMemberToOutsideCollaborator(ClientConfig config,
-        {required String org,
-        required String username,
-        bool? async_,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('PUT',
+Future<Map<String, dynamic>> orgsConvertMemberToOutsideCollaborator(
+    ClientConfig config,
+    {required String org,
+    required String username,
+    bool? async_,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/outside_collaborators'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           body: {'async': SdkUtils.optional(async_)},
           operationId: 'orgsConvertMemberToOutsideCollaborator',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Removing a user from this list will remove them from all the organization's repositories.
 ///
@@ -2807,19 +2937,21 @@ Future<void> orgsRemoveOutsideCollaborator(ClientConfig config,
     {required String org,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/outside_collaborators'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsRemoveOutsideCollaborator',
           options: requestOptions,
           errors: {
-            '422': (value) => OrgsRemoveOutsideCollaboratorUnprocessableEntityError.fromJson(value as Map<String, dynamic>)
-          }))
+        '422': (value) =>
+            OrgsRemoveOutsideCollaboratorUnprocessableEntityError.fromJson(
+                value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Lists requests from organization members to access organization resources with a fine-grained personal access token.
 /// Only GitHub Apps can use this endpoint.
@@ -2874,9 +3006,10 @@ Future<List<OrganizationProgrammaticAccessGrantRequest>>
     validateItems('token_id', tokenId, max: 50);
   }
 
-  return (await sdkRequest<List<OrganizationProgrammaticAccessGrantRequest>>('GET',
+  return (await sdkRequest<List<OrganizationProgrammaticAccessGrantRequest>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}'
-'/personal-access-token-requests',
+              '/personal-access-token-requests',
           config: config,
           query: {
             'per_page': perPage,
@@ -2891,19 +3024,24 @@ Future<List<OrganizationProgrammaticAccessGrantRequest>>
             'token_id': tokenId
           },
           operationId: 'orgsListPatGrantRequests',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrganizationProgrammaticAccessGrantRequest.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  OrganizationProgrammaticAccessGrantRequest.fromJson(
+                      item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Approves or denies multiple pending requests to access organization resources via a fine-grained personal access
 /// token. Only GitHub Apps can use this endpoint.
@@ -2914,13 +3052,13 @@ Future<List<OrganizationProgrammaticAccessGrantRequest>>
 ///   fine-grained personal access token. Must be formed of between 1 and 100
 ///   `pat_request_id` values.
 /// [reason] Reason for approving or denying the requests. Max 1024 characters.
-Future<Map<String, dynamic>>
-    orgsReviewPatGrantRequestsInBulk(ClientConfig config,
-        {required String org,
-        required OrgsReviewPatGrantRequestsInBulkRequestBodyAction action,
-        List<int>? patRequestIds,
-        String? reason,
-        RequestOptions? requestOptions}) async {
+Future<Map<String, dynamic>> orgsReviewPatGrantRequestsInBulk(
+    ClientConfig config,
+    {required String org,
+    required OrgsReviewPatGrantRequestsInBulkRequestBodyAction action,
+    List<int>? patRequestIds,
+    String? reason,
+    RequestOptions? requestOptions}) async {
   if (patRequestIds != null) {
     validateItems('pat_request_ids', patRequestIds, min: 1, max: 100);
   }
@@ -2928,9 +3066,10 @@ Future<Map<String, dynamic>>
     validateLength('reason', reason, max: 1024);
   }
 
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}'
-'/personal-access-token-requests',
+              '/personal-access-token-requests',
           config: config,
           body: {
             'action': action,
@@ -2941,14 +3080,17 @@ Future<Map<String, dynamic>>
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Approves or denies a pending request to access organization resources via a fine-grained personal access token. Only
 /// GitHub Apps can use this endpoint.
@@ -2968,24 +3110,28 @@ Future<void> orgsReviewPatGrantRequest(ClientConfig config,
     validateLength('reason', reason, max: 1024);
   }
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}'
-'/personal-access-token-requests'
-'/${SdkUtils.pathSegment('pat_request_id', patRequestId)}',
+              '/personal-access-token-requests'
+              '/${SdkUtils.pathSegment('pat_request_id', patRequestId)}',
           config: config,
           body: {'action': action, 'reason': SdkUtils.optional(reason)},
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsReviewPatGrantRequest',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the repositories a fine-grained personal access token request is requesting access to. Only GitHub Apps can
 /// use this endpoint.
@@ -3001,33 +3147,37 @@ Future<void> orgsReviewPatGrantRequest(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<MinimalRepository>>
-    orgsListPatGrantRequestRepositories(ClientConfig config,
-        {required String org,
-        required int patRequestId,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<MinimalRepository>>('GET',
+Future<List<MinimalRepository>> orgsListPatGrantRequestRepositories(
+    ClientConfig config,
+    {required String org,
+    required int patRequestId,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<MinimalRepository>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}'
-'/personal-access-token-requests'
-'/${SdkUtils.pathSegment('pat_request_id', patRequestId)}'
-'/repositories',
+              '/personal-access-token-requests'
+              '/${SdkUtils.pathSegment('pat_request_id', patRequestId)}'
+              '/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsListPatGrantRequestRepositories',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists approved fine-grained personal access tokens owned by organization members that can access organization
 /// resources. Only GitHub Apps can use this endpoint.
@@ -3055,20 +3205,20 @@ Future<List<MinimalRepository>>
 ///   8601](https://en.wikipedia.org/wiki/ISO_8601) format:
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
 /// [tokenId] The ID of the token
-Future<List<OrganizationProgrammaticAccessGrant>>
-    orgsListPatGrants(ClientConfig config,
-        {required String org,
-        int? perPage,
-        int? page,
-        OrgsListPatGrantRequestsSort? sort,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        List<String>? owner,
-        String? repository,
-        String? permission,
-        String? lastUsedBefore,
-        String? lastUsedAfter,
-        List<String>? tokenId,
-        RequestOptions? requestOptions}) async {
+Future<List<OrganizationProgrammaticAccessGrant>> orgsListPatGrants(
+    ClientConfig config,
+    {required String org,
+    int? perPage,
+    int? page,
+    OrgsListPatGrantRequestsSort? sort,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    List<String>? owner,
+    String? repository,
+    String? permission,
+    String? lastUsedBefore,
+    String? lastUsedAfter,
+    List<String>? tokenId,
+    RequestOptions? requestOptions}) async {
   if (owner != null) {
     validateItems('owner', owner, max: 10);
   }
@@ -3098,19 +3248,23 @@ Future<List<OrganizationProgrammaticAccessGrant>>
             'token_id': tokenId
           },
           operationId: 'orgsListPatGrants',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrganizationProgrammaticAccessGrant.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => OrganizationProgrammaticAccessGrant.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Updates the access organization members have to organization resources via fine-grained personal access tokens.
 /// Limited to revoking a token's existing access. Only GitHub Apps can use this endpoint.
@@ -3133,14 +3287,17 @@ Future<Map<String, dynamic>> orgsUpdatePatAccesses(ClientConfig config,
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Updates the access an organization member has to organization resources via a fine-grained personal access token.
 /// Limited to revoking the token's existing access. Limited to revoking a token's existing access. Only GitHub Apps can
@@ -3154,23 +3311,27 @@ Future<void> orgsUpdatePatAccess(ClientConfig config,
     required int patId,
     required OrgsUpdatePatAccessRequestBodyAction action,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/personal-access-tokens'
-'/${SdkUtils.pathSegment('pat_id', patId)}',
+              '/${SdkUtils.pathSegment('pat_id', patId)}',
           config: config,
           body: {'action': action},
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsUpdatePatAccess',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps can use this endpoint.
 ///
@@ -3184,31 +3345,35 @@ Future<void> orgsUpdatePatAccess(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<MinimalRepository>>
-    orgsListPatGrantRepositories(ClientConfig config,
-        {required String org,
-        required int patId,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<MinimalRepository>>('GET',
+Future<List<MinimalRepository>> orgsListPatGrantRepositories(
+    ClientConfig config,
+    {required String org,
+    required int patId,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<MinimalRepository>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/personal-access-tokens'
-'/${SdkUtils.pathSegment('pat_id', patId)}/repositories',
+              '/${SdkUtils.pathSegment('pat_id', patId)}/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsListPatGrantRepositories',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets the registered GitHub App installations used to read and write external custom properties for an organization.
 /// A GitHub App installation token will only be able to see its own registration info, whereas an authenticated user
@@ -3216,25 +3381,30 @@ Future<List<MinimalRepository>>
 /// the `organization_external_properties_for_repos:admin` permission.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<List<OrganizationExternalPropertyInstallation>> orgsExternalPropertiesForReposGetOrganizationAppInstallations(
-  ClientConfig config,
-      {required String org, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<List<OrganizationExternalPropertyInstallation>>('GET',
-            '/orgs/${SdkUtils.pathSegment('org', org)}/properties/installations',
-            config: config,
-            operationId: 'orgsExternalPropertiesForReposGetOrganizationAppInstallations',
-            fromJsonRaw: (value) => (value as List).map(
-              (item) => OrganizationExternalPropertyInstallation.fromJson(item as Map<String, dynamic>)
-            ).toList(),
-            options: requestOptions,
-            errors: {
-              '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            }))
-        .data;
-  }
-
+Future<List<OrganizationExternalPropertyInstallation>>
+    orgsExternalPropertiesForReposGetOrganizationAppInstallations(
+        ClientConfig config,
+        {required String org,
+        RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<OrganizationExternalPropertyInstallation>>(
+          'GET',
+          '/orgs/${SdkUtils.pathSegment('org', org)}/properties/installations',
+          config: config,
+          operationId:
+              'orgsExternalPropertiesForReposGetOrganizationAppInstallations',
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => OrganizationExternalPropertyInstallation.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
+          options: requestOptions,
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
+      .data;
+}
 
 /// Registers a GitHub App installation so it can read and write external custom properties for an organization, and
 /// assigns it a display name. The display name must be 1 to 15 characters and contain only letters and numbers.
@@ -3259,7 +3429,8 @@ Future<List<OrganizationExternalPropertyInstallation>> orgsExternalPropertiesFor
 ///   can be omitted. It is required for all other callers (users and fine-grained
 ///   personal access tokens).
 Future<OrganizationExternalPropertyInstallation>
-    orgsExternalPropertiesForReposRegisterOrganizationAppInstallation(ClientConfig config,
+    orgsExternalPropertiesForReposRegisterOrganizationAppInstallation(
+        ClientConfig config,
         {required String org,
         required String displayName,
         int? installationId,
@@ -3274,42 +3445,53 @@ Future<OrganizationExternalPropertyInstallation>
             'display_name': displayName,
             'installation_id': SdkUtils.optional(installationId)
           },
-          operationId: 'orgsExternalPropertiesForReposRegisterOrganizationAppInstallation',
-          fromJsonRaw: (value) => OrganizationExternalPropertyInstallation.fromJson(value as Map<String, dynamic>),
+          operationId:
+              'orgsExternalPropertiesForReposRegisterOrganizationAppInstallation',
+          fromJsonRaw: (value) =>
+              OrganizationExternalPropertyInstallation.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets all external custom properties defined for the authenticated GitHub App installation on an organization. To use
 /// this endpoint, the authenticated GitHub App must have the `organization_external_properties_for_repos:read`
 /// permission.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<List<ExternalProperty>> orgsExternalPropertiesForReposGetOrganizationDefinitions(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ExternalProperty>>('GET',
+Future<List<ExternalProperty>>
+    orgsExternalPropertiesForReposGetOrganizationDefinitions(
+        ClientConfig config,
+        {required String org,
+        RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<ExternalProperty>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/properties/installations'
-'/schema',
+              '/schema',
           config: config,
-          operationId: 'orgsExternalPropertiesForReposGetOrganizationDefinitions',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ExternalProperty.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          operationId:
+              'orgsExternalPropertiesForReposGetOrganizationDefinitions',
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  ExternalProperty.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Create new or update existing external custom property values for repositories in a batch that belong to an
 /// organization. Each target repository will have its external custom property values updated to match the values
@@ -3322,30 +3504,34 @@ Future<List<ExternalProperty>> orgsExternalPropertiesForReposGetOrganizationDefi
 ///   property values will be applied to.
 /// [properties] List of external custom property names and associated values to
 ///   apply to the repositories.
-Future<void>
-    orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues(ClientConfig config,
-        {required String org,
-        required List<String> repositoryNames,
-        required List<CustomPropertyValue> properties,
-        RequestOptions? requestOptions}) async {
+Future<void> orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues(
+    ClientConfig config,
+    {required String org,
+    required List<String> repositoryNames,
+    required List<CustomPropertyValue> properties,
+    RequestOptions? requestOptions}) async {
   validateItems('repository_names', repositoryNames, min: 1, max: 30);
 
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/properties/installations'
-'/values',
+              '/values',
           config: config,
           body: {'repository_names': repositoryNames, 'properties': properties},
           decoder: SdkResponseDecoder.empty,
-          operationId: 'orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues',
+          operationId:
+              'orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Create new or update existing external custom property values for a single named property across repositories that
 /// belong to an organization. Up to 100 repository values can be updated in a single request. Repositories not included
@@ -3359,29 +3545,34 @@ Future<void>
 /// [repositoryValues] The names of repositories and the values that the named
 ///   external custom property will be set to.
 Future<void>
-    orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(ClientConfig config,
+    orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
+        ClientConfig config,
         {required String org,
         required String propertyName,
         required List<RepositoryExternalPropertyPayload> repositoryValues,
         RequestOptions? requestOptions}) async {
   validateItems('repository_values', repositoryValues, min: 1, max: 100);
 
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/properties/installations'
-'/values/${SdkUtils.pathSegment('property_name', propertyName)}',
+              '/values/${SdkUtils.pathSegment('property_name', propertyName)}',
           config: config,
           body: {'repository_values': repositoryValues},
           decoder: SdkResponseDecoder.empty,
-          operationId: 'orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty',
+          operationId:
+              'orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Removes all external custom property values for a specified property name across all repositories that belong to an
 /// organization. To use this endpoint, the authenticated GitHub App must have the
@@ -3389,47 +3580,49 @@ Future<void>
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [propertyName] The name of the external custom property
-Future<void>
-    orgsExternalPropertiesForReposDeleteOrganizationValues(ClientConfig config,
-        {required String org,
-        required String propertyName,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+Future<void> orgsExternalPropertiesForReposDeleteOrganizationValues(
+    ClientConfig config,
+    {required String org,
+    required String propertyName,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/properties/installations'
-'/values/${SdkUtils.pathSegment('property_name', propertyName)}',
+              '/values/${SdkUtils.pathSegment('property_name', propertyName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsExternalPropertiesForReposDeleteOrganizationValues',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Gets all custom properties defined for an organization. Organization members can read these properties.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<List<CustomProperty>> orgsCustomPropertiesForReposGetOrganizationDefinitions(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
+Future<List<CustomProperty>>
+    orgsCustomPropertiesForReposGetOrganizationDefinitions(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CustomProperty>>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/properties/schema',
           config: config,
           operationId: 'orgsCustomPropertiesForReposGetOrganizationDefinitions',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CustomProperty.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  CustomProperty.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates new or updates existing custom properties defined for an organization in a batch. If the property already
 /// exists, the existing property will be replaced with the new values. Missing optional values will fall back to
@@ -3442,7 +3635,8 @@ Future<List<CustomProperty>> orgsCustomPropertiesForReposGetOrganizationDefiniti
 /// [org] The organization name. The name is not case sensitive.
 /// [properties] The array of custom properties to create or update.
 Future<List<CustomProperty>>
-    orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions(ClientConfig config,
+    orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions(
+        ClientConfig config,
         {required String org,
         required List<CustomProperty> properties,
         RequestOptions? requestOptions}) async {
@@ -3452,42 +3646,46 @@ Future<List<CustomProperty>>
           '/orgs/${SdkUtils.pathSegment('org', org)}/properties/schema',
           config: config,
           body: {'properties': properties},
-          operationId: 'orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CustomProperty.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          operationId:
+              'orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions',
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  CustomProperty.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets a custom property that is defined for an organization. Organization members can read these properties.
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [customPropertyName] The custom property name
-Future<CustomProperty>
-    orgsCustomPropertiesForReposGetOrganizationDefinition(ClientConfig config,
-        {required String org,
-        required String customPropertyName,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CustomProperty>('GET',
+Future<CustomProperty> orgsCustomPropertiesForReposGetOrganizationDefinition(
+    ClientConfig config,
+    {required String org,
+    required String customPropertyName,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CustomProperty>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/properties/schema'
-'/${SdkUtils.pathSegment('custom_property_name', customPropertyName)}',
+              '/${SdkUtils.pathSegment('custom_property_name', customPropertyName)}',
           config: config,
           operationId: 'orgsCustomPropertiesForReposGetOrganizationDefinition',
-          fromJsonRaw: (value) => CustomProperty.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CustomProperty.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates a new or updates an existing custom property that is defined for an organization. To use this endpoint, the
 /// authenticated user must be one of: - An administrator for the organization. - A user, or a user on a team, with the
@@ -3504,7 +3702,8 @@ Future<CustomProperty>
 /// [valuesEditableBy] Who can edit the values of the property
 /// [requireExplicitValues] Whether setting properties values is mandatory
 Future<CustomProperty>
-    orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition(ClientConfig config,
+    orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition(
+        ClientConfig config,
         {required String org,
         required String customPropertyName,
         required CustomPropertySetPayloadValueType valueType,
@@ -3515,9 +3714,10 @@ Future<CustomProperty>
         CustomPropertySetPayloadValuesEditableBy? valuesEditableBy,
         bool? requireExplicitValues,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CustomProperty>('PUT',
+  return (await sdkRequest<CustomProperty>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/properties/schema'
-'/${SdkUtils.pathSegment('custom_property_name', customPropertyName)}',
+              '/${SdkUtils.pathSegment('custom_property_name', customPropertyName)}',
           config: config,
           body: {
             'value_type': valueType,
@@ -3528,16 +3728,19 @@ Future<CustomProperty>
             'values_editable_by': SdkUtils.optional(valuesEditableBy),
             'require_explicit_values': SdkUtils.optional(requireExplicitValues)
           },
-          operationId: 'orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition',
-          fromJsonRaw: (value) => CustomProperty.fromJson(value as Map<String, dynamic>),
+          operationId:
+              'orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition',
+          fromJsonRaw: (value) =>
+              CustomProperty.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Removes a custom property that is defined for an organization. To use this endpoint, the authenticated user must be
 /// one of: - An administrator for the organization. - A user, or a user on a team, with the fine-grained permission of
@@ -3545,25 +3748,26 @@ Future<CustomProperty>
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [customPropertyName] The custom property name
-Future<void>
-    orgsCustomPropertiesForReposDeleteOrganizationDefinition(ClientConfig config,
-        {required String org,
-        required String customPropertyName,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+Future<void> orgsCustomPropertiesForReposDeleteOrganizationDefinition(
+    ClientConfig config,
+    {required String org,
+    required String customPropertyName,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/properties/schema'
-'/${SdkUtils.pathSegment('custom_property_name', customPropertyName)}',
+              '/${SdkUtils.pathSegment('custom_property_name', customPropertyName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          operationId: 'orgsCustomPropertiesForReposDeleteOrganizationDefinition',
+          operationId:
+              'orgsCustomPropertiesForReposDeleteOrganizationDefinition',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists organization repositories with all of their custom property values. Organization members can read these
 /// properties.
@@ -3602,17 +3806,19 @@ Future<List<OrgRepoCustomPropertyValues>>
             'repository_query': repositoryQuery
           },
           operationId: 'orgsCustomPropertiesForReposGetOrganizationValues',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrgRepoCustomPropertyValues.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => OrgRepoCustomPropertyValues.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Create new or update existing custom property values for repositories in a batch that belong to an organization.
 /// Each target repository will have its custom property values updated to match the values provided in the request. A
@@ -3626,12 +3832,12 @@ Future<List<OrgRepoCustomPropertyValues>>
 ///   will be applied to.
 /// [properties] List of custom property names and associated values to apply to
 ///   the repositories.
-Future<void>
-    orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues(ClientConfig config,
-        {required String org,
-        required List<String> repositoryNames,
-        required List<CustomPropertyValue> properties,
-        RequestOptions? requestOptions}) async {
+Future<void> orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues(
+    ClientConfig config,
+    {required String org,
+    required List<String> repositoryNames,
+    required List<CustomPropertyValue> properties,
+    RequestOptions? requestOptions}) async {
   validateItems('repository_names', repositoryNames, min: 1, max: 30);
 
   return (await sdkRequest<void>('PATCH',
@@ -3639,16 +3845,19 @@ Future<void>
           config: config,
           body: {'repository_names': repositoryNames, 'properties': properties},
           decoder: SdkResponseDecoder.empty,
-          operationId: 'orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues',
+          operationId:
+              'orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Members of an organization can choose to have their membership publicized or not.
 ///
@@ -3671,13 +3880,12 @@ Future<List<SimpleUser>> orgsListPublicMembers(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsListPublicMembers',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Check if the provided user is a public member of the organization.
 ///
@@ -3687,16 +3895,16 @@ Future<void> orgsCheckPublicMembershipForUser(ClientConfig config,
     {required String org,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/public_members'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsCheckPublicMembershipForUser',
           options: requestOptions))
       .data;
 }
-
 
 /// The user can publicize their own membership. (A user cannot publicize the membership for another user.) Note that
 /// you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see "[HTTP
@@ -3708,17 +3916,19 @@ Future<void> orgsSetPublicMembershipForAuthenticatedUser(ClientConfig config,
     {required String org,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/public_members'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsSetPublicMembershipForAuthenticatedUser',
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Removes the public membership for the authenticated user from the specified organization, unless public visibility
 /// is enforced by default.
@@ -3729,16 +3939,16 @@ Future<void> orgsRemovePublicMembershipForAuthenticatedUser(ClientConfig config,
     {required String org,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/public_members'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsRemovePublicMembershipForAuthenticatedUser',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset, and
 /// use `page` and `per_page` to paginate the results.
@@ -3761,23 +3971,26 @@ Future<List<RulesetVersion>> orgsGetOrgRulesetHistory(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<RulesetVersion>>('GET',
+  return (await sdkRequest<List<RulesetVersion>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/rulesets'
-'/${SdkUtils.pathSegment('ruleset_id', rulesetId)}/history',
+              '/${SdkUtils.pathSegment('ruleset_id', rulesetId)}/history',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsGetOrgRulesetHistory',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => RulesetVersion.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  RulesetVersion.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a specific historical version of an organization ruleset. Use `org`, `ruleset_id`, and `version_id` to
 /// identify the organization, ruleset, and version to retrieve.
@@ -3792,21 +4005,22 @@ Future<RulesetVersionWithState> orgsGetOrgRulesetVersion(ClientConfig config,
     required int rulesetId,
     required int versionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RulesetVersionWithState>('GET',
+  return (await sdkRequest<RulesetVersionWithState>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/rulesets'
-'/${SdkUtils.pathSegment('ruleset_id', rulesetId)}/history'
-'/${SdkUtils.pathSegment('version_id', versionId)}',
+              '/${SdkUtils.pathSegment('ruleset_id', rulesetId)}/history'
+              '/${SdkUtils.pathSegment('version_id', versionId)}',
           config: config,
           operationId: 'orgsGetOrgRulesetVersion',
-          fromJsonRaw: (value) => RulesetVersionWithState.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RulesetVersionWithState.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
 /// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
@@ -3820,13 +4034,12 @@ Future<List<TeamSimple>> orgsListSecurityManagerTeams(ClientConfig config,
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/security-managers',
           config: config,
           operationId: 'orgsListSecurityManagerTeams',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => TeamSimple.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => TeamSimple.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
 /// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
@@ -3839,16 +4052,16 @@ Future<void> orgsAddSecurityManagerTeam(ClientConfig config,
     {required String org,
     required String teamSlug,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/security-managers/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsAddSecurityManagerTeam',
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
 /// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
@@ -3861,9 +4074,10 @@ Future<void> orgsRemoveSecurityManagerTeam(ClientConfig config,
     {required String org,
     required String teamSlug,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/security-managers/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'orgsRemoveSecurityManagerTeam',
@@ -3871,23 +4085,26 @@ Future<void> orgsRemoveSecurityManagerTeam(ClientConfig config,
       .data;
 }
 
-
 /// Gets the immutable releases policy for repositories in an organization. OAuth tokens and personal access tokens
 /// (classic) need the `admin:org` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ImmutableReleasesOrganizationSettings> orgsGetImmutableReleasesSettings(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ImmutableReleasesOrganizationSettings>('GET',
+Future<ImmutableReleasesOrganizationSettings> orgsGetImmutableReleasesSettings(
+    ClientConfig config,
+    {required String org,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ImmutableReleasesOrganizationSettings>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/immutable-releases',
+              '/immutable-releases',
           config: config,
           operationId: 'orgsGetImmutableReleasesSettings',
-          fromJsonRaw: (value) => ImmutableReleasesOrganizationSettings.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ImmutableReleasesOrganizationSettings.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Sets the immutable releases policy for repositories in an organization. OAuth tokens and personal access tokens
 /// (classic) need the `admin:org` scope to use this endpoint.
@@ -3907,12 +4124,14 @@ Future<ImmutableReleasesOrganizationSettings> orgsGetImmutableReleasesSettings(C
 ///   sitory-for-immutable-releases-in-an-organization) endpoints.
 Future<void> orgsSetImmutableReleasesSettings(ClientConfig config,
     {required String org,
-    required OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories enforcedRepositories,
+    required OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories
+        enforcedRepositories,
     List<int>? selectedRepositoryIds,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/immutable-releases',
+              '/immutable-releases',
           config: config,
           body: {
             'enforced_repositories': enforcedRepositories,
@@ -3923,7 +4142,6 @@ Future<void> orgsSetImmutableReleasesSettings(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// List all of the repositories that have been selected for immutable releases enforcement in an organization. OAuth
 /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -3943,17 +4161,20 @@ Future<OrgsGetImmutableReleasesSettingsRepositoriesResponse>
         int? page,
         int? perPage,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrgsGetImmutableReleasesSettingsRepositoriesResponse>('GET',
+  return (await sdkRequest<
+              OrgsGetImmutableReleasesSettingsRepositoriesResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/immutable-releases/repositories',
+              '/immutable-releases/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'orgsGetImmutableReleasesSettingsRepositories',
-          fromJsonRaw: (value) => OrgsGetImmutableReleasesSettingsRepositoriesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgsGetImmutableReleasesSettingsRepositoriesResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Replaces all repositories that have been selected for immutable releases enforcement in an organization. To use this
 /// endpoint, the organization immutable releases policy for `enforced_repositories` must be configured to `selected`.
@@ -3974,9 +4195,10 @@ Future<void> orgsSetImmutableReleasesSettingsRepositories(ClientConfig config,
     {required String org,
     required List<int> selectedRepositoryIds,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/immutable-releases/repositories',
+              '/immutable-releases/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -3985,29 +4207,29 @@ Future<void> orgsSetImmutableReleasesSettingsRepositories(ClientConfig config,
       .data;
 }
 
-
 /// Adds a repository to the list of selected repositories that are enforced for immutable releases in an organization.
 /// To use this endpoint, the organization immutable releases policy for `enforced_repositories` must be configured to
 /// `selected`. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [repositoryId] The unique identifier of the repository.
-Future<void>
-    orgsEnableSelectedRepositoryImmutableReleasesOrganization(ClientConfig config,
-        {required String org,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> orgsEnableSelectedRepositoryImmutableReleasesOrganization(
+    ClientConfig config,
+    {required String org,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/immutable-releases/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/immutable-releases/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          operationId: 'orgsEnableSelectedRepositoryImmutableReleasesOrganization',
+          operationId:
+              'orgsEnableSelectedRepositoryImmutableReleasesOrganization',
           options: requestOptions))
       .data;
 }
-
 
 /// Removes a repository from the list of selected repositories that are enforced for immutable releases in an
 /// organization. To use this endpoint, the organization immutable releases policy for `enforced_repositories` must be
@@ -4016,22 +4238,23 @@ Future<void>
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [repositoryId] The unique identifier of the repository.
-Future<void>
-    orgsDisableSelectedRepositoryImmutableReleasesOrganization(ClientConfig config,
-        {required String org,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+Future<void> orgsDisableSelectedRepositoryImmutableReleasesOrganization(
+    ClientConfig config,
+    {required String org,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/immutable-releases/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/immutable-releases/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          operationId: 'orgsDisableSelectedRepositoryImmutableReleasesOrganization',
+          operationId:
+              'orgsDisableSelectedRepositoryImmutableReleasesOrganization',
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; **Closing down notice:** The ability to enable or disable a security feature for all eligible
 /// repositories in an organization is closing down. Please use [code security
@@ -4058,17 +4281,21 @@ Future<void>
 ///   the preferred query suite of the organization will be applied.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-Future<void>
-    orgsEnableOrDisableSecurityProductOnAllOrgRepos(ClientConfig config,
-        {required String org,
-        required OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct securityProduct,
-        required OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement enablement,
-        OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite? querySuite,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+Future<void> orgsEnableOrDisableSecurityProductOnAllOrgRepos(
+    ClientConfig config,
+    {required String org,
+    required OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct
+        securityProduct,
+    required OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement
+        enablement,
+    OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite?
+        querySuite,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}'
-'/${SdkUtils.pathSegment('security_product', securityProduct)}'
-'/${SdkUtils.pathSegment('enablement', enablement)}',
+              '/${SdkUtils.pathSegment('security_product', securityProduct)}'
+              '/${SdkUtils.pathSegment('enablement', enablement)}',
           config: config,
           body: {'query_suite': SdkUtils.optional(querySuite)},
           decoder: SdkResponseDecoder.empty,
@@ -4076,7 +4303,6 @@ Future<void>
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all of the authenticated user's organization memberships.
 ///
@@ -4090,28 +4316,31 @@ Future<void>
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<OrgMembership>>
-    orgsListMembershipsForAuthenticatedUser(ClientConfig config,
-        {OrgsListMembershipsForAuthenticatedUserState? state,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<OrgMembership>> orgsListMembershipsForAuthenticatedUser(
+    ClientConfig config,
+    {OrgsListMembershipsForAuthenticatedUserState? state,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<OrgMembership>>('GET', '/user/memberships/orgs',
           config: config,
           query: {'state': state, 'per_page': perPage, 'page': page},
           operationId: 'orgsListMembershipsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrgMembership.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  OrgMembership.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// If the authenticated user is an active or pending member of the organization, this endpoint will return the user's
 /// membership. If the authenticated user is not affiliated with the organization, a `404` is returned. This endpoint
@@ -4124,15 +4353,15 @@ Future<OrgMembership> orgsGetMembershipForAuthenticatedUser(ClientConfig config,
           'GET', '/user/memberships/orgs/${SdkUtils.pathSegment('org', org)}',
           config: config,
           operationId: 'orgsGetMembershipForAuthenticatedUser',
-          fromJsonRaw: (value) => OrgMembership.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgMembership.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Converts the authenticated user to an active member of the organization, if that user has a pending invitation from
 /// the organization.
@@ -4140,26 +4369,29 @@ Future<OrgMembership> orgsGetMembershipForAuthenticatedUser(ClientConfig config,
 /// [org] The organization name. The name is not case sensitive.
 /// [state] The state that the membership should be in. Only `"active"` will be
 ///   accepted.
-Future<OrgMembership>
-    orgsUpdateMembershipForAuthenticatedUser(ClientConfig config,
-        {required String org,
-        required OrgsUpdateMembershipForAuthenticatedUserRequestBodyState state,
-        RequestOptions? requestOptions}) async {
+Future<OrgMembership> orgsUpdateMembershipForAuthenticatedUser(
+    ClientConfig config,
+    {required String org,
+    required OrgsUpdateMembershipForAuthenticatedUserRequestBodyState state,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<OrgMembership>(
           'PATCH', '/user/memberships/orgs/${SdkUtils.pathSegment('org', org)}',
           config: config,
           body: {'state': state},
           operationId: 'orgsUpdateMembershipForAuthenticatedUser',
-          fromJsonRaw: (value) => OrgMembership.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgMembership.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List organizations for the authenticated user. For OAuth app tokens and personal access tokens (classic), this
 /// endpoint only lists organizations that your authorization allows you to operate on in some way (e.g., you can list
@@ -4176,23 +4408,28 @@ Future<OrgMembership>
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<OrganizationSimple>> orgsListForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<OrganizationSimple>> orgsListForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<OrganizationSimple>>('GET', '/user/orgs',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsListForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrganizationSimple.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  OrganizationSimple.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List [public organization
 /// memberships](https://docs.github.com/articles/publicizing-or-concealing-organization-membership) for the specified
@@ -4220,9 +4457,10 @@ Future<List<OrganizationSimple>> orgsListForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'orgsListForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrganizationSimple.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  OrganizationSimple.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }

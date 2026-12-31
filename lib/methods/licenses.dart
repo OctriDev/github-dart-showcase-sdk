@@ -29,13 +29,13 @@ Future<List<LicenseSimple>> licensesGetAllCommonlyUsed(ClientConfig config,
           config: config,
           query: {'featured': featured, 'per_page': perPage, 'page': page},
           operationId: 'licensesGetAllCommonlyUsed',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => LicenseSimple.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  LicenseSimple.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Retrieves information about a specific license. Use `license` to identify the license whose details you need,
 /// including its permissions, conditions, limitations, and license text.
@@ -48,15 +48,15 @@ Future<License> licensesGet(ClientConfig config,
           'GET', '/licenses/${SdkUtils.pathSegment('license', license)}',
           config: config,
           operationId: 'licensesGet',
-          fromJsonRaw: (value) => License.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              License.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// This method returns the contents of the repository's license file, if one is detected. This endpoint supports the
 /// following custom media types. For more information, see "[Media
@@ -77,14 +77,18 @@ Future<LicenseContent> licensesGetForRepo(ClientConfig config,
     required String repo,
     String? ref,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<LicenseContent>('GET',
+  return (await sdkRequest<LicenseContent>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/license',
+              '/${SdkUtils.pathSegment('repo', repo)}/license',
           config: config,
           query: {'ref': ref},
           operationId: 'licensesGetForRepo',
-          fromJsonRaw: (value) => LicenseContent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              LicenseContent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

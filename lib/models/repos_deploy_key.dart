@@ -8,22 +8,31 @@ part of 'repos.dart';
 class DeployKey implements SdkJsonModel {
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `key` wire field.
   final String key;
+
   /// Required `string` value serialized in the `url` wire field.
   final String url;
+
   /// Required `string` value serialized in the `title` wire field.
   final String title;
+
   /// Required `boolean` value serialized in the `verified` wire field.
   final bool verified;
+
   /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `boolean` value serialized in the `read_only` wire field.
   final bool readOnly;
+
   /// Optional `string` value serialized in the `added_by` wire field.
   final String? addedBy;
+
   /// Optional `date-time`-formatted value serialized in the `last_used` wire field.
   final String? lastUsed;
+
   /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
@@ -64,43 +73,59 @@ class DeployKey implements SdkJsonModel {
     Object? addedBy = sdkOmittedValue,
     Object? lastUsed = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => DeployKey(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    readOnly: identical(readOnly, sdkOmittedValue) ? this.readOnly : readOnly as bool,
-    addedBy: identical(addedBy, sdkOmittedValue) ? this.addedBy : addedBy as String?,
-    lastUsed: identical(lastUsed, sdkOmittedValue) ? this.lastUsed : lastUsed as String?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  }) =>
+      DeployKey(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        readOnly: identical(readOnly, sdkOmittedValue)
+            ? this.readOnly
+            : readOnly as bool,
+        addedBy: identical(addedBy, sdkOmittedValue)
+            ? this.addedBy
+            : addedBy as String?,
+        lastUsed: identical(lastUsed, sdkOmittedValue)
+            ? this.lastUsed
+            : lastUsed as String?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory DeployKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeployKey(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    readOnly: sdkRequired<bool>(json['read_only'] as bool?, 'read_only'),
-    addedBy: json['added_by'] as String?,
-    lastUsed: json['last_used'] as String?,
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory DeployKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DeployKey(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        key: sdkRequired<String>(json['key'] as String?, 'key'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        title: sdkRequired<String>(json['title'] as String?, 'title'),
+        verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        readOnly: sdkRequired<bool>(json['read_only'] as bool?, 'read_only'),
+        addedBy: json['added_by'] as String?,
+        lastUsed: json['last_used'] as String?,
+        enabled: json['enabled'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'key': key,
-    'url': url,
-    'title': title,
-    'verified': verified,
-    'created_at': createdAt,
-    'read_only': readOnly,
-    if (addedBy case final value?) 'added_by': value,
-    if (lastUsed case final value?) 'last_used': value,
-    if (enabled case final value?) 'enabled': value,
-  };
+        'id': id,
+        'key': key,
+        'url': url,
+        'title': title,
+        'verified': verified,
+        'created_at': createdAt,
+        'read_only': readOnly,
+        if (addedBy case final value?) 'added_by': value,
+        if (lastUsed case final value?) 'last_used': value,
+        if (enabled case final value?) 'enabled': value,
+      };
 }

@@ -8,46 +8,67 @@ part of 'webhooks.dart';
 class WebhooksSponsorshipSponsorable implements SdkJsonModel {
   /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
+
   /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
+
   /// Optional `string` value serialized in the `email` wire field.
   final String? email;
+
   /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
+
   /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
+
   /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
+
   /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
+
   /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
+
   /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `login` wire field.
   final String login;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
+
   /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
+
   /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
+
   /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
+
   /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
+
   /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
+
   /// Optional enumerated value serialized in the `type` wire field.
   final WebhooksSponsorshipSponsorableType? type;
+
   /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
+
   /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
@@ -124,91 +145,132 @@ class WebhooksSponsorshipSponsorable implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhooksSponsorshipSponsorable(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhooksSponsorshipSponsorableType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      WebhooksSponsorshipSponsorable(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhooksSponsorshipSponsorableType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
   factory WebhooksSponsorshipSponsorable.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksSponsorshipSponsorable(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null ? WebhooksSponsorshipSponsorableType.fromJson(json['type'] as String) : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          WebhooksSponsorshipSponsorable(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhooksSponsorshipSponsorableType.fromJson(
+                    json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 /// The `tier_changed` and `pending_tier_change` will include the original tier before the change or pending change. For
@@ -216,20 +278,28 @@ class WebhooksSponsorshipSponsorable implements SdkJsonModel {
 class WebhooksSponsorshipTier implements SdkJsonModel {
   /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `string` value serialized in the `description` wire field.
   final String description;
+
   /// Optional `boolean` value serialized in the `is_custom_ammount` wire field.
   final bool? isCustomAmmount;
+
   /// Optional `boolean` value serialized in the `is_custom_amount` wire field.
   final bool? isCustomAmount;
+
   /// Required `boolean` value serialized in the `is_one_time` wire field.
   final bool isOneTime;
+
   /// Required `integer` value serialized in the `monthly_price_in_cents` wire field.
   final int monthlyPriceInCents;
+
   /// Required `integer` value serialized in the `monthly_price_in_dollars` wire field.
   final int monthlyPriceInDollars;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
 
@@ -267,67 +337,97 @@ class WebhooksSponsorshipTier implements SdkJsonModel {
     Object? monthlyPriceInDollars = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
-  }) => WebhooksSponsorshipTier(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    isCustomAmmount: identical(isCustomAmmount, sdkOmittedValue) ? this.isCustomAmmount : isCustomAmmount as bool?,
-    isCustomAmount: identical(isCustomAmount, sdkOmittedValue) ? this.isCustomAmount : isCustomAmount as bool?,
-    isOneTime: identical(isOneTime, sdkOmittedValue) ? this.isOneTime : isOneTime as bool,
-    monthlyPriceInCents: identical(
-      monthlyPriceInCents,
-      sdkOmittedValue,
-    ) ? this.monthlyPriceInCents : monthlyPriceInCents as int,
-    monthlyPriceInDollars: identical(
-      monthlyPriceInDollars,
-      sdkOmittedValue,
-    ) ? this.monthlyPriceInDollars : monthlyPriceInDollars as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-  );
+  }) =>
+      WebhooksSponsorshipTier(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        isCustomAmmount: identical(isCustomAmmount, sdkOmittedValue)
+            ? this.isCustomAmmount
+            : isCustomAmmount as bool?,
+        isCustomAmount: identical(isCustomAmount, sdkOmittedValue)
+            ? this.isCustomAmount
+            : isCustomAmount as bool?,
+        isOneTime: identical(isOneTime, sdkOmittedValue)
+            ? this.isOneTime
+            : isOneTime as bool,
+        monthlyPriceInCents: identical(
+          monthlyPriceInCents,
+          sdkOmittedValue,
+        )
+            ? this.monthlyPriceInCents
+            : monthlyPriceInCents as int,
+        monthlyPriceInDollars: identical(
+          monthlyPriceInDollars,
+          sdkOmittedValue,
+        )
+            ? this.monthlyPriceInDollars
+            : monthlyPriceInDollars as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+      );
 
-  factory WebhooksSponsorshipTier.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksSponsorshipTier(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    isCustomAmmount: json['is_custom_ammount'] as bool?,
-    isCustomAmount: json['is_custom_amount'] as bool?,
-    isOneTime: sdkRequired<bool>(json['is_one_time'] as bool?, 'is_one_time'),
-    monthlyPriceInCents: sdkRequired<int>((json['monthly_price_in_cents'] as num?)?.toInt(), 'monthly_price_in_cents'),
-    monthlyPriceInDollars: sdkRequired<int>(
-      (json['monthly_price_in_dollars'] as num?)?.toInt(),
-      'monthly_price_in_dollars',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-  ), json);
+  factory WebhooksSponsorshipTier.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksSponsorshipTier(
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            isCustomAmmount: json['is_custom_ammount'] as bool?,
+            isCustomAmount: json['is_custom_amount'] as bool?,
+            isOneTime:
+                sdkRequired<bool>(json['is_one_time'] as bool?, 'is_one_time'),
+            monthlyPriceInCents: sdkRequired<int>(
+                (json['monthly_price_in_cents'] as num?)?.toInt(),
+                'monthly_price_in_cents'),
+            monthlyPriceInDollars: sdkRequired<int>(
+              (json['monthly_price_in_dollars'] as num?)?.toInt(),
+              'monthly_price_in_dollars',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'description': description,
-    if (isCustomAmmount case final value?) 'is_custom_ammount': value,
-    if (isCustomAmount case final value?) 'is_custom_amount': value,
-    'is_one_time': isOneTime,
-    'monthly_price_in_cents': monthlyPriceInCents,
-    'monthly_price_in_dollars': monthlyPriceInDollars,
-    'name': name,
-    'node_id': nodeId,
-  };
+        'created_at': createdAt,
+        'description': description,
+        if (isCustomAmmount case final value?) 'is_custom_ammount': value,
+        if (isCustomAmount case final value?) 'is_custom_amount': value,
+        'is_one_time': isOneTime,
+        'monthly_price_in_cents': monthlyPriceInCents,
+        'monthly_price_in_dollars': monthlyPriceInDollars,
+        'name': name,
+        'node_id': nodeId,
+      };
 }
 
 /// Typed representation of the `WebhooksSponsorship` API schema.
 class WebhooksSponsorship implements SdkJsonModel {
   /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Optional object value serialized in the `maintainer` wire field.
   final WebhooksSponsorshipMaintainer? maintainer;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `string` value serialized in the `privacy_level` wire field.
   final String privacyLevel;
+
   /// Required object value serialized in the `sponsor` wire field.
   final WebhooksSponsorshipSponsor? sponsor;
+
   /// Required object value serialized in the `sponsorable` wire field.
   final WebhooksSponsorshipSponsorable? sponsorable;
+
   /// The `tier_changed` and `pending_tier_change` will include the original tier before the change or pending change.
   /// For more information, see the pending tier change payload.
   final WebhooksSponsorshipTier tier;
@@ -360,46 +460,71 @@ class WebhooksSponsorship implements SdkJsonModel {
     Object? sponsor = sdkOmittedValue,
     Object? sponsorable = sdkOmittedValue,
     Object? tier = sdkOmittedValue,
-  }) => WebhooksSponsorship(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    maintainer: identical(maintainer, sdkOmittedValue) ? this.maintainer : maintainer as WebhooksSponsorshipMaintainer?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    privacyLevel: identical(privacyLevel, sdkOmittedValue) ? this.privacyLevel : privacyLevel as String,
-    sponsor: identical(sponsor, sdkOmittedValue) ? this.sponsor : sponsor as WebhooksSponsorshipSponsor?,
-    sponsorable: identical(
-      sponsorable,
-      sdkOmittedValue,
-    ) ? this.sponsorable : sponsorable as WebhooksSponsorshipSponsorable?,
-    tier: identical(tier, sdkOmittedValue) ? this.tier : tier as WebhooksSponsorshipTier,
-  );
+  }) =>
+      WebhooksSponsorship(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        maintainer: identical(maintainer, sdkOmittedValue)
+            ? this.maintainer
+            : maintainer as WebhooksSponsorshipMaintainer?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        privacyLevel: identical(privacyLevel, sdkOmittedValue)
+            ? this.privacyLevel
+            : privacyLevel as String,
+        sponsor: identical(sponsor, sdkOmittedValue)
+            ? this.sponsor
+            : sponsor as WebhooksSponsorshipSponsor?,
+        sponsorable: identical(
+          sponsorable,
+          sdkOmittedValue,
+        )
+            ? this.sponsorable
+            : sponsorable as WebhooksSponsorshipSponsorable?,
+        tier: identical(tier, sdkOmittedValue)
+            ? this.tier
+            : tier as WebhooksSponsorshipTier,
+      );
 
-  factory WebhooksSponsorship.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksSponsorship(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    maintainer: json['maintainer'] != null ? WebhooksSponsorshipMaintainer.fromJson(
-      json['maintainer'] as Map<String, dynamic>
-    ) : null,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    privacyLevel: sdkRequired<String>(json['privacy_level'] as String?, 'privacy_level'),
-    sponsor: json['sponsor'] != null
-      ? WebhooksSponsorshipSponsor.fromJson(json['sponsor'] as Map<String, dynamic>)
-      : null,
-    sponsorable: json['sponsorable'] != null ? WebhooksSponsorshipSponsorable.fromJson(
-      json['sponsorable'] as Map<String, dynamic>
-    ) : null,
-    tier: sdkRequired<WebhooksSponsorshipTier>(
-      json['tier'] != null ? WebhooksSponsorshipTier.fromJson(json['tier'] as Map<String, dynamic>) : null,
-      'tier',
-    ),
-  ), json);
+  factory WebhooksSponsorship.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksSponsorship(
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            maintainer: json['maintainer'] != null
+                ? WebhooksSponsorshipMaintainer.fromJson(
+                    json['maintainer'] as Map<String, dynamic>)
+                : null,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            privacyLevel: sdkRequired<String>(
+                json['privacy_level'] as String?, 'privacy_level'),
+            sponsor: json['sponsor'] != null
+                ? WebhooksSponsorshipSponsor.fromJson(
+                    json['sponsor'] as Map<String, dynamic>)
+                : null,
+            sponsorable: json['sponsorable'] != null
+                ? WebhooksSponsorshipSponsorable.fromJson(
+                    json['sponsorable'] as Map<String, dynamic>)
+                : null,
+            tier: sdkRequired<WebhooksSponsorshipTier>(
+              json['tier'] != null
+                  ? WebhooksSponsorshipTier.fromJson(
+                      json['tier'] as Map<String, dynamic>)
+                  : null,
+              'tier',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    if (maintainer case final value?) 'maintainer': value.toJson(),
-    'node_id': nodeId,
-    'privacy_level': privacyLevel,
-    'sponsor': sponsor?.toJson(),
-    'sponsorable': sponsorable?.toJson(),
-    'tier': tier.toJson(),
-  };
+        'created_at': createdAt,
+        if (maintainer case final value?) 'maintainer': value.toJson(),
+        'node_id': nodeId,
+        'privacy_level': privacyLevel,
+        'sponsor': sponsor?.toJson(),
+        'sponsorable': sponsorable?.toJson(),
+        'tier': tier.toJson(),
+      };
 }

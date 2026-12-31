@@ -10,7 +10,9 @@ sealed class OrgsUpdateUnprocessableEntityError extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ValidationError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return OrgsUpdateUnprocessableEntityErrorValidation(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return OrgsUpdateUnprocessableEntityErrorValidation(value);
+        }
       } catch (_) {}
       try {
         final value = ValidationErrorSimple.fromJson(json);
@@ -20,25 +22,30 @@ sealed class OrgsUpdateUnprocessableEntityError extends SdkUnion {
       } catch (_) {}
     }
     try {
-      return OrgsUpdateUnprocessableEntityErrorValidation(ValidationError.fromJson(json as Map<String, dynamic>));
+      return OrgsUpdateUnprocessableEntityErrorValidation(
+          ValidationError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return OrgsUpdateUnprocessableEntityErrorValidationSimple(
-        ValidationErrorSimple.fromJson(json as Map<String, dynamic>)
-      );
+          ValidationErrorSimple.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for OrgsUpdateUnprocessableEntityError");
+    throw FormatException(
+        "No variant matched for OrgsUpdateUnprocessableEntityError");
   }
 }
 
-final class OrgsUpdateUnprocessableEntityErrorValidation extends OrgsUpdateUnprocessableEntityError {
+final class OrgsUpdateUnprocessableEntityErrorValidation
+    extends OrgsUpdateUnprocessableEntityError {
   final ValidationError value;
   const OrgsUpdateUnprocessableEntityErrorValidation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class OrgsUpdateUnprocessableEntityErrorValidationSimple extends OrgsUpdateUnprocessableEntityError {
+final class OrgsUpdateUnprocessableEntityErrorValidationSimple
+    extends OrgsUpdateUnprocessableEntityError {
   final ValidationErrorSimple value;
   const OrgsUpdateUnprocessableEntityErrorValidationSimple(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

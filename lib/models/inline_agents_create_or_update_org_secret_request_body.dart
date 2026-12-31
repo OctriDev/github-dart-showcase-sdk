@@ -9,11 +9,14 @@ class AgentsCreateOrUpdateOrgSecretRequestBody implements SdkJsonModel {
   /// using the public key retrieved from the [Get an organization public
   /// key](https://docs.github.com/rest/agents/secrets#get-an-organization-public-key) endpoint.
   final String encryptedValue;
+
   /// ID of the key you used to encrypt the secret.
   final String keyId;
+
   /// Which type of organization repositories have access to the organization secret. `selected` means only the
   /// repositories specified by `selected_repository_ids` can access the secret.
   final AgentsCreateOrUpdateOrgSecretRequestBodyVisibility visibility;
+
   /// An array of repository ids that can access the organization secret. You can only provide a list of repository ids
   /// when the `visibility` is set to `selected`. You can manage the list of selected repositories using the [List
   /// selected repositories for an organization
@@ -44,46 +47,63 @@ class AgentsCreateOrUpdateOrgSecretRequestBody implements SdkJsonModel {
     Object? keyId = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? selectedRepositoryIds = sdkOmittedValue,
-  }) => AgentsCreateOrUpdateOrgSecretRequestBody(
-    encryptedValue: identical(encryptedValue, sdkOmittedValue) ? this.encryptedValue : encryptedValue as String,
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as AgentsCreateOrUpdateOrgSecretRequestBodyVisibility,
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>?,
-  );
+  }) =>
+      AgentsCreateOrUpdateOrgSecretRequestBody(
+        encryptedValue: identical(encryptedValue, sdkOmittedValue)
+            ? this.encryptedValue
+            : encryptedValue as String,
+        keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as AgentsCreateOrUpdateOrgSecretRequestBodyVisibility,
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<int>?,
+      );
 
-  factory AgentsCreateOrUpdateOrgSecretRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsCreateOrUpdateOrgSecretRequestBody(
-    encryptedValue: sdkRequired<String>(json['encrypted_value'] as String?, 'encrypted_value'),
-    keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
-    visibility: sdkRequired<AgentsCreateOrUpdateOrgSecretRequestBodyVisibility>(
-      json['visibility'] != null
-        ? AgentsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(json['visibility'] as String)
-        : null,
-      'visibility',
-    ),
-    selectedRepositoryIds: (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory AgentsCreateOrUpdateOrgSecretRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentsCreateOrUpdateOrgSecretRequestBody(
+            encryptedValue: sdkRequired<String>(
+                json['encrypted_value'] as String?, 'encrypted_value'),
+            keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
+            visibility:
+                sdkRequired<AgentsCreateOrUpdateOrgSecretRequestBodyVisibility>(
+              json['visibility'] != null
+                  ? AgentsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(
+                      json['visibility'] as String)
+                  : null,
+              'visibility',
+            ),
+            selectedRepositoryIds: (json['selected_repository_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'encrypted_value': encryptedValue,
-    'key_id': keyId,
-    'visibility': visibility.toJson(),
-    if (selectedRepositoryIds case final value?) 'selected_repository_ids': value,
-  };
+        'encrypted_value': encryptedValue,
+        'key_id': keyId,
+        'visibility': visibility.toJson(),
+        if (selectedRepositoryIds case final value?)
+          'selected_repository_ids': value,
+      };
 }
 
 class AgentsListSelectedReposForOrgSecretResponse implements SdkJsonModel {
   final int totalCount;
   final List<MinimalRepository> repositories;
 
-  const AgentsListSelectedReposForOrgSecretResponse({required this.totalCount, required this.repositories});
+  const AgentsListSelectedReposForOrgSecretResponse(
+      {required this.totalCount, required this.repositories});
 
   AgentsListSelectedReposForOrgSecretResponse Function({
     int totalCount,
@@ -93,28 +113,40 @@ class AgentsListSelectedReposForOrgSecretResponse implements SdkJsonModel {
   AgentsListSelectedReposForOrgSecretResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? repositories = sdkOmittedValue,
-  }) => AgentsListSelectedReposForOrgSecretResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    repositories: identical(
-      repositories,
-      sdkOmittedValue,
-    ) ? this.repositories : repositories as List<MinimalRepository>,
-  );
+  }) =>
+      AgentsListSelectedReposForOrgSecretResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        repositories: identical(
+          repositories,
+          sdkOmittedValue,
+        )
+            ? this.repositories
+            : repositories as List<MinimalRepository>,
+      );
 
-  factory AgentsListSelectedReposForOrgSecretResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsListSelectedReposForOrgSecretResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    repositories: sdkRequired<List<MinimalRepository>>(
-      (json['repositories'] as List?)?.map((e) => MinimalRepository.fromJson(e as Map<String, dynamic>)).toList(),
-      'repositories',
-    ),
-  ), json);
+  factory AgentsListSelectedReposForOrgSecretResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentsListSelectedReposForOrgSecretResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            repositories: sdkRequired<List<MinimalRepository>>(
+              (json['repositories'] as List?)
+                  ?.map((e) =>
+                      MinimalRepository.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'repositories',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'repositories': repositories.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'repositories': repositories.map((item) => item.toJson()).toList(),
+      };
 }
 
 class AgentsSetSelectedReposForOrgSecretRequestBody implements SdkJsonModel {
@@ -127,38 +159,48 @@ class AgentsSetSelectedReposForOrgSecretRequestBody implements SdkJsonModel {
   /// endpoints.
   final List<int> selectedRepositoryIds;
 
-  const AgentsSetSelectedReposForOrgSecretRequestBody({required this.selectedRepositoryIds});
+  const AgentsSetSelectedReposForOrgSecretRequestBody(
+      {required this.selectedRepositoryIds});
 
-  AgentsSetSelectedReposForOrgSecretRequestBody Function({List<int> selectedRepositoryIds}) get copyWith => _copyWith;
+  AgentsSetSelectedReposForOrgSecretRequestBody Function(
+      {List<int> selectedRepositoryIds}) get copyWith => _copyWith;
 
-  AgentsSetSelectedReposForOrgSecretRequestBody _copyWith({
-    Object? selectedRepositoryIds = sdkOmittedValue
-  }) => AgentsSetSelectedReposForOrgSecretRequestBody(
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>,
-  );
+  AgentsSetSelectedReposForOrgSecretRequestBody _copyWith(
+          {Object? selectedRepositoryIds = sdkOmittedValue}) =>
+      AgentsSetSelectedReposForOrgSecretRequestBody(
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<int>,
+      );
 
-  factory AgentsSetSelectedReposForOrgSecretRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsSetSelectedReposForOrgSecretRequestBody(
-    selectedRepositoryIds: sdkRequired<List<int>>(
-      (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'selected_repository_ids',
-    ),
-  ), json);
+  factory AgentsSetSelectedReposForOrgSecretRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentsSetSelectedReposForOrgSecretRequestBody(
+            selectedRepositoryIds: sdkRequired<List<int>>(
+              (json['selected_repository_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'selected_repository_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'selected_repository_ids': selectedRepositoryIds,
-  };
+        'selected_repository_ids': selectedRepositoryIds,
+      };
 }
 
 class AgentsListOrgVariablesResponse implements SdkJsonModel {
   final int totalCount;
   final List<OrganizationActionsVariable> variables;
 
-  const AgentsListOrgVariablesResponse({required this.totalCount, required this.variables});
+  const AgentsListOrgVariablesResponse(
+      {required this.totalCount, required this.variables});
 
   AgentsListOrgVariablesResponse Function({
     int totalCount,
@@ -168,37 +210,49 @@ class AgentsListOrgVariablesResponse implements SdkJsonModel {
   AgentsListOrgVariablesResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? variables = sdkOmittedValue,
-  }) => AgentsListOrgVariablesResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    variables: identical(variables, sdkOmittedValue) ? this.variables : variables as List<OrganizationActionsVariable>,
-  );
+  }) =>
+      AgentsListOrgVariablesResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        variables: identical(variables, sdkOmittedValue)
+            ? this.variables
+            : variables as List<OrganizationActionsVariable>,
+      );
 
   factory AgentsListOrgVariablesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsListOrgVariablesResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    variables: sdkRequired<List<OrganizationActionsVariable>>(
-      (json['variables'] as List?)?.map(
-        (e) => OrganizationActionsVariable.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'variables',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          AgentsListOrgVariablesResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            variables: sdkRequired<List<OrganizationActionsVariable>>(
+              (json['variables'] as List?)
+                  ?.map((e) => OrganizationActionsVariable.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'variables',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'variables': variables.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'variables': variables.map((item) => item.toJson()).toList(),
+      };
 }
 
 class AgentsCreateOrgVariableRequestBody implements SdkJsonModel {
   /// The name of the variable.
   final String name;
+
   /// The value of the variable.
   final String value;
+
   /// The type of repositories in the organization that can access the variable. `selected` means only the repositories
   /// specified by `selected_repository_ids` can access the variable.
   final AgentsCreateOrgVariableRequestBodyVisibility visibility;
+
   /// An array of repository ids that can access the organization variable. You can only provide a list of repository
   /// ids when the `visibility` is set to `selected`.
   final List<int>? selectedRepositoryIds;
@@ -222,54 +276,71 @@ class AgentsCreateOrgVariableRequestBody implements SdkJsonModel {
     Object? value = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? selectedRepositoryIds = sdkOmittedValue,
-  }) => AgentsCreateOrgVariableRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as AgentsCreateOrgVariableRequestBodyVisibility,
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>?,
-  );
+  }) =>
+      AgentsCreateOrgVariableRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as AgentsCreateOrgVariableRequestBodyVisibility,
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<int>?,
+      );
 
-  factory AgentsCreateOrgVariableRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsCreateOrgVariableRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-    visibility: sdkRequired<AgentsCreateOrgVariableRequestBodyVisibility>(
-      json['visibility'] != null
-        ? AgentsCreateOrgVariableRequestBodyVisibility.fromJson(json['visibility'] as String)
-        : null,
-      'visibility',
-    ),
-    selectedRepositoryIds: (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory AgentsCreateOrgVariableRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentsCreateOrgVariableRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+            visibility:
+                sdkRequired<AgentsCreateOrgVariableRequestBodyVisibility>(
+              json['visibility'] != null
+                  ? AgentsCreateOrgVariableRequestBodyVisibility.fromJson(
+                      json['visibility'] as String)
+                  : null,
+              'visibility',
+            ),
+            selectedRepositoryIds: (json['selected_repository_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'value': value,
-    'visibility': visibility.toJson(),
-    if (selectedRepositoryIds case final value?) 'selected_repository_ids': value,
-  };
+        'name': name,
+        'value': value,
+        'visibility': visibility.toJson(),
+        if (selectedRepositoryIds case final value?)
+          'selected_repository_ids': value,
+      };
 }
 
 class AgentsUpdateOrgVariableRequestBody implements SdkJsonModel {
   /// The name of the variable.
   final String? name;
+
   /// The value of the variable.
   final String? value;
+
   /// The type of repositories in the organization that can access the variable. `selected` means only the repositories
   /// specified by `selected_repository_ids` can access the variable.
   final AgentsUpdateOrgVariableRequestBodyVisibility? visibility;
+
   /// An array of repository ids that can access the organization variable. You can only provide a list of repository
   /// ids when the `visibility` is set to `selected`.
   final List<int>? selectedRepositoryIds;
 
-  const AgentsUpdateOrgVariableRequestBody({this.name, this.value, this.visibility, this.selectedRepositoryIds});
+  const AgentsUpdateOrgVariableRequestBody(
+      {this.name, this.value, this.visibility, this.selectedRepositoryIds});
 
   AgentsUpdateOrgVariableRequestBody Function({
     String? name,
@@ -283,43 +354,57 @@ class AgentsUpdateOrgVariableRequestBody implements SdkJsonModel {
     Object? value = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? selectedRepositoryIds = sdkOmittedValue,
-  }) => AgentsUpdateOrgVariableRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as AgentsUpdateOrgVariableRequestBodyVisibility?,
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>?,
-  );
+  }) =>
+      AgentsUpdateOrgVariableRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as AgentsUpdateOrgVariableRequestBodyVisibility?,
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<int>?,
+      );
 
-  factory AgentsUpdateOrgVariableRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsUpdateOrgVariableRequestBody(
-    name: json['name'] as String?,
-    value: json['value'] as String?,
-    visibility: json['visibility'] != null
-      ? AgentsUpdateOrgVariableRequestBodyVisibility.fromJson(json['visibility'] as String)
-      : null,
-    selectedRepositoryIds: (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory AgentsUpdateOrgVariableRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentsUpdateOrgVariableRequestBody(
+            name: json['name'] as String?,
+            value: json['value'] as String?,
+            visibility: json['visibility'] != null
+                ? AgentsUpdateOrgVariableRequestBodyVisibility.fromJson(
+                    json['visibility'] as String)
+                : null,
+            selectedRepositoryIds: (json['selected_repository_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (value case final value?) 'value': value,
-    if (visibility case final value?) 'visibility': value.toJson(),
-    if (selectedRepositoryIds case final value?) 'selected_repository_ids': value,
-  };
+        if (name case final value?) 'name': value,
+        if (value case final value?) 'value': value,
+        if (visibility case final value?) 'visibility': value.toJson(),
+        if (selectedRepositoryIds case final value?)
+          'selected_repository_ids': value,
+      };
 }
 
 class AgentsListSelectedReposForOrgVariableResponse implements SdkJsonModel {
   final int totalCount;
   final List<MinimalRepository> repositories;
 
-  const AgentsListSelectedReposForOrgVariableResponse({required this.totalCount, required this.repositories});
+  const AgentsListSelectedReposForOrgVariableResponse(
+      {required this.totalCount, required this.repositories});
 
   AgentsListSelectedReposForOrgVariableResponse Function({
     int totalCount,
@@ -329,66 +414,88 @@ class AgentsListSelectedReposForOrgVariableResponse implements SdkJsonModel {
   AgentsListSelectedReposForOrgVariableResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? repositories = sdkOmittedValue,
-  }) => AgentsListSelectedReposForOrgVariableResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    repositories: identical(
-      repositories,
-      sdkOmittedValue,
-    ) ? this.repositories : repositories as List<MinimalRepository>,
-  );
+  }) =>
+      AgentsListSelectedReposForOrgVariableResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        repositories: identical(
+          repositories,
+          sdkOmittedValue,
+        )
+            ? this.repositories
+            : repositories as List<MinimalRepository>,
+      );
 
-  factory AgentsListSelectedReposForOrgVariableResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsListSelectedReposForOrgVariableResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    repositories: sdkRequired<List<MinimalRepository>>(
-      (json['repositories'] as List?)?.map((e) => MinimalRepository.fromJson(e as Map<String, dynamic>)).toList(),
-      'repositories',
-    ),
-  ), json);
+  factory AgentsListSelectedReposForOrgVariableResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentsListSelectedReposForOrgVariableResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            repositories: sdkRequired<List<MinimalRepository>>(
+              (json['repositories'] as List?)
+                  ?.map((e) =>
+                      MinimalRepository.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'repositories',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'repositories': repositories.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'repositories': repositories.map((item) => item.toJson()).toList(),
+      };
 }
 
 class AgentsSetSelectedReposForOrgVariableRequestBody implements SdkJsonModel {
   /// The IDs of the repositories that can access the organization variable.
   final List<int> selectedRepositoryIds;
 
-  const AgentsSetSelectedReposForOrgVariableRequestBody({required this.selectedRepositoryIds});
+  const AgentsSetSelectedReposForOrgVariableRequestBody(
+      {required this.selectedRepositoryIds});
 
-  AgentsSetSelectedReposForOrgVariableRequestBody Function({List<int> selectedRepositoryIds}) get copyWith => _copyWith;
+  AgentsSetSelectedReposForOrgVariableRequestBody Function(
+      {List<int> selectedRepositoryIds}) get copyWith => _copyWith;
 
-  AgentsSetSelectedReposForOrgVariableRequestBody _copyWith({
-    Object? selectedRepositoryIds = sdkOmittedValue
-  }) => AgentsSetSelectedReposForOrgVariableRequestBody(
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>,
-  );
+  AgentsSetSelectedReposForOrgVariableRequestBody _copyWith(
+          {Object? selectedRepositoryIds = sdkOmittedValue}) =>
+      AgentsSetSelectedReposForOrgVariableRequestBody(
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<int>,
+      );
 
-  factory AgentsSetSelectedReposForOrgVariableRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsSetSelectedReposForOrgVariableRequestBody(
-    selectedRepositoryIds: sdkRequired<List<int>>(
-      (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'selected_repository_ids',
-    ),
-  ), json);
+  factory AgentsSetSelectedReposForOrgVariableRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentsSetSelectedReposForOrgVariableRequestBody(
+            selectedRepositoryIds: sdkRequired<List<int>>(
+              (json['selected_repository_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'selected_repository_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'selected_repository_ids': selectedRepositoryIds,
-  };
+        'selected_repository_ids': selectedRepositoryIds,
+      };
 }
 
 class AgentsListRepoOrganizationSecretsResponse implements SdkJsonModel {
   final int totalCount;
   final List<ActionsSecret> secrets;
 
-  const AgentsListRepoOrganizationSecretsResponse({required this.totalCount, required this.secrets});
+  const AgentsListRepoOrganizationSecretsResponse(
+      {required this.totalCount, required this.secrets});
 
   AgentsListRepoOrganizationSecretsResponse Function({
     int totalCount,
@@ -398,32 +505,45 @@ class AgentsListRepoOrganizationSecretsResponse implements SdkJsonModel {
   AgentsListRepoOrganizationSecretsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? secrets = sdkOmittedValue,
-  }) => AgentsListRepoOrganizationSecretsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    secrets: identical(secrets, sdkOmittedValue) ? this.secrets : secrets as List<ActionsSecret>,
-  );
+  }) =>
+      AgentsListRepoOrganizationSecretsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        secrets: identical(secrets, sdkOmittedValue)
+            ? this.secrets
+            : secrets as List<ActionsSecret>,
+      );
 
-  factory AgentsListRepoOrganizationSecretsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsListRepoOrganizationSecretsResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    secrets: sdkRequired<List<ActionsSecret>>(
-      (json['secrets'] as List?)?.map((e) => ActionsSecret.fromJson(e as Map<String, dynamic>)).toList(),
-      'secrets',
-    ),
-  ), json);
+  factory AgentsListRepoOrganizationSecretsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentsListRepoOrganizationSecretsResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            secrets: sdkRequired<List<ActionsSecret>>(
+              (json['secrets'] as List?)
+                  ?.map(
+                      (e) => ActionsSecret.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'secrets',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'secrets': secrets.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'secrets': secrets.map((item) => item.toJson()).toList(),
+      };
 }
 
 class AgentsListRepoOrganizationVariablesResponse implements SdkJsonModel {
   final int totalCount;
   final List<ActionsVariable> variables;
 
-  const AgentsListRepoOrganizationVariablesResponse({required this.totalCount, required this.variables});
+  const AgentsListRepoOrganizationVariablesResponse(
+      {required this.totalCount, required this.variables});
 
   AgentsListRepoOrganizationVariablesResponse Function({
     int totalCount,
@@ -433,23 +553,35 @@ class AgentsListRepoOrganizationVariablesResponse implements SdkJsonModel {
   AgentsListRepoOrganizationVariablesResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? variables = sdkOmittedValue,
-  }) => AgentsListRepoOrganizationVariablesResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    variables: identical(variables, sdkOmittedValue) ? this.variables : variables as List<ActionsVariable>,
-  );
+  }) =>
+      AgentsListRepoOrganizationVariablesResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        variables: identical(variables, sdkOmittedValue)
+            ? this.variables
+            : variables as List<ActionsVariable>,
+      );
 
-  factory AgentsListRepoOrganizationVariablesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsListRepoOrganizationVariablesResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    variables: sdkRequired<List<ActionsVariable>>(
-      (json['variables'] as List?)?.map((e) => ActionsVariable.fromJson(e as Map<String, dynamic>)).toList(),
-      'variables',
-    ),
-  ), json);
+  factory AgentsListRepoOrganizationVariablesResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentsListRepoOrganizationVariablesResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            variables: sdkRequired<List<ActionsVariable>>(
+              (json['variables'] as List?)
+                  ?.map((e) =>
+                      ActionsVariable.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'variables',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'variables': variables.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'variables': variables.map((item) => item.toJson()).toList(),
+      };
 }

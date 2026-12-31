@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class AgentTasksNamespace {
   final ClientConfig _config;
   AgentTasksNamespace(ClientConfig config) : _config = config;
+
   /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Returns a list of tasks for a
   /// specific repository **Fine-grained access tokens for "List tasks for repository"** This endpoint works with the
   /// following fine-grained token types: * [GitHub App user access
@@ -137,7 +138,7 @@ class AgentTasksNamespace {
   /// GitHub App installation access tokens are not supported for this endpoint.
   Future<AgentTasksGetTaskByIdResponse> getTaskById(
       {required String taskId, RequestOptions? requestOptions}) async {
-    return agent_tasks_methods.agentTasksGetTaskById(_config, taskId: taskId, requestOptions: requestOptions);
+    return agent_tasks_methods.agentTasksGetTaskById(_config,
+        taskId: taskId, requestOptions: requestOptions);
   }
-
 }

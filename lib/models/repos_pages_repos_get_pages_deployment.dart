@@ -11,18 +11,27 @@ class PagesDeploymentStatus implements SdkJsonModel {
 
   const PagesDeploymentStatus({this.status});
 
-  PagesDeploymentStatus Function({PagesDeploymentStatusStatus? status}) get copyWith => _copyWith;
+  PagesDeploymentStatus Function({PagesDeploymentStatusStatus? status})
+      get copyWith => _copyWith;
 
-  PagesDeploymentStatus _copyWith({Object? status = sdkOmittedValue}) => PagesDeploymentStatus(
-    status: identical(status, sdkOmittedValue) ? this.status : status as PagesDeploymentStatusStatus?,
-  );
+  PagesDeploymentStatus _copyWith({Object? status = sdkOmittedValue}) =>
+      PagesDeploymentStatus(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as PagesDeploymentStatusStatus?,
+      );
 
-  factory PagesDeploymentStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PagesDeploymentStatus(
-    status: json['status'] != null ? PagesDeploymentStatusStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory PagesDeploymentStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PagesDeploymentStatus(
+            status: json['status'] != null
+                ? PagesDeploymentStatusStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

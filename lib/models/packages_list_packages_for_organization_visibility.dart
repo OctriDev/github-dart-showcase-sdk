@@ -5,25 +5,31 @@ part of 'packages.dart';
 
 // packages domain models
 final class PackagesListPackagesForOrganizationVisibility {
-
   final String value;
 
   const PackagesListPackagesForOrganizationVisibility._(this.value);
 
-  factory PackagesListPackagesForOrganizationVisibility.fromJson(String value) =>
-    PackagesListPackagesForOrganizationVisibility._(value);
+  factory PackagesListPackagesForOrganizationVisibility.fromJson(
+          String value) =>
+      PackagesListPackagesForOrganizationVisibility._(value);
 
-  static const public = PackagesListPackagesForOrganizationVisibility._('public');
-  static const private = PackagesListPackagesForOrganizationVisibility._('private');
-  static const internal = PackagesListPackagesForOrganizationVisibility._('internal');
+  static const public =
+      PackagesListPackagesForOrganizationVisibility._('public');
+  static const private =
+      PackagesListPackagesForOrganizationVisibility._('private');
+  static const internal =
+      PackagesListPackagesForOrganizationVisibility._('internal');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PackagesListPackagesForOrganizationVisibility && other.value == value;
+  bool operator ==(Object other) =>
+      other is PackagesListPackagesForOrganizationVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

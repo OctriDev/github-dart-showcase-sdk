@@ -6,116 +6,131 @@ part of 'inline.dart';
 // Inline operation models
 /// The side of the first line of the range for a multi-line comment.
 final class PullRequestReviewCommentStartSide {
-
   final String value;
 
   const PullRequestReviewCommentStartSide._(this.value);
 
-  factory PullRequestReviewCommentStartSide.fromJson(String value) => PullRequestReviewCommentStartSide._(value);
+  factory PullRequestReviewCommentStartSide.fromJson(String value) =>
+      PullRequestReviewCommentStartSide._(value);
 
   static const left = PullRequestReviewCommentStartSide._('LEFT');
   static const right = PullRequestReviewCommentStartSide._('RIGHT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullRequestReviewCommentStartSide && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullRequestReviewCommentStartSide && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level at which the comment is targeted, can be a diff line or a file.
 final class PullRequestReviewCommentSubjectType {
-
   final String value;
 
   const PullRequestReviewCommentSubjectType._(this.value);
 
-  factory PullRequestReviewCommentSubjectType.fromJson(String value) => PullRequestReviewCommentSubjectType._(value);
+  factory PullRequestReviewCommentSubjectType.fromJson(String value) =>
+      PullRequestReviewCommentSubjectType._(value);
 
   static const line = PullRequestReviewCommentSubjectType._('line');
   static const file = PullRequestReviewCommentSubjectType._('file');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullRequestReviewCommentSubjectType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullRequestReviewCommentSubjectType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class PullRequestReviewCommentEventCommentUserType {
-
   final String value;
 
   const PullRequestReviewCommentEventCommentUserType._(this.value);
 
   factory PullRequestReviewCommentEventCommentUserType.fromJson(String value) =>
-    PullRequestReviewCommentEventCommentUserType._(value);
+      PullRequestReviewCommentEventCommentUserType._(value);
 
   static const bot = PullRequestReviewCommentEventCommentUserType._('Bot');
   static const user = PullRequestReviewCommentEventCommentUserType._('User');
-  static const organization = PullRequestReviewCommentEventCommentUserType._('Organization');
+  static const organization =
+      PullRequestReviewCommentEventCommentUserType._('Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PullRequestReviewCommentEventCommentUserType && other.value == value;
+  bool operator ==(Object other) =>
+      other is PullRequestReviewCommentEventCommentUserType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `state` wire field.
 final class PullRequestStackMinimalPullRequestsItemState {
-
   final String value;
 
   const PullRequestStackMinimalPullRequestsItemState._(this.value);
 
   factory PullRequestStackMinimalPullRequestsItemState.fromJson(String value) =>
-    PullRequestStackMinimalPullRequestsItemState._(value);
+      PullRequestStackMinimalPullRequestsItemState._(value);
 
   static const open = PullRequestStackMinimalPullRequestsItemState._('open');
-  static const closed = PullRequestStackMinimalPullRequestsItemState._('closed');
+  static const closed =
+      PullRequestStackMinimalPullRequestsItemState._('closed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PullRequestStackMinimalPullRequestsItemState && other.value == value;
+  bool operator ==(Object other) =>
+      other is PullRequestStackMinimalPullRequestsItemState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PullRequestStackPullRequestState {
-
   final String value;
 
   const PullRequestStackPullRequestState._(this.value);
 
-  factory PullRequestStackPullRequestState.fromJson(String value) => PullRequestStackPullRequestState._(value);
+  factory PullRequestStackPullRequestState.fromJson(String value) =>
+      PullRequestStackPullRequestState._(value);
 
   static const open = PullRequestStackPullRequestState._('open');
   static const closed = PullRequestStackPullRequestState._('closed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullRequestStackPullRequestState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullRequestStackPullRequestState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit message.
@@ -123,12 +138,12 @@ final class PullRequestStackPullRequestState {
 /// - `PR_BODY` - default to the pull request's body.
 /// - `BLANK` - default to a blank commit message.
 final class PullRequestWebhookMergeCommitMessage {
-
   final String value;
 
   const PullRequestWebhookMergeCommitMessage._(this.value);
 
-  factory PullRequestWebhookMergeCommitMessage.fromJson(String value) => PullRequestWebhookMergeCommitMessage._(value);
+  factory PullRequestWebhookMergeCommitMessage.fromJson(String value) =>
+      PullRequestWebhookMergeCommitMessage._(value);
 
   static const prBody = PullRequestWebhookMergeCommitMessage._('PR_BODY');
   static const prTitle = PullRequestWebhookMergeCommitMessage._('PR_TITLE');
@@ -136,12 +151,15 @@ final class PullRequestWebhookMergeCommitMessage {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullRequestWebhookMergeCommitMessage && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullRequestWebhookMergeCommitMessage && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit title.
@@ -149,24 +167,28 @@ final class PullRequestWebhookMergeCommitMessage {
 /// - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., "Merge pull request #123 from
 ///   branch-name").
 final class PullRequestWebhookMergeCommitTitle {
-
   final String value;
 
   const PullRequestWebhookMergeCommitTitle._(this.value);
 
-  factory PullRequestWebhookMergeCommitTitle.fromJson(String value) => PullRequestWebhookMergeCommitTitle._(value);
+  factory PullRequestWebhookMergeCommitTitle.fromJson(String value) =>
+      PullRequestWebhookMergeCommitTitle._(value);
 
   static const prTitle = PullRequestWebhookMergeCommitTitle._('PR_TITLE');
-  static const mergeMessage = PullRequestWebhookMergeCommitTitle._('MERGE_MESSAGE');
+  static const mergeMessage =
+      PullRequestWebhookMergeCommitTitle._('MERGE_MESSAGE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullRequestWebhookMergeCommitTitle && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullRequestWebhookMergeCommitTitle && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit message:
@@ -174,27 +196,30 @@ final class PullRequestWebhookMergeCommitTitle {
 /// - `COMMIT_MESSAGES` - default to the branch's commit messages.
 /// - `BLANK` - default to a blank commit message.
 final class PullRequestWebhookSquashMergeCommitMessage {
-
   final String value;
 
   const PullRequestWebhookSquashMergeCommitMessage._(this.value);
 
   factory PullRequestWebhookSquashMergeCommitMessage.fromJson(String value) =>
-    PullRequestWebhookSquashMergeCommitMessage._(value);
+      PullRequestWebhookSquashMergeCommitMessage._(value);
 
   static const prBody = PullRequestWebhookSquashMergeCommitMessage._('PR_BODY');
-  static const commitMessages = PullRequestWebhookSquashMergeCommitMessage._('COMMIT_MESSAGES');
+  static const commitMessages =
+      PullRequestWebhookSquashMergeCommitMessage._('COMMIT_MESSAGES');
   static const blank = PullRequestWebhookSquashMergeCommitMessage._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PullRequestWebhookSquashMergeCommitMessage && other.value == value;
+  bool operator ==(Object other) =>
+      other is PullRequestWebhookSquashMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit title:
@@ -202,30 +227,32 @@ final class PullRequestWebhookSquashMergeCommitMessage {
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class PullRequestWebhookSquashMergeCommitTitle {
-
   final String value;
 
   const PullRequestWebhookSquashMergeCommitTitle._(this.value);
 
   factory PullRequestWebhookSquashMergeCommitTitle.fromJson(String value) =>
-    PullRequestWebhookSquashMergeCommitTitle._(value);
+      PullRequestWebhookSquashMergeCommitTitle._(value);
 
   static const prTitle = PullRequestWebhookSquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = PullRequestWebhookSquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const commitOrPrTitle =
+      PullRequestWebhookSquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullRequestWebhookSquashMergeCommitTitle && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullRequestWebhookSquashMergeCommitTitle && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The reaction to use
 final class ReactionContent {
-
   final String value;
 
   const ReactionContent._(this.value);
@@ -243,56 +270,66 @@ final class ReactionContent {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReactionContent && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReactionContent && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// State of the release asset.
 final class ReleaseAssetState {
-
   final String value;
 
   const ReleaseAssetState._(this.value);
 
-  factory ReleaseAssetState.fromJson(String value) => ReleaseAssetState._(value);
+  factory ReleaseAssetState.fromJson(String value) =>
+      ReleaseAssetState._(value);
 
   static const uploaded = ReleaseAssetState._('uploaded');
   static const open = ReleaseAssetState._('open');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReleaseAssetState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReleaseAssetState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The policy controlling who can create pull requests: all or collaborators_only.
 final class RepoSearchResultItemPullRequestCreationPolicy {
-
   final String value;
 
   const RepoSearchResultItemPullRequestCreationPolicy._(this.value);
 
-  factory RepoSearchResultItemPullRequestCreationPolicy.fromJson(String value) =>
-    RepoSearchResultItemPullRequestCreationPolicy._(value);
+  factory RepoSearchResultItemPullRequestCreationPolicy.fromJson(
+          String value) =>
+      RepoSearchResultItemPullRequestCreationPolicy._(value);
 
   static const all = RepoSearchResultItemPullRequestCreationPolicy._('all');
-  static const collaboratorsOnly = RepoSearchResultItemPullRequestCreationPolicy._('collaborators_only');
+  static const collaboratorsOnly =
+      RepoSearchResultItemPullRequestCreationPolicy._('collaborators_only');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RepoSearchResultItemPullRequestCreationPolicy && other.value == value;
+  bool operator ==(Object other) =>
+      other is RepoSearchResultItemPullRequestCreationPolicy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

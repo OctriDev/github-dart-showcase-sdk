@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/reactions.dart' as reactions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,12 +17,15 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         commentId: 1,
-        content: ReactionsCreateForCommitCommentRequestBodyContent.fromJson('heart'),
+        content:
+            ReactionsCreateForCommitCommentRequestBodyContent.fromJson('heart'),
       );
       example.expectAnswer(actual);
     });
 
-    test('reactionsCreateForCommitComment answers 422 with its declared error body', () async {
+    test(
+        'reactionsCreateForCommitComment answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reactionsCreateForCommitComment', '422');
       await example.expectError(
         422,
@@ -30,7 +34,8 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           commentId: 1,
-          content: ReactionsCreateForCommitCommentRequestBodyContent.fromJson('heart'),
+          content: ReactionsCreateForCommitCommentRequestBodyContent.fromJson(
+              'heart'),
         ),
       );
     });
@@ -47,7 +52,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reactionsCreateForIssue answers 422 with its declared error body', () async {
+    test('reactionsCreateForIssue answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reactionsCreateForIssue', '422');
       await example.expectError(
         422,
@@ -68,12 +74,15 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         commentId: 1,
-        content: ReactionsCreateForIssueCommentRequestBodyContent.fromJson('heart'),
+        content:
+            ReactionsCreateForIssueCommentRequestBodyContent.fromJson('heart'),
       );
       example.expectAnswer(actual);
     });
 
-    test('reactionsCreateForIssueComment answers 422 with its declared error body', () async {
+    test(
+        'reactionsCreateForIssueComment answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reactionsCreateForIssueComment', '422');
       await example.expectError(
         422,
@@ -82,25 +91,32 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           commentId: 1,
-          content: ReactionsCreateForIssueCommentRequestBodyContent.fromJson('heart'),
+          content: ReactionsCreateForIssueCommentRequestBodyContent.fromJson(
+              'heart'),
         ),
       );
     });
 
     test('reactionsCreateForPullRequestReviewComment', () async {
-      final example = MethodExample('reactionsCreateForPullRequestReviewComment');
-      final actual = await reactions_methods.reactionsCreateForPullRequestReviewComment(
+      final example =
+          MethodExample('reactionsCreateForPullRequestReviewComment');
+      final actual =
+          await reactions_methods.reactionsCreateForPullRequestReviewComment(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
         commentId: 1,
-        content: ReactionsCreateForPullRequestReviewCommentRequestBodyContent.fromJson('heart'),
+        content: ReactionsCreateForPullRequestReviewCommentRequestBodyContent
+            .fromJson('heart'),
       );
       example.expectAnswer(actual);
     });
 
-    test('reactionsCreateForPullRequestReviewComment answers 422 with its declared error body', () async {
-      final example = MethodExample('reactionsCreateForPullRequestReviewComment', '422');
+    test(
+        'reactionsCreateForPullRequestReviewComment answers 422 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reactionsCreateForPullRequestReviewComment', '422');
       await example.expectError(
         422,
         () => reactions_methods.reactionsCreateForPullRequestReviewComment(
@@ -108,7 +124,8 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           commentId: 1,
-          content: ReactionsCreateForPullRequestReviewCommentRequestBodyContent.fromJson('heart'),
+          content: ReactionsCreateForPullRequestReviewCommentRequestBodyContent
+              .fromJson('heart'),
         ),
       );
     });
@@ -125,7 +142,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reactionsCreateForRelease answers 422 with its declared error body', () async {
+    test('reactionsCreateForRelease answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reactionsCreateForRelease', '422');
       await example.expectError(
         422,
@@ -134,7 +152,8 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           releaseId: 1,
-          content: ReactionsCreateForReleaseRequestBodyContent.fromJson('heart'),
+          content:
+              ReactionsCreateForReleaseRequestBodyContent.fromJson('heart'),
         ),
       );
     });
@@ -203,7 +222,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reactionsListForCommitComment answers 404 with its declared error body', () async {
+    test(
+        'reactionsListForCommitComment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reactionsListForCommitComment', '404');
       await example.expectError(
         404,
@@ -233,7 +254,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reactionsListForIssue answers 404 with its declared error body', () async {
+    test('reactionsListForIssue answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reactionsListForIssue', '404');
       await example.expectError(
         404,
@@ -263,7 +285,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reactionsListForIssueComment answers 404 with its declared error body', () async {
+    test(
+        'reactionsListForIssueComment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reactionsListForIssueComment', '404');
       await example.expectError(
         404,
@@ -281,7 +305,8 @@ void main() {
 
     test('reactionsListForPullRequestReviewComment', () async {
       final example = MethodExample('reactionsListForPullRequestReviewComment');
-      final actual = await reactions_methods.reactionsListForPullRequestReviewComment(
+      final actual =
+          await reactions_methods.reactionsListForPullRequestReviewComment(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -293,8 +318,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reactionsListForPullRequestReviewComment answers 404 with its declared error body', () async {
-      final example = MethodExample('reactionsListForPullRequestReviewComment', '404');
+    test(
+        'reactionsListForPullRequestReviewComment answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reactionsListForPullRequestReviewComment', '404');
       await example.expectError(
         404,
         () => reactions_methods.reactionsListForPullRequestReviewComment(
@@ -302,7 +330,8 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           commentId: 1,
-          content: ReactionsListForPullRequestReviewCommentContent.fromJson('+1'),
+          content:
+              ReactionsListForPullRequestReviewCommentContent.fromJson('+1'),
           perPage: 30,
           page: 1,
         ),
@@ -323,7 +352,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reactionsListForRelease answers 404 with its declared error body', () async {
+    test('reactionsListForRelease answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reactionsListForRelease', '404');
       await example.expectError(
         404,

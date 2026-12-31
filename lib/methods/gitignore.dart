@@ -13,11 +13,11 @@ Future<List<String>> listTemplates(ClientConfig config,
   return (await sdkRequest<List<String>>('GET', '/gitignore/templates',
           config: config,
           operationId: 'listTemplates',
-          fromJsonRaw: (value) => (value as List).map((item) => item as String).toList(),
+          fromJsonRaw: (value) =>
+              (value as List).map((item) => item as String).toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Retrieves the content of a gitignore template by name. The `application/vnd.github.raw+json` media type returns the
 /// raw `.gitignore` contents; the response object includes the template name and source.
@@ -32,7 +32,8 @@ Future<GitignoreTemplate> gitignoreGetTemplate(ClientConfig config,
           'GET', '/gitignore/templates/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'gitignoreGetTemplate',
-          fromJsonRaw: (value) => GitignoreTemplate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GitignoreTemplate.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

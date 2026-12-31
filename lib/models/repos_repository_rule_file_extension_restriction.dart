@@ -9,43 +9,52 @@ class RepositoryRuleFileExtensionRestrictionParameters implements SdkJsonModel {
   /// The file extensions that are restricted from being pushed to the commit graph.
   final List<String> restrictedFileExtensions;
 
-  const RepositoryRuleFileExtensionRestrictionParameters({required this.restrictedFileExtensions});
+  const RepositoryRuleFileExtensionRestrictionParameters(
+      {required this.restrictedFileExtensions});
 
   RepositoryRuleFileExtensionRestrictionParameters Function(
-    {List<String> restrictedFileExtensions}
-  ) get copyWith => _copyWith;
+      {List<String> restrictedFileExtensions}) get copyWith => _copyWith;
 
-  RepositoryRuleFileExtensionRestrictionParameters _copyWith({
-    Object? restrictedFileExtensions = sdkOmittedValue
-  }) => RepositoryRuleFileExtensionRestrictionParameters(
-    restrictedFileExtensions: identical(
-      restrictedFileExtensions,
-      sdkOmittedValue,
-    ) ? this.restrictedFileExtensions : restrictedFileExtensions as List<String>,
-  );
+  RepositoryRuleFileExtensionRestrictionParameters _copyWith(
+          {Object? restrictedFileExtensions = sdkOmittedValue}) =>
+      RepositoryRuleFileExtensionRestrictionParameters(
+        restrictedFileExtensions: identical(
+          restrictedFileExtensions,
+          sdkOmittedValue,
+        )
+            ? this.restrictedFileExtensions
+            : restrictedFileExtensions as List<String>,
+      );
 
-  factory RepositoryRuleFileExtensionRestrictionParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleFileExtensionRestrictionParameters(
-    restrictedFileExtensions: sdkRequired<List<String>>(
-      (json['restricted_file_extensions'] as List?)?.map((e) => e as String).toList(),
-      'restricted_file_extensions',
-    ),
-  ), json);
+  factory RepositoryRuleFileExtensionRestrictionParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleFileExtensionRestrictionParameters(
+            restrictedFileExtensions: sdkRequired<List<String>>(
+              (json['restricted_file_extensions'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'restricted_file_extensions',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'restricted_file_extensions': restrictedFileExtensions,
-  };
+        'restricted_file_extensions': restrictedFileExtensions,
+      };
 }
 
 /// Prevent commits that include files with specified file extensions from being pushed to the commit graph.
 class RepositoryRuleFileExtensionRestriction implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleFileExtensionRestrictionType type;
+
   /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleFileExtensionRestrictionParameters? parameters;
 
-  const RepositoryRuleFileExtensionRestriction({required this.type, this.parameters});
+  const RepositoryRuleFileExtensionRestriction(
+      {required this.type, this.parameters});
 
   RepositoryRuleFileExtensionRestriction Function({
     RepositoryRuleFileExtensionRestrictionType type,
@@ -55,28 +64,40 @@ class RepositoryRuleFileExtensionRestriction implements SdkJsonModel {
   RepositoryRuleFileExtensionRestriction _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleFileExtensionRestriction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleFileExtensionRestrictionType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleFileExtensionRestrictionParameters?,
-  );
+  }) =>
+      RepositoryRuleFileExtensionRestriction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleFileExtensionRestrictionType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleFileExtensionRestrictionParameters?,
+      );
 
-  factory RepositoryRuleFileExtensionRestriction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleFileExtensionRestriction(
-    type: sdkRequired<RepositoryRuleFileExtensionRestrictionType>(
-      json['type'] != null ? RepositoryRuleFileExtensionRestrictionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleFileExtensionRestrictionParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRuleFileExtensionRestriction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleFileExtensionRestriction(
+            type: sdkRequired<RepositoryRuleFileExtensionRestrictionType>(
+              json['type'] != null
+                  ? RepositoryRuleFileExtensionRestrictionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleFileExtensionRestrictionParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

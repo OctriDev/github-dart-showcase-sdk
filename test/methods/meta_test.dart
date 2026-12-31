@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/methods/meta.dart' as meta_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,9 +21,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('metaGetAllVersions answers 404 with its declared error body', () async {
+    test('metaGetAllVersions answers 404 with its declared error body',
+        () async {
       final example = MethodExample('metaGetAllVersions', '404');
-      await example.expectError(404, () => meta_methods.metaGetAllVersions(config));
+      await example.expectError(
+          404, () => meta_methods.metaGetAllVersions(config));
     });
 
     test('metaGetOctocat', () async {

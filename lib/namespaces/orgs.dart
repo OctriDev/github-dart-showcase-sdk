@@ -6,13 +6,15 @@ part of '../git_hub.dart';
 class OrgsNamespace {
   final ClientConfig _config;
   OrgsNamespace(ClientConfig config) : _config = config;
+
   /// Lists all organizations, in the order that they were created. &gt; [!NOTE] &gt; Pagination is powered exclusively
   /// by the `since` parameter. Use the [Link
   /// header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers) to get the URL
   /// for the next page of organizations.
   Future<List<OrganizationSimple>> list(
       {int? since, int? perPage, RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsList(_config, since: since, perPage: perPage, requestOptions: requestOptions);
+    return orgs_methods.orgsList(_config,
+        since: since, perPage: perPage, requestOptions: requestOptions);
   }
 
   /// Gets information about an organization. When the value of `two_factor_requirement_enabled` is `true`, the
@@ -24,7 +26,8 @@ class OrgsNamespace {
   /// see information about an organization's GitHub plan, GitHub Apps need the `Organization plan` permission.
   Future<OrganizationFull> get(
       {required String org, RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsGet(_config, org: org, requestOptions: requestOptions);
+    return orgs_methods.orgsGet(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Updates an organization's profile and member privileges. Use the profile fields and repository-creation settings
@@ -57,12 +60,14 @@ class OrgsNamespace {
       String? description,
       bool? hasOrganizationProjects,
       bool? hasRepositoryProjects,
-      OrgsUpdateRequestBodyDefaultRepositoryPermission? defaultRepositoryPermission,
+      OrgsUpdateRequestBodyDefaultRepositoryPermission?
+          defaultRepositoryPermission,
       bool? membersCanCreateRepositories,
       bool? membersCanCreateInternalRepositories,
       bool? membersCanCreatePrivateRepositories,
       bool? membersCanCreatePublicRepositories,
-      OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType? membersAllowedRepositoryCreationType,
+      OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType?
+          membersAllowedRepositoryCreationType,
       bool? membersCanCreatePages,
       bool? membersCanCreatePublicPages,
       bool? membersCanCreatePrivatePages,
@@ -93,24 +98,34 @@ class OrgsNamespace {
       hasRepositoryProjects: hasRepositoryProjects,
       defaultRepositoryPermission: defaultRepositoryPermission,
       membersCanCreateRepositories: membersCanCreateRepositories,
-      membersCanCreateInternalRepositories: membersCanCreateInternalRepositories,
+      membersCanCreateInternalRepositories:
+          membersCanCreateInternalRepositories,
       membersCanCreatePrivateRepositories: membersCanCreatePrivateRepositories,
       membersCanCreatePublicRepositories: membersCanCreatePublicRepositories,
-      membersAllowedRepositoryCreationType: membersAllowedRepositoryCreationType,
+      membersAllowedRepositoryCreationType:
+          membersAllowedRepositoryCreationType,
       membersCanCreatePages: membersCanCreatePages,
       membersCanCreatePublicPages: membersCanCreatePublicPages,
       membersCanCreatePrivatePages: membersCanCreatePrivatePages,
       membersCanForkPrivateRepositories: membersCanForkPrivateRepositories,
       webCommitSignoffRequired: webCommitSignoffRequired,
       blog: blog,
-      advancedSecurityEnabledForNewRepositories: advancedSecurityEnabledForNewRepositories,
-      dependabotAlertsEnabledForNewRepositories: dependabotAlertsEnabledForNewRepositories,
-      dependabotSecurityUpdatesEnabledForNewRepositories: dependabotSecurityUpdatesEnabledForNewRepositories,
-      dependencyGraphEnabledForNewRepositories: dependencyGraphEnabledForNewRepositories,
-      secretScanningEnabledForNewRepositories: secretScanningEnabledForNewRepositories,
-      secretScanningPushProtectionEnabledForNewRepositories: secretScanningPushProtectionEnabledForNewRepositories,
-      secretScanningPushProtectionCustomLinkEnabled: secretScanningPushProtectionCustomLinkEnabled,
-      secretScanningPushProtectionCustomLink: secretScanningPushProtectionCustomLink,
+      advancedSecurityEnabledForNewRepositories:
+          advancedSecurityEnabledForNewRepositories,
+      dependabotAlertsEnabledForNewRepositories:
+          dependabotAlertsEnabledForNewRepositories,
+      dependabotSecurityUpdatesEnabledForNewRepositories:
+          dependabotSecurityUpdatesEnabledForNewRepositories,
+      dependencyGraphEnabledForNewRepositories:
+          dependencyGraphEnabledForNewRepositories,
+      secretScanningEnabledForNewRepositories:
+          secretScanningEnabledForNewRepositories,
+      secretScanningPushProtectionEnabledForNewRepositories:
+          secretScanningPushProtectionEnabledForNewRepositories,
+      secretScanningPushProtectionCustomLinkEnabled:
+          secretScanningPushProtectionCustomLinkEnabled,
+      secretScanningPushProtectionCustomLink:
+          secretScanningPushProtectionCustomLink,
       deployKeysEnabledForRepositories: deployKeysEnabledForRepositories,
       requestOptions: requestOptions,
     );
@@ -121,7 +136,8 @@ class OrgsNamespace {
   /// https://docs.github.com/site-policy/github-terms/github-terms-of-service
   Future<Map<String, dynamic>> delete(
       {required String org, RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsDelete(_config, org: org, requestOptions: requestOptions);
+    return orgs_methods.orgsDelete(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Create or update deployment records for an artifact associated with an organization. This endpoint allows you to
@@ -142,7 +158,8 @@ class OrgsNamespace {
           String? physicalEnvironment,
           String? cluster,
           Map<String, String>? tags,
-          List<OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem>? runtimeRisks,
+          List<OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem>?
+              runtimeRisks,
           String? githubRepository,
           bool? returnRecords,
           RequestOptions? requestOptions}) async {
@@ -172,16 +189,16 @@ class OrgsNamespace {
   /// array resolve to the same repository and have identical digest fields but differing name and version fields, the
   /// endpoint will use the artifact name and version from the record processed first, since a single artifact
   /// (identified by repository and digest) can only have one name and version.
-  Future<OrgsSetClusterDeploymentRecordsResponse>
-      setClusterDeploymentRecords(
-          {required String org,
-          required String cluster,
-          required String logicalEnvironment,
-          required List<OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem> deployments,
-          String? physicalEnvironment,
-          bool? partialSuccess,
-          bool? returnRecords,
-          RequestOptions? requestOptions}) async {
+  Future<OrgsSetClusterDeploymentRecordsResponse> setClusterDeploymentRecords(
+      {required String org,
+      required String cluster,
+      required String logicalEnvironment,
+      required List<OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem>
+          deployments,
+      String? physicalEnvironment,
+      bool? partialSuccess,
+      bool? returnRecords,
+      RequestOptions? requestOptions}) async {
     return orgs_methods.orgsSetClusterDeploymentRecords(
       _config,
       org: org,
@@ -203,7 +220,9 @@ class OrgsNamespace {
           {required String org,
           required String cluster,
           required String logicalEnvironment,
-          required List<OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem> deployments,
+          required List<
+                  OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem>
+              deployments,
           String? physicalEnvironment,
           RequestOptions? requestOptions}) async {
     return orgs_methods.orgsCreateClusterDeploymentRecordsJob(
@@ -236,20 +255,19 @@ class OrgsNamespace {
   /// Create metadata storage records for artifacts associated with an organization. This endpoint will create a new
   /// artifact storage record on behalf of any artifact matching the provided digest and associated with a repository
   /// owned by the organization.
-  Future<OrgsCreateArtifactStorageRecordResponse>
-      createArtifactStorageRecord(
-          {required String org,
-          required String name,
-          required String digest,
-          required String registryUrl,
-          String? version,
-          String? artifactUrl,
-          String? path,
-          String? repository,
-          OrgsCreateArtifactStorageRecordRequestBodyStatus? status,
-          String? githubRepository,
-          bool? returnRecords,
-          RequestOptions? requestOptions}) async {
+  Future<OrgsCreateArtifactStorageRecordResponse> createArtifactStorageRecord(
+      {required String org,
+      required String name,
+      required String digest,
+      required String registryUrl,
+      String? version,
+      String? artifactUrl,
+      String? path,
+      String? repository,
+      OrgsCreateArtifactStorageRecordRequestBodyStatus? status,
+      String? githubRepository,
+      bool? returnRecords,
+      RequestOptions? requestOptions}) async {
     return orgs_methods.orgsCreateArtifactStorageRecord(
       _config,
       org: org,
@@ -335,7 +353,8 @@ class OrgsNamespace {
       {required String org,
       required OrgsDeleteAttestationsBulkBody body,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsDeleteAttestationsBulk(_config, org: org, body: body, requestOptions: requestOptions);
+    return orgs_methods.orgsDeleteAttestationsBulk(_config,
+        org: org, body: body, requestOptions: requestOptions);
   }
 
   /// Deletes artifact attestations associated with a subject digest. Use `org` and `subject_digest` to identify the
@@ -441,7 +460,8 @@ class OrgsNamespace {
       {required String org,
       required String username,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsCheckBlockedUser(_config, org: org, username: username, requestOptions: requestOptions);
+    return orgs_methods.orgsCheckBlockedUser(_config,
+        org: org, username: username, requestOptions: requestOptions);
   }
 
   /// Blocks the given user on behalf of the specified organization and returns a 204. If the organization cannot block
@@ -450,7 +470,8 @@ class OrgsNamespace {
       {required String org,
       required String username,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsBlockUser(_config, org: org, username: username, requestOptions: requestOptions);
+    return orgs_methods.orgsBlockUser(_config,
+        org: org, username: username, requestOptions: requestOptions);
   }
 
   /// Unblocks the given user on behalf of the specified organization.
@@ -458,7 +479,8 @@ class OrgsNamespace {
       {required String org,
       required String username,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsUnblockUser(_config, org: org, username: username, requestOptions: requestOptions);
+    return orgs_methods.orgsUnblockUser(_config,
+        org: org, username: username, requestOptions: requestOptions);
   }
 
   /// The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
@@ -524,7 +546,8 @@ class OrgsNamespace {
       {required String org,
       required int hookId,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsGetWebhook(_config, org: org, hookId: hookId, requestOptions: requestOptions);
+    return orgs_methods.orgsGetWebhook(_config,
+        org: org, hookId: hookId, requestOptions: requestOptions);
   }
 
   /// Updates an organization webhook, including its delivery URL, subscribed events, active state, and configuration.
@@ -566,7 +589,8 @@ class OrgsNamespace {
       {required String org,
       required int hookId,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsDeleteWebhook(_config, org: org, hookId: hookId, requestOptions: requestOptions);
+    return orgs_methods.orgsDeleteWebhook(_config,
+        org: org, hookId: hookId, requestOptions: requestOptions);
   }
 
   /// Returns the webhook configuration for an organization. To get more information about the webhook, including the
@@ -578,7 +602,8 @@ class OrgsNamespace {
       {required String org,
       required int hookId,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsGetWebhookConfigForOrg(_config, org: org, hookId: hookId, requestOptions: requestOptions);
+    return orgs_methods.orgsGetWebhookConfigForOrg(_config,
+        org: org, hookId: hookId, requestOptions: requestOptions);
   }
 
   /// Updates the configuration used to deliver an organization webhook's payloads. Set `url`, `content_type`, `secret`,
@@ -684,7 +709,8 @@ class OrgsNamespace {
       {required String org,
       required int hookId,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsPingWebhook(_config, org: org, hookId: hookId, requestOptions: requestOptions);
+    return orgs_methods.orgsPingWebhook(_config,
+        org: org, hookId: hookId, requestOptions: requestOptions);
   }
 
   /// Get API request count statistics for an actor broken down by route within a specified time frame. Under normal
@@ -996,7 +1022,8 @@ class OrgsNamespace {
   /// read:org scope to use this endpoint.
   Future<List<IssueField?>> listIssueFields(
       {required String org, RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsListIssueFields(_config, org: org, requestOptions: requestOptions);
+    return orgs_methods.orgsListIssueFields(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Creates a new issue field for an organization. You can find out more about issue fields in [Managing issue fields
@@ -1070,7 +1097,8 @@ class OrgsNamespace {
   /// scope to use this endpoint.
   Future<List<IssueType?>> listIssueTypes(
       {required String org, RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsListIssueTypes(_config, org: org, requestOptions: requestOptions);
+    return orgs_methods.orgsListIssueTypes(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Create a new issue type for an organization. You can find out more about issue types in [Managing issue types in
@@ -1177,7 +1205,8 @@ class OrgsNamespace {
       {required String org,
       required String username,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsRemoveMember(_config, org: org, username: username, requestOptions: requestOptions);
+    return orgs_methods.orgsRemoveMember(_config,
+        org: org, username: username, requestOptions: requestOptions);
   }
 
   /// In order to get a user's membership with an organization, the authenticated user must be an organization member.
@@ -1186,7 +1215,8 @@ class OrgsNamespace {
       {required String org,
       required String username,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsGetMembershipForUser(_config, org: org, username: username, requestOptions: requestOptions);
+    return orgs_methods.orgsGetMembershipForUser(_config,
+        org: org, username: username, requestOptions: requestOptions);
   }
 
   /// Only authenticated organization owners can add a member to the organization or update the member's role. * If the
@@ -1242,7 +1272,8 @@ class OrgsNamespace {
   /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
   Future<OrgsListOrgRolesResponse> listOrgRoles(
       {required String org, RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsListOrgRoles(_config, org: org, requestOptions: requestOptions);
+    return orgs_methods.orgsListOrgRoles(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Removes all assigned organization roles from a team. For more information on organization roles, see "[Using
@@ -1366,7 +1397,8 @@ class OrgsNamespace {
       {required String org,
       required int roleId,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsGetOrgRole(_config, org: org, roleId: roleId, requestOptions: requestOptions);
+    return orgs_methods.orgsGetOrgRole(_config,
+        org: org, roleId: roleId, requestOptions: requestOptions);
   }
 
   /// Lists the teams that are assigned to an organization role. For more information on organization roles, see "[Using
@@ -1464,20 +1496,19 @@ class OrgsNamespace {
 
   /// Lists requests from organization members to access organization resources with a fine-grained personal access
   /// token. Only GitHub Apps can use this endpoint.
-  Future<List<OrganizationProgrammaticAccessGrantRequest>>
-      listPatGrantRequests(
-          {required String org,
-          int? perPage,
-          int? page,
-          OrgsListPatGrantRequestsSort? sort,
-          SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-          List<String>? owner,
-          String? repository,
-          String? permission,
-          String? lastUsedBefore,
-          String? lastUsedAfter,
-          List<String>? tokenId,
-          RequestOptions? requestOptions}) async {
+  Future<List<OrganizationProgrammaticAccessGrantRequest>> listPatGrantRequests(
+      {required String org,
+      int? perPage,
+      int? page,
+      OrgsListPatGrantRequestsSort? sort,
+      SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+      List<String>? owner,
+      String? repository,
+      String? permission,
+      String? lastUsedBefore,
+      String? lastUsedAfter,
+      List<String>? tokenId,
+      RequestOptions? requestOptions}) async {
     return orgs_methods.orgsListPatGrantRequests(
       _config,
       org: org,
@@ -1635,9 +1666,11 @@ class OrgsNamespace {
   /// organization. A GitHub App installation token will only be able to see its own registration info, whereas an
   /// authenticated user will be able to see all registrations for the organization. To use this endpoint, the
   /// authenticated caller must have the `organization_external_properties_for_repos:admin` permission.
-  Future<List<OrganizationExternalPropertyInstallation>> externalPropertiesForReposGetOrganizationAppInstallations(
-      {required String org, RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsExternalPropertiesForReposGetOrganizationAppInstallations(
+  Future<List<OrganizationExternalPropertyInstallation>>
+      externalPropertiesForReposGetOrganizationAppInstallations(
+          {required String org, RequestOptions? requestOptions}) async {
+    return orgs_methods
+        .orgsExternalPropertiesForReposGetOrganizationAppInstallations(
       _config,
       org: org,
       requestOptions: requestOptions,
@@ -1661,7 +1694,8 @@ class OrgsNamespace {
           required String displayName,
           int? installationId,
           RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsExternalPropertiesForReposRegisterOrganizationAppInstallation(
+    return orgs_methods
+        .orgsExternalPropertiesForReposRegisterOrganizationAppInstallation(
       _config,
       org: org,
       displayName: displayName,
@@ -1673,9 +1707,11 @@ class OrgsNamespace {
   /// Gets all external custom properties defined for the authenticated GitHub App installation on an organization. To
   /// use this endpoint, the authenticated GitHub App must have the `organization_external_properties_for_repos:read`
   /// permission.
-  Future<List<ExternalProperty>> externalPropertiesForReposGetOrganizationDefinitions(
-      {required String org, RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsExternalPropertiesForReposGetOrganizationDefinitions(
+  Future<List<ExternalProperty>>
+      externalPropertiesForReposGetOrganizationDefinitions(
+          {required String org, RequestOptions? requestOptions}) async {
+    return orgs_methods
+        .orgsExternalPropertiesForReposGetOrganizationDefinitions(
       _config,
       org: org,
       requestOptions: requestOptions,
@@ -1693,7 +1729,8 @@ class OrgsNamespace {
       required List<String> repositoryNames,
       required List<CustomPropertyValue> properties,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues(
+    return orgs_methods
+        .orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues(
       _config,
       org: org,
       repositoryNames: repositoryNames,
@@ -1714,7 +1751,8 @@ class OrgsNamespace {
           required String propertyName,
           required List<RepositoryExternalPropertyPayload> repositoryValues,
           RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
+    return orgs_methods
+        .orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
       _config,
       org: org,
       propertyName: propertyName,
@@ -1739,8 +1777,9 @@ class OrgsNamespace {
   }
 
   /// Gets all custom properties defined for an organization. Organization members can read these properties.
-  Future<List<CustomProperty>> customPropertiesForReposGetOrganizationDefinitions(
-      {required String org, RequestOptions? requestOptions}) async {
+  Future<List<CustomProperty>>
+      customPropertiesForReposGetOrganizationDefinitions(
+          {required String org, RequestOptions? requestOptions}) async {
     return orgs_methods.orgsCustomPropertiesForReposGetOrganizationDefinitions(
       _config,
       org: org,
@@ -1760,7 +1799,8 @@ class OrgsNamespace {
           {required String org,
           required List<CustomProperty> properties,
           RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions(
+    return orgs_methods
+        .orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions(
       _config,
       org: org,
       properties: properties,
@@ -1796,7 +1836,8 @@ class OrgsNamespace {
           CustomPropertySetPayloadValuesEditableBy? valuesEditableBy,
           bool? requireExplicitValues,
           RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition(
+    return orgs_methods
+        .orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition(
       _config,
       org: org,
       customPropertyName: customPropertyName,
@@ -1818,7 +1859,8 @@ class OrgsNamespace {
       {required String org,
       required String customPropertyName,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsCustomPropertiesForReposDeleteOrganizationDefinition(
+    return orgs_methods
+        .orgsCustomPropertiesForReposDeleteOrganizationDefinition(
       _config,
       org: org,
       customPropertyName: customPropertyName,
@@ -1856,7 +1898,8 @@ class OrgsNamespace {
       required List<String> repositoryNames,
       required List<CustomPropertyValue> properties,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues(
+    return orgs_methods
+        .orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues(
       _config,
       org: org,
       repositoryNames: repositoryNames,
@@ -1967,7 +2010,8 @@ class OrgsNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<List<TeamSimple>> listSecurityManagerTeams(
       {required String org, RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsListSecurityManagerTeams(_config, org: org, requestOptions: requestOptions);
+    return orgs_methods.orgsListSecurityManagerTeams(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// &gt; [!WARNING] &gt; **Closing down notice:** This operation is closing down and will be removed starting January
@@ -2008,14 +2052,16 @@ class OrgsNamespace {
   /// (classic) need the `admin:org` scope to use this endpoint.
   Future<ImmutableReleasesOrganizationSettings> getImmutableReleasesSettings(
       {required String org, RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsGetImmutableReleasesSettings(_config, org: org, requestOptions: requestOptions);
+    return orgs_methods.orgsGetImmutableReleasesSettings(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Sets the immutable releases policy for repositories in an organization. OAuth tokens and personal access tokens
   /// (classic) need the `admin:org` scope to use this endpoint.
   Future<void> setImmutableReleasesSettings(
       {required String org,
-      required OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories enforcedRepositories,
+      required OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories
+          enforcedRepositories,
       List<int>? selectedRepositoryIds,
       RequestOptions? requestOptions}) async {
     return orgs_methods.orgsSetImmutableReleasesSettings(
@@ -2067,7 +2113,8 @@ class OrgsNamespace {
       {required String org,
       required int repositoryId,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsEnableSelectedRepositoryImmutableReleasesOrganization(
+    return orgs_methods
+        .orgsEnableSelectedRepositoryImmutableReleasesOrganization(
       _config,
       org: org,
       repositoryId: repositoryId,
@@ -2083,7 +2130,8 @@ class OrgsNamespace {
       {required String org,
       required int repositoryId,
       RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsDisableSelectedRepositoryImmutableReleasesOrganization(
+    return orgs_methods
+        .orgsDisableSelectedRepositoryImmutableReleasesOrganization(
       _config,
       org: org,
       repositoryId: repositoryId,
@@ -2105,9 +2153,12 @@ class OrgsNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<void> enableOrDisableSecurityProductOnAllOrgRepos(
       {required String org,
-      required OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct securityProduct,
-      required OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement enablement,
-      OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite? querySuite,
+      required OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct
+          securityProduct,
+      required OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement
+          enablement,
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite?
+          querySuite,
       RequestOptions? requestOptions}) async {
     return orgs_methods.orgsEnableOrDisableSecurityProductOnAllOrgRepos(
       _config,
@@ -2139,7 +2190,8 @@ class OrgsNamespace {
   /// will return a `403` if the request is made by a GitHub App that is blocked by the organization.
   Future<OrgMembership> getMembershipForAuthenticatedUser(
       {required String org, RequestOptions? requestOptions}) async {
-    return orgs_methods.orgsGetMembershipForAuthenticatedUser(_config, org: org, requestOptions: requestOptions);
+    return orgs_methods.orgsGetMembershipForAuthenticatedUser(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Converts the authenticated user to an active member of the organization, if that user has a pending invitation
@@ -2191,5 +2243,4 @@ class OrgsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

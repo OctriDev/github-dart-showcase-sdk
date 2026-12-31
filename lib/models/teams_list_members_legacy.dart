@@ -5,12 +5,12 @@ part of 'teams.dart';
 
 // teams domain models
 final class TeamsListMembersLegacyRole {
-
   final String value;
 
   const TeamsListMembersLegacyRole._(this.value);
 
-  factory TeamsListMembersLegacyRole.fromJson(String value) => TeamsListMembersLegacyRole._(value);
+  factory TeamsListMembersLegacyRole.fromJson(String value) =>
+      TeamsListMembersLegacyRole._(value);
 
   static const member = TeamsListMembersLegacyRole._('member');
   static const maintainer = TeamsListMembersLegacyRole._('maintainer');
@@ -18,10 +18,13 @@ final class TeamsListMembersLegacyRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamsListMembersLegacyRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeamsListMembersLegacyRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

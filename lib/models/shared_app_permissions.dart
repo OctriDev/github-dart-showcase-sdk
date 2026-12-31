@@ -8,136 +8,202 @@ part of 'shared.dart';
 class AppPermissions implements SdkJsonModel {
   /// The level of permission to grant the access token for GitHub Actions workflows, workflow runs, and artifacts.
   final AppPermissionsActions? actions;
+
   /// The level of permission to grant the access token for repository creation, deletion, settings, teams, and
   /// collaborators creation.
   final AppPermissionsAdministration? administration;
+
   /// The level of permission to grant the access token to create and retrieve build artifact metadata records.
   final AppPermissionsArtifactMetadata? artifactMetadata;
+
   /// The level of permission to create and retrieve the access token for repository attestations.
   final AppPermissionsAttestations? attestations;
+
   /// The level of permission to grant the access token for checks on code.
   final AppPermissionsChecks? checks;
+
   /// The level of permission to grant the access token to view and manage code quality data.
   final AppPermissionsCodeQuality? codeQuality;
+
   /// The level of permission to grant the access token to create, edit, delete, and list Codespaces.
   final AppPermissionsCodespaces? codespaces;
+
   /// The level of permission to grant the access token for repository contents, commits, branches, downloads, releases,
   /// and merges.
   final AppPermissionsContents? contents;
+
   /// The level of permission to grant the access token to manage Dependabot secrets.
   final AppPermissionsDependabotSecrets? dependabotSecrets;
+
   /// The level of permission to grant the access token for deployments and deployment statuses.
   final AppPermissionsDeployments? deployments;
+
   /// The level of permission to grant the access token for discussions and related comments and labels.
   final AppPermissionsDiscussions? discussions;
+
   /// The level of permission to grant the access token for managing repository environments.
   final AppPermissionsEnvironments? environments;
+
   /// The level of permission to grant the access token for issues and related comments, assignees, labels, and
   /// milestones.
   final AppPermissionsIssues? issues;
+
   /// The level of permission to grant the access token to manage the merge queues for a repository.
   final AppPermissionsMergeQueues? mergeQueues;
+
   /// The level of permission to grant the access token to search repositories, list collaborators, and access
   /// repository metadata.
   final AppPermissionsMetadata? metadata;
+
   /// The level of permission to grant the access token for packages published to GitHub Packages.
   final AppPermissionsPackages? packages;
+
   /// The level of permission to grant the access token to retrieve Pages statuses, configuration, and builds, as well
   /// as create new builds.
   final AppPermissionsPages? pages;
+
   /// The level of permission to grant the access token for pull requests and related comments, assignees, labels,
   /// milestones, and merges.
   final AppPermissionsPullRequests? pullRequests;
+
   /// The level of permission to grant the access token to view and edit custom properties for a repository, when
   /// allowed by the property.
   final AppPermissionsRepositoryCustomProperties? repositoryCustomProperties;
+
   /// The level of permission to grant the access token to manage the post-receive hooks for a repository.
   final AppPermissionsRepositoryHooks? repositoryHooks;
+
   /// The level of permission to grant the access token to manage repository projects, columns, and cards.
   final AppPermissionsRepositoryProjects? repositoryProjects;
+
   /// The level of permission to grant the access token to view and manage secret scanning alerts.
   final AppPermissionsSecretScanningAlerts? secretScanningAlerts;
+
   /// The level of permission to grant the access token to manage repository secrets.
   final AppPermissionsSecrets? secrets;
+
   /// The level of permission to grant the access token to view and manage security events like code scanning alerts.
   final AppPermissionsSecurityEvents? securityEvents;
+
   /// The level of permission to grant the access token to manage just a single file.
   final AppPermissionsSingleFile? singleFile;
+
   /// The level of permission to grant the access token for commit statuses.
   final AppPermissionsStatuses? statuses;
+
   /// The level of permission to grant the access token to manage Dependabot alerts.
   final AppPermissionsVulnerabilityAlerts? vulnerabilityAlerts;
+
   /// The level of permission to grant the access token to update GitHub Actions workflow files.
   final AppPermissionsWorkflows? workflows;
+
   /// The level of permission to grant the access token to view and edit custom properties for an organization, when
   /// allowed by the property.
-  final AppPermissionsCustomPropertiesForOrganizations? customPropertiesForOrganizations;
+  final AppPermissionsCustomPropertiesForOrganizations?
+      customPropertiesForOrganizations;
+
   /// The level of permission to grant the access token for organization teams and members.
   final AppPermissionsMembers? members;
+
   /// The level of permission to grant the access token to manage access to an organization.
   final AppPermissionsOrganizationAdministration? organizationAdministration;
+
   /// The level of permission to grant the access token for custom repository roles management.
   final AppPermissionsOrganizationCustomRoles? organizationCustomRoles;
+
   /// The level of permission to grant the access token for custom organization roles management.
   final AppPermissionsOrganizationCustomOrgRoles? organizationCustomOrgRoles;
+
   /// The level of permission to grant the access token for repository custom properties management at the organization
   /// level.
-  final AppPermissionsOrganizationCustomProperties? organizationCustomProperties;
+  final AppPermissionsOrganizationCustomProperties?
+      organizationCustomProperties;
+
   /// The level of permission to grant the access token for managing access to GitHub Copilot for members of an
   /// organization with a Copilot Business subscription. This property is in public preview and is subject to change.
-  final AppPermissionsOrganizationCopilotSeatManagement? organizationCopilotSeatManagement;
+  final AppPermissionsOrganizationCopilotSeatManagement?
+      organizationCopilotSeatManagement;
+
   /// The level of permission to grant the access token to view and manage Copilot cloud agent settings for an
   /// organization.
-  final AppPermissionsOrganizationCopilotAgentSettings? organizationCopilotAgentSettings;
+  final AppPermissionsOrganizationCopilotAgentSettings?
+      organizationCopilotAgentSettings;
+
   /// The level of permission to grant the access token to make Copilot requests billed to the organization where the
   /// app is installed. This property is in public preview and is subject to change.
   final AppPermissionsOrganizationCopilotRequests? organizationCopilotRequests;
+
   /// The level of permission to grant the access token for managing external custom properties for repositories in an
   /// organization.
-  final AppPermissionsOrganizationExternalPropertiesForRepos? organizationExternalPropertiesForRepos;
+  final AppPermissionsOrganizationExternalPropertiesForRepos?
+      organizationExternalPropertiesForRepos;
+
   /// The level of permission to grant the access token to view and manage announcement banners for an organization.
-  final AppPermissionsOrganizationAnnouncementBanners? organizationAnnouncementBanners;
+  final AppPermissionsOrganizationAnnouncementBanners?
+      organizationAnnouncementBanners;
+
   /// The level of permission to grant the access token to view events triggered by an activity in an organization.
   final AppPermissionsOrganizationEvents? organizationEvents;
+
   /// The level of permission to grant the access token to manage the post-receive hooks for an organization.
   final AppPermissionsOrganizationHooks? organizationHooks;
+
   /// The level of permission to grant the access token for viewing and managing fine-grained personal access token
   /// requests to an organization.
-  final AppPermissionsOrganizationPersonalAccessTokens? organizationPersonalAccessTokens;
+  final AppPermissionsOrganizationPersonalAccessTokens?
+      organizationPersonalAccessTokens;
+
   /// The level of permission to grant the access token for viewing and managing fine-grained personal access tokens
   /// that have been approved by an organization.
-  final AppPermissionsOrganizationPersonalAccessTokenRequests? organizationPersonalAccessTokenRequests;
+  final AppPermissionsOrganizationPersonalAccessTokenRequests?
+      organizationPersonalAccessTokenRequests;
+
   /// The level of permission to grant the access token for viewing an organization's plan.
   final AppPermissionsOrganizationPlan? organizationPlan;
+
   /// The level of permission to grant the access token to manage organization projects and projects public preview
   /// (where available).
   final AppPermissionsOrganizationProjects? organizationProjects;
+
   /// The level of permission to grant the access token for organization packages published to GitHub Packages.
   final AppPermissionsOrganizationPackages? organizationPackages;
+
   /// The level of permission to grant the access token to manage organization secrets.
   final AppPermissionsOrganizationSecrets? organizationSecrets;
+
   /// The level of permission to grant the access token to view and manage GitHub Actions self-hosted runners available
   /// to an organization.
-  final AppPermissionsOrganizationSelfHostedRunners? organizationSelfHostedRunners;
+  final AppPermissionsOrganizationSelfHostedRunners?
+      organizationSelfHostedRunners;
+
   /// The level of permission to grant the access token to view and manage users blocked by the organization.
   final AppPermissionsOrganizationUserBlocking? organizationUserBlocking;
+
   /// The level of permission to grant the access token to manage the email addresses belonging to a user.
   final AppPermissionsEmailAddresses? emailAddresses;
+
   /// The level of permission to grant the access token to manage the followers belonging to a user.
   final AppPermissionsFollowers? followers;
+
   /// The level of permission to grant the access token to manage git SSH keys.
   final AppPermissionsGitSshKeys? gitSshKeys;
+
   /// The level of permission to grant the access token to view and manage GPG keys belonging to a user.
   final AppPermissionsGpgKeys? gpgKeys;
+
   /// The level of permission to grant the access token to view and manage interaction limits on a repository.
   final AppPermissionsInteractionLimits? interactionLimits;
+
   /// The level of permission to grant the access token to manage the profile settings belonging to a user.
   final AppPermissionsProfile? profile;
+
   /// The level of permission to grant the access token to list and manage repositories a user is starring.
   final AppPermissionsStarring? starring;
+
   /// The level of permission to grant the access token for organization custom properties management at the enterprise
   /// level.
-  final AppPermissionsEnterpriseCustomPropertiesForOrganizations? enterpriseCustomPropertiesForOrganizations;
+  final AppPermissionsEnterpriseCustomPropertiesForOrganizations?
+      enterpriseCustomPropertiesForOrganizations;
 
   const AppPermissions({
     this.actions,
@@ -228,21 +294,28 @@ class AppPermissions implements SdkJsonModel {
     AppPermissionsStatuses? statuses,
     AppPermissionsVulnerabilityAlerts? vulnerabilityAlerts,
     AppPermissionsWorkflows? workflows,
-    AppPermissionsCustomPropertiesForOrganizations? customPropertiesForOrganizations,
+    AppPermissionsCustomPropertiesForOrganizations?
+        customPropertiesForOrganizations,
     AppPermissionsMembers? members,
     AppPermissionsOrganizationAdministration? organizationAdministration,
     AppPermissionsOrganizationCustomRoles? organizationCustomRoles,
     AppPermissionsOrganizationCustomOrgRoles? organizationCustomOrgRoles,
     AppPermissionsOrganizationCustomProperties? organizationCustomProperties,
-    AppPermissionsOrganizationCopilotSeatManagement? organizationCopilotSeatManagement,
-    AppPermissionsOrganizationCopilotAgentSettings? organizationCopilotAgentSettings,
+    AppPermissionsOrganizationCopilotSeatManagement?
+        organizationCopilotSeatManagement,
+    AppPermissionsOrganizationCopilotAgentSettings?
+        organizationCopilotAgentSettings,
     AppPermissionsOrganizationCopilotRequests? organizationCopilotRequests,
-    AppPermissionsOrganizationExternalPropertiesForRepos? organizationExternalPropertiesForRepos,
-    AppPermissionsOrganizationAnnouncementBanners? organizationAnnouncementBanners,
+    AppPermissionsOrganizationExternalPropertiesForRepos?
+        organizationExternalPropertiesForRepos,
+    AppPermissionsOrganizationAnnouncementBanners?
+        organizationAnnouncementBanners,
     AppPermissionsOrganizationEvents? organizationEvents,
     AppPermissionsOrganizationHooks? organizationHooks,
-    AppPermissionsOrganizationPersonalAccessTokens? organizationPersonalAccessTokens,
-    AppPermissionsOrganizationPersonalAccessTokenRequests? organizationPersonalAccessTokenRequests,
+    AppPermissionsOrganizationPersonalAccessTokens?
+        organizationPersonalAccessTokens,
+    AppPermissionsOrganizationPersonalAccessTokenRequests?
+        organizationPersonalAccessTokenRequests,
     AppPermissionsOrganizationPlan? organizationPlan,
     AppPermissionsOrganizationProjects? organizationProjects,
     AppPermissionsOrganizationPackages? organizationPackages,
@@ -256,7 +329,8 @@ class AppPermissions implements SdkJsonModel {
     AppPermissionsInteractionLimits? interactionLimits,
     AppPermissionsProfile? profile,
     AppPermissionsStarring? starring,
-    AppPermissionsEnterpriseCustomPropertiesForOrganizations? enterpriseCustomPropertiesForOrganizations,
+    AppPermissionsEnterpriseCustomPropertiesForOrganizations?
+        enterpriseCustomPropertiesForOrganizations,
   }) get copyWith => _copyWith;
 
   AppPermissions _copyWith({
@@ -317,405 +391,615 @@ class AppPermissions implements SdkJsonModel {
     Object? profile = sdkOmittedValue,
     Object? starring = sdkOmittedValue,
     Object? enterpriseCustomPropertiesForOrganizations = sdkOmittedValue,
-  }) => AppPermissions(
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as AppPermissionsActions?,
-    administration: identical(
-      administration,
-      sdkOmittedValue,
-    ) ? this.administration : administration as AppPermissionsAdministration?,
-    artifactMetadata: identical(
-      artifactMetadata,
-      sdkOmittedValue,
-    ) ? this.artifactMetadata : artifactMetadata as AppPermissionsArtifactMetadata?,
-    attestations: identical(
-      attestations,
-      sdkOmittedValue,
-    ) ? this.attestations : attestations as AppPermissionsAttestations?,
-    checks: identical(checks, sdkOmittedValue) ? this.checks : checks as AppPermissionsChecks?,
-    codeQuality: identical(codeQuality, sdkOmittedValue) ? this.codeQuality : codeQuality as AppPermissionsCodeQuality?,
-    codespaces: identical(codespaces, sdkOmittedValue) ? this.codespaces : codespaces as AppPermissionsCodespaces?,
-    contents: identical(contents, sdkOmittedValue) ? this.contents : contents as AppPermissionsContents?,
-    dependabotSecrets: identical(
-      dependabotSecrets,
-      sdkOmittedValue,
-    ) ? this.dependabotSecrets : dependabotSecrets as AppPermissionsDependabotSecrets?,
-    deployments: identical(deployments, sdkOmittedValue) ? this.deployments : deployments as AppPermissionsDeployments?,
-    discussions: identical(discussions, sdkOmittedValue) ? this.discussions : discussions as AppPermissionsDiscussions?,
-    environments: identical(
-      environments,
-      sdkOmittedValue,
-    ) ? this.environments : environments as AppPermissionsEnvironments?,
-    issues: identical(issues, sdkOmittedValue) ? this.issues : issues as AppPermissionsIssues?,
-    mergeQueues: identical(mergeQueues, sdkOmittedValue) ? this.mergeQueues : mergeQueues as AppPermissionsMergeQueues?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as AppPermissionsMetadata?,
-    packages: identical(packages, sdkOmittedValue) ? this.packages : packages as AppPermissionsPackages?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as AppPermissionsPages?,
-    pullRequests: identical(
-      pullRequests,
-      sdkOmittedValue,
-    ) ? this.pullRequests : pullRequests as AppPermissionsPullRequests?,
-    repositoryCustomProperties: identical(
-      repositoryCustomProperties,
-      sdkOmittedValue,
-    ) ? this.repositoryCustomProperties : repositoryCustomProperties as AppPermissionsRepositoryCustomProperties?,
-    repositoryHooks: identical(
-      repositoryHooks,
-      sdkOmittedValue,
-    ) ? this.repositoryHooks : repositoryHooks as AppPermissionsRepositoryHooks?,
-    repositoryProjects: identical(
-      repositoryProjects,
-      sdkOmittedValue,
-    ) ? this.repositoryProjects : repositoryProjects as AppPermissionsRepositoryProjects?,
-    secretScanningAlerts: identical(
-      secretScanningAlerts,
-      sdkOmittedValue,
-    ) ? this.secretScanningAlerts : secretScanningAlerts as AppPermissionsSecretScanningAlerts?,
-    secrets: identical(secrets, sdkOmittedValue) ? this.secrets : secrets as AppPermissionsSecrets?,
-    securityEvents: identical(
-      securityEvents,
-      sdkOmittedValue,
-    ) ? this.securityEvents : securityEvents as AppPermissionsSecurityEvents?,
-    singleFile: identical(singleFile, sdkOmittedValue) ? this.singleFile : singleFile as AppPermissionsSingleFile?,
-    statuses: identical(statuses, sdkOmittedValue) ? this.statuses : statuses as AppPermissionsStatuses?,
-    vulnerabilityAlerts: identical(
-      vulnerabilityAlerts,
-      sdkOmittedValue,
-    ) ? this.vulnerabilityAlerts : vulnerabilityAlerts as AppPermissionsVulnerabilityAlerts?,
-    workflows: identical(workflows, sdkOmittedValue) ? this.workflows : workflows as AppPermissionsWorkflows?,
-    customPropertiesForOrganizations: identical(
-      customPropertiesForOrganizations,
-      sdkOmittedValue,
-    )
-      ? this.customPropertiesForOrganizations
-      : customPropertiesForOrganizations as AppPermissionsCustomPropertiesForOrganizations?,
-    members: identical(members, sdkOmittedValue) ? this.members : members as AppPermissionsMembers?,
-    organizationAdministration: identical(
-      organizationAdministration,
-      sdkOmittedValue,
-    ) ? this.organizationAdministration : organizationAdministration as AppPermissionsOrganizationAdministration?,
-    organizationCustomRoles: identical(
-      organizationCustomRoles,
-      sdkOmittedValue,
-    ) ? this.organizationCustomRoles : organizationCustomRoles as AppPermissionsOrganizationCustomRoles?,
-    organizationCustomOrgRoles: identical(
-      organizationCustomOrgRoles,
-      sdkOmittedValue,
-    ) ? this.organizationCustomOrgRoles : organizationCustomOrgRoles as AppPermissionsOrganizationCustomOrgRoles?,
-    organizationCustomProperties: identical(
-      organizationCustomProperties,
-      sdkOmittedValue,
-    ) ? this.organizationCustomProperties : organizationCustomProperties as AppPermissionsOrganizationCustomProperties?,
-    organizationCopilotSeatManagement: identical(
-      organizationCopilotSeatManagement,
-      sdkOmittedValue,
-    )
-      ? this.organizationCopilotSeatManagement
-      : organizationCopilotSeatManagement as AppPermissionsOrganizationCopilotSeatManagement?,
-    organizationCopilotAgentSettings: identical(
-      organizationCopilotAgentSettings,
-      sdkOmittedValue,
-    )
-      ? this.organizationCopilotAgentSettings
-      : organizationCopilotAgentSettings as AppPermissionsOrganizationCopilotAgentSettings?,
-    organizationCopilotRequests: identical(
-      organizationCopilotRequests,
-      sdkOmittedValue,
-    ) ? this.organizationCopilotRequests : organizationCopilotRequests as AppPermissionsOrganizationCopilotRequests?,
-    organizationExternalPropertiesForRepos: identical(
-      organizationExternalPropertiesForRepos,
-      sdkOmittedValue,
-    )
-      ? this.organizationExternalPropertiesForRepos
-      : organizationExternalPropertiesForRepos as AppPermissionsOrganizationExternalPropertiesForRepos?,
-    organizationAnnouncementBanners: identical(
-      organizationAnnouncementBanners,
-      sdkOmittedValue,
-    )
-      ? this.organizationAnnouncementBanners
-      : organizationAnnouncementBanners as AppPermissionsOrganizationAnnouncementBanners?,
-    organizationEvents: identical(
-      organizationEvents,
-      sdkOmittedValue,
-    ) ? this.organizationEvents : organizationEvents as AppPermissionsOrganizationEvents?,
-    organizationHooks: identical(
-      organizationHooks,
-      sdkOmittedValue,
-    ) ? this.organizationHooks : organizationHooks as AppPermissionsOrganizationHooks?,
-    organizationPersonalAccessTokens: identical(
-      organizationPersonalAccessTokens,
-      sdkOmittedValue,
-    )
-      ? this.organizationPersonalAccessTokens
-      : organizationPersonalAccessTokens as AppPermissionsOrganizationPersonalAccessTokens?,
-    organizationPersonalAccessTokenRequests: identical(
-      organizationPersonalAccessTokenRequests,
-      sdkOmittedValue,
-    )
-      ? this.organizationPersonalAccessTokenRequests
-      : organizationPersonalAccessTokenRequests as AppPermissionsOrganizationPersonalAccessTokenRequests?,
-    organizationPlan: identical(
-      organizationPlan,
-      sdkOmittedValue,
-    ) ? this.organizationPlan : organizationPlan as AppPermissionsOrganizationPlan?,
-    organizationProjects: identical(
-      organizationProjects,
-      sdkOmittedValue,
-    ) ? this.organizationProjects : organizationProjects as AppPermissionsOrganizationProjects?,
-    organizationPackages: identical(
-      organizationPackages,
-      sdkOmittedValue,
-    ) ? this.organizationPackages : organizationPackages as AppPermissionsOrganizationPackages?,
-    organizationSecrets: identical(
-      organizationSecrets,
-      sdkOmittedValue,
-    ) ? this.organizationSecrets : organizationSecrets as AppPermissionsOrganizationSecrets?,
-    organizationSelfHostedRunners: identical(
-      organizationSelfHostedRunners,
-      sdkOmittedValue,
-    )
-      ? this.organizationSelfHostedRunners
-      : organizationSelfHostedRunners as AppPermissionsOrganizationSelfHostedRunners?,
-    organizationUserBlocking: identical(
-      organizationUserBlocking,
-      sdkOmittedValue,
-    ) ? this.organizationUserBlocking : organizationUserBlocking as AppPermissionsOrganizationUserBlocking?,
-    emailAddresses: identical(
-      emailAddresses,
-      sdkOmittedValue,
-    ) ? this.emailAddresses : emailAddresses as AppPermissionsEmailAddresses?,
-    followers: identical(followers, sdkOmittedValue) ? this.followers : followers as AppPermissionsFollowers?,
-    gitSshKeys: identical(gitSshKeys, sdkOmittedValue) ? this.gitSshKeys : gitSshKeys as AppPermissionsGitSshKeys?,
-    gpgKeys: identical(gpgKeys, sdkOmittedValue) ? this.gpgKeys : gpgKeys as AppPermissionsGpgKeys?,
-    interactionLimits: identical(
-      interactionLimits,
-      sdkOmittedValue,
-    ) ? this.interactionLimits : interactionLimits as AppPermissionsInteractionLimits?,
-    profile: identical(profile, sdkOmittedValue) ? this.profile : profile as AppPermissionsProfile?,
-    starring: identical(starring, sdkOmittedValue) ? this.starring : starring as AppPermissionsStarring?,
-    enterpriseCustomPropertiesForOrganizations: identical(
-      enterpriseCustomPropertiesForOrganizations,
-      sdkOmittedValue,
-    )
-      ? this.enterpriseCustomPropertiesForOrganizations
-      : enterpriseCustomPropertiesForOrganizations as AppPermissionsEnterpriseCustomPropertiesForOrganizations?,
-  );
+  }) =>
+      AppPermissions(
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as AppPermissionsActions?,
+        administration: identical(
+          administration,
+          sdkOmittedValue,
+        )
+            ? this.administration
+            : administration as AppPermissionsAdministration?,
+        artifactMetadata: identical(
+          artifactMetadata,
+          sdkOmittedValue,
+        )
+            ? this.artifactMetadata
+            : artifactMetadata as AppPermissionsArtifactMetadata?,
+        attestations: identical(
+          attestations,
+          sdkOmittedValue,
+        )
+            ? this.attestations
+            : attestations as AppPermissionsAttestations?,
+        checks: identical(checks, sdkOmittedValue)
+            ? this.checks
+            : checks as AppPermissionsChecks?,
+        codeQuality: identical(codeQuality, sdkOmittedValue)
+            ? this.codeQuality
+            : codeQuality as AppPermissionsCodeQuality?,
+        codespaces: identical(codespaces, sdkOmittedValue)
+            ? this.codespaces
+            : codespaces as AppPermissionsCodespaces?,
+        contents: identical(contents, sdkOmittedValue)
+            ? this.contents
+            : contents as AppPermissionsContents?,
+        dependabotSecrets: identical(
+          dependabotSecrets,
+          sdkOmittedValue,
+        )
+            ? this.dependabotSecrets
+            : dependabotSecrets as AppPermissionsDependabotSecrets?,
+        deployments: identical(deployments, sdkOmittedValue)
+            ? this.deployments
+            : deployments as AppPermissionsDeployments?,
+        discussions: identical(discussions, sdkOmittedValue)
+            ? this.discussions
+            : discussions as AppPermissionsDiscussions?,
+        environments: identical(
+          environments,
+          sdkOmittedValue,
+        )
+            ? this.environments
+            : environments as AppPermissionsEnvironments?,
+        issues: identical(issues, sdkOmittedValue)
+            ? this.issues
+            : issues as AppPermissionsIssues?,
+        mergeQueues: identical(mergeQueues, sdkOmittedValue)
+            ? this.mergeQueues
+            : mergeQueues as AppPermissionsMergeQueues?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as AppPermissionsMetadata?,
+        packages: identical(packages, sdkOmittedValue)
+            ? this.packages
+            : packages as AppPermissionsPackages?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as AppPermissionsPages?,
+        pullRequests: identical(
+          pullRequests,
+          sdkOmittedValue,
+        )
+            ? this.pullRequests
+            : pullRequests as AppPermissionsPullRequests?,
+        repositoryCustomProperties: identical(
+          repositoryCustomProperties,
+          sdkOmittedValue,
+        )
+            ? this.repositoryCustomProperties
+            : repositoryCustomProperties
+                as AppPermissionsRepositoryCustomProperties?,
+        repositoryHooks: identical(
+          repositoryHooks,
+          sdkOmittedValue,
+        )
+            ? this.repositoryHooks
+            : repositoryHooks as AppPermissionsRepositoryHooks?,
+        repositoryProjects: identical(
+          repositoryProjects,
+          sdkOmittedValue,
+        )
+            ? this.repositoryProjects
+            : repositoryProjects as AppPermissionsRepositoryProjects?,
+        secretScanningAlerts: identical(
+          secretScanningAlerts,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningAlerts
+            : secretScanningAlerts as AppPermissionsSecretScanningAlerts?,
+        secrets: identical(secrets, sdkOmittedValue)
+            ? this.secrets
+            : secrets as AppPermissionsSecrets?,
+        securityEvents: identical(
+          securityEvents,
+          sdkOmittedValue,
+        )
+            ? this.securityEvents
+            : securityEvents as AppPermissionsSecurityEvents?,
+        singleFile: identical(singleFile, sdkOmittedValue)
+            ? this.singleFile
+            : singleFile as AppPermissionsSingleFile?,
+        statuses: identical(statuses, sdkOmittedValue)
+            ? this.statuses
+            : statuses as AppPermissionsStatuses?,
+        vulnerabilityAlerts: identical(
+          vulnerabilityAlerts,
+          sdkOmittedValue,
+        )
+            ? this.vulnerabilityAlerts
+            : vulnerabilityAlerts as AppPermissionsVulnerabilityAlerts?,
+        workflows: identical(workflows, sdkOmittedValue)
+            ? this.workflows
+            : workflows as AppPermissionsWorkflows?,
+        customPropertiesForOrganizations: identical(
+          customPropertiesForOrganizations,
+          sdkOmittedValue,
+        )
+            ? this.customPropertiesForOrganizations
+            : customPropertiesForOrganizations
+                as AppPermissionsCustomPropertiesForOrganizations?,
+        members: identical(members, sdkOmittedValue)
+            ? this.members
+            : members as AppPermissionsMembers?,
+        organizationAdministration: identical(
+          organizationAdministration,
+          sdkOmittedValue,
+        )
+            ? this.organizationAdministration
+            : organizationAdministration
+                as AppPermissionsOrganizationAdministration?,
+        organizationCustomRoles: identical(
+          organizationCustomRoles,
+          sdkOmittedValue,
+        )
+            ? this.organizationCustomRoles
+            : organizationCustomRoles as AppPermissionsOrganizationCustomRoles?,
+        organizationCustomOrgRoles: identical(
+          organizationCustomOrgRoles,
+          sdkOmittedValue,
+        )
+            ? this.organizationCustomOrgRoles
+            : organizationCustomOrgRoles
+                as AppPermissionsOrganizationCustomOrgRoles?,
+        organizationCustomProperties: identical(
+          organizationCustomProperties,
+          sdkOmittedValue,
+        )
+            ? this.organizationCustomProperties
+            : organizationCustomProperties
+                as AppPermissionsOrganizationCustomProperties?,
+        organizationCopilotSeatManagement: identical(
+          organizationCopilotSeatManagement,
+          sdkOmittedValue,
+        )
+            ? this.organizationCopilotSeatManagement
+            : organizationCopilotSeatManagement
+                as AppPermissionsOrganizationCopilotSeatManagement?,
+        organizationCopilotAgentSettings: identical(
+          organizationCopilotAgentSettings,
+          sdkOmittedValue,
+        )
+            ? this.organizationCopilotAgentSettings
+            : organizationCopilotAgentSettings
+                as AppPermissionsOrganizationCopilotAgentSettings?,
+        organizationCopilotRequests: identical(
+          organizationCopilotRequests,
+          sdkOmittedValue,
+        )
+            ? this.organizationCopilotRequests
+            : organizationCopilotRequests
+                as AppPermissionsOrganizationCopilotRequests?,
+        organizationExternalPropertiesForRepos: identical(
+          organizationExternalPropertiesForRepos,
+          sdkOmittedValue,
+        )
+            ? this.organizationExternalPropertiesForRepos
+            : organizationExternalPropertiesForRepos
+                as AppPermissionsOrganizationExternalPropertiesForRepos?,
+        organizationAnnouncementBanners: identical(
+          organizationAnnouncementBanners,
+          sdkOmittedValue,
+        )
+            ? this.organizationAnnouncementBanners
+            : organizationAnnouncementBanners
+                as AppPermissionsOrganizationAnnouncementBanners?,
+        organizationEvents: identical(
+          organizationEvents,
+          sdkOmittedValue,
+        )
+            ? this.organizationEvents
+            : organizationEvents as AppPermissionsOrganizationEvents?,
+        organizationHooks: identical(
+          organizationHooks,
+          sdkOmittedValue,
+        )
+            ? this.organizationHooks
+            : organizationHooks as AppPermissionsOrganizationHooks?,
+        organizationPersonalAccessTokens: identical(
+          organizationPersonalAccessTokens,
+          sdkOmittedValue,
+        )
+            ? this.organizationPersonalAccessTokens
+            : organizationPersonalAccessTokens
+                as AppPermissionsOrganizationPersonalAccessTokens?,
+        organizationPersonalAccessTokenRequests: identical(
+          organizationPersonalAccessTokenRequests,
+          sdkOmittedValue,
+        )
+            ? this.organizationPersonalAccessTokenRequests
+            : organizationPersonalAccessTokenRequests
+                as AppPermissionsOrganizationPersonalAccessTokenRequests?,
+        organizationPlan: identical(
+          organizationPlan,
+          sdkOmittedValue,
+        )
+            ? this.organizationPlan
+            : organizationPlan as AppPermissionsOrganizationPlan?,
+        organizationProjects: identical(
+          organizationProjects,
+          sdkOmittedValue,
+        )
+            ? this.organizationProjects
+            : organizationProjects as AppPermissionsOrganizationProjects?,
+        organizationPackages: identical(
+          organizationPackages,
+          sdkOmittedValue,
+        )
+            ? this.organizationPackages
+            : organizationPackages as AppPermissionsOrganizationPackages?,
+        organizationSecrets: identical(
+          organizationSecrets,
+          sdkOmittedValue,
+        )
+            ? this.organizationSecrets
+            : organizationSecrets as AppPermissionsOrganizationSecrets?,
+        organizationSelfHostedRunners: identical(
+          organizationSelfHostedRunners,
+          sdkOmittedValue,
+        )
+            ? this.organizationSelfHostedRunners
+            : organizationSelfHostedRunners
+                as AppPermissionsOrganizationSelfHostedRunners?,
+        organizationUserBlocking: identical(
+          organizationUserBlocking,
+          sdkOmittedValue,
+        )
+            ? this.organizationUserBlocking
+            : organizationUserBlocking
+                as AppPermissionsOrganizationUserBlocking?,
+        emailAddresses: identical(
+          emailAddresses,
+          sdkOmittedValue,
+        )
+            ? this.emailAddresses
+            : emailAddresses as AppPermissionsEmailAddresses?,
+        followers: identical(followers, sdkOmittedValue)
+            ? this.followers
+            : followers as AppPermissionsFollowers?,
+        gitSshKeys: identical(gitSshKeys, sdkOmittedValue)
+            ? this.gitSshKeys
+            : gitSshKeys as AppPermissionsGitSshKeys?,
+        gpgKeys: identical(gpgKeys, sdkOmittedValue)
+            ? this.gpgKeys
+            : gpgKeys as AppPermissionsGpgKeys?,
+        interactionLimits: identical(
+          interactionLimits,
+          sdkOmittedValue,
+        )
+            ? this.interactionLimits
+            : interactionLimits as AppPermissionsInteractionLimits?,
+        profile: identical(profile, sdkOmittedValue)
+            ? this.profile
+            : profile as AppPermissionsProfile?,
+        starring: identical(starring, sdkOmittedValue)
+            ? this.starring
+            : starring as AppPermissionsStarring?,
+        enterpriseCustomPropertiesForOrganizations: identical(
+          enterpriseCustomPropertiesForOrganizations,
+          sdkOmittedValue,
+        )
+            ? this.enterpriseCustomPropertiesForOrganizations
+            : enterpriseCustomPropertiesForOrganizations
+                as AppPermissionsEnterpriseCustomPropertiesForOrganizations?,
+      );
 
-  factory AppPermissions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppPermissions(
-    actions: json['actions'] != null ? AppPermissionsActions.fromJson(json['actions'] as String) : null,
-    administration: json['administration'] != null
-      ? AppPermissionsAdministration.fromJson(json['administration'] as String)
-      : null,
-    artifactMetadata: json['artifact_metadata'] != null
-      ? AppPermissionsArtifactMetadata.fromJson(json['artifact_metadata'] as String)
-      : null,
-    attestations: json['attestations'] != null
-      ? AppPermissionsAttestations.fromJson(json['attestations'] as String)
-      : null,
-    checks: json['checks'] != null ? AppPermissionsChecks.fromJson(json['checks'] as String) : null,
-    codeQuality: json['code_quality'] != null
-      ? AppPermissionsCodeQuality.fromJson(json['code_quality'] as String)
-      : null,
-    codespaces: json['codespaces'] != null ? AppPermissionsCodespaces.fromJson(json['codespaces'] as String) : null,
-    contents: json['contents'] != null ? AppPermissionsContents.fromJson(json['contents'] as String) : null,
-    dependabotSecrets: json['dependabot_secrets'] != null
-      ? AppPermissionsDependabotSecrets.fromJson(json['dependabot_secrets'] as String)
-      : null,
-    deployments: json['deployments'] != null ? AppPermissionsDeployments.fromJson(json['deployments'] as String) : null,
-    discussions: json['discussions'] != null ? AppPermissionsDiscussions.fromJson(json['discussions'] as String) : null,
-    environments: json['environments'] != null
-      ? AppPermissionsEnvironments.fromJson(json['environments'] as String)
-      : null,
-    issues: json['issues'] != null ? AppPermissionsIssues.fromJson(json['issues'] as String) : null,
-    mergeQueues: json['merge_queues'] != null
-      ? AppPermissionsMergeQueues.fromJson(json['merge_queues'] as String)
-      : null,
-    metadata: json['metadata'] != null ? AppPermissionsMetadata.fromJson(json['metadata'] as String) : null,
-    packages: json['packages'] != null ? AppPermissionsPackages.fromJson(json['packages'] as String) : null,
-    pages: json['pages'] != null ? AppPermissionsPages.fromJson(json['pages'] as String) : null,
-    pullRequests: json['pull_requests'] != null
-      ? AppPermissionsPullRequests.fromJson(json['pull_requests'] as String)
-      : null,
-    repositoryCustomProperties: json['repository_custom_properties'] != null
-      ? AppPermissionsRepositoryCustomProperties.fromJson(
-      json['repository_custom_properties'] as String
-    ) : null,
-    repositoryHooks: json['repository_hooks'] != null
-      ? AppPermissionsRepositoryHooks.fromJson(json['repository_hooks'] as String)
-      : null,
-    repositoryProjects: json['repository_projects'] != null
-      ? AppPermissionsRepositoryProjects.fromJson(json['repository_projects'] as String)
-      : null,
-    secretScanningAlerts: json['secret_scanning_alerts'] != null ? AppPermissionsSecretScanningAlerts.fromJson(
-      json['secret_scanning_alerts'] as String
-    ) : null,
-    secrets: json['secrets'] != null ? AppPermissionsSecrets.fromJson(json['secrets'] as String) : null,
-    securityEvents: json['security_events'] != null
-      ? AppPermissionsSecurityEvents.fromJson(json['security_events'] as String)
-      : null,
-    singleFile: json['single_file'] != null ? AppPermissionsSingleFile.fromJson(json['single_file'] as String) : null,
-    statuses: json['statuses'] != null ? AppPermissionsStatuses.fromJson(json['statuses'] as String) : null,
-    vulnerabilityAlerts: json['vulnerability_alerts'] != null
-      ? AppPermissionsVulnerabilityAlerts.fromJson(json['vulnerability_alerts'] as String)
-      : null,
-    workflows: json['workflows'] != null ? AppPermissionsWorkflows.fromJson(json['workflows'] as String) : null,
-    customPropertiesForOrganizations: json['custom_properties_for_organizations'] != null
-      ? AppPermissionsCustomPropertiesForOrganizations.fromJson(
-      json['custom_properties_for_organizations'] as String
-    ) : null,
-    members: json['members'] != null ? AppPermissionsMembers.fromJson(json['members'] as String) : null,
-    organizationAdministration: json['organization_administration'] != null
-      ? AppPermissionsOrganizationAdministration.fromJson(
-      json['organization_administration'] as String
-    ) : null,
-    organizationCustomRoles: json['organization_custom_roles'] != null ? AppPermissionsOrganizationCustomRoles.fromJson(
-      json['organization_custom_roles'] as String
-    ) : null,
-    organizationCustomOrgRoles: json['organization_custom_org_roles'] != null
-      ? AppPermissionsOrganizationCustomOrgRoles.fromJson(
-      json['organization_custom_org_roles'] as String
-    ) : null,
-    organizationCustomProperties: json['organization_custom_properties'] != null
-      ? AppPermissionsOrganizationCustomProperties.fromJson(
-      json['organization_custom_properties'] as String
-    ) : null,
-    organizationCopilotSeatManagement: json['organization_copilot_seat_management'] != null
-      ? AppPermissionsOrganizationCopilotSeatManagement.fromJson(
-      json['organization_copilot_seat_management'] as String
-    ) : null,
-    organizationCopilotAgentSettings: json['organization_copilot_agent_settings'] != null
-      ? AppPermissionsOrganizationCopilotAgentSettings.fromJson(
-      json['organization_copilot_agent_settings'] as String
-    ) : null,
-    organizationCopilotRequests: json['organization_copilot_requests'] != null
-      ? AppPermissionsOrganizationCopilotRequests.fromJson(
-      json['organization_copilot_requests'] as String
-    ) : null,
-    organizationExternalPropertiesForRepos: json[
-      'organization_external_properties_for_repos'
-    ] != null ? AppPermissionsOrganizationExternalPropertiesForRepos.fromJson(
-      json['organization_external_properties_for_repos'] as String
-    ) : null,
-    organizationAnnouncementBanners: json['organization_announcement_banners'] != null
-      ? AppPermissionsOrganizationAnnouncementBanners.fromJson(
-      json['organization_announcement_banners'] as String
-    ) : null,
-    organizationEvents: json['organization_events'] != null
-      ? AppPermissionsOrganizationEvents.fromJson(json['organization_events'] as String)
-      : null,
-    organizationHooks: json['organization_hooks'] != null
-      ? AppPermissionsOrganizationHooks.fromJson(json['organization_hooks'] as String)
-      : null,
-    organizationPersonalAccessTokens: json['organization_personal_access_tokens'] != null
-      ? AppPermissionsOrganizationPersonalAccessTokens.fromJson(
-      json['organization_personal_access_tokens'] as String
-    ) : null,
-    organizationPersonalAccessTokenRequests: json[
-      'organization_personal_access_token_requests'
-    ] != null ? AppPermissionsOrganizationPersonalAccessTokenRequests.fromJson(
-      json['organization_personal_access_token_requests'] as String
-    ) : null,
-    organizationPlan: json['organization_plan'] != null
-      ? AppPermissionsOrganizationPlan.fromJson(json['organization_plan'] as String)
-      : null,
-    organizationProjects: json['organization_projects'] != null
-      ? AppPermissionsOrganizationProjects.fromJson(json['organization_projects'] as String)
-      : null,
-    organizationPackages: json['organization_packages'] != null
-      ? AppPermissionsOrganizationPackages.fromJson(json['organization_packages'] as String)
-      : null,
-    organizationSecrets: json['organization_secrets'] != null
-      ? AppPermissionsOrganizationSecrets.fromJson(json['organization_secrets'] as String)
-      : null,
-    organizationSelfHostedRunners: json['organization_self_hosted_runners'] != null
-      ? AppPermissionsOrganizationSelfHostedRunners.fromJson(
-      json['organization_self_hosted_runners'] as String
-    ) : null,
-    organizationUserBlocking: json['organization_user_blocking'] != null
-      ? AppPermissionsOrganizationUserBlocking.fromJson(
-      json['organization_user_blocking'] as String
-    ) : null,
-    emailAddresses: json['email_addresses'] != null
-      ? AppPermissionsEmailAddresses.fromJson(json['email_addresses'] as String)
-      : null,
-    followers: json['followers'] != null ? AppPermissionsFollowers.fromJson(json['followers'] as String) : null,
-    gitSshKeys: json['git_ssh_keys'] != null ? AppPermissionsGitSshKeys.fromJson(json['git_ssh_keys'] as String) : null,
-    gpgKeys: json['gpg_keys'] != null ? AppPermissionsGpgKeys.fromJson(json['gpg_keys'] as String) : null,
-    interactionLimits: json['interaction_limits'] != null
-      ? AppPermissionsInteractionLimits.fromJson(json['interaction_limits'] as String)
-      : null,
-    profile: json['profile'] != null ? AppPermissionsProfile.fromJson(json['profile'] as String) : null,
-    starring: json['starring'] != null ? AppPermissionsStarring.fromJson(json['starring'] as String) : null,
-    enterpriseCustomPropertiesForOrganizations: json[
-      'enterprise_custom_properties_for_organizations'
-    ] != null ? AppPermissionsEnterpriseCustomPropertiesForOrganizations.fromJson(
-      json['enterprise_custom_properties_for_organizations'] as String
-    ) : null,
-  ), json);
+  factory AppPermissions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppPermissions(
+        actions: json['actions'] != null
+            ? AppPermissionsActions.fromJson(json['actions'] as String)
+            : null,
+        administration: json['administration'] != null
+            ? AppPermissionsAdministration.fromJson(
+                json['administration'] as String)
+            : null,
+        artifactMetadata: json['artifact_metadata'] != null
+            ? AppPermissionsArtifactMetadata.fromJson(
+                json['artifact_metadata'] as String)
+            : null,
+        attestations: json['attestations'] != null
+            ? AppPermissionsAttestations.fromJson(
+                json['attestations'] as String)
+            : null,
+        checks: json['checks'] != null
+            ? AppPermissionsChecks.fromJson(json['checks'] as String)
+            : null,
+        codeQuality: json['code_quality'] != null
+            ? AppPermissionsCodeQuality.fromJson(json['code_quality'] as String)
+            : null,
+        codespaces: json['codespaces'] != null
+            ? AppPermissionsCodespaces.fromJson(json['codespaces'] as String)
+            : null,
+        contents: json['contents'] != null
+            ? AppPermissionsContents.fromJson(json['contents'] as String)
+            : null,
+        dependabotSecrets: json['dependabot_secrets'] != null
+            ? AppPermissionsDependabotSecrets.fromJson(
+                json['dependabot_secrets'] as String)
+            : null,
+        deployments: json['deployments'] != null
+            ? AppPermissionsDeployments.fromJson(json['deployments'] as String)
+            : null,
+        discussions: json['discussions'] != null
+            ? AppPermissionsDiscussions.fromJson(json['discussions'] as String)
+            : null,
+        environments: json['environments'] != null
+            ? AppPermissionsEnvironments.fromJson(
+                json['environments'] as String)
+            : null,
+        issues: json['issues'] != null
+            ? AppPermissionsIssues.fromJson(json['issues'] as String)
+            : null,
+        mergeQueues: json['merge_queues'] != null
+            ? AppPermissionsMergeQueues.fromJson(json['merge_queues'] as String)
+            : null,
+        metadata: json['metadata'] != null
+            ? AppPermissionsMetadata.fromJson(json['metadata'] as String)
+            : null,
+        packages: json['packages'] != null
+            ? AppPermissionsPackages.fromJson(json['packages'] as String)
+            : null,
+        pages: json['pages'] != null
+            ? AppPermissionsPages.fromJson(json['pages'] as String)
+            : null,
+        pullRequests: json['pull_requests'] != null
+            ? AppPermissionsPullRequests.fromJson(
+                json['pull_requests'] as String)
+            : null,
+        repositoryCustomProperties: json['repository_custom_properties'] != null
+            ? AppPermissionsRepositoryCustomProperties.fromJson(
+                json['repository_custom_properties'] as String)
+            : null,
+        repositoryHooks: json['repository_hooks'] != null
+            ? AppPermissionsRepositoryHooks.fromJson(
+                json['repository_hooks'] as String)
+            : null,
+        repositoryProjects: json['repository_projects'] != null
+            ? AppPermissionsRepositoryProjects.fromJson(
+                json['repository_projects'] as String)
+            : null,
+        secretScanningAlerts: json['secret_scanning_alerts'] != null
+            ? AppPermissionsSecretScanningAlerts.fromJson(
+                json['secret_scanning_alerts'] as String)
+            : null,
+        secrets: json['secrets'] != null
+            ? AppPermissionsSecrets.fromJson(json['secrets'] as String)
+            : null,
+        securityEvents: json['security_events'] != null
+            ? AppPermissionsSecurityEvents.fromJson(
+                json['security_events'] as String)
+            : null,
+        singleFile: json['single_file'] != null
+            ? AppPermissionsSingleFile.fromJson(json['single_file'] as String)
+            : null,
+        statuses: json['statuses'] != null
+            ? AppPermissionsStatuses.fromJson(json['statuses'] as String)
+            : null,
+        vulnerabilityAlerts: json['vulnerability_alerts'] != null
+            ? AppPermissionsVulnerabilityAlerts.fromJson(
+                json['vulnerability_alerts'] as String)
+            : null,
+        workflows: json['workflows'] != null
+            ? AppPermissionsWorkflows.fromJson(json['workflows'] as String)
+            : null,
+        customPropertiesForOrganizations:
+            json['custom_properties_for_organizations'] != null
+                ? AppPermissionsCustomPropertiesForOrganizations.fromJson(
+                    json['custom_properties_for_organizations'] as String)
+                : null,
+        members: json['members'] != null
+            ? AppPermissionsMembers.fromJson(json['members'] as String)
+            : null,
+        organizationAdministration: json['organization_administration'] != null
+            ? AppPermissionsOrganizationAdministration.fromJson(
+                json['organization_administration'] as String)
+            : null,
+        organizationCustomRoles: json['organization_custom_roles'] != null
+            ? AppPermissionsOrganizationCustomRoles.fromJson(
+                json['organization_custom_roles'] as String)
+            : null,
+        organizationCustomOrgRoles:
+            json['organization_custom_org_roles'] != null
+                ? AppPermissionsOrganizationCustomOrgRoles.fromJson(
+                    json['organization_custom_org_roles'] as String)
+                : null,
+        organizationCustomProperties:
+            json['organization_custom_properties'] != null
+                ? AppPermissionsOrganizationCustomProperties.fromJson(
+                    json['organization_custom_properties'] as String)
+                : null,
+        organizationCopilotSeatManagement:
+            json['organization_copilot_seat_management'] != null
+                ? AppPermissionsOrganizationCopilotSeatManagement.fromJson(
+                    json['organization_copilot_seat_management'] as String)
+                : null,
+        organizationCopilotAgentSettings:
+            json['organization_copilot_agent_settings'] != null
+                ? AppPermissionsOrganizationCopilotAgentSettings.fromJson(
+                    json['organization_copilot_agent_settings'] as String)
+                : null,
+        organizationCopilotRequests:
+            json['organization_copilot_requests'] != null
+                ? AppPermissionsOrganizationCopilotRequests.fromJson(
+                    json['organization_copilot_requests'] as String)
+                : null,
+        organizationExternalPropertiesForRepos:
+            json['organization_external_properties_for_repos'] != null
+                ? AppPermissionsOrganizationExternalPropertiesForRepos.fromJson(
+                    json['organization_external_properties_for_repos']
+                        as String)
+                : null,
+        organizationAnnouncementBanners:
+            json['organization_announcement_banners'] != null
+                ? AppPermissionsOrganizationAnnouncementBanners.fromJson(
+                    json['organization_announcement_banners'] as String)
+                : null,
+        organizationEvents: json['organization_events'] != null
+            ? AppPermissionsOrganizationEvents.fromJson(
+                json['organization_events'] as String)
+            : null,
+        organizationHooks: json['organization_hooks'] != null
+            ? AppPermissionsOrganizationHooks.fromJson(
+                json['organization_hooks'] as String)
+            : null,
+        organizationPersonalAccessTokens:
+            json['organization_personal_access_tokens'] != null
+                ? AppPermissionsOrganizationPersonalAccessTokens.fromJson(
+                    json['organization_personal_access_tokens'] as String)
+                : null,
+        organizationPersonalAccessTokenRequests: json[
+                    'organization_personal_access_token_requests'] !=
+                null
+            ? AppPermissionsOrganizationPersonalAccessTokenRequests.fromJson(
+                json['organization_personal_access_token_requests'] as String)
+            : null,
+        organizationPlan: json['organization_plan'] != null
+            ? AppPermissionsOrganizationPlan.fromJson(
+                json['organization_plan'] as String)
+            : null,
+        organizationProjects: json['organization_projects'] != null
+            ? AppPermissionsOrganizationProjects.fromJson(
+                json['organization_projects'] as String)
+            : null,
+        organizationPackages: json['organization_packages'] != null
+            ? AppPermissionsOrganizationPackages.fromJson(
+                json['organization_packages'] as String)
+            : null,
+        organizationSecrets: json['organization_secrets'] != null
+            ? AppPermissionsOrganizationSecrets.fromJson(
+                json['organization_secrets'] as String)
+            : null,
+        organizationSelfHostedRunners:
+            json['organization_self_hosted_runners'] != null
+                ? AppPermissionsOrganizationSelfHostedRunners.fromJson(
+                    json['organization_self_hosted_runners'] as String)
+                : null,
+        organizationUserBlocking: json['organization_user_blocking'] != null
+            ? AppPermissionsOrganizationUserBlocking.fromJson(
+                json['organization_user_blocking'] as String)
+            : null,
+        emailAddresses: json['email_addresses'] != null
+            ? AppPermissionsEmailAddresses.fromJson(
+                json['email_addresses'] as String)
+            : null,
+        followers: json['followers'] != null
+            ? AppPermissionsFollowers.fromJson(json['followers'] as String)
+            : null,
+        gitSshKeys: json['git_ssh_keys'] != null
+            ? AppPermissionsGitSshKeys.fromJson(json['git_ssh_keys'] as String)
+            : null,
+        gpgKeys: json['gpg_keys'] != null
+            ? AppPermissionsGpgKeys.fromJson(json['gpg_keys'] as String)
+            : null,
+        interactionLimits: json['interaction_limits'] != null
+            ? AppPermissionsInteractionLimits.fromJson(
+                json['interaction_limits'] as String)
+            : null,
+        profile: json['profile'] != null
+            ? AppPermissionsProfile.fromJson(json['profile'] as String)
+            : null,
+        starring: json['starring'] != null
+            ? AppPermissionsStarring.fromJson(json['starring'] as String)
+            : null,
+        enterpriseCustomPropertiesForOrganizations:
+            json['enterprise_custom_properties_for_organizations'] != null
+                ? AppPermissionsEnterpriseCustomPropertiesForOrganizations
+                    .fromJson(
+                        json['enterprise_custom_properties_for_organizations']
+                            as String)
+                : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (actions case final value?) 'actions': value.toJson(),
-    if (administration case final value?) 'administration': value.toJson(),
-    if (artifactMetadata case final value?) 'artifact_metadata': value.toJson(),
-    if (attestations case final value?) 'attestations': value.toJson(),
-    if (checks case final value?) 'checks': value.toJson(),
-    if (codeQuality case final value?) 'code_quality': value.toJson(),
-    if (codespaces case final value?) 'codespaces': value.toJson(),
-    if (contents case final value?) 'contents': value.toJson(),
-    if (dependabotSecrets case final value?) 'dependabot_secrets': value.toJson(),
-    if (deployments case final value?) 'deployments': value.toJson(),
-    if (discussions case final value?) 'discussions': value.toJson(),
-    if (environments case final value?) 'environments': value.toJson(),
-    if (issues case final value?) 'issues': value.toJson(),
-    if (mergeQueues case final value?) 'merge_queues': value.toJson(),
-    if (metadata case final value?) 'metadata': value.toJson(),
-    if (packages case final value?) 'packages': value.toJson(),
-    if (pages case final value?) 'pages': value.toJson(),
-    if (pullRequests case final value?) 'pull_requests': value.toJson(),
-    if (repositoryCustomProperties case final value?) 'repository_custom_properties': value.toJson(),
-    if (repositoryHooks case final value?) 'repository_hooks': value.toJson(),
-    if (repositoryProjects case final value?) 'repository_projects': value.toJson(),
-    if (secretScanningAlerts case final value?) 'secret_scanning_alerts': value.toJson(),
-    if (secrets case final value?) 'secrets': value.toJson(),
-    if (securityEvents case final value?) 'security_events': value.toJson(),
-    if (singleFile case final value?) 'single_file': value.toJson(),
-    if (statuses case final value?) 'statuses': value.toJson(),
-    if (vulnerabilityAlerts case final value?) 'vulnerability_alerts': value.toJson(),
-    if (workflows case final value?) 'workflows': value.toJson(),
-    if (customPropertiesForOrganizations case final value?) 'custom_properties_for_organizations': value.toJson(),
-    if (members case final value?) 'members': value.toJson(),
-    if (organizationAdministration case final value?) 'organization_administration': value.toJson(),
-    if (organizationCustomRoles case final value?) 'organization_custom_roles': value.toJson(),
-    if (organizationCustomOrgRoles case final value?) 'organization_custom_org_roles': value.toJson(),
-    if (organizationCustomProperties case final value?) 'organization_custom_properties': value.toJson(),
-    if (organizationCopilotSeatManagement case final value?) 'organization_copilot_seat_management': value.toJson(),
-    if (organizationCopilotAgentSettings case final value?) 'organization_copilot_agent_settings': value.toJson(),
-    if (organizationCopilotRequests case final value?) 'organization_copilot_requests': value.toJson(),
-    if (
-      organizationExternalPropertiesForRepos case final value?
-    ) 'organization_external_properties_for_repos': value.toJson(),
-    if (organizationAnnouncementBanners case final value?) 'organization_announcement_banners': value.toJson(),
-    if (organizationEvents case final value?) 'organization_events': value.toJson(),
-    if (organizationHooks case final value?) 'organization_hooks': value.toJson(),
-    if (organizationPersonalAccessTokens case final value?) 'organization_personal_access_tokens': value.toJson(),
-    if (
-      organizationPersonalAccessTokenRequests case final value?
-    ) 'organization_personal_access_token_requests': value.toJson(),
-    if (organizationPlan case final value?) 'organization_plan': value.toJson(),
-    if (organizationProjects case final value?) 'organization_projects': value.toJson(),
-    if (organizationPackages case final value?) 'organization_packages': value.toJson(),
-    if (organizationSecrets case final value?) 'organization_secrets': value.toJson(),
-    if (organizationSelfHostedRunners case final value?) 'organization_self_hosted_runners': value.toJson(),
-    if (organizationUserBlocking case final value?) 'organization_user_blocking': value.toJson(),
-    if (emailAddresses case final value?) 'email_addresses': value.toJson(),
-    if (followers case final value?) 'followers': value.toJson(),
-    if (gitSshKeys case final value?) 'git_ssh_keys': value.toJson(),
-    if (gpgKeys case final value?) 'gpg_keys': value.toJson(),
-    if (interactionLimits case final value?) 'interaction_limits': value.toJson(),
-    if (profile case final value?) 'profile': value.toJson(),
-    if (starring case final value?) 'starring': value.toJson(),
-    if (
-      enterpriseCustomPropertiesForOrganizations case final value?
-    ) 'enterprise_custom_properties_for_organizations': value.toJson(),
-  };
+        if (actions case final value?) 'actions': value.toJson(),
+        if (administration case final value?) 'administration': value.toJson(),
+        if (artifactMetadata case final value?)
+          'artifact_metadata': value.toJson(),
+        if (attestations case final value?) 'attestations': value.toJson(),
+        if (checks case final value?) 'checks': value.toJson(),
+        if (codeQuality case final value?) 'code_quality': value.toJson(),
+        if (codespaces case final value?) 'codespaces': value.toJson(),
+        if (contents case final value?) 'contents': value.toJson(),
+        if (dependabotSecrets case final value?)
+          'dependabot_secrets': value.toJson(),
+        if (deployments case final value?) 'deployments': value.toJson(),
+        if (discussions case final value?) 'discussions': value.toJson(),
+        if (environments case final value?) 'environments': value.toJson(),
+        if (issues case final value?) 'issues': value.toJson(),
+        if (mergeQueues case final value?) 'merge_queues': value.toJson(),
+        if (metadata case final value?) 'metadata': value.toJson(),
+        if (packages case final value?) 'packages': value.toJson(),
+        if (pages case final value?) 'pages': value.toJson(),
+        if (pullRequests case final value?) 'pull_requests': value.toJson(),
+        if (repositoryCustomProperties case final value?)
+          'repository_custom_properties': value.toJson(),
+        if (repositoryHooks case final value?)
+          'repository_hooks': value.toJson(),
+        if (repositoryProjects case final value?)
+          'repository_projects': value.toJson(),
+        if (secretScanningAlerts case final value?)
+          'secret_scanning_alerts': value.toJson(),
+        if (secrets case final value?) 'secrets': value.toJson(),
+        if (securityEvents case final value?) 'security_events': value.toJson(),
+        if (singleFile case final value?) 'single_file': value.toJson(),
+        if (statuses case final value?) 'statuses': value.toJson(),
+        if (vulnerabilityAlerts case final value?)
+          'vulnerability_alerts': value.toJson(),
+        if (workflows case final value?) 'workflows': value.toJson(),
+        if (customPropertiesForOrganizations case final value?)
+          'custom_properties_for_organizations': value.toJson(),
+        if (members case final value?) 'members': value.toJson(),
+        if (organizationAdministration case final value?)
+          'organization_administration': value.toJson(),
+        if (organizationCustomRoles case final value?)
+          'organization_custom_roles': value.toJson(),
+        if (organizationCustomOrgRoles case final value?)
+          'organization_custom_org_roles': value.toJson(),
+        if (organizationCustomProperties case final value?)
+          'organization_custom_properties': value.toJson(),
+        if (organizationCopilotSeatManagement case final value?)
+          'organization_copilot_seat_management': value.toJson(),
+        if (organizationCopilotAgentSettings case final value?)
+          'organization_copilot_agent_settings': value.toJson(),
+        if (organizationCopilotRequests case final value?)
+          'organization_copilot_requests': value.toJson(),
+        if (organizationExternalPropertiesForRepos case final value?)
+          'organization_external_properties_for_repos': value.toJson(),
+        if (organizationAnnouncementBanners case final value?)
+          'organization_announcement_banners': value.toJson(),
+        if (organizationEvents case final value?)
+          'organization_events': value.toJson(),
+        if (organizationHooks case final value?)
+          'organization_hooks': value.toJson(),
+        if (organizationPersonalAccessTokens case final value?)
+          'organization_personal_access_tokens': value.toJson(),
+        if (organizationPersonalAccessTokenRequests case final value?)
+          'organization_personal_access_token_requests': value.toJson(),
+        if (organizationPlan case final value?)
+          'organization_plan': value.toJson(),
+        if (organizationProjects case final value?)
+          'organization_projects': value.toJson(),
+        if (organizationPackages case final value?)
+          'organization_packages': value.toJson(),
+        if (organizationSecrets case final value?)
+          'organization_secrets': value.toJson(),
+        if (organizationSelfHostedRunners case final value?)
+          'organization_self_hosted_runners': value.toJson(),
+        if (organizationUserBlocking case final value?)
+          'organization_user_blocking': value.toJson(),
+        if (emailAddresses case final value?) 'email_addresses': value.toJson(),
+        if (followers case final value?) 'followers': value.toJson(),
+        if (gitSshKeys case final value?) 'git_ssh_keys': value.toJson(),
+        if (gpgKeys case final value?) 'gpg_keys': value.toJson(),
+        if (interactionLimits case final value?)
+          'interaction_limits': value.toJson(),
+        if (profile case final value?) 'profile': value.toJson(),
+        if (starring case final value?) 'starring': value.toJson(),
+        if (enterpriseCustomPropertiesForOrganizations case final value?)
+          'enterprise_custom_properties_for_organizations': value.toJson(),
+      };
 }

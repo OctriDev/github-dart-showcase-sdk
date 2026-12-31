@@ -5,22 +5,25 @@ part of 'issues_issues.dart';
 
 // issues_issues domain models
 final class IssuesListCommentsForRepoDirection {
-
   final String value;
 
   const IssuesListCommentsForRepoDirection._(this.value);
 
-  factory IssuesListCommentsForRepoDirection.fromJson(String value) => IssuesListCommentsForRepoDirection._(value);
+  factory IssuesListCommentsForRepoDirection.fromJson(String value) =>
+      IssuesListCommentsForRepoDirection._(value);
 
   static const asc = IssuesListCommentsForRepoDirection._('asc');
   static const desc = IssuesListCommentsForRepoDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListCommentsForRepoDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListCommentsForRepoDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

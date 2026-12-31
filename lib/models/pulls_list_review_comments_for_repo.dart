@@ -5,34 +5,36 @@ part of 'pulls.dart';
 
 // pulls domain models
 final class PullsListReviewCommentsForRepoDirection {
-
   final String value;
 
   const PullsListReviewCommentsForRepoDirection._(this.value);
 
   factory PullsListReviewCommentsForRepoDirection.fromJson(String value) =>
-    PullsListReviewCommentsForRepoDirection._(value);
+      PullsListReviewCommentsForRepoDirection._(value);
 
   static const asc = PullsListReviewCommentsForRepoDirection._('asc');
   static const desc = PullsListReviewCommentsForRepoDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsListReviewCommentsForRepoDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsListReviewCommentsForRepoDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PullsListReviewCommentsForRepoSort {
-
   final String value;
 
   const PullsListReviewCommentsForRepoSort._(this.value);
 
-  factory PullsListReviewCommentsForRepoSort.fromJson(String value) => PullsListReviewCommentsForRepoSort._(value);
+  factory PullsListReviewCommentsForRepoSort.fromJson(String value) =>
+      PullsListReviewCommentsForRepoSort._(value);
 
   static const created = PullsListReviewCommentsForRepoSort._('created');
   static const updated = PullsListReviewCommentsForRepoSort._('updated');
@@ -40,10 +42,13 @@ final class PullsListReviewCommentsForRepoSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsListReviewCommentsForRepoSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsListReviewCommentsForRepoSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

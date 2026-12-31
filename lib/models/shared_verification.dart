@@ -8,12 +8,16 @@ part of 'shared.dart';
 class Verification implements SdkJsonModel {
   /// Required `boolean` value serialized in the `verified` wire field.
   final bool verified;
+
   /// Required `string` value serialized in the `reason` wire field.
   final String reason;
+
   /// Required `string` value serialized in the `payload` wire field.
   final String? payload;
+
   /// Required `string` value serialized in the `signature` wire field.
   final String? signature;
+
   /// Required `string` value serialized in the `verified_at` wire field.
   final String? verifiedAt;
 
@@ -39,28 +43,40 @@ class Verification implements SdkJsonModel {
     Object? payload = sdkOmittedValue,
     Object? signature = sdkOmittedValue,
     Object? verifiedAt = sdkOmittedValue,
-  }) => Verification(
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String,
-    payload: identical(payload, sdkOmittedValue) ? this.payload : payload as String?,
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as String?,
-    verifiedAt: identical(verifiedAt, sdkOmittedValue) ? this.verifiedAt : verifiedAt as String?,
-  );
+  }) =>
+      Verification(
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool,
+        reason:
+            identical(reason, sdkOmittedValue) ? this.reason : reason as String,
+        payload: identical(payload, sdkOmittedValue)
+            ? this.payload
+            : payload as String?,
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as String?,
+        verifiedAt: identical(verifiedAt, sdkOmittedValue)
+            ? this.verifiedAt
+            : verifiedAt as String?,
+      );
 
-  factory Verification.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Verification(
-    verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
-    reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
-    payload: json['payload'] as String?,
-    signature: json['signature'] as String?,
-    verifiedAt: json['verified_at'] as String?,
-  ), json);
+  factory Verification.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Verification(
+        verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
+        reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
+        payload: json['payload'] as String?,
+        signature: json['signature'] as String?,
+        verifiedAt: json['verified_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'verified': verified,
-    'reason': reason,
-    'payload': payload,
-    'signature': signature,
-    'verified_at': verifiedAt,
-  };
+        'verified': verified,
+        'reason': reason,
+        'payload': payload,
+        'signature': signature,
+        'verified_at': verifiedAt,
+      };
 }

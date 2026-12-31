@@ -8,14 +8,19 @@ part of 'activity.dart';
 class Actor implements SdkJsonModel {
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `login` wire field.
   final String login;
+
   /// Optional `string` value serialized in the `display_login` wire field.
   final String? displayLogin;
+
   /// Required `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String avatarUrl;
 
@@ -44,31 +49,41 @@ class Actor implements SdkJsonModel {
     Object? gravatarId = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? avatarUrl = sdkOmittedValue,
-  }) => Actor(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    displayLogin: identical(displayLogin, sdkOmittedValue) ? this.displayLogin : displayLogin as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-  );
+  }) =>
+      Actor(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        displayLogin: identical(displayLogin, sdkOmittedValue)
+            ? this.displayLogin
+            : displayLogin as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+      );
 
-  factory Actor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Actor(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    displayLogin: json['display_login'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-  ), json);
+  factory Actor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Actor(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        login: sdkRequired<String>(json['login'] as String?, 'login'),
+        displayLogin: json['display_login'] as String?,
+        gravatarId: json['gravatar_id'] as String?,
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        avatarUrl:
+            sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'login': login,
-    if (displayLogin case final value?) 'display_login': value,
-    'gravatar_id': gravatarId,
-    'url': url,
-    'avatar_url': avatarUrl,
-  };
+        'id': id,
+        'login': login,
+        if (displayLogin case final value?) 'display_login': value,
+        'gravatar_id': gravatarId,
+        'url': url,
+        'avatar_url': avatarUrl,
+      };
 }

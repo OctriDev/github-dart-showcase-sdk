@@ -5,21 +5,29 @@ part of 'webhook_deployment_review_rejected.dart';
 
 // webhook_deployment_review_rejected domain models
 /// Required object value serialized in the `workflow_job_runs[]` wire field.
-class WebhookDeploymentReviewRejectedWorkflowJobRunsItem implements SdkJsonModel {
+class WebhookDeploymentReviewRejectedWorkflowJobRunsItem
+    implements SdkJsonModel {
   /// Optional `string` value serialized in the `conclusion` wire field.
   final String? conclusion;
+
   /// Optional `string` value serialized in the `created_at` wire field.
   final String? createdAt;
+
   /// Optional `string` value serialized in the `environment` wire field.
   final String? environment;
+
   /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `string` value serialized in the `status` wire field.
   final String? status;
+
   /// Optional `string` value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
@@ -54,75 +62,104 @@ class WebhookDeploymentReviewRejectedWorkflowJobRunsItem implements SdkJsonModel
     Object? name = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhookDeploymentReviewRejectedWorkflowJobRunsItem(
-    conclusion: identical(conclusion, sdkOmittedValue) ? this.conclusion : conclusion as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      WebhookDeploymentReviewRejectedWorkflowJobRunsItem(
+        conclusion: identical(conclusion, sdkOmittedValue)
+            ? this.conclusion
+            : conclusion as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory WebhookDeploymentReviewRejectedWorkflowJobRunsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentReviewRejectedWorkflowJobRunsItem(
-    conclusion: json['conclusion'] as String?,
-    createdAt: json['created_at'] as String?,
-    environment: json['environment'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    status: json['status'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory WebhookDeploymentReviewRejectedWorkflowJobRunsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentReviewRejectedWorkflowJobRunsItem(
+            conclusion: json['conclusion'] as String?,
+            createdAt: json['created_at'] as String?,
+            environment: json['environment'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            status: json['status'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (conclusion case final value?) 'conclusion': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (environment case final value?) 'environment': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (conclusion case final value?) 'conclusion': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (environment case final value?) 'environment': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// Typed representation of the `WebhookDeploymentReviewRejected` API schema.
 class WebhookDeploymentReviewRejected implements SdkJsonModel {
   /// Required enumerated value serialized in the `action` wire field.
   final WebhookDeploymentReviewRejectedAction action;
+
   /// Optional object value serialized in the `approver` wire field.
   final WebhooksApprover? approver;
+
   /// Optional `string` value serialized in the `comment` wire field.
   final String? comment;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// Optional array value serialized in the `reviewers` wire field.
   final List<WebhooksReviewersItem>? reviewers;
+
   /// A GitHub user.
   final SimpleUser sender;
+
   /// Required `string` value serialized in the `since` wire field.
   final String since;
+
   /// Optional object value serialized in the `workflow_job_run` wire field.
   final WebhooksWorkflowJobRun? workflowJobRun;
+
   /// Optional array value serialized in the `workflow_job_runs` wire field.
-  final List<WebhookDeploymentReviewRejectedWorkflowJobRunsItem>? workflowJobRuns;
+  final List<WebhookDeploymentReviewRejectedWorkflowJobRunsItem>?
+      workflowJobRuns;
+
   /// Required object value serialized in the `workflow_run` wire field.
   final WebhookDeploymentReviewRejectedWorkflowRun? workflowRun;
 
@@ -172,91 +209,141 @@ class WebhookDeploymentReviewRejected implements SdkJsonModel {
     Object? workflowJobRun = sdkOmittedValue,
     Object? workflowJobRuns = sdkOmittedValue,
     Object? workflowRun = sdkOmittedValue,
-  }) => WebhookDeploymentReviewRejected(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookDeploymentReviewRejectedAction,
-    approver: identical(approver, sdkOmittedValue) ? this.approver : approver as WebhooksApprover?,
-    comment: identical(comment, sdkOmittedValue) ? this.comment : comment as String?,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    reviewers: identical(reviewers, sdkOmittedValue) ? this.reviewers : reviewers as List<WebhooksReviewersItem>?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-    since: identical(since, sdkOmittedValue) ? this.since : since as String,
-    workflowJobRun: identical(
-      workflowJobRun,
-      sdkOmittedValue,
-    ) ? this.workflowJobRun : workflowJobRun as WebhooksWorkflowJobRun?,
-    workflowJobRuns: identical(
-      workflowJobRuns,
-      sdkOmittedValue,
-    ) ? this.workflowJobRuns : workflowJobRuns as List<WebhookDeploymentReviewRejectedWorkflowJobRunsItem>?,
-    workflowRun: identical(
-      workflowRun,
-      sdkOmittedValue,
-    ) ? this.workflowRun : workflowRun as WebhookDeploymentReviewRejectedWorkflowRun?,
-  );
+  }) =>
+      WebhookDeploymentReviewRejected(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookDeploymentReviewRejectedAction,
+        approver: identical(approver, sdkOmittedValue)
+            ? this.approver
+            : approver as WebhooksApprover?,
+        comment: identical(comment, sdkOmittedValue)
+            ? this.comment
+            : comment as String?,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        reviewers: identical(reviewers, sdkOmittedValue)
+            ? this.reviewers
+            : reviewers as List<WebhooksReviewersItem>?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+        since: identical(since, sdkOmittedValue) ? this.since : since as String,
+        workflowJobRun: identical(
+          workflowJobRun,
+          sdkOmittedValue,
+        )
+            ? this.workflowJobRun
+            : workflowJobRun as WebhooksWorkflowJobRun?,
+        workflowJobRuns: identical(
+          workflowJobRuns,
+          sdkOmittedValue,
+        )
+            ? this.workflowJobRuns
+            : workflowJobRuns
+                as List<WebhookDeploymentReviewRejectedWorkflowJobRunsItem>?,
+        workflowRun: identical(
+          workflowRun,
+          sdkOmittedValue,
+        )
+            ? this.workflowRun
+            : workflowRun as WebhookDeploymentReviewRejectedWorkflowRun?,
+      );
 
   factory WebhookDeploymentReviewRejected.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentReviewRejected(
-    action: sdkRequired<WebhookDeploymentReviewRejectedAction>(
-      json['action'] != null ? WebhookDeploymentReviewRejectedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    approver: json['approver'] != null ? WebhooksApprover.fromJson(json['approver'] as Map<String, dynamic>) : null,
-    comment: json['comment'] as String?,
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: sdkRequired<OrganizationSimpleWebhooks>(
-      json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-        json['organization'] as Map<String, dynamic>
-      ) : null,
-      'organization',
-    ),
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    reviewers: (json['reviewers'] as List?)?.map(
-      (e) => WebhooksReviewersItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-    since: sdkRequired<String>(json['since'] as String?, 'since'),
-    workflowJobRun: json['workflow_job_run'] != null ? WebhooksWorkflowJobRun.fromJson(
-      json['workflow_job_run'] as Map<String, dynamic>
-    ) : null,
-    workflowJobRuns: (json['workflow_job_runs'] as List?)?.map(
-      (e) => WebhookDeploymentReviewRejectedWorkflowJobRunsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    workflowRun: json['workflow_run'] != null ? WebhookDeploymentReviewRejectedWorkflowRun.fromJson(
-      json['workflow_run'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          WebhookDeploymentReviewRejected(
+            action: sdkRequired<WebhookDeploymentReviewRejectedAction>(
+              json['action'] != null
+                  ? WebhookDeploymentReviewRejectedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            approver: json['approver'] != null
+                ? WebhooksApprover.fromJson(
+                    json['approver'] as Map<String, dynamic>)
+                : null,
+            comment: json['comment'] as String?,
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: sdkRequired<OrganizationSimpleWebhooks>(
+              json['organization'] != null
+                  ? OrganizationSimpleWebhooks.fromJson(
+                      json['organization'] as Map<String, dynamic>)
+                  : null,
+              'organization',
+            ),
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            reviewers: (json['reviewers'] as List?)
+                ?.map((e) =>
+                    WebhooksReviewersItem.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+            since: sdkRequired<String>(json['since'] as String?, 'since'),
+            workflowJobRun: json['workflow_job_run'] != null
+                ? WebhooksWorkflowJobRun.fromJson(
+                    json['workflow_job_run'] as Map<String, dynamic>)
+                : null,
+            workflowJobRuns: (json['workflow_job_runs'] as List?)
+                ?.map((e) =>
+                    WebhookDeploymentReviewRejectedWorkflowJobRunsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            workflowRun: json['workflow_run'] != null
+                ? WebhookDeploymentReviewRejectedWorkflowRun.fromJson(
+                    json['workflow_run'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (approver case final value?) 'approver': value.toJson(),
-    if (comment case final value?) 'comment': value,
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'organization': organization.toJson(),
-    'repository': repository.toJson(),
-    if (reviewers case final value?) 'reviewers': value.map((item) => item.toJson()).toList(),
-    'sender': sender.toJson(),
-    'since': since,
-    if (workflowJobRun case final value?) 'workflow_job_run': value.toJson(),
-    if (workflowJobRuns case final value?) 'workflow_job_runs': value.map((item) => item.toJson()).toList(),
-    'workflow_run': workflowRun?.toJson(),
-  };
+        'action': action.toJson(),
+        if (approver case final value?) 'approver': value.toJson(),
+        if (comment case final value?) 'comment': value,
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'organization': organization.toJson(),
+        'repository': repository.toJson(),
+        if (reviewers case final value?)
+          'reviewers': value.map((item) => item.toJson()).toList(),
+        'sender': sender.toJson(),
+        'since': since,
+        if (workflowJobRun case final value?)
+          'workflow_job_run': value.toJson(),
+        if (workflowJobRuns case final value?)
+          'workflow_job_runs': value.map((item) => item.toJson()).toList(),
+        'workflow_run': workflowRun?.toJson(),
+      };
 }

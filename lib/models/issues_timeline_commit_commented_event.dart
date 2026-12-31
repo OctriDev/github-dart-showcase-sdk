@@ -8,14 +8,18 @@ part of 'issues_timeline.dart';
 class TimelineCommitCommentedEvent implements SdkJsonModel {
   /// Optional `string` value serialized in the `event` wire field.
   final String? event;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// Optional `string` value serialized in the `commit_id` wire field.
   final String? commitId;
+
   /// Optional array value serialized in the `comments` wire field.
   final List<CommitComment>? comments;
 
-  const TimelineCommitCommentedEvent({this.event, this.nodeId, this.commitId, this.comments});
+  const TimelineCommitCommentedEvent(
+      {this.event, this.nodeId, this.commitId, this.comments});
 
   TimelineCommitCommentedEvent Function({
     String? event,
@@ -29,26 +33,39 @@ class TimelineCommitCommentedEvent implements SdkJsonModel {
     Object? nodeId = sdkOmittedValue,
     Object? commitId = sdkOmittedValue,
     Object? comments = sdkOmittedValue,
-  }) => TimelineCommitCommentedEvent(
-    event: identical(event, sdkOmittedValue) ? this.event : event as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    comments: identical(comments, sdkOmittedValue) ? this.comments : comments as List<CommitComment>?,
-  );
+  }) =>
+      TimelineCommitCommentedEvent(
+        event:
+            identical(event, sdkOmittedValue) ? this.event : event as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        comments: identical(comments, sdkOmittedValue)
+            ? this.comments
+            : comments as List<CommitComment>?,
+      );
 
   factory TimelineCommitCommentedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TimelineCommitCommentedEvent(
-    event: json['event'] as String?,
-    nodeId: json['node_id'] as String?,
-    commitId: json['commit_id'] as String?,
-    comments: (json['comments'] as List?)?.map((e) => CommitComment.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          TimelineCommitCommentedEvent(
+            event: json['event'] as String?,
+            nodeId: json['node_id'] as String?,
+            commitId: json['commit_id'] as String?,
+            comments: (json['comments'] as List?)
+                ?.map((e) => CommitComment.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (event case final value?) 'event': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (commitId case final value?) 'commit_id': value,
-    if (comments case final value?) 'comments': value.map((item) => item.toJson()).toList(),
-  };
+        if (event case final value?) 'event': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (commitId case final value?) 'commit_id': value,
+        if (comments case final value?)
+          'comments': value.map((item) => item.toJson()).toList(),
+      };
 }

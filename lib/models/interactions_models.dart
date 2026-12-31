@@ -6,12 +6,12 @@ part of 'interactions.dart';
 // interactions domain models
 /// The duration of the interaction restriction. Default: `one_day`.
 final class InteractionExpiry {
-
   final String value;
 
   const InteractionExpiry._(this.value);
 
-  factory InteractionExpiry.fromJson(String value) => InteractionExpiry._(value);
+  factory InteractionExpiry.fromJson(String value) =>
+      InteractionExpiry._(value);
 
   static const oneDay = InteractionExpiry._('one_day');
   static const threeDays = InteractionExpiry._('three_days');
@@ -21,18 +21,20 @@ final class InteractionExpiry {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is InteractionExpiry && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is InteractionExpiry && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in
 /// effect.
 final class InteractionGroup {
-
   final String value;
 
   const InteractionGroup._(this.value);
@@ -45,12 +47,15 @@ final class InteractionGroup {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is InteractionGroup && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is InteractionGroup && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Limit interactions to a specific type of user for a specified duration
@@ -58,31 +63,47 @@ class InteractionLimit implements SdkJsonModel {
   /// The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in
   /// effect.
   final InteractionGroup limit;
+
   /// The duration of the interaction restriction. Default: `one_day`.
   final InteractionExpiry? expiry;
 
   const InteractionLimit({required this.limit, this.expiry});
 
-  InteractionLimit Function({InteractionGroup limit, InteractionExpiry? expiry}) get copyWith => _copyWith;
+  InteractionLimit Function({InteractionGroup limit, InteractionExpiry? expiry})
+      get copyWith => _copyWith;
 
-  InteractionLimit _copyWith({Object? limit = sdkOmittedValue, Object? expiry = sdkOmittedValue}) => InteractionLimit(
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as InteractionGroup,
-    expiry: identical(expiry, sdkOmittedValue) ? this.expiry : expiry as InteractionExpiry?,
-  );
+  InteractionLimit _copyWith(
+          {Object? limit = sdkOmittedValue,
+          Object? expiry = sdkOmittedValue}) =>
+      InteractionLimit(
+        limit: identical(limit, sdkOmittedValue)
+            ? this.limit
+            : limit as InteractionGroup,
+        expiry: identical(expiry, sdkOmittedValue)
+            ? this.expiry
+            : expiry as InteractionExpiry?,
+      );
 
-  factory InteractionLimit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InteractionLimit(
-    limit: sdkRequired<InteractionGroup>(
-      json['limit'] != null ? InteractionGroup.fromJson(json['limit'] as String) : null,
-      'limit',
-    ),
-    expiry: json['expiry'] != null ? InteractionExpiry.fromJson(json['expiry'] as String) : null,
-  ), json);
+  factory InteractionLimit.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InteractionLimit(
+            limit: sdkRequired<InteractionGroup>(
+              json['limit'] != null
+                  ? InteractionGroup.fromJson(json['limit'] as String)
+                  : null,
+              'limit',
+            ),
+            expiry: json['expiry'] != null
+                ? InteractionExpiry.fromJson(json['expiry'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'limit': limit.toJson(),
-    if (expiry case final value?) 'expiry': value.toJson(),
-  };
+        'limit': limit.toJson(),
+        if (expiry case final value?) 'expiry': value.toJson(),
+      };
 }
 
 /// A list of user logins to add or remove from the pull request creation cap bypass list.
@@ -92,23 +113,31 @@ class InteractionLimitPullRequestBypassList implements SdkJsonModel {
 
   const InteractionLimitPullRequestBypassList({required this.users});
 
-  InteractionLimitPullRequestBypassList Function({List<String> users}) get copyWith => _copyWith;
+  InteractionLimitPullRequestBypassList Function({List<String> users})
+      get copyWith => _copyWith;
 
   InteractionLimitPullRequestBypassList _copyWith(
-    {Object? users = sdkOmittedValue}
-  ) => InteractionLimitPullRequestBypassList(
-    users: identical(users, sdkOmittedValue) ? this.users : users as List<String>,
-  );
+          {Object? users = sdkOmittedValue}) =>
+      InteractionLimitPullRequestBypassList(
+        users: identical(users, sdkOmittedValue)
+            ? this.users
+            : users as List<String>,
+      );
 
-  factory InteractionLimitPullRequestBypassList.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InteractionLimitPullRequestBypassList(
-    users: sdkRequired<List<String>>((json['users'] as List?)?.map((e) => e as String).toList(), 'users'),
-  ), json);
+  factory InteractionLimitPullRequestBypassList.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InteractionLimitPullRequestBypassList(
+            users: sdkRequired<List<String>>(
+                (json['users'] as List?)?.map((e) => e as String).toList(),
+                'users'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'users': users,
-  };
+        'users': users,
+      };
 }
 
 /// Interaction limit settings.
@@ -116,12 +145,15 @@ class InteractionLimitResponse implements SdkJsonModel {
   /// The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in
   /// effect.
   final InteractionGroup limit;
+
   /// Required `string` value serialized in the `origin` wire field.
   final String origin;
+
   /// Required `date-time`-formatted value serialized in the `expires_at` wire field.
   final String expiresAt;
 
-  const InteractionLimitResponse({required this.limit, required this.origin, required this.expiresAt});
+  const InteractionLimitResponse(
+      {required this.limit, required this.origin, required this.expiresAt});
 
   InteractionLimitResponse Function({
     InteractionGroup limit,
@@ -133,64 +165,83 @@ class InteractionLimitResponse implements SdkJsonModel {
     Object? limit = sdkOmittedValue,
     Object? origin = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => InteractionLimitResponse(
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as InteractionGroup,
-    origin: identical(origin, sdkOmittedValue) ? this.origin : origin as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String,
-  );
+  }) =>
+      InteractionLimitResponse(
+        limit: identical(limit, sdkOmittedValue)
+            ? this.limit
+            : limit as InteractionGroup,
+        origin:
+            identical(origin, sdkOmittedValue) ? this.origin : origin as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String,
+      );
 
-  factory InteractionLimitResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InteractionLimitResponse(
-    limit: sdkRequired<InteractionGroup>(
-      json['limit'] != null ? InteractionGroup.fromJson(json['limit'] as String) : null,
-      'limit',
-    ),
-    origin: sdkRequired<String>(json['origin'] as String?, 'origin'),
-    expiresAt: sdkRequired<String>(json['expires_at'] as String?, 'expires_at'),
-  ), json);
+  factory InteractionLimitResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InteractionLimitResponse(
+            limit: sdkRequired<InteractionGroup>(
+              json['limit'] != null
+                  ? InteractionGroup.fromJson(json['limit'] as String)
+                  : null,
+              'limit',
+            ),
+            origin: sdkRequired<String>(json['origin'] as String?, 'origin'),
+            expiresAt: sdkRequired<String>(
+                json['expires_at'] as String?, 'expires_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'limit': limit.toJson(),
-    'origin': origin,
-    'expires_at': expiresAt,
-  };
+        'limit': limit.toJson(),
+        'origin': origin,
+        'expires_at': expiresAt,
+      };
 }
 
-sealed class InteractionsGetRestrictionsForAuthenticatedUserResponse extends SdkUnion {
+sealed class InteractionsGetRestrictionsForAuthenticatedUserResponse
+    extends SdkUnion {
   const InteractionsGetRestrictionsForAuthenticatedUserResponse();
-  factory InteractionsGetRestrictionsForAuthenticatedUserResponse.fromJson(Object? json) {
+  factory InteractionsGetRestrictionsForAuthenticatedUserResponse.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
         final value = InteractionLimitResponse.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return InteractionsGetRestrictionsForAuthenticatedUserResponseInteractionLimit(value);
+          return InteractionsGetRestrictionsForAuthenticatedUserResponseInteractionLimit(
+              value);
         }
       } catch (_) {}
     }
     if (json is Map) {
-      return InteractionsGetRestrictionsForAuthenticatedUserResponseMap(Map<String, Object?>.from(json));
+      return InteractionsGetRestrictionsForAuthenticatedUserResponseMap(
+          Map<String, Object?>.from(json));
     }
     try {
       return InteractionsGetRestrictionsForAuthenticatedUserResponseInteractionLimit(
-        InteractionLimitResponse.fromJson(json as Map<String, dynamic>)
-      );
+          InteractionLimitResponse.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for InteractionsGetRestrictionsForAuthenticatedUserResponse");
+    throw FormatException(
+        "No variant matched for InteractionsGetRestrictionsForAuthenticatedUserResponse");
   }
 }
 
 final class InteractionsGetRestrictionsForAuthenticatedUserResponseInteractionLimit
-  extends InteractionsGetRestrictionsForAuthenticatedUserResponse {
+    extends InteractionsGetRestrictionsForAuthenticatedUserResponse {
   final InteractionLimitResponse value;
-  const InteractionsGetRestrictionsForAuthenticatedUserResponseInteractionLimit(this.value);
-  @override Object? toJson() => value.toJson();
+  const InteractionsGetRestrictionsForAuthenticatedUserResponseInteractionLimit(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InteractionsGetRestrictionsForAuthenticatedUserResponseMap
-  extends InteractionsGetRestrictionsForAuthenticatedUserResponse {
+    extends InteractionsGetRestrictionsForAuthenticatedUserResponse {
   final Map<String, Object?> value;
   const InteractionsGetRestrictionsForAuthenticatedUserResponseMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class InteractionsGetRestrictionsForOrgResponse extends SdkUnion {
@@ -200,31 +251,38 @@ sealed class InteractionsGetRestrictionsForOrgResponse extends SdkUnion {
       try {
         final value = InteractionLimitResponse.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return InteractionsGetRestrictionsForOrgResponseInteractionLimit(value);
+          return InteractionsGetRestrictionsForOrgResponseInteractionLimit(
+              value);
         }
       } catch (_) {}
     }
-    if (json is Map) { return InteractionsGetRestrictionsForOrgResponseMap(Map<String, Object?>.from(json)); }
+    if (json is Map) {
+      return InteractionsGetRestrictionsForOrgResponseMap(
+          Map<String, Object?>.from(json));
+    }
     try {
       return InteractionsGetRestrictionsForOrgResponseInteractionLimit(
-        InteractionLimitResponse.fromJson(json as Map<String, dynamic>)
-      );
+          InteractionLimitResponse.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for InteractionsGetRestrictionsForOrgResponse");
+    throw FormatException(
+        "No variant matched for InteractionsGetRestrictionsForOrgResponse");
   }
 }
 
 final class InteractionsGetRestrictionsForOrgResponseInteractionLimit
-  extends InteractionsGetRestrictionsForOrgResponse {
+    extends InteractionsGetRestrictionsForOrgResponse {
   final InteractionLimitResponse value;
   const InteractionsGetRestrictionsForOrgResponseInteractionLimit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class InteractionsGetRestrictionsForOrgResponseMap extends InteractionsGetRestrictionsForOrgResponse {
+final class InteractionsGetRestrictionsForOrgResponseMap
+    extends InteractionsGetRestrictionsForOrgResponse {
   final Map<String, Object?> value;
   const InteractionsGetRestrictionsForOrgResponseMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class InteractionsGetRestrictionsForRepoResponse extends SdkUnion {
@@ -234,29 +292,36 @@ sealed class InteractionsGetRestrictionsForRepoResponse extends SdkUnion {
       try {
         final value = InteractionLimitResponse.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return InteractionsGetRestrictionsForRepoResponseInteractionLimit(value);
+          return InteractionsGetRestrictionsForRepoResponseInteractionLimit(
+              value);
         }
       } catch (_) {}
     }
-    if (json is Map) { return InteractionsGetRestrictionsForRepoResponseMap(Map<String, Object?>.from(json)); }
+    if (json is Map) {
+      return InteractionsGetRestrictionsForRepoResponseMap(
+          Map<String, Object?>.from(json));
+    }
     try {
       return InteractionsGetRestrictionsForRepoResponseInteractionLimit(
-        InteractionLimitResponse.fromJson(json as Map<String, dynamic>)
-      );
+          InteractionLimitResponse.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for InteractionsGetRestrictionsForRepoResponse");
+    throw FormatException(
+        "No variant matched for InteractionsGetRestrictionsForRepoResponse");
   }
 }
 
 final class InteractionsGetRestrictionsForRepoResponseInteractionLimit
-  extends InteractionsGetRestrictionsForRepoResponse {
+    extends InteractionsGetRestrictionsForRepoResponse {
   final InteractionLimitResponse value;
   const InteractionsGetRestrictionsForRepoResponseInteractionLimit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class InteractionsGetRestrictionsForRepoResponseMap extends InteractionsGetRestrictionsForRepoResponse {
+final class InteractionsGetRestrictionsForRepoResponseMap
+    extends InteractionsGetRestrictionsForRepoResponse {
   final Map<String, Object?> value;
   const InteractionsGetRestrictionsForRepoResponseMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

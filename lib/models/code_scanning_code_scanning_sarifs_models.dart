@@ -8,31 +8,37 @@ part of 'code_scanning_code_scanning_sarifs.dart';
 class CodeScanningSarifsReceipt implements SdkJsonModel {
   /// An identifier for the upload.
   final String? id;
+
   /// The REST API URL for checking the status of the upload.
   final String? url;
 
   const CodeScanningSarifsReceipt({this.id, this.url});
 
-  CodeScanningSarifsReceipt Function({String? id, String? url}) get copyWith => _copyWith;
+  CodeScanningSarifsReceipt Function({String? id, String? url}) get copyWith =>
+      _copyWith;
 
   CodeScanningSarifsReceipt _copyWith({
     Object? id = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => CodeScanningSarifsReceipt(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      CodeScanningSarifsReceipt(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory CodeScanningSarifsReceipt.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeScanningSarifsReceipt(
-    id: json['id'] as String?,
-    url: json['url'] as String?,
-  ), json);
+  factory CodeScanningSarifsReceipt.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningSarifsReceipt(
+            id: json['id'] as String?,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (url case final value?) 'url': value,
-  };
+        if (id case final value?) 'id': value,
+        if (url case final value?) 'url': value,
+      };
 }
 
 /// Typed representation of the `CodeScanningSarifsStatus` API schema.
@@ -40,12 +46,15 @@ class CodeScanningSarifsStatus implements SdkJsonModel {
   /// `pending` files have not yet been processed, while `complete` means results from the SARIF have been stored.
   /// `failed` files have either not been processed at all, or could only be partially processed.
   final CodeScanningSarifsStatusProcessingStatus? processingStatus;
+
   /// The REST API URL for getting the analyses associated with the upload.
   final String? analysesUrl;
+
   /// Any errors that ocurred during processing of the delivery.
   final List<String>? errors;
 
-  const CodeScanningSarifsStatus({this.processingStatus, this.analysesUrl, this.errors});
+  const CodeScanningSarifsStatus(
+      {this.processingStatus, this.analysesUrl, this.errors});
 
   CodeScanningSarifsStatus Function({
     CodeScanningSarifsStatusProcessingStatus? processingStatus,
@@ -57,27 +66,39 @@ class CodeScanningSarifsStatus implements SdkJsonModel {
     Object? processingStatus = sdkOmittedValue,
     Object? analysesUrl = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
-  }) => CodeScanningSarifsStatus(
-    processingStatus: identical(
-      processingStatus,
-      sdkOmittedValue,
-    ) ? this.processingStatus : processingStatus as CodeScanningSarifsStatusProcessingStatus?,
-    analysesUrl: identical(analysesUrl, sdkOmittedValue) ? this.analysesUrl : analysesUrl as String?,
-    errors: identical(errors, sdkOmittedValue) ? this.errors : errors as List<String>?,
-  );
+  }) =>
+      CodeScanningSarifsStatus(
+        processingStatus: identical(
+          processingStatus,
+          sdkOmittedValue,
+        )
+            ? this.processingStatus
+            : processingStatus as CodeScanningSarifsStatusProcessingStatus?,
+        analysesUrl: identical(analysesUrl, sdkOmittedValue)
+            ? this.analysesUrl
+            : analysesUrl as String?,
+        errors: identical(errors, sdkOmittedValue)
+            ? this.errors
+            : errors as List<String>?,
+      );
 
-  factory CodeScanningSarifsStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeScanningSarifsStatus(
-    processingStatus: json['processing_status'] != null
-      ? CodeScanningSarifsStatusProcessingStatus.fromJson(json['processing_status'] as String)
-      : null,
-    analysesUrl: json['analyses_url'] as String?,
-    errors: (json['errors'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory CodeScanningSarifsStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningSarifsStatus(
+            processingStatus: json['processing_status'] != null
+                ? CodeScanningSarifsStatusProcessingStatus.fromJson(
+                    json['processing_status'] as String)
+                : null,
+            analysesUrl: json['analyses_url'] as String?,
+            errors: (json['errors'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (processingStatus case final value?) 'processing_status': value.toJson(),
-    if (analysesUrl case final value?) 'analyses_url': value,
-    if (errors case final value?) 'errors': value,
-  };
+        if (processingStatus case final value?)
+          'processing_status': value.toJson(),
+        if (analysesUrl case final value?) 'analyses_url': value,
+        if (errors case final value?) 'errors': value,
+      };
 }

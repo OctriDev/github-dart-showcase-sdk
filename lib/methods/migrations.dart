@@ -30,13 +30,12 @@ Future<List<Migration>> migrationsListForOrg(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page, 'exclude': exclude},
           operationId: 'migrationsListForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Migration.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Migration.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Starts an organization migration to generate a migration archive. Supply `repositories` to select the repositories
 /// to include; the other boolean options default to false when omitted. Set `org_metadata_only` to true and provide an
@@ -90,15 +89,17 @@ Future<Migration> migrationsStartForOrg(ClientConfig config,
             'exclude': SdkUtils.optional(exclude)
           },
           operationId: 'migrationsStartForOrg',
-          fromJsonRaw: (value) => Migration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Migration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Fetches the status of a migration. The `state` of a migration can be one of the following values: * `pending`, which
 /// means the migration hasn't started yet. * `exporting`, which means the migration is in progress. * `exported`, which
@@ -112,18 +113,21 @@ Future<Migration> migrationsGetStatusForOrg(ClientConfig config,
     required int migrationId,
     List<MigrationsGetStatusForOrgExclude>? exclude,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Migration>('GET',
+  return (await sdkRequest<Migration>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/migrations'
-'/${SdkUtils.pathSegment('migration_id', migrationId)}',
+              '/${SdkUtils.pathSegment('migration_id', migrationId)}',
           config: config,
           query: {'exclude': exclude},
           operationId: 'migrationsGetStatusForOrg',
-          fromJsonRaw: (value) => Migration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Migration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Retrieves the download URL for an organization's migration archive. Identify the migration with `org` and
 /// `migration_id`; the response redirects to the archive URL.
@@ -136,17 +140,19 @@ Future<void> migrationsDownloadArchiveForOrg(ClientConfig config,
     {required String org,
     required int migrationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/migrations'
-'/${SdkUtils.pathSegment('migration_id', migrationId)}/archive',
+              '/${SdkUtils.pathSegment('migration_id', migrationId)}/archive',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'migrationsDownloadArchiveForOrg',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Deletes a previous migration archive. Migration archives are automatically deleted after seven days.
 ///
@@ -156,17 +162,19 @@ Future<void> migrationsDeleteArchiveForOrg(ClientConfig config,
     {required String org,
     required int migrationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/migrations'
-'/${SdkUtils.pathSegment('migration_id', migrationId)}/archive',
+              '/${SdkUtils.pathSegment('migration_id', migrationId)}/archive',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'migrationsDeleteArchiveForOrg',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Unlocks a repository that was locked for migration. You should unlock each migrated repository and [delete
 /// them](https://docs.github.com/rest/repos/repos#delete-a-repository) when the migration is complete and you no longer
@@ -180,18 +188,20 @@ Future<void> migrationsUnlockRepoForOrg(ClientConfig config,
     required int migrationId,
     required String repoName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/migrations'
-'/${SdkUtils.pathSegment('migration_id', migrationId)}/repos'
-'/${SdkUtils.pathSegment('repo_name', repoName)}/lock',
+              '/${SdkUtils.pathSegment('migration_id', migrationId)}/repos'
+              '/${SdkUtils.pathSegment('repo_name', repoName)}/lock',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'migrationsUnlockRepoForOrg',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// List all the repositories for this organization migration.
 ///
@@ -211,20 +221,23 @@ Future<List<MinimalRepository>> migrationsListReposForOrg(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<MinimalRepository>>('GET',
+  return (await sdkRequest<List<MinimalRepository>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/migrations'
-'/${SdkUtils.pathSegment('migration_id', migrationId)}/repositories',
+              '/${SdkUtils.pathSegment('migration_id', migrationId)}/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'migrationsListReposForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// View the progress of an import. &gt; [!WARNING] &gt; **Endpoint closing down notice:** Due to very low levels of
 /// usage and available alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC on
@@ -255,20 +268,21 @@ Future<Import> migrationsGetImportStatus(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Import>('GET',
+  return (await sdkRequest<Import>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/import',
+              '/${SdkUtils.pathSegment('repo', repo)}/import',
           config: config,
           operationId: 'migrationsGetImportStatus',
-          fromJsonRaw: (value) => Import.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Import.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Start a source import to a GitHub repository using GitHub Importer. Importing into a GitHub repository with GitHub
 /// Actions enabled is not supported and will return a status `422 Unprocessable Entity` response. &gt; [!WARNING] &gt;
@@ -300,9 +314,10 @@ Future<Import> migrationsStartImport(ClientConfig config,
     String? vcsPassword,
     String? tfvcProject,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Import>('PUT',
+  return (await sdkRequest<Import>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/import',
+              '/${SdkUtils.pathSegment('repo', repo)}/import',
           config: config,
           body: {
             'vcs_url': vcsUrl,
@@ -312,16 +327,19 @@ Future<Import> migrationsStartImport(ClientConfig config,
             'tfvc_project': SdkUtils.optional(tfvcProject)
           },
           operationId: 'migrationsStartImport',
-          fromJsonRaw: (value) => Import.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Import.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// An import can be updated with credentials or a project choice by passing in the appropriate parameters in this API
 /// request. If no parameters are provided, the import will be restarted. Some servers (e.g. TFS servers) can have
@@ -350,9 +368,10 @@ Future<Import> migrationsUpdateImport(ClientConfig config,
     MigrationsUpdateImportRequestBodyVcs? vcs,
     String? tfvcProject,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Import>('PATCH',
+  return (await sdkRequest<Import>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/import',
+              '/${SdkUtils.pathSegment('repo', repo)}/import',
           config: config,
           body: {
             'vcs_username': SdkUtils.optional(vcsUsername),
@@ -361,12 +380,14 @@ Future<Import> migrationsUpdateImport(ClientConfig config,
             'tfvc_project': SdkUtils.optional(tfvcProject)
           },
           operationId: 'migrationsUpdateImport',
-          fromJsonRaw: (value) => Import.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Import.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'503': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Stop an import for a repository. &gt; [!WARNING] &gt; **Endpoint closing down notice:** Due to very low levels of
 /// usage and available alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC on
@@ -382,17 +403,19 @@ Future<void> migrationsCancelImport(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/import',
+              '/${SdkUtils.pathSegment('repo', repo)}/import',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'migrationsCancelImport',
           options: requestOptions,
-          errors: {'503': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '503': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Each type of source control system represents authors in a different way. For example, a Git commit author has a
 /// display name and an email address, but a Subversion commit author just has a username. The GitHub Importer will make
@@ -415,23 +438,26 @@ Future<List<PorterAuthor>> migrationsGetCommitAuthors(ClientConfig config,
     required String repo,
     int? since,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PorterAuthor>>('GET',
+  return (await sdkRequest<List<PorterAuthor>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/import/authors',
+              '/${SdkUtils.pathSegment('repo', repo)}/import/authors',
           config: config,
           query: {'since': since},
           operationId: 'migrationsGetCommitAuthors',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PorterAuthor.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map(
+                  (item) => PorterAuthor.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Updates the Git identity mapped to a commit author in an imported repository. Use `email` and `name` to change the
 /// author's identity before pushing new commits. This operation is closing down and will be removed on April 12, 2024.
@@ -456,26 +482,30 @@ Future<PorterAuthor> migrationsMapCommitAuthor(ClientConfig config,
     String? email,
     String? name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PorterAuthor>('PATCH',
+  return (await sdkRequest<PorterAuthor>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/import/authors'
-'/${SdkUtils.pathSegment('author_id', authorId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/import/authors'
+              '/${SdkUtils.pathSegment('author_id', authorId)}',
           config: config,
           body: {
             'email': SdkUtils.optional(email),
             'name': SdkUtils.optional(name)
           },
           operationId: 'migrationsMapCommitAuthor',
-          fromJsonRaw: (value) => PorterAuthor.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PorterAuthor.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List files larger than 100MB found during the import &gt; [!WARNING] &gt; **Endpoint closing down notice:** Due to
 /// very low levels of usage and available alternatives, this endpoint is closing down and will no longer be available
@@ -491,19 +521,22 @@ Future<List<PorterLargeFile>> migrationsGetLargeFiles(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PorterLargeFile>>('GET',
+  return (await sdkRequest<List<PorterLargeFile>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/import/large_files',
+              '/${SdkUtils.pathSegment('repo', repo)}/import/large_files',
           config: config,
           operationId: 'migrationsGetLargeFiles',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PorterLargeFile.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  PorterLargeFile.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'503': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '503': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// You can import repositories from Subversion, Mercurial, and TFS that include files larger than 100MB. This ability
 /// is powered by [Git LFS](https://git-lfs.com). You can learn more about our LFS feature and working with large files
@@ -525,21 +558,24 @@ Future<Import> migrationsSetLfsPreference(ClientConfig config,
     required String repo,
     required MigrationsSetLfsPreferenceRequestBodyUseLfs useLfs,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Import>('PATCH',
+  return (await sdkRequest<Import>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/import/lfs',
+              '/${SdkUtils.pathSegment('repo', repo)}/import/lfs',
           config: config,
           body: {'use_lfs': useLfs},
           operationId: 'migrationsSetLfsPreference',
-          fromJsonRaw: (value) => Import.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Import.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists migrations started by the authenticated user, including their state and repository details when available. Use
 /// `page` and `per_page` to paginate the results; `per_page` defaults to 30 and is capped at 100.
@@ -560,17 +596,18 @@ Future<List<Migration>> migrationsListForAuthenticatedUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'migrationsListForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Migration.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Migration.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Starts a migration for the authenticated user using the specified repositories. Set `org_metadata_only` to true to
 /// include only organization metadata; in this mode, `repositories` must be empty and other flags are ignored. A 201
@@ -616,16 +653,19 @@ Future<Migration> migrationsStartForAuthenticatedUser(ClientConfig config,
             'exclude': SdkUtils.optional(exclude)
           },
           operationId: 'migrationsStartForAuthenticatedUser',
-          fromJsonRaw: (value) => Migration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Migration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves the status and details of a user migration. Use `migration_id` to identify the migration, and check
 /// `state` to see whether it is pending, exporting, exported, or failed. Once the migration is exported, download its
@@ -642,22 +682,26 @@ Future<Migration> migrationsGetStatusForAuthenticatedUser(ClientConfig config,
     {required int migrationId,
     List<String>? exclude,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Migration>('GET',
+  return (await sdkRequest<Migration>(
+          'GET',
           '/user/migrations'
-'/${SdkUtils.pathSegment('migration_id', migrationId)}',
+              '/${SdkUtils.pathSegment('migration_id', migrationId)}',
           config: config,
           query: {'exclude': exclude},
           operationId: 'migrationsGetStatusForAuthenticatedUser',
-          fromJsonRaw: (value) => Migration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Migration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Fetches the URL to download the migration archive as a `tar.gz` file. Depending on the resources your repository
 /// uses, the migration archive can contain JSON files with data for these objects: * attachments * bases *
@@ -669,20 +713,20 @@ Future<Migration> migrationsGetStatusForAuthenticatedUser(ClientConfig config,
 /// [migrationId] The unique identifier of the migration.
 Future<void> migrationsGetArchiveForAuthenticatedUser(ClientConfig config,
     {required int migrationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/user/migrations'
-'/${SdkUtils.pathSegment('migration_id', migrationId)}/archive',
+              '/${SdkUtils.pathSegment('migration_id', migrationId)}/archive',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'migrationsGetArchiveForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Deletes a previous migration archive. Downloadable migration archives are automatically deleted after seven days.
 /// Migration metadata, which is returned in the [List user
@@ -693,21 +737,21 @@ Future<void> migrationsGetArchiveForAuthenticatedUser(ClientConfig config,
 /// [migrationId] The unique identifier of the migration.
 Future<void> migrationsDeleteArchiveForAuthenticatedUser(ClientConfig config,
     {required int migrationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/migrations'
-'/${SdkUtils.pathSegment('migration_id', migrationId)}/archive',
+              '/${SdkUtils.pathSegment('migration_id', migrationId)}/archive',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'migrationsDeleteArchiveForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Unlocks a repository. You can lock repositories when you [start a user
 /// migration](https://docs.github.com/rest/migrations/users#start-a-user-migration). Once the migration is complete you
@@ -721,22 +765,22 @@ Future<void> migrationsUnlockRepoForAuthenticatedUser(ClientConfig config,
     {required int migrationId,
     required String repoName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/migrations'
-'/${SdkUtils.pathSegment('migration_id', migrationId)}/repos'
-'/${SdkUtils.pathSegment('repo_name', repoName)}/lock',
+              '/${SdkUtils.pathSegment('migration_id', migrationId)}/repos'
+              '/${SdkUtils.pathSegment('repo_name', repoName)}/lock',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'migrationsUnlockRepoForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists all the repositories for this user migration.
 ///
@@ -749,22 +793,26 @@ Future<void> migrationsUnlockRepoForAuthenticatedUser(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<MinimalRepository>>
-    migrationsListReposForAuthenticatedUser(ClientConfig config,
-        {required int migrationId,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<MinimalRepository>>('GET',
+Future<List<MinimalRepository>> migrationsListReposForAuthenticatedUser(
+    ClientConfig config,
+    {required int migrationId,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<MinimalRepository>>(
+          'GET',
           '/user/migrations'
-'/${SdkUtils.pathSegment('migration_id', migrationId)}/repositories',
+              '/${SdkUtils.pathSegment('migration_id', migrationId)}/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'migrationsListReposForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

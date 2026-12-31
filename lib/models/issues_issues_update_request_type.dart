@@ -8,12 +8,16 @@ part of 'issues_issues.dart';
 class IssuesUpdateRequestTypeObject implements SdkJsonModel {
   /// The name of the issue type to associate with this issue, or `null` to remove the current issue type.
   final String? value;
+
   /// Optional reasoning for selecting this type.
   final String? rationale;
+
   /// If `true`, the change is stored as a pending suggestion for human review rather than applied directly.
   final bool? suggest;
+
   /// The confidence level for this type choice.
   final IssuesUpdateRequestTypeObjectConfidence? confidence;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -37,43 +41,57 @@ class IssuesUpdateRequestTypeObject implements SdkJsonModel {
     Object? rationale = sdkOmittedValue,
     Object? suggest = sdkOmittedValue,
     Object? confidence = sdkOmittedValue,
-  }) => IssuesUpdateRequestTypeObject(
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-    rationale: identical(rationale, sdkOmittedValue) ? this.rationale : rationale as String?,
-    suggest: identical(suggest, sdkOmittedValue) ? this.suggest : suggest as bool?,
-    confidence: identical(
-      confidence,
-      sdkOmittedValue,
-    ) ? this.confidence : confidence as IssuesUpdateRequestTypeObjectConfidence?,
-    clear: clear,
-  );
+  }) =>
+      IssuesUpdateRequestTypeObject(
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+        rationale: identical(rationale, sdkOmittedValue)
+            ? this.rationale
+            : rationale as String?,
+        suggest: identical(suggest, sdkOmittedValue)
+            ? this.suggest
+            : suggest as bool?,
+        confidence: identical(
+          confidence,
+          sdkOmittedValue,
+        )
+            ? this.confidence
+            : confidence as IssuesUpdateRequestTypeObjectConfidence?,
+        clear: clear,
+      );
 
   factory IssuesUpdateRequestTypeObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesUpdateRequestTypeObject(
-    value: json['value'] as String?,
-    rationale: json['rationale'] as String?,
-    suggest: json['suggest'] as bool?,
-    confidence: json['confidence'] != null
-      ? IssuesUpdateRequestTypeObjectConfidence.fromJson(json['confidence'] as String)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          IssuesUpdateRequestTypeObject(
+            value: json['value'] as String?,
+            rationale: json['rationale'] as String?,
+            suggest: json['suggest'] as bool?,
+            confidence: json['confidence'] != null
+                ? IssuesUpdateRequestTypeObjectConfidence.fromJson(
+                    json['confidence'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'value'}),
-    if (value case final value?) 'value': value,
-    if (rationale case final value?) 'rationale': value,
-    if (suggest case final value?) 'suggest': value,
-    if (confidence case final value?) 'confidence': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'value'}),
+        if (value case final value?) 'value': value,
+        if (rationale case final value?) 'rationale': value,
+        if (suggest case final value?) 'suggest': value,
+        if (confidence case final value?) 'confidence': value.toJson(),
+      };
 }
 
 sealed class IssuesUpdateRequestType extends SdkUnion {
   const IssuesUpdateRequestType();
   factory IssuesUpdateRequestType.fromJson(Object? json) {
-    if (json is String) { return IssuesUpdateRequestTypeString(json); }
+    if (json is String) {
+      return IssuesUpdateRequestTypeString(json);
+    }
     try {
-      return IssuesUpdateRequestTypeObjectModel(IssuesUpdateRequestTypeObject.fromJson(json as Map<String, dynamic>));
+      return IssuesUpdateRequestTypeObjectModel(
+          IssuesUpdateRequestTypeObject.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for IssuesUpdateRequestType");
   }
@@ -82,11 +100,13 @@ sealed class IssuesUpdateRequestType extends SdkUnion {
 final class IssuesUpdateRequestTypeString extends IssuesUpdateRequestType {
   final String value;
   const IssuesUpdateRequestTypeString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class IssuesUpdateRequestTypeObjectModel extends IssuesUpdateRequestType {
   final IssuesUpdateRequestTypeObject value;
   const IssuesUpdateRequestTypeObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

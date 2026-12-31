@@ -8,16 +8,22 @@ part of 'actions_actions_cache.dart';
 class ActionsCacheListActionsCachesItem implements SdkJsonModel {
   /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
+
   /// Optional `string` value serialized in the `ref` wire field.
   final String? ref;
+
   /// Optional `string` value serialized in the `key` wire field.
   final String? key;
+
   /// Optional `string` value serialized in the `version` wire field.
   final String? version;
+
   /// Optional `date-time`-formatted value serialized in the `last_accessed_at` wire field.
   final String? lastAccessedAt;
+
   /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
+
   /// Optional `integer` value serialized in the `size_in_bytes` wire field.
   final int? sizeInBytes;
 
@@ -49,47 +55,61 @@ class ActionsCacheListActionsCachesItem implements SdkJsonModel {
     Object? lastAccessedAt = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? sizeInBytes = sdkOmittedValue,
-  }) => ActionsCacheListActionsCachesItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    lastAccessedAt: identical(lastAccessedAt, sdkOmittedValue) ? this.lastAccessedAt : lastAccessedAt as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    sizeInBytes: identical(sizeInBytes, sdkOmittedValue) ? this.sizeInBytes : sizeInBytes as int?,
-  );
+  }) =>
+      ActionsCacheListActionsCachesItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        lastAccessedAt: identical(lastAccessedAt, sdkOmittedValue)
+            ? this.lastAccessedAt
+            : lastAccessedAt as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        sizeInBytes: identical(sizeInBytes, sdkOmittedValue)
+            ? this.sizeInBytes
+            : sizeInBytes as int?,
+      );
 
-  factory ActionsCacheListActionsCachesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsCacheListActionsCachesItem(
-    id: (json['id'] as num?)?.toInt(),
-    ref: json['ref'] as String?,
-    key: json['key'] as String?,
-    version: json['version'] as String?,
-    lastAccessedAt: json['last_accessed_at'] as String?,
-    createdAt: json['created_at'] as String?,
-    sizeInBytes: (json['size_in_bytes'] as num?)?.toInt(),
-  ), json);
+  factory ActionsCacheListActionsCachesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsCacheListActionsCachesItem(
+            id: (json['id'] as num?)?.toInt(),
+            ref: json['ref'] as String?,
+            key: json['key'] as String?,
+            version: json['version'] as String?,
+            lastAccessedAt: json['last_accessed_at'] as String?,
+            createdAt: json['created_at'] as String?,
+            sizeInBytes: (json['size_in_bytes'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (ref case final value?) 'ref': value,
-    if (key case final value?) 'key': value,
-    if (version case final value?) 'version': value,
-    if (lastAccessedAt case final value?) 'last_accessed_at': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (sizeInBytes case final value?) 'size_in_bytes': value,
-  };
+        if (id case final value?) 'id': value,
+        if (ref case final value?) 'ref': value,
+        if (key case final value?) 'key': value,
+        if (version case final value?) 'version': value,
+        if (lastAccessedAt case final value?) 'last_accessed_at': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (sizeInBytes case final value?) 'size_in_bytes': value,
+      };
 }
 
 /// Repository actions caches
 class ActionsCacheList implements SdkJsonModel {
   /// Total number of caches
   final int totalCount;
+
   /// Array of caches
   final List<ActionsCacheListActionsCachesItem> actionsCaches;
 
-  const ActionsCacheList({required this.totalCount, required this.actionsCaches});
+  const ActionsCacheList(
+      {required this.totalCount, required this.actionsCaches});
 
   ActionsCacheList Function({
     int totalCount,
@@ -99,29 +119,39 @@ class ActionsCacheList implements SdkJsonModel {
   ActionsCacheList _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? actionsCaches = sdkOmittedValue,
-  }) => ActionsCacheList(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    actionsCaches: identical(
-      actionsCaches,
-      sdkOmittedValue,
-    ) ? this.actionsCaches : actionsCaches as List<ActionsCacheListActionsCachesItem>,
-  );
+  }) =>
+      ActionsCacheList(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        actionsCaches: identical(
+          actionsCaches,
+          sdkOmittedValue,
+        )
+            ? this.actionsCaches
+            : actionsCaches as List<ActionsCacheListActionsCachesItem>,
+      );
 
-  factory ActionsCacheList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsCacheList(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    actionsCaches: sdkRequired<List<ActionsCacheListActionsCachesItem>>(
-      (json['actions_caches'] as List?)?.map(
-        (e) => ActionsCacheListActionsCachesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'actions_caches',
-    ),
-  ), json);
+  factory ActionsCacheList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsCacheList(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            actionsCaches: sdkRequired<List<ActionsCacheListActionsCachesItem>>(
+              (json['actions_caches'] as List?)
+                  ?.map((e) => ActionsCacheListActionsCachesItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'actions_caches',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'actions_caches': actionsCaches.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'actions_caches': actionsCaches.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// GitHub Actions cache retention policy for an enterprise.
@@ -132,26 +162,34 @@ class ActionsCacheRetentionLimitForEnterprise implements SdkJsonModel {
 
   const ActionsCacheRetentionLimitForEnterprise({this.maxCacheRetentionDays});
 
-  ActionsCacheRetentionLimitForEnterprise Function({int? maxCacheRetentionDays}) get copyWith => _copyWith;
+  ActionsCacheRetentionLimitForEnterprise Function({int? maxCacheRetentionDays})
+      get copyWith => _copyWith;
 
-  ActionsCacheRetentionLimitForEnterprise _copyWith({
-    Object? maxCacheRetentionDays = sdkOmittedValue
-  }) => ActionsCacheRetentionLimitForEnterprise(
-    maxCacheRetentionDays: identical(
-      maxCacheRetentionDays,
-      sdkOmittedValue,
-    ) ? this.maxCacheRetentionDays : maxCacheRetentionDays as int?,
-  );
+  ActionsCacheRetentionLimitForEnterprise _copyWith(
+          {Object? maxCacheRetentionDays = sdkOmittedValue}) =>
+      ActionsCacheRetentionLimitForEnterprise(
+        maxCacheRetentionDays: identical(
+          maxCacheRetentionDays,
+          sdkOmittedValue,
+        )
+            ? this.maxCacheRetentionDays
+            : maxCacheRetentionDays as int?,
+      );
 
-  factory ActionsCacheRetentionLimitForEnterprise.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsCacheRetentionLimitForEnterprise(
-    maxCacheRetentionDays: (json['max_cache_retention_days'] as num?)?.toInt(),
-  ), json);
+  factory ActionsCacheRetentionLimitForEnterprise.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsCacheRetentionLimitForEnterprise(
+            maxCacheRetentionDays:
+                (json['max_cache_retention_days'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (maxCacheRetentionDays case final value?) 'max_cache_retention_days': value,
-  };
+        if (maxCacheRetentionDays case final value?)
+          'max_cache_retention_days': value,
+      };
 }
 
 /// GitHub Actions cache retention policy for an organization.
@@ -162,26 +200,34 @@ class ActionsCacheRetentionLimitForOrganization implements SdkJsonModel {
 
   const ActionsCacheRetentionLimitForOrganization({this.maxCacheRetentionDays});
 
-  ActionsCacheRetentionLimitForOrganization Function({int? maxCacheRetentionDays}) get copyWith => _copyWith;
+  ActionsCacheRetentionLimitForOrganization Function(
+      {int? maxCacheRetentionDays}) get copyWith => _copyWith;
 
-  ActionsCacheRetentionLimitForOrganization _copyWith({
-    Object? maxCacheRetentionDays = sdkOmittedValue
-  }) => ActionsCacheRetentionLimitForOrganization(
-    maxCacheRetentionDays: identical(
-      maxCacheRetentionDays,
-      sdkOmittedValue,
-    ) ? this.maxCacheRetentionDays : maxCacheRetentionDays as int?,
-  );
+  ActionsCacheRetentionLimitForOrganization _copyWith(
+          {Object? maxCacheRetentionDays = sdkOmittedValue}) =>
+      ActionsCacheRetentionLimitForOrganization(
+        maxCacheRetentionDays: identical(
+          maxCacheRetentionDays,
+          sdkOmittedValue,
+        )
+            ? this.maxCacheRetentionDays
+            : maxCacheRetentionDays as int?,
+      );
 
-  factory ActionsCacheRetentionLimitForOrganization.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsCacheRetentionLimitForOrganization(
-    maxCacheRetentionDays: (json['max_cache_retention_days'] as num?)?.toInt(),
-  ), json);
+  factory ActionsCacheRetentionLimitForOrganization.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsCacheRetentionLimitForOrganization(
+            maxCacheRetentionDays:
+                (json['max_cache_retention_days'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (maxCacheRetentionDays case final value?) 'max_cache_retention_days': value,
-  };
+        if (maxCacheRetentionDays case final value?)
+          'max_cache_retention_days': value,
+      };
 }
 
 /// GitHub Actions cache retention policy for a repository.
@@ -191,26 +237,34 @@ class ActionsCacheRetentionLimitForRepository implements SdkJsonModel {
 
   const ActionsCacheRetentionLimitForRepository({this.maxCacheRetentionDays});
 
-  ActionsCacheRetentionLimitForRepository Function({int? maxCacheRetentionDays}) get copyWith => _copyWith;
+  ActionsCacheRetentionLimitForRepository Function({int? maxCacheRetentionDays})
+      get copyWith => _copyWith;
 
-  ActionsCacheRetentionLimitForRepository _copyWith({
-    Object? maxCacheRetentionDays = sdkOmittedValue
-  }) => ActionsCacheRetentionLimitForRepository(
-    maxCacheRetentionDays: identical(
-      maxCacheRetentionDays,
-      sdkOmittedValue,
-    ) ? this.maxCacheRetentionDays : maxCacheRetentionDays as int?,
-  );
+  ActionsCacheRetentionLimitForRepository _copyWith(
+          {Object? maxCacheRetentionDays = sdkOmittedValue}) =>
+      ActionsCacheRetentionLimitForRepository(
+        maxCacheRetentionDays: identical(
+          maxCacheRetentionDays,
+          sdkOmittedValue,
+        )
+            ? this.maxCacheRetentionDays
+            : maxCacheRetentionDays as int?,
+      );
 
-  factory ActionsCacheRetentionLimitForRepository.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsCacheRetentionLimitForRepository(
-    maxCacheRetentionDays: (json['max_cache_retention_days'] as num?)?.toInt(),
-  ), json);
+  factory ActionsCacheRetentionLimitForRepository.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsCacheRetentionLimitForRepository(
+            maxCacheRetentionDays:
+                (json['max_cache_retention_days'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (maxCacheRetentionDays case final value?) 'max_cache_retention_days': value,
-  };
+        if (maxCacheRetentionDays case final value?)
+          'max_cache_retention_days': value,
+      };
 }
 
 /// GitHub Actions cache storage policy for an enterprise.
@@ -221,23 +275,29 @@ class ActionsCacheStorageLimitForEnterprise implements SdkJsonModel {
 
   const ActionsCacheStorageLimitForEnterprise({this.maxCacheSizeGb});
 
-  ActionsCacheStorageLimitForEnterprise Function({int? maxCacheSizeGb}) get copyWith => _copyWith;
+  ActionsCacheStorageLimitForEnterprise Function({int? maxCacheSizeGb})
+      get copyWith => _copyWith;
 
-  ActionsCacheStorageLimitForEnterprise _copyWith({
-    Object? maxCacheSizeGb = sdkOmittedValue
-  }) => ActionsCacheStorageLimitForEnterprise(
-    maxCacheSizeGb: identical(maxCacheSizeGb, sdkOmittedValue) ? this.maxCacheSizeGb : maxCacheSizeGb as int?,
-  );
+  ActionsCacheStorageLimitForEnterprise _copyWith(
+          {Object? maxCacheSizeGb = sdkOmittedValue}) =>
+      ActionsCacheStorageLimitForEnterprise(
+        maxCacheSizeGb: identical(maxCacheSizeGb, sdkOmittedValue)
+            ? this.maxCacheSizeGb
+            : maxCacheSizeGb as int?,
+      );
 
-  factory ActionsCacheStorageLimitForEnterprise.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsCacheStorageLimitForEnterprise(
-    maxCacheSizeGb: (json['max_cache_size_gb'] as num?)?.toInt(),
-  ), json);
+  factory ActionsCacheStorageLimitForEnterprise.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsCacheStorageLimitForEnterprise(
+            maxCacheSizeGb: (json['max_cache_size_gb'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (maxCacheSizeGb case final value?) 'max_cache_size_gb': value,
-  };
+        if (maxCacheSizeGb case final value?) 'max_cache_size_gb': value,
+      };
 }
 
 /// GitHub Actions cache storage policy for an organization.
@@ -248,23 +308,29 @@ class ActionsCacheStorageLimitForOrganization implements SdkJsonModel {
 
   const ActionsCacheStorageLimitForOrganization({this.maxCacheSizeGb});
 
-  ActionsCacheStorageLimitForOrganization Function({int? maxCacheSizeGb}) get copyWith => _copyWith;
+  ActionsCacheStorageLimitForOrganization Function({int? maxCacheSizeGb})
+      get copyWith => _copyWith;
 
-  ActionsCacheStorageLimitForOrganization _copyWith({
-    Object? maxCacheSizeGb = sdkOmittedValue
-  }) => ActionsCacheStorageLimitForOrganization(
-    maxCacheSizeGb: identical(maxCacheSizeGb, sdkOmittedValue) ? this.maxCacheSizeGb : maxCacheSizeGb as int?,
-  );
+  ActionsCacheStorageLimitForOrganization _copyWith(
+          {Object? maxCacheSizeGb = sdkOmittedValue}) =>
+      ActionsCacheStorageLimitForOrganization(
+        maxCacheSizeGb: identical(maxCacheSizeGb, sdkOmittedValue)
+            ? this.maxCacheSizeGb
+            : maxCacheSizeGb as int?,
+      );
 
-  factory ActionsCacheStorageLimitForOrganization.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsCacheStorageLimitForOrganization(
-    maxCacheSizeGb: (json['max_cache_size_gb'] as num?)?.toInt(),
-  ), json);
+  factory ActionsCacheStorageLimitForOrganization.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsCacheStorageLimitForOrganization(
+            maxCacheSizeGb: (json['max_cache_size_gb'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (maxCacheSizeGb case final value?) 'max_cache_size_gb': value,
-  };
+        if (maxCacheSizeGb case final value?) 'max_cache_size_gb': value,
+      };
 }
 
 /// GitHub Actions cache storage policy for a repository.
@@ -274,31 +340,39 @@ class ActionsCacheStorageLimitForRepository implements SdkJsonModel {
 
   const ActionsCacheStorageLimitForRepository({this.maxCacheSizeGb});
 
-  ActionsCacheStorageLimitForRepository Function({int? maxCacheSizeGb}) get copyWith => _copyWith;
+  ActionsCacheStorageLimitForRepository Function({int? maxCacheSizeGb})
+      get copyWith => _copyWith;
 
-  ActionsCacheStorageLimitForRepository _copyWith({
-    Object? maxCacheSizeGb = sdkOmittedValue
-  }) => ActionsCacheStorageLimitForRepository(
-    maxCacheSizeGb: identical(maxCacheSizeGb, sdkOmittedValue) ? this.maxCacheSizeGb : maxCacheSizeGb as int?,
-  );
+  ActionsCacheStorageLimitForRepository _copyWith(
+          {Object? maxCacheSizeGb = sdkOmittedValue}) =>
+      ActionsCacheStorageLimitForRepository(
+        maxCacheSizeGb: identical(maxCacheSizeGb, sdkOmittedValue)
+            ? this.maxCacheSizeGb
+            : maxCacheSizeGb as int?,
+      );
 
-  factory ActionsCacheStorageLimitForRepository.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsCacheStorageLimitForRepository(
-    maxCacheSizeGb: (json['max_cache_size_gb'] as num?)?.toInt(),
-  ), json);
+  factory ActionsCacheStorageLimitForRepository.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsCacheStorageLimitForRepository(
+            maxCacheSizeGb: (json['max_cache_size_gb'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (maxCacheSizeGb case final value?) 'max_cache_size_gb': value,
-  };
+        if (maxCacheSizeGb case final value?) 'max_cache_size_gb': value,
+      };
 }
 
 /// GitHub Actions Cache Usage by repository.
 class ActionsCacheUsageByRepository implements SdkJsonModel {
   /// The repository owner and name for the cache usage being shown.
   final String fullName;
+
   /// The sum of the size in bytes of all the active cache items in the repository.
   final int activeCachesSizeInBytes;
+
   /// The number of active caches in the repository.
   final int activeCachesCount;
 
@@ -318,40 +392,53 @@ class ActionsCacheUsageByRepository implements SdkJsonModel {
     Object? fullName = sdkOmittedValue,
     Object? activeCachesSizeInBytes = sdkOmittedValue,
     Object? activeCachesCount = sdkOmittedValue,
-  }) => ActionsCacheUsageByRepository(
-    fullName: identical(fullName, sdkOmittedValue) ? this.fullName : fullName as String,
-    activeCachesSizeInBytes: identical(
-      activeCachesSizeInBytes,
-      sdkOmittedValue,
-    ) ? this.activeCachesSizeInBytes : activeCachesSizeInBytes as int,
-    activeCachesCount: identical(
-      activeCachesCount,
-      sdkOmittedValue,
-    ) ? this.activeCachesCount : activeCachesCount as int,
-  );
+  }) =>
+      ActionsCacheUsageByRepository(
+        fullName: identical(fullName, sdkOmittedValue)
+            ? this.fullName
+            : fullName as String,
+        activeCachesSizeInBytes: identical(
+          activeCachesSizeInBytes,
+          sdkOmittedValue,
+        )
+            ? this.activeCachesSizeInBytes
+            : activeCachesSizeInBytes as int,
+        activeCachesCount: identical(
+          activeCachesCount,
+          sdkOmittedValue,
+        )
+            ? this.activeCachesCount
+            : activeCachesCount as int,
+      );
 
   factory ActionsCacheUsageByRepository.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsCacheUsageByRepository(
-    fullName: sdkRequired<String>(json['full_name'] as String?, 'full_name'),
-    activeCachesSizeInBytes: sdkRequired<int>(
-      (json['active_caches_size_in_bytes'] as num?)?.toInt(),
-      'active_caches_size_in_bytes',
-    ),
-    activeCachesCount: sdkRequired<int>((json['active_caches_count'] as num?)?.toInt(), 'active_caches_count'),
-  ), json);
+      sdkKeepRawJson(
+          ActionsCacheUsageByRepository(
+            fullName:
+                sdkRequired<String>(json['full_name'] as String?, 'full_name'),
+            activeCachesSizeInBytes: sdkRequired<int>(
+              (json['active_caches_size_in_bytes'] as num?)?.toInt(),
+              'active_caches_size_in_bytes',
+            ),
+            activeCachesCount: sdkRequired<int>(
+                (json['active_caches_count'] as num?)?.toInt(),
+                'active_caches_count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'full_name': fullName,
-    'active_caches_size_in_bytes': activeCachesSizeInBytes,
-    'active_caches_count': activeCachesCount,
-  };
+        'full_name': fullName,
+        'active_caches_size_in_bytes': activeCachesSizeInBytes,
+        'active_caches_count': activeCachesCount,
+      };
 }
 
 /// Typed representation of the `ActionsCacheUsageOrgEnterprise` API schema.
 class ActionsCacheUsageOrgEnterprise implements SdkJsonModel {
   /// The count of active caches across all repositories of an enterprise or an organization.
   final int totalActiveCachesCount;
+
   /// The total size in bytes of all active cache items across all repositories of an enterprise or an organization.
   final int totalActiveCachesSizeInBytes;
 
@@ -368,32 +455,39 @@ class ActionsCacheUsageOrgEnterprise implements SdkJsonModel {
   ActionsCacheUsageOrgEnterprise _copyWith({
     Object? totalActiveCachesCount = sdkOmittedValue,
     Object? totalActiveCachesSizeInBytes = sdkOmittedValue,
-  }) => ActionsCacheUsageOrgEnterprise(
-    totalActiveCachesCount: identical(
-      totalActiveCachesCount,
-      sdkOmittedValue,
-    ) ? this.totalActiveCachesCount : totalActiveCachesCount as int,
-    totalActiveCachesSizeInBytes: identical(
-      totalActiveCachesSizeInBytes,
-      sdkOmittedValue,
-    ) ? this.totalActiveCachesSizeInBytes : totalActiveCachesSizeInBytes as int,
-  );
+  }) =>
+      ActionsCacheUsageOrgEnterprise(
+        totalActiveCachesCount: identical(
+          totalActiveCachesCount,
+          sdkOmittedValue,
+        )
+            ? this.totalActiveCachesCount
+            : totalActiveCachesCount as int,
+        totalActiveCachesSizeInBytes: identical(
+          totalActiveCachesSizeInBytes,
+          sdkOmittedValue,
+        )
+            ? this.totalActiveCachesSizeInBytes
+            : totalActiveCachesSizeInBytes as int,
+      );
 
   factory ActionsCacheUsageOrgEnterprise.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsCacheUsageOrgEnterprise(
-    totalActiveCachesCount: sdkRequired<int>(
-      (json['total_active_caches_count'] as num?)?.toInt(),
-      'total_active_caches_count',
-    ),
-    totalActiveCachesSizeInBytes: sdkRequired<int>(
-      (json['total_active_caches_size_in_bytes'] as num?)?.toInt(),
-      'total_active_caches_size_in_bytes',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          ActionsCacheUsageOrgEnterprise(
+            totalActiveCachesCount: sdkRequired<int>(
+              (json['total_active_caches_count'] as num?)?.toInt(),
+              'total_active_caches_count',
+            ),
+            totalActiveCachesSizeInBytes: sdkRequired<int>(
+              (json['total_active_caches_size_in_bytes'] as num?)?.toInt(),
+              'total_active_caches_size_in_bytes',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_active_caches_count': totalActiveCachesCount,
-    'total_active_caches_size_in_bytes': totalActiveCachesSizeInBytes,
-  };
+        'total_active_caches_count': totalActiveCachesCount,
+        'total_active_caches_size_in_bytes': totalActiveCachesSizeInBytes,
+      };
 }

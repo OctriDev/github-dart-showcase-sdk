@@ -11,21 +11,30 @@ class RepositoryRuleCreation implements SdkJsonModel {
 
   const RepositoryRuleCreation({required this.type});
 
-  RepositoryRuleCreation Function({RepositoryRuleCreationType type}) get copyWith => _copyWith;
+  RepositoryRuleCreation Function({RepositoryRuleCreationType type})
+      get copyWith => _copyWith;
 
-  RepositoryRuleCreation _copyWith({Object? type = sdkOmittedValue}) => RepositoryRuleCreation(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleCreationType,
-  );
+  RepositoryRuleCreation _copyWith({Object? type = sdkOmittedValue}) =>
+      RepositoryRuleCreation(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleCreationType,
+      );
 
-  factory RepositoryRuleCreation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRuleCreation(
-    type: sdkRequired<RepositoryRuleCreationType>(
-      json['type'] != null ? RepositoryRuleCreationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RepositoryRuleCreation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleCreation(
+            type: sdkRequired<RepositoryRuleCreationType>(
+              json['type'] != null
+                  ? RepositoryRuleCreationType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

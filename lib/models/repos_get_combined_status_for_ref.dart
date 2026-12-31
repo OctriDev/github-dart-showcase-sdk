@@ -8,16 +8,22 @@ part of 'repos.dart';
 class CombinedCommitStatus implements SdkJsonModel {
   /// Required `string` value serialized in the `state` wire field.
   final String state;
+
   /// Required array value serialized in the `statuses` wire field.
   final List<SimpleCommitStatus> statuses;
+
   /// Required `string` value serialized in the `sha` wire field.
   final String sha;
+
   /// Required `integer` value serialized in the `total_count` wire field.
   final int totalCount;
+
   /// Minimal Repository
   final MinimalRepository repository;
+
   /// Required `uri`-formatted value serialized in the `commit_url` wire field.
   final String commitUrl;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
@@ -49,66 +55,96 @@ class CombinedCommitStatus implements SdkJsonModel {
     Object? repository = sdkOmittedValue,
     Object? commitUrl = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => CombinedCommitStatus(
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    statuses: identical(statuses, sdkOmittedValue) ? this.statuses : statuses as List<SimpleCommitStatus>,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as MinimalRepository,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      CombinedCommitStatus(
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        statuses: identical(statuses, sdkOmittedValue)
+            ? this.statuses
+            : statuses as List<SimpleCommitStatus>,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as MinimalRepository,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory CombinedCommitStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CombinedCommitStatus(
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    statuses: sdkRequired<List<SimpleCommitStatus>>(
-      (json['statuses'] as List?)?.map((e) => SimpleCommitStatus.fromJson(e as Map<String, dynamic>)).toList(),
-      'statuses',
-    ),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    repository: sdkRequired<MinimalRepository>(
-      json['repository'] != null ? MinimalRepository.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    commitUrl: sdkRequired<String>(json['commit_url'] as String?, 'commit_url'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory CombinedCommitStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CombinedCommitStatus(
+            state: sdkRequired<String>(json['state'] as String?, 'state'),
+            statuses: sdkRequired<List<SimpleCommitStatus>>(
+              (json['statuses'] as List?)
+                  ?.map((e) =>
+                      SimpleCommitStatus.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'statuses',
+            ),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            repository: sdkRequired<MinimalRepository>(
+              json['repository'] != null
+                  ? MinimalRepository.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            commitUrl: sdkRequired<String>(
+                json['commit_url'] as String?, 'commit_url'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'state': state,
-    'statuses': statuses.map((item) => item.toJson()).toList(),
-    'sha': sha,
-    'total_count': totalCount,
-    'repository': repository.toJson(),
-    'commit_url': commitUrl,
-    'url': url,
-  };
+        'state': state,
+        'statuses': statuses.map((item) => item.toJson()).toList(),
+        'sha': sha,
+        'total_count': totalCount,
+        'repository': repository.toJson(),
+        'commit_url': commitUrl,
+        'url': url,
+      };
 }
 
 /// Typed representation of the `SimpleCommitStatus` API schema.
 class SimpleCommitStatus implements SdkJsonModel {
   /// Required `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `string` value serialized in the `state` wire field.
   final String state;
+
   /// Required `string` value serialized in the `context` wire field.
   final String context;
+
   /// Required `uri`-formatted value serialized in the `target_url` wire field.
   final String? targetUrl;
+
   /// Optional `boolean` value serialized in the `required` wire field.
   final bool? required_;
+
   /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
@@ -152,46 +188,67 @@ class SimpleCommitStatus implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => SimpleCommitStatus(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    context: identical(context, sdkOmittedValue) ? this.context : context as String,
-    targetUrl: identical(targetUrl, sdkOmittedValue) ? this.targetUrl : targetUrl as String?,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as bool?,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      SimpleCommitStatus(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        context: identical(context, sdkOmittedValue)
+            ? this.context
+            : context as String,
+        targetUrl: identical(targetUrl, sdkOmittedValue)
+            ? this.targetUrl
+            : targetUrl as String?,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as bool?,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory SimpleCommitStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SimpleCommitStatus(
-    description: json['description'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    context: sdkRequired<String>(json['context'] as String?, 'context'),
-    targetUrl: json['target_url'] as String?,
-    required_: json['required'] as bool?,
-    avatarUrl: json['avatar_url'] as String?,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory SimpleCommitStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SimpleCommitStatus(
+            description: json['description'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            state: sdkRequired<String>(json['state'] as String?, 'state'),
+            context: sdkRequired<String>(json['context'] as String?, 'context'),
+            targetUrl: json['target_url'] as String?,
+            required_: json['required'] as bool?,
+            avatarUrl: json['avatar_url'] as String?,
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'description': description,
-    'id': id,
-    'node_id': nodeId,
-    'state': state,
-    'context': context,
-    'target_url': targetUrl,
-    if (required_ case final value?) 'required': value,
-    'avatar_url': avatarUrl,
-    'url': url,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'description': description,
+        'id': id,
+        'node_id': nodeId,
+        'state': state,
+        'context': context,
+        'target_url': targetUrl,
+        if (required_ case final value?) 'required': value,
+        'avatar_url': avatarUrl,
+        'url': url,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

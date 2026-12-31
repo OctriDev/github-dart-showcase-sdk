@@ -8,14 +8,19 @@ part of 'projects.dart';
 class ProjectsV2IterationSetting implements SdkJsonModel {
   /// The unique identifier of the iteration setting.
   final String id;
+
   /// The iteration title.
   final String title;
+
   /// The iteration title, rendered as HTML.
   final String? titleHtml;
+
   /// The duration of the iteration in days.
   final double? duration;
+
   /// The start date of the iteration.
   final String? startDate;
+
   /// Whether the iteration has been completed.
   final bool? completed;
 
@@ -44,31 +49,43 @@ class ProjectsV2IterationSetting implements SdkJsonModel {
     Object? duration = sdkOmittedValue,
     Object? startDate = sdkOmittedValue,
     Object? completed = sdkOmittedValue,
-  }) => ProjectsV2IterationSetting(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    titleHtml: identical(titleHtml, sdkOmittedValue) ? this.titleHtml : titleHtml as String?,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as double?,
-    startDate: identical(startDate, sdkOmittedValue) ? this.startDate : startDate as String?,
-    completed: identical(completed, sdkOmittedValue) ? this.completed : completed as bool?,
-  );
+  }) =>
+      ProjectsV2IterationSetting(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        titleHtml: identical(titleHtml, sdkOmittedValue)
+            ? this.titleHtml
+            : titleHtml as String?,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as double?,
+        startDate: identical(startDate, sdkOmittedValue)
+            ? this.startDate
+            : startDate as String?,
+        completed: identical(completed, sdkOmittedValue)
+            ? this.completed
+            : completed as bool?,
+      );
 
-  factory ProjectsV2IterationSetting.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectsV2IterationSetting(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    titleHtml: json['title_html'] as String?,
-    duration: (json['duration'] as num?)?.toDouble(),
-    startDate: json['start_date'] as String?,
-    completed: json['completed'] as bool?,
-  ), json);
+  factory ProjectsV2IterationSetting.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsV2IterationSetting(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            titleHtml: json['title_html'] as String?,
+            duration: (json['duration'] as num?)?.toDouble(),
+            startDate: json['start_date'] as String?,
+            completed: json['completed'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'title': title,
-    if (titleHtml case final value?) 'title_html': value,
-    if (duration case final value?) 'duration': value,
-    if (startDate case final value?) 'start_date': value,
-    if (completed case final value?) 'completed': value,
-  };
+        'id': id,
+        'title': title,
+        if (titleHtml case final value?) 'title_html': value,
+        if (duration case final value?) 'duration': value,
+        if (startDate case final value?) 'start_date': value,
+        if (completed case final value?) 'completed': value,
+      };
 }

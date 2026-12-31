@@ -44,17 +44,18 @@ Future<List<ProjectsV2>> projectsListForOrg(ClientConfig config,
             'per_page': perPage
           },
           operationId: 'projectsListForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ProjectsV2.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ProjectsV2.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a specific project owned by an organization. Use `org` and `project_number` to identify the organization
 /// and project. The response includes project details such as its title, owner, visibility, and state.
@@ -67,20 +68,21 @@ Future<ProjectsV2> projectsGetForOrg(ClientConfig config,
     {required int projectNumber,
     required String org,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2>('GET',
+  return (await sdkRequest<ProjectsV2>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}',
           config: config,
           operationId: 'projectsGetForOrg',
-          fromJsonRaw: (value) => ProjectsV2.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Create draft issue item for the specified organization owned project.
 ///
@@ -94,21 +96,24 @@ Future<ProjectsV2ItemSimple> projectsCreateDraftItemForOrg(ClientConfig config,
     required String title,
     String? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2ItemSimple>('POST',
+  return (await sdkRequest<ProjectsV2ItemSimple>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/drafts',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/drafts',
           config: config,
           body: {'title': title, 'body': SdkUtils.optional(body)},
           operationId: 'projectsCreateDraftItemForOrg',
-          fromJsonRaw: (value) => ProjectsV2ItemSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2ItemSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List all fields for a specific organization-owned project.
 ///
@@ -137,23 +142,26 @@ Future<List<ProjectsV2Field>> projectsListFieldsForOrg(ClientConfig config,
     String? before,
     String? after,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ProjectsV2Field>>('GET',
+  return (await sdkRequest<List<ProjectsV2Field>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
           config: config,
           query: {'per_page': perPage, 'before': before, 'after': after},
           operationId: 'projectsListFieldsForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ProjectsV2Field.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  ProjectsV2Field.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a field in an organization-owned project. Supply a request body matching a supported field configuration,
 /// such as an issue field reference or a named field with its data type. A single-select field configuration includes
@@ -168,22 +176,24 @@ Future<ProjectsV2Field> projectsAddFieldForOrg(ClientConfig config,
     required String org,
     required ProjectsAddFieldForOrgBody body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2Field>('POST',
+  return (await sdkRequest<ProjectsV2Field>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
           config: config,
           body: body,
           operationId: 'projectsAddFieldForOrg',
-          fromJsonRaw: (value) => ProjectsV2Field.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2Field.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Get a specific field for an organization-owned project.
 ///
@@ -195,21 +205,22 @@ Future<ProjectsV2Field> projectsGetFieldForOrg(ClientConfig config,
     required int fieldId,
     required String org,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2Field>('GET',
+  return (await sdkRequest<ProjectsV2Field>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/fields'
-'/${SdkUtils.pathSegment('field_id', fieldId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/fields'
+              '/${SdkUtils.pathSegment('field_id', fieldId)}',
           config: config,
           operationId: 'projectsGetFieldForOrg',
-          fromJsonRaw: (value) => ProjectsV2Field.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2Field.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List all items for a specific organization-owned project accessible by the authenticated user.
 ///
@@ -237,19 +248,20 @@ Future<ProjectsV2Field> projectsGetFieldForOrg(ClientConfig config,
 ///   see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<ProjectsV2ItemWithContent>>
-    projectsListItemsForOrg(ClientConfig config,
-        {required int projectNumber,
-        required String org,
-        String? q,
-        ProjectsListItemsForOrgFields? fields,
-        String? before,
-        String? after,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ProjectsV2ItemWithContent>>('GET',
+Future<List<ProjectsV2ItemWithContent>> projectsListItemsForOrg(
+    ClientConfig config,
+    {required int projectNumber,
+    required String org,
+    String? q,
+    ProjectsListItemsForOrgFields? fields,
+    String? before,
+    String? after,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<ProjectsV2ItemWithContent>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
           config: config,
           query: {
             'q': q,
@@ -259,17 +271,19 @@ Future<List<ProjectsV2ItemWithContent>>
             'per_page': perPage
           },
           operationId: 'projectsListItemsForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ProjectsV2ItemWithContent.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ProjectsV2ItemWithContent.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Add an issue or pull request item to the specified organization owned project.
 ///
@@ -291,9 +305,10 @@ Future<ProjectsV2ItemSimple> projectsAddItemForOrg(ClientConfig config,
     String? repo,
     int? number,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2ItemSimple>('POST',
+  return (await sdkRequest<ProjectsV2ItemSimple>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
           config: config,
           body: {
             'type': type,
@@ -303,15 +318,17 @@ Future<ProjectsV2ItemSimple> projectsAddItemForOrg(ClientConfig config,
             'number': SdkUtils.optional(number)
           },
           operationId: 'projectsAddItemForOrg',
-          fromJsonRaw: (value) => ProjectsV2ItemSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2ItemSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Get a specific item from an organization-owned project.
 ///
@@ -327,22 +344,25 @@ Future<ProjectsV2ItemWithContent> projectsGetOrgItem(ClientConfig config,
     required int itemId,
     ProjectsGetOrgItemFields? fields,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2ItemWithContent>('GET',
+  return (await sdkRequest<ProjectsV2ItemWithContent>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           query: {'fields': fields},
           operationId: 'projectsGetOrgItem',
-          fromJsonRaw: (value) => ProjectsV2ItemWithContent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2ItemWithContent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Update a specific item in an organization-owned project.
 ///
@@ -356,24 +376,29 @@ Future<ProjectsV2ItemWithContent> projectsUpdateItemForOrg(ClientConfig config,
     required int itemId,
     required List<ProjectsUpdateItemForOrgRequestBodyFieldsItem> fields,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2ItemWithContent>('PATCH',
+  return (await sdkRequest<ProjectsV2ItemWithContent>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           body: {'fields': fields},
           operationId: 'projectsUpdateItemForOrg',
-          fromJsonRaw: (value) => ProjectsV2ItemWithContent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2ItemWithContent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Delete a specific item from an organization-owned project.
 ///
@@ -385,21 +410,21 @@ Future<void> projectsDeleteItemForOrg(ClientConfig config,
     required String org,
     required int itemId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'projectsDeleteItemForOrg',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Create a new view in an organization-owned project. Views allow you to customize how items in a project are
 /// displayed and filtered.
@@ -444,9 +469,10 @@ Future<ProjectsV2View> projectsCreateViewForOrg(ClientConfig config,
     validateItems('vertical_group_by', verticalGroupBy, max: 1);
   }
 
-  return (await sdkRequest<ProjectsV2View>('POST',
+  return (await sdkRequest<ProjectsV2View>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/views',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/views',
           config: config,
           body: {
             'name': name,
@@ -458,18 +484,23 @@ Future<ProjectsV2View> projectsCreateViewForOrg(ClientConfig config,
             'vertical_group_by': SdkUtils.optional(verticalGroupBy)
           },
           operationId: 'projectsCreateViewForOrg',
-          fromJsonRaw: (value) => ProjectsV2View.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2View.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List items in an organization project with the saved view's filter applied.
 ///
@@ -495,20 +526,21 @@ Future<ProjectsV2View> projectsCreateViewForOrg(ClientConfig config,
 ///   see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<ProjectsV2ItemWithContent>>
-    projectsListViewItemsForOrg(ClientConfig config,
-        {required int projectNumber,
-        required String org,
-        required int viewNumber,
-        ProjectsListViewItemsForOrgFields? fields,
-        String? before,
-        String? after,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ProjectsV2ItemWithContent>>('GET',
+Future<List<ProjectsV2ItemWithContent>> projectsListViewItemsForOrg(
+    ClientConfig config,
+    {required int projectNumber,
+    required String org,
+    required int viewNumber,
+    ProjectsListViewItemsForOrgFields? fields,
+    String? before,
+    String? after,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<ProjectsV2ItemWithContent>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/views'
-'/${SdkUtils.pathSegment('view_number', viewNumber)}/items',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/views'
+              '/${SdkUtils.pathSegment('view_number', viewNumber)}/items',
           config: config,
           query: {
             'fields': fields,
@@ -517,18 +549,21 @@ Future<List<ProjectsV2ItemWithContent>>
             'per_page': perPage
           },
           operationId: 'projectsListViewItemsForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ProjectsV2ItemWithContent.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ProjectsV2ItemWithContent.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Create draft issue item for the specified user owned project.
 ///
@@ -536,28 +571,31 @@ Future<List<ProjectsV2ItemWithContent>>
 /// [projectNumber] The project's number.
 /// [title] The title of the draft issue item to create in the project.
 /// [body] The body content of the draft issue item to create in the project.
-Future<ProjectsV2ItemSimple>
-    projectsCreateDraftItemForAuthenticatedUser(ClientConfig config,
-        {required String userId,
-        required int projectNumber,
-        required String title,
-        String? body,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2ItemSimple>('POST',
+Future<ProjectsV2ItemSimple> projectsCreateDraftItemForAuthenticatedUser(
+    ClientConfig config,
+    {required String userId,
+    required int projectNumber,
+    required String title,
+    String? body,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProjectsV2ItemSimple>(
+          'POST',
           '/user/${SdkUtils.pathSegment('user_id', userId)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/drafts',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/drafts',
           config: config,
           body: {'title': title, 'body': SdkUtils.optional(body)},
           operationId: 'projectsCreateDraftItemForAuthenticatedUser',
-          fromJsonRaw: (value) => ProjectsV2ItemSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2ItemSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Create a new view in a user-owned project. Views allow you to customize how items in a project are displayed and
 /// filtered.
@@ -602,9 +640,10 @@ Future<ProjectsV2View> projectsCreateViewForUser(ClientConfig config,
     validateItems('vertical_group_by', verticalGroupBy, max: 1);
   }
 
-  return (await sdkRequest<ProjectsV2View>('POST',
+  return (await sdkRequest<ProjectsV2View>(
+          'POST',
           '/users/${SdkUtils.pathSegment('user_id', userId)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/views',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/views',
           config: config,
           body: {
             'name': name,
@@ -616,18 +655,23 @@ Future<ProjectsV2View> projectsCreateViewForUser(ClientConfig config,
             'vertical_group_by': SdkUtils.optional(verticalGroupBy)
           },
           operationId: 'projectsCreateViewForUser',
-          fromJsonRaw: (value) => ProjectsV2View.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2View.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List all projects owned by a specific user accessible by the authenticated user.
 ///
@@ -666,17 +710,18 @@ Future<List<ProjectsV2>> projectsListForUser(ClientConfig config,
             'per_page': perPage
           },
           operationId: 'projectsListForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ProjectsV2.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ProjectsV2.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and `project_number` to identify
 /// the user and project; the response includes project metadata and ownership details.
@@ -689,20 +734,21 @@ Future<ProjectsV2> projectsGetForUser(ClientConfig config,
     {required int projectNumber,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2>('GET',
+  return (await sdkRequest<ProjectsV2>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}',
           config: config,
           operationId: 'projectsGetForUser',
-          fromJsonRaw: (value) => ProjectsV2.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List all fields for a specific user-owned project.
 ///
@@ -731,23 +777,26 @@ Future<List<ProjectsV2Field>> projectsListFieldsForUser(ClientConfig config,
     String? before,
     String? after,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ProjectsV2Field>>('GET',
+  return (await sdkRequest<List<ProjectsV2Field>>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
           config: config,
           query: {'per_page': perPage, 'before': before, 'after': after},
           operationId: 'projectsListFieldsForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ProjectsV2Field.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  ProjectsV2Field.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a field in a project owned by the specified user. Choose a `data_type` of text, number, date, single_select,
 /// or iteration and provide the configuration required for that type. A 201 response returns the created field,
@@ -762,22 +811,24 @@ Future<ProjectsV2Field> projectsAddFieldForUser(ClientConfig config,
     required int projectNumber,
     required ProjectsAddFieldForUserBody body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2Field>('POST',
+  return (await sdkRequest<ProjectsV2Field>(
+          'POST',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
           config: config,
           body: body,
           operationId: 'projectsAddFieldForUser',
-          fromJsonRaw: (value) => ProjectsV2Field.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2Field.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieves a specific field from a project owned by the specified user. Use the project number and field identifier
 /// to select the field to inspect. The response includes the field's name, data type, project URL, and any field
@@ -793,21 +844,22 @@ Future<ProjectsV2Field> projectsGetFieldForUser(ClientConfig config,
     required int fieldId,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2Field>('GET',
+  return (await sdkRequest<ProjectsV2Field>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/fields'
-'/${SdkUtils.pathSegment('field_id', fieldId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/fields'
+              '/${SdkUtils.pathSegment('field_id', fieldId)}',
           config: config,
           operationId: 'projectsGetFieldForUser',
-          fromJsonRaw: (value) => ProjectsV2Field.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2Field.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List all items for a specific user-owned project accessible by the authenticated user.
 ///
@@ -835,19 +887,20 @@ Future<ProjectsV2Field> projectsGetFieldForUser(ClientConfig config,
 /// [fields] Limit results to specific fields, by their IDs. If not specified,
 ///   the title field will be returned. Example:
 ///   `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
-Future<List<ProjectsV2ItemWithContent>>
-    projectsListItemsForUser(ClientConfig config,
-        {required int projectNumber,
-        required String username,
-        String? before,
-        String? after,
-        int? perPage,
-        String? q,
-        ProjectsListItemsForUserFields? fields,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ProjectsV2ItemWithContent>>('GET',
+Future<List<ProjectsV2ItemWithContent>> projectsListItemsForUser(
+    ClientConfig config,
+    {required int projectNumber,
+    required String username,
+    String? before,
+    String? after,
+    int? perPage,
+    String? q,
+    ProjectsListItemsForUserFields? fields,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<ProjectsV2ItemWithContent>>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
           config: config,
           query: {
             'before': before,
@@ -857,17 +910,19 @@ Future<List<ProjectsV2ItemWithContent>>
             'fields': fields
           },
           operationId: 'projectsListItemsForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ProjectsV2ItemWithContent.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ProjectsV2ItemWithContent.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Add an issue or pull request item to the specified user owned project.
 ///
@@ -889,9 +944,10 @@ Future<ProjectsV2ItemSimple> projectsAddItemForUser(ClientConfig config,
     String? repo,
     int? number,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2ItemSimple>('POST',
+  return (await sdkRequest<ProjectsV2ItemSimple>(
+          'POST',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
           config: config,
           body: {
             'type': type,
@@ -901,15 +957,17 @@ Future<ProjectsV2ItemSimple> projectsAddItemForUser(ClientConfig config,
             'number': SdkUtils.optional(number)
           },
           operationId: 'projectsAddItemForUser',
-          fromJsonRaw: (value) => ProjectsV2ItemSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2ItemSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a specific item from a project owned by the specified user. Use `fields` to limit the returned field
 /// values; when omitted, the response includes the title field. The item response also identifies its content type and
@@ -929,22 +987,25 @@ Future<ProjectsV2ItemWithContent> projectsGetUserItem(ClientConfig config,
     required int itemId,
     ProjectsGetUserItemFields? fields,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2ItemWithContent>('GET',
+  return (await sdkRequest<ProjectsV2ItemWithContent>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           query: {'fields': fields},
           operationId: 'projectsGetUserItem',
-          fromJsonRaw: (value) => ProjectsV2ItemWithContent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2ItemWithContent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Updates field values on a specific item in a project owned by the specified user. Supply the field IDs and new
 /// values in `fields`; only text, number, date, single-select, and iteration fields are supported. A 200 response
@@ -962,24 +1023,29 @@ Future<ProjectsV2ItemWithContent> projectsUpdateItemForUser(ClientConfig config,
     required int itemId,
     required List<ProjectsUpdateItemForUserRequestBodyFieldsItem> fields,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectsV2ItemWithContent>('PATCH',
+  return (await sdkRequest<ProjectsV2ItemWithContent>(
+          'PATCH',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           body: {'fields': fields},
           operationId: 'projectsUpdateItemForUser',
-          fromJsonRaw: (value) => ProjectsV2ItemWithContent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsV2ItemWithContent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a specific item from a project owned by the specified user. Provide the project number, user handle, and
 /// item identifier to select the item to remove. A 204 response confirms the deletion and contains no response body.
@@ -994,21 +1060,21 @@ Future<void> projectsDeleteItemForUser(ClientConfig config,
     required String username,
     required int itemId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'projectsDeleteItemForUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List items in a user project with the saved view's filter applied.
 ///
@@ -1034,20 +1100,21 @@ Future<void> projectsDeleteItemForUser(ClientConfig config,
 ///   see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<ProjectsV2ItemWithContent>>
-    projectsListViewItemsForUser(ClientConfig config,
-        {required int projectNumber,
-        required String username,
-        required int viewNumber,
-        ProjectsListViewItemsForUserFields? fields,
-        String? before,
-        String? after,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ProjectsV2ItemWithContent>>('GET',
+Future<List<ProjectsV2ItemWithContent>> projectsListViewItemsForUser(
+    ClientConfig config,
+    {required int projectNumber,
+    required String username,
+    required int viewNumber,
+    ProjectsListViewItemsForUserFields? fields,
+    String? before,
+    String? after,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<ProjectsV2ItemWithContent>>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/views'
-'/${SdkUtils.pathSegment('view_number', viewNumber)}/items',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/views'
+              '/${SdkUtils.pathSegment('view_number', viewNumber)}/items',
           config: config,
           query: {
             'fields': fields,
@@ -1056,14 +1123,18 @@ Future<List<ProjectsV2ItemWithContent>>
             'per_page': perPage
           },
           operationId: 'projectsListViewItemsForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ProjectsV2ItemWithContent.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ProjectsV2ItemWithContent.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

@@ -4,25 +4,35 @@
 part of 'webhook_issues_transferred_changes_new_repository_pushed_at.dart';
 
 // webhook_issues_transferred_changes_new_repository_pushed_at domain models
-sealed class WebhookIssuesTransferredChangesNewRepositoryPushedAt extends SdkUnion {
+sealed class WebhookIssuesTransferredChangesNewRepositoryPushedAt
+    extends SdkUnion {
   const WebhookIssuesTransferredChangesNewRepositoryPushedAt();
-  factory WebhookIssuesTransferredChangesNewRepositoryPushedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookIssuesTransferredChangesNewRepositoryPushedAtString(json); }
-    if (json is num) { return WebhookIssuesTransferredChangesNewRepositoryPushedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookIssuesTransferredChangesNewRepositoryPushedAt");
+  factory WebhookIssuesTransferredChangesNewRepositoryPushedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookIssuesTransferredChangesNewRepositoryPushedAtString(json);
+    }
+    if (json is num) {
+      return WebhookIssuesTransferredChangesNewRepositoryPushedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookIssuesTransferredChangesNewRepositoryPushedAt");
   }
 }
 
 final class WebhookIssuesTransferredChangesNewRepositoryPushedAtInt
-  extends WebhookIssuesTransferredChangesNewRepositoryPushedAt {
+    extends WebhookIssuesTransferredChangesNewRepositoryPushedAt {
   final int value;
   const WebhookIssuesTransferredChangesNewRepositoryPushedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookIssuesTransferredChangesNewRepositoryPushedAtString
-  extends WebhookIssuesTransferredChangesNewRepositoryPushedAt {
+    extends WebhookIssuesTransferredChangesNewRepositoryPushedAt {
   final String value;
   const WebhookIssuesTransferredChangesNewRepositoryPushedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

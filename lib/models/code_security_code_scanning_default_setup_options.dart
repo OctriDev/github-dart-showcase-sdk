@@ -8,12 +8,15 @@ part of 'code_security.dart';
 class CodeScanningDefaultSetupOptions implements SdkJsonModel {
   /// Whether to use labeled runners or standard GitHub runners.
   final CodeScanningDefaultSetupOptionsRunnerType? runnerType;
+
   /// The label of the runner to use for code scanning default setup when runner_type is 'labeled'.
   final String? runnerLabel;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const CodeScanningDefaultSetupOptions({this.runnerType, this.runnerLabel, this.clear = const {}});
+  const CodeScanningDefaultSetupOptions(
+      {this.runnerType, this.runnerLabel, this.clear = const {}});
 
   CodeScanningDefaultSetupOptions Function({
     CodeScanningDefaultSetupOptionsRunnerType? runnerType,
@@ -23,27 +26,35 @@ class CodeScanningDefaultSetupOptions implements SdkJsonModel {
   CodeScanningDefaultSetupOptions _copyWith({
     Object? runnerType = sdkOmittedValue,
     Object? runnerLabel = sdkOmittedValue,
-  }) => CodeScanningDefaultSetupOptions(
-    runnerType: identical(
-      runnerType,
-      sdkOmittedValue,
-    ) ? this.runnerType : runnerType as CodeScanningDefaultSetupOptionsRunnerType?,
-    runnerLabel: identical(runnerLabel, sdkOmittedValue) ? this.runnerLabel : runnerLabel as String?,
-    clear: clear,
-  );
+  }) =>
+      CodeScanningDefaultSetupOptions(
+        runnerType: identical(
+          runnerType,
+          sdkOmittedValue,
+        )
+            ? this.runnerType
+            : runnerType as CodeScanningDefaultSetupOptionsRunnerType?,
+        runnerLabel: identical(runnerLabel, sdkOmittedValue)
+            ? this.runnerLabel
+            : runnerLabel as String?,
+        clear: clear,
+      );
 
   factory CodeScanningDefaultSetupOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningDefaultSetupOptions(
-    runnerType: json['runner_type'] != null
-      ? CodeScanningDefaultSetupOptionsRunnerType.fromJson(json['runner_type'] as String)
-      : null,
-    runnerLabel: json['runner_label'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CodeScanningDefaultSetupOptions(
+            runnerType: json['runner_type'] != null
+                ? CodeScanningDefaultSetupOptionsRunnerType.fromJson(
+                    json['runner_type'] as String)
+                : null,
+            runnerLabel: json['runner_label'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'runner_label'}),
-    if (runnerType case final value?) 'runner_type': value.toJson(),
-    if (runnerLabel case final value?) 'runner_label': value,
-  };
+        ...sdkClearedFields(clear, const {'runner_label'}),
+        if (runnerType case final value?) 'runner_type': value.toJson(),
+        if (runnerLabel case final value?) 'runner_label': value,
+      };
 }

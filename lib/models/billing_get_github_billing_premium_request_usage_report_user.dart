@@ -8,62 +8,81 @@ part of 'billing.dart';
 class BillingPremiumRequestUsageReportUserTimePeriod implements SdkJsonModel {
   /// The year for the usage report.
   final int year;
+
   /// The month for the usage report.
   final int? month;
+
   /// The day for the usage report.
   final int? day;
 
-  const BillingPremiumRequestUsageReportUserTimePeriod({required this.year, this.month, this.day});
+  const BillingPremiumRequestUsageReportUserTimePeriod(
+      {required this.year, this.month, this.day});
 
-  BillingPremiumRequestUsageReportUserTimePeriod Function({int year, int? month, int? day}) get copyWith => _copyWith;
+  BillingPremiumRequestUsageReportUserTimePeriod Function(
+      {int year, int? month, int? day}) get copyWith => _copyWith;
 
   BillingPremiumRequestUsageReportUserTimePeriod _copyWith({
     Object? year = sdkOmittedValue,
     Object? month = sdkOmittedValue,
     Object? day = sdkOmittedValue,
-  }) => BillingPremiumRequestUsageReportUserTimePeriod(
-    year: identical(year, sdkOmittedValue) ? this.year : year as int,
-    month: identical(month, sdkOmittedValue) ? this.month : month as int?,
-    day: identical(day, sdkOmittedValue) ? this.day : day as int?,
-  );
+  }) =>
+      BillingPremiumRequestUsageReportUserTimePeriod(
+        year: identical(year, sdkOmittedValue) ? this.year : year as int,
+        month: identical(month, sdkOmittedValue) ? this.month : month as int?,
+        day: identical(day, sdkOmittedValue) ? this.day : day as int?,
+      );
 
-  factory BillingPremiumRequestUsageReportUserTimePeriod.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BillingPremiumRequestUsageReportUserTimePeriod(
-    year: sdkRequired<int>((json['year'] as num?)?.toInt(), 'year'),
-    month: (json['month'] as num?)?.toInt(),
-    day: (json['day'] as num?)?.toInt(),
-  ), json);
+  factory BillingPremiumRequestUsageReportUserTimePeriod.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BillingPremiumRequestUsageReportUserTimePeriod(
+            year: sdkRequired<int>((json['year'] as num?)?.toInt(), 'year'),
+            month: (json['month'] as num?)?.toInt(),
+            day: (json['day'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'year': year,
-    if (month case final value?) 'month': value,
-    if (day case final value?) 'day': value,
-  };
+        'year': year,
+        if (month case final value?) 'month': value,
+        if (day case final value?) 'day': value,
+      };
 }
 
 /// Required object value serialized in the `usageItems[]` wire field.
-class BillingPremiumRequestUsageReportUserUsageItemsItem implements SdkJsonModel {
+class BillingPremiumRequestUsageReportUserUsageItemsItem
+    implements SdkJsonModel {
   /// Product name.
   final String product;
+
   /// SKU name.
   final String sku;
+
   /// Model name.
   final String model;
+
   /// Unit type of the usage line item.
   final String unitType;
+
   /// Price per unit of the usage line item.
   final double pricePerUnit;
+
   /// Gross quantity of the usage line item.
   final double grossQuantity;
+
   /// Gross amount of the usage line item.
   final double grossAmount;
+
   /// Discount quantity of the usage line item.
   final double discountQuantity;
+
   /// Discount amount of the usage line item.
   final double discountAmount;
+
   /// Net quantity of the usage line item.
   final double netQuantity;
+
   /// Net amount of the usage line item.
   final double netAmount;
 
@@ -107,61 +126,96 @@ class BillingPremiumRequestUsageReportUserUsageItemsItem implements SdkJsonModel
     Object? discountAmount = sdkOmittedValue,
     Object? netQuantity = sdkOmittedValue,
     Object? netAmount = sdkOmittedValue,
-  }) => BillingPremiumRequestUsageReportUserUsageItemsItem(
-    product: identical(product, sdkOmittedValue) ? this.product : product as String,
-    sku: identical(sku, sdkOmittedValue) ? this.sku : sku as String,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    unitType: identical(unitType, sdkOmittedValue) ? this.unitType : unitType as String,
-    pricePerUnit: identical(pricePerUnit, sdkOmittedValue) ? this.pricePerUnit : pricePerUnit as double,
-    grossQuantity: identical(grossQuantity, sdkOmittedValue) ? this.grossQuantity : grossQuantity as double,
-    grossAmount: identical(grossAmount, sdkOmittedValue) ? this.grossAmount : grossAmount as double,
-    discountQuantity: identical(discountQuantity, sdkOmittedValue) ? this.discountQuantity : discountQuantity as double,
-    discountAmount: identical(discountAmount, sdkOmittedValue) ? this.discountAmount : discountAmount as double,
-    netQuantity: identical(netQuantity, sdkOmittedValue) ? this.netQuantity : netQuantity as double,
-    netAmount: identical(netAmount, sdkOmittedValue) ? this.netAmount : netAmount as double,
-  );
+  }) =>
+      BillingPremiumRequestUsageReportUserUsageItemsItem(
+        product: identical(product, sdkOmittedValue)
+            ? this.product
+            : product as String,
+        sku: identical(sku, sdkOmittedValue) ? this.sku : sku as String,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        unitType: identical(unitType, sdkOmittedValue)
+            ? this.unitType
+            : unitType as String,
+        pricePerUnit: identical(pricePerUnit, sdkOmittedValue)
+            ? this.pricePerUnit
+            : pricePerUnit as double,
+        grossQuantity: identical(grossQuantity, sdkOmittedValue)
+            ? this.grossQuantity
+            : grossQuantity as double,
+        grossAmount: identical(grossAmount, sdkOmittedValue)
+            ? this.grossAmount
+            : grossAmount as double,
+        discountQuantity: identical(discountQuantity, sdkOmittedValue)
+            ? this.discountQuantity
+            : discountQuantity as double,
+        discountAmount: identical(discountAmount, sdkOmittedValue)
+            ? this.discountAmount
+            : discountAmount as double,
+        netQuantity: identical(netQuantity, sdkOmittedValue)
+            ? this.netQuantity
+            : netQuantity as double,
+        netAmount: identical(netAmount, sdkOmittedValue)
+            ? this.netAmount
+            : netAmount as double,
+      );
 
-  factory BillingPremiumRequestUsageReportUserUsageItemsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BillingPremiumRequestUsageReportUserUsageItemsItem(
-    product: sdkRequired<String>(json['product'] as String?, 'product'),
-    sku: sdkRequired<String>(json['sku'] as String?, 'sku'),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    unitType: sdkRequired<String>(json['unitType'] as String?, 'unitType'),
-    pricePerUnit: sdkRequired<double>((json['pricePerUnit'] as num?)?.toDouble(), 'pricePerUnit'),
-    grossQuantity: sdkRequired<double>((json['grossQuantity'] as num?)?.toDouble(), 'grossQuantity'),
-    grossAmount: sdkRequired<double>((json['grossAmount'] as num?)?.toDouble(), 'grossAmount'),
-    discountQuantity: sdkRequired<double>((json['discountQuantity'] as num?)?.toDouble(), 'discountQuantity'),
-    discountAmount: sdkRequired<double>((json['discountAmount'] as num?)?.toDouble(), 'discountAmount'),
-    netQuantity: sdkRequired<double>((json['netQuantity'] as num?)?.toDouble(), 'netQuantity'),
-    netAmount: sdkRequired<double>((json['netAmount'] as num?)?.toDouble(), 'netAmount'),
-  ), json);
+  factory BillingPremiumRequestUsageReportUserUsageItemsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BillingPremiumRequestUsageReportUserUsageItemsItem(
+            product: sdkRequired<String>(json['product'] as String?, 'product'),
+            sku: sdkRequired<String>(json['sku'] as String?, 'sku'),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            unitType:
+                sdkRequired<String>(json['unitType'] as String?, 'unitType'),
+            pricePerUnit: sdkRequired<double>(
+                (json['pricePerUnit'] as num?)?.toDouble(), 'pricePerUnit'),
+            grossQuantity: sdkRequired<double>(
+                (json['grossQuantity'] as num?)?.toDouble(), 'grossQuantity'),
+            grossAmount: sdkRequired<double>(
+                (json['grossAmount'] as num?)?.toDouble(), 'grossAmount'),
+            discountQuantity: sdkRequired<double>(
+                (json['discountQuantity'] as num?)?.toDouble(),
+                'discountQuantity'),
+            discountAmount: sdkRequired<double>(
+                (json['discountAmount'] as num?)?.toDouble(), 'discountAmount'),
+            netQuantity: sdkRequired<double>(
+                (json['netQuantity'] as num?)?.toDouble(), 'netQuantity'),
+            netAmount: sdkRequired<double>(
+                (json['netAmount'] as num?)?.toDouble(), 'netAmount'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'product': product,
-    'sku': sku,
-    'model': model,
-    'unitType': unitType,
-    'pricePerUnit': pricePerUnit,
-    'grossQuantity': grossQuantity,
-    'grossAmount': grossAmount,
-    'discountQuantity': discountQuantity,
-    'discountAmount': discountAmount,
-    'netQuantity': netQuantity,
-    'netAmount': netAmount,
-  };
+        'product': product,
+        'sku': sku,
+        'model': model,
+        'unitType': unitType,
+        'pricePerUnit': pricePerUnit,
+        'grossQuantity': grossQuantity,
+        'grossAmount': grossAmount,
+        'discountQuantity': discountQuantity,
+        'discountAmount': discountAmount,
+        'netQuantity': netQuantity,
+        'netAmount': netAmount,
+      };
 }
 
 /// Typed representation of the `BillingPremiumRequestUsageReportUser` API schema.
 class BillingPremiumRequestUsageReportUser implements SdkJsonModel {
   /// Required object value serialized in the `timePeriod` wire field.
   final BillingPremiumRequestUsageReportUserTimePeriod timePeriod;
+
   /// The unique identifier of the user.
   final String user;
+
   /// The product for the usage report.
   final String? product;
+
   /// The model for the usage report.
   final String? model;
+
   /// Required array value serialized in the `usageItems` wire field.
   final List<BillingPremiumRequestUsageReportUserUsageItemsItem> usageItems;
 
@@ -187,45 +241,62 @@ class BillingPremiumRequestUsageReportUser implements SdkJsonModel {
     Object? product = sdkOmittedValue,
     Object? model = sdkOmittedValue,
     Object? usageItems = sdkOmittedValue,
-  }) => BillingPremiumRequestUsageReportUser(
-    timePeriod: identical(
-      timePeriod,
-      sdkOmittedValue,
-    ) ? this.timePeriod : timePeriod as BillingPremiumRequestUsageReportUserTimePeriod,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String,
-    product: identical(product, sdkOmittedValue) ? this.product : product as String?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    usageItems: identical(
-      usageItems,
-      sdkOmittedValue,
-    ) ? this.usageItems : usageItems as List<BillingPremiumRequestUsageReportUserUsageItemsItem>,
-  );
+  }) =>
+      BillingPremiumRequestUsageReportUser(
+        timePeriod: identical(
+          timePeriod,
+          sdkOmittedValue,
+        )
+            ? this.timePeriod
+            : timePeriod as BillingPremiumRequestUsageReportUserTimePeriod,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String,
+        product: identical(product, sdkOmittedValue)
+            ? this.product
+            : product as String?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        usageItems: identical(
+          usageItems,
+          sdkOmittedValue,
+        )
+            ? this.usageItems
+            : usageItems
+                as List<BillingPremiumRequestUsageReportUserUsageItemsItem>,
+      );
 
-  factory BillingPremiumRequestUsageReportUser.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BillingPremiumRequestUsageReportUser(
-    timePeriod: sdkRequired<BillingPremiumRequestUsageReportUserTimePeriod>(
-      json['timePeriod'] != null ? BillingPremiumRequestUsageReportUserTimePeriod.fromJson(
-        json['timePeriod'] as Map<String, dynamic>
-      ) : null,
-      'timePeriod',
-    ),
-    user: sdkRequired<String>(json['user'] as String?, 'user'),
-    product: json['product'] as String?,
-    model: json['model'] as String?,
-    usageItems: sdkRequired<List<BillingPremiumRequestUsageReportUserUsageItemsItem>>(
-      (json['usageItems'] as List?)?.map(
-        (e) => BillingPremiumRequestUsageReportUserUsageItemsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'usageItems',
-    ),
-  ), json);
+  factory BillingPremiumRequestUsageReportUser.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BillingPremiumRequestUsageReportUser(
+            timePeriod:
+                sdkRequired<BillingPremiumRequestUsageReportUserTimePeriod>(
+              json['timePeriod'] != null
+                  ? BillingPremiumRequestUsageReportUserTimePeriod.fromJson(
+                      json['timePeriod'] as Map<String, dynamic>)
+                  : null,
+              'timePeriod',
+            ),
+            user: sdkRequired<String>(json['user'] as String?, 'user'),
+            product: json['product'] as String?,
+            model: json['model'] as String?,
+            usageItems: sdkRequired<
+                List<BillingPremiumRequestUsageReportUserUsageItemsItem>>(
+              (json['usageItems'] as List?)
+                  ?.map((e) =>
+                      BillingPremiumRequestUsageReportUserUsageItemsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'usageItems',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'timePeriod': timePeriod.toJson(),
-    'user': user,
-    if (product case final value?) 'product': value,
-    if (model case final value?) 'model': value,
-    'usageItems': usageItems.map((item) => item.toJson()).toList(),
-  };
+        'timePeriod': timePeriod.toJson(),
+        'user': user,
+        if (product case final value?) 'product': value,
+        if (model case final value?) 'model': value,
+        'usageItems': usageItems.map((item) => item.toJson()).toList(),
+      };
 }

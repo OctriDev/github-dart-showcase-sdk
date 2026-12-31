@@ -25,17 +25,20 @@ Future<HostedComputeListNetworkConfigurationsForOrgResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<HostedComputeListNetworkConfigurationsForOrgResponse>('GET',
+  return (await sdkRequest<
+              HostedComputeListNetworkConfigurationsForOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/network-configurations',
+              '/network-configurations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'hostedComputeListNetworkConfigurationsForOrg',
-          fromJsonRaw: (value) => HostedComputeListNetworkConfigurationsForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HostedComputeListNetworkConfigurationsForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates a hosted compute network configuration for an organization. OAuth app tokens and personal access tokens
 /// (classic) need the `write:network_configurations` scope to use this endpoint.
@@ -54,37 +57,42 @@ Future<HostedComputeListNetworkConfigurationsForOrgResponse>
 ///   resource identifier must be specified in the list.
 /// [failoverNetworkEnabled] Indicates whether the failover network resource is
 ///   enabled.
-Future<NetworkConfiguration>
-    hostedComputeCreateNetworkConfigurationForOrg(ClientConfig config,
-        {required String org,
-        required String name,
-        required List<String> networkSettingsIds,
-        HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService? computeService,
-        List<String>? failoverNetworkSettingsIds,
-        bool? failoverNetworkEnabled,
-        RequestOptions? requestOptions}) async {
+Future<NetworkConfiguration> hostedComputeCreateNetworkConfigurationForOrg(
+    ClientConfig config,
+    {required String org,
+    required String name,
+    required List<String> networkSettingsIds,
+    HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService?
+        computeService,
+    List<String>? failoverNetworkSettingsIds,
+    bool? failoverNetworkEnabled,
+    RequestOptions? requestOptions}) async {
   validateItems('network_settings_ids', networkSettingsIds, min: 1, max: 1);
   if (failoverNetworkSettingsIds != null) {
-    validateItems('failover_network_settings_ids', failoverNetworkSettingsIds, min: 0, max: 1);
+    validateItems('failover_network_settings_ids', failoverNetworkSettingsIds,
+        min: 0, max: 1);
   }
 
-  return (await sdkRequest<NetworkConfiguration>('POST',
+  return (await sdkRequest<NetworkConfiguration>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/network-configurations',
+              '/network-configurations',
           config: config,
           body: {
             'name': name,
             'network_settings_ids': networkSettingsIds,
             'compute_service': SdkUtils.optional(computeService),
-            'failover_network_settings_ids': SdkUtils.optional(failoverNetworkSettingsIds),
-            'failover_network_enabled': SdkUtils.optional(failoverNetworkEnabled)
+            'failover_network_settings_ids':
+                SdkUtils.optional(failoverNetworkSettingsIds),
+            'failover_network_enabled':
+                SdkUtils.optional(failoverNetworkEnabled)
           },
           operationId: 'hostedComputeCreateNetworkConfigurationForOrg',
-          fromJsonRaw: (value) => NetworkConfiguration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NetworkConfiguration.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a hosted compute network configuration configured in an organization. OAuth app tokens and personal access
 /// tokens (classic) need the `read:network_configurations` scope to use this endpoint.
@@ -92,22 +100,23 @@ Future<NetworkConfiguration>
 /// [org] The organization name. The name is not case sensitive.
 /// [networkConfigurationId] Unique identifier of the hosted compute network
 ///   configuration.
-Future<NetworkConfiguration>
-    hostedComputeGetNetworkConfigurationForOrg(ClientConfig config,
-        {required String org,
-        required String networkConfigurationId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<NetworkConfiguration>('GET',
+Future<NetworkConfiguration> hostedComputeGetNetworkConfigurationForOrg(
+    ClientConfig config,
+    {required String org,
+    required String networkConfigurationId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<NetworkConfiguration>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/network-configurations'
-'/${SdkUtils.pathSegment('network_configuration_id', networkConfigurationId)}',
+              '/network-configurations'
+              '/${SdkUtils.pathSegment('network_configuration_id', networkConfigurationId)}',
           config: config,
           operationId: 'hostedComputeGetNetworkConfigurationForOrg',
-          fromJsonRaw: (value) => NetworkConfiguration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NetworkConfiguration.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Updates a hosted compute network configuration for an organization. OAuth app tokens and personal access tokens
 /// (classic) need the `write:network_configurations` scope to use this endpoint.
@@ -128,41 +137,46 @@ Future<NetworkConfiguration>
 ///   resource identifier must be specified in the list.
 /// [failoverNetworkEnabled] Indicates whether the failover network resource is
 ///   enabled.
-Future<NetworkConfiguration>
-    hostedComputeUpdateNetworkConfigurationForOrg(ClientConfig config,
-        {required String org,
-        required String networkConfigurationId,
-        String? name,
-        HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService? computeService,
-        List<String>? networkSettingsIds,
-        List<String>? failoverNetworkSettingsIds,
-        bool? failoverNetworkEnabled,
-        RequestOptions? requestOptions}) async {
+Future<NetworkConfiguration> hostedComputeUpdateNetworkConfigurationForOrg(
+    ClientConfig config,
+    {required String org,
+    required String networkConfigurationId,
+    String? name,
+    HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService?
+        computeService,
+    List<String>? networkSettingsIds,
+    List<String>? failoverNetworkSettingsIds,
+    bool? failoverNetworkEnabled,
+    RequestOptions? requestOptions}) async {
   if (networkSettingsIds != null) {
     validateItems('network_settings_ids', networkSettingsIds, min: 0, max: 1);
   }
   if (failoverNetworkSettingsIds != null) {
-    validateItems('failover_network_settings_ids', failoverNetworkSettingsIds, min: 0, max: 1);
+    validateItems('failover_network_settings_ids', failoverNetworkSettingsIds,
+        min: 0, max: 1);
   }
 
-  return (await sdkRequest<NetworkConfiguration>('PATCH',
+  return (await sdkRequest<NetworkConfiguration>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/network-configurations'
-'/${SdkUtils.pathSegment('network_configuration_id', networkConfigurationId)}',
+              '/network-configurations'
+              '/${SdkUtils.pathSegment('network_configuration_id', networkConfigurationId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
             'compute_service': SdkUtils.optional(computeService),
             'network_settings_ids': SdkUtils.optional(networkSettingsIds),
-            'failover_network_settings_ids': SdkUtils.optional(failoverNetworkSettingsIds),
-            'failover_network_enabled': SdkUtils.optional(failoverNetworkEnabled)
+            'failover_network_settings_ids':
+                SdkUtils.optional(failoverNetworkSettingsIds),
+            'failover_network_enabled':
+                SdkUtils.optional(failoverNetworkEnabled)
           },
           operationId: 'hostedComputeUpdateNetworkConfigurationForOrg',
-          fromJsonRaw: (value) => NetworkConfiguration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NetworkConfiguration.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a hosted compute network configuration from an organization. OAuth app tokens and personal access tokens
 /// (classic) need the `write:network_configurations` scope to use this endpoint.
@@ -174,10 +188,11 @@ Future<void> hostedComputeDeleteNetworkConfigurationFromOrg(ClientConfig config,
     {required String org,
     required String networkConfigurationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/network-configurations'
-'/${SdkUtils.pathSegment('network_configuration_id', networkConfigurationId)}',
+              '/network-configurations'
+              '/${SdkUtils.pathSegment('network_configuration_id', networkConfigurationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'hostedComputeDeleteNetworkConfigurationFromOrg',
@@ -185,24 +200,25 @@ Future<void> hostedComputeDeleteNetworkConfigurationFromOrg(ClientConfig config,
       .data;
 }
 
-
 /// Gets a hosted compute network settings resource configured for an organization. OAuth app tokens and personal access
 /// tokens (classic) need the `read:network_configurations` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [networkSettingsId] Unique identifier of the hosted compute network
 ///   settings.
-Future<NetworkSettings>
-    hostedComputeGetNetworkSettingsForOrg(ClientConfig config,
-        {required String org,
-        required String networkSettingsId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<NetworkSettings>('GET',
+Future<NetworkSettings> hostedComputeGetNetworkSettingsForOrg(
+    ClientConfig config,
+    {required String org,
+    required String networkSettingsId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<NetworkSettings>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings/network-settings'
-'/${SdkUtils.pathSegment('network_settings_id', networkSettingsId)}',
+              '/${SdkUtils.pathSegment('network_settings_id', networkSettingsId)}',
           config: config,
           operationId: 'hostedComputeGetNetworkSettingsForOrg',
-          fromJsonRaw: (value) => NetworkSettings.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NetworkSettings.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

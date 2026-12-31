@@ -5,50 +5,63 @@ part of 'security_advisories.dart';
 
 // security_advisories domain models
 final class SecurityAdvisoriesListRepositoryAdvisoriesSort {
-
   final String value;
 
   const SecurityAdvisoriesListRepositoryAdvisoriesSort._(this.value);
 
-  factory SecurityAdvisoriesListRepositoryAdvisoriesSort.fromJson(String value) =>
-    SecurityAdvisoriesListRepositoryAdvisoriesSort._(value);
+  factory SecurityAdvisoriesListRepositoryAdvisoriesSort.fromJson(
+          String value) =>
+      SecurityAdvisoriesListRepositoryAdvisoriesSort._(value);
 
-  static const created = SecurityAdvisoriesListRepositoryAdvisoriesSort._('created');
-  static const updated = SecurityAdvisoriesListRepositoryAdvisoriesSort._('updated');
-  static const published = SecurityAdvisoriesListRepositoryAdvisoriesSort._('published');
+  static const created =
+      SecurityAdvisoriesListRepositoryAdvisoriesSort._('created');
+  static const updated =
+      SecurityAdvisoriesListRepositoryAdvisoriesSort._('updated');
+  static const published =
+      SecurityAdvisoriesListRepositoryAdvisoriesSort._('published');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is SecurityAdvisoriesListRepositoryAdvisoriesSort && other.value == value;
+  bool operator ==(Object other) =>
+      other is SecurityAdvisoriesListRepositoryAdvisoriesSort &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class SecurityAdvisoriesListRepositoryAdvisoriesState {
-
   final String value;
 
   const SecurityAdvisoriesListRepositoryAdvisoriesState._(this.value);
 
-  factory SecurityAdvisoriesListRepositoryAdvisoriesState.fromJson(String value) =>
-    SecurityAdvisoriesListRepositoryAdvisoriesState._(value);
+  factory SecurityAdvisoriesListRepositoryAdvisoriesState.fromJson(
+          String value) =>
+      SecurityAdvisoriesListRepositoryAdvisoriesState._(value);
 
-  static const triage = SecurityAdvisoriesListRepositoryAdvisoriesState._('triage');
-  static const draft = SecurityAdvisoriesListRepositoryAdvisoriesState._('draft');
-  static const published = SecurityAdvisoriesListRepositoryAdvisoriesState._('published');
-  static const closed = SecurityAdvisoriesListRepositoryAdvisoriesState._('closed');
+  static const triage =
+      SecurityAdvisoriesListRepositoryAdvisoriesState._('triage');
+  static const draft =
+      SecurityAdvisoriesListRepositoryAdvisoriesState._('draft');
+  static const published =
+      SecurityAdvisoriesListRepositoryAdvisoriesState._('published');
+  static const closed =
+      SecurityAdvisoriesListRepositoryAdvisoriesState._('closed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is SecurityAdvisoriesListRepositoryAdvisoriesState && other.value == value;
+  bool operator ==(Object other) =>
+      other is SecurityAdvisoriesListRepositoryAdvisoriesState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

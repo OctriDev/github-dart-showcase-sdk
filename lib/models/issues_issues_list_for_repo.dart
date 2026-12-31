@@ -5,12 +5,12 @@ part of 'issues_issues.dart';
 
 // issues_issues domain models
 final class IssuesListForRepoSort {
-
   final String value;
 
   const IssuesListForRepoSort._(this.value);
 
-  factory IssuesListForRepoSort.fromJson(String value) => IssuesListForRepoSort._(value);
+  factory IssuesListForRepoSort.fromJson(String value) =>
+      IssuesListForRepoSort._(value);
 
   static const created = IssuesListForRepoSort._('created');
   static const updated = IssuesListForRepoSort._('updated');
@@ -18,21 +18,24 @@ final class IssuesListForRepoSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListForRepoSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListForRepoSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class IssuesListForRepoState {
-
   final String value;
 
   const IssuesListForRepoState._(this.value);
 
-  factory IssuesListForRepoState.fromJson(String value) => IssuesListForRepoState._(value);
+  factory IssuesListForRepoState.fromJson(String value) =>
+      IssuesListForRepoState._(value);
 
   static const open = IssuesListForRepoState._('open');
   static const closed = IssuesListForRepoState._('closed');
@@ -40,10 +43,13 @@ final class IssuesListForRepoState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListForRepoState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListForRepoState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

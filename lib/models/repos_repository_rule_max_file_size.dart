@@ -11,29 +11,37 @@ class RepositoryRuleMaxFileSizeParameters implements SdkJsonModel {
 
   const RepositoryRuleMaxFileSizeParameters({required this.maxFileSize});
 
-  RepositoryRuleMaxFileSizeParameters Function({int maxFileSize}) get copyWith => _copyWith;
+  RepositoryRuleMaxFileSizeParameters Function({int maxFileSize})
+      get copyWith => _copyWith;
 
   RepositoryRuleMaxFileSizeParameters _copyWith(
-    {Object? maxFileSize = sdkOmittedValue}
-  ) => RepositoryRuleMaxFileSizeParameters(
-    maxFileSize: identical(maxFileSize, sdkOmittedValue) ? this.maxFileSize : maxFileSize as int,
-  );
+          {Object? maxFileSize = sdkOmittedValue}) =>
+      RepositoryRuleMaxFileSizeParameters(
+        maxFileSize: identical(maxFileSize, sdkOmittedValue)
+            ? this.maxFileSize
+            : maxFileSize as int,
+      );
 
-  factory RepositoryRuleMaxFileSizeParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleMaxFileSizeParameters(
-    maxFileSize: sdkRequired<int>((json['max_file_size'] as num?)?.toInt(), 'max_file_size'),
-  ), json);
+  factory RepositoryRuleMaxFileSizeParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleMaxFileSizeParameters(
+            maxFileSize: sdkRequired<int>(
+                (json['max_file_size'] as num?)?.toInt(), 'max_file_size'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'max_file_size': maxFileSize,
-  };
+        'max_file_size': maxFileSize,
+      };
 }
 
 /// Prevent commits with individual files that exceed the specified limit from being pushed to the commit graph.
 class RepositoryRuleMaxFileSize implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleMaxFileSizeType type;
+
   /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleMaxFileSizeParameters? parameters;
 
@@ -47,27 +55,39 @@ class RepositoryRuleMaxFileSize implements SdkJsonModel {
   RepositoryRuleMaxFileSize _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleMaxFileSize(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleMaxFileSizeType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleMaxFileSizeParameters?,
-  );
+  }) =>
+      RepositoryRuleMaxFileSize(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleMaxFileSizeType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleMaxFileSizeParameters?,
+      );
 
-  factory RepositoryRuleMaxFileSize.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRuleMaxFileSize(
-    type: sdkRequired<RepositoryRuleMaxFileSizeType>(
-      json['type'] != null ? RepositoryRuleMaxFileSizeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleMaxFileSizeParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRuleMaxFileSize.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleMaxFileSize(
+            type: sdkRequired<RepositoryRuleMaxFileSizeType>(
+              json['type'] != null
+                  ? RepositoryRuleMaxFileSizeType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleMaxFileSizeParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

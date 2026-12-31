@@ -8,33 +8,43 @@ part of 'repos_repos.dart';
 class ReposDeletePermissionDeniedError implements SdkJsonModel {
   /// Optional `string` value serialized in the `message` wire field.
   final String? message;
+
   /// Optional `string` value serialized in the `documentation_url` wire field.
   final String? documentationUrl;
 
   const ReposDeletePermissionDeniedError({this.message, this.documentationUrl});
 
-  ReposDeletePermissionDeniedError Function({String? message, String? documentationUrl}) get copyWith => _copyWith;
+  ReposDeletePermissionDeniedError Function(
+      {String? message, String? documentationUrl}) get copyWith => _copyWith;
 
   ReposDeletePermissionDeniedError _copyWith({
     Object? message = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => ReposDeletePermissionDeniedError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    documentationUrl: identical(
-      documentationUrl,
-      sdkOmittedValue,
-    ) ? this.documentationUrl : documentationUrl as String?,
-  );
+  }) =>
+      ReposDeletePermissionDeniedError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        documentationUrl: identical(
+          documentationUrl,
+          sdkOmittedValue,
+        )
+            ? this.documentationUrl
+            : documentationUrl as String?,
+      );
 
-  factory ReposDeletePermissionDeniedError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposDeletePermissionDeniedError(
-    message: json['message'] as String?,
-    documentationUrl: json['documentation_url'] as String?,
-  ), json);
+  factory ReposDeletePermissionDeniedError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposDeletePermissionDeniedError(
+            message: json['message'] as String?,
+            documentationUrl: json['documentation_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-    if (documentationUrl case final value?) 'documentation_url': value,
-  };
+        if (message case final value?) 'message': value,
+        if (documentationUrl case final value?) 'documentation_url': value,
+      };
 }

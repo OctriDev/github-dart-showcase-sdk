@@ -42,17 +42,19 @@ Future<List<CampaignSummary>> campaignsListOrgCampaigns(ClientConfig config,
             'sort': sort
           },
           operationId: 'campaignsListOrgCampaigns',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CampaignSummary.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  CampaignSummary.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Create a campaign for an organization. The authenticated user must be an owner or security manager for the
 /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
@@ -79,7 +81,8 @@ Future<CampaignSummary> campaignsCreateCampaign(ClientConfig config,
     List<String>? managers,
     List<String>? teamManagers,
     String? contactLink,
-    List<CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem>? codeScanningAlerts,
+    List<CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem>?
+        codeScanningAlerts,
     bool? generateIssues,
     RequestOptions? requestOptions}) async {
   validateLength('name', name, min: 1, max: 50);
@@ -112,17 +115,21 @@ Future<CampaignSummary> campaignsCreateCampaign(ClientConfig config,
             'generate_issues': SdkUtils.optional(generateIssues)
           },
           operationId: 'campaignsCreateCampaign',
-          fromJsonRaw: (value) => CampaignSummary.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CampaignSummary.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets a campaign for an organization. The authenticated user must be an owner or security manager for the
 /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
@@ -134,21 +141,23 @@ Future<CampaignSummary> campaignsGetCampaignSummary(ClientConfig config,
     {required String org,
     required int campaignNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CampaignSummary>('GET',
+  return (await sdkRequest<CampaignSummary>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/campaigns'
-'/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
+              '/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
           config: config,
           operationId: 'campaignsGetCampaignSummary',
-          fromJsonRaw: (value) => CampaignSummary.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CampaignSummary.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a campaign in an organization. The authenticated user must be an owner or security manager for the
 /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
@@ -195,9 +204,10 @@ Future<CampaignSummary> campaignsUpdateCampaign(ClientConfig config,
     sdkValidateUri('contact_link', contactLink);
   }
 
-  return (await sdkRequest<CampaignSummary>('PATCH',
+  return (await sdkRequest<CampaignSummary>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/campaigns'
-'/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
+              '/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -209,17 +219,21 @@ Future<CampaignSummary> campaignsUpdateCampaign(ClientConfig config,
             'state': SdkUtils.optional(state)
           },
           operationId: 'campaignsUpdateCampaign',
-          fromJsonRaw: (value) => CampaignSummary.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CampaignSummary.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a campaign in an organization. The authenticated user must be an owner or security manager for the
 /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
@@ -231,16 +245,18 @@ Future<void> campaignsDeleteCampaign(ClientConfig config,
     {required String org,
     required int campaignNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/campaigns'
-'/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
+              '/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'campaignsDeleteCampaign',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

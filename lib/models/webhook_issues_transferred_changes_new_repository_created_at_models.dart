@@ -4,25 +4,35 @@
 part of 'webhook_issues_transferred_changes_new_repository_created_at.dart';
 
 // webhook_issues_transferred_changes_new_repository_created_at domain models
-sealed class WebhookIssuesTransferredChangesNewRepositoryCreatedAt extends SdkUnion {
+sealed class WebhookIssuesTransferredChangesNewRepositoryCreatedAt
+    extends SdkUnion {
   const WebhookIssuesTransferredChangesNewRepositoryCreatedAt();
-  factory WebhookIssuesTransferredChangesNewRepositoryCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookIssuesTransferredChangesNewRepositoryCreatedAtString(json); }
-    if (json is num) { return WebhookIssuesTransferredChangesNewRepositoryCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookIssuesTransferredChangesNewRepositoryCreatedAt");
+  factory WebhookIssuesTransferredChangesNewRepositoryCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookIssuesTransferredChangesNewRepositoryCreatedAtString(json);
+    }
+    if (json is num) {
+      return WebhookIssuesTransferredChangesNewRepositoryCreatedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookIssuesTransferredChangesNewRepositoryCreatedAt");
   }
 }
 
 final class WebhookIssuesTransferredChangesNewRepositoryCreatedAtInt
-  extends WebhookIssuesTransferredChangesNewRepositoryCreatedAt {
+    extends WebhookIssuesTransferredChangesNewRepositoryCreatedAt {
   final int value;
   const WebhookIssuesTransferredChangesNewRepositoryCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookIssuesTransferredChangesNewRepositoryCreatedAtString
-  extends WebhookIssuesTransferredChangesNewRepositoryCreatedAt {
+    extends WebhookIssuesTransferredChangesNewRepositoryCreatedAt {
   final String value;
   const WebhookIssuesTransferredChangesNewRepositoryCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

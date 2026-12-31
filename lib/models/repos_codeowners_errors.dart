@@ -8,17 +8,23 @@ part of 'repos.dart';
 class CodeownersErrorsErrorsItem implements SdkJsonModel {
   /// The line number where this errors occurs.
   final int line;
+
   /// The column number where this errors occurs.
   final int column;
+
   /// The contents of the line where the error occurs.
   final String? source;
+
   /// The type of error.
   final String kind;
+
   /// Suggested action to fix the error. This will usually be `null`, but is provided for some common errors.
   final String? suggestion;
+
   /// A human-readable description of the error, combining information from multiple fields, laid out for display in a
   /// monospaced typeface (for example, a command-line setting).
   final String message;
+
   /// The path of the file where the error occured.
   final String path;
 
@@ -50,36 +56,48 @@ class CodeownersErrorsErrorsItem implements SdkJsonModel {
     Object? suggestion = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => CodeownersErrorsErrorsItem(
-    line: identical(line, sdkOmittedValue) ? this.line : line as int,
-    column: identical(column, sdkOmittedValue) ? this.column : column as int,
-    source: identical(source, sdkOmittedValue) ? this.source : source as String?,
-    kind: identical(kind, sdkOmittedValue) ? this.kind : kind as String,
-    suggestion: identical(suggestion, sdkOmittedValue) ? this.suggestion : suggestion as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  }) =>
+      CodeownersErrorsErrorsItem(
+        line: identical(line, sdkOmittedValue) ? this.line : line as int,
+        column:
+            identical(column, sdkOmittedValue) ? this.column : column as int,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as String?,
+        kind: identical(kind, sdkOmittedValue) ? this.kind : kind as String,
+        suggestion: identical(suggestion, sdkOmittedValue)
+            ? this.suggestion
+            : suggestion as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
-  factory CodeownersErrorsErrorsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeownersErrorsErrorsItem(
-    line: sdkRequired<int>((json['line'] as num?)?.toInt(), 'line'),
-    column: sdkRequired<int>((json['column'] as num?)?.toInt(), 'column'),
-    source: json['source'] as String?,
-    kind: sdkRequired<String>(json['kind'] as String?, 'kind'),
-    suggestion: json['suggestion'] as String?,
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+  factory CodeownersErrorsErrorsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeownersErrorsErrorsItem(
+            line: sdkRequired<int>((json['line'] as num?)?.toInt(), 'line'),
+            column:
+                sdkRequired<int>((json['column'] as num?)?.toInt(), 'column'),
+            source: json['source'] as String?,
+            kind: sdkRequired<String>(json['kind'] as String?, 'kind'),
+            suggestion: json['suggestion'] as String?,
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'line': line,
-    'column': column,
-    if (source case final value?) 'source': value,
-    'kind': kind,
-    if (suggestion case final value?) 'suggestion': value,
-    'message': message,
-    'path': path,
-  };
+        'line': line,
+        'column': column,
+        if (source case final value?) 'source': value,
+        'kind': kind,
+        if (suggestion case final value?) 'suggestion': value,
+        'message': message,
+        'path': path,
+      };
 }
 
 /// A list of errors found in a repo's CODEOWNERS file
@@ -89,21 +107,31 @@ class CodeownersErrors implements SdkJsonModel {
 
   const CodeownersErrors({required this.errors});
 
-  CodeownersErrors Function({List<CodeownersErrorsErrorsItem> errors}) get copyWith => _copyWith;
+  CodeownersErrors Function({List<CodeownersErrorsErrorsItem> errors})
+      get copyWith => _copyWith;
 
-  CodeownersErrors _copyWith({Object? errors = sdkOmittedValue}) => CodeownersErrors(
-    errors: identical(errors, sdkOmittedValue) ? this.errors : errors as List<CodeownersErrorsErrorsItem>,
-  );
+  CodeownersErrors _copyWith({Object? errors = sdkOmittedValue}) =>
+      CodeownersErrors(
+        errors: identical(errors, sdkOmittedValue)
+            ? this.errors
+            : errors as List<CodeownersErrorsErrorsItem>,
+      );
 
-  factory CodeownersErrors.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeownersErrors(
-    errors: sdkRequired<List<CodeownersErrorsErrorsItem>>(
-      (json['errors'] as List?)?.map((e) => CodeownersErrorsErrorsItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'errors',
-    ),
-  ), json);
+  factory CodeownersErrors.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeownersErrors(
+            errors: sdkRequired<List<CodeownersErrorsErrorsItem>>(
+              (json['errors'] as List?)
+                  ?.map((e) => CodeownersErrorsErrorsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'errors',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'errors': errors.map((item) => item.toJson()).toList(),
-  };
+        'errors': errors.map((item) => item.toJson()).toList(),
+      };
 }

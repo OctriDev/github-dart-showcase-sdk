@@ -5,15 +5,21 @@ part of 'webhook_pull_request_review_thread_resolved_pull_request_requested_revi
 
 // webhook_pull_request_review_thread_resolved_pull_request_requested_reviewers_item domain models
 final class WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUserModel
-  extends WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItem {
-  final WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUser value;
-  const WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUserModel(this.value);
-  @override Object? toJson() => value.toJson();
+    extends WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItem {
+  final WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUser
+      value;
+  const WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUserModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeamModel
-  extends WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItem {
-  final WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeam value;
-  const WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeamModel(this.value);
-  @override Object? toJson() => value.toJson();
+    extends WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItem {
+  final WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeam
+      value;
+  const WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeamModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

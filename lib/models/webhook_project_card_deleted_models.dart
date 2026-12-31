@@ -8,46 +8,67 @@ part of 'webhook_project_card_deleted.dart';
 class WebhookProjectCardDeletedProjectCardCreator implements SdkJsonModel {
   /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
+
   /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
+
   /// Optional `string` value serialized in the `email` wire field.
   final String? email;
+
   /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
+
   /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
+
   /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
+
   /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
+
   /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
+
   /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `login` wire field.
   final String login;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
+
   /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
+
   /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
+
   /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
+
   /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
+
   /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
+
   /// Optional enumerated value serialized in the `type` wire field.
   final WebhookProjectCardDeletedProjectCardCreatorType? type;
+
   /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
+
   /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
@@ -124,121 +145,173 @@ class WebhookProjectCardDeletedProjectCardCreator implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookProjectCardDeletedProjectCardCreator(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookProjectCardDeletedProjectCardCreatorType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      WebhookProjectCardDeletedProjectCardCreator(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookProjectCardDeletedProjectCardCreatorType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory WebhookProjectCardDeletedProjectCardCreator.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectCardDeletedProjectCardCreator(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null
-      ? WebhookProjectCardDeletedProjectCardCreatorType.fromJson(json['type'] as String)
-      : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookProjectCardDeletedProjectCardCreator.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProjectCardDeletedProjectCardCreator(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhookProjectCardDeletedProjectCardCreatorType.fromJson(
+                    json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 /// Required object value serialized in the `project_card` wire field.
 class WebhookProjectCardDeletedProjectCard implements SdkJsonModel {
   /// Optional `integer` value serialized in the `after_id` wire field.
   final int? afterId;
+
   /// Whether or not the card is archived
   final bool archived;
+
   /// Required `integer` value serialized in the `column_id` wire field.
   final int? columnId;
+
   /// Required `uri`-formatted value serialized in the `column_url` wire field.
   final String columnUrl;
+
   /// Optional `uri`-formatted value serialized in the `content_url` wire field.
   final String? contentUrl;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required object value serialized in the `creator` wire field.
   final WebhookProjectCardDeletedProjectCardCreator? creator;
+
   /// The project card's ID
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `string` value serialized in the `note` wire field.
   final String? note;
+
   /// Required `uri`-formatted value serialized in the `project_url` wire field.
   final String projectUrl;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
@@ -288,83 +361,117 @@ class WebhookProjectCardDeletedProjectCard implements SdkJsonModel {
     Object? projectUrl = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookProjectCardDeletedProjectCard(
-    afterId: identical(afterId, sdkOmittedValue) ? this.afterId : afterId as int?,
-    archived: identical(archived, sdkOmittedValue) ? this.archived : archived as bool,
-    columnId: identical(columnId, sdkOmittedValue) ? this.columnId : columnId as int?,
-    columnUrl: identical(columnUrl, sdkOmittedValue) ? this.columnUrl : columnUrl as String,
-    contentUrl: identical(contentUrl, sdkOmittedValue) ? this.contentUrl : contentUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    creator: identical(
-      creator,
-      sdkOmittedValue,
-    ) ? this.creator : creator as WebhookProjectCardDeletedProjectCardCreator?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    note: identical(note, sdkOmittedValue) ? this.note : note as String?,
-    projectUrl: identical(projectUrl, sdkOmittedValue) ? this.projectUrl : projectUrl as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookProjectCardDeletedProjectCard(
+        afterId: identical(afterId, sdkOmittedValue)
+            ? this.afterId
+            : afterId as int?,
+        archived: identical(archived, sdkOmittedValue)
+            ? this.archived
+            : archived as bool,
+        columnId: identical(columnId, sdkOmittedValue)
+            ? this.columnId
+            : columnId as int?,
+        columnUrl: identical(columnUrl, sdkOmittedValue)
+            ? this.columnUrl
+            : columnUrl as String,
+        contentUrl: identical(contentUrl, sdkOmittedValue)
+            ? this.contentUrl
+            : contentUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        creator: identical(
+          creator,
+          sdkOmittedValue,
+        )
+            ? this.creator
+            : creator as WebhookProjectCardDeletedProjectCardCreator?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        note: identical(note, sdkOmittedValue) ? this.note : note as String?,
+        projectUrl: identical(projectUrl, sdkOmittedValue)
+            ? this.projectUrl
+            : projectUrl as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookProjectCardDeletedProjectCard.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectCardDeletedProjectCard(
-    afterId: (json['after_id'] as num?)?.toInt(),
-    archived: sdkRequired<bool>(json['archived'] as bool?, 'archived'),
-    columnId: (json['column_id'] as num?)?.toInt(),
-    columnUrl: sdkRequired<String>(json['column_url'] as String?, 'column_url'),
-    contentUrl: json['content_url'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    creator: json['creator'] != null
-      ? WebhookProjectCardDeletedProjectCardCreator.fromJson(json['creator'] as Map<String, dynamic>)
-      : null,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    note: json['note'] as String?,
-    projectUrl: sdkRequired<String>(json['project_url'] as String?, 'project_url'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookProjectCardDeletedProjectCard.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProjectCardDeletedProjectCard(
+            afterId: (json['after_id'] as num?)?.toInt(),
+            archived: sdkRequired<bool>(json['archived'] as bool?, 'archived'),
+            columnId: (json['column_id'] as num?)?.toInt(),
+            columnUrl: sdkRequired<String>(
+                json['column_url'] as String?, 'column_url'),
+            contentUrl: json['content_url'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            creator: json['creator'] != null
+                ? WebhookProjectCardDeletedProjectCardCreator.fromJson(
+                    json['creator'] as Map<String, dynamic>)
+                : null,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            note: json['note'] as String?,
+            projectUrl: sdkRequired<String>(
+                json['project_url'] as String?, 'project_url'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (afterId case final value?) 'after_id': value,
-    'archived': archived,
-    'column_id': columnId,
-    'column_url': columnUrl,
-    if (contentUrl case final value?) 'content_url': value,
-    'created_at': createdAt,
-    'creator': creator?.toJson(),
-    'id': id,
-    'node_id': nodeId,
-    'note': note,
-    'project_url': projectUrl,
-    'updated_at': updatedAt,
-    'url': url,
-  };
+        if (afterId case final value?) 'after_id': value,
+        'archived': archived,
+        'column_id': columnId,
+        'column_url': columnUrl,
+        if (contentUrl case final value?) 'content_url': value,
+        'created_at': createdAt,
+        'creator': creator?.toJson(),
+        'id': id,
+        'node_id': nodeId,
+        'note': note,
+        'project_url': projectUrl,
+        'updated_at': updatedAt,
+        'url': url,
+      };
 }
 
 /// Typed representation of the `WebhookProjectCardDeleted` API schema.
 class WebhookProjectCardDeleted implements SdkJsonModel {
   /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectCardDeletedAction action;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// Required object value serialized in the `project_card` wire field.
   final WebhookProjectCardDeletedProjectCard projectCard;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final NullableRepositoryWebhooks? repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -396,59 +503,87 @@ class WebhookProjectCardDeleted implements SdkJsonModel {
     Object? projectCard = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookProjectCardDeleted(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookProjectCardDeletedAction,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    projectCard: identical(
-      projectCard,
-      sdkOmittedValue,
-    ) ? this.projectCard : projectCard as WebhookProjectCardDeletedProjectCard,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as NullableRepositoryWebhooks?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookProjectCardDeleted(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookProjectCardDeletedAction,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        projectCard: identical(
+          projectCard,
+          sdkOmittedValue,
+        )
+            ? this.projectCard
+            : projectCard as WebhookProjectCardDeletedProjectCard,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as NullableRepositoryWebhooks?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookProjectCardDeleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookProjectCardDeleted(
-    action: sdkRequired<WebhookProjectCardDeletedAction>(
-      json['action'] != null ? WebhookProjectCardDeletedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    projectCard: sdkRequired<WebhookProjectCardDeletedProjectCard>(
-      json['project_card'] != null ? WebhookProjectCardDeletedProjectCard.fromJson(
-        json['project_card'] as Map<String, dynamic>
-      ) : null,
-      'project_card',
-    ),
-    repository: json['repository'] != null ? NullableRepositoryWebhooks.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookProjectCardDeleted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProjectCardDeleted(
+            action: sdkRequired<WebhookProjectCardDeletedAction>(
+              json['action'] != null
+                  ? WebhookProjectCardDeletedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            projectCard: sdkRequired<WebhookProjectCardDeletedProjectCard>(
+              json['project_card'] != null
+                  ? WebhookProjectCardDeletedProjectCard.fromJson(
+                      json['project_card'] as Map<String, dynamic>)
+                  : null,
+              'project_card',
+            ),
+            repository: json['repository'] != null
+                ? NullableRepositoryWebhooks.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'project_card': projectCard.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'project_card': projectCard.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        'sender': sender.toJson(),
+      };
 }

@@ -5,13 +5,16 @@ part of 'agent_tasks.dart';
 
 // agent_tasks domain models
 /// A single validation error
-class AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem implements SdkJsonModel {
+class AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem
+    implements SdkJsonModel {
   /// Machine-readable error code
   final AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItemCode code;
+
   /// Human-readable message (populated when code is "custom")
   final String? message;
 
-  const AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem({required this.code, this.message});
+  const AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem(
+      {required this.code, this.message});
 
   AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem Function({
     AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItemCode code,
@@ -21,30 +24,41 @@ class AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem implements SdkJs
   AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem(
-    code: identical(
-      code,
-      sdkOmittedValue,
-    ) ? this.code : code as AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItemCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem(
+        code: identical(
+          code,
+          sdkOmittedValue,
+        )
+            ? this.code
+            : code
+                as AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItemCode,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem(
-    code: sdkRequired<AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItemCode>(
-      json['code'] != null
-        ? AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItemCode.fromJson(json['code'] as String)
-        : null,
-      'code',
-    ),
-    message: json['message'] as String?,
-  ), json);
+  factory AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem(
+            code: sdkRequired<
+                AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItemCode>(
+              json['code'] != null
+                  ? AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItemCode
+                      .fromJson(json['code'] as String)
+                  : null,
+              'code',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'code': code.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Structured error response following GitHub REST API conventions.
@@ -54,8 +68,10 @@ class AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem implements SdkJs
 class AgentTasksCreateTaskInRepoPermissionDeniedError implements SdkJsonModel {
   /// Summary message (e.g. "Validation Failed", "Not Found")
   final String message;
+
   /// List of validation errors (present only for 422 responses)
   final List<AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem>? errors;
+
   /// URL to relevant API documentation
   final String documentationUrl;
 
@@ -75,28 +91,43 @@ class AgentTasksCreateTaskInRepoPermissionDeniedError implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => AgentTasksCreateTaskInRepoPermissionDeniedError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    errors: identical(
-      errors,
-      sdkOmittedValue,
-    ) ? this.errors : errors as List<AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem>?,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-  );
+  }) =>
+      AgentTasksCreateTaskInRepoPermissionDeniedError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        errors: identical(
+          errors,
+          sdkOmittedValue,
+        )
+            ? this.errors
+            : errors as List<
+                AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem>?,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+      );
 
-  factory AgentTasksCreateTaskInRepoPermissionDeniedError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksCreateTaskInRepoPermissionDeniedError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-  ), json);
+  factory AgentTasksCreateTaskInRepoPermissionDeniedError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksCreateTaskInRepoPermissionDeniedError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            errors: (json['errors'] as List?)
+                ?.map((e) =>
+                    AgentTasksCreateTaskInRepoPermissionDeniedErrorErrorsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-    'documentation_url': documentationUrl,
-  };
+        'message': message,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+        'documentation_url': documentationUrl,
+      };
 }

@@ -8,14 +8,18 @@ part of 'projects.dart';
 class ProjectsV2SingleSelectOption implements SdkJsonModel {
   /// The unique identifier of the option.
   final String id;
+
   /// The display name of the option.
   final String name;
+
   /// The color associated with the option.
   final String? color;
+
   /// A short description of the option.
   final String? description;
 
-  const ProjectsV2SingleSelectOption({required this.id, required this.name, this.color, this.description});
+  const ProjectsV2SingleSelectOption(
+      {required this.id, required this.name, this.color, this.description});
 
   ProjectsV2SingleSelectOption Function({
     String id,
@@ -29,26 +33,32 @@ class ProjectsV2SingleSelectOption implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? color = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => ProjectsV2SingleSelectOption(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      ProjectsV2SingleSelectOption(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        color:
+            identical(color, sdkOmittedValue) ? this.color : color as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
   factory ProjectsV2SingleSelectOption.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectsV2SingleSelectOption(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    color: json['color'] as String?,
-    description: json['description'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ProjectsV2SingleSelectOption(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            color: json['color'] as String?,
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    if (color case final value?) 'color': value,
-    if (description case final value?) 'description': value,
-  };
+        'id': id,
+        'name': name,
+        if (color case final value?) 'color': value,
+        if (description case final value?) 'description': value,
+      };
 }

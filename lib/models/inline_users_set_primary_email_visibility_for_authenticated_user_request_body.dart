@@ -4,48 +4,61 @@
 part of 'inline.dart';
 
 // Inline operation models
-class UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody implements SdkJsonModel {
+class UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody
+    implements SdkJsonModel {
   /// Denotes whether an email is publicly visible.
-  final UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility visibility;
+  final UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility
+      visibility;
 
-  const UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody({required this.visibility});
+  const UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody(
+      {required this.visibility});
 
-  UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody Function({
-    UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility visibility
-  }) get copyWith => _copyWith;
+  UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody Function(
+      {UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility
+          visibility}) get copyWith => _copyWith;
 
   UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody _copyWith(
-    {Object? visibility = sdkOmittedValue}
-  ) => UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody(
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility,
-  );
+          {Object? visibility = sdkOmittedValue}) =>
+      UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody(
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility
+                as UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility,
+      );
 
-  factory UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody(
-    visibility: sdkRequired<UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility>(
-      json['visibility'] != null
-        ? UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility.fromJson(json['visibility'] as String)
-        : null,
-      'visibility',
-    ),
-  ), json);
+  factory UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody(
+            visibility: sdkRequired<
+                UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility>(
+              json['visibility'] != null
+                  ? UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility
+                      .fromJson(json['visibility'] as String)
+                  : null,
+              'visibility',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'visibility': visibility.toJson(),
-  };
+        'visibility': visibility.toJson(),
+      };
 }
 
 class UsersCreateGpgKeyForAuthenticatedUserRequestBody implements SdkJsonModel {
   /// A descriptive name for the new key.
   final String? name;
+
   /// A GPG key in ASCII-armored format.
   final String armoredPublicKey;
 
-  const UsersCreateGpgKeyForAuthenticatedUserRequestBody({this.name, required this.armoredPublicKey});
+  const UsersCreateGpgKeyForAuthenticatedUserRequestBody(
+      {this.name, required this.armoredPublicKey});
 
   UsersCreateGpgKeyForAuthenticatedUserRequestBody Function({
     String? name,
@@ -55,31 +68,41 @@ class UsersCreateGpgKeyForAuthenticatedUserRequestBody implements SdkJsonModel {
   UsersCreateGpgKeyForAuthenticatedUserRequestBody _copyWith({
     Object? name = sdkOmittedValue,
     Object? armoredPublicKey = sdkOmittedValue,
-  }) => UsersCreateGpgKeyForAuthenticatedUserRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    armoredPublicKey: identical(armoredPublicKey, sdkOmittedValue) ? this.armoredPublicKey : armoredPublicKey as String,
-  );
+  }) =>
+      UsersCreateGpgKeyForAuthenticatedUserRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        armoredPublicKey: identical(armoredPublicKey, sdkOmittedValue)
+            ? this.armoredPublicKey
+            : armoredPublicKey as String,
+      );
 
-  factory UsersCreateGpgKeyForAuthenticatedUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersCreateGpgKeyForAuthenticatedUserRequestBody(
-    name: json['name'] as String?,
-    armoredPublicKey: sdkRequired<String>(json['armored_public_key'] as String?, 'armored_public_key'),
-  ), json);
+  factory UsersCreateGpgKeyForAuthenticatedUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersCreateGpgKeyForAuthenticatedUserRequestBody(
+            name: json['name'] as String?,
+            armoredPublicKey: sdkRequired<String>(
+                json['armored_public_key'] as String?, 'armored_public_key'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    'armored_public_key': armoredPublicKey,
-  };
+        if (name case final value?) 'name': value,
+        'armored_public_key': armoredPublicKey,
+      };
 }
 
-class UsersCreatePublicSshKeyForAuthenticatedUserRequestBody implements SdkJsonModel {
+class UsersCreatePublicSshKeyForAuthenticatedUserRequestBody
+    implements SdkJsonModel {
   /// A descriptive name for the new key.
   final String? title;
+
   /// The public SSH key to add to your GitHub account.
   final String key;
 
-  const UsersCreatePublicSshKeyForAuthenticatedUserRequestBody({this.title, required this.key});
+  const UsersCreatePublicSshKeyForAuthenticatedUserRequestBody(
+      {this.title, required this.key});
 
   UsersCreatePublicSshKeyForAuthenticatedUserRequestBody Function({
     String? title,
@@ -89,90 +112,112 @@ class UsersCreatePublicSshKeyForAuthenticatedUserRequestBody implements SdkJsonM
   UsersCreatePublicSshKeyForAuthenticatedUserRequestBody _copyWith({
     Object? title = sdkOmittedValue,
     Object? key = sdkOmittedValue,
-  }) => UsersCreatePublicSshKeyForAuthenticatedUserRequestBody(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-  );
+  }) =>
+      UsersCreatePublicSshKeyForAuthenticatedUserRequestBody(
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+      );
 
-  factory UsersCreatePublicSshKeyForAuthenticatedUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersCreatePublicSshKeyForAuthenticatedUserRequestBody(
-    title: json['title'] as String?,
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-  ), json);
+  factory UsersCreatePublicSshKeyForAuthenticatedUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersCreatePublicSshKeyForAuthenticatedUserRequestBody(
+            title: json['title'] as String?,
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (title case final value?) 'title': value,
-    'key': key,
-  };
+        if (title case final value?) 'title': value,
+        'key': key,
+      };
 }
 
-class UsersAddSocialAccountForAuthenticatedUserRequestBody implements SdkJsonModel {
+class UsersAddSocialAccountForAuthenticatedUserRequestBody
+    implements SdkJsonModel {
   /// Full URLs for the social media profiles to add.
   final List<String> accountUrls;
 
-  const UsersAddSocialAccountForAuthenticatedUserRequestBody({required this.accountUrls});
+  const UsersAddSocialAccountForAuthenticatedUserRequestBody(
+      {required this.accountUrls});
 
-  UsersAddSocialAccountForAuthenticatedUserRequestBody Function({List<String> accountUrls}) get copyWith => _copyWith;
+  UsersAddSocialAccountForAuthenticatedUserRequestBody Function(
+      {List<String> accountUrls}) get copyWith => _copyWith;
 
   UsersAddSocialAccountForAuthenticatedUserRequestBody _copyWith(
-    {Object? accountUrls = sdkOmittedValue}
-  ) => UsersAddSocialAccountForAuthenticatedUserRequestBody(
-    accountUrls: identical(accountUrls, sdkOmittedValue) ? this.accountUrls : accountUrls as List<String>,
-  );
+          {Object? accountUrls = sdkOmittedValue}) =>
+      UsersAddSocialAccountForAuthenticatedUserRequestBody(
+        accountUrls: identical(accountUrls, sdkOmittedValue)
+            ? this.accountUrls
+            : accountUrls as List<String>,
+      );
 
-  factory UsersAddSocialAccountForAuthenticatedUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersAddSocialAccountForAuthenticatedUserRequestBody(
-    accountUrls: sdkRequired<List<String>>(
-      (json['account_urls'] as List?)?.map((e) => e as String).toList(),
-      'account_urls',
-    ),
-  ), json);
+  factory UsersAddSocialAccountForAuthenticatedUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersAddSocialAccountForAuthenticatedUserRequestBody(
+            accountUrls: sdkRequired<List<String>>(
+              (json['account_urls'] as List?)?.map((e) => e as String).toList(),
+              'account_urls',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'account_urls': accountUrls,
-  };
+        'account_urls': accountUrls,
+      };
 }
 
-class UsersDeleteSocialAccountForAuthenticatedUserRequestBody implements SdkJsonModel {
+class UsersDeleteSocialAccountForAuthenticatedUserRequestBody
+    implements SdkJsonModel {
   /// Full URLs for the social media profiles to delete.
   final List<String> accountUrls;
 
-  const UsersDeleteSocialAccountForAuthenticatedUserRequestBody({required this.accountUrls});
+  const UsersDeleteSocialAccountForAuthenticatedUserRequestBody(
+      {required this.accountUrls});
 
   UsersDeleteSocialAccountForAuthenticatedUserRequestBody Function(
-    {List<String> accountUrls}
-  ) get copyWith => _copyWith;
+      {List<String> accountUrls}) get copyWith => _copyWith;
 
   UsersDeleteSocialAccountForAuthenticatedUserRequestBody _copyWith(
-    {Object? accountUrls = sdkOmittedValue}
-  ) => UsersDeleteSocialAccountForAuthenticatedUserRequestBody(
-    accountUrls: identical(accountUrls, sdkOmittedValue) ? this.accountUrls : accountUrls as List<String>,
-  );
+          {Object? accountUrls = sdkOmittedValue}) =>
+      UsersDeleteSocialAccountForAuthenticatedUserRequestBody(
+        accountUrls: identical(accountUrls, sdkOmittedValue)
+            ? this.accountUrls
+            : accountUrls as List<String>,
+      );
 
-  factory UsersDeleteSocialAccountForAuthenticatedUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersDeleteSocialAccountForAuthenticatedUserRequestBody(
-    accountUrls: sdkRequired<List<String>>(
-      (json['account_urls'] as List?)?.map((e) => e as String).toList(),
-      'account_urls',
-    ),
-  ), json);
+  factory UsersDeleteSocialAccountForAuthenticatedUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersDeleteSocialAccountForAuthenticatedUserRequestBody(
+            accountUrls: sdkRequired<List<String>>(
+              (json['account_urls'] as List?)?.map((e) => e as String).toList(),
+              'account_urls',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'account_urls': accountUrls,
-  };
+        'account_urls': accountUrls,
+      };
 }
 
-class UsersCreateSshSigningKeyForAuthenticatedUserRequestBody implements SdkJsonModel {
+class UsersCreateSshSigningKeyForAuthenticatedUserRequestBody
+    implements SdkJsonModel {
   /// A descriptive name for the new key.
   final String? title;
+
   /// The public SSH key to add to your GitHub account. For more information, see "[Checking for existing SSH
   /// keys](https://docs.github.com/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys)."
   final String key;
 
-  const UsersCreateSshSigningKeyForAuthenticatedUserRequestBody({this.title, required this.key});
+  const UsersCreateSshSigningKeyForAuthenticatedUserRequestBody(
+      {this.title, required this.key});
 
   UsersCreateSshSigningKeyForAuthenticatedUserRequestBody Function({
     String? title,
@@ -182,33 +227,40 @@ class UsersCreateSshSigningKeyForAuthenticatedUserRequestBody implements SdkJson
   UsersCreateSshSigningKeyForAuthenticatedUserRequestBody _copyWith({
     Object? title = sdkOmittedValue,
     Object? key = sdkOmittedValue,
-  }) => UsersCreateSshSigningKeyForAuthenticatedUserRequestBody(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-  );
+  }) =>
+      UsersCreateSshSigningKeyForAuthenticatedUserRequestBody(
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+      );
 
-  factory UsersCreateSshSigningKeyForAuthenticatedUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersCreateSshSigningKeyForAuthenticatedUserRequestBody(
-    title: json['title'] as String?,
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-  ), json);
+  factory UsersCreateSshSigningKeyForAuthenticatedUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersCreateSshSigningKeyForAuthenticatedUserRequestBody(
+            title: json['title'] as String?,
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (title case final value?) 'title': value,
-    'key': key,
-  };
+        if (title case final value?) 'title': value,
+        'key': key,
+      };
 }
 
 class UsersListAttestationsBulkRequestBody implements SdkJsonModel {
   /// List of subject digests to fetch attestations for.
   final List<String> subjectDigests;
+
   /// Optional filter for fetching attestations with a given predicate type.
   /// This option accepts `provenance`, `sbom`, `release`, or freeform text
   /// for custom predicate types.
   final String? predicateType;
 
-  const UsersListAttestationsBulkRequestBody({required this.subjectDigests, this.predicateType});
+  const UsersListAttestationsBulkRequestBody(
+      {required this.subjectDigests, this.predicateType});
 
   UsersListAttestationsBulkRequestBody Function({
     List<String> subjectDigests,
@@ -218,29 +270,40 @@ class UsersListAttestationsBulkRequestBody implements SdkJsonModel {
   UsersListAttestationsBulkRequestBody _copyWith({
     Object? subjectDigests = sdkOmittedValue,
     Object? predicateType = sdkOmittedValue,
-  }) => UsersListAttestationsBulkRequestBody(
-    subjectDigests: identical(subjectDigests, sdkOmittedValue) ? this.subjectDigests : subjectDigests as List<String>,
-    predicateType: identical(predicateType, sdkOmittedValue) ? this.predicateType : predicateType as String?,
-  );
+  }) =>
+      UsersListAttestationsBulkRequestBody(
+        subjectDigests: identical(subjectDigests, sdkOmittedValue)
+            ? this.subjectDigests
+            : subjectDigests as List<String>,
+        predicateType: identical(predicateType, sdkOmittedValue)
+            ? this.predicateType
+            : predicateType as String?,
+      );
 
-  factory UsersListAttestationsBulkRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersListAttestationsBulkRequestBody(
-    subjectDigests: sdkRequired<List<String>>(
-      (json['subject_digests'] as List?)?.map((e) => e as String).toList(),
-      'subject_digests',
-    ),
-    predicateType: json['predicate_type'] as String?,
-  ), json);
+  factory UsersListAttestationsBulkRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersListAttestationsBulkRequestBody(
+            subjectDigests: sdkRequired<List<String>>(
+              (json['subject_digests'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'subject_digests',
+            ),
+            predicateType: json['predicate_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'subject_digests': subjectDigests,
-    if (predicateType case final value?) 'predicate_type': value,
-  };
+        'subject_digests': subjectDigests,
+        if (predicateType case final value?) 'predicate_type': value,
+      };
 }
 
 /// The bundle of the attestation.
-class UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle implements SdkJsonModel {
+class UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle
+    implements SdkJsonModel {
   final String? mediaType;
   final Map<String, Object?>? verificationMaterial;
   final Map<String, Object?>? dsseEnvelope;
@@ -251,47 +314,64 @@ class UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle
     this.dsseEnvelope,
   });
 
-  UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle Function({
+  UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle
+      Function({
     String? mediaType,
     Map<String, Object?>? verificationMaterial,
     Map<String, Object?>? dsseEnvelope,
   }) get copyWith => _copyWith;
 
-  UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle _copyWith({
+  UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle
+      _copyWith({
     Object? mediaType = sdkOmittedValue,
     Object? verificationMaterial = sdkOmittedValue,
     Object? dsseEnvelope = sdkOmittedValue,
-  }) => UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle(
-    mediaType: identical(mediaType, sdkOmittedValue) ? this.mediaType : mediaType as String?,
-    verificationMaterial: identical(
-      verificationMaterial,
-      sdkOmittedValue,
-    ) ? this.verificationMaterial : verificationMaterial as Map<String, Object?>?,
-    dsseEnvelope: identical(dsseEnvelope, sdkOmittedValue) ? this.dsseEnvelope : dsseEnvelope as Map<String, Object?>?,
-  );
+  }) =>
+          UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle(
+            mediaType: identical(mediaType, sdkOmittedValue)
+                ? this.mediaType
+                : mediaType as String?,
+            verificationMaterial: identical(
+              verificationMaterial,
+              sdkOmittedValue,
+            )
+                ? this.verificationMaterial
+                : verificationMaterial as Map<String, Object?>?,
+            dsseEnvelope: identical(dsseEnvelope, sdkOmittedValue)
+                ? this.dsseEnvelope
+                : dsseEnvelope as Map<String, Object?>?,
+          );
 
-  factory UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle(
-    mediaType: json['mediaType'] as String?,
-    verificationMaterial: json['verificationMaterial'] == null
-      ? null
-      : Map<String, dynamic>.from(json['verificationMaterial'] as Map).map((key, value) => MapEntry(key, value)),
-    dsseEnvelope: json['dsseEnvelope'] == null
-      ? null
-      : Map<String, dynamic>.from(json['dsseEnvelope'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+  factory UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle(
+            mediaType: json['mediaType'] as String?,
+            verificationMaterial: json['verificationMaterial'] == null
+                ? null
+                : Map<String, dynamic>.from(json['verificationMaterial'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            dsseEnvelope: json['dsseEnvelope'] == null
+                ? null
+                : Map<String, dynamic>.from(json['dsseEnvelope'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (mediaType case final value?) 'mediaType': value,
-    if (verificationMaterial case final value?) 'verificationMaterial': value,
-    if (dsseEnvelope case final value?) 'dsseEnvelope': value,
-  };
+        if (mediaType case final value?) 'mediaType': value,
+        if (verificationMaterial case final value?)
+          'verificationMaterial': value,
+        if (dsseEnvelope case final value?) 'dsseEnvelope': value,
+      };
 }
 
-class UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem implements SdkJsonModel {
+class UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem
+    implements SdkJsonModel {
   /// The bundle of the attestation.
-  final UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle? bundle;
+  final UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle?
+      bundle;
   final int? repositoryId;
   final String? bundleUrl;
 
@@ -301,54 +381,73 @@ class UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem imple
     this.bundleUrl,
   });
 
-  UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem Function({
-    UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle? bundle,
+  UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem
+      Function({
+    UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle?
+        bundle,
     int? repositoryId,
     String? bundleUrl,
   }) get copyWith => _copyWith;
 
-  UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem _copyWith({
+  UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem
+      _copyWith({
     Object? bundle = sdkOmittedValue,
     Object? repositoryId = sdkOmittedValue,
     Object? bundleUrl = sdkOmittedValue,
-  }) => UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem(
-    bundle: identical(
-      bundle,
-      sdkOmittedValue,
-    ) ? this.bundle : bundle as UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle?,
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int?,
-    bundleUrl: identical(bundleUrl, sdkOmittedValue) ? this.bundleUrl : bundleUrl as String?,
-  );
+  }) =>
+          UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem(
+            bundle: identical(
+              bundle,
+              sdkOmittedValue,
+            )
+                ? this.bundle
+                : bundle
+                    as UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle?,
+            repositoryId: identical(repositoryId, sdkOmittedValue)
+                ? this.repositoryId
+                : repositoryId as int?,
+            bundleUrl: identical(bundleUrl, sdkOmittedValue)
+                ? this.bundleUrl
+                : bundleUrl as String?,
+          );
 
-  factory UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem(
-    bundle: json['bundle'] != null
-      ? UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle.fromJson(json['bundle'] as Map<String, dynamic>)
-      : null,
-    repositoryId: (json['repository_id'] as num?)?.toInt(),
-    bundleUrl: json['bundle_url'] as String?,
-  ), json);
+  factory UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem(
+            bundle: json['bundle'] != null
+                ? UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle
+                    .fromJson(json['bundle'] as Map<String, dynamic>)
+                : null,
+            repositoryId: (json['repository_id'] as num?)?.toInt(),
+            bundleUrl: json['bundle_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (bundle case final value?) 'bundle': value.toJson(),
-    if (repositoryId case final value?) 'repository_id': value,
-    if (bundleUrl case final value?) 'bundle_url': value,
-  };
+        if (bundle case final value?) 'bundle': value.toJson(),
+        if (repositoryId case final value?) 'repository_id': value,
+        if (bundleUrl case final value?) 'bundle_url': value,
+      };
 }
 
 /// Information about the current page.
 class UsersListAttestationsBulkResponsePageInfo implements SdkJsonModel {
   /// Indicates whether there is a next page.
   final bool? hasNext;
+
   /// Indicates whether there is a previous page.
   final bool? hasPrevious;
+
   /// The cursor to the next page.
   final String? next;
+
   /// The cursor to the previous page.
   final String? previous;
 
-  const UsersListAttestationsBulkResponsePageInfo({this.hasNext, this.hasPrevious, this.next, this.previous});
+  const UsersListAttestationsBulkResponsePageInfo(
+      {this.hasNext, this.hasPrevious, this.next, this.previous});
 
   UsersListAttestationsBulkResponsePageInfo Function({
     bool? hasNext,
@@ -362,26 +461,36 @@ class UsersListAttestationsBulkResponsePageInfo implements SdkJsonModel {
     Object? hasPrevious = sdkOmittedValue,
     Object? next = sdkOmittedValue,
     Object? previous = sdkOmittedValue,
-  }) => UsersListAttestationsBulkResponsePageInfo(
-    hasNext: identical(hasNext, sdkOmittedValue) ? this.hasNext : hasNext as bool?,
-    hasPrevious: identical(hasPrevious, sdkOmittedValue) ? this.hasPrevious : hasPrevious as bool?,
-    next: identical(next, sdkOmittedValue) ? this.next : next as String?,
-    previous: identical(previous, sdkOmittedValue) ? this.previous : previous as String?,
-  );
+  }) =>
+      UsersListAttestationsBulkResponsePageInfo(
+        hasNext: identical(hasNext, sdkOmittedValue)
+            ? this.hasNext
+            : hasNext as bool?,
+        hasPrevious: identical(hasPrevious, sdkOmittedValue)
+            ? this.hasPrevious
+            : hasPrevious as bool?,
+        next: identical(next, sdkOmittedValue) ? this.next : next as String?,
+        previous: identical(previous, sdkOmittedValue)
+            ? this.previous
+            : previous as String?,
+      );
 
-  factory UsersListAttestationsBulkResponsePageInfo.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersListAttestationsBulkResponsePageInfo(
-    hasNext: json['has_next'] as bool?,
-    hasPrevious: json['has_previous'] as bool?,
-    next: json['next'] as String?,
-    previous: json['previous'] as String?,
-  ), json);
+  factory UsersListAttestationsBulkResponsePageInfo.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersListAttestationsBulkResponsePageInfo(
+            hasNext: json['has_next'] as bool?,
+            hasPrevious: json['has_previous'] as bool?,
+            next: json['next'] as String?,
+            previous: json['previous'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (hasNext case final value?) 'has_next': value,
-    if (hasPrevious case final value?) 'has_previous': value,
-    if (next case final value?) 'next': value,
-    if (previous case final value?) 'previous': value,
-  };
+        if (hasNext case final value?) 'has_next': value,
+        if (hasPrevious case final value?) 'has_previous': value,
+        if (next case final value?) 'next': value,
+        if (previous case final value?) 'previous': value,
+      };
 }

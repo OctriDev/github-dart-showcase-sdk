@@ -71,28 +71,29 @@ import '../types.dart';
 ///   see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<DependabotAlertWithRepository>>
-    dependabotListAlertsForEnterprise(ClientConfig config,
-        {required String enterprise,
-        String? classification,
-        String? state,
-        String? severity,
-        String? ecosystem,
-        String? package,
-        String? epssPercentage,
-        DependabotListAlertsForEnterpriseHas? has,
-        String? assignee,
-        DependabotListAlertsForEnterpriseScope? scope,
-        String? relationship,
-        DependabotListAlertsForEnterpriseSort? sort,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        String? before,
-        String? after,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<DependabotAlertWithRepository>>('GET',
+Future<List<DependabotAlertWithRepository>> dependabotListAlertsForEnterprise(
+    ClientConfig config,
+    {required String enterprise,
+    String? classification,
+    String? state,
+    String? severity,
+    String? ecosystem,
+    String? package,
+    String? epssPercentage,
+    DependabotListAlertsForEnterpriseHas? has,
+    String? assignee,
+    DependabotListAlertsForEnterpriseScope? scope,
+    String? relationship,
+    DependabotListAlertsForEnterpriseSort? sort,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    String? before,
+    String? after,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<DependabotAlertWithRepository>>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/dependabot/alerts',
+              '/dependabot/alerts',
           config: config,
           query: {
             'classification': classification,
@@ -112,18 +113,21 @@ Future<List<DependabotAlertWithRepository>>
             'per_page': perPage
           },
           operationId: 'dependabotListAlertsForEnterprise',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => DependabotAlertWithRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => DependabotAlertWithRepository.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists repositories that enterprise admins have allowed Dependabot to access when updating dependencies across
 /// organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. &gt;
@@ -146,21 +150,24 @@ Future<DependabotRepositoryAccessDetails>
     validateRange('per_page', perPage, min: 1, max: 100);
   }
 
-  return (await sdkRequest<DependabotRepositoryAccessDetails>('GET',
+  return (await sdkRequest<DependabotRepositoryAccessDetails>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/dependabot/repository-access',
+              '/dependabot/repository-access',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'dependabotRepositoryAccessForEnterprise',
-          fromJsonRaw: (value) => DependabotRepositoryAccessDetails.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DependabotRepositoryAccessDetails.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Updates repositories according to the list of repositories that enterprise admins have given Dependabot access to
 /// when they've updated dependencies across organizations in the enterprise. The authenticated user must be an
@@ -176,9 +183,10 @@ Future<void> dependabotUpdateRepositoryAccessForEnterprise(ClientConfig config,
     List<int>? repositoryIdsToAdd,
     List<int>? repositoryIdsToRemove,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/dependabot/repository-access',
+              '/dependabot/repository-access',
           config: config,
           body: {
             'repository_ids_to_add': SdkUtils.optional(repositoryIdsToAdd),
@@ -188,12 +196,13 @@ Future<void> dependabotUpdateRepositoryAccessForEnterprise(ClientConfig config,
           operationId: 'dependabotUpdateRepositoryAccessForEnterprise',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Sets the default level of repository access Dependabot will have while performing an update across organizations in
 /// the enterprise. Available values are: - 'public' - Dependabot will only have access to public repositories, unless
@@ -205,26 +214,29 @@ Future<void> dependabotUpdateRepositoryAccessForEnterprise(ClientConfig config,
 ///
 /// [enterprise] The slug version of the enterprise name.
 /// [defaultLevel] The default repository access level for Dependabot updates.
-Future<void>
-    dependabotSetRepositoryAccessDefaultLevelForEnterprise(ClientConfig config,
-        {required String enterprise,
-        required DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBodyDefaultLevel defaultLevel,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> dependabotSetRepositoryAccessDefaultLevelForEnterprise(
+    ClientConfig config,
+    {required String enterprise,
+    required DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBodyDefaultLevel
+        defaultLevel,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/dependabot/repository-access/default-level',
+              '/dependabot/repository-access/default-level',
           config: config,
           body: {'default_level': defaultLevel},
           decoder: SdkResponseDecoder.empty,
           operationId: 'dependabotSetRepositoryAccessDefaultLevelForEnterprise',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists Dependabot alerts for an organization. The authenticated user must be an owner or security manager for the
 /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
@@ -297,28 +309,28 @@ Future<void>
 ///   see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<DependabotAlertWithRepository>>
-    dependabotListAlertsForOrg(ClientConfig config,
-        {required String org,
-        String? classification,
-        String? state,
-        String? severity,
-        String? ecosystem,
-        String? package,
-        String? epssPercentage,
-        String? artifactRegistryUrl,
-        String? artifactRegistry,
-        DependabotListAlertsForOrgHas? has,
-        String? assignee,
-        String? runtimeRisk,
-        DependabotListAlertsForEnterpriseScope? scope,
-        String? relationship,
-        DependabotListAlertsForEnterpriseSort? sort,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        String? before,
-        String? after,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
+Future<List<DependabotAlertWithRepository>> dependabotListAlertsForOrg(
+    ClientConfig config,
+    {required String org,
+    String? classification,
+    String? state,
+    String? severity,
+    String? ecosystem,
+    String? package,
+    String? epssPercentage,
+    String? artifactRegistryUrl,
+    String? artifactRegistry,
+    DependabotListAlertsForOrgHas? has,
+    String? assignee,
+    String? runtimeRisk,
+    DependabotListAlertsForEnterpriseScope? scope,
+    String? relationship,
+    DependabotListAlertsForEnterpriseSort? sort,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    String? before,
+    String? after,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<DependabotAlertWithRepository>>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot/alerts',
           config: config,
@@ -343,19 +355,23 @@ Future<List<DependabotAlertWithRepository>>
             'per_page': perPage
           },
           operationId: 'dependabotListAlertsForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => DependabotAlertWithRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => DependabotAlertWithRepository.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists repositories that organization admins have allowed Dependabot to access when updating dependencies. &gt;
 /// [!NOTE] &gt; This operation supports both server-to-server and user-to-server access. Unauthorized users will not
@@ -364,12 +380,12 @@ Future<List<DependabotAlertWithRepository>>
 /// [org] The organization name. The name is not case sensitive.
 /// [page] The page number of results to fetch.
 /// [perPage] Number of results per page.
-Future<DependabotRepositoryAccessDetails>
-    dependabotRepositoryAccessForOrg(ClientConfig config,
-        {required String org,
-        int? page,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
+Future<DependabotRepositoryAccessDetails> dependabotRepositoryAccessForOrg(
+    ClientConfig config,
+    {required String org,
+    int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
   if (page != null) {
     validateRange('page', page, min: 1);
   }
@@ -377,21 +393,24 @@ Future<DependabotRepositoryAccessDetails>
     validateRange('per_page', perPage, min: 1, max: 100);
   }
 
-  return (await sdkRequest<DependabotRepositoryAccessDetails>('GET',
+  return (await sdkRequest<DependabotRepositoryAccessDetails>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot'
-'/repository-access',
+              '/repository-access',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'dependabotRepositoryAccessForOrg',
-          fromJsonRaw: (value) => DependabotRepositoryAccessDetails.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DependabotRepositoryAccessDetails.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Updates repositories according to the list of repositories that organization admins have given Dependabot access to
 /// when they've updated dependencies. &gt; [!NOTE] &gt; This operation supports both server-to-server and
@@ -407,9 +426,10 @@ Future<void> dependabotUpdateRepositoryAccessForOrg(ClientConfig config,
     List<int>? repositoryIdsToAdd,
     List<int>? repositoryIdsToRemove,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot'
-'/repository-access',
+              '/repository-access',
           config: config,
           body: {
             'repository_ids_to_add': SdkUtils.optional(repositoryIdsToAdd),
@@ -419,12 +439,13 @@ Future<void> dependabotUpdateRepositoryAccessForOrg(ClientConfig config,
           operationId: 'dependabotUpdateRepositoryAccessForOrg',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Sets the default level of repository access Dependabot will have while performing an update. Available values are: -
 /// 'public' - Dependabot will only have access to public repositories, unless access is explicitly granted to
@@ -437,23 +458,26 @@ Future<void> dependabotUpdateRepositoryAccessForOrg(ClientConfig config,
 /// [defaultLevel] The default repository access level for Dependabot updates.
 Future<void> dependabotSetRepositoryAccessDefaultLevel(ClientConfig config,
     {required String org,
-    required DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel defaultLevel,
+    required DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel
+        defaultLevel,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot'
-'/repository-access/default-level',
+              '/repository-access/default-level',
           config: config,
           body: {'default_level': defaultLevel},
           decoder: SdkResponseDecoder.empty,
           operationId: 'dependabotSetRepositoryAccessDefaultLevel',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists all secrets available in an organization without revealing their encrypted values. OAuth app tokens and
 /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -467,22 +491,22 @@ Future<void> dependabotSetRepositoryAccessDefaultLevel(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<DependabotListOrgSecretsResponse>
-    dependabotListOrgSecrets(ClientConfig config,
-        {required String org,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<DependabotListOrgSecretsResponse> dependabotListOrgSecrets(
+    ClientConfig config,
+    {required String org,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<DependabotListOrgSecretsResponse>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot/secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dependabotListOrgSecrets',
-          fromJsonRaw: (value) => DependabotListOrgSecretsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DependabotListOrgSecretsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
 /// update secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
@@ -491,16 +515,17 @@ Future<DependabotListOrgSecretsResponse>
 /// [org] The organization name. The name is not case sensitive.
 Future<DependabotPublicKey> dependabotGetOrgPublicKey(ClientConfig config,
     {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DependabotPublicKey>('GET',
+  return (await sdkRequest<DependabotPublicKey>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot/secrets'
-'/public-key',
+              '/public-key',
           config: config,
           operationId: 'dependabotGetOrgPublicKey',
-          fromJsonRaw: (value) => DependabotPublicKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DependabotPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a single organization secret without revealing its encrypted value. OAuth app tokens and personal access tokens
 /// (classic) need the `admin:org` scope to use this endpoint.
@@ -511,16 +536,17 @@ Future<OrganizationDependabotSecret> dependabotGetOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrganizationDependabotSecret>('GET',
+  return (await sdkRequest<OrganizationDependabotSecret>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'dependabotGetOrgSecret',
-          fromJsonRaw: (value) => OrganizationDependabotSecret.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => OrganizationDependabotSecret.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates or updates an organization secret with an encrypted value. Encrypt your secret using
 /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "[Encrypting
@@ -550,15 +576,16 @@ Future<OrganizationDependabotSecret> dependabotGetOrgSecret(ClientConfig config,
 ///   organization
 ///   secret](https://docs.github.com/rest/dependabot/secrets#remove-selected-repo
 ///   sitory-from-an-organization-secret) endpoints.
-Future<Map<String, dynamic>>
-    dependabotCreateOrUpdateOrgSecret(ClientConfig config,
-        {required String org,
-        required String secretName,
-        required DependabotCreateOrUpdateOrgSecretRequestBodyVisibility visibility,
-        String? encryptedValue,
-        String? keyId,
-        List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>? selectedRepositoryIds,
-        RequestOptions? requestOptions}) async {
+Future<Map<String, dynamic>> dependabotCreateOrUpdateOrgSecret(
+    ClientConfig config,
+    {required String org,
+    required String secretName,
+    required DependabotCreateOrUpdateOrgSecretRequestBodyVisibility visibility,
+    String? encryptedValue,
+    String? keyId,
+    List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>?
+        selectedRepositoryIds,
+    RequestOptions? requestOptions}) async {
   if (encryptedValue != null) {
     sdkValidatePattern(
       'encrypted_value',
@@ -567,9 +594,10 @@ Future<Map<String, dynamic>>
     );
   }
 
-  return (await sdkRequest<Map<String, dynamic>>('PUT',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           body: {
             'visibility': visibility,
@@ -583,7 +611,6 @@ Future<Map<String, dynamic>>
       .data;
 }
 
-
 /// Deletes a secret in an organization using the secret name. OAuth app tokens and personal access tokens (classic)
 /// need the `admin:org` scope to use this endpoint.
 ///
@@ -593,16 +620,16 @@ Future<void> dependabotDeleteOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'dependabotDeleteOrgSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
 /// `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -624,17 +651,19 @@ Future<DependabotListSelectedReposForOrgSecretResponse>
         int? page,
         int? perPage,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DependabotListSelectedReposForOrgSecretResponse>('GET',
+  return (await sdkRequest<DependabotListSelectedReposForOrgSecretResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'dependabotListSelectedReposForOrgSecret',
-          fromJsonRaw: (value) => DependabotListSelectedReposForOrgSecretResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DependabotListSelectedReposForOrgSecretResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Replaces all repositories for an organization secret when the `visibility` for repository access is set to
 /// `selected`. The visibility is set when you [Create or update an organization
@@ -657,9 +686,10 @@ Future<void> dependabotSetSelectedReposForOrgSecret(ClientConfig config,
     required String secretName,
     required List<int> selectedRepositoryIds,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -667,7 +697,6 @@ Future<void> dependabotSetSelectedReposForOrgSecret(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Adds a repository to an organization secret's selected repository list. Use this operation when the secret's
 /// repository `visibility` is set to `selected`; OAuth app tokens and personal access tokens (classic) need the
@@ -685,17 +714,17 @@ Future<void> dependabotAddSelectedRepoToOrgSecret(ClientConfig config,
     required String secretName,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'dependabotAddSelectedRepoToOrgSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// Removes a repository from an organization secret's selected repository list. Use this operation when the secret's
 /// repository `visibility` is set to `selected`; OAuth app tokens and personal access tokens (classic) need the
@@ -713,17 +742,17 @@ Future<void> dependabotRemoveSelectedRepoFromOrgSecret(ClientConfig config,
     required String secretName,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/dependabot/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'dependabotRemoveSelectedRepoFromOrgSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint. If this
 /// endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
@@ -808,9 +837,10 @@ Future<List<DependabotAlert>> dependabotListAlertsForRepo(ClientConfig config,
     String? after,
     int? perPage,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<DependabotAlert>>('GET',
+  return (await sdkRequest<List<DependabotAlert>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependabot/alerts',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependabot/alerts',
           config: config,
           query: {
             'classification': classification,
@@ -831,19 +861,23 @@ Future<List<DependabotAlert>> dependabotListAlertsForRepo(ClientConfig config,
             'per_page': perPage
           },
           operationId: 'dependabotListAlertsForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => DependabotAlert.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  DependabotAlert.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a Dependabot alert from a repository by its alert number. Use the `alert_number` value returned by the
 /// repository's Dependabot alerts listing, and provide a token with the required scope for the repository's visibility.
@@ -863,22 +897,23 @@ Future<DependabotAlert> dependabotGetAlert(ClientConfig config,
     required String repo,
     required int alertNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DependabotAlert>('GET',
+  return (await sdkRequest<DependabotAlert>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependabot/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependabot/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}',
           config: config,
           operationId: 'dependabotGetAlert',
-          fromJsonRaw: (value) => DependabotAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DependabotAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a Dependabot alert in a repository, changing its state, dismissal details, assignees, or agent assignment.
 /// Provide `state` or `assignees` at minimum; when dismissing an alert, include `dismissed_reason`, and use `assignees`
@@ -925,10 +960,11 @@ Future<DependabotAlert> dependabotUpdateAlert(ClientConfig config,
     validateLength('dismissed_comment', dismissedComment, max: 280);
   }
 
-  return (await sdkRequest<DependabotAlert>('PATCH',
+  return (await sdkRequest<DependabotAlert>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependabot/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependabot/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}',
           config: config,
           body: {
             'state': SdkUtils.optional(state),
@@ -938,19 +974,25 @@ Future<DependabotAlert> dependabotUpdateAlert(ClientConfig config,
             'agent_assignment': SdkUtils.optional(agentAssignment)
           },
           operationId: 'dependabotUpdateAlert',
-          fromJsonRaw: (value) => DependabotAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DependabotAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists all secrets available in a repository without revealing their encrypted values. OAuth app tokens and personal
 /// access tokens (classic) need the `repo` scope to use this endpoint.
@@ -966,24 +1008,25 @@ Future<DependabotAlert> dependabotUpdateAlert(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<DependabotListRepoSecretsResponse>
-    dependabotListRepoSecrets(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DependabotListRepoSecretsResponse>('GET',
+Future<DependabotListRepoSecretsResponse> dependabotListRepoSecrets(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<DependabotListRepoSecretsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependabot/secrets',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependabot/secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dependabotListRepoSecrets',
-          fromJsonRaw: (value) => DependabotListRepoSecretsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DependabotListRepoSecretsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
 /// update secrets. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
@@ -996,16 +1039,17 @@ Future<DependabotPublicKey> dependabotGetRepoPublicKey(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DependabotPublicKey>('GET',
+  return (await sdkRequest<DependabotPublicKey>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependabot/secrets/public-key',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependabot/secrets/public-key',
           config: config,
           operationId: 'dependabotGetRepoPublicKey',
-          fromJsonRaw: (value) => DependabotPublicKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DependabotPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a single repository secret without revealing its encrypted value. OAuth app tokens and personal access tokens
 /// (classic) need the `repo` scope to use this endpoint.
@@ -1019,17 +1063,18 @@ Future<DependabotSecret> dependabotGetRepoSecret(ClientConfig config,
     required String repo,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DependabotSecret>('GET',
+  return (await sdkRequest<DependabotSecret>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependabot/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependabot/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'dependabotGetRepoSecret',
-          fromJsonRaw: (value) => DependabotSecret.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DependabotSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates or updates a repository secret with an encrypted value. Encrypt your secret using
 /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "[Encrypting
@@ -1046,14 +1091,14 @@ Future<DependabotSecret> dependabotGetRepoSecret(ClientConfig config,
 ///   key](https://docs.github.com/rest/dependabot/secrets#get-a-repository-public
 ///   -key) endpoint.
 /// [keyId] ID of the key you used to encrypt the secret.
-Future<Map<String, dynamic>>
-    dependabotCreateOrUpdateRepoSecret(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String secretName,
-        String? encryptedValue,
-        String? keyId,
-        RequestOptions? requestOptions}) async {
+Future<Map<String, dynamic>> dependabotCreateOrUpdateRepoSecret(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String secretName,
+    String? encryptedValue,
+    String? keyId,
+    RequestOptions? requestOptions}) async {
   if (encryptedValue != null) {
     sdkValidatePattern(
       'encrypted_value',
@@ -1062,10 +1107,11 @@ Future<Map<String, dynamic>>
     );
   }
 
-  return (await sdkRequest<Map<String, dynamic>>('PUT',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependabot/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependabot/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           body: {
             'encrypted_value': SdkUtils.optional(encryptedValue),
@@ -1076,7 +1122,6 @@ Future<Map<String, dynamic>>
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a secret in a repository using the secret name. OAuth app tokens and personal access tokens (classic) need
 /// the `repo` scope to use this endpoint.
@@ -1090,10 +1135,11 @@ Future<void> dependabotDeleteRepoSecret(ClientConfig config,
     required String repo,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependabot/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependabot/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'dependabotDeleteRepoSecret',

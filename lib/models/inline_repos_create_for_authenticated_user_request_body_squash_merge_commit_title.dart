@@ -10,52 +10,63 @@ part of 'inline.dart';
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle {
-
   final String value;
 
-  const ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._(this.value);
+  const ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._(
+      this.value);
 
-  factory ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle.fromJson(String value) =>
-    ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._(value);
+  factory ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle.fromJson(
+          String value) =>
+      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._(value);
 
-  static const prTitle = ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const prTitle =
+      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._(
+          'PR_TITLE');
+  static const commitOrPrTitle =
+      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._(
+          'COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle && other.value == value;
+      other
+          is ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The layout of the view.
 final class ProjectsCreateViewForUserRequestBodyLayout {
-
   final String value;
 
   const ProjectsCreateViewForUserRequestBodyLayout._(this.value);
 
   factory ProjectsCreateViewForUserRequestBodyLayout.fromJson(String value) =>
-    ProjectsCreateViewForUserRequestBodyLayout._(value);
+      ProjectsCreateViewForUserRequestBodyLayout._(value);
 
   static const table = ProjectsCreateViewForUserRequestBodyLayout._('table');
   static const board = ProjectsCreateViewForUserRequestBodyLayout._('board');
-  static const roadmap = ProjectsCreateViewForUserRequestBodyLayout._('roadmap');
+  static const roadmap =
+      ProjectsCreateViewForUserRequestBodyLayout._('roadmap');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ProjectsCreateViewForUserRequestBodyLayout && other.value == value;
+  bool operator ==(Object other) =>
+      other is ProjectsCreateViewForUserRequestBodyLayout &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The base role that determines default permissions for the space.
@@ -63,57 +74,80 @@ final class ProjectsCreateViewForUserRequestBodyLayout {
 /// - `reader`: Makes the space publicly readable
 /// Note: User spaces do not support writer or admin base roles.
 final class CopilotSpacesCreateForUserRequestBodyBaseRole {
-
   final String value;
 
   const CopilotSpacesCreateForUserRequestBodyBaseRole._(this.value);
 
-  factory CopilotSpacesCreateForUserRequestBodyBaseRole.fromJson(String value) =>
-    CopilotSpacesCreateForUserRequestBodyBaseRole._(value);
+  factory CopilotSpacesCreateForUserRequestBodyBaseRole.fromJson(
+          String value) =>
+      CopilotSpacesCreateForUserRequestBodyBaseRole._(value);
 
-  static const reader = CopilotSpacesCreateForUserRequestBodyBaseRole._('reader');
-  static const noAccess = CopilotSpacesCreateForUserRequestBodyBaseRole._('no_access');
+  static const reader =
+      CopilotSpacesCreateForUserRequestBodyBaseRole._('reader');
+  static const noAccess =
+      CopilotSpacesCreateForUserRequestBodyBaseRole._('no_access');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CopilotSpacesCreateForUserRequestBodyBaseRole && other.value == value;
+  bool operator ==(Object other) =>
+      other is CopilotSpacesCreateForUserRequestBodyBaseRole &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of resource.
 final class CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType {
-
   final String value;
 
-  const CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._(this.value);
+  const CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._(
+      this.value);
 
-  factory CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType.fromJson(String value) =>
-    CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._(value);
+  factory CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType.fromJson(
+          String value) =>
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._(value);
 
-  static const repository = CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('repository');
-  static const githubFile = CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('github_file');
-  static const freeText = CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('free_text');
-  static const githubIssue = CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('github_issue');
+  static const repository =
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('repository');
+  static const githubFile =
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('github_file');
+  static const freeText =
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('free_text');
+  static const githubIssue =
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('github_issue');
   static const githubPullRequest =
-    CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('github_pull_request');
-  static const mediaContent = CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('media_content');
-  static const uploadedTextFile = CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('uploaded_text_file');
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('github_pull_request');
+  static const mediaContent =
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('media_content');
+  static const uploadedTextFile =
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('uploaded_text_file');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType && other.value == value;
+      other
+          is CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The base role that determines default permissions for the space. Changing this field requires admin permissions.
@@ -121,183 +155,235 @@ final class CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResource
 /// - `reader`: Makes the space publicly readable
 /// Note: User spaces do not support writer or admin base roles.
 final class CopilotSpacesUpdateForUserRequestBodyBaseRole {
-
   final String value;
 
   const CopilotSpacesUpdateForUserRequestBodyBaseRole._(this.value);
 
-  factory CopilotSpacesUpdateForUserRequestBodyBaseRole.fromJson(String value) =>
-    CopilotSpacesUpdateForUserRequestBodyBaseRole._(value);
+  factory CopilotSpacesUpdateForUserRequestBodyBaseRole.fromJson(
+          String value) =>
+      CopilotSpacesUpdateForUserRequestBodyBaseRole._(value);
 
-  static const reader = CopilotSpacesUpdateForUserRequestBodyBaseRole._('reader');
-  static const noAccess = CopilotSpacesUpdateForUserRequestBodyBaseRole._('no_access');
+  static const reader =
+      CopilotSpacesUpdateForUserRequestBodyBaseRole._('reader');
+  static const noAccess =
+      CopilotSpacesUpdateForUserRequestBodyBaseRole._('no_access');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CopilotSpacesUpdateForUserRequestBodyBaseRole && other.value == value;
+  bool operator ==(Object other) =>
+      other is CopilotSpacesUpdateForUserRequestBodyBaseRole &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of resource.
 final class CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType {
-
   final String value;
 
-  const CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._(this.value);
+  const CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._(
+      this.value);
 
-  factory CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType.fromJson(String value) =>
-    CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._(value);
+  factory CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType.fromJson(
+          String value) =>
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._(value);
 
-  static const repository = CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('repository');
-  static const githubFile = CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('github_file');
-  static const freeText = CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('free_text');
-  static const githubIssue = CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('github_issue');
+  static const repository =
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('repository');
+  static const githubFile =
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('github_file');
+  static const freeText =
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('free_text');
+  static const githubIssue =
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('github_issue');
   static const githubPullRequest =
-    CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('github_pull_request');
-  static const mediaContent = CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('media_content');
-  static const uploadedTextFile = CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('uploaded_text_file');
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('github_pull_request');
+  static const mediaContent =
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('media_content');
+  static const uploadedTextFile =
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('uploaded_text_file');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType && other.value == value;
+      other
+          is CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of actor (must be `User` for user-owned spaces; `Team` will be rejected).
 final class CopilotSpacesAddCollaboratorForUserRequestBodyActorType {
-
   final String value;
 
   const CopilotSpacesAddCollaboratorForUserRequestBodyActorType._(this.value);
 
-  factory CopilotSpacesAddCollaboratorForUserRequestBodyActorType.fromJson(String value) =>
-    CopilotSpacesAddCollaboratorForUserRequestBodyActorType._(value);
+  factory CopilotSpacesAddCollaboratorForUserRequestBodyActorType.fromJson(
+          String value) =>
+      CopilotSpacesAddCollaboratorForUserRequestBodyActorType._(value);
 
-  static const user = CopilotSpacesAddCollaboratorForUserRequestBodyActorType._('User');
-  static const team = CopilotSpacesAddCollaboratorForUserRequestBodyActorType._('Team');
+  static const user =
+      CopilotSpacesAddCollaboratorForUserRequestBodyActorType._('User');
+  static const team =
+      CopilotSpacesAddCollaboratorForUserRequestBodyActorType._('Team');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CopilotSpacesAddCollaboratorForUserRequestBodyActorType && other.value == value;
+      other is CopilotSpacesAddCollaboratorForUserRequestBodyActorType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The role to grant to the collaborator.
 final class CopilotSpacesAddCollaboratorForUserRequestBodyRole {
-
   final String value;
 
   const CopilotSpacesAddCollaboratorForUserRequestBodyRole._(this.value);
 
-  factory CopilotSpacesAddCollaboratorForUserRequestBodyRole.fromJson(String value) =>
-    CopilotSpacesAddCollaboratorForUserRequestBodyRole._(value);
+  factory CopilotSpacesAddCollaboratorForUserRequestBodyRole.fromJson(
+          String value) =>
+      CopilotSpacesAddCollaboratorForUserRequestBodyRole._(value);
 
-  static const reader = CopilotSpacesAddCollaboratorForUserRequestBodyRole._('reader');
-  static const writer = CopilotSpacesAddCollaboratorForUserRequestBodyRole._('writer');
-  static const admin = CopilotSpacesAddCollaboratorForUserRequestBodyRole._('admin');
+  static const reader =
+      CopilotSpacesAddCollaboratorForUserRequestBodyRole._('reader');
+  static const writer =
+      CopilotSpacesAddCollaboratorForUserRequestBodyRole._('writer');
+  static const admin =
+      CopilotSpacesAddCollaboratorForUserRequestBodyRole._('admin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CopilotSpacesAddCollaboratorForUserRequestBodyRole && other.value == value;
+  bool operator ==(Object other) =>
+      other is CopilotSpacesAddCollaboratorForUserRequestBodyRole &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The new role to grant to the collaborator. Use `no_access` to remove the collaborator.
 final class CopilotSpacesUpdateCollaboratorForUserRequestBodyRole {
-
   final String value;
 
   const CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._(this.value);
 
-  factory CopilotSpacesUpdateCollaboratorForUserRequestBodyRole.fromJson(String value) =>
-    CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._(value);
+  factory CopilotSpacesUpdateCollaboratorForUserRequestBodyRole.fromJson(
+          String value) =>
+      CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._(value);
 
-  static const reader = CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('reader');
-  static const writer = CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('writer');
-  static const admin = CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('admin');
-  static const noAccess = CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('no_access');
+  static const reader =
+      CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('reader');
+  static const writer =
+      CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('writer');
+  static const admin =
+      CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('admin');
+  static const noAccess =
+      CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('no_access');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CopilotSpacesUpdateCollaboratorForUserRequestBodyRole && other.value == value;
+      other is CopilotSpacesUpdateCollaboratorForUserRequestBodyRole &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of resource to create.
 final class CopilotSpacesCreateResourceForUserRequestBodyResourceType {
-
   final String value;
 
   const CopilotSpacesCreateResourceForUserRequestBodyResourceType._(this.value);
 
-  factory CopilotSpacesCreateResourceForUserRequestBodyResourceType.fromJson(String value) =>
-    CopilotSpacesCreateResourceForUserRequestBodyResourceType._(value);
+  factory CopilotSpacesCreateResourceForUserRequestBodyResourceType.fromJson(
+          String value) =>
+      CopilotSpacesCreateResourceForUserRequestBodyResourceType._(value);
 
-  static const repository = CopilotSpacesCreateResourceForUserRequestBodyResourceType._('repository');
-  static const githubFile = CopilotSpacesCreateResourceForUserRequestBodyResourceType._('github_file');
-  static const freeText = CopilotSpacesCreateResourceForUserRequestBodyResourceType._('free_text');
-  static const githubIssue = CopilotSpacesCreateResourceForUserRequestBodyResourceType._('github_issue');
-  static const githubPullRequest = CopilotSpacesCreateResourceForUserRequestBodyResourceType._('github_pull_request');
+  static const repository =
+      CopilotSpacesCreateResourceForUserRequestBodyResourceType._('repository');
+  static const githubFile =
+      CopilotSpacesCreateResourceForUserRequestBodyResourceType._(
+          'github_file');
+  static const freeText =
+      CopilotSpacesCreateResourceForUserRequestBodyResourceType._('free_text');
+  static const githubIssue =
+      CopilotSpacesCreateResourceForUserRequestBodyResourceType._(
+          'github_issue');
+  static const githubPullRequest =
+      CopilotSpacesCreateResourceForUserRequestBodyResourceType._(
+          'github_pull_request');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CopilotSpacesCreateResourceForUserRequestBodyResourceType && other.value == value;
+      other is CopilotSpacesCreateResourceForUserRequestBodyResourceType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of item to add to the project. Must be either Issue or PullRequest.
 final class ProjectsAddItemForUserRequestBodyType {
-
   final String value;
 
   const ProjectsAddItemForUserRequestBodyType._(this.value);
 
   factory ProjectsAddItemForUserRequestBodyType.fromJson(String value) =>
-    ProjectsAddItemForUserRequestBodyType._(value);
+      ProjectsAddItemForUserRequestBodyType._(value);
 
   static const issue = ProjectsAddItemForUserRequestBodyType._('Issue');
-  static const pullrequest = ProjectsAddItemForUserRequestBodyType._('PullRequest');
+  static const pullrequest =
+      ProjectsAddItemForUserRequestBodyType._('PullRequest');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectsAddItemForUserRequestBodyType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectsAddItemForUserRequestBodyType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

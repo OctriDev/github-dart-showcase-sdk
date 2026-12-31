@@ -24,15 +24,18 @@ Future<List<Event>> activityListPublicEvents(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListPublicEvents',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the feeds available to the authenticated user. The response provides a URL for each feed. You can then get a
 /// specific feed by sending a request to one of the feed URLs. * **Timeline**: The GitHub global public timeline *
@@ -59,7 +62,6 @@ Future<Feed> activityGetFeeds(ClientConfig config,
       .data;
 }
 
-
 /// &gt; [!NOTE] &gt; This API is not built to serve real-time use cases. Depending on the time of day, event latency
 /// can be anywhere from 30s to 6h.
 ///
@@ -80,22 +82,27 @@ Future<List<Event>> activityListPublicEventsForRepoNetwork(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Event>>('GET',
+  return (await sdkRequest<List<Event>>(
+          'GET',
           '/networks/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/events',
+              '/${SdkUtils.pathSegment('repo', repo)}/events',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListPublicEventsForRepoNetwork',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '301': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List all notifications for the current user, sorted by most recently updated.
 ///
@@ -116,15 +123,15 @@ Future<List<Event>> activityListPublicEventsForRepoNetwork(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<Thread>>
-    activityListNotificationsForAuthenticatedUser(ClientConfig config,
-        {bool? all,
-        bool? participating,
-        String? since,
-        String? before,
-        int? page,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
+Future<List<Thread>> activityListNotificationsForAuthenticatedUser(
+    ClientConfig config,
+    {bool? all,
+    bool? participating,
+    String? since,
+    String? before,
+    int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
   if (since != null) {
     sdkValidateDateTime('since', since);
   }
@@ -143,16 +150,20 @@ Future<List<Thread>>
             'per_page': perPage
           },
           operationId: 'activityListNotificationsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Thread.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Thread.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Marks all notifications as "read" for the current user. If the number of notifications is too large to complete in
 /// one request, you will receive a `202 Accepted` status and GitHub will run an asynchronous process to mark
@@ -167,8 +178,11 @@ Future<List<Thread>>
 ///   [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
 ///   `YYYY-MM-DDTHH:MM:SSZ`. Default: The current timestamp.
 /// [read] Whether the notification has been read.
-Future<ActivityMarkNotificationsAsReadResponse> activityMarkNotificationsAsRead(ClientConfig config,
-    {String? lastReadAt, bool? read, RequestOptions? requestOptions}) async {
+Future<ActivityMarkNotificationsAsReadResponse> activityMarkNotificationsAsRead(
+    ClientConfig config,
+    {String? lastReadAt,
+    bool? read,
+    RequestOptions? requestOptions}) async {
   if (lastReadAt != null) {
     sdkValidateDateTime('last_read_at', lastReadAt);
   }
@@ -181,15 +195,18 @@ Future<ActivityMarkNotificationsAsReadResponse> activityMarkNotificationsAsRead(
             'read': SdkUtils.optional(read)
           },
           operationId: 'activityMarkNotificationsAsRead',
-          fromJsonRaw: (value) => ActivityMarkNotificationsAsReadResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActivityMarkNotificationsAsReadResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a notification thread by its unique identifier. Use the `thread_id` value returned in a notification's
 /// `id` field to inspect the thread's repository, subject, unread state, and subscription URL.
@@ -203,20 +220,21 @@ Future<ActivityMarkNotificationsAsReadResponse> activityMarkNotificationsAsRead(
 ///   tions-for-the-authenticated-user)).
 Future<Thread> activityGetThread(ClientConfig config,
     {required int threadId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Thread>('GET',
+  return (await sdkRequest<Thread>(
+          'GET',
           '/notifications/threads'
-'/${SdkUtils.pathSegment('thread_id', threadId)}',
+              '/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
           operationId: 'activityGetThread',
-          fromJsonRaw: (value) => Thread.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Thread.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Marks a thread as "read." Marking a thread as "read" is equivalent to clicking a notification in your notification
 /// inbox on GitHub: https://github.com/notifications.
@@ -228,17 +246,19 @@ Future<Thread> activityGetThread(ClientConfig config,
 ///   tions-for-the-authenticated-user)).
 Future<void> activityMarkThreadAsRead(ClientConfig config,
     {required int threadId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/notifications/threads'
-'/${SdkUtils.pathSegment('thread_id', threadId)}',
+              '/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'activityMarkThreadAsRead',
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Marks a thread as "done." Marking a thread as "done" is equivalent to marking a notification in your notification
 /// inbox on GitHub as done: https://github.com/notifications.
@@ -250,16 +270,16 @@ Future<void> activityMarkThreadAsRead(ClientConfig config,
 ///   tions-for-the-authenticated-user)).
 Future<void> activityMarkThreadAsDone(ClientConfig config,
     {required int threadId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/notifications/threads'
-'/${SdkUtils.pathSegment('thread_id', threadId)}',
+              '/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'activityMarkThreadAsDone',
           options: requestOptions))
       .data;
 }
-
 
 /// This checks to see if the current user is subscribed to a thread. You can also [get a repository
 /// subscription](https://docs.github.com/rest/activity/watching#get-a-repository-subscription). Note that subscriptions
@@ -271,22 +291,25 @@ Future<void> activityMarkThreadAsDone(ClientConfig config,
 ///   notifications (for example with the [`GET /notifications`
 ///   operation](https://docs.github.com/rest/activity/notifications#list-notifica
 ///   tions-for-the-authenticated-user)).
-Future<ThreadSubscription> activityGetThreadSubscriptionForAuthenticatedUser(ClientConfig config,
-    {required int threadId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ThreadSubscription>('GET',
+Future<ThreadSubscription> activityGetThreadSubscriptionForAuthenticatedUser(
+    ClientConfig config,
+    {required int threadId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ThreadSubscription>(
+          'GET',
           '/notifications/threads'
-'/${SdkUtils.pathSegment('thread_id', threadId)}/subscription',
+              '/${SdkUtils.pathSegment('thread_id', threadId)}/subscription',
           config: config,
           operationId: 'activityGetThreadSubscriptionForAuthenticatedUser',
-          fromJsonRaw: (value) => ThreadSubscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ThreadSubscription.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// If you are watching a repository, you receive notifications for all threads by default. Use this endpoint to ignore
 /// future notifications for threads until you comment on the thread or get an **@mention**. You can also use this
@@ -305,21 +328,24 @@ Future<ThreadSubscription> activitySetThreadSubscription(ClientConfig config,
     {required int threadId,
     bool? ignored,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ThreadSubscription>('PUT',
+  return (await sdkRequest<ThreadSubscription>(
+          'PUT',
           '/notifications/threads'
-'/${SdkUtils.pathSegment('thread_id', threadId)}/subscription',
+              '/${SdkUtils.pathSegment('thread_id', threadId)}/subscription',
           config: config,
           body: {'ignored': SdkUtils.optional(ignored)},
           operationId: 'activitySetThreadSubscription',
-          fromJsonRaw: (value) => ThreadSubscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ThreadSubscription.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Mutes all future notifications for a conversation until you comment on the thread or get an **@mention**. If you are
 /// watching the repository of the thread, you will still receive notifications. To ignore future notifications for a
@@ -334,20 +360,20 @@ Future<ThreadSubscription> activitySetThreadSubscription(ClientConfig config,
 ///   tions-for-the-authenticated-user)).
 Future<void> activityDeleteThreadSubscription(ClientConfig config,
     {required int threadId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/notifications/threads'
-'/${SdkUtils.pathSegment('thread_id', threadId)}/subscription',
+              '/${SdkUtils.pathSegment('thread_id', threadId)}/subscription',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'activityDeleteThreadSubscription',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; This API is not built to serve real-time use cases. Depending on the time of day, event latency
 /// can be anywhere from 30s to 6h.
@@ -371,11 +397,12 @@ Future<List<Event>> activityListPublicOrgEvents(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListPublicOrgEvents',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; This API is not built to serve real-time use cases. Depending on the time of day, event latency
 /// can be anywhere from 30s to 6h.
@@ -397,17 +424,19 @@ Future<List<Event>> activityListRepoEvents(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Event>>('GET',
+  return (await sdkRequest<List<Event>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/events',
+              '/${SdkUtils.pathSegment('repo', repo)}/events',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListRepoEvents',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all notifications for the current user in the specified repository.
 ///
@@ -431,17 +460,17 @@ Future<List<Event>> activityListRepoEvents(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<Thread>>
-    activityListRepoNotificationsForAuthenticatedUser(ClientConfig config,
-        {required String owner,
-        required String repo,
-        bool? all,
-        bool? participating,
-        String? since,
-        String? before,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<Thread>> activityListRepoNotificationsForAuthenticatedUser(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    bool? all,
+    bool? participating,
+    String? since,
+    String? before,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   if (since != null) {
     sdkValidateDateTime('since', since);
   }
@@ -449,9 +478,10 @@ Future<List<Thread>>
     sdkValidateDateTime('before', before);
   }
 
-  return (await sdkRequest<List<Thread>>('GET',
+  return (await sdkRequest<List<Thread>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/notifications',
+              '/${SdkUtils.pathSegment('repo', repo)}/notifications',
           config: config,
           query: {
             'all': all,
@@ -462,11 +492,12 @@ Future<List<Thread>>
             'page': page
           },
           operationId: 'activityListRepoNotificationsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Thread.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Thread.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Marks all notifications in a repository as "read" for the current user. If the number of notifications is too large
 /// to complete in one request, you will receive a `202 Accepted` status and GitHub will run an asynchronous process to
@@ -493,17 +524,19 @@ Future<ActivityMarkRepoNotificationsAsReadResponse>
     sdkValidateDateTime('last_read_at', lastReadAt);
   }
 
-  return (await sdkRequest<ActivityMarkRepoNotificationsAsReadResponse>('PUT',
+  return (await sdkRequest<ActivityMarkRepoNotificationsAsReadResponse>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/notifications',
+              '/${SdkUtils.pathSegment('repo', repo)}/notifications',
           config: config,
           body: {'last_read_at': SdkUtils.optional(lastReadAt)},
           operationId: 'activityMarkRepoNotificationsAsRead',
-          fromJsonRaw: (value) => ActivityMarkRepoNotificationsAsReadResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActivityMarkRepoNotificationsAsReadResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the people that have starred the repository. This endpoint supports the following custom media types. For more
 /// information, see "[Media
@@ -521,25 +554,29 @@ Future<ActivityMarkRepoNotificationsAsReadResponse>
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<ActivityListStargazersForRepoResponse>
-    activityListStargazersForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActivityListStargazersForRepoResponse>('GET',
+Future<ActivityListStargazersForRepoResponse> activityListStargazersForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActivityListStargazersForRepoResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stargazers',
+              '/${SdkUtils.pathSegment('repo', repo)}/stargazers',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListStargazersForRepo',
-          fromJsonRaw: (value) => ActivityListStargazersForRepoResponse.fromJson(value),
+          fromJsonRaw: (value) =>
+              ActivityListStargazersForRepoResponse.fromJson(value),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Gets the current number of users who have starred the repository. Users who previously starred the repository but
 /// later removed their star are not included.
@@ -552,17 +589,21 @@ Future<ActivityGetStargazerCountForRepoResponse>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActivityGetStargazerCountForRepoResponse>('GET',
+  return (await sdkRequest<ActivityGetStargazerCountForRepoResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stargazers/count',
+              '/${SdkUtils.pathSegment('repo', repo)}/stargazers/count',
           config: config,
           operationId: 'activityGetStargazerCountForRepo',
-          fromJsonRaw: (value) => ActivityGetStargazerCountForRepoResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActivityGetStargazerCountForRepoResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Returns repository stars grouped by calendar weeks, most recent first. Pages move backward toward the repository's
 /// creation week, and weeks within a page are ordered newest to oldest, so concatenating pages produces one continuous
@@ -580,13 +621,13 @@ Future<ActivityGetStargazerCountForRepoResponse>
 ///   information, see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<StargazerHistory>>
-    activityGetStargazerHistoryForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<StargazerHistory>> activityGetStargazerHistoryForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 30);
   }
@@ -594,20 +635,24 @@ Future<List<StargazerHistory>>
     validateRange('page', page, min: 1, max: 100);
   }
 
-  return (await sdkRequest<List<StargazerHistory>>('GET',
+  return (await sdkRequest<List<StargazerHistory>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stargazers/history',
+              '/${SdkUtils.pathSegment('repo', repo)}/stargazers/history',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityGetStargazerHistoryForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => StargazerHistory.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  StargazerHistory.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Lists the people watching the specified repository.
 ///
@@ -628,19 +673,19 @@ Future<List<SimpleUser>> activityListWatchersForRepo(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SimpleUser>>('GET',
+  return (await sdkRequest<List<SimpleUser>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/subscribers',
+              '/${SdkUtils.pathSegment('repo', repo)}/subscribers',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListWatchersForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets information about whether the authenticated user is subscribed to the repository.
 ///
@@ -651,17 +696,20 @@ Future<RepositorySubscription> activityGetRepoSubscription(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositorySubscription>('GET',
+  return (await sdkRequest<RepositorySubscription>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/subscription',
+              '/${SdkUtils.pathSegment('repo', repo)}/subscription',
           config: config,
           operationId: 'activityGetRepoSubscription',
-          fromJsonRaw: (value) => RepositorySubscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositorySubscription.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// If you would like to watch a repository, set `subscribed` to `true`. If you would like to ignore notifications made
 /// within a repository, set `ignored` to `true`. If you would like to stop watching a repository, [delete the
@@ -681,20 +729,21 @@ Future<RepositorySubscription> activitySetRepoSubscription(ClientConfig config,
     bool? subscribed,
     bool? ignored,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositorySubscription>('PUT',
+  return (await sdkRequest<RepositorySubscription>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/subscription',
+              '/${SdkUtils.pathSegment('repo', repo)}/subscription',
           config: config,
           body: {
             'subscribed': SdkUtils.optional(subscribed),
             'ignored': SdkUtils.optional(ignored)
           },
           operationId: 'activitySetRepoSubscription',
-          fromJsonRaw: (value) => RepositorySubscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositorySubscription.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// This endpoint should only be used to stop watching a repository. To control whether or not you wish to receive
 /// notifications from a repository, [set the repository's subscription
@@ -707,16 +756,16 @@ Future<void> activityDeleteRepoSubscription(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/subscription',
+              '/${SdkUtils.pathSegment('repo', repo)}/subscription',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'activityDeleteRepoSubscription',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists repositories the authenticated user has starred. This endpoint supports the following custom media types. For
 /// more information, see "[Media
@@ -735,13 +784,13 @@ Future<void> activityDeleteRepoSubscription(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<Repository>>
-    activityListReposStarredByAuthenticatedUser(ClientConfig config,
-        {ActivityListReposStarredByAuthenticatedUserSort? sort,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<Repository>> activityListReposStarredByAuthenticatedUser(
+    ClientConfig config,
+    {ActivityListReposStarredByAuthenticatedUserSort? sort,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Repository>>('GET', '/user/starred',
           config: config,
           query: {
@@ -751,17 +800,18 @@ Future<List<Repository>>
             'page': page
           },
           operationId: 'activityListReposStarredByAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Repository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Repository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Whether the authenticated user has starred the repository.
 ///
@@ -772,21 +822,21 @@ Future<void> activityCheckRepoIsStarredByAuthenticatedUser(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/user/starred/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}',
+              '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'activityCheckRepoIsStarredByAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see
 /// "[HTTP method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
@@ -798,21 +848,21 @@ Future<void> activityStarRepoForAuthenticatedUser(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/user/starred/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}',
+              '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'activityStarRepoForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Unstar a repository that the authenticated user has previously starred.
 ///
@@ -823,21 +873,21 @@ Future<void> activityUnstarRepoForAuthenticatedUser(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/starred/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}',
+              '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'activityUnstarRepoForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists repositories the authenticated user is watching.
 ///
@@ -849,24 +899,29 @@ Future<void> activityUnstarRepoForAuthenticatedUser(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<MinimalRepository>> activityListWatchedReposForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<MinimalRepository>> activityListWatchedReposForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<MinimalRepository>>(
           'GET', '/user/subscriptions',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListWatchedReposForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// If you are authenticated as the given user, you will see your private events. Otherwise, you'll only see public
 /// events. _Optional_: use the fine-grained token with following permission set to view private events: "Events" user
@@ -892,11 +947,12 @@ Future<List<Event>> activityListEventsForAuthenticatedUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListEventsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// This is the user's organization dashboard. You must be authenticated as the user to view this. &gt; [!NOTE] &gt;
 /// This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from
@@ -912,24 +968,26 @@ Future<List<Event>> activityListEventsForAuthenticatedUser(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<Event>>
-    activityListOrgEventsForAuthenticatedUser(ClientConfig config,
-        {required String username,
-        required String org,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Event>>('GET',
+Future<List<Event>> activityListOrgEventsForAuthenticatedUser(
+    ClientConfig config,
+    {required String username,
+    required String org,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<Event>>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/events/orgs'
-'/${SdkUtils.pathSegment('org', org)}',
+              '/${SdkUtils.pathSegment('org', org)}',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListOrgEventsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; This API is not built to serve real-time use cases. Depending on the time of day, event latency
 /// can be anywhere from 30s to 6h.
@@ -953,11 +1011,12 @@ Future<List<Event>> activityListPublicEventsForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListPublicEventsForUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// These are events that you've received by watching repositories and following users. If you are authenticated as the
 /// given user, you will see private events. Otherwise, you'll only see public events. &gt; [!NOTE] &gt; This API is not
@@ -982,11 +1041,12 @@ Future<List<Event>> activityListReceivedEventsForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListReceivedEventsForUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; This API is not built to serve real-time use cases. Depending on the time of day, event latency
 /// can be anywhere from 30s to 6h.
@@ -1005,17 +1065,19 @@ Future<List<Event>> activityListReceivedPublicEventsForUser(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Event>>('GET',
+  return (await sdkRequest<List<Event>>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/received_events'
-'/public',
+              '/public',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListReceivedPublicEventsForUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists repositories a user has starred. If the specified user has a [private
 /// profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), this endpoint
@@ -1038,14 +1100,14 @@ Future<List<Event>> activityListReceivedPublicEventsForUser(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<ActivityListReposStarredByUserResponse>
-    activityListReposStarredByUser(ClientConfig config,
-        {required String username,
-        ActivityListReposStarredByAuthenticatedUserSort? sort,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<ActivityListReposStarredByUserResponse> activityListReposStarredByUser(
+    ClientConfig config,
+    {required String username,
+    ActivityListReposStarredByAuthenticatedUserSort? sort,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActivityListReposStarredByUserResponse>(
           'GET', '/users/${SdkUtils.pathSegment('username', username)}/starred',
           config: config,
@@ -1056,11 +1118,11 @@ Future<ActivityListReposStarredByUserResponse>
             'page': page
           },
           operationId: 'activityListReposStarredByUser',
-          fromJsonRaw: (value) => ActivityListReposStarredByUserResponse.fromJson(value),
+          fromJsonRaw: (value) =>
+              ActivityListReposStarredByUserResponse.fromJson(value),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists repositories that a specified GitHub user is watching. Use `page` and `per_page` to paginate the results.
 ///
@@ -1075,20 +1137,21 @@ Future<ActivityListReposStarredByUserResponse>
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<MinimalRepository>>
-    activityListReposWatchedByUser(ClientConfig config,
-        {required String username,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<MinimalRepository>> activityListReposWatchedByUser(
+    ClientConfig config,
+    {required String username,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<MinimalRepository>>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/subscriptions',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListReposWatchedByUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }

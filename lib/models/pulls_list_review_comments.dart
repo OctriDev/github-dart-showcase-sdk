@@ -5,22 +5,25 @@ part of 'pulls.dart';
 
 // pulls domain models
 final class PullsListReviewCommentsDirection {
-
   final String value;
 
   const PullsListReviewCommentsDirection._(this.value);
 
-  factory PullsListReviewCommentsDirection.fromJson(String value) => PullsListReviewCommentsDirection._(value);
+  factory PullsListReviewCommentsDirection.fromJson(String value) =>
+      PullsListReviewCommentsDirection._(value);
 
   static const asc = PullsListReviewCommentsDirection._('asc');
   static const desc = PullsListReviewCommentsDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsListReviewCommentsDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsListReviewCommentsDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

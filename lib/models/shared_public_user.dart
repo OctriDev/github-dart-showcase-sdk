@@ -8,10 +8,13 @@ part of 'shared.dart';
 class PublicUserPlan implements SdkJsonModel {
   /// Required `integer` value serialized in the `collaborators` wire field.
   final int collaborators;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `integer` value serialized in the `space` wire field.
   final int space;
+
   /// Required `integer` value serialized in the `private_repos` wire field.
   final int privateRepos;
 
@@ -22,116 +25,168 @@ class PublicUserPlan implements SdkJsonModel {
     required this.privateRepos,
   });
 
-  PublicUserPlan Function({int collaborators, String name, int space, int privateRepos}) get copyWith => _copyWith;
+  PublicUserPlan Function(
+      {int collaborators,
+      String name,
+      int space,
+      int privateRepos}) get copyWith => _copyWith;
 
   PublicUserPlan _copyWith({
     Object? collaborators = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? space = sdkOmittedValue,
     Object? privateRepos = sdkOmittedValue,
-  }) => PublicUserPlan(
-    collaborators: identical(collaborators, sdkOmittedValue) ? this.collaborators : collaborators as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    space: identical(space, sdkOmittedValue) ? this.space : space as int,
-    privateRepos: identical(privateRepos, sdkOmittedValue) ? this.privateRepos : privateRepos as int,
-  );
+  }) =>
+      PublicUserPlan(
+        collaborators: identical(collaborators, sdkOmittedValue)
+            ? this.collaborators
+            : collaborators as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        space: identical(space, sdkOmittedValue) ? this.space : space as int,
+        privateRepos: identical(privateRepos, sdkOmittedValue)
+            ? this.privateRepos
+            : privateRepos as int,
+      );
 
-  factory PublicUserPlan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PublicUserPlan(
-    collaborators: sdkRequired<int>((json['collaborators'] as num?)?.toInt(), 'collaborators'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    space: sdkRequired<int>((json['space'] as num?)?.toInt(), 'space'),
-    privateRepos: sdkRequired<int>((json['private_repos'] as num?)?.toInt(), 'private_repos'),
-  ), json);
+  factory PublicUserPlan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PublicUserPlan(
+        collaborators: sdkRequired<int>(
+            (json['collaborators'] as num?)?.toInt(), 'collaborators'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        space: sdkRequired<int>((json['space'] as num?)?.toInt(), 'space'),
+        privateRepos: sdkRequired<int>(
+            (json['private_repos'] as num?)?.toInt(), 'private_repos'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'collaborators': collaborators,
-    'name': name,
-    'space': space,
-    'private_repos': privateRepos,
-  };
+        'collaborators': collaborators,
+        'name': name,
+        'space': space,
+        'private_repos': privateRepos,
+      };
 }
 
 /// Public User
 class PublicUser implements SdkJsonModel {
   /// Required `string` value serialized in the `login` wire field.
   final String login;
+
   /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
+
   /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String avatarUrl;
+
   /// Required `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `uri`-formatted value serialized in the `followers_url` wire field.
   final String followersUrl;
+
   /// Required `string` value serialized in the `following_url` wire field.
   final String followingUrl;
+
   /// Required `string` value serialized in the `gists_url` wire field.
   final String gistsUrl;
+
   /// Required `string` value serialized in the `starred_url` wire field.
   final String starredUrl;
+
   /// Required `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String subscriptionsUrl;
+
   /// Required `uri`-formatted value serialized in the `organizations_url` wire field.
   final String organizationsUrl;
+
   /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
+
   /// Required `string` value serialized in the `events_url` wire field.
   final String eventsUrl;
+
   /// Required `uri`-formatted value serialized in the `received_events_url` wire field.
   final String receivedEventsUrl;
+
   /// Required `string` value serialized in the `type` wire field.
   final String type;
+
   /// Required `boolean` value serialized in the `site_admin` wire field.
   final bool siteAdmin;
+
   /// Required `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Required `string` value serialized in the `company` wire field.
   final String? company;
+
   /// Required `string` value serialized in the `blog` wire field.
   final String? blog;
+
   /// Required `string` value serialized in the `location` wire field.
   final String? location;
+
   /// Required `email`-formatted value serialized in the `email` wire field.
   final String? email;
+
   /// Optional `email`-formatted value serialized in the `notification_email` wire field.
   final String? notificationEmail;
+
   /// Required `boolean` value serialized in the `hireable` wire field.
   final bool? hireable;
+
   /// Required `string` value serialized in the `bio` wire field.
   final String? bio;
+
   /// Optional `string` value serialized in the `twitter_username` wire field.
   final String? twitterUsername;
+
   /// Required `integer` value serialized in the `public_repos` wire field.
   final int publicRepos;
+
   /// Required `integer` value serialized in the `public_gists` wire field.
   final int publicGists;
+
   /// Required `integer` value serialized in the `followers` wire field.
   final int followers;
+
   /// Required `integer` value serialized in the `following` wire field.
   final int following;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// Optional object value serialized in the `plan` wire field.
   final PublicUserPlan? plan;
+
   /// Optional `integer` value serialized in the `private_gists` wire field.
   final int? privateGists;
+
   /// Optional `integer` value serialized in the `total_private_repos` wire field.
   final int? totalPrivateRepos;
+
   /// Optional `integer` value serialized in the `owned_private_repos` wire field.
   final int? ownedPrivateRepos;
+
   /// Optional `integer` value serialized in the `disk_usage` wire field.
   final int? diskUsage;
+
   /// Optional `integer` value serialized in the `collaborators` wire field.
   final int? collaborators;
 
@@ -262,145 +317,230 @@ class PublicUser implements SdkJsonModel {
     Object? ownedPrivateRepos = sdkOmittedValue,
     Object? diskUsage = sdkOmittedValue,
     Object? collaborators = sdkOmittedValue,
-  }) => PublicUser(
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String,
-    subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue) ? this.subscriptionsUrl : subscriptionsUrl as String,
-    organizationsUrl: identical(organizationsUrl, sdkOmittedValue) ? this.organizationsUrl : organizationsUrl as String,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    company: identical(company, sdkOmittedValue) ? this.company : company as String?,
-    blog: identical(blog, sdkOmittedValue) ? this.blog : blog as String?,
-    location: identical(location, sdkOmittedValue) ? this.location : location as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    notificationEmail: identical(
-      notificationEmail,
-      sdkOmittedValue,
-    ) ? this.notificationEmail : notificationEmail as String?,
-    hireable: identical(hireable, sdkOmittedValue) ? this.hireable : hireable as bool?,
-    bio: identical(bio, sdkOmittedValue) ? this.bio : bio as String?,
-    twitterUsername: identical(twitterUsername, sdkOmittedValue) ? this.twitterUsername : twitterUsername as String?,
-    publicRepos: identical(publicRepos, sdkOmittedValue) ? this.publicRepos : publicRepos as int,
-    publicGists: identical(publicGists, sdkOmittedValue) ? this.publicGists : publicGists as int,
-    followers: identical(followers, sdkOmittedValue) ? this.followers : followers as int,
-    following: identical(following, sdkOmittedValue) ? this.following : following as int,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    plan: identical(plan, sdkOmittedValue) ? this.plan : plan as PublicUserPlan?,
-    privateGists: identical(privateGists, sdkOmittedValue) ? this.privateGists : privateGists as int?,
-    totalPrivateRepos: identical(
-      totalPrivateRepos,
-      sdkOmittedValue,
-    ) ? this.totalPrivateRepos : totalPrivateRepos as int?,
-    ownedPrivateRepos: identical(
-      ownedPrivateRepos,
-      sdkOmittedValue,
-    ) ? this.ownedPrivateRepos : ownedPrivateRepos as int?,
-    diskUsage: identical(diskUsage, sdkOmittedValue) ? this.diskUsage : diskUsage as int?,
-    collaborators: identical(collaborators, sdkOmittedValue) ? this.collaborators : collaborators as int?,
-  );
+  }) =>
+      PublicUser(
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String,
+        subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue)
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String,
+        organizationsUrl: identical(organizationsUrl, sdkOmittedValue)
+            ? this.organizationsUrl
+            : organizationsUrl as String,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        company: identical(company, sdkOmittedValue)
+            ? this.company
+            : company as String?,
+        blog: identical(blog, sdkOmittedValue) ? this.blog : blog as String?,
+        location: identical(location, sdkOmittedValue)
+            ? this.location
+            : location as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        notificationEmail: identical(
+          notificationEmail,
+          sdkOmittedValue,
+        )
+            ? this.notificationEmail
+            : notificationEmail as String?,
+        hireable: identical(hireable, sdkOmittedValue)
+            ? this.hireable
+            : hireable as bool?,
+        bio: identical(bio, sdkOmittedValue) ? this.bio : bio as String?,
+        twitterUsername: identical(twitterUsername, sdkOmittedValue)
+            ? this.twitterUsername
+            : twitterUsername as String?,
+        publicRepos: identical(publicRepos, sdkOmittedValue)
+            ? this.publicRepos
+            : publicRepos as int,
+        publicGists: identical(publicGists, sdkOmittedValue)
+            ? this.publicGists
+            : publicGists as int,
+        followers: identical(followers, sdkOmittedValue)
+            ? this.followers
+            : followers as int,
+        following: identical(following, sdkOmittedValue)
+            ? this.following
+            : following as int,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        plan: identical(plan, sdkOmittedValue)
+            ? this.plan
+            : plan as PublicUserPlan?,
+        privateGists: identical(privateGists, sdkOmittedValue)
+            ? this.privateGists
+            : privateGists as int?,
+        totalPrivateRepos: identical(
+          totalPrivateRepos,
+          sdkOmittedValue,
+        )
+            ? this.totalPrivateRepos
+            : totalPrivateRepos as int?,
+        ownedPrivateRepos: identical(
+          ownedPrivateRepos,
+          sdkOmittedValue,
+        )
+            ? this.ownedPrivateRepos
+            : ownedPrivateRepos as int?,
+        diskUsage: identical(diskUsage, sdkOmittedValue)
+            ? this.diskUsage
+            : diskUsage as int?,
+        collaborators: identical(collaborators, sdkOmittedValue)
+            ? this.collaborators
+            : collaborators as int?,
+      );
 
-  factory PublicUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PublicUser(
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    userViewType: json['user_view_type'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-    gravatarId: json['gravatar_id'] as String?,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    followersUrl: sdkRequired<String>(json['followers_url'] as String?, 'followers_url'),
-    followingUrl: sdkRequired<String>(json['following_url'] as String?, 'following_url'),
-    gistsUrl: sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
-    starredUrl: sdkRequired<String>(json['starred_url'] as String?, 'starred_url'),
-    subscriptionsUrl: sdkRequired<String>(json['subscriptions_url'] as String?, 'subscriptions_url'),
-    organizationsUrl: sdkRequired<String>(json['organizations_url'] as String?, 'organizations_url'),
-    reposUrl: sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    receivedEventsUrl: sdkRequired<String>(json['received_events_url'] as String?, 'received_events_url'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    siteAdmin: sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
-    name: json['name'] as String?,
-    company: json['company'] as String?,
-    blog: json['blog'] as String?,
-    location: json['location'] as String?,
-    email: json['email'] as String?,
-    notificationEmail: json['notification_email'] as String?,
-    hireable: json['hireable'] as bool?,
-    bio: json['bio'] as String?,
-    twitterUsername: json['twitter_username'] as String?,
-    publicRepos: sdkRequired<int>((json['public_repos'] as num?)?.toInt(), 'public_repos'),
-    publicGists: sdkRequired<int>((json['public_gists'] as num?)?.toInt(), 'public_gists'),
-    followers: sdkRequired<int>((json['followers'] as num?)?.toInt(), 'followers'),
-    following: sdkRequired<int>((json['following'] as num?)?.toInt(), 'following'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    plan: json['plan'] != null ? PublicUserPlan.fromJson(json['plan'] as Map<String, dynamic>) : null,
-    privateGists: (json['private_gists'] as num?)?.toInt(),
-    totalPrivateRepos: (json['total_private_repos'] as num?)?.toInt(),
-    ownedPrivateRepos: (json['owned_private_repos'] as num?)?.toInt(),
-    diskUsage: (json['disk_usage'] as num?)?.toInt(),
-    collaborators: (json['collaborators'] as num?)?.toInt(),
-  ), json);
+  factory PublicUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PublicUser(
+        login: sdkRequired<String>(json['login'] as String?, 'login'),
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        userViewType: json['user_view_type'] as String?,
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        avatarUrl:
+            sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
+        gravatarId: json['gravatar_id'] as String?,
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        followersUrl: sdkRequired<String>(
+            json['followers_url'] as String?, 'followers_url'),
+        followingUrl: sdkRequired<String>(
+            json['following_url'] as String?, 'following_url'),
+        gistsUrl:
+            sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
+        starredUrl:
+            sdkRequired<String>(json['starred_url'] as String?, 'starred_url'),
+        subscriptionsUrl: sdkRequired<String>(
+            json['subscriptions_url'] as String?, 'subscriptions_url'),
+        organizationsUrl: sdkRequired<String>(
+            json['organizations_url'] as String?, 'organizations_url'),
+        reposUrl:
+            sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
+        eventsUrl:
+            sdkRequired<String>(json['events_url'] as String?, 'events_url'),
+        receivedEventsUrl: sdkRequired<String>(
+            json['received_events_url'] as String?, 'received_events_url'),
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        siteAdmin: sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
+        name: json['name'] as String?,
+        company: json['company'] as String?,
+        blog: json['blog'] as String?,
+        location: json['location'] as String?,
+        email: json['email'] as String?,
+        notificationEmail: json['notification_email'] as String?,
+        hireable: json['hireable'] as bool?,
+        bio: json['bio'] as String?,
+        twitterUsername: json['twitter_username'] as String?,
+        publicRepos: sdkRequired<int>(
+            (json['public_repos'] as num?)?.toInt(), 'public_repos'),
+        publicGists: sdkRequired<int>(
+            (json['public_gists'] as num?)?.toInt(), 'public_gists'),
+        followers:
+            sdkRequired<int>((json['followers'] as num?)?.toInt(), 'followers'),
+        following:
+            sdkRequired<int>((json['following'] as num?)?.toInt(), 'following'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        plan: json['plan'] != null
+            ? PublicUserPlan.fromJson(json['plan'] as Map<String, dynamic>)
+            : null,
+        privateGists: (json['private_gists'] as num?)?.toInt(),
+        totalPrivateRepos: (json['total_private_repos'] as num?)?.toInt(),
+        ownedPrivateRepos: (json['owned_private_repos'] as num?)?.toInt(),
+        diskUsage: (json['disk_usage'] as num?)?.toInt(),
+        collaborators: (json['collaborators'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'login': login,
-    'id': id,
-    if (userViewType case final value?) 'user_view_type': value,
-    'node_id': nodeId,
-    'avatar_url': avatarUrl,
-    'gravatar_id': gravatarId,
-    'url': url,
-    'html_url': htmlUrl,
-    'followers_url': followersUrl,
-    'following_url': followingUrl,
-    'gists_url': gistsUrl,
-    'starred_url': starredUrl,
-    'subscriptions_url': subscriptionsUrl,
-    'organizations_url': organizationsUrl,
-    'repos_url': reposUrl,
-    'events_url': eventsUrl,
-    'received_events_url': receivedEventsUrl,
-    'type': type,
-    'site_admin': siteAdmin,
-    'name': name,
-    'company': company,
-    'blog': blog,
-    'location': location,
-    'email': email,
-    if (notificationEmail case final value?) 'notification_email': value,
-    'hireable': hireable,
-    'bio': bio,
-    if (twitterUsername case final value?) 'twitter_username': value,
-    'public_repos': publicRepos,
-    'public_gists': publicGists,
-    'followers': followers,
-    'following': following,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    if (plan case final value?) 'plan': value.toJson(),
-    if (privateGists case final value?) 'private_gists': value,
-    if (totalPrivateRepos case final value?) 'total_private_repos': value,
-    if (ownedPrivateRepos case final value?) 'owned_private_repos': value,
-    if (diskUsage case final value?) 'disk_usage': value,
-    if (collaborators case final value?) 'collaborators': value,
-  };
+        'login': login,
+        'id': id,
+        if (userViewType case final value?) 'user_view_type': value,
+        'node_id': nodeId,
+        'avatar_url': avatarUrl,
+        'gravatar_id': gravatarId,
+        'url': url,
+        'html_url': htmlUrl,
+        'followers_url': followersUrl,
+        'following_url': followingUrl,
+        'gists_url': gistsUrl,
+        'starred_url': starredUrl,
+        'subscriptions_url': subscriptionsUrl,
+        'organizations_url': organizationsUrl,
+        'repos_url': reposUrl,
+        'events_url': eventsUrl,
+        'received_events_url': receivedEventsUrl,
+        'type': type,
+        'site_admin': siteAdmin,
+        'name': name,
+        'company': company,
+        'blog': blog,
+        'location': location,
+        'email': email,
+        if (notificationEmail case final value?) 'notification_email': value,
+        'hireable': hireable,
+        'bio': bio,
+        if (twitterUsername case final value?) 'twitter_username': value,
+        'public_repos': publicRepos,
+        'public_gists': publicGists,
+        'followers': followers,
+        'following': following,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        if (plan case final value?) 'plan': value.toJson(),
+        if (privateGists case final value?) 'private_gists': value,
+        if (totalPrivateRepos case final value?) 'total_private_repos': value,
+        if (ownedPrivateRepos case final value?) 'owned_private_repos': value,
+        if (diskUsage case final value?) 'disk_usage': value,
+        if (collaborators case final value?) 'collaborators': value,
+      };
 }

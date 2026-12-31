@@ -5,15 +5,21 @@ part of 'webhook_pull_request_auto_merge_enabled_pull_request_requested_reviewer
 
 // webhook_pull_request_auto_merge_enabled_pull_request_requested_reviewers_item domain models
 final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserModel
-  extends WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem {
-  final WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUser value;
-  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserModel(this.value);
-  @override Object? toJson() => value.toJson();
+    extends WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem {
+  final WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUser
+      value;
+  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamModel
-  extends WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem {
-  final WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeam value;
-  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamModel(this.value);
-  @override Object? toJson() => value.toJson();
+    extends WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem {
+  final WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeam
+      value;
+  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

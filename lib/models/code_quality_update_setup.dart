@@ -8,14 +8,19 @@ part of 'code_quality.dart';
 class CodeQualitySetupUpdate implements SdkJsonModel {
   /// The desired state of code quality setup.
   final CodeQualitySetupUpdateState? state;
+
   /// Runner type to be used.
   final CodeQualitySetupUpdateRunnerType? runnerType;
+
   /// Runner label to be used if the runner type is labeled.
   final String? runnerLabel;
+
   /// Languages to be analyzed.
   final List<CodeQualitySetupUpdateLanguagesItem>? languages;
+
   /// Whether AI findings run for Code Quality on this repository.
   final CodeQualitySetupUpdateAiFindingsOption? aiFindingsOption;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -42,47 +47,68 @@ class CodeQualitySetupUpdate implements SdkJsonModel {
     Object? runnerLabel = sdkOmittedValue,
     Object? languages = sdkOmittedValue,
     Object? aiFindingsOption = sdkOmittedValue,
-  }) => CodeQualitySetupUpdate(
-    state: identical(state, sdkOmittedValue) ? this.state : state as CodeQualitySetupUpdateState?,
-    runnerType: identical(
-      runnerType,
-      sdkOmittedValue,
-    ) ? this.runnerType : runnerType as CodeQualitySetupUpdateRunnerType?,
-    runnerLabel: identical(runnerLabel, sdkOmittedValue) ? this.runnerLabel : runnerLabel as String?,
-    languages: identical(
-      languages,
-      sdkOmittedValue,
-    ) ? this.languages : languages as List<CodeQualitySetupUpdateLanguagesItem>?,
-    aiFindingsOption: identical(
-      aiFindingsOption,
-      sdkOmittedValue,
-    ) ? this.aiFindingsOption : aiFindingsOption as CodeQualitySetupUpdateAiFindingsOption?,
-    clear: clear,
-  );
+  }) =>
+      CodeQualitySetupUpdate(
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as CodeQualitySetupUpdateState?,
+        runnerType: identical(
+          runnerType,
+          sdkOmittedValue,
+        )
+            ? this.runnerType
+            : runnerType as CodeQualitySetupUpdateRunnerType?,
+        runnerLabel: identical(runnerLabel, sdkOmittedValue)
+            ? this.runnerLabel
+            : runnerLabel as String?,
+        languages: identical(
+          languages,
+          sdkOmittedValue,
+        )
+            ? this.languages
+            : languages as List<CodeQualitySetupUpdateLanguagesItem>?,
+        aiFindingsOption: identical(
+          aiFindingsOption,
+          sdkOmittedValue,
+        )
+            ? this.aiFindingsOption
+            : aiFindingsOption as CodeQualitySetupUpdateAiFindingsOption?,
+        clear: clear,
+      );
 
-  factory CodeQualitySetupUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeQualitySetupUpdate(
-    state: json['state'] != null ? CodeQualitySetupUpdateState.fromJson(json['state'] as String) : null,
-    runnerType: json['runner_type'] != null
-      ? CodeQualitySetupUpdateRunnerType.fromJson(json['runner_type'] as String)
-      : null,
-    runnerLabel: json['runner_label'] as String?,
-    languages: (json['languages'] as List?)?.map(
-      (e) => CodeQualitySetupUpdateLanguagesItem.fromJson(e as String)
-    ).toList(),
-    aiFindingsOption: json['ai_findings_option'] != null
-      ? CodeQualitySetupUpdateAiFindingsOption.fromJson(json['ai_findings_option'] as String)
-      : null,
-  ), json);
+  factory CodeQualitySetupUpdate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeQualitySetupUpdate(
+            state: json['state'] != null
+                ? CodeQualitySetupUpdateState.fromJson(json['state'] as String)
+                : null,
+            runnerType: json['runner_type'] != null
+                ? CodeQualitySetupUpdateRunnerType.fromJson(
+                    json['runner_type'] as String)
+                : null,
+            runnerLabel: json['runner_label'] as String?,
+            languages: (json['languages'] as List?)
+                ?.map((e) =>
+                    CodeQualitySetupUpdateLanguagesItem.fromJson(e as String))
+                .toList(),
+            aiFindingsOption: json['ai_findings_option'] != null
+                ? CodeQualitySetupUpdateAiFindingsOption.fromJson(
+                    json['ai_findings_option'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'runner_label'}),
-    if (state case final value?) 'state': value.toJson(),
-    if (runnerType case final value?) 'runner_type': value.toJson(),
-    if (runnerLabel case final value?) 'runner_label': value,
-    if (languages case final value?) 'languages': value.map((item) => item.toJson()).toList(),
-    if (aiFindingsOption case final value?) 'ai_findings_option': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'runner_label'}),
+        if (state case final value?) 'state': value.toJson(),
+        if (runnerType case final value?) 'runner_type': value.toJson(),
+        if (runnerLabel case final value?) 'runner_label': value,
+        if (languages case final value?)
+          'languages': value.map((item) => item.toJson()).toList(),
+        if (aiFindingsOption case final value?)
+          'ai_findings_option': value.toJson(),
+      };
 }
 
 /// You can use `run_url` to track the status of the run. This includes a property status and conclusion.
@@ -90,30 +116,37 @@ class CodeQualitySetupUpdate implements SdkJsonModel {
 class CodeQualitySetupUpdateResponse implements SdkJsonModel {
   /// ID of the corresponding run.
   final int? runId;
+
   /// URL of the corresponding run.
   final String? runUrl;
 
   const CodeQualitySetupUpdateResponse({this.runId, this.runUrl});
 
-  CodeQualitySetupUpdateResponse Function({int? runId, String? runUrl}) get copyWith => _copyWith;
+  CodeQualitySetupUpdateResponse Function({int? runId, String? runUrl})
+      get copyWith => _copyWith;
 
   CodeQualitySetupUpdateResponse _copyWith({
     Object? runId = sdkOmittedValue,
     Object? runUrl = sdkOmittedValue,
-  }) => CodeQualitySetupUpdateResponse(
-    runId: identical(runId, sdkOmittedValue) ? this.runId : runId as int?,
-    runUrl: identical(runUrl, sdkOmittedValue) ? this.runUrl : runUrl as String?,
-  );
+  }) =>
+      CodeQualitySetupUpdateResponse(
+        runId: identical(runId, sdkOmittedValue) ? this.runId : runId as int?,
+        runUrl: identical(runUrl, sdkOmittedValue)
+            ? this.runUrl
+            : runUrl as String?,
+      );
 
   factory CodeQualitySetupUpdateResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeQualitySetupUpdateResponse(
-    runId: (json['run_id'] as num?)?.toInt(),
-    runUrl: json['run_url'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CodeQualitySetupUpdateResponse(
+            runId: (json['run_id'] as num?)?.toInt(),
+            runUrl: json['run_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (runId case final value?) 'run_id': value,
-    if (runUrl case final value?) 'run_url': value,
-  };
+        if (runId case final value?) 'run_id': value,
+        if (runUrl case final value?) 'run_url': value,
+      };
 }

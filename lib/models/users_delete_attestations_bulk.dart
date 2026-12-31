@@ -4,60 +4,80 @@
 part of 'users.dart';
 
 // users domain models
-class UsersDeleteAttestationsBulkBodyWithSubjectDigests implements SdkJsonModel {
+class UsersDeleteAttestationsBulkBodyWithSubjectDigests
+    implements SdkJsonModel {
   /// List of subject digests associated with the artifact attestations to delete.
   final List<String> subjectDigests;
 
-  const UsersDeleteAttestationsBulkBodyWithSubjectDigests({required this.subjectDigests});
+  const UsersDeleteAttestationsBulkBodyWithSubjectDigests(
+      {required this.subjectDigests});
 
-  UsersDeleteAttestationsBulkBodyWithSubjectDigests Function({List<String> subjectDigests}) get copyWith => _copyWith;
+  UsersDeleteAttestationsBulkBodyWithSubjectDigests Function(
+      {List<String> subjectDigests}) get copyWith => _copyWith;
 
-  UsersDeleteAttestationsBulkBodyWithSubjectDigests _copyWith({
-    Object? subjectDigests = sdkOmittedValue
-  }) => UsersDeleteAttestationsBulkBodyWithSubjectDigests(
-    subjectDigests: identical(subjectDigests, sdkOmittedValue) ? this.subjectDigests : subjectDigests as List<String>,
-  );
+  UsersDeleteAttestationsBulkBodyWithSubjectDigests _copyWith(
+          {Object? subjectDigests = sdkOmittedValue}) =>
+      UsersDeleteAttestationsBulkBodyWithSubjectDigests(
+        subjectDigests: identical(subjectDigests, sdkOmittedValue)
+            ? this.subjectDigests
+            : subjectDigests as List<String>,
+      );
 
-  factory UsersDeleteAttestationsBulkBodyWithSubjectDigests.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersDeleteAttestationsBulkBodyWithSubjectDigests(
-    subjectDigests: sdkRequired<List<String>>(
-      (json['subject_digests'] as List?)?.map((e) => e as String).toList(),
-      'subject_digests',
-    ),
-  ), json);
+  factory UsersDeleteAttestationsBulkBodyWithSubjectDigests.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersDeleteAttestationsBulkBodyWithSubjectDigests(
+            subjectDigests: sdkRequired<List<String>>(
+              (json['subject_digests'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'subject_digests',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'subject_digests': subjectDigests,
-  };
+        'subject_digests': subjectDigests,
+      };
 }
 
-class UsersDeleteAttestationsBulkBodyWithAttestationIds implements SdkJsonModel {
+class UsersDeleteAttestationsBulkBodyWithAttestationIds
+    implements SdkJsonModel {
   /// List of unique IDs associated with the artifact attestations to delete.
   final List<int> attestationIds;
 
-  const UsersDeleteAttestationsBulkBodyWithAttestationIds({required this.attestationIds});
+  const UsersDeleteAttestationsBulkBodyWithAttestationIds(
+      {required this.attestationIds});
 
-  UsersDeleteAttestationsBulkBodyWithAttestationIds Function({List<int> attestationIds}) get copyWith => _copyWith;
+  UsersDeleteAttestationsBulkBodyWithAttestationIds Function(
+      {List<int> attestationIds}) get copyWith => _copyWith;
 
-  UsersDeleteAttestationsBulkBodyWithAttestationIds _copyWith({
-    Object? attestationIds = sdkOmittedValue
-  }) => UsersDeleteAttestationsBulkBodyWithAttestationIds(
-    attestationIds: identical(attestationIds, sdkOmittedValue) ? this.attestationIds : attestationIds as List<int>,
-  );
+  UsersDeleteAttestationsBulkBodyWithAttestationIds _copyWith(
+          {Object? attestationIds = sdkOmittedValue}) =>
+      UsersDeleteAttestationsBulkBodyWithAttestationIds(
+        attestationIds: identical(attestationIds, sdkOmittedValue)
+            ? this.attestationIds
+            : attestationIds as List<int>,
+      );
 
-  factory UsersDeleteAttestationsBulkBodyWithAttestationIds.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersDeleteAttestationsBulkBodyWithAttestationIds(
-    attestationIds: sdkRequired<List<int>>(
-      (json['attestation_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'attestation_ids',
-    ),
-  ), json);
+  factory UsersDeleteAttestationsBulkBodyWithAttestationIds.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersDeleteAttestationsBulkBodyWithAttestationIds(
+            attestationIds: sdkRequired<List<int>>(
+              (json['attestation_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'attestation_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'attestation_ids': attestationIds,
-  };
+        'attestation_ids': attestationIds,
+      };
 }
 
 sealed class UsersDeleteAttestationsBulkBody extends SdkUnion {
@@ -65,13 +85,15 @@ sealed class UsersDeleteAttestationsBulkBody extends SdkUnion {
   factory UsersDeleteAttestationsBulkBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = UsersDeleteAttestationsBulkBodyWithSubjectDigests.fromJson(json);
+        final value =
+            UsersDeleteAttestationsBulkBodyWithSubjectDigests.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return UsersDeleteAttestationsBulkBodyWithSubjectDigestsModel(value);
         }
       } catch (_) {}
       try {
-        final value = UsersDeleteAttestationsBulkBodyWithAttestationIds.fromJson(json);
+        final value =
+            UsersDeleteAttestationsBulkBodyWithAttestationIds.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return UsersDeleteAttestationsBulkBodyWithAttestationIdsModel(value);
         }
@@ -79,26 +101,31 @@ sealed class UsersDeleteAttestationsBulkBody extends SdkUnion {
     }
     try {
       return UsersDeleteAttestationsBulkBodyWithSubjectDigestsModel(
-        UsersDeleteAttestationsBulkBodyWithSubjectDigests.fromJson(json as Map<String, dynamic>)
-      );
+          UsersDeleteAttestationsBulkBodyWithSubjectDigests.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return UsersDeleteAttestationsBulkBodyWithAttestationIdsModel(
-        UsersDeleteAttestationsBulkBodyWithAttestationIds.fromJson(json as Map<String, dynamic>)
-      );
+          UsersDeleteAttestationsBulkBodyWithAttestationIds.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for UsersDeleteAttestationsBulkBody");
+    throw FormatException(
+        "No variant matched for UsersDeleteAttestationsBulkBody");
   }
 }
 
-final class UsersDeleteAttestationsBulkBodyWithSubjectDigestsModel extends UsersDeleteAttestationsBulkBody {
+final class UsersDeleteAttestationsBulkBodyWithSubjectDigestsModel
+    extends UsersDeleteAttestationsBulkBody {
   final UsersDeleteAttestationsBulkBodyWithSubjectDigests value;
   const UsersDeleteAttestationsBulkBodyWithSubjectDigestsModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsersDeleteAttestationsBulkBodyWithAttestationIdsModel extends UsersDeleteAttestationsBulkBody {
+final class UsersDeleteAttestationsBulkBodyWithAttestationIdsModel
+    extends UsersDeleteAttestationsBulkBody {
   final UsersDeleteAttestationsBulkBodyWithAttestationIds value;
   const UsersDeleteAttestationsBulkBodyWithAttestationIdsModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

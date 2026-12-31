@@ -9,58 +9,77 @@ sealed class ActivityListStargazersForRepoResponse extends SdkUnion {
   factory ActivityListStargazersForRepoResponse.fromJson(Object? json) {
     if (json is List) {
       try {
-        return ActivityListStargazersForRepoResponseListSimpleUser(
-          json.map((item) => SimpleUser.fromJson(item as Map<String, dynamic>)).toList()
-        );
+        return ActivityListStargazersForRepoResponseListSimpleUser(json
+            .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+            .toList());
       } catch (_) {}
     }
     if (json is List) {
       try {
-        return ActivityListStargazersForRepoResponseListStargazer(
-          json.map((item) => Stargazer.fromJson(item as Map<String, dynamic>)).toList()
-        );
+        return ActivityListStargazersForRepoResponseListStargazer(json
+            .map((item) => Stargazer.fromJson(item as Map<String, dynamic>))
+            .toList());
       } catch (_) {}
     }
-    throw FormatException("No variant matched for ActivityListStargazersForRepoResponse");
+    throw FormatException(
+        "No variant matched for ActivityListStargazersForRepoResponse");
   }
 }
 
-final class ActivityListStargazersForRepoResponseListSimpleUser extends ActivityListStargazersForRepoResponse {
+final class ActivityListStargazersForRepoResponseListSimpleUser
+    extends ActivityListStargazersForRepoResponse {
   final List<SimpleUser> value;
   const ActivityListStargazersForRepoResponseListSimpleUser(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
-final class ActivityListStargazersForRepoResponseListStargazer extends ActivityListStargazersForRepoResponse {
+final class ActivityListStargazersForRepoResponseListStargazer
+    extends ActivityListStargazersForRepoResponse {
   final List<Stargazer> value;
   const ActivityListStargazersForRepoResponseListStargazer(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 /// Stargazer
 class Stargazer implements SdkJsonModel {
   /// Required `date-time`-formatted value serialized in the `starred_at` wire field.
   final String starredAt;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
 
   const Stargazer({required this.starredAt, required this.user});
 
-  Stargazer Function({String starredAt, NullableSimpleUser? user}) get copyWith => _copyWith;
+  Stargazer Function({String starredAt, NullableSimpleUser? user})
+      get copyWith => _copyWith;
 
-  Stargazer _copyWith({Object? starredAt = sdkOmittedValue, Object? user = sdkOmittedValue}) => Stargazer(
-    starredAt: identical(starredAt, sdkOmittedValue) ? this.starredAt : starredAt as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-  );
+  Stargazer _copyWith(
+          {Object? starredAt = sdkOmittedValue,
+          Object? user = sdkOmittedValue}) =>
+      Stargazer(
+        starredAt: identical(starredAt, sdkOmittedValue)
+            ? this.starredAt
+            : starredAt as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+      );
 
-  factory Stargazer.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Stargazer(
-    starredAt: sdkRequired<String>(json['starred_at'] as String?, 'starred_at'),
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Stargazer.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Stargazer(
+        starredAt:
+            sdkRequired<String>(json['starred_at'] as String?, 'starred_at'),
+        user: json['user'] != null
+            ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'starred_at': starredAt,
-    'user': user?.toJson(),
-  };
+        'starred_at': starredAt,
+        'user': user?.toJson(),
+      };
 }

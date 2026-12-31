@@ -53,9 +53,10 @@ Future<List<PullRequestSimple>> pullsList(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PullRequestSimple>>('GET',
+  return (await sdkRequest<List<PullRequestSimple>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls',
           config: config,
           query: {
             'state': state,
@@ -67,14 +68,17 @@ Future<List<PullRequestSimple>> pullsList(ClientConfig config,
             'page': page
           },
           operationId: 'pullsList',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PullRequestSimple.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  PullRequestSimple.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations, GitHub
 /// Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and GitHub
@@ -135,9 +139,10 @@ Future<PullRequest> pullsCreate(ClientConfig config,
     bool? draft,
     int? issue,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequest>('POST',
+  return (await sdkRequest<PullRequest>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls',
           config: config,
           body: {
             'head': head,
@@ -150,15 +155,17 @@ Future<PullRequest> pullsCreate(ClientConfig config,
             'issue': SdkUtils.optional(issue)
           },
           operationId: 'pullsCreate',
-          fromJsonRaw: (value) => PullRequest.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequest.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
 /// `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment body
@@ -189,23 +196,24 @@ Future<PullRequest> pullsCreate(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<PullRequestReviewComment>>
-    pullsListReviewCommentsForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        PullsListReviewCommentsForRepoSort? sort,
-        PullsListReviewCommentsForRepoDirection? direction,
-        String? since,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<PullRequestReviewComment>> pullsListReviewCommentsForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    PullsListReviewCommentsForRepoSort? sort,
+    PullsListReviewCommentsForRepoDirection? direction,
+    String? since,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   if (since != null) {
     sdkValidateDateTime('since', since);
   }
 
-  return (await sdkRequest<List<PullRequestReviewComment>>('GET',
+  return (await sdkRequest<List<PullRequestReviewComment>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls/comments',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments',
           config: config,
           query: {
             'sort': sort,
@@ -215,13 +223,13 @@ Future<List<PullRequestReviewComment>>
             'page': page
           },
           operationId: 'pullsListReviewCommentsForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PullRequestReviewComment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => PullRequestReviewComment.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Provides details for a specified review comment. This endpoint supports the following custom media types. For more
 /// information, see "[Media
@@ -242,18 +250,21 @@ Future<PullRequestReviewComment> pullsGetReviewComment(ClientConfig config,
     required String repo,
     required int commentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReviewComment>('GET',
+  return (await sdkRequest<PullRequestReviewComment>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           operationId: 'pullsGetReviewComment',
-          fromJsonRaw: (value) => PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Edits the content of a specified review comment. This endpoint supports the following custom media types. For more
 /// information, see "[Media
@@ -276,18 +287,19 @@ Future<PullRequestReviewComment> pullsUpdateReviewComment(ClientConfig config,
     required int commentId,
     required String body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReviewComment>('PATCH',
+  return (await sdkRequest<PullRequestReviewComment>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           body: {'body': body},
           operationId: 'pullsUpdateReviewComment',
-          fromJsonRaw: (value) => PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a review comment from a pull request in a repository. Supply `owner` and `repo` to identify the repository
 /// and `comment_id` to select the comment. A 204 response confirms deletion without returning a response body.
@@ -303,18 +315,20 @@ Future<void> pullsDeleteReviewComment(ClientConfig config,
     required String repo,
     required int commentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'pullsDeleteReviewComment',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations, GitHub
 /// Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and GitHub
@@ -346,24 +360,27 @@ Future<PullRequest> pullsGet(ClientConfig config,
     required String repo,
     required int pullNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequest>('GET',
+  return (await sdkRequest<PullRequest>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}',
           config: config,
           operationId: 'pullsGet',
-          fromJsonRaw: (value) => PullRequest.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequest.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '406': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '406': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations, GitHub
 /// Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and GitHub
@@ -404,10 +421,11 @@ Future<PullRequest> pullsUpdate(ClientConfig config,
     String? base,
     bool? maintainerCanModify,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequest>('PATCH',
+  return (await sdkRequest<PullRequest>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}',
           config: config,
           body: {
             'title': SdkUtils.optional(title),
@@ -417,15 +435,17 @@ Future<PullRequest> pullsUpdate(ClientConfig config,
             'maintainer_can_modify': SdkUtils.optional(maintainerCanModify)
           },
           operationId: 'pullsUpdate',
-          fromJsonRaw: (value) => PullRequest.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequest.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists all review comments for a specified pull request. By default, review comments are in ascending order by ID.
 /// This endpoint supports the following custom media types. For more information, see "[Media
@@ -454,25 +474,26 @@ Future<PullRequest> pullsUpdate(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<PullRequestReviewComment>>
-    pullsListReviewComments(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int pullNumber,
-        AppsListAccountsForPlanSort? sort,
-        PullsListReviewCommentsDirection? direction,
-        String? since,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<PullRequestReviewComment>> pullsListReviewComments(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int pullNumber,
+    AppsListAccountsForPlanSort? sort,
+    PullsListReviewCommentsDirection? direction,
+    String? since,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   if (since != null) {
     sdkValidateDateTime('since', since);
   }
 
-  return (await sdkRequest<List<PullRequestReviewComment>>('GET',
+  return (await sdkRequest<List<PullRequestReviewComment>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments',
           config: config,
           query: {
             'sort': sort,
@@ -482,13 +503,13 @@ Future<List<PullRequestReviewComment>>
             'page': page
           },
           operationId: 'pullsListReviewComments',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PullRequestReviewComment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => PullRequestReviewComment.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates a review comment on the diff of a specified pull request. To add a regular comment to a pull request
 /// timeline, see "[Create an issue comment](https://docs.github.com/rest/issues/comments#create-an-issue-comment)." If
@@ -570,10 +591,11 @@ Future<PullRequestReviewComment> pullsCreateReviewComment(ClientConfig config,
     int? inReplyTo,
     PullsCreateReviewCommentRequestBodySubjectType? subjectType,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReviewComment>('POST',
+  return (await sdkRequest<PullRequestReviewComment>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments',
           config: config,
           body: {
             'body': body,
@@ -588,15 +610,17 @@ Future<PullRequestReviewComment> pullsCreateReviewComment(ClientConfig config,
             'subject_type': SdkUtils.optional(subjectType)
           },
           operationId: 'pullsCreateReviewComment',
-          fromJsonRaw: (value) => PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID of the review comment
 /// you are replying to. This must be the ID of a _top-level review comment_, not a reply to that comment. Replies to
@@ -622,28 +646,31 @@ Future<PullRequestReviewComment> pullsCreateReviewComment(ClientConfig config,
 /// [pullNumber] The number that identifies the pull request.
 /// [commentId] The unique identifier of the comment.
 /// [body] The text of the review comment.
-Future<PullRequestReviewComment>
-    pullsCreateReplyForReviewComment(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int pullNumber,
-        required int commentId,
-        required String body,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReviewComment>('POST',
+Future<PullRequestReviewComment> pullsCreateReplyForReviewComment(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int pullNumber,
+    required int commentId,
+    required String body,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<PullRequestReviewComment>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/replies',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/replies',
           config: config,
           body: {'body': body},
           operationId: 'pullsCreateReplyForReviewComment',
-          fromJsonRaw: (value) => PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
 /// than 250 commits, use the [List commits](https://docs.github.com/rest/commits/commits#list-commits) endpoint. This
@@ -675,18 +702,20 @@ Future<List<Commit>> pullsListCommits(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Commit>>('GET',
+  return (await sdkRequest<List<Commit>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/commits',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/commits',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'pullsListCommits',
-          fromJsonRaw: (value) => (value as List).map((item) => Commit.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Commit.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the files in a specified pull request. &gt; [!NOTE] &gt; Responses include a maximum of 3000 files. The
 /// paginated response returns 30 files per page by default. This endpoint supports the following custom media types.
@@ -718,25 +747,28 @@ Future<List<DiffEntry>> pullsListFiles(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<DiffEntry>>('GET',
+  return (await sdkRequest<List<DiffEntry>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/files',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/files',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'pullsListFiles',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => DiffEntry.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => DiffEntry.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Checks if a pull request has been merged into the base branch. The HTTP status of the response indicates whether or
 /// not the pull request has been merged; the response body is empty.
@@ -750,17 +782,17 @@ Future<void> pullsCheckIfMerged(ClientConfig config,
     required String repo,
     required int pullNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'pullsCheckIfMerged',
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; We recommend using the [asynchronous merge
 /// API](https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously) instead. This endpoint does not
@@ -790,10 +822,11 @@ Future<PullRequestMergeResult> pullsMerge(ClientConfig config,
     String? sha,
     PullsMergeRequestBodyMergeMethod? mergeMethod,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestMergeResult>('PUT',
+  return (await sdkRequest<PullRequestMergeResult>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge',
           config: config,
           body: {
             'commit_title': SdkUtils.optional(commitTitle),
@@ -802,18 +835,23 @@ Future<PullRequestMergeResult> pullsMerge(ClientConfig config,
             'merge_method': SdkUtils.optional(mergeMethod)
           },
           operationId: 'pullsMerge',
-          fromJsonRaw: (value) => PullRequestMergeResult.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestMergeResult.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '405': (value) => PullsMergeStatus405Error.fromJson(value as Map<String, dynamic>),
-            '409': (value) => PullsMergeConflictError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '405': (value) => PullsMergeStatus405Error.fromJson(
+                value as Map<String, dynamic>),
+            '409': (value) =>
+                PullsMergeConflictError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Merges a pull request into the base branch in the background or adds it to a merge queue. Background processing
 /// allows certain types of errors to be retried and reduces the risk of timeouts for complex merges. This is the
@@ -860,10 +898,11 @@ Future<PullRequestMergeAsyncResult> pullsMergeAsync(ClientConfig config,
     PullsMergeAsyncRequestBodyMergeAction? mergeAction,
     bool? bypassRules,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestMergeAsyncResult>('PUT',
+  return (await sdkRequest<PullRequestMergeAsyncResult>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge-async',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge-async',
           config: config,
           body: {
             'commit_title': SdkUtils.optional(commitTitle),
@@ -874,18 +913,23 @@ Future<PullRequestMergeAsyncResult> pullsMergeAsync(ClientConfig config,
             'bypass_rules': SdkUtils.optional(bypassRules)
           },
           operationId: 'pullsMergeAsync',
-          fromJsonRaw: (value) => PullRequestMergeAsyncResult.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PullRequestMergeAsyncResult.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => PullRequestMergeAsyncResult.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => PullRequestMergeAsyncResult.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) => PullRequestMergeAsyncResult.fromJson(
+                value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) => PullRequestMergeAsyncResult.fromJson(
+                value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Fetches the current result of an asynchronous merge request, identified by the UUID that was returned when the merge
 /// was requested. While the request's status is `pending`, the response includes the UUID, merge method, merge action,
@@ -905,29 +949,30 @@ Future<PullRequestMergeAsyncResult> pullsMergeAsync(ClientConfig config,
 /// [pullNumber] The number that identifies the pull request.
 /// [uuid] The UUID of the asynchronous merge request, as returned when the
 ///   merge was requested.
-Future<PullRequestMergeAsyncResult>
-    pullsGetMergeAsyncResult(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int pullNumber,
-        required String uuid,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestMergeAsyncResult>('GET',
+Future<PullRequestMergeAsyncResult> pullsGetMergeAsyncResult(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int pullNumber,
+    required String uuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<PullRequestMergeAsyncResult>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge-async'
-'/${SdkUtils.pathSegment('uuid', uuid)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge-async'
+              '/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'pullsGetMergeAsyncResult',
-          fromJsonRaw: (value) => PullRequestMergeAsyncResult.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PullRequestMergeAsyncResult.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a review,
 /// they are no longer considered a requested reviewer. Their review will instead be returned by the [List reviews for a
@@ -937,24 +982,25 @@ Future<PullRequestMergeAsyncResult>
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 /// [pullNumber] The number that identifies the pull request.
-Future<PullRequestReviewRequest>
-    pullsListRequestedReviewers(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int pullNumber,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReviewRequest>('GET',
+Future<PullRequestReviewRequest> pullsListRequestedReviewers(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int pullNumber,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<PullRequestReviewRequest>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}'
-'/requested_reviewers',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}'
+              '/requested_reviewers',
           config: config,
           operationId: 'pullsListRequestedReviewers',
-          fromJsonRaw: (value) => PullRequestReviewRequest.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReviewRequest.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Requests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
 /// [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
@@ -977,26 +1023,29 @@ Future<PullRequestSimple> pullsRequestReviewers(ClientConfig config,
     List<String>? reviewers,
     List<String>? teamReviewers,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestSimple>('POST',
+  return (await sdkRequest<PullRequestSimple>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}'
-'/requested_reviewers',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}'
+              '/requested_reviewers',
           config: config,
           body: {
             'reviewers': SdkUtils.optional(reviewers),
             'team_reviewers': SdkUtils.optional(teamReviewers)
           },
           operationId: 'pullsRequestReviewers',
-          fromJsonRaw: (value) => PullRequestSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Removes review requests from a pull request for a given set of users and/or teams.
 ///
@@ -1013,23 +1062,27 @@ Future<PullRequestSimple> pullsRemoveRequestedReviewers(ClientConfig config,
     required List<String> reviewers,
     List<String>? teamReviewers,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestSimple>('DELETE',
+  return (await sdkRequest<PullRequestSimple>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}'
-'/requested_reviewers',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}'
+              '/requested_reviewers',
           config: config,
           body: {
             'reviewers': reviewers,
             'team_reviewers': SdkUtils.optional(teamReviewers)
           },
           operationId: 'pullsRemoveRequestedReviewers',
-          fromJsonRaw: (value) => PullRequestSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
 /// [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
@@ -1052,23 +1105,26 @@ Future<PullRequestSimple> pullsRerequestReviewers(ClientConfig config,
     List<String>? reviewers,
     List<String>? teamReviewers,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestSimple>('POST',
+  return (await sdkRequest<PullRequestSimple>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}'
-'/requested_reviewers/rerequest',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}'
+              '/requested_reviewers/rerequest',
           config: config,
           body: {
             'reviewers': SdkUtils.optional(reviewers),
             'team_reviewers': SdkUtils.optional(teamReviewers)
           },
           operationId: 'pullsRerequestReviewers',
-          fromJsonRaw: (value) => PullRequestSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Lists all reviews for a specified pull request. The list of reviews returns in chronological order. This endpoint
 /// supports the following custom media types. For more information, see "[Media
@@ -1099,20 +1155,21 @@ Future<List<PullRequestReview>> pullsListReviews(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PullRequestReview>>('GET',
+  return (await sdkRequest<List<PullRequestReview>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'pullsListReviews',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PullRequestReview.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  PullRequestReview.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates a review on a specified pull request. This endpoint triggers
 /// [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
@@ -1163,10 +1220,11 @@ Future<PullRequestReview> pullsCreateReview(ClientConfig config,
     PullsCreateReviewRequestBodyEvent? event,
     List<PullsCreateReviewRequestBodyCommentsItem>? comments,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReview>('POST',
+  return (await sdkRequest<PullRequestReview>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews',
           config: config,
           body: {
             'commit_id': SdkUtils.optional(commitId),
@@ -1175,15 +1233,17 @@ Future<PullRequestReview> pullsCreateReview(ClientConfig config,
             'comments': SdkUtils.optional(comments)
           },
           operationId: 'pullsCreateReview',
-          fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReview.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a pull request review by its ID. This endpoint supports the following custom media types. For more
 /// information, see "[Media
@@ -1206,19 +1266,22 @@ Future<PullRequestReview> pullsGetReview(ClientConfig config,
     required int pullNumber,
     required int reviewId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReview>('GET',
+  return (await sdkRequest<PullRequestReview>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
-'/${SdkUtils.pathSegment('review_id', reviewId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
+              '/${SdkUtils.pathSegment('review_id', reviewId)}',
           config: config,
           operationId: 'pullsGetReview',
-          fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReview.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Updates the contents of a specified review summary comment. This endpoint supports the following custom media types.
 /// For more information, see "[Media
@@ -1243,20 +1306,24 @@ Future<PullRequestReview> pullsUpdateReview(ClientConfig config,
     required int reviewId,
     required String body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReview>('PUT',
+  return (await sdkRequest<PullRequestReview>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
-'/${SdkUtils.pathSegment('review_id', reviewId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
+              '/${SdkUtils.pathSegment('review_id', reviewId)}',
           config: config,
           body: {'body': body},
           operationId: 'pullsUpdateReview',
-          fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReview.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Deletes a pull request review that has not been submitted. Submitted reviews cannot be deleted. This endpoint
 /// supports the following custom media types. For more information, see "[Media
@@ -1279,22 +1346,24 @@ Future<PullRequestReview> pullsDeletePendingReview(ClientConfig config,
     required int pullNumber,
     required int reviewId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReview>('DELETE',
+  return (await sdkRequest<PullRequestReview>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
-'/${SdkUtils.pathSegment('review_id', reviewId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
+              '/${SdkUtils.pathSegment('review_id', reviewId)}',
           config: config,
           operationId: 'pullsDeletePendingReview',
-          fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReview.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists comments for a specific pull request review. This endpoint supports the following custom media types. For more
 /// information, see "[Media
@@ -1327,22 +1396,25 @@ Future<List<ReviewComment>> pullsListCommentsForReview(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ReviewComment>>('GET',
+  return (await sdkRequest<List<ReviewComment>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
-'/${SdkUtils.pathSegment('review_id', reviewId)}/comments',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
+              '/${SdkUtils.pathSegment('review_id', reviewId)}/comments',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'pullsListCommentsForReview',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ReviewComment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  ReviewComment.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Submits a dismissal for a specified review on a pull request in a repository. Provide the required `message`;
 /// `event` can only be `DISMISS` and is optional. For protected branches, you must be a repository administrator or be
@@ -1374,23 +1446,26 @@ Future<PullRequestReview> pullsDismissReview(ClientConfig config,
     required String message,
     PullsDismissReviewRequestBodyEvent? event,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReview>('PUT',
+  return (await sdkRequest<PullRequestReview>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
-'/${SdkUtils.pathSegment('review_id', reviewId)}/dismissals',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
+              '/${SdkUtils.pathSegment('review_id', reviewId)}/dismissals',
           config: config,
           body: {'message': message, 'event': SdkUtils.optional(event)},
           operationId: 'pullsDismissReview',
-          fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReview.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Submits a pending review for a pull request. For more information about creating a pending review for a pull
 /// request, see "[Create a review for a pull
@@ -1423,24 +1498,28 @@ Future<PullRequestReview> pullsSubmitReview(ClientConfig config,
     required PullsSubmitReviewRequestBodyEvent event,
     String? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReview>('POST',
+  return (await sdkRequest<PullRequestReview>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
-'/${SdkUtils.pathSegment('review_id', reviewId)}/events',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
+              '/${SdkUtils.pathSegment('review_id', reviewId)}/events',
           config: config,
           body: {'event': event, 'body': SdkUtils.optional(body)},
           operationId: 'pullsSubmitReview',
-          fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReview.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Updates the pull request branch with the latest upstream changes by merging HEAD from the base branch into the pull
 /// request branch. Note: If making a request on behalf of a GitHub App you must also have permissions to write the
@@ -1463,22 +1542,25 @@ Future<PullsUpdateBranchResponse> pullsUpdateBranch(ClientConfig config,
     required int pullNumber,
     String? expectedHeadSha,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullsUpdateBranchResponse>('PUT',
+  return (await sdkRequest<PullsUpdateBranchResponse>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/update-branch',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/update-branch',
           config: config,
           body: {'expected_head_sha': SdkUtils.optional(expectedHeadSha)},
           operationId: 'pullsUpdateBranch',
-          fromJsonRaw: (value) => PullsUpdateBranchResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullsUpdateBranchResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
 /// request, and use `page` and `per_page` to paginate the results.
@@ -1505,9 +1587,10 @@ Future<List<PullRequestStackMinimal>> pullRequestStacksList(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PullRequestStackMinimal>>('GET',
+  return (await sdkRequest<List<PullRequestStackMinimal>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stacks',
+              '/${SdkUtils.pathSegment('repo', repo)}/stacks',
           config: config,
           query: {
             'pull_request': pullRequest,
@@ -1515,17 +1598,19 @@ Future<List<PullRequestStackMinimal>> pullRequestStacksList(ClientConfig config,
             'page': page
           },
           operationId: 'pullRequestStacksList',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PullRequestStackMinimal.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => PullRequestStackMinimal.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a stack from an ordered list of pull request numbers. Provide the pull request numbers from the bottom of
 /// the stack to the top. Each pull request's base ref must match the previous pull request's head ref.
@@ -1535,29 +1620,33 @@ Future<List<PullRequestStackMinimal>> pullRequestStacksList(ClientConfig config,
 ///   not case sensitive.
 /// [pullRequests] An ordered list of pull request numbers forming the stack
 ///   from bottom to top.
-Future<PullRequestStacksCreateResponse>
-    pullRequestStacksCreate(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required List<int> pullRequests,
-        RequestOptions? requestOptions}) async {
+Future<PullRequestStacksCreateResponse> pullRequestStacksCreate(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required List<int> pullRequests,
+    RequestOptions? requestOptions}) async {
   validateItems('pull_requests', pullRequests, min: 2, max: 100);
 
-  return (await sdkRequest<PullRequestStacksCreateResponse>('POST',
+  return (await sdkRequest<PullRequestStacksCreateResponse>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stacks',
+              '/${SdkUtils.pathSegment('repo', repo)}/stacks',
           config: config,
           body: {'pull_requests': pullRequests},
           operationId: 'pullRequestStacksCreate',
-          fromJsonRaw: (value) => PullRequestStacksCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PullRequestStacksCreateResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => PullRequestStacksCreateUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                PullRequestStacksCreateUnprocessableEntityError.fromJson(
+                    value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets a pull request stack by providing its stack number.
 ///
@@ -1570,18 +1659,21 @@ Future<PullRequestStacksGetResponse> pullRequestStacksGet(ClientConfig config,
     required String repo,
     required int stackNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestStacksGetResponse>('GET',
+  return (await sdkRequest<PullRequestStacksGetResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stacks'
-'/${SdkUtils.pathSegment('stack_number', stackNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/stacks'
+              '/${SdkUtils.pathSegment('stack_number', stackNumber)}',
           config: config,
           operationId: 'pullRequestStacksGet',
-          fromJsonRaw: (value) => PullRequestStacksGetResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PullRequestStacksGetResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Appends an ordered list of pull request numbers onto the top of an existing stack. Provide only the pull requests
 /// you want to add, from the current top of the stack upward. The first new pull request's base ref must match the
@@ -1601,23 +1693,28 @@ Future<PullRequestStacksAddResponse> pullRequestStacksAdd(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateItems('pull_requests', pullRequests, min: 1, max: 100);
 
-  return (await sdkRequest<PullRequestStacksAddResponse>('POST',
+  return (await sdkRequest<PullRequestStacksAddResponse>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stacks'
-'/${SdkUtils.pathSegment('stack_number', stackNumber)}/add',
+              '/${SdkUtils.pathSegment('repo', repo)}/stacks'
+              '/${SdkUtils.pathSegment('stack_number', stackNumber)}/add',
           config: config,
           body: {'pull_requests': pullRequests},
           operationId: 'pullRequestStacksAdd',
-          fromJsonRaw: (value) => PullRequestStacksAddResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PullRequestStacksAddResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => PullRequestStacksAddUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                PullRequestStacksAddUnprocessableEntityError.fromJson(
+                    value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for example, those that are
 /// queued for merge) are left in place. When pull requests remain in the stack, the updated stack is returned with a
@@ -1627,24 +1724,27 @@ Future<PullRequestStacksAddResponse> pullRequestStacksAdd(ClientConfig config,
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 /// [stackNumber] The number that identifies the pull request stack.
-Future<PullRequestStacksUnstackResponse>
-    pullRequestStacksUnstack(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int stackNumber,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestStacksUnstackResponse>('POST',
+Future<PullRequestStacksUnstackResponse> pullRequestStacksUnstack(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int stackNumber,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<PullRequestStacksUnstackResponse>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stacks'
-'/${SdkUtils.pathSegment('stack_number', stackNumber)}/unstack',
+              '/${SdkUtils.pathSegment('repo', repo)}/stacks'
+              '/${SdkUtils.pathSegment('stack_number', stackNumber)}/unstack',
           config: config,
           operationId: 'pullRequestStacksUnstack',
-          fromJsonRaw: (value) => PullRequestStacksUnstackResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PullRequestStacksUnstackResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

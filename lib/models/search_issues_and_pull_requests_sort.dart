@@ -5,31 +5,40 @@ part of 'search.dart';
 
 // search domain models
 final class SearchIssuesAndPullRequestsSort {
-
   final String value;
 
   const SearchIssuesAndPullRequestsSort._(this.value);
 
-  factory SearchIssuesAndPullRequestsSort.fromJson(String value) => SearchIssuesAndPullRequestsSort._(value);
+  factory SearchIssuesAndPullRequestsSort.fromJson(String value) =>
+      SearchIssuesAndPullRequestsSort._(value);
 
   static const comments = SearchIssuesAndPullRequestsSort._('comments');
   static const reactions = SearchIssuesAndPullRequestsSort._('reactions');
-  static const reactionsPlus1 = SearchIssuesAndPullRequestsSort._('reactions-+1');
-  static const reactionsMinus1 = SearchIssuesAndPullRequestsSort._('reactions--1');
-  static const reactionsSmile = SearchIssuesAndPullRequestsSort._('reactions-smile');
-  static const reactionsThinkingFace = SearchIssuesAndPullRequestsSort._('reactions-thinking_face');
-  static const reactionsHeart = SearchIssuesAndPullRequestsSort._('reactions-heart');
-  static const reactionsTada = SearchIssuesAndPullRequestsSort._('reactions-tada');
+  static const reactionsPlus1 =
+      SearchIssuesAndPullRequestsSort._('reactions-+1');
+  static const reactionsMinus1 =
+      SearchIssuesAndPullRequestsSort._('reactions--1');
+  static const reactionsSmile =
+      SearchIssuesAndPullRequestsSort._('reactions-smile');
+  static const reactionsThinkingFace =
+      SearchIssuesAndPullRequestsSort._('reactions-thinking_face');
+  static const reactionsHeart =
+      SearchIssuesAndPullRequestsSort._('reactions-heart');
+  static const reactionsTada =
+      SearchIssuesAndPullRequestsSort._('reactions-tada');
   static const interactions = SearchIssuesAndPullRequestsSort._('interactions');
   static const created = SearchIssuesAndPullRequestsSort._('created');
   static const updated = SearchIssuesAndPullRequestsSort._('updated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SearchIssuesAndPullRequestsSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SearchIssuesAndPullRequestsSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

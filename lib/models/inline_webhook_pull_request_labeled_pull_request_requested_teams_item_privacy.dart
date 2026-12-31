@@ -6,312 +6,395 @@ part of 'inline.dart';
 // Inline operation models
 /// Optional enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy {
-
   final String value;
 
-  const WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy._(this.value);
+  const WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy._(
+      this.value);
 
-  factory WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy.fromJson(String value) =>
-    WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy._(value);
+  factory WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy.fromJson(
+          String value) =>
+      WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy._(value);
 
-  static const open = WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy._('open');
-  static const closed = WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy._('closed');
-  static const secret = WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy._('secret');
+  static const open =
+      WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy._('open');
+  static const closed =
+      WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy._('closed');
+  static const secret =
+      WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy._('secret');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy && other.value == value;
+      other is WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// State of this Pull Request. Either `open` or `closed`.
 final class WebhookPullRequestLabeledPullRequestState {
-
   final String value;
 
   const WebhookPullRequestLabeledPullRequestState._(this.value);
 
   factory WebhookPullRequestLabeledPullRequestState.fromJson(String value) =>
-    WebhookPullRequestLabeledPullRequestState._(value);
+      WebhookPullRequestLabeledPullRequestState._(value);
 
   static const open = WebhookPullRequestLabeledPullRequestState._('open');
   static const closed = WebhookPullRequestLabeledPullRequestState._('closed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookPullRequestLabeledPullRequestState && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookPullRequestLabeledPullRequestState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestLabeledPullRequestUserType {
-
   final String value;
 
   const WebhookPullRequestLabeledPullRequestUserType._(this.value);
 
   factory WebhookPullRequestLabeledPullRequestUserType.fromJson(String value) =>
-    WebhookPullRequestLabeledPullRequestUserType._(value);
+      WebhookPullRequestLabeledPullRequestUserType._(value);
 
   static const bot = WebhookPullRequestLabeledPullRequestUserType._('Bot');
   static const user = WebhookPullRequestLabeledPullRequestUserType._('User');
-  static const organization = WebhookPullRequestLabeledPullRequestUserType._('Organization');
-  static const mannequin = WebhookPullRequestLabeledPullRequestUserType._('Mannequin');
+  static const organization =
+      WebhookPullRequestLabeledPullRequestUserType._('Organization');
+  static const mannequin =
+      WebhookPullRequestLabeledPullRequestUserType._('Mannequin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookPullRequestLabeledPullRequestUserType && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookPullRequestLabeledPullRequestUserType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType {
-
   final String value;
 
-  const WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType._(this.value);
+  const WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType._(
+      this.value);
 
-  factory WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType.fromJson(String value) =>
-    WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType._(value);
+  factory WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType.fromJson(
+          String value) =>
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType._(
+          value);
 
-  static const bot = WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType._('Bot');
-  static const user = WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType._('User');
-  static const organization = WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType._('Organization');
-  static const mannequin = WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType._('Mannequin');
+  static const bot =
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType._(
+          'Bot');
+  static const user =
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType._(
+          'User');
+  static const organization =
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType._(
+          'Organization');
+  static const mannequin =
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType._(
+          'Mannequin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType && other.value == value;
+      other
+          is WebhookPullRequestLabeledPullRequestRequestedReviewersItemUserType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy {
-
   final String value;
 
-  const WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy._(this.value);
+  const WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy._(
+      this.value);
 
-  factory WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy.fromJson(String value) =>
-    WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy._(value);
+  factory WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy.fromJson(
+          String value) =>
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy
+          ._(value);
 
-  static const open = WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy._('open');
-  static const closed = WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy._('closed');
-  static const secret = WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy._('secret');
+  static const open =
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy
+          ._('open');
+  static const closed =
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy
+          ._('closed');
+  static const secret =
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy
+          ._('secret');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy && other.value == value;
+      other
+          is WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamParentPrivacy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy {
-
   final String value;
 
-  const WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy._(this.value);
+  const WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy._(
+      this.value);
 
-  factory WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy.fromJson(String value) =>
-    WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy._(value);
+  factory WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy.fromJson(
+          String value) =>
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy._(
+          value);
 
-  static const open = WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy._('open');
-  static const closed = WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy._('closed');
-  static const secret = WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy._('secret');
+  static const open =
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy._(
+          'open');
+  static const closed =
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy._(
+          'closed');
+  static const secret =
+      WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy._(
+          'secret');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy && other.value == value;
+      other
+          is WebhookPullRequestLabeledPullRequestRequestedReviewersItemTeamPrivacy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookPullRequestLockedAction {
-
   final String value;
 
   const WebhookPullRequestLockedAction._(this.value);
 
-  factory WebhookPullRequestLockedAction.fromJson(String value) => WebhookPullRequestLockedAction._(value);
+  factory WebhookPullRequestLockedAction.fromJson(String value) =>
+      WebhookPullRequestLockedAction._(value);
 
   static const locked = WebhookPullRequestLockedAction._('locked');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookPullRequestLockedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookPullRequestLockedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `active_lock_reason` wire field.
 final class WebhookPullRequestLockedPullRequestActiveLockReason {
-
   final String value;
 
   const WebhookPullRequestLockedPullRequestActiveLockReason._(this.value);
 
-  factory WebhookPullRequestLockedPullRequestActiveLockReason.fromJson(String value) =>
-    WebhookPullRequestLockedPullRequestActiveLockReason._(value);
+  factory WebhookPullRequestLockedPullRequestActiveLockReason.fromJson(
+          String value) =>
+      WebhookPullRequestLockedPullRequestActiveLockReason._(value);
 
-  static const resolved = WebhookPullRequestLockedPullRequestActiveLockReason._('resolved');
-  static const offTopic = WebhookPullRequestLockedPullRequestActiveLockReason._('off-topic');
-  static const tooHeated = WebhookPullRequestLockedPullRequestActiveLockReason._('too heated');
-  static const spam = WebhookPullRequestLockedPullRequestActiveLockReason._('spam');
+  static const resolved =
+      WebhookPullRequestLockedPullRequestActiveLockReason._('resolved');
+  static const offTopic =
+      WebhookPullRequestLockedPullRequestActiveLockReason._('off-topic');
+  static const tooHeated =
+      WebhookPullRequestLockedPullRequestActiveLockReason._('too heated');
+  static const spam =
+      WebhookPullRequestLockedPullRequestActiveLockReason._('spam');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestLockedPullRequestActiveLockReason && other.value == value;
+      other is WebhookPullRequestLockedPullRequestActiveLockReason &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestLockedPullRequestAssigneeType {
-
   final String value;
 
   const WebhookPullRequestLockedPullRequestAssigneeType._(this.value);
 
-  factory WebhookPullRequestLockedPullRequestAssigneeType.fromJson(String value) =>
-    WebhookPullRequestLockedPullRequestAssigneeType._(value);
+  factory WebhookPullRequestLockedPullRequestAssigneeType.fromJson(
+          String value) =>
+      WebhookPullRequestLockedPullRequestAssigneeType._(value);
 
   static const bot = WebhookPullRequestLockedPullRequestAssigneeType._('Bot');
   static const user = WebhookPullRequestLockedPullRequestAssigneeType._('User');
-  static const organization = WebhookPullRequestLockedPullRequestAssigneeType._('Organization');
+  static const organization =
+      WebhookPullRequestLockedPullRequestAssigneeType._('Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookPullRequestLockedPullRequestAssigneeType && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookPullRequestLockedPullRequestAssigneeType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestLockedPullRequestAssigneesItemType {
-
   final String value;
 
   const WebhookPullRequestLockedPullRequestAssigneesItemType._(this.value);
 
-  factory WebhookPullRequestLockedPullRequestAssigneesItemType.fromJson(String value) =>
-    WebhookPullRequestLockedPullRequestAssigneesItemType._(value);
+  factory WebhookPullRequestLockedPullRequestAssigneesItemType.fromJson(
+          String value) =>
+      WebhookPullRequestLockedPullRequestAssigneesItemType._(value);
 
-  static const bot = WebhookPullRequestLockedPullRequestAssigneesItemType._('Bot');
-  static const user = WebhookPullRequestLockedPullRequestAssigneesItemType._('User');
-  static const organization = WebhookPullRequestLockedPullRequestAssigneesItemType._('Organization');
-  static const mannequin = WebhookPullRequestLockedPullRequestAssigneesItemType._('Mannequin');
+  static const bot =
+      WebhookPullRequestLockedPullRequestAssigneesItemType._('Bot');
+  static const user =
+      WebhookPullRequestLockedPullRequestAssigneesItemType._('User');
+  static const organization =
+      WebhookPullRequestLockedPullRequestAssigneesItemType._('Organization');
+  static const mannequin =
+      WebhookPullRequestLockedPullRequestAssigneesItemType._('Mannequin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestLockedPullRequestAssigneesItemType && other.value == value;
+      other is WebhookPullRequestLockedPullRequestAssigneesItemType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// How the author is associated with the repository.
 final class WebhookPullRequestLockedPullRequestAuthorAssociation {
-
   final String value;
 
   const WebhookPullRequestLockedPullRequestAuthorAssociation._(this.value);
 
-  factory WebhookPullRequestLockedPullRequestAuthorAssociation.fromJson(String value) =>
-    WebhookPullRequestLockedPullRequestAuthorAssociation._(value);
+  factory WebhookPullRequestLockedPullRequestAuthorAssociation.fromJson(
+          String value) =>
+      WebhookPullRequestLockedPullRequestAuthorAssociation._(value);
 
-  static const collaborator = WebhookPullRequestLockedPullRequestAuthorAssociation._('COLLABORATOR');
-  static const contributor = WebhookPullRequestLockedPullRequestAuthorAssociation._('CONTRIBUTOR');
-  static const firstTimer = WebhookPullRequestLockedPullRequestAuthorAssociation._('FIRST_TIMER');
-  static const firstTimeContributor = WebhookPullRequestLockedPullRequestAuthorAssociation._('FIRST_TIME_CONTRIBUTOR');
-  static const mannequin = WebhookPullRequestLockedPullRequestAuthorAssociation._('MANNEQUIN');
-  static const member = WebhookPullRequestLockedPullRequestAuthorAssociation._('MEMBER');
-  static const none = WebhookPullRequestLockedPullRequestAuthorAssociation._('NONE');
-  static const owner = WebhookPullRequestLockedPullRequestAuthorAssociation._('OWNER');
+  static const collaborator =
+      WebhookPullRequestLockedPullRequestAuthorAssociation._('COLLABORATOR');
+  static const contributor =
+      WebhookPullRequestLockedPullRequestAuthorAssociation._('CONTRIBUTOR');
+  static const firstTimer =
+      WebhookPullRequestLockedPullRequestAuthorAssociation._('FIRST_TIMER');
+  static const firstTimeContributor =
+      WebhookPullRequestLockedPullRequestAuthorAssociation._(
+          'FIRST_TIME_CONTRIBUTOR');
+  static const mannequin =
+      WebhookPullRequestLockedPullRequestAuthorAssociation._('MANNEQUIN');
+  static const member =
+      WebhookPullRequestLockedPullRequestAuthorAssociation._('MEMBER');
+  static const none =
+      WebhookPullRequestLockedPullRequestAuthorAssociation._('NONE');
+  static const owner =
+      WebhookPullRequestLockedPullRequestAuthorAssociation._('OWNER');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestLockedPullRequestAuthorAssociation && other.value == value;
+      other is WebhookPullRequestLockedPullRequestAuthorAssociation &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestLockedPullRequestAutoMergeEnabledByType {
-
   final String value;
 
   const WebhookPullRequestLockedPullRequestAutoMergeEnabledByType._(this.value);
 
-  factory WebhookPullRequestLockedPullRequestAutoMergeEnabledByType.fromJson(String value) =>
-    WebhookPullRequestLockedPullRequestAutoMergeEnabledByType._(value);
+  factory WebhookPullRequestLockedPullRequestAutoMergeEnabledByType.fromJson(
+          String value) =>
+      WebhookPullRequestLockedPullRequestAutoMergeEnabledByType._(value);
 
-  static const bot = WebhookPullRequestLockedPullRequestAutoMergeEnabledByType._('Bot');
-  static const user = WebhookPullRequestLockedPullRequestAutoMergeEnabledByType._('User');
-  static const organization = WebhookPullRequestLockedPullRequestAutoMergeEnabledByType._('Organization');
+  static const bot =
+      WebhookPullRequestLockedPullRequestAutoMergeEnabledByType._('Bot');
+  static const user =
+      WebhookPullRequestLockedPullRequestAutoMergeEnabledByType._('User');
+  static const organization =
+      WebhookPullRequestLockedPullRequestAutoMergeEnabledByType._(
+          'Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestLockedPullRequestAutoMergeEnabledByType && other.value == value;
+      other is WebhookPullRequestLockedPullRequestAutoMergeEnabledByType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

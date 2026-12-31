@@ -7,23 +7,28 @@ part of 'issues_timeline.dart';
 final class TimelineIssueEventsBlockingAddedEvent extends TimelineIssueEvents {
   final BlockingAddedIssueEvent value;
   const TimelineIssueEventsBlockingAddedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class TimelineIssueEventsBlockingRemovedEvent extends TimelineIssueEvents {
+final class TimelineIssueEventsBlockingRemovedEvent
+    extends TimelineIssueEvents {
   final BlockingRemovedIssueEvent value;
   const TimelineIssueEventsBlockingRemovedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsConnectedEvent extends TimelineIssueEvents {
   final TimelineConnectedEvent value;
   const TimelineIssueEventsConnectedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsDisconnectedEvent extends TimelineIssueEvents {
   final TimelineDisconnectedEvent value;
   const TimelineIssueEventsDisconnectedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

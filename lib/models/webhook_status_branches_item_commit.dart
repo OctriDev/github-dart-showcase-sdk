@@ -8,44 +8,52 @@ part of 'webhook_status.dart';
 class WebhookStatusBranchesItemCommit implements SdkJsonModel {
   /// Required `string` value serialized in the `sha` wire field.
   final String? sha;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
   const WebhookStatusBranchesItemCommit({required this.sha, required this.url});
 
-  WebhookStatusBranchesItemCommit Function({String? sha, String? url}) get copyWith => _copyWith;
+  WebhookStatusBranchesItemCommit Function({String? sha, String? url})
+      get copyWith => _copyWith;
 
   WebhookStatusBranchesItemCommit _copyWith({
     Object? sha = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookStatusBranchesItemCommit(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      WebhookStatusBranchesItemCommit(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
   factory WebhookStatusBranchesItemCommit.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookStatusBranchesItemCommit(
-    sha: json['sha'] as String?,
-    url: json['url'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          WebhookStatusBranchesItemCommit(
+            sha: json['sha'] as String?,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'url': url,
-  };
+        'sha': sha,
+        'url': url,
+      };
 }
 
 /// Required object value serialized in the `branches[]` wire field.
 class WebhookStatusBranchesItem implements SdkJsonModel {
   /// Required object value serialized in the `commit` wire field.
   final WebhookStatusBranchesItemCommit commit;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `boolean` value serialized in the `protected` wire field.
   final bool protected;
 
-  const WebhookStatusBranchesItem({required this.commit, required this.name, required this.protected});
+  const WebhookStatusBranchesItem(
+      {required this.commit, required this.name, required this.protected});
 
   WebhookStatusBranchesItem Function({
     WebhookStatusBranchesItemCommit commit,
@@ -57,71 +65,99 @@ class WebhookStatusBranchesItem implements SdkJsonModel {
     Object? commit = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? protected = sdkOmittedValue,
-  }) => WebhookStatusBranchesItem(
-    commit: identical(commit, sdkOmittedValue) ? this.commit : commit as WebhookStatusBranchesItemCommit,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    protected: identical(protected, sdkOmittedValue) ? this.protected : protected as bool,
-  );
+  }) =>
+      WebhookStatusBranchesItem(
+        commit: identical(commit, sdkOmittedValue)
+            ? this.commit
+            : commit as WebhookStatusBranchesItemCommit,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        protected: identical(protected, sdkOmittedValue)
+            ? this.protected
+            : protected as bool,
+      );
 
-  factory WebhookStatusBranchesItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookStatusBranchesItem(
-    commit: sdkRequired<WebhookStatusBranchesItemCommit>(
-      json['commit'] != null ? WebhookStatusBranchesItemCommit.fromJson(json['commit'] as Map<String, dynamic>) : null,
-      'commit',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    protected: sdkRequired<bool>(json['protected'] as bool?, 'protected'),
-  ), json);
+  factory WebhookStatusBranchesItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookStatusBranchesItem(
+            commit: sdkRequired<WebhookStatusBranchesItemCommit>(
+              json['commit'] != null
+                  ? WebhookStatusBranchesItemCommit.fromJson(
+                      json['commit'] as Map<String, dynamic>)
+                  : null,
+              'commit',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            protected:
+                sdkRequired<bool>(json['protected'] as bool?, 'protected'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'commit': commit.toJson(),
-    'name': name,
-    'protected': protected,
-  };
+        'commit': commit.toJson(),
+        'name': name,
+        'protected': protected,
+      };
 }
 
 /// Typed representation of the `WebhookStatus` API schema.
 class WebhookStatus implements SdkJsonModel {
   /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
+
   /// An array of branch objects containing the status' SHA. Each branch contains the given SHA, but the SHA may or may
   /// not be the head of the branch. The array includes a maximum of 10 branches.
   final List<WebhookStatusBranchesItem> branches;
+
   /// Required object value serialized in the `commit` wire field.
   final WebhookStatusCommit commit;
+
   /// Required `string` value serialized in the `context` wire field.
   final String context;
+
   /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// The optional human-readable description added to the status.
   final String? description;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The unique identifier of the status.
   final int id;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
+
   /// The Commit SHA.
   final String sha;
+
   /// The new state. Can be `pending`, `success`, `failure`, or `error`.
   final WebhookStatusState state;
+
   /// The optional link added to the status.
   final String? targetUrl;
+
   /// Required `string` value serialized in the `updated_at` wire field.
   final String updatedAt;
 
@@ -183,88 +219,137 @@ class WebhookStatus implements SdkJsonModel {
     Object? state = sdkOmittedValue,
     Object? targetUrl = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhookStatus(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    branches: identical(branches, sdkOmittedValue) ? this.branches : branches as List<WebhookStatusBranchesItem>,
-    commit: identical(commit, sdkOmittedValue) ? this.commit : commit as WebhookStatusCommit,
-    context: identical(context, sdkOmittedValue) ? this.context : context as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as WebhookStatusState,
-    targetUrl: identical(targetUrl, sdkOmittedValue) ? this.targetUrl : targetUrl as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      WebhookStatus(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        branches: identical(branches, sdkOmittedValue)
+            ? this.branches
+            : branches as List<WebhookStatusBranchesItem>,
+        commit: identical(commit, sdkOmittedValue)
+            ? this.commit
+            : commit as WebhookStatusCommit,
+        context: identical(context, sdkOmittedValue)
+            ? this.context
+            : context as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as WebhookStatusState,
+        targetUrl: identical(targetUrl, sdkOmittedValue)
+            ? this.targetUrl
+            : targetUrl as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory WebhookStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookStatus(
-    avatarUrl: json['avatar_url'] as String?,
-    branches: sdkRequired<List<WebhookStatusBranchesItem>>(
-      (json['branches'] as List?)?.map((e) => WebhookStatusBranchesItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'branches',
-    ),
-    commit: sdkRequired<WebhookStatusCommit>(
-      json['commit'] != null ? WebhookStatusCommit.fromJson(json['commit'] as Map<String, dynamic>) : null,
-      'commit',
-    ),
-    context: sdkRequired<String>(json['context'] as String?, 'context'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    description: json['description'] as String?,
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    state: sdkRequired<WebhookStatusState>(
-      json['state'] != null ? WebhookStatusState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    targetUrl: json['target_url'] as String?,
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory WebhookStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebhookStatus(
+        avatarUrl: json['avatar_url'] as String?,
+        branches: sdkRequired<List<WebhookStatusBranchesItem>>(
+          (json['branches'] as List?)
+              ?.map((e) =>
+                  WebhookStatusBranchesItem.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'branches',
+        ),
+        commit: sdkRequired<WebhookStatusCommit>(
+          json['commit'] != null
+              ? WebhookStatusCommit.fromJson(
+                  json['commit'] as Map<String, dynamic>)
+              : null,
+          'commit',
+        ),
+        context: sdkRequired<String>(json['context'] as String?, 'context'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        description: json['description'] as String?,
+        enterprise: json['enterprise'] != null
+            ? EnterpriseWebhooks.fromJson(
+                json['enterprise'] as Map<String, dynamic>)
+            : null,
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        installation: json['installation'] != null
+            ? SimpleInstallation.fromJson(
+                json['installation'] as Map<String, dynamic>)
+            : null,
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        organization: json['organization'] != null
+            ? OrganizationSimpleWebhooks.fromJson(
+                json['organization'] as Map<String, dynamic>)
+            : null,
+        repository: sdkRequired<RepositoryWebhooks>(
+          json['repository'] != null
+              ? RepositoryWebhooks.fromJson(
+                  json['repository'] as Map<String, dynamic>)
+              : null,
+          'repository',
+        ),
+        sender: sdkRequired<SimpleUser>(
+          json['sender'] != null
+              ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+              : null,
+          'sender',
+        ),
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        state: sdkRequired<WebhookStatusState>(
+          json['state'] != null
+              ? WebhookStatusState.fromJson(json['state'] as String)
+              : null,
+          'state',
+        ),
+        targetUrl: json['target_url'] as String?,
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    'branches': branches.map((item) => item.toJson()).toList(),
-    'commit': commit.toJson(),
-    'context': context,
-    'created_at': createdAt,
-    'description': description,
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    'id': id,
-    if (installation case final value?) 'installation': value.toJson(),
-    'name': name,
-    if (organization case final value?) 'organization': value.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-    'sha': sha,
-    'state': state.toJson(),
-    'target_url': targetUrl,
-    'updated_at': updatedAt,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        'branches': branches.map((item) => item.toJson()).toList(),
+        'commit': commit.toJson(),
+        'context': context,
+        'created_at': createdAt,
+        'description': description,
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        'id': id,
+        if (installation case final value?) 'installation': value.toJson(),
+        'name': name,
+        if (organization case final value?) 'organization': value.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+        'sha': sha,
+        'state': state.toJson(),
+        'target_url': targetUrl,
+        'updated_at': updatedAt,
+      };
 }

@@ -6,228 +6,278 @@ part of 'inline.dart';
 // Inline operation models
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookMarketplacePurchaseCancelledAction {
-
   final String value;
 
   const WebhookMarketplacePurchaseCancelledAction._(this.value);
 
   factory WebhookMarketplacePurchaseCancelledAction.fromJson(String value) =>
-    WebhookMarketplacePurchaseCancelledAction._(value);
+      WebhookMarketplacePurchaseCancelledAction._(value);
 
-  static const cancelled = WebhookMarketplacePurchaseCancelledAction._('cancelled');
+  static const cancelled =
+      WebhookMarketplacePurchaseCancelledAction._('cancelled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookMarketplacePurchaseCancelledAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookMarketplacePurchaseCancelledAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookMarketplacePurchaseChangedAction {
-
   final String value;
 
   const WebhookMarketplacePurchaseChangedAction._(this.value);
 
   factory WebhookMarketplacePurchaseChangedAction.fromJson(String value) =>
-    WebhookMarketplacePurchaseChangedAction._(value);
+      WebhookMarketplacePurchaseChangedAction._(value);
 
   static const changed = WebhookMarketplacePurchaseChangedAction._('changed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookMarketplacePurchaseChangedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookMarketplacePurchaseChangedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `price_model` wire field.
 final class WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel {
-
   final String value;
 
-  const WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel._(this.value);
+  const WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel._(
+      this.value);
 
-  factory WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel.fromJson(String value) =>
-    WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel._(value);
+  factory WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel.fromJson(
+          String value) =>
+      WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel
+          ._(value);
 
-  static const free = WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel._('FREE');
-  static const flatRate = WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel._('FLAT_RATE');
-  static const perUnit = WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel._('PER_UNIT');
+  static const free =
+      WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel
+          ._('FREE');
+  static const flatRate =
+      WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel
+          ._('FLAT_RATE');
+  static const perUnit =
+      WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel
+          ._('PER_UNIT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel && other.value == value;
+      other
+          is WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookMarketplacePurchasePendingChangeAction {
-
   final String value;
 
   const WebhookMarketplacePurchasePendingChangeAction._(this.value);
 
-  factory WebhookMarketplacePurchasePendingChangeAction.fromJson(String value) =>
-    WebhookMarketplacePurchasePendingChangeAction._(value);
+  factory WebhookMarketplacePurchasePendingChangeAction.fromJson(
+          String value) =>
+      WebhookMarketplacePurchasePendingChangeAction._(value);
 
-  static const pendingChange = WebhookMarketplacePurchasePendingChangeAction._('pending_change');
+  static const pendingChange =
+      WebhookMarketplacePurchasePendingChangeAction._('pending_change');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookMarketplacePurchasePendingChangeAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookMarketplacePurchasePendingChangeAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `price_model` wire field.
 final class WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel {
-
   final String value;
 
-  const WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel._(this.value);
+  const WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel._(
+      this.value);
 
-  factory WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel.fromJson(String value) =>
-    WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel._(value);
+  factory WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel.fromJson(
+          String value) =>
+      WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel
+          ._(value);
 
-  static const free = WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel._('FREE');
-  static const flatRate = WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel._('FLAT_RATE');
-  static const perUnit = WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel._('PER_UNIT');
+  static const free =
+      WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel
+          ._('FREE');
+  static const flatRate =
+      WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel
+          ._('FLAT_RATE');
+  static const perUnit =
+      WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel
+          ._('PER_UNIT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel && other.value == value;
+      other
+          is WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookMarketplacePurchasePendingChangeCancelledAction {
-
   final String value;
 
   const WebhookMarketplacePurchasePendingChangeCancelledAction._(this.value);
 
-  factory WebhookMarketplacePurchasePendingChangeCancelledAction.fromJson(String value) =>
-    WebhookMarketplacePurchasePendingChangeCancelledAction._(value);
+  factory WebhookMarketplacePurchasePendingChangeCancelledAction.fromJson(
+          String value) =>
+      WebhookMarketplacePurchasePendingChangeCancelledAction._(value);
 
   static const pendingChangeCancelled =
-    WebhookMarketplacePurchasePendingChangeCancelledAction._('pending_change_cancelled');
+      WebhookMarketplacePurchasePendingChangeCancelledAction._(
+          'pending_change_cancelled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookMarketplacePurchasePendingChangeCancelledAction && other.value == value;
+      other is WebhookMarketplacePurchasePendingChangeCancelledAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `price_model` wire field.
 final class WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel {
-
   final String value;
 
-  const WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel._(this.value);
+  const WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel._(
+      this.value);
 
-  factory WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel.fromJson(String value) =>
-    WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel._(value);
+  factory WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel.fromJson(
+          String value) =>
+      WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel
+          ._(value);
 
-  static const free = WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel._('FREE');
-  static const flatRate = WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel._('FLAT_RATE');
-  static const perUnit = WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel._('PER_UNIT');
+  static const free =
+      WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel
+          ._('FREE');
+  static const flatRate =
+      WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel
+          ._('FLAT_RATE');
+  static const perUnit =
+      WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel
+          ._('PER_UNIT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel && other.value == value;
+      other
+          is WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookMarketplacePurchasePurchasedAction {
-
   final String value;
 
   const WebhookMarketplacePurchasePurchasedAction._(this.value);
 
   factory WebhookMarketplacePurchasePurchasedAction.fromJson(String value) =>
-    WebhookMarketplacePurchasePurchasedAction._(value);
+      WebhookMarketplacePurchasePurchasedAction._(value);
 
-  static const purchased = WebhookMarketplacePurchasePurchasedAction._('purchased');
+  static const purchased =
+      WebhookMarketplacePurchasePurchasedAction._('purchased');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookMarketplacePurchasePurchasedAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookMarketplacePurchasePurchasedAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookMemberAddedAction {
-
   final String value;
 
   const WebhookMemberAddedAction._(this.value);
 
-  factory WebhookMemberAddedAction.fromJson(String value) => WebhookMemberAddedAction._(value);
+  factory WebhookMemberAddedAction.fromJson(String value) =>
+      WebhookMemberAddedAction._(value);
 
   static const added = WebhookMemberAddedAction._('added');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookMemberAddedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookMemberAddedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `to` wire field.
 final class WebhookMemberAddedChangesPermissionTo {
-
   final String value;
 
   const WebhookMemberAddedChangesPermissionTo._(this.value);
 
   factory WebhookMemberAddedChangesPermissionTo.fromJson(String value) =>
-    WebhookMemberAddedChangesPermissionTo._(value);
+      WebhookMemberAddedChangesPermissionTo._(value);
 
   static const write = WebhookMemberAddedChangesPermissionTo._('write');
   static const admin = WebhookMemberAddedChangesPermissionTo._('admin');
@@ -235,73 +285,85 @@ final class WebhookMemberAddedChangesPermissionTo {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookMemberAddedChangesPermissionTo && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookMemberAddedChangesPermissionTo && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookMemberEditedAction {
-
   final String value;
 
   const WebhookMemberEditedAction._(this.value);
 
-  factory WebhookMemberEditedAction.fromJson(String value) => WebhookMemberEditedAction._(value);
+  factory WebhookMemberEditedAction.fromJson(String value) =>
+      WebhookMemberEditedAction._(value);
 
   static const edited = WebhookMemberEditedAction._('edited');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookMemberEditedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookMemberEditedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookMemberRemovedAction {
-
   final String value;
 
   const WebhookMemberRemovedAction._(this.value);
 
-  factory WebhookMemberRemovedAction.fromJson(String value) => WebhookMemberRemovedAction._(value);
+  factory WebhookMemberRemovedAction.fromJson(String value) =>
+      WebhookMemberRemovedAction._(value);
 
   static const removed = WebhookMemberRemovedAction._('removed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookMemberRemovedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookMemberRemovedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookMembershipAddedAction {
-
   final String value;
 
   const WebhookMembershipAddedAction._(this.value);
 
-  factory WebhookMembershipAddedAction.fromJson(String value) => WebhookMembershipAddedAction._(value);
+  factory WebhookMembershipAddedAction.fromJson(String value) =>
+      WebhookMembershipAddedAction._(value);
 
   static const added = WebhookMembershipAddedAction._('added');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookMembershipAddedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookMembershipAddedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

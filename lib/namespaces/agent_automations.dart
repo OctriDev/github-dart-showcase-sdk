@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class AgentAutomationsNamespace {
   final ClientConfig _config;
   AgentAutomationsNamespace(ClientConfig config) : _config = config;
+
   /// Returns automations whose `created_by` user is the authenticated caller, across repositories the caller can read.
   /// This includes both user-owned and repository-owned automations created by the caller but excludes repository-owned
   /// automations created by someone else even if the caller has write access to the repository. Use the
@@ -19,12 +20,11 @@ class AgentAutomationsNamespace {
   /// request: * "Agent tasks" repository permissions (read) * "Contents" repository permissions (read) The required
   /// permission set depends on each repository's Automation permission configuration. GitHub App installation access
   /// tokens are not supported for this endpoint.
-  Future<List<AgentAutomationsListAutomationsResponseItem>>
-      listAutomations(
-          {int? page,
-          int? perPage,
-          AgentAutomationsListAutomationsOwnerType? ownerType,
-          RequestOptions? requestOptions}) async {
+  Future<List<AgentAutomationsListAutomationsResponseItem>> listAutomations(
+      {int? page,
+      int? perPage,
+      AgentAutomationsListAutomationsOwnerType? ownerType,
+      RequestOptions? requestOptions}) async {
     return agent_automations_methods.agentAutomationsListAutomations(
       _config,
       page: page,
@@ -42,9 +42,10 @@ class AgentAutomationsNamespace {
   /// tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
   /// This endpoint does not require repository permissions. GitHub App installation access tokens are not supported for
   /// this endpoint.
-  Future<List<AgentAutomationsListAvailableAutomationToolsResponseItem>> listAvailableAutomationTools(
-      {RequestOptions? requestOptions}) async {
-    return agent_automations_methods.agentAutomationsListAvailableAutomationTools(
+  Future<List<AgentAutomationsListAvailableAutomationToolsResponseItem>>
+      listAvailableAutomationTools({RequestOptions? requestOptions}) async {
+    return agent_automations_methods
+        .agentAutomationsListAvailableAutomationTools(
       _config,
       requestOptions: requestOptions,
     );
@@ -58,9 +59,10 @@ class AgentAutomationsNamespace {
   /// tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
   /// This endpoint does not require repository permissions. GitHub App installation access tokens are not supported for
   /// this endpoint.
-  Future<List<AgentAutomationsListAvailableAutomationTriggersResponseItem>> listAvailableAutomationTriggers(
-      {RequestOptions? requestOptions}) async {
-    return agent_automations_methods.agentAutomationsListAvailableAutomationTriggers(
+  Future<List<AgentAutomationsListAvailableAutomationTriggersResponseItem>>
+      listAvailableAutomationTriggers({RequestOptions? requestOptions}) async {
+    return agent_automations_methods
+        .agentAutomationsListAvailableAutomationTriggers(
       _config,
       requestOptions: requestOptions,
     );
@@ -100,16 +102,15 @@ class AgentAutomationsNamespace {
   /// request: * "Agent tasks" repository permissions (read) * "Contents" repository permissions (read) The required
   /// permission set depends on each repository's Automation permission configuration. GitHub App installation access
   /// tokens are not supported for this endpoint.
-  Future<AgentAutomationsListAutomationTasksResponse>
-      listAutomationTasks(
-          {required String automationId,
-          int? perPage,
-          int? page,
-          AgentAutomationsListAutomationTasksSort? sort,
-          AgentAutomationsListAutomationTasksDirection? direction,
-          String? state,
-          bool? isArchived,
-          RequestOptions? requestOptions}) async {
+  Future<AgentAutomationsListAutomationTasksResponse> listAutomationTasks(
+      {required String automationId,
+      int? perPage,
+      int? page,
+      AgentAutomationsListAutomationTasksSort? sort,
+      AgentAutomationsListAutomationTasksDirection? direction,
+      String? state,
+      bool? isArchived,
+      RequestOptions? requestOptions}) async {
     return agent_automations_methods.agentAutomationsListAutomationTasks(
       _config,
       automationId: automationId,
@@ -136,14 +137,13 @@ class AgentAutomationsNamespace {
   /// request: * "Agent tasks" repository permissions (read) * "Contents" repository permissions (read) The required
   /// permission set depends on each repository's Automation permission configuration. GitHub App installation access
   /// tokens are not supported for this endpoint.
-  Future<AgentAutomationsListRepoAutomationsResponse>
-      listRepoAutomations(
-          {required String owner,
-          required String repo,
-          int? page,
-          int? perPage,
-          AgentAutomationsListRepoAutomationsOwnerType? ownerType,
-          RequestOptions? requestOptions}) async {
+  Future<AgentAutomationsListRepoAutomationsResponse> listRepoAutomations(
+      {required String owner,
+      required String repo,
+      int? page,
+      int? perPage,
+      AgentAutomationsListRepoAutomationsOwnerType? ownerType,
+      RequestOptions? requestOptions}) async {
     return agent_automations_methods.agentAutomationsListRepoAutomations(
       _config,
       owner: owner,
@@ -166,22 +166,22 @@ class AgentAutomationsNamespace {
   /// request: * "Agent tasks" repository permissions (read and write) * "Contents" repository permissions (read and
   /// write) The required permission set depends on each repository's Automation permission configuration. GitHub App
   /// installation access tokens are not supported for this endpoint.
-  Future<AgentAutomationsCreateRepoAutomationResponse>
-      createRepoAutomation(
-          {required String owner,
-          required String repo,
-          required String name,
-          required String prompt,
-          AgentAutomationsCreateRepoAutomationRequestBodyTriggers? triggers,
-          String? model,
-          AgentAutomationsCreateRepoAutomationRequestBodyReasoningEffort? reasoningEffort,
-          List<String>? tools,
-          List<String>? allowedCustomAgents,
-          bool? enabled,
-          AgentAutomationsCreateRepoAutomationRequestBodyOwnerType? ownerType,
-          AgentAutomationsCreateRepoAutomationRequestBodyWriteScope? writeScope,
-          bool? requireActorWritePermission,
-          RequestOptions? requestOptions}) async {
+  Future<AgentAutomationsCreateRepoAutomationResponse> createRepoAutomation(
+      {required String owner,
+      required String repo,
+      required String name,
+      required String prompt,
+      AgentAutomationsCreateRepoAutomationRequestBodyTriggers? triggers,
+      String? model,
+      AgentAutomationsCreateRepoAutomationRequestBodyReasoningEffort?
+          reasoningEffort,
+      List<String>? tools,
+      List<String>? allowedCustomAgents,
+      bool? enabled,
+      AgentAutomationsCreateRepoAutomationRequestBodyOwnerType? ownerType,
+      AgentAutomationsCreateRepoAutomationRequestBodyWriteScope? writeScope,
+      bool? requireActorWritePermission,
+      RequestOptions? requestOptions}) async {
     return agent_automations_methods.agentAutomationsCreateRepoAutomation(
       _config,
       owner: owner,
@@ -213,12 +213,11 @@ class AgentAutomationsNamespace {
   /// request: * "Agent tasks" repository permissions (read) * "Contents" repository permissions (read) The required
   /// permission set depends on each repository's Automation permission configuration. GitHub App installation access
   /// tokens are not supported for this endpoint.
-  Future<AgentAutomationsGetRepoAutomationResponse>
-      getRepoAutomation(
-          {required String owner,
-          required String repo,
-          required String automationId,
-          RequestOptions? requestOptions}) async {
+  Future<AgentAutomationsGetRepoAutomationResponse> getRepoAutomation(
+      {required String owner,
+      required String repo,
+      required String automationId,
+      RequestOptions? requestOptions}) async {
     return agent_automations_methods.agentAutomationsGetRepoAutomation(
       _config,
       owner: owner,
@@ -239,22 +238,22 @@ class AgentAutomationsNamespace {
   /// request: * "Agent tasks" repository permissions (read and write) * "Contents" repository permissions (read and
   /// write) The required permission set depends on each repository's Automation permission configuration. GitHub App
   /// installation access tokens are not supported for this endpoint.
-  Future<AgentAutomationsEditRepoAutomationResponse>
-      editRepoAutomation(
-          {required String owner,
-          required String repo,
-          required String automationId,
-          String? name,
-          bool? enabled,
-          AgentAutomationsEditRepoAutomationRequestBodyWriteScope? writeScope,
-          bool? requireActorWritePermission,
-          String? model,
-          AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort? reasoningEffort,
-          AgentAutomationsEditRepoAutomationRequestBodyTriggers? triggers,
-          String? prompt,
-          List<String>? tools,
-          List<String>? allowedCustomAgents,
-          RequestOptions? requestOptions}) async {
+  Future<AgentAutomationsEditRepoAutomationResponse> editRepoAutomation(
+      {required String owner,
+      required String repo,
+      required String automationId,
+      String? name,
+      bool? enabled,
+      AgentAutomationsEditRepoAutomationRequestBodyWriteScope? writeScope,
+      bool? requireActorWritePermission,
+      String? model,
+      AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort?
+          reasoningEffort,
+      AgentAutomationsEditRepoAutomationRequestBodyTriggers? triggers,
+      String? prompt,
+      List<String>? tools,
+      List<String>? allowedCustomAgents,
+      RequestOptions? requestOptions}) async {
     return agent_automations_methods.agentAutomationsEditRepoAutomation(
       _config,
       owner: owner,
@@ -296,5 +295,4 @@ class AgentAutomationsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -6,13 +6,11 @@ part of 'shared.dart';
 // shared domain models
 /// An object without any properties.
 class EmptyObject implements SdkJsonModel {
-
   const EmptyObject();
 
-  factory EmptyObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmptyObject(
-  ), json);
+  factory EmptyObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(EmptyObject(), json);
 
   @override
-  Map<String, dynamic> toJson() => {
-  };
+  Map<String, dynamic> toJson() => {};
 }

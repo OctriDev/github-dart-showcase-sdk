@@ -5,15 +5,19 @@ part of 'webhook_pull_request_unlocked_pull_request_requested_reviewers_item.dar
 
 // webhook_pull_request_unlocked_pull_request_requested_reviewers_item domain models
 final class WebhookPullRequestUnlockedPullRequestRequestedReviewersItemUserModel
-  extends WebhookPullRequestUnlockedPullRequestRequestedReviewersItem {
+    extends WebhookPullRequestUnlockedPullRequestRequestedReviewersItem {
   final WebhookPullRequestUnlockedPullRequestRequestedReviewersItemUser value;
-  const WebhookPullRequestUnlockedPullRequestRequestedReviewersItemUserModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const WebhookPullRequestUnlockedPullRequestRequestedReviewersItemUserModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class WebhookPullRequestUnlockedPullRequestRequestedReviewersItemTeamModel
-  extends WebhookPullRequestUnlockedPullRequestRequestedReviewersItem {
+    extends WebhookPullRequestUnlockedPullRequestRequestedReviewersItem {
   final WebhookPullRequestUnlockedPullRequestRequestedReviewersItemTeam value;
-  const WebhookPullRequestUnlockedPullRequestRequestedReviewersItemTeamModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const WebhookPullRequestUnlockedPullRequestRequestedReviewersItemTeamModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class ReactionsNamespace {
   final ClientConfig _config;
   ReactionsNamespace(ClientConfig config) : _config = config;
+
   /// List the reactions to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
   Future<List<Reaction>> listForCommitComment(
       {required String owner,
@@ -212,7 +213,8 @@ class ReactionsNamespace {
       {required String owner,
       required String repo,
       required int commentId,
-      required ReactionsCreateForPullRequestReviewCommentRequestBodyContent content,
+      required ReactionsCreateForPullRequestReviewCommentRequestBodyContent
+          content,
       RequestOptions? requestOptions}) async {
     return reactions_methods.reactionsCreateForPullRequestReviewComment(
       _config,
@@ -300,5 +302,4 @@ class ReactionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -8,16 +8,21 @@ part of 'webhook_discussion_unanswered.dart';
 class WebhookDiscussionUnanswered implements SdkJsonModel {
   /// Required enumerated value serialized in the `action` wire field.
   final WebhookDiscussionUnansweredAction action;
+
   /// A Discussion in a repository.
   final Discussion discussion;
+
   /// Required object value serialized in the `old_answer` wire field.
   final WebhooksAnswer oldAnswer;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser? sender;
 
@@ -46,48 +51,79 @@ class WebhookDiscussionUnanswered implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookDiscussionUnanswered(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookDiscussionUnansweredAction,
-    discussion: identical(discussion, sdkOmittedValue) ? this.discussion : discussion as Discussion,
-    oldAnswer: identical(oldAnswer, sdkOmittedValue) ? this.oldAnswer : oldAnswer as WebhooksAnswer,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser?,
-  );
+  }) =>
+      WebhookDiscussionUnanswered(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookDiscussionUnansweredAction,
+        discussion: identical(discussion, sdkOmittedValue)
+            ? this.discussion
+            : discussion as Discussion,
+        oldAnswer: identical(oldAnswer, sdkOmittedValue)
+            ? this.oldAnswer
+            : oldAnswer as WebhooksAnswer,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser?,
+      );
 
-  factory WebhookDiscussionUnanswered.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookDiscussionUnanswered(
-    action: sdkRequired<WebhookDiscussionUnansweredAction>(
-      json['action'] != null ? WebhookDiscussionUnansweredAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    discussion: sdkRequired<Discussion>(
-      json['discussion'] != null ? Discussion.fromJson(json['discussion'] as Map<String, dynamic>) : null,
-      'discussion',
-    ),
-    oldAnswer: sdkRequired<WebhooksAnswer>(
-      json['old_answer'] != null ? WebhooksAnswer.fromJson(json['old_answer'] as Map<String, dynamic>) : null,
-      'old_answer',
-    ),
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WebhookDiscussionUnanswered.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDiscussionUnanswered(
+            action: sdkRequired<WebhookDiscussionUnansweredAction>(
+              json['action'] != null
+                  ? WebhookDiscussionUnansweredAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            discussion: sdkRequired<Discussion>(
+              json['discussion'] != null
+                  ? Discussion.fromJson(
+                      json['discussion'] as Map<String, dynamic>)
+                  : null,
+              'discussion',
+            ),
+            oldAnswer: sdkRequired<WebhooksAnswer>(
+              json['old_answer'] != null
+                  ? WebhooksAnswer.fromJson(
+                      json['old_answer'] as Map<String, dynamic>)
+                  : null,
+              'old_answer',
+            ),
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: json['sender'] != null
+                ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'discussion': discussion.toJson(),
-    'old_answer': oldAnswer.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'repository': repository.toJson(),
-    if (sender case final value?) 'sender': value.toJson(),
-  };
+        'action': action.toJson(),
+        'discussion': discussion.toJson(),
+        'old_answer': oldAnswer.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'repository': repository.toJson(),
+        if (sender case final value?) 'sender': value.toJson(),
+      };
 }

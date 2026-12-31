@@ -8,41 +8,52 @@ part of 'security_advisories.dart';
 class GlobalAdvisoryCvss implements SdkJsonModel {
   /// The CVSS vector.
   final String? vectorString;
+
   /// The CVSS score.
   final double? score;
 
   const GlobalAdvisoryCvss({required this.vectorString, required this.score});
 
-  GlobalAdvisoryCvss Function({String? vectorString, double? score}) get copyWith => _copyWith;
+  GlobalAdvisoryCvss Function({String? vectorString, double? score})
+      get copyWith => _copyWith;
 
   GlobalAdvisoryCvss _copyWith({
     Object? vectorString = sdkOmittedValue,
     Object? score = sdkOmittedValue,
-  }) => GlobalAdvisoryCvss(
-    vectorString: identical(vectorString, sdkOmittedValue) ? this.vectorString : vectorString as String?,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double?,
-  );
+  }) =>
+      GlobalAdvisoryCvss(
+        vectorString: identical(vectorString, sdkOmittedValue)
+            ? this.vectorString
+            : vectorString as String?,
+        score:
+            identical(score, sdkOmittedValue) ? this.score : score as double?,
+      );
 
-  factory GlobalAdvisoryCvss.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GlobalAdvisoryCvss(
-    vectorString: json['vector_string'] as String?,
-    score: (json['score'] as num?)?.toDouble(),
-  ), json);
+  factory GlobalAdvisoryCvss.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GlobalAdvisoryCvss(
+            vectorString: json['vector_string'] as String?,
+            score: (json['score'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'vector_string': vectorString,
-    'score': score,
-  };
+        'vector_string': vectorString,
+        'score': score,
+      };
 }
 
 /// Required object value serialized in the `identifiers[]` wire field.
 class GlobalAdvisoryIdentifiersItem implements SdkJsonModel {
   /// The type of identifier.
   final GlobalAdvisoryIdentifiersItemType type;
+
   /// The identifier value.
   final String value;
 
-  const GlobalAdvisoryIdentifiersItem({required this.type, required this.value});
+  const GlobalAdvisoryIdentifiersItem(
+      {required this.type, required this.value});
 
   GlobalAdvisoryIdentifiersItem Function({
     GlobalAdvisoryIdentifiersItemType type,
@@ -52,142 +63,191 @@ class GlobalAdvisoryIdentifiersItem implements SdkJsonModel {
   GlobalAdvisoryIdentifiersItem _copyWith({
     Object? type = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => GlobalAdvisoryIdentifiersItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as GlobalAdvisoryIdentifiersItemType,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      GlobalAdvisoryIdentifiersItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as GlobalAdvisoryIdentifiersItemType,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
   factory GlobalAdvisoryIdentifiersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GlobalAdvisoryIdentifiersItem(
-    type: sdkRequired<GlobalAdvisoryIdentifiersItemType>(
-      json['type'] != null ? GlobalAdvisoryIdentifiersItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+      sdkKeepRawJson(
+          GlobalAdvisoryIdentifiersItem(
+            type: sdkRequired<GlobalAdvisoryIdentifiersItemType>(
+              json['type'] != null
+                  ? GlobalAdvisoryIdentifiersItemType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'value': value,
-  };
+        'type': type.toJson(),
+        'value': value,
+      };
 }
 
 /// Required object value serialized in the `cwes[]` wire field.
 class GlobalAdvisoryCwesItem implements SdkJsonModel {
   /// The Common Weakness Enumeration (CWE) identifier.
   final String cweId;
+
   /// The name of the CWE.
   final String name;
 
   const GlobalAdvisoryCwesItem({required this.cweId, required this.name});
 
-  GlobalAdvisoryCwesItem Function({String cweId, String name}) get copyWith => _copyWith;
+  GlobalAdvisoryCwesItem Function({String cweId, String name}) get copyWith =>
+      _copyWith;
 
   GlobalAdvisoryCwesItem _copyWith({
     Object? cweId = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => GlobalAdvisoryCwesItem(
-    cweId: identical(cweId, sdkOmittedValue) ? this.cweId : cweId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      GlobalAdvisoryCwesItem(
+        cweId: identical(cweId, sdkOmittedValue) ? this.cweId : cweId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory GlobalAdvisoryCwesItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GlobalAdvisoryCwesItem(
-    cweId: sdkRequired<String>(json['cwe_id'] as String?, 'cwe_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory GlobalAdvisoryCwesItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GlobalAdvisoryCwesItem(
+            cweId: sdkRequired<String>(json['cwe_id'] as String?, 'cwe_id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cwe_id': cweId,
-    'name': name,
-  };
+        'cwe_id': cweId,
+        'name': name,
+      };
 }
 
 /// Required object value serialized in the `credits[]` wire field.
 class GlobalAdvisoryCreditsItem implements SdkJsonModel {
   /// A GitHub user.
   final SimpleUser user;
+
   /// The type of credit the user is receiving.
   final SecurityAdvisoryCreditTypes type;
 
   const GlobalAdvisoryCreditsItem({required this.user, required this.type});
 
-  GlobalAdvisoryCreditsItem Function({SimpleUser user, SecurityAdvisoryCreditTypes type}) get copyWith => _copyWith;
+  GlobalAdvisoryCreditsItem Function(
+      {SimpleUser user,
+      SecurityAdvisoryCreditTypes type}) get copyWith => _copyWith;
 
   GlobalAdvisoryCreditsItem _copyWith({
     Object? user = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => GlobalAdvisoryCreditsItem(
-    user: identical(user, sdkOmittedValue) ? this.user : user as SimpleUser,
-    type: identical(type, sdkOmittedValue) ? this.type : type as SecurityAdvisoryCreditTypes,
-  );
+  }) =>
+      GlobalAdvisoryCreditsItem(
+        user: identical(user, sdkOmittedValue) ? this.user : user as SimpleUser,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SecurityAdvisoryCreditTypes,
+      );
 
-  factory GlobalAdvisoryCreditsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GlobalAdvisoryCreditsItem(
-    user: sdkRequired<SimpleUser>(
-      json['user'] != null ? SimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-      'user',
-    ),
-    type: sdkRequired<SecurityAdvisoryCreditTypes>(
-      json['type'] != null ? SecurityAdvisoryCreditTypes.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory GlobalAdvisoryCreditsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GlobalAdvisoryCreditsItem(
+            user: sdkRequired<SimpleUser>(
+              json['user'] != null
+                  ? SimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+                  : null,
+              'user',
+            ),
+            type: sdkRequired<SecurityAdvisoryCreditTypes>(
+              json['type'] != null
+                  ? SecurityAdvisoryCreditTypes.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'user': user.toJson(),
-    'type': type.toJson(),
-  };
+        'user': user.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 /// A GitHub Security Advisory.
 class GlobalAdvisory implements SdkJsonModel {
   /// The GitHub Security Advisory ID.
   final String ghsaId;
+
   /// The Common Vulnerabilities and Exposures (CVE) ID.
   final String? cveId;
+
   /// The API URL for the advisory.
   final String url;
+
   /// The URL for the advisory.
   final String htmlUrl;
+
   /// The API URL for the repository advisory.
   final String? repositoryAdvisoryUrl;
+
   /// A short summary of the advisory.
   final String summary;
+
   /// A detailed description of what the advisory entails.
   final String? description;
+
   /// The type of advisory.
   final GlobalAdvisoryType type;
+
   /// The severity of the advisory.
   final GlobalAdvisorySeverity severity;
+
   /// The URL of the advisory's source code.
   final String? sourceCodeLocation;
+
   /// Required array value serialized in the `identifiers` wire field.
   final List<GlobalAdvisoryIdentifiersItem>? identifiers;
+
   /// Required array value serialized in the `references` wire field.
   final List<String>? references;
+
   /// The date and time of when the advisory was published, in ISO 8601 format.
   final String publishedAt;
+
   /// The date and time of when the advisory was last updated, in ISO 8601 format.
   final String updatedAt;
+
   /// The date and time of when the advisory was reviewed by GitHub, in ISO 8601 format.
   final String? githubReviewedAt;
+
   /// The date and time when the advisory was published in the National Vulnerability Database, in ISO 8601 format.
   /// This field is only populated when the advisory is imported from the National Vulnerability Database.
   final String? nvdPublishedAt;
+
   /// The date and time of when the advisory was withdrawn, in ISO 8601 format.
   final String? withdrawnAt;
+
   /// The products and respective version ranges affected by the advisory.
   final List<Vulnerability>? vulnerabilities;
+
   /// Required object value serialized in the `cvss` wire field.
   final GlobalAdvisoryCvss? cvss;
+
   /// Optional object value serialized in the `cvss_severities` wire field.
   final CvssSeverities? cvssSeverities;
+
   /// The EPSS scores as calculated by the [Exploit Prediction Scoring System](https://www.first.org/epss).
   final SecurityAdvisoryEpss? epss;
+
   /// Required array value serialized in the `cwes` wire field.
   final List<GlobalAdvisoryCwesItem>? cwes;
+
   /// The users who contributed to the advisory.
   final List<GlobalAdvisoryCreditsItem>? credits;
 
@@ -267,114 +327,178 @@ class GlobalAdvisory implements SdkJsonModel {
     Object? epss = sdkOmittedValue,
     Object? cwes = sdkOmittedValue,
     Object? credits = sdkOmittedValue,
-  }) => GlobalAdvisory(
-    ghsaId: identical(ghsaId, sdkOmittedValue) ? this.ghsaId : ghsaId as String,
-    cveId: identical(cveId, sdkOmittedValue) ? this.cveId : cveId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    repositoryAdvisoryUrl: identical(
-      repositoryAdvisoryUrl,
-      sdkOmittedValue,
-    ) ? this.repositoryAdvisoryUrl : repositoryAdvisoryUrl as String?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as GlobalAdvisoryType,
-    severity: identical(severity, sdkOmittedValue) ? this.severity : severity as GlobalAdvisorySeverity,
-    sourceCodeLocation: identical(
-      sourceCodeLocation,
-      sdkOmittedValue,
-    ) ? this.sourceCodeLocation : sourceCodeLocation as String?,
-    identifiers: identical(
-      identifiers,
-      sdkOmittedValue,
-    ) ? this.identifiers : identifiers as List<GlobalAdvisoryIdentifiersItem>?,
-    references: identical(references, sdkOmittedValue) ? this.references : references as List<String>?,
-    publishedAt: identical(publishedAt, sdkOmittedValue) ? this.publishedAt : publishedAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    githubReviewedAt: identical(
-      githubReviewedAt,
-      sdkOmittedValue,
-    ) ? this.githubReviewedAt : githubReviewedAt as String?,
-    nvdPublishedAt: identical(nvdPublishedAt, sdkOmittedValue) ? this.nvdPublishedAt : nvdPublishedAt as String?,
-    withdrawnAt: identical(withdrawnAt, sdkOmittedValue) ? this.withdrawnAt : withdrawnAt as String?,
-    vulnerabilities: identical(
-      vulnerabilities,
-      sdkOmittedValue,
-    ) ? this.vulnerabilities : vulnerabilities as List<Vulnerability>?,
-    cvss: identical(cvss, sdkOmittedValue) ? this.cvss : cvss as GlobalAdvisoryCvss?,
-    cvssSeverities: identical(
-      cvssSeverities,
-      sdkOmittedValue,
-    ) ? this.cvssSeverities : cvssSeverities as CvssSeverities?,
-    epss: identical(epss, sdkOmittedValue) ? this.epss : epss as SecurityAdvisoryEpss?,
-    cwes: identical(cwes, sdkOmittedValue) ? this.cwes : cwes as List<GlobalAdvisoryCwesItem>?,
-    credits: identical(credits, sdkOmittedValue) ? this.credits : credits as List<GlobalAdvisoryCreditsItem>?,
-  );
+  }) =>
+      GlobalAdvisory(
+        ghsaId:
+            identical(ghsaId, sdkOmittedValue) ? this.ghsaId : ghsaId as String,
+        cveId:
+            identical(cveId, sdkOmittedValue) ? this.cveId : cveId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        repositoryAdvisoryUrl: identical(
+          repositoryAdvisoryUrl,
+          sdkOmittedValue,
+        )
+            ? this.repositoryAdvisoryUrl
+            : repositoryAdvisoryUrl as String?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as GlobalAdvisoryType,
+        severity: identical(severity, sdkOmittedValue)
+            ? this.severity
+            : severity as GlobalAdvisorySeverity,
+        sourceCodeLocation: identical(
+          sourceCodeLocation,
+          sdkOmittedValue,
+        )
+            ? this.sourceCodeLocation
+            : sourceCodeLocation as String?,
+        identifiers: identical(
+          identifiers,
+          sdkOmittedValue,
+        )
+            ? this.identifiers
+            : identifiers as List<GlobalAdvisoryIdentifiersItem>?,
+        references: identical(references, sdkOmittedValue)
+            ? this.references
+            : references as List<String>?,
+        publishedAt: identical(publishedAt, sdkOmittedValue)
+            ? this.publishedAt
+            : publishedAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        githubReviewedAt: identical(
+          githubReviewedAt,
+          sdkOmittedValue,
+        )
+            ? this.githubReviewedAt
+            : githubReviewedAt as String?,
+        nvdPublishedAt: identical(nvdPublishedAt, sdkOmittedValue)
+            ? this.nvdPublishedAt
+            : nvdPublishedAt as String?,
+        withdrawnAt: identical(withdrawnAt, sdkOmittedValue)
+            ? this.withdrawnAt
+            : withdrawnAt as String?,
+        vulnerabilities: identical(
+          vulnerabilities,
+          sdkOmittedValue,
+        )
+            ? this.vulnerabilities
+            : vulnerabilities as List<Vulnerability>?,
+        cvss: identical(cvss, sdkOmittedValue)
+            ? this.cvss
+            : cvss as GlobalAdvisoryCvss?,
+        cvssSeverities: identical(
+          cvssSeverities,
+          sdkOmittedValue,
+        )
+            ? this.cvssSeverities
+            : cvssSeverities as CvssSeverities?,
+        epss: identical(epss, sdkOmittedValue)
+            ? this.epss
+            : epss as SecurityAdvisoryEpss?,
+        cwes: identical(cwes, sdkOmittedValue)
+            ? this.cwes
+            : cwes as List<GlobalAdvisoryCwesItem>?,
+        credits: identical(credits, sdkOmittedValue)
+            ? this.credits
+            : credits as List<GlobalAdvisoryCreditsItem>?,
+      );
 
-  factory GlobalAdvisory.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GlobalAdvisory(
-    ghsaId: sdkRequired<String>(json['ghsa_id'] as String?, 'ghsa_id'),
-    cveId: json['cve_id'] as String?,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    repositoryAdvisoryUrl: json['repository_advisory_url'] as String?,
-    summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
-    description: json['description'] as String?,
-    type: sdkRequired<GlobalAdvisoryType>(
-      json['type'] != null ? GlobalAdvisoryType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    severity: sdkRequired<GlobalAdvisorySeverity>(
-      json['severity'] != null ? GlobalAdvisorySeverity.fromJson(json['severity'] as String) : null,
-      'severity',
-    ),
-    sourceCodeLocation: json['source_code_location'] as String?,
-    identifiers: (json['identifiers'] as List?)?.map(
-      (e) => GlobalAdvisoryIdentifiersItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    references: (json['references'] as List?)?.map((e) => e as String).toList(),
-    publishedAt: sdkRequired<String>(json['published_at'] as String?, 'published_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    githubReviewedAt: json['github_reviewed_at'] as String?,
-    nvdPublishedAt: json['nvd_published_at'] as String?,
-    withdrawnAt: json['withdrawn_at'] as String?,
-    vulnerabilities: (json['vulnerabilities'] as List?)?.map(
-      (e) => Vulnerability.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    cvss: json['cvss'] != null ? GlobalAdvisoryCvss.fromJson(json['cvss'] as Map<String, dynamic>) : null,
-    cvssSeverities: json['cvss_severities'] != null ? CvssSeverities.fromJson(
-      json['cvss_severities'] as Map<String, dynamic>
-    ) : null,
-    epss: json['epss'] != null ? SecurityAdvisoryEpss.fromJson(json['epss'] as Map<String, dynamic>) : null,
-    cwes: (json['cwes'] as List?)?.map((e) => GlobalAdvisoryCwesItem.fromJson(e as Map<String, dynamic>)).toList(),
-    credits: (json['credits'] as List?)?.map(
-      (e) => GlobalAdvisoryCreditsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory GlobalAdvisory.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GlobalAdvisory(
+        ghsaId: sdkRequired<String>(json['ghsa_id'] as String?, 'ghsa_id'),
+        cveId: json['cve_id'] as String?,
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        repositoryAdvisoryUrl: json['repository_advisory_url'] as String?,
+        summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
+        description: json['description'] as String?,
+        type: sdkRequired<GlobalAdvisoryType>(
+          json['type'] != null
+              ? GlobalAdvisoryType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        severity: sdkRequired<GlobalAdvisorySeverity>(
+          json['severity'] != null
+              ? GlobalAdvisorySeverity.fromJson(json['severity'] as String)
+              : null,
+          'severity',
+        ),
+        sourceCodeLocation: json['source_code_location'] as String?,
+        identifiers: (json['identifiers'] as List?)
+            ?.map((e) => GlobalAdvisoryIdentifiersItem.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+        references:
+            (json['references'] as List?)?.map((e) => e as String).toList(),
+        publishedAt: sdkRequired<String>(
+            json['published_at'] as String?, 'published_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        githubReviewedAt: json['github_reviewed_at'] as String?,
+        nvdPublishedAt: json['nvd_published_at'] as String?,
+        withdrawnAt: json['withdrawn_at'] as String?,
+        vulnerabilities: (json['vulnerabilities'] as List?)
+            ?.map((e) => Vulnerability.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        cvss: json['cvss'] != null
+            ? GlobalAdvisoryCvss.fromJson(json['cvss'] as Map<String, dynamic>)
+            : null,
+        cvssSeverities: json['cvss_severities'] != null
+            ? CvssSeverities.fromJson(
+                json['cvss_severities'] as Map<String, dynamic>)
+            : null,
+        epss: json['epss'] != null
+            ? SecurityAdvisoryEpss.fromJson(
+                json['epss'] as Map<String, dynamic>)
+            : null,
+        cwes: (json['cwes'] as List?)
+            ?.map((e) =>
+                GlobalAdvisoryCwesItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        credits: (json['credits'] as List?)
+            ?.map((e) =>
+                GlobalAdvisoryCreditsItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ghsa_id': ghsaId,
-    'cve_id': cveId,
-    'url': url,
-    'html_url': htmlUrl,
-    'repository_advisory_url': repositoryAdvisoryUrl,
-    'summary': summary,
-    'description': description,
-    'type': type.toJson(),
-    'severity': severity.toJson(),
-    'source_code_location': sourceCodeLocation,
-    'identifiers': identifiers?.map((item) => item.toJson()).toList(),
-    'references': references,
-    'published_at': publishedAt,
-    'updated_at': updatedAt,
-    'github_reviewed_at': githubReviewedAt,
-    'nvd_published_at': nvdPublishedAt,
-    'withdrawn_at': withdrawnAt,
-    'vulnerabilities': vulnerabilities?.map((item) => item.toJson()).toList(),
-    'cvss': cvss?.toJson(),
-    if (cvssSeverities case final value?) 'cvss_severities': value.toJson(),
-    if (epss case final value?) 'epss': value.toJson(),
-    'cwes': cwes?.map((item) => item.toJson()).toList(),
-    'credits': credits?.map((item) => item.toJson()).toList(),
-  };
+        'ghsa_id': ghsaId,
+        'cve_id': cveId,
+        'url': url,
+        'html_url': htmlUrl,
+        'repository_advisory_url': repositoryAdvisoryUrl,
+        'summary': summary,
+        'description': description,
+        'type': type.toJson(),
+        'severity': severity.toJson(),
+        'source_code_location': sourceCodeLocation,
+        'identifiers': identifiers?.map((item) => item.toJson()).toList(),
+        'references': references,
+        'published_at': publishedAt,
+        'updated_at': updatedAt,
+        'github_reviewed_at': githubReviewedAt,
+        'nvd_published_at': nvdPublishedAt,
+        'withdrawn_at': withdrawnAt,
+        'vulnerabilities':
+            vulnerabilities?.map((item) => item.toJson()).toList(),
+        'cvss': cvss?.toJson(),
+        if (cvssSeverities case final value?) 'cvss_severities': value.toJson(),
+        if (epss case final value?) 'epss': value.toJson(),
+        'cwes': cwes?.map((item) => item.toJson()).toList(),
+        'credits': credits?.map((item) => item.toJson()).toList(),
+      };
 }

@@ -7,29 +7,41 @@ part of 'issues_issues.dart';
 sealed class IssuesUpdateBodyIssueFieldValuesItemValue extends SdkUnion {
   const IssuesUpdateBodyIssueFieldValuesItemValue();
   factory IssuesUpdateBodyIssueFieldValuesItemValue.fromJson(Object? json) {
-    if (json is String) { return IssuesUpdateBodyIssueFieldValuesItemValueString(json); }
-    if (json is num) { return IssuesUpdateBodyIssueFieldValuesItemValueDouble(json.toDouble()); }
-    if (json is List) {
-      return IssuesUpdateBodyIssueFieldValuesItemValueList(json.map((item) => item as String).toList());
+    if (json is String) {
+      return IssuesUpdateBodyIssueFieldValuesItemValueString(json);
     }
-    throw FormatException("No variant matched for IssuesUpdateBodyIssueFieldValuesItemValue");
+    if (json is num) {
+      return IssuesUpdateBodyIssueFieldValuesItemValueDouble(json.toDouble());
+    }
+    if (json is List) {
+      return IssuesUpdateBodyIssueFieldValuesItemValueList(
+          json.map((item) => item as String).toList());
+    }
+    throw FormatException(
+        "No variant matched for IssuesUpdateBodyIssueFieldValuesItemValue");
   }
 }
 
-final class IssuesUpdateBodyIssueFieldValuesItemValueString extends IssuesUpdateBodyIssueFieldValuesItemValue {
+final class IssuesUpdateBodyIssueFieldValuesItemValueString
+    extends IssuesUpdateBodyIssueFieldValuesItemValue {
   final String value;
   const IssuesUpdateBodyIssueFieldValuesItemValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class IssuesUpdateBodyIssueFieldValuesItemValueDouble extends IssuesUpdateBodyIssueFieldValuesItemValue {
+final class IssuesUpdateBodyIssueFieldValuesItemValueDouble
+    extends IssuesUpdateBodyIssueFieldValuesItemValue {
   final double value;
   const IssuesUpdateBodyIssueFieldValuesItemValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class IssuesUpdateBodyIssueFieldValuesItemValueList extends IssuesUpdateBodyIssueFieldValuesItemValue {
+final class IssuesUpdateBodyIssueFieldValuesItemValueList
+    extends IssuesUpdateBodyIssueFieldValuesItemValue {
   final List<String> value;
   const IssuesUpdateBodyIssueFieldValuesItemValueList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

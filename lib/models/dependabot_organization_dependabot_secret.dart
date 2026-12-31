@@ -8,12 +8,16 @@ part of 'dependabot.dart';
 class OrganizationDependabotSecret implements SdkJsonModel {
   /// The name of the secret.
   final String name;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// Visibility of a secret
   final OrganizationDependabotSecretVisibility visibility;
+
   /// Optional `uri`-formatted value serialized in the `selected_repositories_url` wire field.
   final String? selectedRepositoriesUrl;
 
@@ -39,38 +43,56 @@ class OrganizationDependabotSecret implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? selectedRepositoriesUrl = sdkOmittedValue,
-  }) => OrganizationDependabotSecret(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as OrganizationDependabotSecretVisibility,
-    selectedRepositoriesUrl: identical(
-      selectedRepositoriesUrl,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoriesUrl : selectedRepositoriesUrl as String?,
-  );
+  }) =>
+      OrganizationDependabotSecret(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as OrganizationDependabotSecretVisibility,
+        selectedRepositoriesUrl: identical(
+          selectedRepositoriesUrl,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoriesUrl
+            : selectedRepositoriesUrl as String?,
+      );
 
   factory OrganizationDependabotSecret.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationDependabotSecret(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    visibility: sdkRequired<OrganizationDependabotSecretVisibility>(
-      json['visibility'] != null ? OrganizationDependabotSecretVisibility.fromJson(json['visibility'] as String) : null,
-      'visibility',
-    ),
-    selectedRepositoriesUrl: json['selected_repositories_url'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          OrganizationDependabotSecret(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            visibility: sdkRequired<OrganizationDependabotSecretVisibility>(
+              json['visibility'] != null
+                  ? OrganizationDependabotSecretVisibility.fromJson(
+                      json['visibility'] as String)
+                  : null,
+              'visibility',
+            ),
+            selectedRepositoriesUrl:
+                json['selected_repositories_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'visibility': visibility.toJson(),
-    if (selectedRepositoriesUrl case final value?) 'selected_repositories_url': value,
-  };
+        'name': name,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'visibility': visibility.toJson(),
+        if (selectedRepositoriesUrl case final value?)
+          'selected_repositories_url': value,
+      };
 }

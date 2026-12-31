@@ -5,24 +5,27 @@ part of 'dependabot.dart';
 
 // dependabot domain models
 final class DependabotListAlertsForEnterpriseSort {
-
   final String value;
 
   const DependabotListAlertsForEnterpriseSort._(this.value);
 
   factory DependabotListAlertsForEnterpriseSort.fromJson(String value) =>
-    DependabotListAlertsForEnterpriseSort._(value);
+      DependabotListAlertsForEnterpriseSort._(value);
 
   static const created = DependabotListAlertsForEnterpriseSort._('created');
   static const updated = DependabotListAlertsForEnterpriseSort._('updated');
-  static const epssPercentage = DependabotListAlertsForEnterpriseSort._('epss_percentage');
+  static const epssPercentage =
+      DependabotListAlertsForEnterpriseSort._('epss_percentage');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DependabotListAlertsForEnterpriseSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DependabotListAlertsForEnterpriseSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

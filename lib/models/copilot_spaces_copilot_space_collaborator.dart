@@ -7,50 +7,73 @@ part of 'copilot_spaces.dart';
 class CopilotSpaceCollaboratorUser implements SdkJsonModel {
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `string` value serialized in the `email` wire field.
   final String? email;
+
   /// Required `string` value serialized in the `login` wire field.
   final String login;
+
   /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String avatarUrl;
+
   /// Required `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `uri`-formatted value serialized in the `followers_url` wire field.
   final String followersUrl;
+
   /// Required `string` value serialized in the `following_url` wire field.
   final String followingUrl;
+
   /// Required `string` value serialized in the `gists_url` wire field.
   final String gistsUrl;
+
   /// Required `string` value serialized in the `starred_url` wire field.
   final String starredUrl;
+
   /// Required `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String subscriptionsUrl;
+
   /// Required `uri`-formatted value serialized in the `organizations_url` wire field.
   final String organizationsUrl;
+
   /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
+
   /// Required `string` value serialized in the `events_url` wire field.
   final String eventsUrl;
+
   /// Required `uri`-formatted value serialized in the `received_events_url` wire field.
   final String receivedEventsUrl;
+
   /// Required `string` value serialized in the `type` wire field.
   final String type;
+
   /// Required `boolean` value serialized in the `site_admin` wire field.
   final bool siteAdmin;
+
   /// Optional `string` value serialized in the `starred_at` wire field.
   final String? starredAt;
+
   /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
+
   /// The collaborator actor type.
   final CopilotSpaceCollaboratorUserActorType actorType;
+
   /// The role granted to the collaborator
   final CopilotSpaceCollaboratorUserRole role;
 
@@ -133,105 +156,163 @@ class CopilotSpaceCollaboratorUser implements SdkJsonModel {
     Object? userViewType = sdkOmittedValue,
     Object? actorType = sdkOmittedValue,
     Object? role = sdkOmittedValue,
-  }) => CopilotSpaceCollaboratorUser(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String,
-    subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue) ? this.subscriptionsUrl : subscriptionsUrl as String,
-    organizationsUrl: identical(organizationsUrl, sdkOmittedValue) ? this.organizationsUrl : organizationsUrl as String,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool,
-    starredAt: identical(starredAt, sdkOmittedValue) ? this.starredAt : starredAt as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-    actorType: identical(
-      actorType,
-      sdkOmittedValue,
-    ) ? this.actorType : actorType as CopilotSpaceCollaboratorUserActorType,
-    role: identical(role, sdkOmittedValue) ? this.role : role as CopilotSpaceCollaboratorUserRole,
-  );
+  }) =>
+      CopilotSpaceCollaboratorUser(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String,
+        subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue)
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String,
+        organizationsUrl: identical(organizationsUrl, sdkOmittedValue)
+            ? this.organizationsUrl
+            : organizationsUrl as String,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool,
+        starredAt: identical(starredAt, sdkOmittedValue)
+            ? this.starredAt
+            : starredAt as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+        actorType: identical(
+          actorType,
+          sdkOmittedValue,
+        )
+            ? this.actorType
+            : actorType as CopilotSpaceCollaboratorUserActorType,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as CopilotSpaceCollaboratorUserRole,
+      );
 
   factory CopilotSpaceCollaboratorUser.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpaceCollaboratorUser(
-    name: json['name'] as String?,
-    email: json['email'] as String?,
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-    gravatarId: json['gravatar_id'] as String?,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    followersUrl: sdkRequired<String>(json['followers_url'] as String?, 'followers_url'),
-    followingUrl: sdkRequired<String>(json['following_url'] as String?, 'following_url'),
-    gistsUrl: sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
-    starredUrl: sdkRequired<String>(json['starred_url'] as String?, 'starred_url'),
-    subscriptionsUrl: sdkRequired<String>(json['subscriptions_url'] as String?, 'subscriptions_url'),
-    organizationsUrl: sdkRequired<String>(json['organizations_url'] as String?, 'organizations_url'),
-    reposUrl: sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    receivedEventsUrl: sdkRequired<String>(json['received_events_url'] as String?, 'received_events_url'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    siteAdmin: sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
-    starredAt: json['starred_at'] as String?,
-    userViewType: json['user_view_type'] as String?,
-    actorType: sdkRequired<CopilotSpaceCollaboratorUserActorType>(
-      json['actor_type'] != null ? CopilotSpaceCollaboratorUserActorType.fromJson(json['actor_type'] as String) : null,
-      'actor_type',
-    ),
-    role: sdkRequired<CopilotSpaceCollaboratorUserRole>(
-      json['role'] != null ? CopilotSpaceCollaboratorUserRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          CopilotSpaceCollaboratorUser(
+            name: json['name'] as String?,
+            email: json['email'] as String?,
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            avatarUrl: sdkRequired<String>(
+                json['avatar_url'] as String?, 'avatar_url'),
+            gravatarId: json['gravatar_id'] as String?,
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            followersUrl: sdkRequired<String>(
+                json['followers_url'] as String?, 'followers_url'),
+            followingUrl: sdkRequired<String>(
+                json['following_url'] as String?, 'following_url'),
+            gistsUrl:
+                sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
+            starredUrl: sdkRequired<String>(
+                json['starred_url'] as String?, 'starred_url'),
+            subscriptionsUrl: sdkRequired<String>(
+                json['subscriptions_url'] as String?, 'subscriptions_url'),
+            organizationsUrl: sdkRequired<String>(
+                json['organizations_url'] as String?, 'organizations_url'),
+            reposUrl:
+                sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
+            eventsUrl: sdkRequired<String>(
+                json['events_url'] as String?, 'events_url'),
+            receivedEventsUrl: sdkRequired<String>(
+                json['received_events_url'] as String?, 'received_events_url'),
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            siteAdmin:
+                sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
+            starredAt: json['starred_at'] as String?,
+            userViewType: json['user_view_type'] as String?,
+            actorType: sdkRequired<CopilotSpaceCollaboratorUserActorType>(
+              json['actor_type'] != null
+                  ? CopilotSpaceCollaboratorUserActorType.fromJson(
+                      json['actor_type'] as String)
+                  : null,
+              'actor_type',
+            ),
+            role: sdkRequired<CopilotSpaceCollaboratorUserRole>(
+              json['role'] != null
+                  ? CopilotSpaceCollaboratorUserRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (email case final value?) 'email': value,
-    'login': login,
-    'id': id,
-    'node_id': nodeId,
-    'avatar_url': avatarUrl,
-    'gravatar_id': gravatarId,
-    'url': url,
-    'html_url': htmlUrl,
-    'followers_url': followersUrl,
-    'following_url': followingUrl,
-    'gists_url': gistsUrl,
-    'starred_url': starredUrl,
-    'subscriptions_url': subscriptionsUrl,
-    'organizations_url': organizationsUrl,
-    'repos_url': reposUrl,
-    'events_url': eventsUrl,
-    'received_events_url': receivedEventsUrl,
-    'type': type,
-    'site_admin': siteAdmin,
-    if (starredAt case final value?) 'starred_at': value,
-    if (userViewType case final value?) 'user_view_type': value,
-    'actor_type': actorType.toJson(),
-    'role': role.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (email case final value?) 'email': value,
+        'login': login,
+        'id': id,
+        'node_id': nodeId,
+        'avatar_url': avatarUrl,
+        'gravatar_id': gravatarId,
+        'url': url,
+        'html_url': htmlUrl,
+        'followers_url': followersUrl,
+        'following_url': followingUrl,
+        'gists_url': gistsUrl,
+        'starred_url': starredUrl,
+        'subscriptions_url': subscriptionsUrl,
+        'organizations_url': organizationsUrl,
+        'repos_url': reposUrl,
+        'events_url': eventsUrl,
+        'received_events_url': receivedEventsUrl,
+        'type': type,
+        'site_admin': siteAdmin,
+        if (starredAt case final value?) 'starred_at': value,
+        if (userViewType case final value?) 'user_view_type': value,
+        'actor_type': actorType.toJson(),
+        'role': role.toJson(),
+      };
 }
 
 class CopilotSpaceCollaboratorTeam implements SdkJsonModel {
   /// The collaborator actor type.
   final CopilotSpaceCollaboratorTeamActorType actorType;
+
   /// The role granted to the collaborator
   final CopilotSpaceCollaboratorTeamRole role;
   final int id;
@@ -304,79 +385,115 @@ class CopilotSpaceCollaboratorTeam implements SdkJsonModel {
     Object? repositoriesUrl = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? parent = sdkOmittedValue,
-  }) => CopilotSpaceCollaboratorTeam(
-    actorType: identical(
-      actorType,
-      sdkOmittedValue,
-    ) ? this.actorType : actorType as CopilotSpaceCollaboratorTeamActorType,
-    role: identical(role, sdkOmittedValue) ? this.role : role as CopilotSpaceCollaboratorTeamRole,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CopilotSpaceCollaboratorTeamType,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    privacy: identical(privacy, sdkOmittedValue) ? this.privacy : privacy as String?,
-    notificationSetting: identical(
-      notificationSetting,
-      sdkOmittedValue,
-    ) ? this.notificationSetting : notificationSetting as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String?,
-    repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue) ? this.repositoriesUrl : repositoriesUrl as String?,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as int?,
-    parent: identical(parent, sdkOmittedValue) ? this.parent : parent as dynamic,
-  );
+  }) =>
+      CopilotSpaceCollaboratorTeam(
+        actorType: identical(
+          actorType,
+          sdkOmittedValue,
+        )
+            ? this.actorType
+            : actorType as CopilotSpaceCollaboratorTeamActorType,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as CopilotSpaceCollaboratorTeamRole,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CopilotSpaceCollaboratorTeamType,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        privacy: identical(privacy, sdkOmittedValue)
+            ? this.privacy
+            : privacy as String?,
+        notificationSetting: identical(
+          notificationSetting,
+          sdkOmittedValue,
+        )
+            ? this.notificationSetting
+            : notificationSetting as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String?,
+        repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue)
+            ? this.repositoriesUrl
+            : repositoriesUrl as String?,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as int?,
+        parent: identical(parent, sdkOmittedValue)
+            ? this.parent
+            : parent as dynamic,
+      );
 
   factory CopilotSpaceCollaboratorTeam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpaceCollaboratorTeam(
-    actorType: sdkRequired<CopilotSpaceCollaboratorTeamActorType>(
-      json['actor_type'] != null ? CopilotSpaceCollaboratorTeamActorType.fromJson(json['actor_type'] as String) : null,
-      'actor_type',
-    ),
-    role: sdkRequired<CopilotSpaceCollaboratorTeamRole>(
-      json['role'] != null ? CopilotSpaceCollaboratorTeamRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    type: sdkRequired<CopilotSpaceCollaboratorTeamType>(
-      json['type'] != null ? CopilotSpaceCollaboratorTeamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    description: json['description'] as String?,
-    privacy: json['privacy'] as String?,
-    notificationSetting: json['notification_setting'] as String?,
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    membersUrl: json['members_url'] as String?,
-    repositoriesUrl: json['repositories_url'] as String?,
-    organizationId: (json['organization_id'] as num?)?.toInt(),
-    parent: json['parent'],
-  ), json);
+      sdkKeepRawJson(
+          CopilotSpaceCollaboratorTeam(
+            actorType: sdkRequired<CopilotSpaceCollaboratorTeamActorType>(
+              json['actor_type'] != null
+                  ? CopilotSpaceCollaboratorTeamActorType.fromJson(
+                      json['actor_type'] as String)
+                  : null,
+              'actor_type',
+            ),
+            role: sdkRequired<CopilotSpaceCollaboratorTeamRole>(
+              json['role'] != null
+                  ? CopilotSpaceCollaboratorTeamRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+            type: sdkRequired<CopilotSpaceCollaboratorTeamType>(
+              json['type'] != null
+                  ? CopilotSpaceCollaboratorTeamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            description: json['description'] as String?,
+            privacy: json['privacy'] as String?,
+            notificationSetting: json['notification_setting'] as String?,
+            url: json['url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            membersUrl: json['members_url'] as String?,
+            repositoriesUrl: json['repositories_url'] as String?,
+            organizationId: (json['organization_id'] as num?)?.toInt(),
+            parent: json['parent'],
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'actor_type': actorType.toJson(),
-    'role': role.toJson(),
-    'id': id,
-    'node_id': nodeId,
-    'name': name,
-    'slug': slug,
-    'type': type.toJson(),
-    if (description case final value?) 'description': value,
-    if (privacy case final value?) 'privacy': value,
-    if (notificationSetting case final value?) 'notification_setting': value,
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (membersUrl case final value?) 'members_url': value,
-    if (repositoriesUrl case final value?) 'repositories_url': value,
-    if (organizationId case final value?) 'organization_id': value,
-    if (parent case final value?) 'parent': value,
-  };
+        'actor_type': actorType.toJson(),
+        'role': role.toJson(),
+        'id': id,
+        'node_id': nodeId,
+        'name': name,
+        'slug': slug,
+        'type': type.toJson(),
+        if (description case final value?) 'description': value,
+        if (privacy case final value?) 'privacy': value,
+        if (notificationSetting case final value?)
+          'notification_setting': value,
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (membersUrl case final value?) 'members_url': value,
+        if (repositoriesUrl case final value?) 'repositories_url': value,
+        if (organizationId case final value?) 'organization_id': value,
+        if (parent case final value?) 'parent': value,
+      };
 }
 
 sealed class CopilotSpaceCollaborator extends SdkUnion {
@@ -385,18 +502,24 @@ sealed class CopilotSpaceCollaborator extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = CopilotSpaceCollaboratorUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CopilotSpaceCollaboratorUserModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CopilotSpaceCollaboratorUserModel(value);
+        }
       } catch (_) {}
       try {
         final value = CopilotSpaceCollaboratorTeam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CopilotSpaceCollaboratorTeamModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CopilotSpaceCollaboratorTeamModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return CopilotSpaceCollaboratorUserModel(CopilotSpaceCollaboratorUser.fromJson(json as Map<String, dynamic>));
+      return CopilotSpaceCollaboratorUserModel(
+          CopilotSpaceCollaboratorUser.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return CopilotSpaceCollaboratorTeamModel(CopilotSpaceCollaboratorTeam.fromJson(json as Map<String, dynamic>));
+      return CopilotSpaceCollaboratorTeamModel(
+          CopilotSpaceCollaboratorTeam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for CopilotSpaceCollaborator");
   }
@@ -405,11 +528,13 @@ sealed class CopilotSpaceCollaborator extends SdkUnion {
 final class CopilotSpaceCollaboratorUserModel extends CopilotSpaceCollaborator {
   final CopilotSpaceCollaboratorUser value;
   const CopilotSpaceCollaboratorUserModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CopilotSpaceCollaboratorTeamModel extends CopilotSpaceCollaborator {
   final CopilotSpaceCollaboratorTeam value;
   const CopilotSpaceCollaboratorTeamModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

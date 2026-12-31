@@ -9,10 +9,12 @@ part of 'secret_scanning_secret_scanning_location.dart';
 class SecretScanningLocationPullRequestTitle implements SdkJsonModel {
   /// The API URL to get the pull request where the secret was detected.
   final String pullRequestTitleUrl;
+
   /// The GitHub URL for the pull request where the secret was detected.
   final String? htmlUrl;
 
-  const SecretScanningLocationPullRequestTitle({required this.pullRequestTitleUrl, this.htmlUrl});
+  const SecretScanningLocationPullRequestTitle(
+      {required this.pullRequestTitleUrl, this.htmlUrl});
 
   SecretScanningLocationPullRequestTitle Function({
     String pullRequestTitleUrl,
@@ -22,23 +24,33 @@ class SecretScanningLocationPullRequestTitle implements SdkJsonModel {
   SecretScanningLocationPullRequestTitle _copyWith({
     Object? pullRequestTitleUrl = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => SecretScanningLocationPullRequestTitle(
-    pullRequestTitleUrl: identical(
-      pullRequestTitleUrl,
-      sdkOmittedValue,
-    ) ? this.pullRequestTitleUrl : pullRequestTitleUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      SecretScanningLocationPullRequestTitle(
+        pullRequestTitleUrl: identical(
+          pullRequestTitleUrl,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestTitleUrl
+            : pullRequestTitleUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory SecretScanningLocationPullRequestTitle.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningLocationPullRequestTitle(
-    pullRequestTitleUrl: sdkRequired<String>(json['pull_request_title_url'] as String?, 'pull_request_title_url'),
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory SecretScanningLocationPullRequestTitle.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningLocationPullRequestTitle(
+            pullRequestTitleUrl: sdkRequired<String>(
+                json['pull_request_title_url'] as String?,
+                'pull_request_title_url'),
+            htmlUrl: json['html_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pull_request_title_url': pullRequestTitleUrl,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        'pull_request_title_url': pullRequestTitleUrl,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }

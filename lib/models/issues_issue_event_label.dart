@@ -8,26 +8,33 @@ part of 'issues_issue.dart';
 class IssueEventLabel implements SdkJsonModel {
   /// Required `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Required `string` value serialized in the `color` wire field.
   final String? color;
 
   const IssueEventLabel({required this.name, required this.color});
 
-  IssueEventLabel Function({String? name, String? color}) get copyWith => _copyWith;
+  IssueEventLabel Function({String? name, String? color}) get copyWith =>
+      _copyWith;
 
-  IssueEventLabel _copyWith({Object? name = sdkOmittedValue, Object? color = sdkOmittedValue}) => IssueEventLabel(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String?,
-  );
+  IssueEventLabel _copyWith(
+          {Object? name = sdkOmittedValue, Object? color = sdkOmittedValue}) =>
+      IssueEventLabel(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        color:
+            identical(color, sdkOmittedValue) ? this.color : color as String?,
+      );
 
-  factory IssueEventLabel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueEventLabel(
-    name: json['name'] as String?,
-    color: json['color'] as String?,
-  ), json);
+  factory IssueEventLabel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      IssueEventLabel(
+        name: json['name'] as String?,
+        color: json['color'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'color': color,
-  };
+        'name': name,
+        'color': color,
+      };
 }

@@ -6,333 +6,442 @@ part of 'inline.dart';
 // Inline operation models
 /// Optional enumerated value serialized in the `organization_administration` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration
+          ._(value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration
+          ._('read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration
-      && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `organization_hooks` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks
+          ._(value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks
+          ._('read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks
-      && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `organization_packages` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages
+          ._(value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages
+          ._('read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages
-      && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `organization_plan` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan
+          ._(value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan
+          ._('read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `organization_projects` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects
+          ._(value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects
+          ._('read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects
-      && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `organization_secrets` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets
+          ._(value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets
+          ._('read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets
-      && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `organization_self_hosted_runners` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners
+          ._(value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners
+          ._('read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners
-      && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `organization_user_blocking` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking
+          ._(value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking
+          ._('read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking
-      && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `packages` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages
+          ._(value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages
+          ._('read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `pages` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages._(
+          value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages._(
+          'read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `pull_requests` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests
+          ._(value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests
+          ._('read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `repository_hooks` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks
+          ._(value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks
+          ._('read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `repository_projects` wire field.
 final class WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects {
-
   final String value;
 
-  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects._(this.value);
+  const WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects._(
+      this.value);
 
-  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects.fromJson(String value) =>
-    WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects._(value);
+  factory WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects.fromJson(
+          String value) =>
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects
+          ._(value);
 
-  static const read = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects._('read');
-  static const write = WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects._('write');
+  static const read =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects
+          ._('read');
+  static const write =
+      WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects
-      && other.value == value;
+      other
+          is WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

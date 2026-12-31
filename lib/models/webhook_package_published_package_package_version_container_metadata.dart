@@ -5,15 +5,19 @@ part of 'webhook_package_published.dart';
 
 // webhook_package_published domain models
 /// Optional object value serialized in the `container_metadata` wire field.
-class WebhookPackagePublishedPackagePackageVersionContainerMetadata implements SdkJsonModel {
+class WebhookPackagePublishedPackagePackageVersionContainerMetadata
+    implements SdkJsonModel {
   /// Optional object value serialized in the `labels` wire field.
   final Map<String, dynamic>? labels;
+
   /// Optional object value serialized in the `manifest` wire field.
   final Map<String, dynamic>? manifest;
+
   /// Optional object value serialized in the `tag` wire field.
   final WebhookPackagePublishedPackagePackageVersionContainerMetadataTag? tag;
 
-  const WebhookPackagePublishedPackagePackageVersionContainerMetadata({this.labels, this.manifest, this.tag});
+  const WebhookPackagePublishedPackagePackageVersionContainerMetadata(
+      {this.labels, this.manifest, this.tag});
 
   WebhookPackagePublishedPackagePackageVersionContainerMetadata Function({
     Map<String, dynamic>? labels,
@@ -25,106 +29,159 @@ class WebhookPackagePublishedPackagePackageVersionContainerMetadata implements S
     Object? labels = sdkOmittedValue,
     Object? manifest = sdkOmittedValue,
     Object? tag = sdkOmittedValue,
-  }) => WebhookPackagePublishedPackagePackageVersionContainerMetadata(
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as Map<String, dynamic>?,
-    manifest: identical(manifest, sdkOmittedValue) ? this.manifest : manifest as Map<String, dynamic>?,
-    tag: identical(
-      tag,
-      sdkOmittedValue,
-    ) ? this.tag : tag as WebhookPackagePublishedPackagePackageVersionContainerMetadataTag?,
-  );
+  }) =>
+      WebhookPackagePublishedPackagePackageVersionContainerMetadata(
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as Map<String, dynamic>?,
+        manifest: identical(manifest, sdkOmittedValue)
+            ? this.manifest
+            : manifest as Map<String, dynamic>?,
+        tag: identical(
+          tag,
+          sdkOmittedValue,
+        )
+            ? this.tag
+            : tag
+                as WebhookPackagePublishedPackagePackageVersionContainerMetadataTag?,
+      );
 
-  factory WebhookPackagePublishedPackagePackageVersionContainerMetadata.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPackagePublishedPackagePackageVersionContainerMetadata(
-    labels: json['labels'] == null ? null : json['labels'] as Map<String, dynamic>,
-    manifest: json['manifest'] == null ? null : json['manifest'] as Map<String, dynamic>,
-    tag: json['tag'] != null
-      ? WebhookPackagePublishedPackagePackageVersionContainerMetadataTag.fromJson(json['tag'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory WebhookPackagePublishedPackagePackageVersionContainerMetadata.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPackagePublishedPackagePackageVersionContainerMetadata(
+            labels: json['labels'] == null
+                ? null
+                : json['labels'] as Map<String, dynamic>,
+            manifest: json['manifest'] == null
+                ? null
+                : json['manifest'] as Map<String, dynamic>,
+            tag: json['tag'] != null
+                ? WebhookPackagePublishedPackagePackageVersionContainerMetadataTag
+                    .fromJson(json['tag'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (labels case final value?) 'labels': value,
-    if (manifest case final value?) 'manifest': value,
-    if (tag case final value?) 'tag': value.toJson(),
-  };
+        if (labels case final value?) 'labels': value,
+        if (manifest case final value?) 'manifest': value,
+        if (tag case final value?) 'tag': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `npm_metadata` wire field.
-class WebhookPackagePublishedPackagePackageVersionNpmMetadata implements SdkJsonModel {
+class WebhookPackagePublishedPackagePackageVersionNpmMetadata
+    implements SdkJsonModel {
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `string` value serialized in the `version` wire field.
   final String? version;
+
   /// Optional `string` value serialized in the `npm_user` wire field.
   final String? npmUser;
+
   /// Optional object value serialized in the `author` wire field.
   final Map<String, dynamic>? author;
+
   /// Optional object value serialized in the `bugs` wire field.
   final Map<String, dynamic>? bugs;
+
   /// Optional object value serialized in the `dependencies` wire field.
   final Map<String, dynamic>? dependencies;
+
   /// Optional object value serialized in the `dev_dependencies` wire field.
   final Map<String, dynamic>? devDependencies;
+
   /// Optional object value serialized in the `peer_dependencies` wire field.
   final Map<String, dynamic>? peerDependencies;
+
   /// Optional object value serialized in the `optional_dependencies` wire field.
   final Map<String, dynamic>? optionalDependencies;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Optional object value serialized in the `dist` wire field.
   final Map<String, dynamic>? dist;
+
   /// Optional `string` value serialized in the `git_head` wire field.
   final String? gitHead;
+
   /// Optional `string` value serialized in the `homepage` wire field.
   final String? homepage;
+
   /// Optional `string` value serialized in the `license` wire field.
   final String? license;
+
   /// Optional `string` value serialized in the `main` wire field.
   final String? main;
+
   /// Optional object value serialized in the `repository` wire field.
   final Map<String, dynamic>? repository;
+
   /// Optional object value serialized in the `scripts` wire field.
   final Map<String, dynamic>? scripts;
+
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// Optional `string` value serialized in the `node_version` wire field.
   final String? nodeVersion;
+
   /// Optional `string` value serialized in the `npm_version` wire field.
   final String? npmVersion;
+
   /// Optional `boolean` value serialized in the `has_shrinkwrap` wire field.
   final bool? hasShrinkwrap;
+
   /// Optional array value serialized in the `maintainers` wire field.
   final List<Map<String, dynamic>>? maintainers;
+
   /// Optional array value serialized in the `contributors` wire field.
   final List<Map<String, dynamic>>? contributors;
+
   /// Optional object value serialized in the `engines` wire field.
   final Map<String, dynamic>? engines;
+
   /// Optional array value serialized in the `keywords` wire field.
   final List<String>? keywords;
+
   /// Optional array value serialized in the `files` wire field.
   final List<String>? files;
+
   /// Optional object value serialized in the `bin` wire field.
   final Map<String, dynamic>? bin;
+
   /// Optional object value serialized in the `man` wire field.
   final Map<String, dynamic>? man;
+
   /// Optional object value serialized in the `directories` wire field.
   final Map<String, dynamic>? directories;
+
   /// Optional array value serialized in the `os` wire field.
   final List<String>? os;
+
   /// Optional array value serialized in the `cpu` wire field.
   final List<String>? cpu;
+
   /// Optional `string` value serialized in the `readme` wire field.
   final String? readme;
+
   /// Optional `string` value serialized in the `installation_command` wire field.
   final String? installationCommand;
+
   /// Optional `integer` value serialized in the `release_id` wire field.
   final int? releaseId;
+
   /// Optional `string` value serialized in the `commit_oid` wire field.
   final String? commitOid;
+
   /// Optional `boolean` value serialized in the `published_via_actions` wire field.
   final bool? publishedViaActions;
+
   /// Optional `integer` value serialized in the `deleted_by_id` wire field.
   final int? deletedById;
 
@@ -246,148 +303,248 @@ class WebhookPackagePublishedPackagePackageVersionNpmMetadata implements SdkJson
     Object? commitOid = sdkOmittedValue,
     Object? publishedViaActions = sdkOmittedValue,
     Object? deletedById = sdkOmittedValue,
-  }) => WebhookPackagePublishedPackagePackageVersionNpmMetadata(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    npmUser: identical(npmUser, sdkOmittedValue) ? this.npmUser : npmUser as String?,
-    author: identical(author, sdkOmittedValue) ? this.author : author as Map<String, dynamic>?,
-    bugs: identical(bugs, sdkOmittedValue) ? this.bugs : bugs as Map<String, dynamic>?,
-    dependencies: identical(dependencies, sdkOmittedValue) ? this.dependencies : dependencies as Map<String, dynamic>?,
-    devDependencies: identical(
-      devDependencies,
-      sdkOmittedValue,
-    ) ? this.devDependencies : devDependencies as Map<String, dynamic>?,
-    peerDependencies: identical(
-      peerDependencies,
-      sdkOmittedValue,
-    ) ? this.peerDependencies : peerDependencies as Map<String, dynamic>?,
-    optionalDependencies: identical(
-      optionalDependencies,
-      sdkOmittedValue,
-    ) ? this.optionalDependencies : optionalDependencies as Map<String, dynamic>?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    dist: identical(dist, sdkOmittedValue) ? this.dist : dist as Map<String, dynamic>?,
-    gitHead: identical(gitHead, sdkOmittedValue) ? this.gitHead : gitHead as String?,
-    homepage: identical(homepage, sdkOmittedValue) ? this.homepage : homepage as String?,
-    license: identical(license, sdkOmittedValue) ? this.license : license as String?,
-    main: identical(main, sdkOmittedValue) ? this.main : main as String?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as Map<String, dynamic>?,
-    scripts: identical(scripts, sdkOmittedValue) ? this.scripts : scripts as Map<String, dynamic>?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    nodeVersion: identical(nodeVersion, sdkOmittedValue) ? this.nodeVersion : nodeVersion as String?,
-    npmVersion: identical(npmVersion, sdkOmittedValue) ? this.npmVersion : npmVersion as String?,
-    hasShrinkwrap: identical(hasShrinkwrap, sdkOmittedValue) ? this.hasShrinkwrap : hasShrinkwrap as bool?,
-    maintainers: identical(
-      maintainers,
-      sdkOmittedValue,
-    ) ? this.maintainers : maintainers as List<Map<String, dynamic>>?,
-    contributors: identical(
-      contributors,
-      sdkOmittedValue,
-    ) ? this.contributors : contributors as List<Map<String, dynamic>>?,
-    engines: identical(engines, sdkOmittedValue) ? this.engines : engines as Map<String, dynamic>?,
-    keywords: identical(keywords, sdkOmittedValue) ? this.keywords : keywords as List<String>?,
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<String>?,
-    bin: identical(bin, sdkOmittedValue) ? this.bin : bin as Map<String, dynamic>?,
-    man: identical(man, sdkOmittedValue) ? this.man : man as Map<String, dynamic>?,
-    directories: identical(directories, sdkOmittedValue) ? this.directories : directories as Map<String, dynamic>?,
-    os: identical(os, sdkOmittedValue) ? this.os : os as List<String>?,
-    cpu: identical(cpu, sdkOmittedValue) ? this.cpu : cpu as List<String>?,
-    readme: identical(readme, sdkOmittedValue) ? this.readme : readme as String?,
-    installationCommand: identical(
-      installationCommand,
-      sdkOmittedValue,
-    ) ? this.installationCommand : installationCommand as String?,
-    releaseId: identical(releaseId, sdkOmittedValue) ? this.releaseId : releaseId as int?,
-    commitOid: identical(commitOid, sdkOmittedValue) ? this.commitOid : commitOid as String?,
-    publishedViaActions: identical(
-      publishedViaActions,
-      sdkOmittedValue,
-    ) ? this.publishedViaActions : publishedViaActions as bool?,
-    deletedById: identical(deletedById, sdkOmittedValue) ? this.deletedById : deletedById as int?,
-  );
+  }) =>
+      WebhookPackagePublishedPackagePackageVersionNpmMetadata(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        npmUser: identical(npmUser, sdkOmittedValue)
+            ? this.npmUser
+            : npmUser as String?,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as Map<String, dynamic>?,
+        bugs: identical(bugs, sdkOmittedValue)
+            ? this.bugs
+            : bugs as Map<String, dynamic>?,
+        dependencies: identical(dependencies, sdkOmittedValue)
+            ? this.dependencies
+            : dependencies as Map<String, dynamic>?,
+        devDependencies: identical(
+          devDependencies,
+          sdkOmittedValue,
+        )
+            ? this.devDependencies
+            : devDependencies as Map<String, dynamic>?,
+        peerDependencies: identical(
+          peerDependencies,
+          sdkOmittedValue,
+        )
+            ? this.peerDependencies
+            : peerDependencies as Map<String, dynamic>?,
+        optionalDependencies: identical(
+          optionalDependencies,
+          sdkOmittedValue,
+        )
+            ? this.optionalDependencies
+            : optionalDependencies as Map<String, dynamic>?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        dist: identical(dist, sdkOmittedValue)
+            ? this.dist
+            : dist as Map<String, dynamic>?,
+        gitHead: identical(gitHead, sdkOmittedValue)
+            ? this.gitHead
+            : gitHead as String?,
+        homepage: identical(homepage, sdkOmittedValue)
+            ? this.homepage
+            : homepage as String?,
+        license: identical(license, sdkOmittedValue)
+            ? this.license
+            : license as String?,
+        main: identical(main, sdkOmittedValue) ? this.main : main as String?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as Map<String, dynamic>?,
+        scripts: identical(scripts, sdkOmittedValue)
+            ? this.scripts
+            : scripts as Map<String, dynamic>?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        nodeVersion: identical(nodeVersion, sdkOmittedValue)
+            ? this.nodeVersion
+            : nodeVersion as String?,
+        npmVersion: identical(npmVersion, sdkOmittedValue)
+            ? this.npmVersion
+            : npmVersion as String?,
+        hasShrinkwrap: identical(hasShrinkwrap, sdkOmittedValue)
+            ? this.hasShrinkwrap
+            : hasShrinkwrap as bool?,
+        maintainers: identical(
+          maintainers,
+          sdkOmittedValue,
+        )
+            ? this.maintainers
+            : maintainers as List<Map<String, dynamic>>?,
+        contributors: identical(
+          contributors,
+          sdkOmittedValue,
+        )
+            ? this.contributors
+            : contributors as List<Map<String, dynamic>>?,
+        engines: identical(engines, sdkOmittedValue)
+            ? this.engines
+            : engines as Map<String, dynamic>?,
+        keywords: identical(keywords, sdkOmittedValue)
+            ? this.keywords
+            : keywords as List<String>?,
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<String>?,
+        bin: identical(bin, sdkOmittedValue)
+            ? this.bin
+            : bin as Map<String, dynamic>?,
+        man: identical(man, sdkOmittedValue)
+            ? this.man
+            : man as Map<String, dynamic>?,
+        directories: identical(directories, sdkOmittedValue)
+            ? this.directories
+            : directories as Map<String, dynamic>?,
+        os: identical(os, sdkOmittedValue) ? this.os : os as List<String>?,
+        cpu: identical(cpu, sdkOmittedValue) ? this.cpu : cpu as List<String>?,
+        readme: identical(readme, sdkOmittedValue)
+            ? this.readme
+            : readme as String?,
+        installationCommand: identical(
+          installationCommand,
+          sdkOmittedValue,
+        )
+            ? this.installationCommand
+            : installationCommand as String?,
+        releaseId: identical(releaseId, sdkOmittedValue)
+            ? this.releaseId
+            : releaseId as int?,
+        commitOid: identical(commitOid, sdkOmittedValue)
+            ? this.commitOid
+            : commitOid as String?,
+        publishedViaActions: identical(
+          publishedViaActions,
+          sdkOmittedValue,
+        )
+            ? this.publishedViaActions
+            : publishedViaActions as bool?,
+        deletedById: identical(deletedById, sdkOmittedValue)
+            ? this.deletedById
+            : deletedById as int?,
+      );
 
-  factory WebhookPackagePublishedPackagePackageVersionNpmMetadata.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPackagePublishedPackagePackageVersionNpmMetadata(
-    name: json['name'] as String?,
-    version: json['version'] as String?,
-    npmUser: json['npm_user'] as String?,
-    author: json['author'] == null ? null : json['author'] as Map<String, dynamic>,
-    bugs: json['bugs'] == null ? null : json['bugs'] as Map<String, dynamic>,
-    dependencies: json['dependencies'] == null ? null : json['dependencies'] as Map<String, dynamic>,
-    devDependencies: json['dev_dependencies'] == null ? null : json['dev_dependencies'] as Map<String, dynamic>,
-    peerDependencies: json['peer_dependencies'] == null ? null : json['peer_dependencies'] as Map<String, dynamic>,
-    optionalDependencies: json['optional_dependencies'] == null
-      ? null
-      : json['optional_dependencies'] as Map<String, dynamic>,
-    description: json['description'] as String?,
-    dist: json['dist'] == null ? null : json['dist'] as Map<String, dynamic>,
-    gitHead: json['git_head'] as String?,
-    homepage: json['homepage'] as String?,
-    license: json['license'] as String?,
-    main: json['main'] as String?,
-    repository: json['repository'] == null ? null : json['repository'] as Map<String, dynamic>,
-    scripts: json['scripts'] == null ? null : json['scripts'] as Map<String, dynamic>,
-    id: json['id'] as String?,
-    nodeVersion: json['node_version'] as String?,
-    npmVersion: json['npm_version'] as String?,
-    hasShrinkwrap: json['has_shrinkwrap'] as bool?,
-    maintainers: (json['maintainers'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-    contributors: (json['contributors'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-    engines: json['engines'] == null ? null : json['engines'] as Map<String, dynamic>,
-    keywords: (json['keywords'] as List?)?.map((e) => e as String).toList(),
-    files: (json['files'] as List?)?.map((e) => e as String).toList(),
-    bin: json['bin'] == null ? null : json['bin'] as Map<String, dynamic>,
-    man: json['man'] == null ? null : json['man'] as Map<String, dynamic>,
-    directories: json['directories'] == null ? null : json['directories'] as Map<String, dynamic>,
-    os: (json['os'] as List?)?.map((e) => e as String).toList(),
-    cpu: (json['cpu'] as List?)?.map((e) => e as String).toList(),
-    readme: json['readme'] as String?,
-    installationCommand: json['installation_command'] as String?,
-    releaseId: (json['release_id'] as num?)?.toInt(),
-    commitOid: json['commit_oid'] as String?,
-    publishedViaActions: json['published_via_actions'] as bool?,
-    deletedById: (json['deleted_by_id'] as num?)?.toInt(),
-  ), json);
+  factory WebhookPackagePublishedPackagePackageVersionNpmMetadata.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPackagePublishedPackagePackageVersionNpmMetadata(
+            name: json['name'] as String?,
+            version: json['version'] as String?,
+            npmUser: json['npm_user'] as String?,
+            author: json['author'] == null
+                ? null
+                : json['author'] as Map<String, dynamic>,
+            bugs: json['bugs'] == null
+                ? null
+                : json['bugs'] as Map<String, dynamic>,
+            dependencies: json['dependencies'] == null
+                ? null
+                : json['dependencies'] as Map<String, dynamic>,
+            devDependencies: json['dev_dependencies'] == null
+                ? null
+                : json['dev_dependencies'] as Map<String, dynamic>,
+            peerDependencies: json['peer_dependencies'] == null
+                ? null
+                : json['peer_dependencies'] as Map<String, dynamic>,
+            optionalDependencies: json['optional_dependencies'] == null
+                ? null
+                : json['optional_dependencies'] as Map<String, dynamic>,
+            description: json['description'] as String?,
+            dist: json['dist'] == null
+                ? null
+                : json['dist'] as Map<String, dynamic>,
+            gitHead: json['git_head'] as String?,
+            homepage: json['homepage'] as String?,
+            license: json['license'] as String?,
+            main: json['main'] as String?,
+            repository: json['repository'] == null
+                ? null
+                : json['repository'] as Map<String, dynamic>,
+            scripts: json['scripts'] == null
+                ? null
+                : json['scripts'] as Map<String, dynamic>,
+            id: json['id'] as String?,
+            nodeVersion: json['node_version'] as String?,
+            npmVersion: json['npm_version'] as String?,
+            hasShrinkwrap: json['has_shrinkwrap'] as bool?,
+            maintainers: (json['maintainers'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+            contributors: (json['contributors'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+            engines: json['engines'] == null
+                ? null
+                : json['engines'] as Map<String, dynamic>,
+            keywords:
+                (json['keywords'] as List?)?.map((e) => e as String).toList(),
+            files: (json['files'] as List?)?.map((e) => e as String).toList(),
+            bin: json['bin'] == null
+                ? null
+                : json['bin'] as Map<String, dynamic>,
+            man: json['man'] == null
+                ? null
+                : json['man'] as Map<String, dynamic>,
+            directories: json['directories'] == null
+                ? null
+                : json['directories'] as Map<String, dynamic>,
+            os: (json['os'] as List?)?.map((e) => e as String).toList(),
+            cpu: (json['cpu'] as List?)?.map((e) => e as String).toList(),
+            readme: json['readme'] as String?,
+            installationCommand: json['installation_command'] as String?,
+            releaseId: (json['release_id'] as num?)?.toInt(),
+            commitOid: json['commit_oid'] as String?,
+            publishedViaActions: json['published_via_actions'] as bool?,
+            deletedById: (json['deleted_by_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (version case final value?) 'version': value,
-    if (npmUser case final value?) 'npm_user': value,
-    if (author case final value?) 'author': value,
-    if (bugs case final value?) 'bugs': value,
-    if (dependencies case final value?) 'dependencies': value,
-    if (devDependencies case final value?) 'dev_dependencies': value,
-    if (peerDependencies case final value?) 'peer_dependencies': value,
-    if (optionalDependencies case final value?) 'optional_dependencies': value,
-    if (description case final value?) 'description': value,
-    if (dist case final value?) 'dist': value,
-    if (gitHead case final value?) 'git_head': value,
-    if (homepage case final value?) 'homepage': value,
-    if (license case final value?) 'license': value,
-    if (main case final value?) 'main': value,
-    if (repository case final value?) 'repository': value,
-    if (scripts case final value?) 'scripts': value,
-    if (id case final value?) 'id': value,
-    if (nodeVersion case final value?) 'node_version': value,
-    if (npmVersion case final value?) 'npm_version': value,
-    if (hasShrinkwrap case final value?) 'has_shrinkwrap': value,
-    if (maintainers case final value?) 'maintainers': value,
-    if (contributors case final value?) 'contributors': value,
-    if (engines case final value?) 'engines': value,
-    if (keywords case final value?) 'keywords': value,
-    if (files case final value?) 'files': value,
-    if (bin case final value?) 'bin': value,
-    if (man case final value?) 'man': value,
-    if (directories case final value?) 'directories': value,
-    if (os case final value?) 'os': value,
-    if (cpu case final value?) 'cpu': value,
-    if (readme case final value?) 'readme': value,
-    if (installationCommand case final value?) 'installation_command': value,
-    if (releaseId case final value?) 'release_id': value,
-    if (commitOid case final value?) 'commit_oid': value,
-    if (publishedViaActions case final value?) 'published_via_actions': value,
-    if (deletedById case final value?) 'deleted_by_id': value,
-  };
+        if (name case final value?) 'name': value,
+        if (version case final value?) 'version': value,
+        if (npmUser case final value?) 'npm_user': value,
+        if (author case final value?) 'author': value,
+        if (bugs case final value?) 'bugs': value,
+        if (dependencies case final value?) 'dependencies': value,
+        if (devDependencies case final value?) 'dev_dependencies': value,
+        if (peerDependencies case final value?) 'peer_dependencies': value,
+        if (optionalDependencies case final value?)
+          'optional_dependencies': value,
+        if (description case final value?) 'description': value,
+        if (dist case final value?) 'dist': value,
+        if (gitHead case final value?) 'git_head': value,
+        if (homepage case final value?) 'homepage': value,
+        if (license case final value?) 'license': value,
+        if (main case final value?) 'main': value,
+        if (repository case final value?) 'repository': value,
+        if (scripts case final value?) 'scripts': value,
+        if (id case final value?) 'id': value,
+        if (nodeVersion case final value?) 'node_version': value,
+        if (npmVersion case final value?) 'npm_version': value,
+        if (hasShrinkwrap case final value?) 'has_shrinkwrap': value,
+        if (maintainers case final value?) 'maintainers': value,
+        if (contributors case final value?) 'contributors': value,
+        if (engines case final value?) 'engines': value,
+        if (keywords case final value?) 'keywords': value,
+        if (files case final value?) 'files': value,
+        if (bin case final value?) 'bin': value,
+        if (man case final value?) 'man': value,
+        if (directories case final value?) 'directories': value,
+        if (os case final value?) 'os': value,
+        if (cpu case final value?) 'cpu': value,
+        if (readme case final value?) 'readme': value,
+        if (installationCommand case final value?)
+          'installation_command': value,
+        if (releaseId case final value?) 'release_id': value,
+        if (commitOid case final value?) 'commit_oid': value,
+        if (publishedViaActions case final value?)
+          'published_via_actions': value,
+        if (deletedById case final value?) 'deleted_by_id': value,
+      };
 }

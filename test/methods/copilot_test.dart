@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/copilot.dart' as copilot_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -19,7 +20,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotAddCopilotSeatsForTeams answers 401 with its declared error body', () async {
+    test(
+        'copilotAddCopilotSeatsForTeams answers 401 with its declared error body',
+        () async {
       final example = MethodExample('copilotAddCopilotSeatsForTeams', '401');
       await example.expectError(
         401,
@@ -41,7 +44,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotAddCopilotSeatsForUsers answers 401 with its declared error body', () async {
+    test(
+        'copilotAddCopilotSeatsForUsers answers 401 with its declared error body',
+        () async {
       final example = MethodExample('copilotAddCopilotSeatsForUsers', '401');
       await example.expectError(
         401,
@@ -54,39 +59,47 @@ void main() {
     });
 
     test('copilotAddOrganizationsToEnterpriseCodingAgentPolicy', () async {
-      final example = MethodExample('copilotAddOrganizationsToEnterpriseCodingAgentPolicy');
-      await copilot_methods.copilotAddOrganizationsToEnterpriseCodingAgentPolicy(
+      final example =
+          MethodExample('copilotAddOrganizationsToEnterpriseCodingAgentPolicy');
+      await copilot_methods
+          .copilotAddOrganizationsToEnterpriseCodingAgentPolicy(
         config,
         enterprise: 'enterprise',
         organizations: ['my-org-1', 'my-org-2'],
-        customProperties: (example.argument('customProperties') as List).map(
-          (element) => CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem.fromJson(
-            (element as Map).cast<String, dynamic>()
-          )
-        ).toList(),
+        customProperties: (example.argument('customProperties') as List)
+            .map((element) =>
+                CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem
+                    .fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
     });
 
-    test('copilotAddOrganizationsToEnterpriseCodingAgentPolicy answers 400 with its declared error body', () async {
-      final example = MethodExample('copilotAddOrganizationsToEnterpriseCodingAgentPolicy', '400');
+    test(
+        'copilotAddOrganizationsToEnterpriseCodingAgentPolicy answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'copilotAddOrganizationsToEnterpriseCodingAgentPolicy', '400');
       await example.expectError(
         400,
-        () => copilot_methods.copilotAddOrganizationsToEnterpriseCodingAgentPolicy(
+        () => copilot_methods
+            .copilotAddOrganizationsToEnterpriseCodingAgentPolicy(
           config,
           enterprise: 'enterprise',
           organizations: ['my-org-1', 'my-org-2'],
-          customProperties: (example.argument('customProperties') as List).map(
-            (element) => CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
+          customProperties: (example.argument('customProperties') as List)
+              .map((element) =>
+                  CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem
+                      .fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
 
     test('copilotCancelCopilotSeatAssignmentForTeams', () async {
-      final example = MethodExample('copilotCancelCopilotSeatAssignmentForTeams');
-      final actual = await copilot_methods.copilotCancelCopilotSeatAssignmentForTeams(
+      final example =
+          MethodExample('copilotCancelCopilotSeatAssignmentForTeams');
+      final actual =
+          await copilot_methods.copilotCancelCopilotSeatAssignmentForTeams(
         config,
         org: 'org',
         selectedTeams: ['engteam1', 'engteam2', 'engteam3'],
@@ -94,8 +107,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotCancelCopilotSeatAssignmentForTeams answers 401 with its declared error body', () async {
-      final example = MethodExample('copilotCancelCopilotSeatAssignmentForTeams', '401');
+    test(
+        'copilotCancelCopilotSeatAssignmentForTeams answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotCancelCopilotSeatAssignmentForTeams', '401');
       await example.expectError(
         401,
         () => copilot_methods.copilotCancelCopilotSeatAssignmentForTeams(
@@ -107,8 +123,10 @@ void main() {
     });
 
     test('copilotCancelCopilotSeatAssignmentForUsers', () async {
-      final example = MethodExample('copilotCancelCopilotSeatAssignmentForUsers');
-      final actual = await copilot_methods.copilotCancelCopilotSeatAssignmentForUsers(
+      final example =
+          MethodExample('copilotCancelCopilotSeatAssignmentForUsers');
+      final actual =
+          await copilot_methods.copilotCancelCopilotSeatAssignmentForUsers(
         config,
         org: 'org',
         selectedUsernames: ['cooluser1', 'hacker2', 'octocat'],
@@ -116,8 +134,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotCancelCopilotSeatAssignmentForUsers answers 401 with its declared error body', () async {
-      final example = MethodExample('copilotCancelCopilotSeatAssignmentForUsers', '401');
+    test(
+        'copilotCancelCopilotSeatAssignmentForUsers answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotCancelCopilotSeatAssignmentForUsers', '401');
       await example.expectError(
         401,
         () => copilot_methods.copilotCancelCopilotSeatAssignmentForUsers(
@@ -129,22 +150,30 @@ void main() {
     });
 
     test('copilotCopilotContentExclusionForOrganization', () async {
-      final example = MethodExample('copilotCopilotContentExclusionForOrganization');
-      final actual = await copilot_methods.copilotCopilotContentExclusionForOrganization(config, org: 'org');
+      final example =
+          MethodExample('copilotCopilotContentExclusionForOrganization');
+      final actual = await copilot_methods
+          .copilotCopilotContentExclusionForOrganization(config, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotContentExclusionForOrganization answers 401 with its declared error body', () async {
-      final example = MethodExample('copilotCopilotContentExclusionForOrganization', '401');
+    test(
+        'copilotCopilotContentExclusionForOrganization answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotCopilotContentExclusionForOrganization', '401');
       await example.expectError(
         401,
-        () => copilot_methods.copilotCopilotContentExclusionForOrganization(config, org: 'org'),
+        () => copilot_methods
+            .copilotCopilotContentExclusionForOrganization(config, org: 'org'),
       );
     });
 
     test('copilotCopilotEnterpriseOneDayUsageMetrics', () async {
-      final example = MethodExample('copilotCopilotEnterpriseOneDayUsageMetrics');
-      final actual = await copilot_methods.copilotCopilotEnterpriseOneDayUsageMetrics(
+      final example =
+          MethodExample('copilotCopilotEnterpriseOneDayUsageMetrics');
+      final actual =
+          await copilot_methods.copilotCopilotEnterpriseOneDayUsageMetrics(
         config,
         enterprise: 'enterprise',
         day: '2025-10-13',
@@ -152,8 +181,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotEnterpriseOneDayUsageMetrics answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotCopilotEnterpriseOneDayUsageMetrics', '403');
+    test(
+        'copilotCopilotEnterpriseOneDayUsageMetrics answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotCopilotEnterpriseOneDayUsageMetrics', '403');
       await example.expectError(
         403,
         () => copilot_methods.copilotCopilotEnterpriseOneDayUsageMetrics(
@@ -165,8 +197,10 @@ void main() {
     });
 
     test('copilotCopilotEnterpriseReposOneDayReport', () async {
-      final example = MethodExample('copilotCopilotEnterpriseReposOneDayReport');
-      final actual = await copilot_methods.copilotCopilotEnterpriseReposOneDayReport(
+      final example =
+          MethodExample('copilotCopilotEnterpriseReposOneDayReport');
+      final actual =
+          await copilot_methods.copilotCopilotEnterpriseReposOneDayReport(
         config,
         enterprise: 'enterprise',
         day: '2025-10-13',
@@ -174,8 +208,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotEnterpriseReposOneDayReport answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotCopilotEnterpriseReposOneDayReport', '403');
+    test(
+        'copilotCopilotEnterpriseReposOneDayReport answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotCopilotEnterpriseReposOneDayReport', '403');
       await example.expectError(
         403,
         () => copilot_methods.copilotCopilotEnterpriseReposOneDayReport(
@@ -188,21 +225,29 @@ void main() {
 
     test('copilotCopilotEnterpriseUsageMetrics', () async {
       final example = MethodExample('copilotCopilotEnterpriseUsageMetrics');
-      final actual = await copilot_methods.copilotCopilotEnterpriseUsageMetrics(config, enterprise: 'enterprise');
+      final actual = await copilot_methods.copilotCopilotEnterpriseUsageMetrics(
+          config,
+          enterprise: 'enterprise');
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotEnterpriseUsageMetrics answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotCopilotEnterpriseUsageMetrics', '403');
+    test(
+        'copilotCopilotEnterpriseUsageMetrics answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotCopilotEnterpriseUsageMetrics', '403');
       await example.expectError(
         403,
-        () => copilot_methods.copilotCopilotEnterpriseUsageMetrics(config, enterprise: 'enterprise'),
+        () => copilot_methods.copilotCopilotEnterpriseUsageMetrics(config,
+            enterprise: 'enterprise'),
       );
     });
 
     test('copilotCopilotEnterpriseUserTeamsOneDayReport', () async {
-      final example = MethodExample('copilotCopilotEnterpriseUserTeamsOneDayReport');
-      final actual = await copilot_methods.copilotCopilotEnterpriseUserTeamsOneDayReport(
+      final example =
+          MethodExample('copilotCopilotEnterpriseUserTeamsOneDayReport');
+      final actual =
+          await copilot_methods.copilotCopilotEnterpriseUserTeamsOneDayReport(
         config,
         enterprise: 'enterprise',
         day: '2025-10-13',
@@ -210,8 +255,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotEnterpriseUserTeamsOneDayReport answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotCopilotEnterpriseUserTeamsOneDayReport', '403');
+    test(
+        'copilotCopilotEnterpriseUserTeamsOneDayReport answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotCopilotEnterpriseUserTeamsOneDayReport', '403');
       await example.expectError(
         403,
         () => copilot_methods.copilotCopilotEnterpriseUserTeamsOneDayReport(
@@ -223,8 +271,10 @@ void main() {
     });
 
     test('copilotCopilotOrganizationOneDayUsageMetrics', () async {
-      final example = MethodExample('copilotCopilotOrganizationOneDayUsageMetrics');
-      final actual = await copilot_methods.copilotCopilotOrganizationOneDayUsageMetrics(
+      final example =
+          MethodExample('copilotCopilotOrganizationOneDayUsageMetrics');
+      final actual =
+          await copilot_methods.copilotCopilotOrganizationOneDayUsageMetrics(
         config,
         org: 'org',
         day: '2025-10-13',
@@ -232,17 +282,25 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotOrganizationOneDayUsageMetrics answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotCopilotOrganizationOneDayUsageMetrics', '403');
+    test(
+        'copilotCopilotOrganizationOneDayUsageMetrics answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotCopilotOrganizationOneDayUsageMetrics', '403');
       await example.expectError(
         403,
-        () => copilot_methods.copilotCopilotOrganizationOneDayUsageMetrics(config, org: 'org', day: '2025-10-13'),
+        () => copilot_methods.copilotCopilotOrganizationOneDayUsageMetrics(
+            config,
+            org: 'org',
+            day: '2025-10-13'),
       );
     });
 
     test('copilotCopilotOrganizationReposOneDayReport', () async {
-      final example = MethodExample('copilotCopilotOrganizationReposOneDayReport');
-      final actual = await copilot_methods.copilotCopilotOrganizationReposOneDayReport(
+      final example =
+          MethodExample('copilotCopilotOrganizationReposOneDayReport');
+      final actual =
+          await copilot_methods.copilotCopilotOrganizationReposOneDayReport(
         config,
         org: 'org',
         day: '2025-10-13',
@@ -250,28 +308,43 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotOrganizationReposOneDayReport answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotCopilotOrganizationReposOneDayReport', '403');
+    test(
+        'copilotCopilotOrganizationReposOneDayReport answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotCopilotOrganizationReposOneDayReport', '403');
       await example.expectError(
         403,
-        () => copilot_methods.copilotCopilotOrganizationReposOneDayReport(config, org: 'org', day: '2025-10-13'),
+        () => copilot_methods.copilotCopilotOrganizationReposOneDayReport(
+            config,
+            org: 'org',
+            day: '2025-10-13'),
       );
     });
 
     test('copilotCopilotOrganizationUsageMetrics', () async {
       final example = MethodExample('copilotCopilotOrganizationUsageMetrics');
-      final actual = await copilot_methods.copilotCopilotOrganizationUsageMetrics(config, org: 'org');
+      final actual = await copilot_methods
+          .copilotCopilotOrganizationUsageMetrics(config, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotOrganizationUsageMetrics answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotCopilotOrganizationUsageMetrics', '403');
-      await example.expectError(403, () => copilot_methods.copilotCopilotOrganizationUsageMetrics(config, org: 'org'));
+    test(
+        'copilotCopilotOrganizationUsageMetrics answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotCopilotOrganizationUsageMetrics', '403');
+      await example.expectError(
+          403,
+          () => copilot_methods.copilotCopilotOrganizationUsageMetrics(config,
+              org: 'org'));
     });
 
     test('copilotCopilotOrganizationUsersOneDayUsageMetrics', () async {
-      final example = MethodExample('copilotCopilotOrganizationUsersOneDayUsageMetrics');
-      final actual = await copilot_methods.copilotCopilotOrganizationUsersOneDayUsageMetrics(
+      final example =
+          MethodExample('copilotCopilotOrganizationUsersOneDayUsageMetrics');
+      final actual = await copilot_methods
+          .copilotCopilotOrganizationUsersOneDayUsageMetrics(
         config,
         org: 'org',
         day: '2025-10-13',
@@ -279,31 +352,45 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotOrganizationUsersOneDayUsageMetrics answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotCopilotOrganizationUsersOneDayUsageMetrics', '403');
+    test(
+        'copilotCopilotOrganizationUsersOneDayUsageMetrics answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'copilotCopilotOrganizationUsersOneDayUsageMetrics', '403');
       await example.expectError(
         403,
-        () => copilot_methods.copilotCopilotOrganizationUsersOneDayUsageMetrics(config, org: 'org', day: '2025-10-13'),
+        () => copilot_methods.copilotCopilotOrganizationUsersOneDayUsageMetrics(
+            config,
+            org: 'org',
+            day: '2025-10-13'),
       );
     });
 
     test('copilotCopilotOrganizationUsersUsageMetrics', () async {
-      final example = MethodExample('copilotCopilotOrganizationUsersUsageMetrics');
-      final actual = await copilot_methods.copilotCopilotOrganizationUsersUsageMetrics(config, org: 'org');
+      final example =
+          MethodExample('copilotCopilotOrganizationUsersUsageMetrics');
+      final actual = await copilot_methods
+          .copilotCopilotOrganizationUsersUsageMetrics(config, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotOrganizationUsersUsageMetrics answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotCopilotOrganizationUsersUsageMetrics', '403');
+    test(
+        'copilotCopilotOrganizationUsersUsageMetrics answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotCopilotOrganizationUsersUsageMetrics', '403');
       await example.expectError(
         403,
-        () => copilot_methods.copilotCopilotOrganizationUsersUsageMetrics(config, org: 'org'),
+        () => copilot_methods
+            .copilotCopilotOrganizationUsersUsageMetrics(config, org: 'org'),
       );
     });
 
     test('copilotCopilotOrganizationUserTeamsOneDayReport', () async {
-      final example = MethodExample('copilotCopilotOrganizationUserTeamsOneDayReport');
-      final actual = await copilot_methods.copilotCopilotOrganizationUserTeamsOneDayReport(
+      final example =
+          MethodExample('copilotCopilotOrganizationUserTeamsOneDayReport');
+      final actual =
+          await copilot_methods.copilotCopilotOrganizationUserTeamsOneDayReport(
         config,
         org: 'org',
         day: '2025-10-13',
@@ -311,17 +398,24 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotOrganizationUserTeamsOneDayReport answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotCopilotOrganizationUserTeamsOneDayReport', '403');
+    test(
+        'copilotCopilotOrganizationUserTeamsOneDayReport answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'copilotCopilotOrganizationUserTeamsOneDayReport', '403');
       await example.expectError(
         403,
-        () => copilot_methods.copilotCopilotOrganizationUserTeamsOneDayReport(config, org: 'org', day: '2025-10-13'),
+        () => copilot_methods.copilotCopilotOrganizationUserTeamsOneDayReport(
+            config,
+            org: 'org',
+            day: '2025-10-13'),
       );
     });
 
     test('copilotCopilotUsersOneDayUsageMetrics', () async {
       final example = MethodExample('copilotCopilotUsersOneDayUsageMetrics');
-      final actual = await copilot_methods.copilotCopilotUsersOneDayUsageMetrics(
+      final actual =
+          await copilot_methods.copilotCopilotUsersOneDayUsageMetrics(
         config,
         enterprise: 'enterprise',
         day: '2025-10-13',
@@ -329,8 +423,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotUsersOneDayUsageMetrics answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotCopilotUsersOneDayUsageMetrics', '403');
+    test(
+        'copilotCopilotUsersOneDayUsageMetrics answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotCopilotUsersOneDayUsageMetrics', '403');
       await example.expectError(
         403,
         () => copilot_methods.copilotCopilotUsersOneDayUsageMetrics(
@@ -343,20 +440,26 @@ void main() {
 
     test('copilotCopilotUsersUsageMetrics', () async {
       final example = MethodExample('copilotCopilotUsersUsageMetrics');
-      final actual = await copilot_methods.copilotCopilotUsersUsageMetrics(config, enterprise: 'enterprise');
+      final actual = await copilot_methods
+          .copilotCopilotUsersUsageMetrics(config, enterprise: 'enterprise');
       example.expectAnswer(actual);
     });
 
-    test('copilotCopilotUsersUsageMetrics answers 403 with its declared error body', () async {
+    test(
+        'copilotCopilotUsersUsageMetrics answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotCopilotUsersUsageMetrics', '403');
       await example.expectError(
         403,
-        () => copilot_methods.copilotCopilotUsersUsageMetrics(config, enterprise: 'enterprise'),
+        () => copilot_methods.copilotCopilotUsersUsageMetrics(config,
+            enterprise: 'enterprise'),
       );
     });
 
-    test('copilotDisableCopilotCodingAgentForRepositoryInOrganization', () async {
-      await copilot_methods.copilotDisableCopilotCodingAgentForRepositoryInOrganization(
+    test('copilotDisableCopilotCodingAgentForRepositoryInOrganization',
+        () async {
+      await copilot_methods
+          .copilotDisableCopilotCodingAgentForRepositoryInOrganization(
         config,
         org: 'org',
         repositoryId: 1,
@@ -364,21 +467,25 @@ void main() {
     });
 
     test(
-      'copilotDisableCopilotCodingAgentForRepositoryInOrganization answers 401 with its declared error body',
-      () async {
-        final example = MethodExample('copilotDisableCopilotCodingAgentForRepositoryInOrganization', '401');
-        await example.expectError(
-          401,
-          () => copilot_methods.copilotDisableCopilotCodingAgentForRepositoryInOrganization(
-            config,
-            org: 'org',
-            repositoryId: 1,
-          ),
-        );
-      });
+        'copilotDisableCopilotCodingAgentForRepositoryInOrganization answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'copilotDisableCopilotCodingAgentForRepositoryInOrganization', '401');
+      await example.expectError(
+        401,
+        () => copilot_methods
+            .copilotDisableCopilotCodingAgentForRepositoryInOrganization(
+          config,
+          org: 'org',
+          repositoryId: 1,
+        ),
+      );
+    });
 
-    test('copilotEnableCopilotCodingAgentForRepositoryInOrganization', () async {
-      await copilot_methods.copilotEnableCopilotCodingAgentForRepositoryInOrganization(
+    test('copilotEnableCopilotCodingAgentForRepositoryInOrganization',
+        () async {
+      await copilot_methods
+          .copilotEnableCopilotCodingAgentForRepositoryInOrganization(
         config,
         org: 'org',
         repositoryId: 1,
@@ -386,22 +493,25 @@ void main() {
     });
 
     test(
-      'copilotEnableCopilotCodingAgentForRepositoryInOrganization answers 401 with its declared error body',
-      () async {
-        final example = MethodExample('copilotEnableCopilotCodingAgentForRepositoryInOrganization', '401');
-        await example.expectError(
-          401,
-          () => copilot_methods.copilotEnableCopilotCodingAgentForRepositoryInOrganization(
-            config,
-            org: 'org',
-            repositoryId: 1,
-          ),
-        );
-      });
+        'copilotEnableCopilotCodingAgentForRepositoryInOrganization answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'copilotEnableCopilotCodingAgentForRepositoryInOrganization', '401');
+      await example.expectError(
+        401,
+        () => copilot_methods
+            .copilotEnableCopilotCodingAgentForRepositoryInOrganization(
+          config,
+          org: 'org',
+          repositoryId: 1,
+        ),
+      );
+    });
 
     test('copilotGetCopilotCloudAgentConfiguration', () async {
       final example = MethodExample('copilotGetCopilotCloudAgentConfiguration');
-      final actual = await copilot_methods.copilotGetCopilotCloudAgentConfiguration(
+      final actual =
+          await copilot_methods.copilotGetCopilotCloudAgentConfiguration(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -409,57 +519,86 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotGetCopilotCloudAgentConfiguration answers 401 with its declared error body', () async {
-      final example = MethodExample('copilotGetCopilotCloudAgentConfiguration', '401');
+    test(
+        'copilotGetCopilotCloudAgentConfiguration answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotGetCopilotCloudAgentConfiguration', '401');
       await example.expectError(
         401,
-        () => copilot_methods.copilotGetCopilotCloudAgentConfiguration(config, owner: 'octocat', repo: 'Hello-World'),
+        () => copilot_methods.copilotGetCopilotCloudAgentConfiguration(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('copilotGetCopilotCodingAgentPermissionsOrganization', () async {
-      final example = MethodExample('copilotGetCopilotCodingAgentPermissionsOrganization');
-      final actual = await copilot_methods.copilotGetCopilotCodingAgentPermissionsOrganization(config, org: 'org');
+      final example =
+          MethodExample('copilotGetCopilotCodingAgentPermissionsOrganization');
+      final actual = await copilot_methods
+          .copilotGetCopilotCodingAgentPermissionsOrganization(config,
+              org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('copilotGetCopilotCodingAgentPermissionsOrganization answers 401 with its declared error body', () async {
-      final example = MethodExample('copilotGetCopilotCodingAgentPermissionsOrganization', '401');
+    test(
+        'copilotGetCopilotCodingAgentPermissionsOrganization answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'copilotGetCopilotCodingAgentPermissionsOrganization', '401');
       await example.expectError(
         401,
-        () => copilot_methods.copilotGetCopilotCodingAgentPermissionsOrganization(config, org: 'org'),
+        () => copilot_methods
+            .copilotGetCopilotCodingAgentPermissionsOrganization(config,
+                org: 'org'),
       );
     });
 
     test('copilotGetCopilotOrganizationDetails', () async {
       final example = MethodExample('copilotGetCopilotOrganizationDetails');
-      final actual = await copilot_methods.copilotGetCopilotOrganizationDetails(config, org: 'org');
+      final actual = await copilot_methods
+          .copilotGetCopilotOrganizationDetails(config, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('copilotGetCopilotOrganizationDetails answers 401 with its declared error body', () async {
-      final example = MethodExample('copilotGetCopilotOrganizationDetails', '401');
-      await example.expectError(401, () => copilot_methods.copilotGetCopilotOrganizationDetails(config, org: 'org'));
+    test(
+        'copilotGetCopilotOrganizationDetails answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotGetCopilotOrganizationDetails', '401');
+      await example.expectError(
+          401,
+          () => copilot_methods.copilotGetCopilotOrganizationDetails(config,
+              org: 'org'));
     });
 
-    test('copilotGetCopilotSeatDetailsForUser refuses a body that breaks its schema', () async {
+    test(
+        'copilotGetCopilotSeatDetailsForUser refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        copilot_methods.copilotGetCopilotSeatDetailsForUser(config, org: 'org', username: 'Example Name'),
+        copilot_methods.copilotGetCopilotSeatDetailsForUser(config,
+            org: 'org', username: 'Example Name'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('copilotGetCopilotSeatDetailsForUser answers 401 with its declared error body', () async {
-      final example = MethodExample('copilotGetCopilotSeatDetailsForUser', '401');
+    test(
+        'copilotGetCopilotSeatDetailsForUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotGetCopilotSeatDetailsForUser', '401');
       await example.expectError(
         401,
-        () => copilot_methods.copilotGetCopilotSeatDetailsForUser(config, org: 'org', username: 'Example Name'),
+        () => copilot_methods.copilotGetCopilotSeatDetailsForUser(config,
+            org: 'org', username: 'Example Name'),
       );
     });
 
-    test('copilotListCopilotCodingAgentSelectedRepositoriesForOrganization', () async {
-      final example = MethodExample('copilotListCopilotCodingAgentSelectedRepositoriesForOrganization');
-      final actual = await copilot_methods.copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
+    test('copilotListCopilotCodingAgentSelectedRepositoriesForOrganization',
+        () async {
+      final example = MethodExample(
+          'copilotListCopilotCodingAgentSelectedRepositoriesForOrganization');
+      final actual = await copilot_methods
+          .copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
         config,
         org: 'org',
         perPage: 30,
@@ -469,131 +608,164 @@ void main() {
     });
 
     test(
-      'copilotListCopilotCodingAgentSelectedRepositoriesForOrganization answers 401 with its declared error body',
-      () async {
-        final example = MethodExample('copilotListCopilotCodingAgentSelectedRepositoriesForOrganization', '401');
-        await example.expectError(
-          401,
-          () => copilot_methods.copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
-            config,
-            org: 'org',
-            perPage: 30,
-            page: 1,
-          ),
-        );
-      });
+        'copilotListCopilotCodingAgentSelectedRepositoriesForOrganization answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'copilotListCopilotCodingAgentSelectedRepositoriesForOrganization',
+          '401');
+      await example.expectError(
+        401,
+        () => copilot_methods
+            .copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
+          config,
+          org: 'org',
+          perPage: 30,
+          page: 1,
+        ),
+      );
+    });
 
-    test('copilotListCopilotSeats refuses a body that breaks its schema', () async {
+    test('copilotListCopilotSeats refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        copilot_methods.copilotListCopilotSeats(config, org: 'org', page: 1, perPage: 50),
+        copilot_methods.copilotListCopilotSeats(config,
+            org: 'org', page: 1, perPage: 50),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('copilotListCopilotSeats answers 401 with its declared error body', () async {
+    test('copilotListCopilotSeats answers 401 with its declared error body',
+        () async {
       final example = MethodExample('copilotListCopilotSeats', '401');
       await example.expectError(
         401,
-        () => copilot_methods.copilotListCopilotSeats(config, org: 'org', page: 1, perPage: 50),
+        () => copilot_methods.copilotListCopilotSeats(config,
+            org: 'org', page: 1, perPage: 50),
       );
     });
 
     test('copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy', () async {
-      final example = MethodExample('copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy');
-      await copilot_methods.copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(
+      final example = MethodExample(
+          'copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy');
+      await copilot_methods
+          .copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(
         config,
         enterprise: 'enterprise',
         organizations: ['my-org-1', 'my-org-2'],
-        customProperties: (example.argument('customProperties') as List).map(
-          (element) => CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem.fromJson(
-            (element as Map).cast<String, dynamic>()
-          )
-        ).toList(),
+        customProperties: (example.argument('customProperties') as List)
+            .map((element) =>
+                CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem
+                    .fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
     });
 
     test(
-      'copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy answers 400 with its declared error body',
-      () async {
-        final example = MethodExample('copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy', '400');
-        await example.expectError(
-          400,
-          () => copilot_methods.copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(
-            config,
-            enterprise: 'enterprise',
-            organizations: ['my-org-1', 'my-org-2'],
-            customProperties: (example.argument('customProperties') as List).map(
-              (element) => CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem.fromJson(
-                (element as Map).cast<String, dynamic>()
-              )
-            ).toList(),
-          ),
-        );
-      });
+        'copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy', '400');
+      await example.expectError(
+        400,
+        () => copilot_methods
+            .copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(
+          config,
+          enterprise: 'enterprise',
+          organizations: ['my-org-1', 'my-org-2'],
+          customProperties: (example.argument('customProperties') as List)
+              .map((element) =>
+                  CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem
+                      .fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
+        ),
+      );
+    });
 
     test('copilotSetCopilotCodingAgentPermissionsOrganization', () async {
       await copilot_methods.copilotSetCopilotCodingAgentPermissionsOrganization(
         config,
         org: 'org',
-        enabledRepositories: CopilotSetCopilotCodingAgentPermissionsOrganizationRequestBodyEnabledRepositories.fromJson('selected'),
-      );
-    });
-
-    test('copilotSetCopilotCodingAgentPermissionsOrganization answers 401 with its declared error body', () async {
-      final example = MethodExample('copilotSetCopilotCodingAgentPermissionsOrganization', '401');
-      await example.expectError(
-        401,
-        () => copilot_methods.copilotSetCopilotCodingAgentPermissionsOrganization(
-          config,
-          org: 'org',
-          enabledRepositories: CopilotSetCopilotCodingAgentPermissionsOrganizationRequestBodyEnabledRepositories.fromJson('selected'),
-        ),
-      );
-    });
-
-    test('copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization', () async {
-      final example = MethodExample('copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization');
-      await copilot_methods.copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
-        config,
-        org: 'org',
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        enabledRepositories:
+            CopilotSetCopilotCodingAgentPermissionsOrganizationRequestBodyEnabledRepositories
+                .fromJson('selected'),
       );
     });
 
     test(
-      'copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization answers 401 with its declared error body',
-      () async {
-        final example = MethodExample('copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization', '401');
-        await example.expectError(
-          401,
-          () => copilot_methods.copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
-            config,
-            org: 'org',
-            selectedRepositoryIds: (
-              example.argument('selectedRepositoryIds') as List
-            ).map((element) => (element as num).toInt()).toList(),
-          ),
-        );
-      });
+        'copilotSetCopilotCodingAgentPermissionsOrganization answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'copilotSetCopilotCodingAgentPermissionsOrganization', '401');
+      await example.expectError(
+        401,
+        () =>
+            copilot_methods.copilotSetCopilotCodingAgentPermissionsOrganization(
+          config,
+          org: 'org',
+          enabledRepositories:
+              CopilotSetCopilotCodingAgentPermissionsOrganizationRequestBodyEnabledRepositories
+                  .fromJson('selected'),
+        ),
+      );
+    });
+
+    test('copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization',
+        () async {
+      final example = MethodExample(
+          'copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization');
+      await copilot_methods
+          .copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
+        config,
+        org: 'org',
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
+      );
+    });
+
+    test(
+        'copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization',
+          '401');
+      await example.expectError(
+        401,
+        () => copilot_methods
+            .copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
+          config,
+          org: 'org',
+          selectedRepositoryIds:
+              (example.argument('selectedRepositoryIds') as List)
+                  .map((element) => (element as num).toInt())
+                  .toList(),
+        ),
+      );
+    });
 
     test('copilotSetCopilotContentExclusionForOrganization', () async {
-      final example = MethodExample('copilotSetCopilotContentExclusionForOrganization');
-      final actual = await copilot_methods.copilotSetCopilotContentExclusionForOrganization(
+      final example =
+          MethodExample('copilotSetCopilotContentExclusionForOrganization');
+      final actual = await copilot_methods
+          .copilotSetCopilotContentExclusionForOrganization(
         config,
         org: 'org',
         body: {
           'octo-repo': [
-            CopilotSetCopilotContentExclusionForOrganizationBodyValueItem.fromJson('/src/some-dir/kernel.rs')
+            CopilotSetCopilotContentExclusionForOrganizationBodyValueItem
+                .fromJson('/src/some-dir/kernel.rs')
           ]
         },
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSetCopilotContentExclusionForOrganization answers 401 with its declared error body', () async {
-      final example = MethodExample('copilotSetCopilotContentExclusionForOrganization', '401');
+    test(
+        'copilotSetCopilotContentExclusionForOrganization answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'copilotSetCopilotContentExclusionForOrganization', '401');
       await example.expectError(
         401,
         () => copilot_methods.copilotSetCopilotContentExclusionForOrganization(
@@ -601,7 +773,8 @@ void main() {
           org: 'org',
           body: {
             'octo-repo': [
-              CopilotSetCopilotContentExclusionForOrganizationBodyValueItem.fromJson('/src/some-dir/kernel.rs')
+              CopilotSetCopilotContentExclusionForOrganizationBodyValueItem
+                  .fromJson('/src/some-dir/kernel.rs')
             ]
           },
         ),
@@ -612,18 +785,24 @@ void main() {
       await copilot_methods.copilotSetEnterpriseCodingAgentPolicy(
         config,
         enterprise: 'enterprise',
-        policyState: CopilotSetEnterpriseCodingAgentPolicyRequestBodyPolicyState.fromJson('enabled_for_all_orgs'),
+        policyState: CopilotSetEnterpriseCodingAgentPolicyRequestBodyPolicyState
+            .fromJson('enabled_for_all_orgs'),
       );
     });
 
-    test('copilotSetEnterpriseCodingAgentPolicy answers 400 with its declared error body', () async {
-      final example = MethodExample('copilotSetEnterpriseCodingAgentPolicy', '400');
+    test(
+        'copilotSetEnterpriseCodingAgentPolicy answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotSetEnterpriseCodingAgentPolicy', '400');
       await example.expectError(
         400,
         () => copilot_methods.copilotSetEnterpriseCodingAgentPolicy(
           config,
           enterprise: 'enterprise',
-          policyState: CopilotSetEnterpriseCodingAgentPolicyRequestBodyPolicyState.fromJson('enabled_for_all_orgs'),
+          policyState:
+              CopilotSetEnterpriseCodingAgentPolicyRequestBodyPolicyState
+                  .fromJson('enabled_for_all_orgs'),
         ),
       );
     });

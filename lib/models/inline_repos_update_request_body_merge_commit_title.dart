@@ -10,101 +10,124 @@ part of 'inline.dart';
 /// - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
 ///   branch-name).
 final class ReposUpdateRequestBodyMergeCommitTitle {
-
   final String value;
 
   const ReposUpdateRequestBodyMergeCommitTitle._(this.value);
 
   factory ReposUpdateRequestBodyMergeCommitTitle.fromJson(String value) =>
-    ReposUpdateRequestBodyMergeCommitTitle._(value);
+      ReposUpdateRequestBodyMergeCommitTitle._(value);
 
   static const prTitle = ReposUpdateRequestBodyMergeCommitTitle._('PR_TITLE');
-  static const mergeMessage = ReposUpdateRequestBodyMergeCommitTitle._('MERGE_MESSAGE');
+  static const mergeMessage =
+      ReposUpdateRequestBodyMergeCommitTitle._('MERGE_MESSAGE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposUpdateRequestBodyMergeCommitTitle && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposUpdateRequestBodyMergeCommitTitle && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The policy that controls who can create pull requests for this repository: `all` or `collaborators_only`.
 final class ReposUpdateRequestBodyPullRequestCreationPolicy {
-
   final String value;
 
   const ReposUpdateRequestBodyPullRequestCreationPolicy._(this.value);
 
-  factory ReposUpdateRequestBodyPullRequestCreationPolicy.fromJson(String value) =>
-    ReposUpdateRequestBodyPullRequestCreationPolicy._(value);
+  factory ReposUpdateRequestBodyPullRequestCreationPolicy.fromJson(
+          String value) =>
+      ReposUpdateRequestBodyPullRequestCreationPolicy._(value);
 
   static const all = ReposUpdateRequestBodyPullRequestCreationPolicy._('all');
-  static const collaboratorsOnly = ReposUpdateRequestBodyPullRequestCreationPolicy._('collaborators_only');
+  static const collaboratorsOnly =
+      ReposUpdateRequestBodyPullRequestCreationPolicy._('collaborators_only');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ReposUpdateRequestBodyPullRequestCreationPolicy && other.value == value;
+  bool operator ==(Object other) =>
+      other is ReposUpdateRequestBodyPullRequestCreationPolicy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The bypass mode for the reviewer
 final class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode {
-
   final String value;
 
-  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode._(this.value);
+  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode._(
+      this.value);
 
-  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode.fromJson(String value) =>
-    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode._(value);
+  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode.fromJson(
+          String value) =>
+      ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode
+          ._(value);
 
-  static const always = ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode._('ALWAYS');
-  static const exempt = ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode._('EXEMPT');
+  static const always =
+      ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode
+          ._('ALWAYS');
+  static const exempt =
+      ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode
+          ._('EXEMPT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode
-      && other.value == value;
+      other
+          is ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the bypass reviewer
 final class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType {
-
   final String value;
 
-  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType._(this.value);
+  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType._(
+      this.value);
 
-  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType.fromJson(String value) =>
-    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType._(value);
+  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType.fromJson(
+          String value) =>
+      ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+          ._(value);
 
-  static const team = ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType._('TEAM');
-  static const role = ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType._('ROLE');
+  static const team =
+      ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+          ._('TEAM');
+  static const role =
+      ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+          ._('ROLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
-      && other.value == value;
+      other
+          is ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit message:
@@ -112,27 +135,33 @@ final class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypa
 /// - `COMMIT_MESSAGES` - default to the branch's commit messages.
 /// - `BLANK` - default to a blank commit message.
 final class ReposUpdateRequestBodySquashMergeCommitMessage {
-
   final String value;
 
   const ReposUpdateRequestBodySquashMergeCommitMessage._(this.value);
 
-  factory ReposUpdateRequestBodySquashMergeCommitMessage.fromJson(String value) =>
-    ReposUpdateRequestBodySquashMergeCommitMessage._(value);
+  factory ReposUpdateRequestBodySquashMergeCommitMessage.fromJson(
+          String value) =>
+      ReposUpdateRequestBodySquashMergeCommitMessage._(value);
 
-  static const prBody = ReposUpdateRequestBodySquashMergeCommitMessage._('PR_BODY');
-  static const commitMessages = ReposUpdateRequestBodySquashMergeCommitMessage._('COMMIT_MESSAGES');
-  static const blank = ReposUpdateRequestBodySquashMergeCommitMessage._('BLANK');
+  static const prBody =
+      ReposUpdateRequestBodySquashMergeCommitMessage._('PR_BODY');
+  static const commitMessages =
+      ReposUpdateRequestBodySquashMergeCommitMessage._('COMMIT_MESSAGES');
+  static const blank =
+      ReposUpdateRequestBodySquashMergeCommitMessage._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ReposUpdateRequestBodySquashMergeCommitMessage && other.value == value;
+  bool operator ==(Object other) =>
+      other is ReposUpdateRequestBodySquashMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required when using `squash_merge_commit_message`.
@@ -141,73 +170,84 @@ final class ReposUpdateRequestBodySquashMergeCommitMessage {
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class ReposUpdateRequestBodySquashMergeCommitTitle {
-
   final String value;
 
   const ReposUpdateRequestBodySquashMergeCommitTitle._(this.value);
 
   factory ReposUpdateRequestBodySquashMergeCommitTitle.fromJson(String value) =>
-    ReposUpdateRequestBodySquashMergeCommitTitle._(value);
+      ReposUpdateRequestBodySquashMergeCommitTitle._(value);
 
-  static const prTitle = ReposUpdateRequestBodySquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = ReposUpdateRequestBodySquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const prTitle =
+      ReposUpdateRequestBodySquashMergeCommitTitle._('PR_TITLE');
+  static const commitOrPrTitle =
+      ReposUpdateRequestBodySquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ReposUpdateRequestBodySquashMergeCommitTitle && other.value == value;
+  bool operator ==(Object other) =>
+      other is ReposUpdateRequestBodySquashMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The visibility of the repository.
 final class ReposUpdateRequestBodyVisibility {
-
   final String value;
 
   const ReposUpdateRequestBodyVisibility._(this.value);
 
-  factory ReposUpdateRequestBodyVisibility.fromJson(String value) => ReposUpdateRequestBodyVisibility._(value);
+  factory ReposUpdateRequestBodyVisibility.fromJson(String value) =>
+      ReposUpdateRequestBodyVisibility._(value);
 
   static const public = ReposUpdateRequestBodyVisibility._('public');
   static const private = ReposUpdateRequestBodyVisibility._('private');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposUpdateRequestBodyVisibility && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposUpdateRequestBodyVisibility && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Whether to approve or reject deployment to the specified environments.
 final class ActionsReviewPendingDeploymentsForRunRequestBodyState {
-
   final String value;
 
   const ActionsReviewPendingDeploymentsForRunRequestBodyState._(this.value);
 
-  factory ActionsReviewPendingDeploymentsForRunRequestBodyState.fromJson(String value) =>
-    ActionsReviewPendingDeploymentsForRunRequestBodyState._(value);
+  factory ActionsReviewPendingDeploymentsForRunRequestBodyState.fromJson(
+          String value) =>
+      ActionsReviewPendingDeploymentsForRunRequestBodyState._(value);
 
-  static const approved = ActionsReviewPendingDeploymentsForRunRequestBodyState._('approved');
-  static const rejected = ActionsReviewPendingDeploymentsForRunRequestBodyState._('rejected');
+  static const approved =
+      ActionsReviewPendingDeploymentsForRunRequestBodyState._('approved');
+  static const rejected =
+      ActionsReviewPendingDeploymentsForRunRequestBodyState._('rejected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsReviewPendingDeploymentsForRunRequestBodyState && other.value == value;
+      other is ActionsReviewPendingDeploymentsForRunRequestBodyState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum ChecksCreateRequestBodyCompletedStatus {
@@ -215,14 +255,18 @@ enum ChecksCreateRequestBodyCompletedStatus {
 
   static ChecksCreateRequestBodyCompletedStatus fromJson(String value) {
     switch (value) {
-      case 'completed': return ChecksCreateRequestBodyCompletedStatus.completed;
-      default: throw ArgumentError('Unknown ChecksCreateRequestBodyCompletedStatus: $value');
+      case 'completed':
+        return ChecksCreateRequestBodyCompletedStatus.completed;
+      default:
+        throw ArgumentError(
+            'Unknown ChecksCreateRequestBodyCompletedStatus: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ChecksCreateRequestBodyCompletedStatus.completed: return 'completed';
+      case ChecksCreateRequestBodyCompletedStatus.completed:
+        return 'completed';
     }
   }
 
@@ -236,16 +280,22 @@ enum ChecksCreateRequestBodyWithStatusQueuedStatus {
 
   static ChecksCreateRequestBodyWithStatusQueuedStatus fromJson(String value) {
     switch (value) {
-      case 'queued': return ChecksCreateRequestBodyWithStatusQueuedStatus.queued;
-      case 'in_progress': return ChecksCreateRequestBodyWithStatusQueuedStatus.inProgress;
-      default: throw ArgumentError('Unknown ChecksCreateRequestBodyWithStatusQueuedStatus: $value');
+      case 'queued':
+        return ChecksCreateRequestBodyWithStatusQueuedStatus.queued;
+      case 'in_progress':
+        return ChecksCreateRequestBodyWithStatusQueuedStatus.inProgress;
+      default:
+        throw ArgumentError(
+            'Unknown ChecksCreateRequestBodyWithStatusQueuedStatus: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ChecksCreateRequestBodyWithStatusQueuedStatus.queued: return 'queued';
-      case ChecksCreateRequestBodyWithStatusQueuedStatus.inProgress: return 'in_progress';
+      case ChecksCreateRequestBodyWithStatusQueuedStatus.queued:
+        return 'queued';
+      case ChecksCreateRequestBodyWithStatusQueuedStatus.inProgress:
+        return 'in_progress';
     }
   }
 
@@ -257,14 +307,15 @@ enum ChecksCreateRequestBodyWithStatusQueuedStatus {
 /// **Note:** Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot change a
 /// check run conclusion to `stale`, only GitHub can set this.
 final class ChecksCreateRequestBodyConclusion {
-
   final String value;
 
   const ChecksCreateRequestBodyConclusion._(this.value);
 
-  factory ChecksCreateRequestBodyConclusion.fromJson(String value) => ChecksCreateRequestBodyConclusion._(value);
+  factory ChecksCreateRequestBodyConclusion.fromJson(String value) =>
+      ChecksCreateRequestBodyConclusion._(value);
 
-  static const actionRequired = ChecksCreateRequestBodyConclusion._('action_required');
+  static const actionRequired =
+      ChecksCreateRequestBodyConclusion._('action_required');
   static const cancelled = ChecksCreateRequestBodyConclusion._('cancelled');
   static const failure = ChecksCreateRequestBodyConclusion._('failure');
   static const neutral = ChecksCreateRequestBodyConclusion._('neutral');
@@ -275,36 +326,45 @@ final class ChecksCreateRequestBodyConclusion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChecksCreateRequestBodyConclusion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChecksCreateRequestBodyConclusion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of the annotation.
 final class ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel {
-
   final String value;
 
-  const ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._(this.value);
+  const ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._(
+      this.value);
 
-  factory ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel.fromJson(String value) =>
-    ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._(value);
+  factory ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel.fromJson(
+          String value) =>
+      ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._(value);
 
-  static const notice = ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._('notice');
-  static const warning = ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._('warning');
-  static const failure = ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._('failure');
+  static const notice =
+      ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._('notice');
+  static const warning =
+      ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._('warning');
+  static const failure =
+      ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._('failure');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel && other.value == value;
+      other is ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -4,14 +4,18 @@
 part of 'inline.dart';
 
 // Inline operation models
-class AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested implements SdkJsonModel {
+class AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested
+    implements SdkJsonModel {
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Gitignore-style changed-file path globs.
   final List<String>? paths;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequestedWriteScope? writeScope;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequestedWriteScope?
+      writeScope;
 
   const AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested({
     this.query,
@@ -19,116 +23,166 @@ class AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequ
     this.writeScope,
   });
 
-  AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested Function({
+  AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested
+      Function({
     String? query,
     List<String>? paths,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequestedWriteScope? writeScope,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequestedWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested _copyWith({
+  AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested
+      _copyWith({
     Object? query = sdkOmittedValue,
     Object? paths = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    paths: identical(paths, sdkOmittedValue) ? this.paths : paths as List<String>?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    )
-      ? this.writeScope
-      : writeScope as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequestedWriteScope?,
-  );
+  }) =>
+          AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested(
+            query: identical(query, sdkOmittedValue)
+                ? this.query
+                : query as String?,
+            paths: identical(paths, sdkOmittedValue)
+                ? this.paths
+                : paths as List<String>?,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequestedWriteScope?,
+          );
 
-  factory AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested(
-    query: json['query'] as String?,
-    paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequestedWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested(
+            query: json['query'] as String?,
+            paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequestedWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (query case final value?) 'query': value,
-    if (paths case final value?) 'paths': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (query case final value?) 'query': value,
+        if (paths case final value?) 'paths': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted implements SdkJsonModel {
+class AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted
+    implements SdkJsonModel {
   /// Upstream Automation IDs in the same repository.
   final List<String> automationIds;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope? writeScope;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope?
+      writeScope;
 
   const AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted({
     required this.automationIds,
     this.writeScope,
   });
 
-  AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted Function({
+  AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted
+      Function({
     List<String> automationIds,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope? writeScope,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted _copyWith({
+  AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted
+      _copyWith({
     Object? automationIds = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted(
-    automationIds: identical(automationIds, sdkOmittedValue) ? this.automationIds : automationIds as List<String>,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    )
-      ? this.writeScope
-      : writeScope as AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope?,
-  );
+  }) =>
+          AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted(
+            automationIds: identical(automationIds, sdkOmittedValue)
+                ? this.automationIds
+                : automationIds as List<String>,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope?,
+          );
 
-  factory AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted(
-    automationIds: sdkRequired<List<String>>(
-      (json['automation_ids'] as List?)?.map((e) => e as String).toList(),
-      'automation_ids',
-    ),
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted(
+            automationIds: sdkRequired<List<String>>(
+              (json['automation_ids'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'automation_ids',
+            ),
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'automation_ids': automationIds,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        'automation_ids': automationIds,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
 /// Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed, trigger-specific
 /// configuration schema.
-class AgentAutomationsEditRepoAutomationRequestBodyTriggers implements SdkJsonModel {
+class AgentAutomationsEditRepoAutomationRequestBodyTriggers
+    implements SdkJsonModel {
   final AgentAutomationsEditRepoAutomationRequestBodyTriggersInterval? interval;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueOpened? issueOpened;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueLabeled? issueLabeled;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersWorkflowRun? workflowRun;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestOpened? pullRequestOpened;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSynchronize? pullRequestSynchronize;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMerged? pullRequestMerged;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueComment? issueComment;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestComment? pullRequestComment;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionOpened? discussionOpened;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionUpdated? discussionUpdated;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionComment? discussionComment;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueAssigned? issueAssigned;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestAssigned? pullRequestAssigned;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersSubIssueAdded? subIssueAdded;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReadyForReview? pullRequestReadyForReview;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestLabeled? pullRequestLabeled;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMergeConflict? pullRequestMergeConflict;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewSubmitted? pullRequestReviewSubmitted;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested? pullRequestReviewRequested;
-  final AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted? automationCompleted;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueOpened?
+      issueOpened;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueLabeled?
+      issueLabeled;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersWorkflowRun?
+      workflowRun;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestOpened?
+      pullRequestOpened;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSynchronize?
+      pullRequestSynchronize;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMerged?
+      pullRequestMerged;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueComment?
+      issueComment;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestComment?
+      pullRequestComment;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionOpened?
+      discussionOpened;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionUpdated?
+      discussionUpdated;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionComment?
+      discussionComment;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueAssigned?
+      issueAssigned;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestAssigned?
+      pullRequestAssigned;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersSubIssueAdded?
+      subIssueAdded;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReadyForReview?
+      pullRequestReadyForReview;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestLabeled?
+      pullRequestLabeled;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMergeConflict?
+      pullRequestMergeConflict;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewSubmitted?
+      pullRequestReviewSubmitted;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested?
+      pullRequestReviewRequested;
+  final AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted?
+      automationCompleted;
 
   const AgentAutomationsEditRepoAutomationRequestBodyTriggers({
     this.interval,
@@ -156,26 +210,46 @@ class AgentAutomationsEditRepoAutomationRequestBodyTriggers implements SdkJsonMo
 
   AgentAutomationsEditRepoAutomationRequestBodyTriggers Function({
     AgentAutomationsEditRepoAutomationRequestBodyTriggersInterval? interval,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueOpened? issueOpened,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueLabeled? issueLabeled,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersWorkflowRun? workflowRun,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestOpened? pullRequestOpened,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSynchronize? pullRequestSynchronize,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMerged? pullRequestMerged,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueComment? issueComment,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestComment? pullRequestComment,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionOpened? discussionOpened,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionUpdated? discussionUpdated,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionComment? discussionComment,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueAssigned? issueAssigned,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestAssigned? pullRequestAssigned,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersSubIssueAdded? subIssueAdded,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReadyForReview? pullRequestReadyForReview,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestLabeled? pullRequestLabeled,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMergeConflict? pullRequestMergeConflict,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewSubmitted? pullRequestReviewSubmitted,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested? pullRequestReviewRequested,
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted? automationCompleted,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueOpened?
+        issueOpened,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueLabeled?
+        issueLabeled,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersWorkflowRun?
+        workflowRun,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestOpened?
+        pullRequestOpened,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSynchronize?
+        pullRequestSynchronize,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMerged?
+        pullRequestMerged,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueComment?
+        issueComment,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestComment?
+        pullRequestComment,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionOpened?
+        discussionOpened,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionUpdated?
+        discussionUpdated,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionComment?
+        discussionComment,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueAssigned?
+        issueAssigned,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestAssigned?
+        pullRequestAssigned,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersSubIssueAdded?
+        subIssueAdded,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReadyForReview?
+        pullRequestReadyForReview,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestLabeled?
+        pullRequestLabeled,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMergeConflict?
+        pullRequestMergeConflict,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewSubmitted?
+        pullRequestReviewSubmitted,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested?
+        pullRequestReviewRequested,
+    AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted?
+        automationCompleted,
   }) get copyWith => _copyWith;
 
   AgentAutomationsEditRepoAutomationRequestBodyTriggers _copyWith({
@@ -200,261 +274,342 @@ class AgentAutomationsEditRepoAutomationRequestBodyTriggers implements SdkJsonMo
     Object? pullRequestReviewSubmitted = sdkOmittedValue,
     Object? pullRequestReviewRequested = sdkOmittedValue,
     Object? automationCompleted = sdkOmittedValue,
-  }) => AgentAutomationsEditRepoAutomationRequestBodyTriggers(
-    interval: identical(
-      interval,
-      sdkOmittedValue,
-    ) ? this.interval : interval as AgentAutomationsEditRepoAutomationRequestBodyTriggersInterval?,
-    issueOpened: identical(
-      issueOpened,
-      sdkOmittedValue,
-    ) ? this.issueOpened : issueOpened as AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueOpened?,
-    issueLabeled: identical(
-      issueLabeled,
-      sdkOmittedValue,
-    ) ? this.issueLabeled : issueLabeled as AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueLabeled?,
-    workflowRun: identical(
-      workflowRun,
-      sdkOmittedValue,
-    ) ? this.workflowRun : workflowRun as AgentAutomationsEditRepoAutomationRequestBodyTriggersWorkflowRun?,
-    pullRequestOpened: identical(
-      pullRequestOpened,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestOpened
-      : pullRequestOpened as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestOpened?,
-    pullRequestSynchronize: identical(
-      pullRequestSynchronize,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestSynchronize
-      : pullRequestSynchronize as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSynchronize?,
-    pullRequestMerged: identical(
-      pullRequestMerged,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestMerged
-      : pullRequestMerged as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMerged?,
-    issueComment: identical(
-      issueComment,
-      sdkOmittedValue,
-    ) ? this.issueComment : issueComment as AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueComment?,
-    pullRequestComment: identical(
-      pullRequestComment,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestComment
-      : pullRequestComment as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestComment?,
-    discussionOpened: identical(
-      discussionOpened,
-      sdkOmittedValue,
-    )
-      ? this.discussionOpened
-      : discussionOpened as AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionOpened?,
-    discussionUpdated: identical(
-      discussionUpdated,
-      sdkOmittedValue,
-    )
-      ? this.discussionUpdated
-      : discussionUpdated as AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionUpdated?,
-    discussionComment: identical(
-      discussionComment,
-      sdkOmittedValue,
-    )
-      ? this.discussionComment
-      : discussionComment as AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionComment?,
-    issueAssigned: identical(
-      issueAssigned,
-      sdkOmittedValue,
-    ) ? this.issueAssigned : issueAssigned as AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueAssigned?,
-    pullRequestAssigned: identical(
-      pullRequestAssigned,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestAssigned
-      : pullRequestAssigned as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestAssigned?,
-    subIssueAdded: identical(
-      subIssueAdded,
-      sdkOmittedValue,
-    ) ? this.subIssueAdded : subIssueAdded as AgentAutomationsEditRepoAutomationRequestBodyTriggersSubIssueAdded?,
-    pullRequestReadyForReview: identical(
-      pullRequestReadyForReview,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestReadyForReview
-      : pullRequestReadyForReview as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReadyForReview?,
-    pullRequestLabeled: identical(
-      pullRequestLabeled,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestLabeled
-      : pullRequestLabeled as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestLabeled?,
-    pullRequestMergeConflict: identical(
-      pullRequestMergeConflict,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestMergeConflict
-      : pullRequestMergeConflict as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMergeConflict?,
-    pullRequestReviewSubmitted: identical(
-      pullRequestReviewSubmitted,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestReviewSubmitted
-      : pullRequestReviewSubmitted as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewSubmitted?,
-    pullRequestReviewRequested: identical(
-      pullRequestReviewRequested,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestReviewRequested
-      : pullRequestReviewRequested as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested?,
-    automationCompleted: identical(
-      automationCompleted,
-      sdkOmittedValue,
-    )
-      ? this.automationCompleted
-      : automationCompleted as AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted?,
-  );
+  }) =>
+      AgentAutomationsEditRepoAutomationRequestBodyTriggers(
+        interval: identical(
+          interval,
+          sdkOmittedValue,
+        )
+            ? this.interval
+            : interval
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersInterval?,
+        issueOpened: identical(
+          issueOpened,
+          sdkOmittedValue,
+        )
+            ? this.issueOpened
+            : issueOpened
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueOpened?,
+        issueLabeled: identical(
+          issueLabeled,
+          sdkOmittedValue,
+        )
+            ? this.issueLabeled
+            : issueLabeled
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueLabeled?,
+        workflowRun: identical(
+          workflowRun,
+          sdkOmittedValue,
+        )
+            ? this.workflowRun
+            : workflowRun
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersWorkflowRun?,
+        pullRequestOpened: identical(
+          pullRequestOpened,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestOpened
+            : pullRequestOpened
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestOpened?,
+        pullRequestSynchronize: identical(
+          pullRequestSynchronize,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestSynchronize
+            : pullRequestSynchronize
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSynchronize?,
+        pullRequestMerged: identical(
+          pullRequestMerged,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestMerged
+            : pullRequestMerged
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMerged?,
+        issueComment: identical(
+          issueComment,
+          sdkOmittedValue,
+        )
+            ? this.issueComment
+            : issueComment
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueComment?,
+        pullRequestComment: identical(
+          pullRequestComment,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestComment
+            : pullRequestComment
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestComment?,
+        discussionOpened: identical(
+          discussionOpened,
+          sdkOmittedValue,
+        )
+            ? this.discussionOpened
+            : discussionOpened
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionOpened?,
+        discussionUpdated: identical(
+          discussionUpdated,
+          sdkOmittedValue,
+        )
+            ? this.discussionUpdated
+            : discussionUpdated
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionUpdated?,
+        discussionComment: identical(
+          discussionComment,
+          sdkOmittedValue,
+        )
+            ? this.discussionComment
+            : discussionComment
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionComment?,
+        issueAssigned: identical(
+          issueAssigned,
+          sdkOmittedValue,
+        )
+            ? this.issueAssigned
+            : issueAssigned
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueAssigned?,
+        pullRequestAssigned: identical(
+          pullRequestAssigned,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestAssigned
+            : pullRequestAssigned
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestAssigned?,
+        subIssueAdded: identical(
+          subIssueAdded,
+          sdkOmittedValue,
+        )
+            ? this.subIssueAdded
+            : subIssueAdded
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersSubIssueAdded?,
+        pullRequestReadyForReview: identical(
+          pullRequestReadyForReview,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReadyForReview
+            : pullRequestReadyForReview
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReadyForReview?,
+        pullRequestLabeled: identical(
+          pullRequestLabeled,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestLabeled
+            : pullRequestLabeled
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestLabeled?,
+        pullRequestMergeConflict: identical(
+          pullRequestMergeConflict,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestMergeConflict
+            : pullRequestMergeConflict
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMergeConflict?,
+        pullRequestReviewSubmitted: identical(
+          pullRequestReviewSubmitted,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReviewSubmitted
+            : pullRequestReviewSubmitted
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewSubmitted?,
+        pullRequestReviewRequested: identical(
+          pullRequestReviewRequested,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReviewRequested
+            : pullRequestReviewRequested
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested?,
+        automationCompleted: identical(
+          automationCompleted,
+          sdkOmittedValue,
+        )
+            ? this.automationCompleted
+            : automationCompleted
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted?,
+      );
 
-  factory AgentAutomationsEditRepoAutomationRequestBodyTriggers.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsEditRepoAutomationRequestBodyTriggers(
-    interval: json['interval'] != null ? AgentAutomationsEditRepoAutomationRequestBodyTriggersInterval.fromJson(
-      json['interval'] as Map<String, dynamic>
-    ) : null,
-    issueOpened: json['issue_opened'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueOpened.fromJson(
-      json['issue_opened'] as Map<String, dynamic>
-    ) : null,
-    issueLabeled: json['issue_labeled'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueLabeled.fromJson(
-      json['issue_labeled'] as Map<String, dynamic>
-    ) : null,
-    workflowRun: json['workflow_run'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersWorkflowRun.fromJson(
-      json['workflow_run'] as Map<String, dynamic>
-    ) : null,
-    pullRequestOpened: json['pull_request_opened'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestOpened.fromJson(
-      json['pull_request_opened'] as Map<String, dynamic>
-    ) : null,
-    pullRequestSynchronize: json['pull_request_synchronize'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSynchronize.fromJson(
-      json['pull_request_synchronize'] as Map<String, dynamic>
-    ) : null,
-    pullRequestMerged: json['pull_request_merged'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMerged.fromJson(
-      json['pull_request_merged'] as Map<String, dynamic>
-    ) : null,
-    issueComment: json['issue_comment'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueComment.fromJson(
-      json['issue_comment'] as Map<String, dynamic>
-    ) : null,
-    pullRequestComment: json['pull_request_comment'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestComment.fromJson(
-      json['pull_request_comment'] as Map<String, dynamic>
-    ) : null,
-    discussionOpened: json['discussion_opened'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionOpened.fromJson(
-      json['discussion_opened'] as Map<String, dynamic>
-    ) : null,
-    discussionUpdated: json['discussion_updated'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionUpdated.fromJson(
-      json['discussion_updated'] as Map<String, dynamic>
-    ) : null,
-    discussionComment: json['discussion_comment'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionComment.fromJson(
-      json['discussion_comment'] as Map<String, dynamic>
-    ) : null,
-    issueAssigned: json['issue_assigned'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueAssigned.fromJson(
-      json['issue_assigned'] as Map<String, dynamic>
-    ) : null,
-    pullRequestAssigned: json['pull_request_assigned'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestAssigned.fromJson(
-      json['pull_request_assigned'] as Map<String, dynamic>
-    ) : null,
-    subIssueAdded: json['sub_issue_added'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersSubIssueAdded.fromJson(
-      json['sub_issue_added'] as Map<String, dynamic>
-    ) : null,
-    pullRequestReadyForReview: json['pull_request_ready_for_review'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReadyForReview.fromJson(
-      json['pull_request_ready_for_review'] as Map<String, dynamic>
-    ) : null,
-    pullRequestLabeled: json['pull_request_labeled'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestLabeled.fromJson(
-      json['pull_request_labeled'] as Map<String, dynamic>
-    ) : null,
-    pullRequestMergeConflict: json['pull_request_merge_conflict'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMergeConflict.fromJson(
-      json['pull_request_merge_conflict'] as Map<String, dynamic>
-    ) : null,
-    pullRequestReviewSubmitted: json['pull_request_review_submitted'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewSubmitted.fromJson(
-      json['pull_request_review_submitted'] as Map<String, dynamic>
-    ) : null,
-    pullRequestReviewRequested: json['pull_request_review_requested'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested.fromJson(
-      json['pull_request_review_requested'] as Map<String, dynamic>
-    ) : null,
-    automationCompleted: json['automation_completed'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted.fromJson(
-      json['automation_completed'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AgentAutomationsEditRepoAutomationRequestBodyTriggers.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsEditRepoAutomationRequestBodyTriggers(
+            interval: json['interval'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersInterval
+                    .fromJson(json['interval'] as Map<String, dynamic>)
+                : null,
+            issueOpened: json['issue_opened'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueOpened
+                    .fromJson(json['issue_opened'] as Map<String, dynamic>)
+                : null,
+            issueLabeled: json['issue_labeled'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueLabeled
+                    .fromJson(json['issue_labeled'] as Map<String, dynamic>)
+                : null,
+            workflowRun: json['workflow_run'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersWorkflowRun
+                    .fromJson(json['workflow_run'] as Map<String, dynamic>)
+                : null,
+            pullRequestOpened: json['pull_request_opened'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestOpened
+                    .fromJson(
+                        json['pull_request_opened'] as Map<String, dynamic>)
+                : null,
+            pullRequestSynchronize: json['pull_request_synchronize'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSynchronize
+                    .fromJson(json['pull_request_synchronize']
+                        as Map<String, dynamic>)
+                : null,
+            pullRequestMerged: json['pull_request_merged'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMerged
+                    .fromJson(
+                        json['pull_request_merged'] as Map<String, dynamic>)
+                : null,
+            issueComment: json['issue_comment'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueComment
+                    .fromJson(json['issue_comment'] as Map<String, dynamic>)
+                : null,
+            pullRequestComment: json['pull_request_comment'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestComment
+                    .fromJson(
+                        json['pull_request_comment'] as Map<String, dynamic>)
+                : null,
+            discussionOpened: json['discussion_opened'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionOpened
+                    .fromJson(json['discussion_opened'] as Map<String, dynamic>)
+                : null,
+            discussionUpdated: json['discussion_updated'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionUpdated
+                    .fromJson(
+                        json['discussion_updated'] as Map<String, dynamic>)
+                : null,
+            discussionComment: json['discussion_comment'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionComment
+                    .fromJson(
+                        json['discussion_comment'] as Map<String, dynamic>)
+                : null,
+            issueAssigned: json['issue_assigned'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueAssigned
+                    .fromJson(json['issue_assigned'] as Map<String, dynamic>)
+                : null,
+            pullRequestAssigned: json['pull_request_assigned'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestAssigned
+                    .fromJson(
+                        json['pull_request_assigned'] as Map<String, dynamic>)
+                : null,
+            subIssueAdded: json['sub_issue_added'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersSubIssueAdded
+                    .fromJson(json['sub_issue_added'] as Map<String, dynamic>)
+                : null,
+            pullRequestReadyForReview: json['pull_request_ready_for_review'] !=
+                    null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReadyForReview
+                    .fromJson(json['pull_request_ready_for_review']
+                        as Map<String, dynamic>)
+                : null,
+            pullRequestLabeled: json['pull_request_labeled'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestLabeled
+                    .fromJson(
+                        json['pull_request_labeled'] as Map<String, dynamic>)
+                : null,
+            pullRequestMergeConflict: json['pull_request_merge_conflict'] !=
+                    null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMergeConflict
+                    .fromJson(json['pull_request_merge_conflict']
+                        as Map<String, dynamic>)
+                : null,
+            pullRequestReviewSubmitted: json['pull_request_review_submitted'] !=
+                    null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewSubmitted
+                    .fromJson(json['pull_request_review_submitted']
+                        as Map<String, dynamic>)
+                : null,
+            pullRequestReviewRequested: json['pull_request_review_requested'] !=
+                    null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested
+                    .fromJson(json['pull_request_review_requested']
+                        as Map<String, dynamic>)
+                : null,
+            automationCompleted: json['automation_completed'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompleted
+                    .fromJson(
+                        json['automation_completed'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (interval case final value?) 'interval': value.toJson(),
-    if (issueOpened case final value?) 'issue_opened': value.toJson(),
-    if (issueLabeled case final value?) 'issue_labeled': value.toJson(),
-    if (workflowRun case final value?) 'workflow_run': value.toJson(),
-    if (pullRequestOpened case final value?) 'pull_request_opened': value.toJson(),
-    if (pullRequestSynchronize case final value?) 'pull_request_synchronize': value.toJson(),
-    if (pullRequestMerged case final value?) 'pull_request_merged': value.toJson(),
-    if (issueComment case final value?) 'issue_comment': value.toJson(),
-    if (pullRequestComment case final value?) 'pull_request_comment': value.toJson(),
-    if (discussionOpened case final value?) 'discussion_opened': value.toJson(),
-    if (discussionUpdated case final value?) 'discussion_updated': value.toJson(),
-    if (discussionComment case final value?) 'discussion_comment': value.toJson(),
-    if (issueAssigned case final value?) 'issue_assigned': value.toJson(),
-    if (pullRequestAssigned case final value?) 'pull_request_assigned': value.toJson(),
-    if (subIssueAdded case final value?) 'sub_issue_added': value.toJson(),
-    if (pullRequestReadyForReview case final value?) 'pull_request_ready_for_review': value.toJson(),
-    if (pullRequestLabeled case final value?) 'pull_request_labeled': value.toJson(),
-    if (pullRequestMergeConflict case final value?) 'pull_request_merge_conflict': value.toJson(),
-    if (pullRequestReviewSubmitted case final value?) 'pull_request_review_submitted': value.toJson(),
-    if (pullRequestReviewRequested case final value?) 'pull_request_review_requested': value.toJson(),
-    if (automationCompleted case final value?) 'automation_completed': value.toJson(),
-  };
+        if (interval case final value?) 'interval': value.toJson(),
+        if (issueOpened case final value?) 'issue_opened': value.toJson(),
+        if (issueLabeled case final value?) 'issue_labeled': value.toJson(),
+        if (workflowRun case final value?) 'workflow_run': value.toJson(),
+        if (pullRequestOpened case final value?)
+          'pull_request_opened': value.toJson(),
+        if (pullRequestSynchronize case final value?)
+          'pull_request_synchronize': value.toJson(),
+        if (pullRequestMerged case final value?)
+          'pull_request_merged': value.toJson(),
+        if (issueComment case final value?) 'issue_comment': value.toJson(),
+        if (pullRequestComment case final value?)
+          'pull_request_comment': value.toJson(),
+        if (discussionOpened case final value?)
+          'discussion_opened': value.toJson(),
+        if (discussionUpdated case final value?)
+          'discussion_updated': value.toJson(),
+        if (discussionComment case final value?)
+          'discussion_comment': value.toJson(),
+        if (issueAssigned case final value?) 'issue_assigned': value.toJson(),
+        if (pullRequestAssigned case final value?)
+          'pull_request_assigned': value.toJson(),
+        if (subIssueAdded case final value?) 'sub_issue_added': value.toJson(),
+        if (pullRequestReadyForReview case final value?)
+          'pull_request_ready_for_review': value.toJson(),
+        if (pullRequestLabeled case final value?)
+          'pull_request_labeled': value.toJson(),
+        if (pullRequestMergeConflict case final value?)
+          'pull_request_merge_conflict': value.toJson(),
+        if (pullRequestReviewSubmitted case final value?)
+          'pull_request_review_submitted': value.toJson(),
+        if (pullRequestReviewRequested case final value?)
+          'pull_request_review_requested': value.toJson(),
+        if (automationCompleted case final value?)
+          'automation_completed': value.toJson(),
+      };
 }
 
 /// Request body for editing an automation. Omitted fields are left unchanged. Explicit null values are rejected.
 class AgentAutomationsEditRepoAutomationRequestBody implements SdkJsonModel {
   /// The name of the automation.
   final String? name;
+
   /// Set to true to enable, false to disable. Omit to leave unchanged.
   final bool? enabled;
+
   /// Controls which repository resources a run may modify. `trigger` limits writes to the resource that started the
   /// run, when one exists, and resources created during the run; `repository` allows writes to any resource in the
   /// repository. Supported values: `trigger`, `repository`. Omit to leave unchanged.
   final AgentAutomationsEditRepoAutomationRequestBodyWriteScope? writeScope;
+
   /// When true, event-triggered runs require the event actor to have repo write permission, even when the org's
   /// allow_read_access_triggers policy is enabled. Does not apply to interval-scheduled runs, which always run as the
   /// automation owner. Omit to leave unchanged.
   final bool? requireActorWritePermission;
+
   /// The model to use for sessions triggered by this automation. Omit to leave unchanged. Send an empty string to clear
   /// the model and revert to the platform default.
   final String? model;
+
   /// The reasoning effort to use for sessions triggered by this automation. Omit to leave unchanged. Send an empty
   /// string to clear the override. Currently supported values: `none`, `low`, `medium`, `high`, `xhigh`, `max`
-  final AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort? reasoningEffort;
+  final AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort?
+      reasoningEffort;
+
   /// Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
   /// trigger-specific configuration schema.
   final AgentAutomationsEditRepoAutomationRequestBodyTriggers? triggers;
+
   /// The prompt template for the automation.
   final String? prompt;
+
   /// The tools available to the automation. Send an empty array to clear all tools.
   final List<String>? tools;
+
   /// Custom agents (subagents) this automation is allowed to invoke. Send an empty array to clear all custom agents.
   final List<String>? allowedCustomAgents;
 
@@ -477,7 +632,8 @@ class AgentAutomationsEditRepoAutomationRequestBody implements SdkJsonModel {
     AgentAutomationsEditRepoAutomationRequestBodyWriteScope? writeScope,
     bool? requireActorWritePermission,
     String? model,
-    AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort? reasoningEffort,
+    AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort?
+        reasoningEffort,
     AgentAutomationsEditRepoAutomationRequestBodyTriggers? triggers,
     String? prompt,
     List<String>? tools,
@@ -495,84 +651,126 @@ class AgentAutomationsEditRepoAutomationRequestBody implements SdkJsonModel {
     Object? prompt = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
     Object? allowedCustomAgents = sdkOmittedValue,
-  }) => AgentAutomationsEditRepoAutomationRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    ) ? this.writeScope : writeScope as AgentAutomationsEditRepoAutomationRequestBodyWriteScope?,
-    requireActorWritePermission: identical(
-      requireActorWritePermission,
-      sdkOmittedValue,
-    ) ? this.requireActorWritePermission : requireActorWritePermission as bool?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    reasoningEffort: identical(
-      reasoningEffort,
-      sdkOmittedValue,
-    ) ? this.reasoningEffort : reasoningEffort as AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort?,
-    triggers: identical(
-      triggers,
-      sdkOmittedValue,
-    ) ? this.triggers : triggers as AgentAutomationsEditRepoAutomationRequestBodyTriggers?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<String>?,
-    allowedCustomAgents: identical(
-      allowedCustomAgents,
-      sdkOmittedValue,
-    ) ? this.allowedCustomAgents : allowedCustomAgents as List<String>?,
-  );
+  }) =>
+      AgentAutomationsEditRepoAutomationRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        writeScope: identical(
+          writeScope,
+          sdkOmittedValue,
+        )
+            ? this.writeScope
+            : writeScope
+                as AgentAutomationsEditRepoAutomationRequestBodyWriteScope?,
+        requireActorWritePermission: identical(
+          requireActorWritePermission,
+          sdkOmittedValue,
+        )
+            ? this.requireActorWritePermission
+            : requireActorWritePermission as bool?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        reasoningEffort: identical(
+          reasoningEffort,
+          sdkOmittedValue,
+        )
+            ? this.reasoningEffort
+            : reasoningEffort
+                as AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort?,
+        triggers: identical(
+          triggers,
+          sdkOmittedValue,
+        )
+            ? this.triggers
+            : triggers
+                as AgentAutomationsEditRepoAutomationRequestBodyTriggers?,
+        prompt: identical(prompt, sdkOmittedValue)
+            ? this.prompt
+            : prompt as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<String>?,
+        allowedCustomAgents: identical(
+          allowedCustomAgents,
+          sdkOmittedValue,
+        )
+            ? this.allowedCustomAgents
+            : allowedCustomAgents as List<String>?,
+      );
 
-  factory AgentAutomationsEditRepoAutomationRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsEditRepoAutomationRequestBody(
-    name: json['name'] as String?,
-    enabled: json['enabled'] as bool?,
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-    requireActorWritePermission: json['require_actor_write_permission'] as bool?,
-    model: json['model'] as String?,
-    reasoningEffort: json['reasoning_effort'] != null
-      ? AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort.fromJson(json['reasoning_effort'] as String)
-      : null,
-    triggers: json['triggers'] != null ? AgentAutomationsEditRepoAutomationRequestBodyTriggers.fromJson(
-      json['triggers'] as Map<String, dynamic>
-    ) : null,
-    prompt: json['prompt'] as String?,
-    tools: (json['tools'] as List?)?.map((e) => e as String).toList(),
-    allowedCustomAgents: (json['allowed_custom_agents'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory AgentAutomationsEditRepoAutomationRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsEditRepoAutomationRequestBody(
+            name: json['name'] as String?,
+            enabled: json['enabled'] as bool?,
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+            requireActorWritePermission:
+                json['require_actor_write_permission'] as bool?,
+            model: json['model'] as String?,
+            reasoningEffort: json['reasoning_effort'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort
+                    .fromJson(json['reasoning_effort'] as String)
+                : null,
+            triggers: json['triggers'] != null
+                ? AgentAutomationsEditRepoAutomationRequestBodyTriggers
+                    .fromJson(json['triggers'] as Map<String, dynamic>)
+                : null,
+            prompt: json['prompt'] as String?,
+            tools: (json['tools'] as List?)?.map((e) => e as String).toList(),
+            allowedCustomAgents: (json['allowed_custom_agents'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (enabled case final value?) 'enabled': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-    if (requireActorWritePermission case final value?) 'require_actor_write_permission': value,
-    if (model case final value?) 'model': value,
-    if (reasoningEffort case final value?) 'reasoning_effort': value.toJson(),
-    if (triggers case final value?) 'triggers': value.toJson(),
-    if (prompt case final value?) 'prompt': value,
-    if (tools case final value?) 'tools': value,
-    if (allowedCustomAgents case final value?) 'allowed_custom_agents': value,
-  };
+        if (name case final value?) 'name': value,
+        if (enabled case final value?) 'enabled': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+        if (requireActorWritePermission case final value?)
+          'require_actor_write_permission': value,
+        if (model case final value?) 'model': value,
+        if (reasoningEffort case final value?)
+          'reasoning_effort': value.toJson(),
+        if (triggers case final value?) 'triggers': value.toJson(),
+        if (prompt case final value?) 'prompt': value,
+        if (tools case final value?) 'tools': value,
+        if (allowedCustomAgents case final value?)
+          'allowed_custom_agents': value,
+      };
 }
 
-class AgentAutomationsEditRepoAutomationResponseTriggersInterval implements SdkJsonModel {
+class AgentAutomationsEditRepoAutomationResponseTriggersInterval
+    implements SdkJsonModel {
   /// One or more schedules on which the Automation runs.
-  final List<AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceItem> cadence;
+  final List<
+          AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceItem>
+      cadence;
+
   /// UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to `0`
   /// (midnight UTC).
   final int? hourUtc;
+
   /// UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted weekly values default to
   /// Monday (`1`).
   final int? dayOfWeek;
+
   /// UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be omitted
   /// whenever `cadence` includes `hourly`.
-  final AgentAutomationsEditRepoAutomationResponseTriggersIntervalMinuteUtc? minuteUtc;
+  final AgentAutomationsEditRepoAutomationResponseTriggersIntervalMinuteUtc?
+      minuteUtc;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsEditRepoAutomationResponseTriggersIntervalWriteScope? writeScope;
+  final AgentAutomationsEditRepoAutomationResponseTriggersIntervalWriteScope?
+      writeScope;
 
   const AgentAutomationsEditRepoAutomationResponseTriggersInterval({
     required this.cadence,
@@ -583,11 +781,14 @@ class AgentAutomationsEditRepoAutomationResponseTriggersInterval implements SdkJ
   });
 
   AgentAutomationsEditRepoAutomationResponseTriggersInterval Function({
-    List<AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceItem> cadence,
+    List<AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceItem>
+        cadence,
     int? hourUtc,
     int? dayOfWeek,
-    AgentAutomationsEditRepoAutomationResponseTriggersIntervalMinuteUtc? minuteUtc,
-    AgentAutomationsEditRepoAutomationResponseTriggersIntervalWriteScope? writeScope,
+    AgentAutomationsEditRepoAutomationResponseTriggersIntervalMinuteUtc?
+        minuteUtc,
+    AgentAutomationsEditRepoAutomationResponseTriggersIntervalWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
   AgentAutomationsEditRepoAutomationResponseTriggersInterval _copyWith({
@@ -596,47 +797,70 @@ class AgentAutomationsEditRepoAutomationResponseTriggersInterval implements SdkJ
     Object? dayOfWeek = sdkOmittedValue,
     Object? minuteUtc = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsEditRepoAutomationResponseTriggersInterval(
-    cadence: identical(
-      cadence,
-      sdkOmittedValue,
-    ) ? this.cadence : cadence as List<AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceItem>,
-    hourUtc: identical(hourUtc, sdkOmittedValue) ? this.hourUtc : hourUtc as int?,
-    dayOfWeek: identical(dayOfWeek, sdkOmittedValue) ? this.dayOfWeek : dayOfWeek as int?,
-    minuteUtc: identical(
-      minuteUtc,
-      sdkOmittedValue,
-    ) ? this.minuteUtc : minuteUtc as AgentAutomationsEditRepoAutomationResponseTriggersIntervalMinuteUtc?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    ) ? this.writeScope : writeScope as AgentAutomationsEditRepoAutomationResponseTriggersIntervalWriteScope?,
-  );
+  }) =>
+      AgentAutomationsEditRepoAutomationResponseTriggersInterval(
+        cadence: identical(
+          cadence,
+          sdkOmittedValue,
+        )
+            ? this.cadence
+            : cadence as List<
+                AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceItem>,
+        hourUtc: identical(hourUtc, sdkOmittedValue)
+            ? this.hourUtc
+            : hourUtc as int?,
+        dayOfWeek: identical(dayOfWeek, sdkOmittedValue)
+            ? this.dayOfWeek
+            : dayOfWeek as int?,
+        minuteUtc: identical(
+          minuteUtc,
+          sdkOmittedValue,
+        )
+            ? this.minuteUtc
+            : minuteUtc
+                as AgentAutomationsEditRepoAutomationResponseTriggersIntervalMinuteUtc?,
+        writeScope: identical(
+          writeScope,
+          sdkOmittedValue,
+        )
+            ? this.writeScope
+            : writeScope
+                as AgentAutomationsEditRepoAutomationResponseTriggersIntervalWriteScope?,
+      );
 
-  factory AgentAutomationsEditRepoAutomationResponseTriggersInterval.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsEditRepoAutomationResponseTriggersInterval(
-    cadence: sdkRequired<List<AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceItem>>(
-      (json['cadence'] as List?)?.map(
-        (e) => AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceItem.fromJson(e as String)
-      ).toList(),
-      'cadence',
-    ),
-    hourUtc: (json['hour_utc'] as num?)?.toInt(),
-    dayOfWeek: (json['day_of_week'] as num?)?.toInt(),
-    minuteUtc: json['minute_utc'] != null
-      ? AgentAutomationsEditRepoAutomationResponseTriggersIntervalMinuteUtc.fromJson((json['minute_utc'] as num).toInt())
-      : null,
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsEditRepoAutomationResponseTriggersIntervalWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsEditRepoAutomationResponseTriggersInterval.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsEditRepoAutomationResponseTriggersInterval(
+            cadence: sdkRequired<
+                List<
+                    AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceItem>>(
+              (json['cadence'] as List?)
+                  ?.map((e) =>
+                      AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceItem
+                          .fromJson(e as String))
+                  .toList(),
+              'cadence',
+            ),
+            hourUtc: (json['hour_utc'] as num?)?.toInt(),
+            dayOfWeek: (json['day_of_week'] as num?)?.toInt(),
+            minuteUtc: json['minute_utc'] != null
+                ? AgentAutomationsEditRepoAutomationResponseTriggersIntervalMinuteUtc
+                    .fromJson((json['minute_utc'] as num).toInt())
+                : null,
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsEditRepoAutomationResponseTriggersIntervalWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cadence': cadence.map((item) => item.toJson()).toList(),
-    if (hourUtc case final value?) 'hour_utc': value,
-    if (dayOfWeek case final value?) 'day_of_week': value,
-    if (minuteUtc case final value?) 'minute_utc': value.toJson(),
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        'cadence': cadence.map((item) => item.toJson()).toList(),
+        if (hourUtc case final value?) 'hour_utc': value,
+        if (dayOfWeek case final value?) 'day_of_week': value,
+        if (minuteUtc case final value?) 'minute_utc': value.toJson(),
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }

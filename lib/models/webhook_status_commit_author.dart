@@ -8,44 +8,64 @@ part of 'webhook_status.dart';
 class WebhookStatusCommitAuthor implements SdkJsonModel {
   /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
+
   /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
+
   /// Optional `string` value serialized in the `email` wire field.
   final String? email;
+
   /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
+
   /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
+
   /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
+
   /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
+
   /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
+
   /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
+
   /// Optional `string` value serialized in the `login` wire field.
   final String? login;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
+
   /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
+
   /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
+
   /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
+
   /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
+
   /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
+
   /// Optional enumerated value serialized in the `type` wire field.
   final WebhookStatusCommitAuthorType? type;
+
   /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
@@ -119,101 +139,148 @@ class WebhookStatusCommitAuthor implements SdkJsonModel {
     Object? subscriptionsUrl = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookStatusCommitAuthor(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookStatusCommitAuthorType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      WebhookStatusCommitAuthor(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookStatusCommitAuthorType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory WebhookStatusCommitAuthor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookStatusCommitAuthor(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-    login: json['login'] as String?,
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null ? WebhookStatusCommitAuthorType.fromJson(json['type'] as String) : null,
-    url: json['url'] as String?,
-  ), json);
+  factory WebhookStatusCommitAuthor.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookStatusCommitAuthor(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: (json['id'] as num?)?.toInt(),
+            login: json['login'] as String?,
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhookStatusCommitAuthorType.fromJson(json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (id case final value?) 'id': value,
-    if (login case final value?) 'login': value,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (id case final value?) 'id': value,
+        if (login case final value?) 'login': value,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+      };
 }
 
 /// Required object value serialized in the `author` wire field.
 class WebhookStatusCommitCommitAuthor implements SdkJsonModel {
   /// Required `string` value serialized in the `date` wire field.
   final String date;
+
   /// Required `string` value serialized in the `email` wire field.
   final String email;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
-  const WebhookStatusCommitCommitAuthor({required this.date, required this.email, required this.name, this.username});
+  const WebhookStatusCommitCommitAuthor(
+      {required this.date,
+      required this.email,
+      required this.name,
+      this.username});
 
   WebhookStatusCommitCommitAuthor Function({
     String date,
@@ -227,38 +294,46 @@ class WebhookStatusCommitCommitAuthor implements SdkJsonModel {
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? username = sdkOmittedValue,
-  }) => WebhookStatusCommitCommitAuthor(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-  );
+  }) =>
+      WebhookStatusCommitCommitAuthor(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+      );
 
   factory WebhookStatusCommitCommitAuthor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookStatusCommitCommitAuthor(
-    date: sdkRequired<String>(json['date'] as String?, 'date'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    username: json['username'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          WebhookStatusCommitCommitAuthor(
+            date: sdkRequired<String>(json['date'] as String?, 'date'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            username: json['username'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'date': date,
-    'email': email,
-    'name': name,
-    if (username case final value?) 'username': value,
-  };
+        'date': date,
+        'email': email,
+        'name': name,
+        if (username case final value?) 'username': value,
+      };
 }
 
 /// Required object value serialized in the `committer` wire field.
 class WebhookStatusCommitCommitCommitter implements SdkJsonModel {
   /// Required `string` value serialized in the `date` wire field.
   final String date;
+
   /// Required `string` value serialized in the `email` wire field.
   final String email;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
@@ -281,72 +356,87 @@ class WebhookStatusCommitCommitCommitter implements SdkJsonModel {
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? username = sdkOmittedValue,
-  }) => WebhookStatusCommitCommitCommitter(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-  );
+  }) =>
+      WebhookStatusCommitCommitCommitter(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+      );
 
-  factory WebhookStatusCommitCommitCommitter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookStatusCommitCommitCommitter(
-    date: sdkRequired<String>(json['date'] as String?, 'date'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    username: json['username'] as String?,
-  ), json);
+  factory WebhookStatusCommitCommitCommitter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookStatusCommitCommitCommitter(
+            date: sdkRequired<String>(json['date'] as String?, 'date'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            username: json['username'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'date': date,
-    'email': email,
-    'name': name,
-    if (username case final value?) 'username': value,
-  };
+        'date': date,
+        'email': email,
+        'name': name,
+        if (username case final value?) 'username': value,
+      };
 }
 
 /// Required object value serialized in the `tree` wire field.
 class WebhookStatusCommitCommitTree implements SdkJsonModel {
   /// Required `string` value serialized in the `sha` wire field.
   final String sha;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookStatusCommitCommitTree({required this.sha, required this.url});
 
-  WebhookStatusCommitCommitTree Function({String sha, String url}) get copyWith => _copyWith;
+  WebhookStatusCommitCommitTree Function({String sha, String url})
+      get copyWith => _copyWith;
 
   WebhookStatusCommitCommitTree _copyWith({
     Object? sha = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookStatusCommitCommitTree(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookStatusCommitCommitTree(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
   factory WebhookStatusCommitCommitTree.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookStatusCommitCommitTree(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+      sdkKeepRawJson(
+          WebhookStatusCommitCommitTree(
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'url': url,
-  };
+        'sha': sha,
+        'url': url,
+      };
 }
 
 /// Required object value serialized in the `verification` wire field.
 class WebhookStatusCommitCommitVerification implements SdkJsonModel {
   /// Required `string` value serialized in the `payload` wire field.
   final String? payload;
+
   /// Required enumerated value serialized in the `reason` wire field.
   final WebhookStatusCommitCommitVerificationReason reason;
+
   /// Required `string` value serialized in the `signature` wire field.
   final String? signature;
+
   /// Required `boolean` value serialized in the `verified` wire field.
   final bool verified;
+
   /// Required `string` value serialized in the `verified_at` wire field.
   final String? verifiedAt;
 
@@ -372,32 +462,49 @@ class WebhookStatusCommitCommitVerification implements SdkJsonModel {
     Object? signature = sdkOmittedValue,
     Object? verified = sdkOmittedValue,
     Object? verifiedAt = sdkOmittedValue,
-  }) => WebhookStatusCommitCommitVerification(
-    payload: identical(payload, sdkOmittedValue) ? this.payload : payload as String?,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as WebhookStatusCommitCommitVerificationReason,
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as String?,
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool,
-    verifiedAt: identical(verifiedAt, sdkOmittedValue) ? this.verifiedAt : verifiedAt as String?,
-  );
+  }) =>
+      WebhookStatusCommitCommitVerification(
+        payload: identical(payload, sdkOmittedValue)
+            ? this.payload
+            : payload as String?,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as WebhookStatusCommitCommitVerificationReason,
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as String?,
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool,
+        verifiedAt: identical(verifiedAt, sdkOmittedValue)
+            ? this.verifiedAt
+            : verifiedAt as String?,
+      );
 
-  factory WebhookStatusCommitCommitVerification.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookStatusCommitCommitVerification(
-    payload: json['payload'] as String?,
-    reason: sdkRequired<WebhookStatusCommitCommitVerificationReason>(
-      json['reason'] != null ? WebhookStatusCommitCommitVerificationReason.fromJson(json['reason'] as String) : null,
-      'reason',
-    ),
-    signature: json['signature'] as String?,
-    verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
-    verifiedAt: json['verified_at'] as String?,
-  ), json);
+  factory WebhookStatusCommitCommitVerification.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookStatusCommitCommitVerification(
+            payload: json['payload'] as String?,
+            reason: sdkRequired<WebhookStatusCommitCommitVerificationReason>(
+              json['reason'] != null
+                  ? WebhookStatusCommitCommitVerificationReason.fromJson(
+                      json['reason'] as String)
+                  : null,
+              'reason',
+            ),
+            signature: json['signature'] as String?,
+            verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
+            verifiedAt: json['verified_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'payload': payload,
-    'reason': reason.toJson(),
-    'signature': signature,
-    'verified': verified,
-    'verified_at': verifiedAt,
-  };
+        'payload': payload,
+        'reason': reason.toJson(),
+        'signature': signature,
+        'verified': verified,
+        'verified_at': verifiedAt,
+      };
 }

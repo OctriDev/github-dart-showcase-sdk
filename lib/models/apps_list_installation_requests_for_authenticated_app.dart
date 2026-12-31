@@ -8,12 +8,16 @@ part of 'apps.dart';
 class IntegrationInstallationRequest implements SdkJsonModel {
   /// Unique identifier of the request installation.
   final int id;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// Required API value serialized in the `account` wire field.
   final IntegrationInstallationRequestAccount account;
+
   /// A GitHub user.
   final SimpleUser requester;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
 
@@ -39,37 +43,55 @@ class IntegrationInstallationRequest implements SdkJsonModel {
     Object? account = sdkOmittedValue,
     Object? requester = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => IntegrationInstallationRequest(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    account: identical(account, sdkOmittedValue) ? this.account : account as IntegrationInstallationRequestAccount,
-    requester: identical(requester, sdkOmittedValue) ? this.requester : requester as SimpleUser,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-  );
+  }) =>
+      IntegrationInstallationRequest(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        account: identical(account, sdkOmittedValue)
+            ? this.account
+            : account as IntegrationInstallationRequestAccount,
+        requester: identical(requester, sdkOmittedValue)
+            ? this.requester
+            : requester as SimpleUser,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+      );
 
   factory IntegrationInstallationRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IntegrationInstallationRequest(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: json['node_id'] as String?,
-    account: sdkRequired<IntegrationInstallationRequestAccount>(
-      json['account'] != null ? IntegrationInstallationRequestAccount.fromJson(json['account']) : null,
-      'account',
-    ),
-    requester: sdkRequired<SimpleUser>(
-      json['requester'] != null ? SimpleUser.fromJson(json['requester'] as Map<String, dynamic>) : null,
-      'requester',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-  ), json);
+      sdkKeepRawJson(
+          IntegrationInstallationRequest(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: json['node_id'] as String?,
+            account: sdkRequired<IntegrationInstallationRequestAccount>(
+              json['account'] != null
+                  ? IntegrationInstallationRequestAccount.fromJson(
+                      json['account'])
+                  : null,
+              'account',
+            ),
+            requester: sdkRequired<SimpleUser>(
+              json['requester'] != null
+                  ? SimpleUser.fromJson(
+                      json['requester'] as Map<String, dynamic>)
+                  : null,
+              'requester',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (nodeId case final value?) 'node_id': value,
-    'account': account.toJson(),
-    'requester': requester.toJson(),
-    'created_at': createdAt,
-  };
+        'id': id,
+        if (nodeId case final value?) 'node_id': value,
+        'account': account.toJson(),
+        'requester': requester.toJson(),
+        'created_at': createdAt,
+      };
 }
 
 sealed class IntegrationInstallationRequestAccount extends SdkUnion {
@@ -78,31 +100,42 @@ sealed class IntegrationInstallationRequestAccount extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = SimpleUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IntegrationInstallationRequestAccountSimpleUser(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return IntegrationInstallationRequestAccountSimpleUser(value);
+        }
       } catch (_) {}
       try {
         final value = Enterprise.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IntegrationInstallationRequestAccountEnterprise(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return IntegrationInstallationRequestAccountEnterprise(value);
+        }
       } catch (_) {}
     }
     try {
-      return IntegrationInstallationRequestAccountSimpleUser(SimpleUser.fromJson(json as Map<String, dynamic>));
+      return IntegrationInstallationRequestAccountSimpleUser(
+          SimpleUser.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return IntegrationInstallationRequestAccountEnterprise(Enterprise.fromJson(json as Map<String, dynamic>));
+      return IntegrationInstallationRequestAccountEnterprise(
+          Enterprise.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for IntegrationInstallationRequestAccount");
+    throw FormatException(
+        "No variant matched for IntegrationInstallationRequestAccount");
   }
 }
 
-final class IntegrationInstallationRequestAccountSimpleUser extends IntegrationInstallationRequestAccount {
+final class IntegrationInstallationRequestAccountSimpleUser
+    extends IntegrationInstallationRequestAccount {
   final SimpleUser value;
   const IntegrationInstallationRequestAccountSimpleUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class IntegrationInstallationRequestAccountEnterprise extends IntegrationInstallationRequestAccount {
+final class IntegrationInstallationRequestAccountEnterprise
+    extends IntegrationInstallationRequestAccount {
   final Enterprise value;
   const IntegrationInstallationRequestAccountEnterprise(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

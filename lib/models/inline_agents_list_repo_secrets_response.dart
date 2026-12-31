@@ -8,32 +8,45 @@ class AgentsListRepoSecretsResponse implements SdkJsonModel {
   final int totalCount;
   final List<ActionsSecret> secrets;
 
-  const AgentsListRepoSecretsResponse({required this.totalCount, required this.secrets});
+  const AgentsListRepoSecretsResponse(
+      {required this.totalCount, required this.secrets});
 
-  AgentsListRepoSecretsResponse Function({int totalCount, List<ActionsSecret> secrets}) get copyWith => _copyWith;
+  AgentsListRepoSecretsResponse Function(
+      {int totalCount, List<ActionsSecret> secrets}) get copyWith => _copyWith;
 
   AgentsListRepoSecretsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? secrets = sdkOmittedValue,
-  }) => AgentsListRepoSecretsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    secrets: identical(secrets, sdkOmittedValue) ? this.secrets : secrets as List<ActionsSecret>,
-  );
+  }) =>
+      AgentsListRepoSecretsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        secrets: identical(secrets, sdkOmittedValue)
+            ? this.secrets
+            : secrets as List<ActionsSecret>,
+      );
 
   factory AgentsListRepoSecretsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsListRepoSecretsResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    secrets: sdkRequired<List<ActionsSecret>>(
-      (json['secrets'] as List?)?.map((e) => ActionsSecret.fromJson(e as Map<String, dynamic>)).toList(),
-      'secrets',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          AgentsListRepoSecretsResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            secrets: sdkRequired<List<ActionsSecret>>(
+              (json['secrets'] as List?)
+                  ?.map(
+                      (e) => ActionsSecret.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'secrets',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'secrets': secrets.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'secrets': secrets.map((item) => item.toJson()).toList(),
+      };
 }
 
 class AgentsCreateOrUpdateRepoSecretRequestBody implements SdkJsonModel {
@@ -41,131 +54,171 @@ class AgentsCreateOrUpdateRepoSecretRequestBody implements SdkJsonModel {
   /// using the public key retrieved from the [Get a repository public
   /// key](https://docs.github.com/rest/agents/secrets#get-a-repository-public-key) endpoint.
   final String encryptedValue;
+
   /// ID of the key you used to encrypt the secret.
   final String keyId;
 
-  const AgentsCreateOrUpdateRepoSecretRequestBody({required this.encryptedValue, required this.keyId});
+  const AgentsCreateOrUpdateRepoSecretRequestBody(
+      {required this.encryptedValue, required this.keyId});
 
-  AgentsCreateOrUpdateRepoSecretRequestBody Function({String encryptedValue, String keyId}) get copyWith => _copyWith;
+  AgentsCreateOrUpdateRepoSecretRequestBody Function(
+      {String encryptedValue, String keyId}) get copyWith => _copyWith;
 
   AgentsCreateOrUpdateRepoSecretRequestBody _copyWith({
     Object? encryptedValue = sdkOmittedValue,
     Object? keyId = sdkOmittedValue,
-  }) => AgentsCreateOrUpdateRepoSecretRequestBody(
-    encryptedValue: identical(encryptedValue, sdkOmittedValue) ? this.encryptedValue : encryptedValue as String,
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
-  );
+  }) =>
+      AgentsCreateOrUpdateRepoSecretRequestBody(
+        encryptedValue: identical(encryptedValue, sdkOmittedValue)
+            ? this.encryptedValue
+            : encryptedValue as String,
+        keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
+      );
 
-  factory AgentsCreateOrUpdateRepoSecretRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsCreateOrUpdateRepoSecretRequestBody(
-    encryptedValue: sdkRequired<String>(json['encrypted_value'] as String?, 'encrypted_value'),
-    keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
-  ), json);
+  factory AgentsCreateOrUpdateRepoSecretRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentsCreateOrUpdateRepoSecretRequestBody(
+            encryptedValue: sdkRequired<String>(
+                json['encrypted_value'] as String?, 'encrypted_value'),
+            keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'encrypted_value': encryptedValue,
-    'key_id': keyId,
-  };
+        'encrypted_value': encryptedValue,
+        'key_id': keyId,
+      };
 }
 
 class AgentsListRepoVariablesResponse implements SdkJsonModel {
   final int totalCount;
   final List<ActionsVariable> variables;
 
-  const AgentsListRepoVariablesResponse({required this.totalCount, required this.variables});
+  const AgentsListRepoVariablesResponse(
+      {required this.totalCount, required this.variables});
 
-  AgentsListRepoVariablesResponse Function({int totalCount, List<ActionsVariable> variables}) get copyWith => _copyWith;
+  AgentsListRepoVariablesResponse Function(
+      {int totalCount,
+      List<ActionsVariable> variables}) get copyWith => _copyWith;
 
   AgentsListRepoVariablesResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? variables = sdkOmittedValue,
-  }) => AgentsListRepoVariablesResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    variables: identical(variables, sdkOmittedValue) ? this.variables : variables as List<ActionsVariable>,
-  );
+  }) =>
+      AgentsListRepoVariablesResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        variables: identical(variables, sdkOmittedValue)
+            ? this.variables
+            : variables as List<ActionsVariable>,
+      );
 
   factory AgentsListRepoVariablesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsListRepoVariablesResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    variables: sdkRequired<List<ActionsVariable>>(
-      (json['variables'] as List?)?.map((e) => ActionsVariable.fromJson(e as Map<String, dynamic>)).toList(),
-      'variables',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          AgentsListRepoVariablesResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            variables: sdkRequired<List<ActionsVariable>>(
+              (json['variables'] as List?)
+                  ?.map((e) =>
+                      ActionsVariable.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'variables',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'variables': variables.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'variables': variables.map((item) => item.toJson()).toList(),
+      };
 }
 
 class AgentsCreateRepoVariableRequestBody implements SdkJsonModel {
   /// The name of the variable.
   final String name;
+
   /// The value of the variable.
   final String value;
 
-  const AgentsCreateRepoVariableRequestBody({required this.name, required this.value});
+  const AgentsCreateRepoVariableRequestBody(
+      {required this.name, required this.value});
 
-  AgentsCreateRepoVariableRequestBody Function({String name, String value}) get copyWith => _copyWith;
+  AgentsCreateRepoVariableRequestBody Function({String name, String value})
+      get copyWith => _copyWith;
 
   AgentsCreateRepoVariableRequestBody _copyWith({
     Object? name = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => AgentsCreateRepoVariableRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      AgentsCreateRepoVariableRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
-  factory AgentsCreateRepoVariableRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsCreateRepoVariableRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+  factory AgentsCreateRepoVariableRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentsCreateRepoVariableRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'value': value,
-  };
+        'name': name,
+        'value': value,
+      };
 }
 
 class AgentsUpdateRepoVariableRequestBody implements SdkJsonModel {
   /// The name of the variable.
   final String? name;
+
   /// The value of the variable.
   final String? value;
 
   const AgentsUpdateRepoVariableRequestBody({this.name, this.value});
 
-  AgentsUpdateRepoVariableRequestBody Function({String? name, String? value}) get copyWith => _copyWith;
+  AgentsUpdateRepoVariableRequestBody Function({String? name, String? value})
+      get copyWith => _copyWith;
 
   AgentsUpdateRepoVariableRequestBody _copyWith({
     Object? name = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => AgentsUpdateRepoVariableRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-  );
+  }) =>
+      AgentsUpdateRepoVariableRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+      );
 
-  factory AgentsUpdateRepoVariableRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentsUpdateRepoVariableRequestBody(
-    name: json['name'] as String?,
-    value: json['value'] as String?,
-  ), json);
+  factory AgentsUpdateRepoVariableRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentsUpdateRepoVariableRequestBody(
+            name: json['name'] as String?,
+            value: json['value'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (value case final value?) 'value': value,
-  };
+        if (name case final value?) 'name': value,
+        if (value case final value?) 'value': value,
+      };
 }
 
-class CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem implements SdkJsonModel {
+class CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem
+    implements SdkJsonModel {
   /// The repository id
   final int repositoryId;
+
   /// The alert numbers
   final List<int> alertNumbers;
 
@@ -182,44 +235,64 @@ class CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem implements SdkJso
   CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem _copyWith({
     Object? repositoryId = sdkOmittedValue,
     Object? alertNumbers = sdkOmittedValue,
-  }) => CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem(
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int,
-    alertNumbers: identical(alertNumbers, sdkOmittedValue) ? this.alertNumbers : alertNumbers as List<int>,
-  );
+  }) =>
+      CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem(
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int,
+        alertNumbers: identical(alertNumbers, sdkOmittedValue)
+            ? this.alertNumbers
+            : alertNumbers as List<int>,
+      );
 
-  factory CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem(
-    repositoryId: sdkRequired<int>((json['repository_id'] as num?)?.toInt(), 'repository_id'),
-    alertNumbers: sdkRequired<List<int>>(
-      (json['alert_numbers'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'alert_numbers',
-    ),
-  ), json);
+  factory CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem(
+            repositoryId: sdkRequired<int>(
+                (json['repository_id'] as num?)?.toInt(), 'repository_id'),
+            alertNumbers: sdkRequired<List<int>>(
+              (json['alert_numbers'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'alert_numbers',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_id': repositoryId,
-    'alert_numbers': alertNumbers,
-  };
+        'repository_id': repositoryId,
+        'alert_numbers': alertNumbers,
+      };
 }
 
 class CampaignsCreateCampaignRequestBody implements SdkJsonModel {
   /// The name of the campaign
   final String name;
+
   /// A description for the campaign
   final String description;
+
   /// The logins of the users to set as the campaign managers. At this time, only a single manager can be supplied.
   final List<String>? managers;
+
   /// The slugs of the teams to set as the campaign managers.
   final List<String>? teamManagers;
+
   /// The end date and time of the campaign. The date must be in the future.
   final String endsAt;
+
   /// The contact link of the campaign. Must be a URI.
   final String? contactLink;
+
   /// The code scanning alerts to include in this campaign
-  final List<CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem>? codeScanningAlerts;
+  final List<CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem>?
+      codeScanningAlerts;
+
   /// If true, will automatically generate issues for the campaign. The default is false.
   final bool? generateIssues;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -242,7 +315,8 @@ class CampaignsCreateCampaignRequestBody implements SdkJsonModel {
     List<String>? teamManagers,
     String endsAt,
     String? contactLink,
-    List<CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem>? codeScanningAlerts,
+    List<CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem>?
+        codeScanningAlerts,
     bool? generateIssues,
   }) get copyWith => _copyWith;
 
@@ -255,64 +329,97 @@ class CampaignsCreateCampaignRequestBody implements SdkJsonModel {
     Object? contactLink = sdkOmittedValue,
     Object? codeScanningAlerts = sdkOmittedValue,
     Object? generateIssues = sdkOmittedValue,
-  }) => CampaignsCreateCampaignRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    managers: identical(managers, sdkOmittedValue) ? this.managers : managers as List<String>?,
-    teamManagers: identical(teamManagers, sdkOmittedValue) ? this.teamManagers : teamManagers as List<String>?,
-    endsAt: identical(endsAt, sdkOmittedValue) ? this.endsAt : endsAt as String,
-    contactLink: identical(contactLink, sdkOmittedValue) ? this.contactLink : contactLink as String?,
-    codeScanningAlerts: identical(
-      codeScanningAlerts,
-      sdkOmittedValue,
-    ) ? this.codeScanningAlerts : codeScanningAlerts as List<CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem>?,
-    generateIssues: identical(generateIssues, sdkOmittedValue) ? this.generateIssues : generateIssues as bool?,
-    clear: clear,
-  );
+  }) =>
+      CampaignsCreateCampaignRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        managers: identical(managers, sdkOmittedValue)
+            ? this.managers
+            : managers as List<String>?,
+        teamManagers: identical(teamManagers, sdkOmittedValue)
+            ? this.teamManagers
+            : teamManagers as List<String>?,
+        endsAt:
+            identical(endsAt, sdkOmittedValue) ? this.endsAt : endsAt as String,
+        contactLink: identical(contactLink, sdkOmittedValue)
+            ? this.contactLink
+            : contactLink as String?,
+        codeScanningAlerts: identical(
+          codeScanningAlerts,
+          sdkOmittedValue,
+        )
+            ? this.codeScanningAlerts
+            : codeScanningAlerts as List<
+                CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem>?,
+        generateIssues: identical(generateIssues, sdkOmittedValue)
+            ? this.generateIssues
+            : generateIssues as bool?,
+        clear: clear,
+      );
 
-  factory CampaignsCreateCampaignRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CampaignsCreateCampaignRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    managers: (json['managers'] as List?)?.map((e) => e as String).toList(),
-    teamManagers: (json['team_managers'] as List?)?.map((e) => e as String).toList(),
-    endsAt: sdkRequired<String>(json['ends_at'] as String?, 'ends_at'),
-    contactLink: json['contact_link'] as String?,
-    codeScanningAlerts: (json['code_scanning_alerts'] as List?)?.map(
-      (e) => CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    generateIssues: json['generate_issues'] as bool?,
-  ), json);
+  factory CampaignsCreateCampaignRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CampaignsCreateCampaignRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            managers:
+                (json['managers'] as List?)?.map((e) => e as String).toList(),
+            teamManagers: (json['team_managers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            endsAt: sdkRequired<String>(json['ends_at'] as String?, 'ends_at'),
+            contactLink: json['contact_link'] as String?,
+            codeScanningAlerts: (json['code_scanning_alerts'] as List?)
+                ?.map((e) =>
+                    CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            generateIssues: json['generate_issues'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'contact_link', 'code_scanning_alerts'}),
-    'name': name,
-    'description': description,
-    if (managers case final value?) 'managers': value,
-    if (teamManagers case final value?) 'team_managers': value,
-    'ends_at': endsAt,
-    if (contactLink case final value?) 'contact_link': value,
-    if (codeScanningAlerts case final value?) 'code_scanning_alerts': value.map((item) => item.toJson()).toList(),
-    if (generateIssues case final value?) 'generate_issues': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'contact_link', 'code_scanning_alerts'}),
+        'name': name,
+        'description': description,
+        if (managers case final value?) 'managers': value,
+        if (teamManagers case final value?) 'team_managers': value,
+        'ends_at': endsAt,
+        if (contactLink case final value?) 'contact_link': value,
+        if (codeScanningAlerts case final value?)
+          'code_scanning_alerts': value.map((item) => item.toJson()).toList(),
+        if (generateIssues case final value?) 'generate_issues': value,
+      };
 }
 
 class CampaignsUpdateCampaignRequestBody implements SdkJsonModel {
   /// The name of the campaign
   final String? name;
+
   /// A description for the campaign
   final String? description;
+
   /// The logins of the users to set as the campaign managers. At this time, only a single manager can be supplied.
   final List<String>? managers;
+
   /// The slugs of the teams to set as the campaign managers.
   final List<String>? teamManagers;
+
   /// The end date and time of the campaign, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
   final String? endsAt;
+
   /// The contact link of the campaign. Must be a URI.
   final String? contactLink;
+
   /// Indicates whether a campaign is open or closed
   final CampaignState? state;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -345,37 +452,58 @@ class CampaignsUpdateCampaignRequestBody implements SdkJsonModel {
     Object? endsAt = sdkOmittedValue,
     Object? contactLink = sdkOmittedValue,
     Object? state = sdkOmittedValue,
-  }) => CampaignsUpdateCampaignRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    managers: identical(managers, sdkOmittedValue) ? this.managers : managers as List<String>?,
-    teamManagers: identical(teamManagers, sdkOmittedValue) ? this.teamManagers : teamManagers as List<String>?,
-    endsAt: identical(endsAt, sdkOmittedValue) ? this.endsAt : endsAt as String?,
-    contactLink: identical(contactLink, sdkOmittedValue) ? this.contactLink : contactLink as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as CampaignState?,
-    clear: clear,
-  );
+  }) =>
+      CampaignsUpdateCampaignRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        managers: identical(managers, sdkOmittedValue)
+            ? this.managers
+            : managers as List<String>?,
+        teamManagers: identical(teamManagers, sdkOmittedValue)
+            ? this.teamManagers
+            : teamManagers as List<String>?,
+        endsAt: identical(endsAt, sdkOmittedValue)
+            ? this.endsAt
+            : endsAt as String?,
+        contactLink: identical(contactLink, sdkOmittedValue)
+            ? this.contactLink
+            : contactLink as String?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as CampaignState?,
+        clear: clear,
+      );
 
-  factory CampaignsUpdateCampaignRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CampaignsUpdateCampaignRequestBody(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    managers: (json['managers'] as List?)?.map((e) => e as String).toList(),
-    teamManagers: (json['team_managers'] as List?)?.map((e) => e as String).toList(),
-    endsAt: json['ends_at'] as String?,
-    contactLink: json['contact_link'] as String?,
-    state: json['state'] != null ? CampaignState.fromJson(json['state'] as String) : null,
-  ), json);
+  factory CampaignsUpdateCampaignRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CampaignsUpdateCampaignRequestBody(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            managers:
+                (json['managers'] as List?)?.map((e) => e as String).toList(),
+            teamManagers: (json['team_managers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            endsAt: json['ends_at'] as String?,
+            contactLink: json['contact_link'] as String?,
+            state: json['state'] != null
+                ? CampaignState.fromJson(json['state'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'contact_link'}),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (managers case final value?) 'managers': value,
-    if (teamManagers case final value?) 'team_managers': value,
-    if (endsAt case final value?) 'ends_at': value,
-    if (contactLink case final value?) 'contact_link': value,
-    if (state case final value?) 'state': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'contact_link'}),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (managers case final value?) 'managers': value,
+        if (teamManagers case final value?) 'team_managers': value,
+        if (endsAt case final value?) 'ends_at': value,
+        if (contactLink case final value?) 'contact_link': value,
+        if (state case final value?) 'state': value.toJson(),
+      };
 }

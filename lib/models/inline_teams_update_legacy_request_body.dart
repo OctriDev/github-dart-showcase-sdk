@@ -7,8 +7,10 @@ part of 'inline.dart';
 class TeamsUpdateLegacyRequestBody implements SdkJsonModel {
   /// The name of the team.
   final String name;
+
   /// The description of the team.
   final String? description;
+
   /// The level of privacy this team should have. Editing teams without specifying this parameter leaves `privacy`
   /// intact. The options are:
   /// **For a non-nested team:**
@@ -17,18 +19,23 @@ class TeamsUpdateLegacyRequestBody implements SdkJsonModel {
   /// **For a parent or child team:**
   ///  * `closed` - visible to all members of this organization.
   final TeamsUpdateLegacyRequestBodyPrivacy? privacy;
+
   /// The notification setting the team has chosen. Editing teams without specifying this parameter leaves
   /// `notification_setting` intact. The options are:
   ///  * `notifications_enabled` - team members receive notifications when the team is @mentioned.
   ///  * `notifications_disabled` - no one receives notifications.
   final TeamsUpdateLegacyRequestBodyNotificationSetting? notificationSetting;
+
   /// **Closing down notice**. The permission that new repositories will be added to the team with when none is
   /// specified.
   final TeamsUpdateLegacyRequestBodyPermission? permission;
+
   /// The ID of a team to set as the parent team.
   final int? parentTeamId;
+
   /// The slug of a team to set as the parent team. Ignored when `parent_team_id` is also provided.
   final String? parentTeamSlug;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -61,81 +68,111 @@ class TeamsUpdateLegacyRequestBody implements SdkJsonModel {
     Object? permission = sdkOmittedValue,
     Object? parentTeamId = sdkOmittedValue,
     Object? parentTeamSlug = sdkOmittedValue,
-  }) => TeamsUpdateLegacyRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    privacy: identical(privacy, sdkOmittedValue) ? this.privacy : privacy as TeamsUpdateLegacyRequestBodyPrivacy?,
-    notificationSetting: identical(
-      notificationSetting,
-      sdkOmittedValue,
-    ) ? this.notificationSetting : notificationSetting as TeamsUpdateLegacyRequestBodyNotificationSetting?,
-    permission: identical(
-      permission,
-      sdkOmittedValue,
-    ) ? this.permission : permission as TeamsUpdateLegacyRequestBodyPermission?,
-    parentTeamId: identical(parentTeamId, sdkOmittedValue) ? this.parentTeamId : parentTeamId as int?,
-    parentTeamSlug: identical(parentTeamSlug, sdkOmittedValue) ? this.parentTeamSlug : parentTeamSlug as String?,
-    clear: clear,
-  );
+  }) =>
+      TeamsUpdateLegacyRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        privacy: identical(privacy, sdkOmittedValue)
+            ? this.privacy
+            : privacy as TeamsUpdateLegacyRequestBodyPrivacy?,
+        notificationSetting: identical(
+          notificationSetting,
+          sdkOmittedValue,
+        )
+            ? this.notificationSetting
+            : notificationSetting
+                as TeamsUpdateLegacyRequestBodyNotificationSetting?,
+        permission: identical(
+          permission,
+          sdkOmittedValue,
+        )
+            ? this.permission
+            : permission as TeamsUpdateLegacyRequestBodyPermission?,
+        parentTeamId: identical(parentTeamId, sdkOmittedValue)
+            ? this.parentTeamId
+            : parentTeamId as int?,
+        parentTeamSlug: identical(parentTeamSlug, sdkOmittedValue)
+            ? this.parentTeamSlug
+            : parentTeamSlug as String?,
+        clear: clear,
+      );
 
   factory TeamsUpdateLegacyRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TeamsUpdateLegacyRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    privacy: json['privacy'] != null ? TeamsUpdateLegacyRequestBodyPrivacy.fromJson(json['privacy'] as String) : null,
-    notificationSetting: json['notification_setting'] != null
-      ? TeamsUpdateLegacyRequestBodyNotificationSetting.fromJson(json['notification_setting'] as String)
-      : null,
-    permission: json['permission'] != null
-      ? TeamsUpdateLegacyRequestBodyPermission.fromJson(json['permission'] as String)
-      : null,
-    parentTeamId: (json['parent_team_id'] as num?)?.toInt(),
-    parentTeamSlug: json['parent_team_slug'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          TeamsUpdateLegacyRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            privacy: json['privacy'] != null
+                ? TeamsUpdateLegacyRequestBodyPrivacy.fromJson(
+                    json['privacy'] as String)
+                : null,
+            notificationSetting: json['notification_setting'] != null
+                ? TeamsUpdateLegacyRequestBodyNotificationSetting.fromJson(
+                    json['notification_setting'] as String)
+                : null,
+            permission: json['permission'] != null
+                ? TeamsUpdateLegacyRequestBodyPermission.fromJson(
+                    json['permission'] as String)
+                : null,
+            parentTeamId: (json['parent_team_id'] as num?)?.toInt(),
+            parentTeamSlug: json['parent_team_slug'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'parent_team_id', 'parent_team_slug'}),
-    'name': name,
-    if (description case final value?) 'description': value,
-    if (privacy case final value?) 'privacy': value.toJson(),
-    if (notificationSetting case final value?) 'notification_setting': value.toJson(),
-    if (permission case final value?) 'permission': value.toJson(),
-    if (parentTeamId case final value?) 'parent_team_id': value,
-    if (parentTeamSlug case final value?) 'parent_team_slug': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'parent_team_id', 'parent_team_slug'}),
+        'name': name,
+        if (description case final value?) 'description': value,
+        if (privacy case final value?) 'privacy': value.toJson(),
+        if (notificationSetting case final value?)
+          'notification_setting': value.toJson(),
+        if (permission case final value?) 'permission': value.toJson(),
+        if (parentTeamId case final value?) 'parent_team_id': value,
+        if (parentTeamSlug case final value?) 'parent_team_slug': value,
+      };
 }
 
-class TeamsAddOrUpdateMembershipForUserLegacyRequestBody implements SdkJsonModel {
+class TeamsAddOrUpdateMembershipForUserLegacyRequestBody
+    implements SdkJsonModel {
   /// The role that this user should have in the team.
   final TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole? role;
 
   const TeamsAddOrUpdateMembershipForUserLegacyRequestBody({this.role});
 
-  TeamsAddOrUpdateMembershipForUserLegacyRequestBody Function({
-    TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole? role
-  }) get copyWith => _copyWith;
+  TeamsAddOrUpdateMembershipForUserLegacyRequestBody Function(
+          {TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole? role})
+      get copyWith => _copyWith;
 
   TeamsAddOrUpdateMembershipForUserLegacyRequestBody _copyWith(
-    {Object? role = sdkOmittedValue}
-  ) => TeamsAddOrUpdateMembershipForUserLegacyRequestBody(
-    role: identical(
-      role,
-      sdkOmittedValue,
-    ) ? this.role : role as TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole?,
-  );
+          {Object? role = sdkOmittedValue}) =>
+      TeamsAddOrUpdateMembershipForUserLegacyRequestBody(
+        role: identical(
+          role,
+          sdkOmittedValue,
+        )
+            ? this.role
+            : role as TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole?,
+      );
 
-  factory TeamsAddOrUpdateMembershipForUserLegacyRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TeamsAddOrUpdateMembershipForUserLegacyRequestBody(
-    role: json['role'] != null
-      ? TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole.fromJson(json['role'] as String)
-      : null,
-  ), json);
+  factory TeamsAddOrUpdateMembershipForUserLegacyRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TeamsAddOrUpdateMembershipForUserLegacyRequestBody(
+            role: json['role'] != null
+                ? TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole
+                    .fromJson(json['role'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (role case final value?) 'role': value.toJson(),
-  };
+        if (role case final value?) 'role': value.toJson(),
+      };
 }
 
 class TeamsAddOrUpdateRepoPermissionsLegacyRequestBody implements SdkJsonModel {
@@ -145,51 +182,67 @@ class TeamsAddOrUpdateRepoPermissionsLegacyRequestBody implements SdkJsonModel {
 
   const TeamsAddOrUpdateRepoPermissionsLegacyRequestBody({this.permission});
 
-  TeamsAddOrUpdateRepoPermissionsLegacyRequestBody Function({
-    TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission? permission
-  }) get copyWith => _copyWith;
+  TeamsAddOrUpdateRepoPermissionsLegacyRequestBody Function(
+      {TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission?
+          permission}) get copyWith => _copyWith;
 
   TeamsAddOrUpdateRepoPermissionsLegacyRequestBody _copyWith(
-    {Object? permission = sdkOmittedValue}
-  ) => TeamsAddOrUpdateRepoPermissionsLegacyRequestBody(
-    permission: identical(
-      permission,
-      sdkOmittedValue,
-    ) ? this.permission : permission as TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission?,
-  );
+          {Object? permission = sdkOmittedValue}) =>
+      TeamsAddOrUpdateRepoPermissionsLegacyRequestBody(
+        permission: identical(
+          permission,
+          sdkOmittedValue,
+        )
+            ? this.permission
+            : permission
+                as TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission?,
+      );
 
-  factory TeamsAddOrUpdateRepoPermissionsLegacyRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TeamsAddOrUpdateRepoPermissionsLegacyRequestBody(
-    permission: json['permission'] != null
-      ? TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission.fromJson(json['permission'] as String)
-      : null,
-  ), json);
+  factory TeamsAddOrUpdateRepoPermissionsLegacyRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TeamsAddOrUpdateRepoPermissionsLegacyRequestBody(
+            permission: json['permission'] != null
+                ? TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission
+                    .fromJson(json['permission'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (permission case final value?) 'permission': value.toJson(),
-  };
+        if (permission case final value?) 'permission': value.toJson(),
+      };
 }
 
 class ChecksCreateRequestBodyOutputAnnotationsItem implements SdkJsonModel {
   /// The path of the file to add an annotation to. For example, `assets/css/main.css`.
   final String path;
+
   /// The start line of the annotation. Line numbers start at 1.
   final int startLine;
+
   /// The end line of the annotation.
   final int endLine;
+
   /// The start column of the annotation. Annotations only support `start_column` and `end_column` on the same line.
   /// Omit this parameter if `start_line` and `end_line` have different values. Column numbers start at 1.
   final int? startColumn;
+
   /// The end column of the annotation. Annotations only support `start_column` and `end_column` on the same line. Omit
   /// this parameter if `start_line` and `end_line` have different values.
   final int? endColumn;
+
   /// The level of the annotation.
-  final ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel annotationLevel;
+  final ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel
+      annotationLevel;
+
   /// A short description of the feedback for these lines of code. The maximum size is 64 KB.
   final String message;
+
   /// The title that represents the annotation. The maximum size is 255 characters.
   final String? title;
+
   /// Details about this annotation. The maximum size is 64 KB.
   final String? rawDetails;
 
@@ -227,62 +280,88 @@ class ChecksCreateRequestBodyOutputAnnotationsItem implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? rawDetails = sdkOmittedValue,
-  }) => ChecksCreateRequestBodyOutputAnnotationsItem(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int,
-    endLine: identical(endLine, sdkOmittedValue) ? this.endLine : endLine as int,
-    startColumn: identical(startColumn, sdkOmittedValue) ? this.startColumn : startColumn as int?,
-    endColumn: identical(endColumn, sdkOmittedValue) ? this.endColumn : endColumn as int?,
-    annotationLevel: identical(
-      annotationLevel,
-      sdkOmittedValue,
-    ) ? this.annotationLevel : annotationLevel as ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    rawDetails: identical(rawDetails, sdkOmittedValue) ? this.rawDetails : rawDetails as String?,
-  );
+  }) =>
+      ChecksCreateRequestBodyOutputAnnotationsItem(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int,
+        endLine:
+            identical(endLine, sdkOmittedValue) ? this.endLine : endLine as int,
+        startColumn: identical(startColumn, sdkOmittedValue)
+            ? this.startColumn
+            : startColumn as int?,
+        endColumn: identical(endColumn, sdkOmittedValue)
+            ? this.endColumn
+            : endColumn as int?,
+        annotationLevel: identical(
+          annotationLevel,
+          sdkOmittedValue,
+        )
+            ? this.annotationLevel
+            : annotationLevel
+                as ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        rawDetails: identical(rawDetails, sdkOmittedValue)
+            ? this.rawDetails
+            : rawDetails as String?,
+      );
 
-  factory ChecksCreateRequestBodyOutputAnnotationsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksCreateRequestBodyOutputAnnotationsItem(
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    startLine: sdkRequired<int>((json['start_line'] as num?)?.toInt(), 'start_line'),
-    endLine: sdkRequired<int>((json['end_line'] as num?)?.toInt(), 'end_line'),
-    startColumn: (json['start_column'] as num?)?.toInt(),
-    endColumn: (json['end_column'] as num?)?.toInt(),
-    annotationLevel: sdkRequired<ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel>(
-      json['annotation_level'] != null
-        ? ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel.fromJson(json['annotation_level'] as String)
-        : null,
-      'annotation_level',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    title: json['title'] as String?,
-    rawDetails: json['raw_details'] as String?,
-  ), json);
+  factory ChecksCreateRequestBodyOutputAnnotationsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksCreateRequestBodyOutputAnnotationsItem(
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            startLine: sdkRequired<int>(
+                (json['start_line'] as num?)?.toInt(), 'start_line'),
+            endLine: sdkRequired<int>(
+                (json['end_line'] as num?)?.toInt(), 'end_line'),
+            startColumn: (json['start_column'] as num?)?.toInt(),
+            endColumn: (json['end_column'] as num?)?.toInt(),
+            annotationLevel: sdkRequired<
+                ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel>(
+              json['annotation_level'] != null
+                  ? ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel
+                      .fromJson(json['annotation_level'] as String)
+                  : null,
+              'annotation_level',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            title: json['title'] as String?,
+            rawDetails: json['raw_details'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'path': path,
-    'start_line': startLine,
-    'end_line': endLine,
-    if (startColumn case final value?) 'start_column': value,
-    if (endColumn case final value?) 'end_column': value,
-    'annotation_level': annotationLevel.toJson(),
-    'message': message,
-    if (title case final value?) 'title': value,
-    if (rawDetails case final value?) 'raw_details': value,
-  };
+        'path': path,
+        'start_line': startLine,
+        'end_line': endLine,
+        if (startColumn case final value?) 'start_column': value,
+        if (endColumn case final value?) 'end_column': value,
+        'annotation_level': annotationLevel.toJson(),
+        'message': message,
+        if (title case final value?) 'title': value,
+        if (rawDetails case final value?) 'raw_details': value,
+      };
 }
 
 class ChecksCreateRequestBodyOutputImagesItem implements SdkJsonModel {
   /// The alternative text for the image.
   final String alt;
+
   /// The full URL of the image.
   final String imageUrl;
+
   /// A short image description.
   final String? caption;
 
-  const ChecksCreateRequestBodyOutputImagesItem({required this.alt, required this.imageUrl, this.caption});
+  const ChecksCreateRequestBodyOutputImagesItem(
+      {required this.alt, required this.imageUrl, this.caption});
 
   ChecksCreateRequestBodyOutputImagesItem Function({
     String alt,
@@ -294,25 +373,34 @@ class ChecksCreateRequestBodyOutputImagesItem implements SdkJsonModel {
     Object? alt = sdkOmittedValue,
     Object? imageUrl = sdkOmittedValue,
     Object? caption = sdkOmittedValue,
-  }) => ChecksCreateRequestBodyOutputImagesItem(
-    alt: identical(alt, sdkOmittedValue) ? this.alt : alt as String,
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String,
-    caption: identical(caption, sdkOmittedValue) ? this.caption : caption as String?,
-  );
+  }) =>
+      ChecksCreateRequestBodyOutputImagesItem(
+        alt: identical(alt, sdkOmittedValue) ? this.alt : alt as String,
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String,
+        caption: identical(caption, sdkOmittedValue)
+            ? this.caption
+            : caption as String?,
+      );
 
-  factory ChecksCreateRequestBodyOutputImagesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksCreateRequestBodyOutputImagesItem(
-    alt: sdkRequired<String>(json['alt'] as String?, 'alt'),
-    imageUrl: sdkRequired<String>(json['image_url'] as String?, 'image_url'),
-    caption: json['caption'] as String?,
-  ), json);
+  factory ChecksCreateRequestBodyOutputImagesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksCreateRequestBodyOutputImagesItem(
+            alt: sdkRequired<String>(json['alt'] as String?, 'alt'),
+            imageUrl:
+                sdkRequired<String>(json['image_url'] as String?, 'image_url'),
+            caption: json['caption'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'alt': alt,
-    'image_url': imageUrl,
-    if (caption case final value?) 'caption': value,
-  };
+        'alt': alt,
+        'image_url': imageUrl,
+        if (caption case final value?) 'caption': value,
+      };
 }
 
 /// Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can optionally
@@ -320,10 +408,13 @@ class ChecksCreateRequestBodyOutputImagesItem implements SdkJsonModel {
 class ChecksCreateRequestBodyOutput implements SdkJsonModel {
   /// The title of the check run.
   final String title;
+
   /// The summary of the check run. This parameter supports Markdown. **Maximum length**: 65535 characters.
   final String summary;
+
   /// The details of the check run. This parameter supports Markdown. **Maximum length**: 65535 characters.
   final String? text;
+
   /// Adds information from your analysis to specific lines of code. Annotations are visible on GitHub in the **Checks**
   /// and **Files changed** tab of the pull request. The Checks API limits the number of annotations to a maximum of 50
   /// per API request. To create more than 50 annotations, you have to make multiple requests to the [Update a check
@@ -332,6 +423,7 @@ class ChecksCreateRequestBodyOutput implements SdkJsonModel {
   /// limited to 10 warning annotations and 10 error annotations per step. For details about how you can view
   /// annotations on GitHub, see "[About status checks](https://docs.github.com/articles/about-status-checks#checks)".
   final List<ChecksCreateRequestBodyOutputAnnotationsItem>? annotations;
+
   /// Adds images to the output displayed in the GitHub pull request UI.
   final List<ChecksCreateRequestBodyOutputImagesItem>? images;
 
@@ -357,49 +449,69 @@ class ChecksCreateRequestBodyOutput implements SdkJsonModel {
     Object? text = sdkOmittedValue,
     Object? annotations = sdkOmittedValue,
     Object? images = sdkOmittedValue,
-  }) => ChecksCreateRequestBodyOutput(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as String,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    annotations: identical(
-      annotations,
-      sdkOmittedValue,
-    ) ? this.annotations : annotations as List<ChecksCreateRequestBodyOutputAnnotationsItem>?,
-    images: identical(images, sdkOmittedValue) ? this.images : images as List<ChecksCreateRequestBodyOutputImagesItem>?,
-  );
+  }) =>
+      ChecksCreateRequestBodyOutput(
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as String,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        annotations: identical(
+          annotations,
+          sdkOmittedValue,
+        )
+            ? this.annotations
+            : annotations
+                as List<ChecksCreateRequestBodyOutputAnnotationsItem>?,
+        images: identical(images, sdkOmittedValue)
+            ? this.images
+            : images as List<ChecksCreateRequestBodyOutputImagesItem>?,
+      );
 
   factory ChecksCreateRequestBodyOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksCreateRequestBodyOutput(
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
-    text: json['text'] as String?,
-    annotations: (json['annotations'] as List?)?.map(
-      (e) => ChecksCreateRequestBodyOutputAnnotationsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    images: (json['images'] as List?)?.map(
-      (e) => ChecksCreateRequestBodyOutputImagesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ChecksCreateRequestBodyOutput(
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
+            text: json['text'] as String?,
+            annotations: (json['annotations'] as List?)
+                ?.map((e) =>
+                    ChecksCreateRequestBodyOutputAnnotationsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            images: (json['images'] as List?)
+                ?.map((e) => ChecksCreateRequestBodyOutputImagesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'title': title,
-    'summary': summary,
-    if (text case final value?) 'text': value,
-    if (annotations case final value?) 'annotations': value.map((item) => item.toJson()).toList(),
-    if (images case final value?) 'images': value.map((item) => item.toJson()).toList(),
-  };
+        'title': title,
+        'summary': summary,
+        if (text case final value?) 'text': value,
+        if (annotations case final value?)
+          'annotations': value.map((item) => item.toJson()).toList(),
+        if (images case final value?)
+          'images': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ChecksCreateRequestBodyActionsItem implements SdkJsonModel {
   /// The text to be displayed on a button in the web UI. The maximum size is 20 characters.
   final String label;
+
   /// A short explanation of what this action would do. The maximum size is 40 characters.
   final String description;
+
   /// A reference for the action on the integrator's system. The maximum size is 20 characters.
   final String identifier;
 
-  const ChecksCreateRequestBodyActionsItem({required this.label, required this.description, required this.identifier});
+  const ChecksCreateRequestBodyActionsItem(
+      {required this.label,
+      required this.description,
+      required this.identifier});
 
   ChecksCreateRequestBodyActionsItem Function({
     String label,
@@ -411,23 +523,33 @@ class ChecksCreateRequestBodyActionsItem implements SdkJsonModel {
     Object? label = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? identifier = sdkOmittedValue,
-  }) => ChecksCreateRequestBodyActionsItem(
-    label: identical(label, sdkOmittedValue) ? this.label : label as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    identifier: identical(identifier, sdkOmittedValue) ? this.identifier : identifier as String,
-  );
+  }) =>
+      ChecksCreateRequestBodyActionsItem(
+        label: identical(label, sdkOmittedValue) ? this.label : label as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        identifier: identical(identifier, sdkOmittedValue)
+            ? this.identifier
+            : identifier as String,
+      );
 
-  factory ChecksCreateRequestBodyActionsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksCreateRequestBodyActionsItem(
-    label: sdkRequired<String>(json['label'] as String?, 'label'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    identifier: sdkRequired<String>(json['identifier'] as String?, 'identifier'),
-  ), json);
+  factory ChecksCreateRequestBodyActionsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksCreateRequestBodyActionsItem(
+            label: sdkRequired<String>(json['label'] as String?, 'label'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            identifier: sdkRequired<String>(
+                json['identifier'] as String?, 'identifier'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'label': label,
-    'description': description,
-    'identifier': identifier,
-  };
+        'label': label,
+        'description': description,
+        'identifier': identifier,
+      };
 }

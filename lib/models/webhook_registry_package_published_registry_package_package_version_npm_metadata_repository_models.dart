@@ -4,31 +4,38 @@
 part of 'webhook_registry_package_published_registry_package_package_version_npm_metadata_repository.dart';
 
 // webhook_registry_package_published_registry_package_package_version_npm_metadata_repository domain models
-sealed class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository extends SdkUnion {
+sealed class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository
+    extends SdkUnion {
   const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository();
-  factory WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository.fromJson(Object? json) {
+  factory WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository.fromJson(
+      Object? json) {
     if (json is String) {
-      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepositoryString(json);
+      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepositoryString(
+          json);
     }
     if (json is Map) {
-      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepositoryMap(Map<String, Object?>.from(json));
+      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepositoryMap(
+          Map<String, Object?>.from(json));
     }
     throw FormatException(
-      "No variant matched for WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository"
-    );
+        "No variant matched for WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository");
   }
 }
 
 final class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepositoryString
-  extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository {
+    extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository {
   final String value;
-  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepositoryString(this.value);
-  @override Object? toJson() => value;
+  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepositoryString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepositoryMap
-  extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository {
+    extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository {
   final Map<String, Object?> value;
-  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepositoryMap(this.value);
-  @override Object? toJson() => value;
+  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepositoryMap(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

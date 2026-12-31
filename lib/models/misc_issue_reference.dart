@@ -8,57 +8,76 @@ part of 'misc.dart';
 class IssueReferenceIssueType implements SdkJsonModel {
   /// The unique identifier of the issue type.
   final int id;
+
   /// The node identifier of the issue type.
   final String nodeId;
+
   /// The name of the issue type.
   final String name;
+
   /// The color of the issue type.
   final String? color;
 
-  const IssueReferenceIssueType({required this.id, required this.nodeId, required this.name, this.color});
+  const IssueReferenceIssueType(
+      {required this.id, required this.nodeId, required this.name, this.color});
 
-  IssueReferenceIssueType Function({int id, String nodeId, String name, String? color}) get copyWith => _copyWith;
+  IssueReferenceIssueType Function(
+      {int id,
+      String nodeId,
+      String name,
+      String? color}) get copyWith => _copyWith;
 
   IssueReferenceIssueType _copyWith({
     Object? id = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? color = sdkOmittedValue,
-  }) => IssueReferenceIssueType(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String?,
-  );
+  }) =>
+      IssueReferenceIssueType(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        color:
+            identical(color, sdkOmittedValue) ? this.color : color as String?,
+      );
 
-  factory IssueReferenceIssueType.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueReferenceIssueType(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    color: json['color'] as String?,
-  ), json);
+  factory IssueReferenceIssueType.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssueReferenceIssueType(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            color: json['color'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'name': name,
-    if (color case final value?) 'color': value,
-  };
+        'id': id,
+        'node_id': nodeId,
+        'name': name,
+        if (color case final value?) 'color': value,
+      };
 }
 
 /// A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events).
 class IssueReference implements SdkJsonModel {
   /// The number of the referenced issue.
   final int number;
+
   /// The title of the referenced issue.
   final String title;
+
   /// The state of the referenced issue.
   final String state;
+
   /// The reason for the referenced issue's state.
   final String? stateReason;
+
   /// A GitHub repository.
   final SimpleRepository repository;
+
   /// The type of the referenced issue.
   final IssueReferenceIssueType? issueType;
 
@@ -87,36 +106,50 @@ class IssueReference implements SdkJsonModel {
     Object? stateReason = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? issueType = sdkOmittedValue,
-  }) => IssueReference(
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    stateReason: identical(stateReason, sdkOmittedValue) ? this.stateReason : stateReason as String?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as SimpleRepository,
-    issueType: identical(issueType, sdkOmittedValue) ? this.issueType : issueType as IssueReferenceIssueType?,
-  );
+  }) =>
+      IssueReference(
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        stateReason: identical(stateReason, sdkOmittedValue)
+            ? this.stateReason
+            : stateReason as String?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as SimpleRepository,
+        issueType: identical(issueType, sdkOmittedValue)
+            ? this.issueType
+            : issueType as IssueReferenceIssueType?,
+      );
 
-  factory IssueReference.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueReference(
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    stateReason: json['state_reason'] as String?,
-    repository: sdkRequired<SimpleRepository>(
-      json['repository'] != null ? SimpleRepository.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    issueType: json['issue_type'] != null ? IssueReferenceIssueType.fromJson(
-      json['issue_type'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory IssueReference.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      IssueReference(
+        number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+        title: sdkRequired<String>(json['title'] as String?, 'title'),
+        state: sdkRequired<String>(json['state'] as String?, 'state'),
+        stateReason: json['state_reason'] as String?,
+        repository: sdkRequired<SimpleRepository>(
+          json['repository'] != null
+              ? SimpleRepository.fromJson(
+                  json['repository'] as Map<String, dynamic>)
+              : null,
+          'repository',
+        ),
+        issueType: json['issue_type'] != null
+            ? IssueReferenceIssueType.fromJson(
+                json['issue_type'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'number': number,
-    'title': title,
-    'state': state,
-    if (stateReason case final value?) 'state_reason': value,
-    'repository': repository.toJson(),
-    'issue_type': issueType?.toJson(),
-  };
+        'number': number,
+        'title': title,
+        'state': state,
+        if (stateReason case final value?) 'state_reason': value,
+        'repository': repository.toJson(),
+        'issue_type': issueType?.toJson(),
+      };
 }

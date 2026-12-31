@@ -5,12 +5,12 @@ part of 'repos_repos.dart';
 
 // repos_repos domain models
 final class ReposListCollaboratorsAffiliation {
-
   final String value;
 
   const ReposListCollaboratorsAffiliation._(this.value);
 
-  factory ReposListCollaboratorsAffiliation.fromJson(String value) => ReposListCollaboratorsAffiliation._(value);
+  factory ReposListCollaboratorsAffiliation.fromJson(String value) =>
+      ReposListCollaboratorsAffiliation._(value);
 
   static const outside = ReposListCollaboratorsAffiliation._('outside');
   static const direct = ReposListCollaboratorsAffiliation._('direct');
@@ -18,21 +18,24 @@ final class ReposListCollaboratorsAffiliation {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposListCollaboratorsAffiliation && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposListCollaboratorsAffiliation && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReposListCollaboratorsPermission {
-
   final String value;
 
   const ReposListCollaboratorsPermission._(this.value);
 
-  factory ReposListCollaboratorsPermission.fromJson(String value) => ReposListCollaboratorsPermission._(value);
+  factory ReposListCollaboratorsPermission.fromJson(String value) =>
+      ReposListCollaboratorsPermission._(value);
 
   static const pull = ReposListCollaboratorsPermission._('pull');
   static const triage = ReposListCollaboratorsPermission._('triage');
@@ -43,10 +46,13 @@ final class ReposListCollaboratorsPermission {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposListCollaboratorsPermission && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposListCollaboratorsPermission && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

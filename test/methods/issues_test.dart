@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/issues.dart' as issues_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,9 +17,10 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         issueNumber: 1,
-        assignees: (example.argument('assignees') as List).map(
-          (element) => IssuesAddAssigneesRequestAssigneesItem.fromJson(element as String)
-        ).toList(),
+        assignees: (example.argument('assignees') as List)
+            .map((element) => IssuesAddAssigneesRequestAssigneesItem.fromJson(
+                element as String))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
@@ -35,7 +37,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesAddBlockedByDependency answers 301 with its declared error body', () async {
+    test(
+        'issuesAddBlockedByDependency answers 301 with its declared error body',
+        () async {
       final example = MethodExample('issuesAddBlockedByDependency', '301');
       await example.expectError(
         301,
@@ -56,16 +60,17 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         issueNumber: 1,
-        issueFieldValues: (example.argument('issueFieldValues') as List).map(
-          (element) => IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem.fromJson(
-            (element as Map).cast<String, dynamic>()
-          )
-        ).toList(),
+        issueFieldValues: (example.argument('issueFieldValues') as List)
+            .map((element) =>
+                IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem
+                    .fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('issuesAddIssueFieldValues answers 400 with its declared error body', () async {
+    test('issuesAddIssueFieldValues answers 400 with its declared error body',
+        () async {
       final example = MethodExample('issuesAddIssueFieldValues', '400');
       await example.expectError(
         400,
@@ -74,11 +79,11 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           issueNumber: 1,
-          issueFieldValues: (example.argument('issueFieldValues') as List).map(
-            (element) => IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
+          issueFieldValues: (example.argument('issueFieldValues') as List)
+              .map((element) =>
+                  IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem
+                      .fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -90,7 +95,9 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         issueNumber: 1,
-        body: IssuesAddLabelsBody.fromJson({'labels': ['bug', 'enhancement']}),
+        body: IssuesAddLabelsBody.fromJson({
+          'labels': ['bug', 'enhancement']
+        }),
       );
       example.expectAnswer(actual);
     });
@@ -104,7 +111,9 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           issueNumber: 1,
-          body: IssuesAddLabelsBody.fromJson({'labels': ['bug', 'enhancement']}),
+          body: IssuesAddLabelsBody.fromJson({
+            'labels': ['bug', 'enhancement']
+          }),
         ),
       );
     });
@@ -121,7 +130,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesAddRelatesTo answers 301 with its declared error body', () async {
+    test('issuesAddRelatesTo answers 301 with its declared error body',
+        () async {
       final example = MethodExample('issuesAddRelatesTo', '301');
       await example.expectError(
         301,
@@ -148,7 +158,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesAddSubIssue answers 403 with its declared error body', () async {
+    test('issuesAddSubIssue answers 403 with its declared error body',
+        () async {
       final example = MethodExample('issuesAddSubIssue', '403');
       await example.expectError(
         403,
@@ -175,7 +186,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesApproveSuggestion answers 403 with its declared error body', () async {
+    test('issuesApproveSuggestion answers 403 with its declared error body',
+        () async {
       final example = MethodExample('issuesApproveSuggestion', '403');
       await example.expectError(
         403,
@@ -198,7 +210,9 @@ void main() {
       );
     });
 
-    test('issuesCheckUserCanBeAssigned answers 404 with its declared error body', () async {
+    test(
+        'issuesCheckUserCanBeAssigned answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesCheckUserCanBeAssigned', '404');
       await example.expectError(
         404,
@@ -221,8 +235,11 @@ void main() {
       );
     });
 
-    test('issuesCheckUserCanBeAssignedToIssue answers 404 with its declared error body', () async {
-      final example = MethodExample('issuesCheckUserCanBeAssignedToIssue', '404');
+    test(
+        'issuesCheckUserCanBeAssignedToIssue answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('issuesCheckUserCanBeAssignedToIssue', '404');
       await example.expectError(
         404,
         () => issues_methods.issuesCheckUserCanBeAssignedToIssue(
@@ -287,7 +304,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesCreateComment answers 403 with its declared error body', () async {
+    test('issuesCreateComment answers 403 with its declared error body',
+        () async {
       final example = MethodExample('issuesCreateComment', '403');
       await example.expectError(
         403,
@@ -314,7 +332,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesCreateLabel answers 404 with its declared error body', () async {
+    test('issuesCreateLabel answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesCreateLabel', '404');
       await example.expectError(
         404,
@@ -343,7 +362,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesCreateMilestone answers 404 with its declared error body', () async {
+    test('issuesCreateMilestone answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesCreateMilestone', '404');
       await example.expectError(
         404,
@@ -360,7 +380,8 @@ void main() {
     });
 
     test('issuesDeleteComment', () async {
-      await issues_methods.issuesDeleteComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1);
+      await issues_methods.issuesDeleteComment(config,
+          owner: 'octocat', repo: 'Hello-World', commentId: 1);
     });
 
     test('issuesDeleteIssueFieldValue', () async {
@@ -373,7 +394,8 @@ void main() {
       );
     });
 
-    test('issuesDeleteIssueFieldValue answers 403 with its declared error body', () async {
+    test('issuesDeleteIssueFieldValue answers 403 with its declared error body',
+        () async {
       final example = MethodExample('issuesDeleteIssueFieldValue', '403');
       await example.expectError(
         403,
@@ -388,18 +410,22 @@ void main() {
     });
 
     test('issuesDeleteLabel', () async {
-      await issues_methods.issuesDeleteLabel(config, owner: 'octocat', repo: 'Hello-World', name: 'Example Name');
+      await issues_methods.issuesDeleteLabel(config,
+          owner: 'octocat', repo: 'Hello-World', name: 'Example Name');
     });
 
     test('issuesDeleteMilestone', () async {
-      await issues_methods.issuesDeleteMilestone(config, owner: 'octocat', repo: 'Hello-World', milestoneNumber: 1);
+      await issues_methods.issuesDeleteMilestone(config,
+          owner: 'octocat', repo: 'Hello-World', milestoneNumber: 1);
     });
 
-    test('issuesDeleteMilestone answers 404 with its declared error body', () async {
+    test('issuesDeleteMilestone answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesDeleteMilestone', '404');
       await example.expectError(
         404,
-        () => issues_methods.issuesDeleteMilestone(config, owner: 'octocat', repo: 'Hello-World', milestoneNumber: 1),
+        () => issues_methods.issuesDeleteMilestone(config,
+            owner: 'octocat', repo: 'Hello-World', milestoneNumber: 1),
       );
     });
 
@@ -415,7 +441,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesDismissSuggestion answers 403 with its declared error body', () async {
+    test('issuesDismissSuggestion answers 403 with its declared error body',
+        () async {
       final example = MethodExample('issuesDismissSuggestion', '403');
       await example.expectError(
         403,
@@ -431,7 +458,8 @@ void main() {
 
     test('issuesGet refuses a body that breaks its schema', () async {
       await expectLater(
-        issues_methods.issuesGet(config, owner: 'octocat', repo: 'Hello-World', issueNumber: 1),
+        issues_methods.issuesGet(config,
+            owner: 'octocat', repo: 'Hello-World', issueNumber: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
@@ -440,13 +468,15 @@ void main() {
       final example = MethodExample('issuesGet', '301');
       await example.expectError(
         301,
-        () => issues_methods.issuesGet(config, owner: 'octocat', repo: 'Hello-World', issueNumber: 1),
+        () => issues_methods.issuesGet(config,
+            owner: 'octocat', repo: 'Hello-World', issueNumber: 1),
       );
     });
 
     test('issuesGetComment', () async {
       final example = MethodExample('issuesGetComment');
-      final actual = await issues_methods.issuesGetComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1);
+      final actual = await issues_methods.issuesGetComment(config,
+          owner: 'octocat', repo: 'Hello-World', commentId: 1);
       example.expectAnswer(actual);
     });
 
@@ -454,13 +484,15 @@ void main() {
       final example = MethodExample('issuesGetComment', '404');
       await example.expectError(
         404,
-        () => issues_methods.issuesGetComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1),
+        () => issues_methods.issuesGetComment(config,
+            owner: 'octocat', repo: 'Hello-World', commentId: 1),
       );
     });
 
     test('issuesGetEvent', () async {
       final example = MethodExample('issuesGetEvent');
-      final actual = await issues_methods.issuesGetEvent(config, owner: 'octocat', repo: 'Hello-World', eventId: 1);
+      final actual = await issues_methods.issuesGetEvent(config,
+          owner: 'octocat', repo: 'Hello-World', eventId: 1);
       example.expectAnswer(actual);
     });
 
@@ -468,7 +500,8 @@ void main() {
       final example = MethodExample('issuesGetEvent', '403');
       await example.expectError(
         403,
-        () => issues_methods.issuesGetEvent(config, owner: 'octocat', repo: 'Hello-World', eventId: 1),
+        () => issues_methods.issuesGetEvent(config,
+            owner: 'octocat', repo: 'Hello-World', eventId: 1),
       );
     });
 
@@ -487,7 +520,8 @@ void main() {
       final example = MethodExample('issuesGetLabel', '404');
       await example.expectError(
         404,
-        () => issues_methods.issuesGetLabel(config, owner: 'octocat', repo: 'Hello-World', name: 'Example Name'),
+        () => issues_methods.issuesGetLabel(config,
+            owner: 'octocat', repo: 'Hello-World', name: 'Example Name'),
       );
     });
 
@@ -502,11 +536,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesGetMilestone answers 404 with its declared error body', () async {
+    test('issuesGetMilestone answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesGetMilestone', '404');
       await example.expectError(
         404,
-        () => issues_methods.issuesGetMilestone(config, owner: 'octocat', repo: 'Hello-World', milestoneNumber: 1),
+        () => issues_methods.issuesGetMilestone(config,
+            owner: 'octocat', repo: 'Hello-World', milestoneNumber: 1),
       );
     });
 
@@ -525,7 +561,8 @@ void main() {
       final example = MethodExample('issuesGetParent', '301');
       await example.expectError(
         301,
-        () => issues_methods.issuesGetParent(config, owner: 'octocat', repo: 'Hello-World', issueNumber: 1),
+        () => issues_methods.issuesGetParent(config,
+            owner: 'octocat', repo: 'Hello-World', issueNumber: 1),
       );
     });
 
@@ -537,7 +574,8 @@ void main() {
         state: IssuesListState.fromJson('open'),
         labels: 'labels',
         sort: IssuesListSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         since: '2024-01-01T00:00:00Z',
         collab: false,
         orgs: false,
@@ -559,7 +597,8 @@ void main() {
           state: IssuesListState.fromJson('open'),
           labels: 'labels',
           sort: IssuesListSort.fromJson('created'),
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           since: '2024-01-01T00:00:00Z',
           collab: false,
           orgs: false,
@@ -583,11 +622,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListAssignees answers 404 with its declared error body', () async {
+    test('issuesListAssignees answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesListAssignees', '404');
       await example.expectError(
         404,
-        () => issues_methods.issuesListAssignees(config, owner: 'octocat', repo: 'Hello-World', perPage: 30, page: 1),
+        () => issues_methods.issuesListAssignees(config,
+            owner: 'octocat', repo: 'Hello-World', perPage: 30, page: 1),
       );
     });
 
@@ -605,7 +646,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListComments answers 404 with its declared error body', () async {
+    test('issuesListComments answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesListComments', '404');
       await example.expectError(
         404,
@@ -636,7 +678,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListCommentsForRepo answers 404 with its declared error body', () async {
+    test('issuesListCommentsForRepo answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesListCommentsForRepo', '404');
       await example.expectError(
         404,
@@ -666,7 +709,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListDependenciesBlockedBy answers 301 with its declared error body', () async {
+    test(
+        'issuesListDependenciesBlockedBy answers 301 with its declared error body',
+        () async {
       final example = MethodExample('issuesListDependenciesBlockedBy', '301');
       await example.expectError(
         301,
@@ -694,7 +739,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListDependenciesBlocking answers 301 with its declared error body', () async {
+    test(
+        'issuesListDependenciesBlocking answers 301 with its declared error body',
+        () async {
       final example = MethodExample('issuesListDependenciesBlocking', '301');
       await example.expectError(
         301,
@@ -749,7 +796,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListEventsForRepo answers 422 with its declared error body', () async {
+    test('issuesListEventsForRepo answers 422 with its declared error body',
+        () async {
       final example = MethodExample('issuesListEventsForRepo', '422');
       await example.expectError(
         422,
@@ -777,7 +825,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListEventsForTimeline answers 400 with its declared error body', () async {
+    test('issuesListEventsForTimeline answers 400 with its declared error body',
+        () async {
       final example = MethodExample('issuesListEventsForTimeline', '400');
       await example.expectError(
         400,
@@ -801,7 +850,8 @@ void main() {
         state: IssuesListForAuthenticatedUserState.fromJson('open'),
         labels: 'labels',
         sort: IssuesListForAuthenticatedUserSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         since: '2024-01-01T00:00:00Z',
         perPage: 30,
         page: 1,
@@ -809,7 +859,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListForAuthenticatedUser answers 404 with its declared error body', () async {
+    test(
+        'issuesListForAuthenticatedUser answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesListForAuthenticatedUser', '404');
       await example.expectError(
         404,
@@ -819,7 +871,8 @@ void main() {
           state: IssuesListForAuthenticatedUserState.fromJson('open'),
           labels: 'labels',
           sort: IssuesListForAuthenticatedUserSort.fromJson('created'),
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           since: '2024-01-01T00:00:00Z',
           perPage: 30,
           page: 1,
@@ -837,7 +890,8 @@ void main() {
         labels: 'labels',
         type: 'type',
         sort: IssuesListForOrgSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         since: '2024-01-01T00:00:00Z',
         perPage: 30,
         page: 1,
@@ -857,7 +911,8 @@ void main() {
           labels: 'labels',
           type: 'type',
           sort: IssuesListForOrgSort.fromJson('created'),
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           since: '2024-01-01T00:00:00Z',
           perPage: 30,
           page: 1,
@@ -880,7 +935,8 @@ void main() {
         issueFieldValues: 'issue_field_values',
         labels: 'labels',
         sort: IssuesListForRepoSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         since: '2024-01-01T00:00:00Z',
         perPage: 30,
         page: 1,
@@ -888,7 +944,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListForRepo answers 301 with its declared error body', () async {
+    test('issuesListForRepo answers 301 with its declared error body',
+        () async {
       final example = MethodExample('issuesListForRepo', '301');
       await example.expectError(
         301,
@@ -905,7 +962,8 @@ void main() {
           issueFieldValues: 'issue_field_values',
           labels: 'labels',
           sort: IssuesListForRepoSort.fromJson('created'),
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           since: '2024-01-01T00:00:00Z',
           perPage: 30,
           page: 1,
@@ -926,8 +984,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListIssueFieldValuesForIssue answers 301 with its declared error body', () async {
-      final example = MethodExample('issuesListIssueFieldValuesForIssue', '301');
+    test(
+        'issuesListIssueFieldValuesForIssue answers 301 with its declared error body',
+        () async {
+      final example =
+          MethodExample('issuesListIssueFieldValuesForIssue', '301');
       await example.expectError(
         301,
         () => issues_methods.issuesListIssueFieldValuesForIssue(
@@ -966,7 +1027,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListLabelsForRepo answers 404 with its declared error body', () async {
+    test('issuesListLabelsForRepo answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesListLabelsForRepo', '404');
       await example.expectError(
         404,
@@ -993,7 +1055,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListLabelsOnIssue answers 301 with its declared error body', () async {
+    test('issuesListLabelsOnIssue answers 301 with its declared error body',
+        () async {
       final example = MethodExample('issuesListLabelsOnIssue', '301');
       await example.expectError(
         301,
@@ -1023,7 +1086,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListMilestones answers 404 with its declared error body', () async {
+    test('issuesListMilestones answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesListMilestones', '404');
       await example.expectError(
         404,
@@ -1053,7 +1117,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListRelatesTo answers 301 with its declared error body', () async {
+    test('issuesListRelatesTo answers 301 with its declared error body',
+        () async {
       final example = MethodExample('issuesListRelatesTo', '301');
       await example.expectError(
         301,
@@ -1081,7 +1146,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListSubIssues answers 404 with its declared error body', () async {
+    test('issuesListSubIssues answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesListSubIssues', '404');
       await example.expectError(
         404,
@@ -1111,7 +1177,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesListSuggestions answers 404 with its declared error body', () async {
+    test('issuesListSuggestions answers 404 with its declared error body',
+        () async {
       final example = MethodExample('issuesListSuggestions', '404');
       await example.expectError(
         404,
@@ -1154,7 +1221,8 @@ void main() {
 
     test('issuesPinComment', () async {
       final example = MethodExample('issuesPinComment');
-      final actual = await issues_methods.issuesPinComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1);
+      final actual = await issues_methods.issuesPinComment(config,
+          owner: 'octocat', repo: 'Hello-World', commentId: 1);
       example.expectAnswer(actual);
     });
 
@@ -1162,19 +1230,23 @@ void main() {
       final example = MethodExample('issuesPinComment', '401');
       await example.expectError(
         401,
-        () => issues_methods.issuesPinComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1),
+        () => issues_methods.issuesPinComment(config,
+            owner: 'octocat', repo: 'Hello-World', commentId: 1),
       );
     });
 
     test('issuesRemoveAllLabels', () async {
-      await issues_methods.issuesRemoveAllLabels(config, owner: 'octocat', repo: 'Hello-World', issueNumber: 1);
+      await issues_methods.issuesRemoveAllLabels(config,
+          owner: 'octocat', repo: 'Hello-World', issueNumber: 1);
     });
 
-    test('issuesRemoveAllLabels answers 301 with its declared error body', () async {
+    test('issuesRemoveAllLabels answers 301 with its declared error body',
+        () async {
       final example = MethodExample('issuesRemoveAllLabels', '301');
       await example.expectError(
         301,
-        () => issues_methods.issuesRemoveAllLabels(config, owner: 'octocat', repo: 'Hello-World', issueNumber: 1),
+        () => issues_methods.issuesRemoveAllLabels(config,
+            owner: 'octocat', repo: 'Hello-World', issueNumber: 1),
       );
     });
 
@@ -1202,7 +1274,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesRemoveDependencyBlockedBy answers 301 with its declared error body', () async {
+    test(
+        'issuesRemoveDependencyBlockedBy answers 301 with its declared error body',
+        () async {
       final example = MethodExample('issuesRemoveDependencyBlockedBy', '301');
       await example.expectError(
         301,
@@ -1228,7 +1302,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesRemoveLabel answers 301 with its declared error body', () async {
+    test('issuesRemoveLabel answers 301 with its declared error body',
+        () async {
       final example = MethodExample('issuesRemoveLabel', '301');
       await example.expectError(
         301,
@@ -1254,7 +1329,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesRemoveRelatesTo answers 301 with its declared error body', () async {
+    test('issuesRemoveRelatesTo answers 301 with its declared error body',
+        () async {
       final example = MethodExample('issuesRemoveRelatesTo', '301');
       await example.expectError(
         301,
@@ -1280,7 +1356,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesRemoveSubIssue answers 400 with its declared error body', () async {
+    test('issuesRemoveSubIssue answers 400 with its declared error body',
+        () async {
       final example = MethodExample('issuesRemoveSubIssue', '400');
       await example.expectError(
         400,
@@ -1308,7 +1385,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesReprioritizeSubIssue answers 403 with its declared error body', () async {
+    test('issuesReprioritizeSubIssue answers 403 with its declared error body',
+        () async {
       final example = MethodExample('issuesReprioritizeSubIssue', '403');
       await example.expectError(
         403,
@@ -1331,16 +1409,17 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         issueNumber: 1,
-        issueFieldValues: (example.argument('issueFieldValues') as List).map(
-          (element) => IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem.fromJson(
-            (element as Map).cast<String, dynamic>()
-          )
-        ).toList(),
+        issueFieldValues: (example.argument('issueFieldValues') as List)
+            .map((element) =>
+                IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem
+                    .fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('issuesSetIssueFieldValues answers 400 with its declared error body', () async {
+    test('issuesSetIssueFieldValues answers 400 with its declared error body',
+        () async {
       final example = MethodExample('issuesSetIssueFieldValues', '400');
       await example.expectError(
         400,
@@ -1349,11 +1428,11 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           issueNumber: 1,
-          issueFieldValues: (example.argument('issueFieldValues') as List).map(
-            (element) => IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
+          issueFieldValues: (example.argument('issueFieldValues') as List)
+              .map((element) =>
+                  IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem
+                      .fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -1365,7 +1444,9 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         issueNumber: 1,
-        body: IssuesSetLabelsBody.fromJson({'labels': ['bug', 'enhancement']}),
+        body: IssuesSetLabelsBody.fromJson({
+          'labels': ['bug', 'enhancement']
+        }),
       );
       example.expectAnswer(actual);
     });
@@ -1379,32 +1460,39 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           issueNumber: 1,
-          body: IssuesSetLabelsBody.fromJson({'labels': ['bug', 'enhancement']}),
+          body: IssuesSetLabelsBody.fromJson({
+            'labels': ['bug', 'enhancement']
+          }),
         ),
       );
     });
 
     test('issuesUnlock', () async {
-      await issues_methods.issuesUnlock(config, owner: 'octocat', repo: 'Hello-World', issueNumber: 1);
+      await issues_methods.issuesUnlock(config,
+          owner: 'octocat', repo: 'Hello-World', issueNumber: 1);
     });
 
     test('issuesUnlock answers 403 with its declared error body', () async {
       final example = MethodExample('issuesUnlock', '403');
       await example.expectError(
         403,
-        () => issues_methods.issuesUnlock(config, owner: 'octocat', repo: 'Hello-World', issueNumber: 1),
+        () => issues_methods.issuesUnlock(config,
+            owner: 'octocat', repo: 'Hello-World', issueNumber: 1),
       );
     });
 
     test('issuesUnpinComment', () async {
-      await issues_methods.issuesUnpinComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1);
+      await issues_methods.issuesUnpinComment(config,
+          owner: 'octocat', repo: 'Hello-World', commentId: 1);
     });
 
-    test('issuesUnpinComment answers 401 with its declared error body', () async {
+    test('issuesUnpinComment answers 401 with its declared error body',
+        () async {
       final example = MethodExample('issuesUnpinComment', '401');
       await example.expectError(
         401,
-        () => issues_methods.issuesUnpinComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1),
+        () => issues_methods.issuesUnpinComment(config,
+            owner: 'octocat', repo: 'Hello-World', commentId: 1),
       );
     });
 
@@ -1466,7 +1554,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('issuesUpdateComment answers 422 with its declared error body', () async {
+    test('issuesUpdateComment answers 422 with its declared error body',
+        () async {
       final example = MethodExample('issuesUpdateComment', '422');
       await example.expectError(
         422,

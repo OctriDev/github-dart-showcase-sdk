@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/campaigns.dart' as campaigns_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -31,7 +32,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('campaignsCreateCampaign answers 400 with its declared error body', () async {
+    test('campaignsCreateCampaign answers 400 with its declared error body',
+        () async {
       final example = MethodExample('campaignsCreateCampaign', '400');
       await example.expectError(
         400,
@@ -56,28 +58,34 @@ void main() {
     });
 
     test('campaignsDeleteCampaign', () async {
-      await campaigns_methods.campaignsDeleteCampaign(config, org: 'org', campaignNumber: 1);
+      await campaigns_methods.campaignsDeleteCampaign(config,
+          org: 'org', campaignNumber: 1);
     });
 
-    test('campaignsDeleteCampaign answers 404 with its declared error body', () async {
+    test('campaignsDeleteCampaign answers 404 with its declared error body',
+        () async {
       final example = MethodExample('campaignsDeleteCampaign', '404');
       await example.expectError(
         404,
-        () => campaigns_methods.campaignsDeleteCampaign(config, org: 'org', campaignNumber: 1),
+        () => campaigns_methods.campaignsDeleteCampaign(config,
+            org: 'org', campaignNumber: 1),
       );
     });
 
     test('campaignsGetCampaignSummary', () async {
       final example = MethodExample('campaignsGetCampaignSummary');
-      final actual = await campaigns_methods.campaignsGetCampaignSummary(config, org: 'org', campaignNumber: 1);
+      final actual = await campaigns_methods.campaignsGetCampaignSummary(config,
+          org: 'org', campaignNumber: 1);
       example.expectAnswer(actual);
     });
 
-    test('campaignsGetCampaignSummary answers 404 with its declared error body', () async {
+    test('campaignsGetCampaignSummary answers 404 with its declared error body',
+        () async {
       final example = MethodExample('campaignsGetCampaignSummary', '404');
       await example.expectError(
         404,
-        () => campaigns_methods.campaignsGetCampaignSummary(config, org: 'org', campaignNumber: 1),
+        () => campaigns_methods.campaignsGetCampaignSummary(config,
+            org: 'org', campaignNumber: 1),
       );
     });
 
@@ -88,14 +96,16 @@ void main() {
         org: 'org',
         page: 1,
         perPage: 30,
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         state: CampaignState.fromJson('open'),
         sort: CampaignsListOrgCampaignsSort.fromJson('created'),
       );
       example.expectAnswer(actual);
     });
 
-    test('campaignsListOrgCampaigns answers 404 with its declared error body', () async {
+    test('campaignsListOrgCampaigns answers 404 with its declared error body',
+        () async {
       final example = MethodExample('campaignsListOrgCampaigns', '404');
       await example.expectError(
         404,
@@ -104,7 +114,8 @@ void main() {
           org: 'org',
           page: 1,
           perPage: 30,
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           state: CampaignState.fromJson('open'),
           sort: CampaignsListOrgCampaignsSort.fromJson('created'),
         ),
@@ -128,7 +139,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('campaignsUpdateCampaign answers 400 with its declared error body', () async {
+    test('campaignsUpdateCampaign answers 400 with its declared error body',
+        () async {
       final example = MethodExample('campaignsUpdateCampaign', '400');
       await example.expectError(
         400,

@@ -8,10 +8,12 @@ part of 'repos_repository_rule.dart';
 class RepositoryRuleParamsDismissalRestriction implements SdkJsonModel {
   /// Specify people, teams, or apps allowed to dismiss pull request reviews.
   final List<RepositoryRuleParamsActor>? allowedActors;
+
   /// Whether to restrict review dismissal to specific actors.
   final bool enabled;
 
-  const RepositoryRuleParamsDismissalRestriction({this.allowedActors, required this.enabled});
+  const RepositoryRuleParamsDismissalRestriction(
+      {this.allowedActors, required this.enabled});
 
   RepositoryRuleParamsDismissalRestriction Function({
     List<RepositoryRuleParamsActor>? allowedActors,
@@ -21,25 +23,35 @@ class RepositoryRuleParamsDismissalRestriction implements SdkJsonModel {
   RepositoryRuleParamsDismissalRestriction _copyWith({
     Object? allowedActors = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => RepositoryRuleParamsDismissalRestriction(
-    allowedActors: identical(
-      allowedActors,
-      sdkOmittedValue,
-    ) ? this.allowedActors : allowedActors as List<RepositoryRuleParamsActor>?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  }) =>
+      RepositoryRuleParamsDismissalRestriction(
+        allowedActors: identical(
+          allowedActors,
+          sdkOmittedValue,
+        )
+            ? this.allowedActors
+            : allowedActors as List<RepositoryRuleParamsActor>?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory RepositoryRuleParamsDismissalRestriction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleParamsDismissalRestriction(
-    allowedActors: (json['allowed_actors'] as List?)?.map(
-      (e) => RepositoryRuleParamsActor.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory RepositoryRuleParamsDismissalRestriction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleParamsDismissalRestriction(
+            allowedActors: (json['allowed_actors'] as List?)
+                ?.map((e) => RepositoryRuleParamsActor.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowedActors case final value?) 'allowed_actors': value.map((item) => item.toJson()).toList(),
-    'enabled': enabled,
-  };
+        if (allowedActors case final value?)
+          'allowed_actors': value.map((item) => item.toJson()).toList(),
+        'enabled': enabled,
+      };
 }

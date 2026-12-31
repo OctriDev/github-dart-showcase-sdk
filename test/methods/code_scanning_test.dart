@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/octridev_github.dart';
-import 'package:octridev_github/methods/code_scanning.dart' as code_scanning_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_github/methods/code_scanning.dart'
+    as code_scanning_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -22,7 +24,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningCommitAutofix answers 400 with its declared error body', () async {
+    test('codeScanningCommitAutofix answers 400 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningCommitAutofix', '400');
       await example.expectError(
         400,
@@ -48,7 +51,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningCreateAutofix answers 400 with its declared error body', () async {
+    test('codeScanningCreateAutofix answers 400 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningCreateAutofix', '400');
       await example.expectError(
         400,
@@ -61,7 +65,9 @@ void main() {
       );
     });
 
-    test('codeScanningCreateVariantAnalysis refuses a body that breaks its schema', () async {
+    test(
+        'codeScanningCreateVariantAnalysis refuses a body that breaks its schema',
+        () async {
       await expectLater(
         code_scanning_methods.codeScanningCreateVariantAnalysis(
           config,
@@ -77,7 +83,9 @@ void main() {
       );
     });
 
-    test('codeScanningCreateVariantAnalysis answers 404 with its declared error body', () async {
+    test(
+        'codeScanningCreateVariantAnalysis answers 404 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningCreateVariantAnalysis', '404');
       await example.expectError(
         404,
@@ -106,7 +114,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningDeleteAnalysis answers 400 with its declared error body', () async {
+    test('codeScanningDeleteAnalysis answers 400 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningDeleteAnalysis', '400');
       await example.expectError(
         400,
@@ -129,7 +138,9 @@ void main() {
       );
     });
 
-    test('codeScanningDeleteCodeqlDatabase answers 403 with its declared error body', () async {
+    test(
+        'codeScanningDeleteCodeqlDatabase answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningDeleteCodeqlDatabase', '403');
       await example.expectError(
         403,
@@ -144,7 +155,8 @@ void main() {
 
     test('codeScanningGetAiScanEnablement', () async {
       final example = MethodExample('codeScanningGetAiScanEnablement');
-      final actual = await code_scanning_methods.codeScanningGetAiScanEnablement(
+      final actual =
+          await code_scanning_methods.codeScanningGetAiScanEnablement(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -152,25 +164,33 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningGetAiScanEnablement answers 403 with its declared error body', () async {
+    test(
+        'codeScanningGetAiScanEnablement answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningGetAiScanEnablement', '403');
       await example.expectError(
         403,
-        () => code_scanning_methods.codeScanningGetAiScanEnablement(config, owner: 'octocat', repo: 'Hello-World'),
+        () => code_scanning_methods.codeScanningGetAiScanEnablement(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('codeScanningGetAiScanEnablementForOrg', () async {
       final example = MethodExample('codeScanningGetAiScanEnablementForOrg');
-      final actual = await code_scanning_methods.codeScanningGetAiScanEnablementForOrg(config, org: 'org');
+      final actual = await code_scanning_methods
+          .codeScanningGetAiScanEnablementForOrg(config, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('codeScanningGetAiScanEnablementForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('codeScanningGetAiScanEnablementForOrg', '403');
+    test(
+        'codeScanningGetAiScanEnablementForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeScanningGetAiScanEnablementForOrg', '403');
       await example.expectError(
         403,
-        () => code_scanning_methods.codeScanningGetAiScanEnablementForOrg(config, org: 'org'),
+        () => code_scanning_methods
+            .codeScanningGetAiScanEnablementForOrg(config, org: 'org'),
       );
     });
 
@@ -185,11 +205,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningGetAlert answers 403 with its declared error body', () async {
+    test('codeScanningGetAlert answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningGetAlert', '403');
       await example.expectError(
         403,
-        () => code_scanning_methods.codeScanningGetAlert(config, owner: 'octocat', repo: 'Hello-World', alertNumber: 1),
+        () => code_scanning_methods.codeScanningGetAlert(config,
+            owner: 'octocat', repo: 'Hello-World', alertNumber: 1),
       );
     });
 
@@ -204,7 +226,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningGetAnalysis answers 403 with its declared error body', () async {
+    test('codeScanningGetAnalysis answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningGetAnalysis', '403');
       await example.expectError(
         403,
@@ -228,7 +251,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningGetAutofix answers 400 with its declared error body', () async {
+    test('codeScanningGetAutofix answers 400 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningGetAutofix', '400');
       await example.expectError(
         400,
@@ -252,7 +276,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningGetCodeqlDatabase answers 403 with its declared error body', () async {
+    test(
+        'codeScanningGetCodeqlDatabase answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningGetCodeqlDatabase', '403');
       await example.expectError(
         403,
@@ -275,11 +301,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningGetDefaultSetup answers 403 with its declared error body', () async {
+    test('codeScanningGetDefaultSetup answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningGetDefaultSetup', '403');
       await example.expectError(
         403,
-        () => code_scanning_methods.codeScanningGetDefaultSetup(config, owner: 'octocat', repo: 'Hello-World'),
+        () => code_scanning_methods.codeScanningGetDefaultSetup(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
@@ -294,7 +322,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningGetSarif answers 403 with its declared error body', () async {
+    test('codeScanningGetSarif answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningGetSarif', '403');
       await example.expectError(
         403,
@@ -307,7 +336,8 @@ void main() {
       );
     });
 
-    test('codeScanningGetVariantAnalysis refuses a body that breaks its schema', () async {
+    test('codeScanningGetVariantAnalysis refuses a body that breaks its schema',
+        () async {
       await expectLater(
         code_scanning_methods.codeScanningGetVariantAnalysis(
           config,
@@ -319,7 +349,9 @@ void main() {
       );
     });
 
-    test('codeScanningGetVariantAnalysis answers 404 with its declared error body', () async {
+    test(
+        'codeScanningGetVariantAnalysis answers 404 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningGetVariantAnalysis', '404');
       await example.expectError(
         404,
@@ -334,7 +366,8 @@ void main() {
 
     test('codeScanningGetVariantAnalysisRepoTask', () async {
       final example = MethodExample('codeScanningGetVariantAnalysisRepoTask');
-      final actual = await code_scanning_methods.codeScanningGetVariantAnalysisRepoTask(
+      final actual =
+          await code_scanning_methods.codeScanningGetVariantAnalysisRepoTask(
         config,
         owner: 'octocat',
         repo: 'repo',
@@ -345,8 +378,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningGetVariantAnalysisRepoTask answers 404 with its declared error body', () async {
-      final example = MethodExample('codeScanningGetVariantAnalysisRepoTask', '404');
+    test(
+        'codeScanningGetVariantAnalysisRepoTask answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeScanningGetVariantAnalysisRepoTask', '404');
       await example.expectError(
         404,
         () => code_scanning_methods.codeScanningGetVariantAnalysisRepoTask(
@@ -375,7 +411,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningListAlertInstances answers 403 with its declared error body', () async {
+    test(
+        'codeScanningListAlertInstances answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningListAlertInstances', '403');
       await example.expectError(
         403,
@@ -403,7 +441,8 @@ void main() {
         after: 'after',
         page: 1,
         perPage: 30,
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         state: CodeScanningAlertStateQuery.fromJson('open'),
         sort: CodeScanningListAlertsForOrgSort.fromJson('created'),
         severity: CodeScanningAlertSeverity.fromJson('critical'),
@@ -412,7 +451,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningListAlertsForOrg answers 404 with its declared error body', () async {
+    test(
+        'codeScanningListAlertsForOrg answers 404 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningListAlertsForOrg', '404');
       await example.expectError(
         404,
@@ -425,7 +466,8 @@ void main() {
           after: 'after',
           page: 1,
           perPage: 30,
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           state: CodeScanningAlertStateQuery.fromJson('open'),
           sort: CodeScanningListAlertsForOrgSort.fromJson('created'),
           severity: CodeScanningAlertSeverity.fromJson('critical'),
@@ -446,7 +488,8 @@ void main() {
         perPage: 30,
         ref: 'ref',
         pr: 1,
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         before: 'before',
         after: 'after',
         sort: CodeScanningListAlertsForRepoSort.fromJson('created'),
@@ -457,7 +500,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningListAlertsForRepo answers 403 with its declared error body', () async {
+    test(
+        'codeScanningListAlertsForRepo answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningListAlertsForRepo', '403');
       await example.expectError(
         403,
@@ -471,7 +516,8 @@ void main() {
           perPage: 30,
           ref: 'ref',
           pr: 1,
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           before: 'before',
           after: 'after',
           sort: CodeScanningListAlertsForRepoSort.fromJson('created'),
@@ -484,7 +530,8 @@ void main() {
 
     test('codeScanningListCodeqlDatabases', () async {
       final example = MethodExample('codeScanningListCodeqlDatabases');
-      final actual = await code_scanning_methods.codeScanningListCodeqlDatabases(
+      final actual =
+          await code_scanning_methods.codeScanningListCodeqlDatabases(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -492,11 +539,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningListCodeqlDatabases answers 403 with its declared error body', () async {
+    test(
+        'codeScanningListCodeqlDatabases answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningListCodeqlDatabases', '403');
       await example.expectError(
         403,
-        () => code_scanning_methods.codeScanningListCodeqlDatabases(config, owner: 'octocat', repo: 'Hello-World'),
+        () => code_scanning_methods.codeScanningListCodeqlDatabases(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
@@ -513,13 +563,16 @@ void main() {
         pr: 1,
         ref: 'ref',
         sarifId: '6c81cd8e-b078-4ac3-a3be-1dad7dbd0b53',
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         sort: CodeScanningListRecentAnalysesSort.fromJson('created'),
       );
       example.expectAnswer(actual);
     });
 
-    test('codeScanningListRecentAnalyses answers 403 with its declared error body', () async {
+    test(
+        'codeScanningListRecentAnalyses answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningListRecentAnalyses', '403');
       await example.expectError(
         403,
@@ -534,7 +587,8 @@ void main() {
           pr: 1,
           ref: 'ref',
           sarifId: '6c81cd8e-b078-4ac3-a3be-1dad7dbd0b53',
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           sort: CodeScanningListRecentAnalysesSort.fromJson('created'),
         ),
       );
@@ -542,7 +596,8 @@ void main() {
 
     test('codeScanningUpdateAiScanEnablement', () async {
       final example = MethodExample('codeScanningUpdateAiScanEnablement');
-      final actual = await code_scanning_methods.codeScanningUpdateAiScanEnablement(
+      final actual =
+          await code_scanning_methods.codeScanningUpdateAiScanEnablement(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -551,8 +606,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningUpdateAiScanEnablement answers 403 with its declared error body', () async {
-      final example = MethodExample('codeScanningUpdateAiScanEnablement', '403');
+    test(
+        'codeScanningUpdateAiScanEnablement answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeScanningUpdateAiScanEnablement', '403');
       await example.expectError(
         403,
         () => code_scanning_methods.codeScanningUpdateAiScanEnablement(
@@ -566,7 +624,8 @@ void main() {
 
     test('codeScanningUpdateAiScanEnablementForOrg', () async {
       final example = MethodExample('codeScanningUpdateAiScanEnablementForOrg');
-      final actual = await code_scanning_methods.codeScanningUpdateAiScanEnablementForOrg(
+      final actual =
+          await code_scanning_methods.codeScanningUpdateAiScanEnablementForOrg(
         config,
         org: 'org',
         prScan: CodeScanningAiScanOrgEnablementUpdatePrScan.fromJson('enabled'),
@@ -574,14 +633,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningUpdateAiScanEnablementForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('codeScanningUpdateAiScanEnablementForOrg', '403');
+    test(
+        'codeScanningUpdateAiScanEnablementForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeScanningUpdateAiScanEnablementForOrg', '403');
       await example.expectError(
         403,
         () => code_scanning_methods.codeScanningUpdateAiScanEnablementForOrg(
           config,
           org: 'org',
-          prScan: CodeScanningAiScanOrgEnablementUpdatePrScan.fromJson('enabled'),
+          prScan:
+              CodeScanningAiScanOrgEnablementUpdatePrScan.fromJson('enabled'),
         ),
       );
     });
@@ -594,15 +657,18 @@ void main() {
         repo: 'Hello-World',
         alertNumber: 1,
         state: CodeScanningAlertSetState.fromJson('dismissed'),
-        dismissedReason: CodeScanningAlertDismissedReason.fromJson('false positive'),
-        dismissedComment: 'This alert is not actually correct, because there\'s a sanitizer included in the library.',
+        dismissedReason:
+            CodeScanningAlertDismissedReason.fromJson('false positive'),
+        dismissedComment:
+            'This alert is not actually correct, because there\'s a sanitizer included in the library.',
         createRequest: true,
         assignees: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('codeScanningUpdateAlert answers 400 with its declared error body', () async {
+    test('codeScanningUpdateAlert answers 400 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningUpdateAlert', '400');
       await example.expectError(
         400,
@@ -612,8 +678,10 @@ void main() {
           repo: 'Hello-World',
           alertNumber: 1,
           state: CodeScanningAlertSetState.fromJson('dismissed'),
-          dismissedReason: CodeScanningAlertDismissedReason.fromJson('false positive'),
-          dismissedComment: 'This alert is not actually correct, because there\'s a sanitizer included in the library.',
+          dismissedReason:
+              CodeScanningAlertDismissedReason.fromJson('false positive'),
+          dismissedComment:
+              'This alert is not actually correct, because there\'s a sanitizer included in the library.',
           createRequest: true,
           assignees: null,
         ),
@@ -630,13 +698,16 @@ void main() {
         runnerType: null,
         runnerLabel: null,
         querySuite: null,
-        threatModel: CodeScanningDefaultSetupUpdateThreatModel.fromJson('remote_and_local'),
+        threatModel: CodeScanningDefaultSetupUpdateThreatModel.fromJson(
+            'remote_and_local'),
         languages: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('codeScanningUpdateDefaultSetup answers 403 with its declared error body', () async {
+    test(
+        'codeScanningUpdateDefaultSetup answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningUpdateDefaultSetup', '403');
       await example.expectError(
         403,
@@ -648,7 +719,8 @@ void main() {
           runnerType: null,
           runnerLabel: null,
           querySuite: null,
-          threatModel: CodeScanningDefaultSetupUpdateThreatModel.fromJson('remote_and_local'),
+          threatModel: CodeScanningDefaultSetupUpdateThreatModel.fromJson(
+              'remote_and_local'),
           languages: null,
         ),
       );
@@ -671,7 +743,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeScanningUploadSarif answers 403 with its declared error body', () async {
+    test('codeScanningUploadSarif answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeScanningUploadSarif', '403');
       await example.expectError(
         403,

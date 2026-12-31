@@ -5,31 +5,36 @@ part of 'actions_actions_get.dart';
 
 // actions_actions_get domain models
 final class ActionsGetActionsCacheListSort {
-
   final String value;
 
   const ActionsGetActionsCacheListSort._(this.value);
 
-  factory ActionsGetActionsCacheListSort.fromJson(String value) => ActionsGetActionsCacheListSort._(value);
+  factory ActionsGetActionsCacheListSort.fromJson(String value) =>
+      ActionsGetActionsCacheListSort._(value);
 
   static const createdAt = ActionsGetActionsCacheListSort._('created_at');
-  static const lastAccessedAt = ActionsGetActionsCacheListSort._('last_accessed_at');
+  static const lastAccessedAt =
+      ActionsGetActionsCacheListSort._('last_accessed_at');
   static const sizeInBytes = ActionsGetActionsCacheListSort._('size_in_bytes');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ActionsGetActionsCacheListSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ActionsGetActionsCacheListSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `ActionsGetDefaultWorkflowPermissions` API schema.
 class ActionsGetDefaultWorkflowPermissions implements SdkJsonModel {
   /// The default workflow permissions granted to the GITHUB_TOKEN when running workflows.
   final ActionsDefaultWorkflowPermissions defaultWorkflowPermissions;
+
   /// Whether GitHub Actions can approve pull requests. Enabling this can be a security risk.
   final bool canApprovePullRequestReviews;
 
@@ -46,55 +51,74 @@ class ActionsGetDefaultWorkflowPermissions implements SdkJsonModel {
   ActionsGetDefaultWorkflowPermissions _copyWith({
     Object? defaultWorkflowPermissions = sdkOmittedValue,
     Object? canApprovePullRequestReviews = sdkOmittedValue,
-  }) => ActionsGetDefaultWorkflowPermissions(
-    defaultWorkflowPermissions: identical(
-      defaultWorkflowPermissions,
-      sdkOmittedValue,
-    ) ? this.defaultWorkflowPermissions : defaultWorkflowPermissions as ActionsDefaultWorkflowPermissions,
-    canApprovePullRequestReviews: identical(
-      canApprovePullRequestReviews,
-      sdkOmittedValue,
-    ) ? this.canApprovePullRequestReviews : canApprovePullRequestReviews as bool,
-  );
+  }) =>
+      ActionsGetDefaultWorkflowPermissions(
+        defaultWorkflowPermissions: identical(
+          defaultWorkflowPermissions,
+          sdkOmittedValue,
+        )
+            ? this.defaultWorkflowPermissions
+            : defaultWorkflowPermissions as ActionsDefaultWorkflowPermissions,
+        canApprovePullRequestReviews: identical(
+          canApprovePullRequestReviews,
+          sdkOmittedValue,
+        )
+            ? this.canApprovePullRequestReviews
+            : canApprovePullRequestReviews as bool,
+      );
 
-  factory ActionsGetDefaultWorkflowPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsGetDefaultWorkflowPermissions(
-    defaultWorkflowPermissions: sdkRequired<ActionsDefaultWorkflowPermissions>(
-      json['default_workflow_permissions'] != null ? ActionsDefaultWorkflowPermissions.fromJson(
-        json['default_workflow_permissions'] as String
-      ) : null,
-      'default_workflow_permissions',
-    ),
-    canApprovePullRequestReviews: sdkRequired<bool>(
-      json['can_approve_pull_request_reviews'] as bool?,
-      'can_approve_pull_request_reviews',
-    ),
-  ), json);
+  factory ActionsGetDefaultWorkflowPermissions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsGetDefaultWorkflowPermissions(
+            defaultWorkflowPermissions:
+                sdkRequired<ActionsDefaultWorkflowPermissions>(
+              json['default_workflow_permissions'] != null
+                  ? ActionsDefaultWorkflowPermissions.fromJson(
+                      json['default_workflow_permissions'] as String)
+                  : null,
+              'default_workflow_permissions',
+            ),
+            canApprovePullRequestReviews: sdkRequired<bool>(
+              json['can_approve_pull_request_reviews'] as bool?,
+              'can_approve_pull_request_reviews',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'default_workflow_permissions': defaultWorkflowPermissions.toJson(),
-    'can_approve_pull_request_reviews': canApprovePullRequestReviews,
-  };
+        'default_workflow_permissions': defaultWorkflowPermissions.toJson(),
+        'can_approve_pull_request_reviews': canApprovePullRequestReviews,
+      };
 }
 
 sealed class ActionsGetWorkflowWorkflowId extends SdkUnion {
   const ActionsGetWorkflowWorkflowId();
   factory ActionsGetWorkflowWorkflowId.fromJson(Object? json) {
-    if (json is String) { return ActionsGetWorkflowWorkflowIdString(json); }
-    if (json is num) { return ActionsGetWorkflowWorkflowIdInt(json.toInt()); }
-    throw FormatException("No variant matched for ActionsGetWorkflowWorkflowId");
+    if (json is String) {
+      return ActionsGetWorkflowWorkflowIdString(json);
+    }
+    if (json is num) {
+      return ActionsGetWorkflowWorkflowIdInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for ActionsGetWorkflowWorkflowId");
   }
 }
 
-final class ActionsGetWorkflowWorkflowIdInt extends ActionsGetWorkflowWorkflowId {
+final class ActionsGetWorkflowWorkflowIdInt
+    extends ActionsGetWorkflowWorkflowId {
   final int value;
   const ActionsGetWorkflowWorkflowIdInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ActionsGetWorkflowWorkflowIdString extends ActionsGetWorkflowWorkflowId {
+final class ActionsGetWorkflowWorkflowIdString
+    extends ActionsGetWorkflowWorkflowId {
   final String value;
   const ActionsGetWorkflowWorkflowIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

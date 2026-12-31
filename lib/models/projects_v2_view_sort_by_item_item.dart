@@ -7,20 +7,29 @@ part of 'projects.dart';
 sealed class ProjectsV2ViewSortByItemItem extends SdkUnion {
   const ProjectsV2ViewSortByItemItem();
   factory ProjectsV2ViewSortByItemItem.fromJson(Object? json) {
-    if (json is String) { return ProjectsV2ViewSortByItemItemString(json); }
-    if (json is num) { return ProjectsV2ViewSortByItemItemInt(json.toInt()); }
-    throw FormatException("No variant matched for ProjectsV2ViewSortByItemItem");
+    if (json is String) {
+      return ProjectsV2ViewSortByItemItemString(json);
+    }
+    if (json is num) {
+      return ProjectsV2ViewSortByItemItemInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for ProjectsV2ViewSortByItemItem");
   }
 }
 
-final class ProjectsV2ViewSortByItemItemInt extends ProjectsV2ViewSortByItemItem {
+final class ProjectsV2ViewSortByItemItemInt
+    extends ProjectsV2ViewSortByItemItem {
   final int value;
   const ProjectsV2ViewSortByItemItemInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ProjectsV2ViewSortByItemItemString extends ProjectsV2ViewSortByItemItem {
+final class ProjectsV2ViewSortByItemItemString
+    extends ProjectsV2ViewSortByItemItem {
   final String value;
   const ProjectsV2ViewSortByItemItemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

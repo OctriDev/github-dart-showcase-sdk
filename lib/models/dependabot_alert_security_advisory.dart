@@ -8,74 +8,93 @@ part of 'dependabot.dart';
 class DependabotAlertSecurityAdvisoryCvss implements SdkJsonModel {
   /// The overall CVSS score of the advisory.
   final double score;
+
   /// The full CVSS vector string for the advisory.
   final String? vectorString;
 
-  const DependabotAlertSecurityAdvisoryCvss({required this.score, required this.vectorString});
+  const DependabotAlertSecurityAdvisoryCvss(
+      {required this.score, required this.vectorString});
 
-  DependabotAlertSecurityAdvisoryCvss Function({double score, String? vectorString}) get copyWith => _copyWith;
+  DependabotAlertSecurityAdvisoryCvss Function(
+      {double score, String? vectorString}) get copyWith => _copyWith;
 
   DependabotAlertSecurityAdvisoryCvss _copyWith({
     Object? score = sdkOmittedValue,
     Object? vectorString = sdkOmittedValue,
-  }) => DependabotAlertSecurityAdvisoryCvss(
-    score: identical(score, sdkOmittedValue) ? this.score : score as double,
-    vectorString: identical(vectorString, sdkOmittedValue) ? this.vectorString : vectorString as String?,
-  );
+  }) =>
+      DependabotAlertSecurityAdvisoryCvss(
+        score: identical(score, sdkOmittedValue) ? this.score : score as double,
+        vectorString: identical(vectorString, sdkOmittedValue)
+            ? this.vectorString
+            : vectorString as String?,
+      );
 
-  factory DependabotAlertSecurityAdvisoryCvss.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotAlertSecurityAdvisoryCvss(
-    score: sdkRequired<double>((json['score'] as num?)?.toDouble(), 'score'),
-    vectorString: json['vector_string'] as String?,
-  ), json);
+  factory DependabotAlertSecurityAdvisoryCvss.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotAlertSecurityAdvisoryCvss(
+            score: sdkRequired<double>(
+                (json['score'] as num?)?.toDouble(), 'score'),
+            vectorString: json['vector_string'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'score': score,
-    'vector_string': vectorString,
-  };
+        'score': score,
+        'vector_string': vectorString,
+      };
 }
 
 /// A CWE weakness assigned to the advisory.
 class DependabotAlertSecurityAdvisoryCwesItem implements SdkJsonModel {
   /// The unique CWE ID.
   final String cweId;
+
   /// The short, plain text name of the CWE.
   final String name;
 
-  const DependabotAlertSecurityAdvisoryCwesItem({required this.cweId, required this.name});
+  const DependabotAlertSecurityAdvisoryCwesItem(
+      {required this.cweId, required this.name});
 
-  DependabotAlertSecurityAdvisoryCwesItem Function({String cweId, String name}) get copyWith => _copyWith;
+  DependabotAlertSecurityAdvisoryCwesItem Function({String cweId, String name})
+      get copyWith => _copyWith;
 
   DependabotAlertSecurityAdvisoryCwesItem _copyWith({
     Object? cweId = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => DependabotAlertSecurityAdvisoryCwesItem(
-    cweId: identical(cweId, sdkOmittedValue) ? this.cweId : cweId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      DependabotAlertSecurityAdvisoryCwesItem(
+        cweId: identical(cweId, sdkOmittedValue) ? this.cweId : cweId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory DependabotAlertSecurityAdvisoryCwesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotAlertSecurityAdvisoryCwesItem(
-    cweId: sdkRequired<String>(json['cwe_id'] as String?, 'cwe_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory DependabotAlertSecurityAdvisoryCwesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotAlertSecurityAdvisoryCwesItem(
+            cweId: sdkRequired<String>(json['cwe_id'] as String?, 'cwe_id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cwe_id': cweId,
-    'name': name,
-  };
+        'cwe_id': cweId,
+        'name': name,
+      };
 }
 
 /// An advisory identifier.
 class DependabotAlertSecurityAdvisoryIdentifiersItem implements SdkJsonModel {
   /// The type of advisory identifier.
   final DependabotAlertSecurityAdvisoryIdentifiersItemType type;
+
   /// The value of the advisory identifer.
   final String value;
 
-  const DependabotAlertSecurityAdvisoryIdentifiersItem({required this.type, required this.value});
+  const DependabotAlertSecurityAdvisoryIdentifiersItem(
+      {required this.type, required this.value});
 
   DependabotAlertSecurityAdvisoryIdentifiersItem Function({
     DependabotAlertSecurityAdvisoryIdentifiersItemType type,
@@ -85,25 +104,35 @@ class DependabotAlertSecurityAdvisoryIdentifiersItem implements SdkJsonModel {
   DependabotAlertSecurityAdvisoryIdentifiersItem _copyWith({
     Object? type = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => DependabotAlertSecurityAdvisoryIdentifiersItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DependabotAlertSecurityAdvisoryIdentifiersItemType,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      DependabotAlertSecurityAdvisoryIdentifiersItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DependabotAlertSecurityAdvisoryIdentifiersItemType,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
-  factory DependabotAlertSecurityAdvisoryIdentifiersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotAlertSecurityAdvisoryIdentifiersItem(
-    type: sdkRequired<DependabotAlertSecurityAdvisoryIdentifiersItemType>(
-      json['type'] != null ? DependabotAlertSecurityAdvisoryIdentifiersItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+  factory DependabotAlertSecurityAdvisoryIdentifiersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotAlertSecurityAdvisoryIdentifiersItem(
+            type:
+                sdkRequired<DependabotAlertSecurityAdvisoryIdentifiersItemType>(
+              json['type'] != null
+                  ? DependabotAlertSecurityAdvisoryIdentifiersItemType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'value': value,
-  };
+        'type': type.toJson(),
+        'value': value,
+      };
 }
 
 /// A link to additional advisory information.
@@ -113,57 +142,76 @@ class DependabotAlertSecurityAdvisoryReferencesItem implements SdkJsonModel {
 
   const DependabotAlertSecurityAdvisoryReferencesItem({required this.url});
 
-  DependabotAlertSecurityAdvisoryReferencesItem Function({String url}) get copyWith => _copyWith;
+  DependabotAlertSecurityAdvisoryReferencesItem Function({String url})
+      get copyWith => _copyWith;
 
   DependabotAlertSecurityAdvisoryReferencesItem _copyWith(
-    {Object? url = sdkOmittedValue}
-  ) => DependabotAlertSecurityAdvisoryReferencesItem(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+          {Object? url = sdkOmittedValue}) =>
+      DependabotAlertSecurityAdvisoryReferencesItem(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory DependabotAlertSecurityAdvisoryReferencesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotAlertSecurityAdvisoryReferencesItem(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory DependabotAlertSecurityAdvisoryReferencesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotAlertSecurityAdvisoryReferencesItem(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-  };
+        'url': url,
+      };
 }
 
 /// Details for the GitHub Security Advisory.
 class DependabotAlertSecurityAdvisory implements SdkJsonModel {
   /// The unique GitHub Security Advisory ID assigned to the advisory.
   final String ghsaId;
+
   /// The unique CVE ID assigned to the advisory.
   final String? cveId;
+
   /// A short, plain text summary of the advisory.
   final String summary;
+
   /// A long-form Markdown-supported description of the advisory.
   final String description;
+
   /// Vulnerable version range information for the advisory.
   final List<DependabotAlertSecurityVulnerability> vulnerabilities;
+
   /// The severity of the advisory.
   final DependabotAlertSecurityAdvisorySeverity severity;
+
   /// The classification of the advisory.
   final DependabotAlertSecurityAdvisoryClassification? classification;
+
   /// Details for the advisory pertaining to the Common Vulnerability Scoring System.
   final DependabotAlertSecurityAdvisoryCvss cvss;
+
   /// Optional object value serialized in the `cvss_severities` wire field.
   final CvssSeverities? cvssSeverities;
+
   /// The EPSS scores as calculated by the [Exploit Prediction Scoring System](https://www.first.org/epss).
   final SecurityAdvisoryEpss? epss;
+
   /// Details for the advisory pertaining to Common Weakness Enumeration.
   final List<DependabotAlertSecurityAdvisoryCwesItem> cwes;
+
   /// Values that identify this advisory among security information sources.
   final List<DependabotAlertSecurityAdvisoryIdentifiersItem> identifiers;
+
   /// Links to additional advisory information.
   final List<DependabotAlertSecurityAdvisoryReferencesItem> references;
+
   /// The time that the advisory was published in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String publishedAt;
+
   /// The time that the advisory was last modified in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String updatedAt;
+
   /// The time that the advisory was withdrawn in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String? withdrawnAt;
 
@@ -222,110 +270,168 @@ class DependabotAlertSecurityAdvisory implements SdkJsonModel {
     Object? publishedAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? withdrawnAt = sdkOmittedValue,
-  }) => DependabotAlertSecurityAdvisory(
-    ghsaId: identical(ghsaId, sdkOmittedValue) ? this.ghsaId : ghsaId as String,
-    cveId: identical(cveId, sdkOmittedValue) ? this.cveId : cveId as String?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    vulnerabilities: identical(
-      vulnerabilities,
-      sdkOmittedValue,
-    ) ? this.vulnerabilities : vulnerabilities as List<DependabotAlertSecurityVulnerability>,
-    severity: identical(
-      severity,
-      sdkOmittedValue,
-    ) ? this.severity : severity as DependabotAlertSecurityAdvisorySeverity,
-    classification: identical(
-      classification,
-      sdkOmittedValue,
-    ) ? this.classification : classification as DependabotAlertSecurityAdvisoryClassification?,
-    cvss: identical(cvss, sdkOmittedValue) ? this.cvss : cvss as DependabotAlertSecurityAdvisoryCvss,
-    cvssSeverities: identical(
-      cvssSeverities,
-      sdkOmittedValue,
-    ) ? this.cvssSeverities : cvssSeverities as CvssSeverities?,
-    epss: identical(epss, sdkOmittedValue) ? this.epss : epss as SecurityAdvisoryEpss?,
-    cwes: identical(cwes, sdkOmittedValue) ? this.cwes : cwes as List<DependabotAlertSecurityAdvisoryCwesItem>,
-    identifiers: identical(
-      identifiers,
-      sdkOmittedValue,
-    ) ? this.identifiers : identifiers as List<DependabotAlertSecurityAdvisoryIdentifiersItem>,
-    references: identical(
-      references,
-      sdkOmittedValue,
-    ) ? this.references : references as List<DependabotAlertSecurityAdvisoryReferencesItem>,
-    publishedAt: identical(publishedAt, sdkOmittedValue) ? this.publishedAt : publishedAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    withdrawnAt: identical(withdrawnAt, sdkOmittedValue) ? this.withdrawnAt : withdrawnAt as String?,
-  );
+  }) =>
+      DependabotAlertSecurityAdvisory(
+        ghsaId:
+            identical(ghsaId, sdkOmittedValue) ? this.ghsaId : ghsaId as String,
+        cveId:
+            identical(cveId, sdkOmittedValue) ? this.cveId : cveId as String?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        vulnerabilities: identical(
+          vulnerabilities,
+          sdkOmittedValue,
+        )
+            ? this.vulnerabilities
+            : vulnerabilities as List<DependabotAlertSecurityVulnerability>,
+        severity: identical(
+          severity,
+          sdkOmittedValue,
+        )
+            ? this.severity
+            : severity as DependabotAlertSecurityAdvisorySeverity,
+        classification: identical(
+          classification,
+          sdkOmittedValue,
+        )
+            ? this.classification
+            : classification as DependabotAlertSecurityAdvisoryClassification?,
+        cvss: identical(cvss, sdkOmittedValue)
+            ? this.cvss
+            : cvss as DependabotAlertSecurityAdvisoryCvss,
+        cvssSeverities: identical(
+          cvssSeverities,
+          sdkOmittedValue,
+        )
+            ? this.cvssSeverities
+            : cvssSeverities as CvssSeverities?,
+        epss: identical(epss, sdkOmittedValue)
+            ? this.epss
+            : epss as SecurityAdvisoryEpss?,
+        cwes: identical(cwes, sdkOmittedValue)
+            ? this.cwes
+            : cwes as List<DependabotAlertSecurityAdvisoryCwesItem>,
+        identifiers: identical(
+          identifiers,
+          sdkOmittedValue,
+        )
+            ? this.identifiers
+            : identifiers
+                as List<DependabotAlertSecurityAdvisoryIdentifiersItem>,
+        references: identical(
+          references,
+          sdkOmittedValue,
+        )
+            ? this.references
+            : references as List<DependabotAlertSecurityAdvisoryReferencesItem>,
+        publishedAt: identical(publishedAt, sdkOmittedValue)
+            ? this.publishedAt
+            : publishedAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        withdrawnAt: identical(withdrawnAt, sdkOmittedValue)
+            ? this.withdrawnAt
+            : withdrawnAt as String?,
+      );
 
   factory DependabotAlertSecurityAdvisory.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotAlertSecurityAdvisory(
-    ghsaId: sdkRequired<String>(json['ghsa_id'] as String?, 'ghsa_id'),
-    cveId: json['cve_id'] as String?,
-    summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    vulnerabilities: sdkRequired<List<DependabotAlertSecurityVulnerability>>(
-      (json['vulnerabilities'] as List?)?.map(
-        (e) => DependabotAlertSecurityVulnerability.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'vulnerabilities',
-    ),
-    severity: sdkRequired<DependabotAlertSecurityAdvisorySeverity>(
-      json['severity'] != null ? DependabotAlertSecurityAdvisorySeverity.fromJson(json['severity'] as String) : null,
-      'severity',
-    ),
-    classification: json['classification'] != null
-      ? DependabotAlertSecurityAdvisoryClassification.fromJson(json['classification'] as String)
-      : null,
-    cvss: sdkRequired<DependabotAlertSecurityAdvisoryCvss>(
-      json['cvss'] != null ? DependabotAlertSecurityAdvisoryCvss.fromJson(json['cvss'] as Map<String, dynamic>) : null,
-      'cvss',
-    ),
-    cvssSeverities: json['cvss_severities'] != null ? CvssSeverities.fromJson(
-      json['cvss_severities'] as Map<String, dynamic>
-    ) : null,
-    epss: json['epss'] != null ? SecurityAdvisoryEpss.fromJson(json['epss'] as Map<String, dynamic>) : null,
-    cwes: sdkRequired<List<DependabotAlertSecurityAdvisoryCwesItem>>(
-      (json['cwes'] as List?)?.map(
-        (e) => DependabotAlertSecurityAdvisoryCwesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'cwes',
-    ),
-    identifiers: sdkRequired<List<DependabotAlertSecurityAdvisoryIdentifiersItem>>(
-      (json['identifiers'] as List?)?.map(
-        (e) => DependabotAlertSecurityAdvisoryIdentifiersItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'identifiers',
-    ),
-    references: sdkRequired<List<DependabotAlertSecurityAdvisoryReferencesItem>>(
-      (json['references'] as List?)?.map(
-        (e) => DependabotAlertSecurityAdvisoryReferencesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'references',
-    ),
-    publishedAt: sdkRequired<String>(json['published_at'] as String?, 'published_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    withdrawnAt: json['withdrawn_at'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          DependabotAlertSecurityAdvisory(
+            ghsaId: sdkRequired<String>(json['ghsa_id'] as String?, 'ghsa_id'),
+            cveId: json['cve_id'] as String?,
+            summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            vulnerabilities:
+                sdkRequired<List<DependabotAlertSecurityVulnerability>>(
+              (json['vulnerabilities'] as List?)
+                  ?.map((e) => DependabotAlertSecurityVulnerability.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'vulnerabilities',
+            ),
+            severity: sdkRequired<DependabotAlertSecurityAdvisorySeverity>(
+              json['severity'] != null
+                  ? DependabotAlertSecurityAdvisorySeverity.fromJson(
+                      json['severity'] as String)
+                  : null,
+              'severity',
+            ),
+            classification: json['classification'] != null
+                ? DependabotAlertSecurityAdvisoryClassification.fromJson(
+                    json['classification'] as String)
+                : null,
+            cvss: sdkRequired<DependabotAlertSecurityAdvisoryCvss>(
+              json['cvss'] != null
+                  ? DependabotAlertSecurityAdvisoryCvss.fromJson(
+                      json['cvss'] as Map<String, dynamic>)
+                  : null,
+              'cvss',
+            ),
+            cvssSeverities: json['cvss_severities'] != null
+                ? CvssSeverities.fromJson(
+                    json['cvss_severities'] as Map<String, dynamic>)
+                : null,
+            epss: json['epss'] != null
+                ? SecurityAdvisoryEpss.fromJson(
+                    json['epss'] as Map<String, dynamic>)
+                : null,
+            cwes: sdkRequired<List<DependabotAlertSecurityAdvisoryCwesItem>>(
+              (json['cwes'] as List?)
+                  ?.map((e) => DependabotAlertSecurityAdvisoryCwesItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'cwes',
+            ),
+            identifiers: sdkRequired<
+                List<DependabotAlertSecurityAdvisoryIdentifiersItem>>(
+              (json['identifiers'] as List?)
+                  ?.map((e) =>
+                      DependabotAlertSecurityAdvisoryIdentifiersItem.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'identifiers',
+            ),
+            references: sdkRequired<
+                List<DependabotAlertSecurityAdvisoryReferencesItem>>(
+              (json['references'] as List?)
+                  ?.map((e) =>
+                      DependabotAlertSecurityAdvisoryReferencesItem.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'references',
+            ),
+            publishedAt: sdkRequired<String>(
+                json['published_at'] as String?, 'published_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            withdrawnAt: json['withdrawn_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ghsa_id': ghsaId,
-    'cve_id': cveId,
-    'summary': summary,
-    'description': description,
-    'vulnerabilities': vulnerabilities.map((item) => item.toJson()).toList(),
-    'severity': severity.toJson(),
-    if (classification case final value?) 'classification': value.toJson(),
-    'cvss': cvss.toJson(),
-    if (cvssSeverities case final value?) 'cvss_severities': value.toJson(),
-    if (epss case final value?) 'epss': value.toJson(),
-    'cwes': cwes.map((item) => item.toJson()).toList(),
-    'identifiers': identifiers.map((item) => item.toJson()).toList(),
-    'references': references.map((item) => item.toJson()).toList(),
-    'published_at': publishedAt,
-    'updated_at': updatedAt,
-    'withdrawn_at': withdrawnAt,
-  };
+        'ghsa_id': ghsaId,
+        'cve_id': cveId,
+        'summary': summary,
+        'description': description,
+        'vulnerabilities':
+            vulnerabilities.map((item) => item.toJson()).toList(),
+        'severity': severity.toJson(),
+        if (classification case final value?) 'classification': value.toJson(),
+        'cvss': cvss.toJson(),
+        if (cvssSeverities case final value?) 'cvss_severities': value.toJson(),
+        if (epss case final value?) 'epss': value.toJson(),
+        'cwes': cwes.map((item) => item.toJson()).toList(),
+        'identifiers': identifiers.map((item) => item.toJson()).toList(),
+        'references': references.map((item) => item.toJson()).toList(),
+        'published_at': publishedAt,
+        'updated_at': updatedAt,
+        'withdrawn_at': withdrawnAt,
+      };
 }

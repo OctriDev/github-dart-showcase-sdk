@@ -8,31 +8,41 @@ part of 'users.dart';
 class HovercardContextsItem implements SdkJsonModel {
   /// Required `string` value serialized in the `message` wire field.
   final String message;
+
   /// Required `string` value serialized in the `octicon` wire field.
   final String octicon;
 
   const HovercardContextsItem({required this.message, required this.octicon});
 
-  HovercardContextsItem Function({String message, String octicon}) get copyWith => _copyWith;
+  HovercardContextsItem Function({String message, String octicon})
+      get copyWith => _copyWith;
 
   HovercardContextsItem _copyWith({
     Object? message = sdkOmittedValue,
     Object? octicon = sdkOmittedValue,
-  }) => HovercardContextsItem(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    octicon: identical(octicon, sdkOmittedValue) ? this.octicon : octicon as String,
-  );
+  }) =>
+      HovercardContextsItem(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        octicon: identical(octicon, sdkOmittedValue)
+            ? this.octicon
+            : octicon as String,
+      );
 
-  factory HovercardContextsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HovercardContextsItem(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    octicon: sdkRequired<String>(json['octicon'] as String?, 'octicon'),
-  ), json);
+  factory HovercardContextsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HovercardContextsItem(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            octicon: sdkRequired<String>(json['octicon'] as String?, 'octicon'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'octicon': octicon,
-  };
+        'message': message,
+        'octicon': octicon,
+      };
 }
 
 /// Hovercard
@@ -42,44 +52,57 @@ class Hovercard implements SdkJsonModel {
 
   const Hovercard({required this.contexts});
 
-  Hovercard Function({List<HovercardContextsItem> contexts}) get copyWith => _copyWith;
+  Hovercard Function({List<HovercardContextsItem> contexts}) get copyWith =>
+      _copyWith;
 
   Hovercard _copyWith({Object? contexts = sdkOmittedValue}) => Hovercard(
-    contexts: identical(contexts, sdkOmittedValue) ? this.contexts : contexts as List<HovercardContextsItem>,
-  );
+        contexts: identical(contexts, sdkOmittedValue)
+            ? this.contexts
+            : contexts as List<HovercardContextsItem>,
+      );
 
-  factory Hovercard.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Hovercard(
-    contexts: sdkRequired<List<HovercardContextsItem>>(
-      (json['contexts'] as List?)?.map((e) => HovercardContextsItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'contexts',
-    ),
-  ), json);
+  factory Hovercard.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Hovercard(
+        contexts: sdkRequired<List<HovercardContextsItem>>(
+          (json['contexts'] as List?)
+              ?.map((e) =>
+                  HovercardContextsItem.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'contexts',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'contexts': contexts.map((item) => item.toJson()).toList(),
-  };
+        'contexts': contexts.map((item) => item.toJson()).toList(),
+      };
 }
 
 final class UsersGetContextForUserSubjectType {
-
   final String value;
 
   const UsersGetContextForUserSubjectType._(this.value);
 
-  factory UsersGetContextForUserSubjectType.fromJson(String value) => UsersGetContextForUserSubjectType._(value);
+  factory UsersGetContextForUserSubjectType.fromJson(String value) =>
+      UsersGetContextForUserSubjectType._(value);
 
-  static const organization = UsersGetContextForUserSubjectType._('organization');
+  static const organization =
+      UsersGetContextForUserSubjectType._('organization');
   static const repository = UsersGetContextForUserSubjectType._('repository');
   static const issue = UsersGetContextForUserSubjectType._('issue');
-  static const pullRequest = UsersGetContextForUserSubjectType._('pull_request');
+  static const pullRequest =
+      UsersGetContextForUserSubjectType._('pull_request');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsersGetContextForUserSubjectType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsersGetContextForUserSubjectType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

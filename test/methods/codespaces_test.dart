@@ -3,25 +3,31 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/codespaces.dart' as codespaces_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('codespaces', (config) {
     test('codespacesAddRepositoryForSecretForAuthenticatedUser', () async {
-      await codespaces_methods.codespacesAddRepositoryForSecretForAuthenticatedUser(
+      await codespaces_methods
+          .codespacesAddRepositoryForSecretForAuthenticatedUser(
         config,
         secretName: 'Example Name',
         repositoryId: 1,
       );
     });
 
-    test('codespacesAddRepositoryForSecretForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesAddRepositoryForSecretForAuthenticatedUser', '401');
+    test(
+        'codespacesAddRepositoryForSecretForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codespacesAddRepositoryForSecretForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => codespaces_methods.codespacesAddRepositoryForSecretForAuthenticatedUser(
+        () => codespaces_methods
+            .codespacesAddRepositoryForSecretForAuthenticatedUser(
           config,
           secretName: 'Example Name',
           repositoryId: 1,
@@ -38,8 +44,11 @@ void main() {
       );
     });
 
-    test('codespacesAddSelectedRepoToOrgSecret answers 404 with its declared error body', () async {
-      final example = MethodExample('codespacesAddSelectedRepoToOrgSecret', '404');
+    test(
+        'codespacesAddSelectedRepoToOrgSecret answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesAddSelectedRepoToOrgSecret', '404');
       await example.expectError(
         404,
         () => codespaces_methods.codespacesAddSelectedRepoToOrgSecret(
@@ -52,8 +61,10 @@ void main() {
     });
 
     test('codespacesCheckPermissionsForDevcontainer', () async {
-      final example = MethodExample('codespacesCheckPermissionsForDevcontainer');
-      final actual = await codespaces_methods.codespacesCheckPermissionsForDevcontainer(
+      final example =
+          MethodExample('codespacesCheckPermissionsForDevcontainer');
+      final actual =
+          await codespaces_methods.codespacesCheckPermissionsForDevcontainer(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -63,8 +74,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesCheckPermissionsForDevcontainer answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesCheckPermissionsForDevcontainer', '401');
+    test(
+        'codespacesCheckPermissionsForDevcontainer answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesCheckPermissionsForDevcontainer', '401');
       await example.expectError(
         401,
         () => codespaces_methods.codespacesCheckPermissionsForDevcontainer(
@@ -78,38 +92,51 @@ void main() {
     });
 
     test('codespacesCodespaceMachinesForAuthenticatedUser', () async {
-      final example = MethodExample('codespacesCodespaceMachinesForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesCodespaceMachinesForAuthenticatedUser(
+      final example =
+          MethodExample('codespacesCodespaceMachinesForAuthenticatedUser');
+      final actual = await codespaces_methods
+          .codespacesCodespaceMachinesForAuthenticatedUser(
         config,
         codespaceName: 'Example Name',
       );
       example.expectAnswer(actual);
     });
 
-    test('codespacesCodespaceMachinesForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesCodespaceMachinesForAuthenticatedUser', '401');
+    test(
+        'codespacesCodespaceMachinesForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codespacesCodespaceMachinesForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => codespaces_methods.codespacesCodespaceMachinesForAuthenticatedUser(config, codespaceName: 'Example Name'),
+        () => codespaces_methods
+            .codespacesCodespaceMachinesForAuthenticatedUser(config,
+                codespaceName: 'Example Name'),
       );
     });
 
     test('codespacesCreateForAuthenticatedUser', () async {
       final example = MethodExample('codespacesCreateForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesCreateForAuthenticatedUser(
+      final actual =
+          await codespaces_methods.codespacesCreateForAuthenticatedUser(
         config,
-        body: CodespacesCreateForAuthenticatedUserBody.fromJson({'repository_id': 1, 'ref': 'main', 'geo': 'UsWest'}),
+        body: CodespacesCreateForAuthenticatedUserBody.fromJson(
+            {'repository_id': 1, 'ref': 'main', 'geo': 'UsWest'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('codespacesCreateForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesCreateForAuthenticatedUser', '401');
+    test(
+        'codespacesCreateForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesCreateForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => codespaces_methods.codespacesCreateForAuthenticatedUser(
           config,
-          body: CodespacesCreateForAuthenticatedUserBody.fromJson({'repository_id': 1, 'ref': 'main', 'geo': 'UsWest'}),
+          body: CodespacesCreateForAuthenticatedUserBody.fromJson(
+              {'repository_id': 1, 'ref': 'main', 'geo': 'UsWest'}),
         ),
       );
     });
@@ -120,17 +147,22 @@ void main() {
         config,
         org: 'org',
         secretName: 'Example Name',
-        visibility: CodespacesCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson('selected'),
+        visibility:
+            CodespacesCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(
+                'selected'),
         encryptedValue: 'c2VjcmV0',
         keyId: '012345678912345678',
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('codespacesCreateOrUpdateOrgSecret answers 404 with its declared error body', () async {
+    test(
+        'codespacesCreateOrUpdateOrgSecret answers 404 with its declared error body',
+        () async {
       final example = MethodExample('codespacesCreateOrUpdateOrgSecret', '404');
       await example.expectError(
         404,
@@ -138,19 +170,23 @@ void main() {
           config,
           org: 'org',
           secretName: 'Example Name',
-          visibility: CodespacesCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson('selected'),
+          visibility:
+              CodespacesCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(
+                  'selected'),
           encryptedValue: 'c2VjcmV0',
           keyId: '012345678912345678',
-          selectedRepositoryIds: (
-            example.argument('selectedRepositoryIds') as List
-          ).map((element) => (element as num).toInt()).toList(),
+          selectedRepositoryIds:
+              (example.argument('selectedRepositoryIds') as List)
+                  .map((element) => (element as num).toInt())
+                  .toList(),
         ),
       );
     });
 
     test('codespacesCreateOrUpdateRepoSecret', () async {
       final example = MethodExample('codespacesCreateOrUpdateRepoSecret');
-      final actual = await codespaces_methods.codespacesCreateOrUpdateRepoSecret(
+      final actual =
+          await codespaces_methods.codespacesCreateOrUpdateRepoSecret(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -162,38 +198,52 @@ void main() {
     });
 
     test('codespacesCreateOrUpdateSecretForAuthenticatedUser', () async {
-      final example = MethodExample('codespacesCreateOrUpdateSecretForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesCreateOrUpdateSecretForAuthenticatedUser(
+      final example =
+          MethodExample('codespacesCreateOrUpdateSecretForAuthenticatedUser');
+      final actual = await codespaces_methods
+          .codespacesCreateOrUpdateSecretForAuthenticatedUser(
         config,
         secretName: 'Example Name',
         keyId: '012345678912345678',
         encryptedValue: 'c2VjcmV0',
-        selectedRepositoryIds: (example.argument('selectedRepositoryIds') as List).map(
-          (element) => CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem.fromJson(element as String)
-        ).toList(),
+        selectedRepositoryIds: (example.argument('selectedRepositoryIds')
+                as List)
+            .map((element) =>
+                CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem
+                    .fromJson(element as String))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('codespacesCreateOrUpdateSecretForAuthenticatedUser answers 404 with its declared error body', () async {
-      final example = MethodExample('codespacesCreateOrUpdateSecretForAuthenticatedUser', '404');
+    test(
+        'codespacesCreateOrUpdateSecretForAuthenticatedUser answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codespacesCreateOrUpdateSecretForAuthenticatedUser', '404');
       await example.expectError(
         404,
-        () => codespaces_methods.codespacesCreateOrUpdateSecretForAuthenticatedUser(
+        () => codespaces_methods
+            .codespacesCreateOrUpdateSecretForAuthenticatedUser(
           config,
           secretName: 'Example Name',
           keyId: '012345678912345678',
           encryptedValue: 'c2VjcmV0',
-          selectedRepositoryIds: (example.argument('selectedRepositoryIds') as List).map(
-            (element) => CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem.fromJson(element as String)
-          ).toList(),
+          selectedRepositoryIds: (example.argument('selectedRepositoryIds')
+                  as List)
+              .map((element) =>
+                  CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem
+                      .fromJson(element as String))
+              .toList(),
         ),
       );
     });
 
     test('codespacesCreateWithPrForAuthenticatedUser', () async {
-      final example = MethodExample('codespacesCreateWithPrForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesCreateWithPrForAuthenticatedUser(
+      final example =
+          MethodExample('codespacesCreateWithPrForAuthenticatedUser');
+      final actual =
+          await codespaces_methods.codespacesCreateWithPrForAuthenticatedUser(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -212,8 +262,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesCreateWithPrForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesCreateWithPrForAuthenticatedUser', '401');
+    test(
+        'codespacesCreateWithPrForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesCreateWithPrForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => codespaces_methods.codespacesCreateWithPrForAuthenticatedUser(
@@ -236,8 +289,10 @@ void main() {
     });
 
     test('codespacesCreateWithRepoForAuthenticatedUser', () async {
-      final example = MethodExample('codespacesCreateWithRepoForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesCreateWithRepoForAuthenticatedUser(
+      final example =
+          MethodExample('codespacesCreateWithRepoForAuthenticatedUser');
+      final actual =
+          await codespaces_methods.codespacesCreateWithRepoForAuthenticatedUser(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -256,8 +311,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesCreateWithRepoForAuthenticatedUser answers 400 with its declared error body', () async {
-      final example = MethodExample('codespacesCreateWithRepoForAuthenticatedUser', '400');
+    test(
+        'codespacesCreateWithRepoForAuthenticatedUser answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesCreateWithRepoForAuthenticatedUser', '400');
       await example.expectError(
         400,
         () => codespaces_methods.codespacesCreateWithRepoForAuthenticatedUser(
@@ -287,8 +345,11 @@ void main() {
       );
     });
 
-    test('codespacesDeleteCodespacesAccessUsers answers 404 with its declared error body', () async {
-      final example = MethodExample('codespacesDeleteCodespacesAccessUsers', '404');
+    test(
+        'codespacesDeleteCodespacesAccessUsers answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesDeleteCodespacesAccessUsers', '404');
       await example.expectError(
         404,
         () => codespaces_methods.codespacesDeleteCodespacesAccessUsers(
@@ -301,18 +362,23 @@ void main() {
 
     test('codespacesDeleteForAuthenticatedUser', () async {
       final example = MethodExample('codespacesDeleteForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesDeleteForAuthenticatedUser(
+      final actual =
+          await codespaces_methods.codespacesDeleteForAuthenticatedUser(
         config,
         codespaceName: 'Example Name',
       );
       example.expectAnswer(actual);
     });
 
-    test('codespacesDeleteForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesDeleteForAuthenticatedUser', '401');
+    test(
+        'codespacesDeleteForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesDeleteForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => codespaces_methods.codespacesDeleteForAuthenticatedUser(config, codespaceName: 'Example Name'),
+        () => codespaces_methods.codespacesDeleteForAuthenticatedUser(config,
+            codespaceName: 'Example Name'),
       );
     });
 
@@ -327,7 +393,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesDeleteFromOrganization answers 401 with its declared error body', () async {
+    test(
+        'codespacesDeleteFromOrganization answers 401 with its declared error body',
+        () async {
       final example = MethodExample('codespacesDeleteFromOrganization', '401');
       await example.expectError(
         401,
@@ -341,14 +409,17 @@ void main() {
     });
 
     test('codespacesDeleteOrgSecret', () async {
-      await codespaces_methods.codespacesDeleteOrgSecret(config, org: 'org', secretName: 'Example Name');
+      await codespaces_methods.codespacesDeleteOrgSecret(config,
+          org: 'org', secretName: 'Example Name');
     });
 
-    test('codespacesDeleteOrgSecret answers 404 with its declared error body', () async {
+    test('codespacesDeleteOrgSecret answers 404 with its declared error body',
+        () async {
       final example = MethodExample('codespacesDeleteOrgSecret', '404');
       await example.expectError(
         404,
-        () => codespaces_methods.codespacesDeleteOrgSecret(config, org: 'org', secretName: 'Example Name'),
+        () => codespaces_methods.codespacesDeleteOrgSecret(config,
+            org: 'org', secretName: 'Example Name'),
       );
     });
 
@@ -362,29 +433,37 @@ void main() {
     });
 
     test('codespacesDeleteSecretForAuthenticatedUser', () async {
-      await codespaces_methods.codespacesDeleteSecretForAuthenticatedUser(config, secretName: 'Example Name');
+      await codespaces_methods.codespacesDeleteSecretForAuthenticatedUser(
+          config,
+          secretName: 'Example Name');
     });
 
     test('codespacesExportForAuthenticatedUser', () async {
       final example = MethodExample('codespacesExportForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesExportForAuthenticatedUser(
+      final actual =
+          await codespaces_methods.codespacesExportForAuthenticatedUser(
         config,
         codespaceName: 'Example Name',
       );
       example.expectAnswer(actual);
     });
 
-    test('codespacesExportForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesExportForAuthenticatedUser', '401');
+    test(
+        'codespacesExportForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesExportForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => codespaces_methods.codespacesExportForAuthenticatedUser(config, codespaceName: 'Example Name'),
+        () => codespaces_methods.codespacesExportForAuthenticatedUser(config,
+            codespaceName: 'Example Name'),
       );
     });
 
     test('codespacesGetCodespacesForUserInOrg', () async {
       final example = MethodExample('codespacesGetCodespacesForUserInOrg');
-      final actual = await codespaces_methods.codespacesGetCodespacesForUserInOrg(
+      final actual =
+          await codespaces_methods.codespacesGetCodespacesForUserInOrg(
         config,
         org: 'org',
         username: 'Example Name',
@@ -394,8 +473,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesGetCodespacesForUserInOrg answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesGetCodespacesForUserInOrg', '401');
+    test(
+        'codespacesGetCodespacesForUserInOrg answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesGetCodespacesForUserInOrg', '401');
       await example.expectError(
         401,
         () => codespaces_methods.codespacesGetCodespacesForUserInOrg(
@@ -409,8 +491,10 @@ void main() {
     });
 
     test('codespacesGetExportDetailsForAuthenticatedUser', () async {
-      final example = MethodExample('codespacesGetExportDetailsForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesGetExportDetailsForAuthenticatedUser(
+      final example =
+          MethodExample('codespacesGetExportDetailsForAuthenticatedUser');
+      final actual = await codespaces_methods
+          .codespacesGetExportDetailsForAuthenticatedUser(
         config,
         codespaceName: 'Example Name',
         exportId: 'export-1',
@@ -418,8 +502,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesGetExportDetailsForAuthenticatedUser answers 404 with its declared error body', () async {
-      final example = MethodExample('codespacesGetExportDetailsForAuthenticatedUser', '404');
+    test(
+        'codespacesGetExportDetailsForAuthenticatedUser answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codespacesGetExportDetailsForAuthenticatedUser', '404');
       await example.expectError(
         404,
         () => codespaces_methods.codespacesGetExportDetailsForAuthenticatedUser(
@@ -432,39 +519,49 @@ void main() {
 
     test('codespacesGetForAuthenticatedUser', () async {
       final example = MethodExample('codespacesGetForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesGetForAuthenticatedUser(config, codespaceName: 'Example Name');
+      final actual = await codespaces_methods.codespacesGetForAuthenticatedUser(
+          config,
+          codespaceName: 'Example Name');
       example.expectAnswer(actual);
     });
 
-    test('codespacesGetForAuthenticatedUser answers 401 with its declared error body', () async {
+    test(
+        'codespacesGetForAuthenticatedUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('codespacesGetForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => codespaces_methods.codespacesGetForAuthenticatedUser(config, codespaceName: 'Example Name'),
+        () => codespaces_methods.codespacesGetForAuthenticatedUser(config,
+            codespaceName: 'Example Name'),
       );
     });
 
     test('codespacesGetOrgPublicKey', () async {
       final example = MethodExample('codespacesGetOrgPublicKey');
-      final actual = await codespaces_methods.codespacesGetOrgPublicKey(config, org: 'org');
+      final actual = await codespaces_methods.codespacesGetOrgPublicKey(config,
+          org: 'org');
       example.expectAnswer(actual);
     });
 
     test('codespacesGetOrgSecret', () async {
       final example = MethodExample('codespacesGetOrgSecret');
-      final actual = await codespaces_methods.codespacesGetOrgSecret(config, org: 'org', secretName: 'Example Name');
+      final actual = await codespaces_methods.codespacesGetOrgSecret(config,
+          org: 'org', secretName: 'Example Name');
       example.expectAnswer(actual);
     });
 
     test('codespacesGetPublicKeyForAuthenticatedUser', () async {
-      final example = MethodExample('codespacesGetPublicKeyForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesGetPublicKeyForAuthenticatedUser(config);
+      final example =
+          MethodExample('codespacesGetPublicKeyForAuthenticatedUser');
+      final actual = await codespaces_methods
+          .codespacesGetPublicKeyForAuthenticatedUser(config);
       example.expectAnswer(actual);
     });
 
     test('codespacesGetRepoPublicKey', () async {
       final example = MethodExample('codespacesGetRepoPublicKey');
-      final actual = await codespaces_methods.codespacesGetRepoPublicKey(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await codespaces_methods.codespacesGetRepoPublicKey(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
@@ -481,16 +578,20 @@ void main() {
 
     test('codespacesGetSecretForAuthenticatedUser', () async {
       final example = MethodExample('codespacesGetSecretForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesGetSecretForAuthenticatedUser(
+      final actual =
+          await codespaces_methods.codespacesGetSecretForAuthenticatedUser(
         config,
         secretName: 'Example Name',
       );
       example.expectAnswer(actual);
     });
 
-    test('codespacesListDevcontainersInRepositoryForAuthenticatedUser', () async {
-      final example = MethodExample('codespacesListDevcontainersInRepositoryForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesListDevcontainersInRepositoryForAuthenticatedUser(
+    test('codespacesListDevcontainersInRepositoryForAuthenticatedUser',
+        () async {
+      final example = MethodExample(
+          'codespacesListDevcontainersInRepositoryForAuthenticatedUser');
+      final actual = await codespaces_methods
+          .codespacesListDevcontainersInRepositoryForAuthenticatedUser(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -501,24 +602,27 @@ void main() {
     });
 
     test(
-      'codespacesListDevcontainersInRepositoryForAuthenticatedUser answers 400 with its declared error body',
-      () async {
-        final example = MethodExample('codespacesListDevcontainersInRepositoryForAuthenticatedUser', '400');
-        await example.expectError(
-          400,
-          () => codespaces_methods.codespacesListDevcontainersInRepositoryForAuthenticatedUser(
-            config,
-            owner: 'octocat',
-            repo: 'Hello-World',
-            perPage: 30,
-            page: 1,
-          ),
-        );
-      });
+        'codespacesListDevcontainersInRepositoryForAuthenticatedUser answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codespacesListDevcontainersInRepositoryForAuthenticatedUser', '400');
+      await example.expectError(
+        400,
+        () => codespaces_methods
+            .codespacesListDevcontainersInRepositoryForAuthenticatedUser(
+          config,
+          owner: 'octocat',
+          repo: 'Hello-World',
+          perPage: 30,
+          page: 1,
+        ),
+      );
+    });
 
     test('codespacesListForAuthenticatedUser', () async {
       final example = MethodExample('codespacesListForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesListForAuthenticatedUser(
+      final actual =
+          await codespaces_methods.codespacesListForAuthenticatedUser(
         config,
         perPage: 30,
         page: 1,
@@ -527,31 +631,44 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesListForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesListForAuthenticatedUser', '401');
+    test(
+        'codespacesListForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesListForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => codespaces_methods.codespacesListForAuthenticatedUser(config, perPage: 30, page: 1, repositoryId: 1),
+        () => codespaces_methods.codespacesListForAuthenticatedUser(config,
+            perPage: 30, page: 1, repositoryId: 1),
       );
     });
 
     test('codespacesListInOrganization', () async {
       final example = MethodExample('codespacesListInOrganization');
-      final actual = await codespaces_methods.codespacesListInOrganization(config, org: 'org', perPage: 30, page: 1);
+      final actual = await codespaces_methods.codespacesListInOrganization(
+          config,
+          org: 'org',
+          perPage: 30,
+          page: 1);
       example.expectAnswer(actual);
     });
 
-    test('codespacesListInOrganization answers 401 with its declared error body', () async {
+    test(
+        'codespacesListInOrganization answers 401 with its declared error body',
+        () async {
       final example = MethodExample('codespacesListInOrganization', '401');
       await example.expectError(
         401,
-        () => codespaces_methods.codespacesListInOrganization(config, org: 'org', perPage: 30, page: 1),
+        () => codespaces_methods.codespacesListInOrganization(config,
+            org: 'org', perPage: 30, page: 1),
       );
     });
 
     test('codespacesListInRepositoryForAuthenticatedUser', () async {
-      final example = MethodExample('codespacesListInRepositoryForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesListInRepositoryForAuthenticatedUser(
+      final example =
+          MethodExample('codespacesListInRepositoryForAuthenticatedUser');
+      final actual = await codespaces_methods
+          .codespacesListInRepositoryForAuthenticatedUser(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -561,8 +678,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesListInRepositoryForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesListInRepositoryForAuthenticatedUser', '401');
+    test(
+        'codespacesListInRepositoryForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codespacesListInRepositoryForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => codespaces_methods.codespacesListInRepositoryForAuthenticatedUser(
@@ -577,7 +697,8 @@ void main() {
 
     test('codespacesListOrgSecrets', () async {
       final example = MethodExample('codespacesListOrgSecrets');
-      final actual = await codespaces_methods.codespacesListOrgSecrets(config, org: 'org', perPage: 30, page: 1);
+      final actual = await codespaces_methods.codespacesListOrgSecrets(config,
+          org: 'org', perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
@@ -594,35 +715,45 @@ void main() {
     });
 
     test('codespacesListRepositoriesForSecretForAuthenticatedUser', () async {
-      final example = MethodExample('codespacesListRepositoriesForSecretForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesListRepositoriesForSecretForAuthenticatedUser(
+      final example = MethodExample(
+          'codespacesListRepositoriesForSecretForAuthenticatedUser');
+      final actual = await codespaces_methods
+          .codespacesListRepositoriesForSecretForAuthenticatedUser(
         config,
         secretName: 'Example Name',
       );
       example.expectAnswer(actual);
     });
 
-    test('codespacesListRepositoriesForSecretForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesListRepositoriesForSecretForAuthenticatedUser', '401');
+    test(
+        'codespacesListRepositoriesForSecretForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codespacesListRepositoriesForSecretForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => codespaces_methods.codespacesListRepositoriesForSecretForAuthenticatedUser(
+        () => codespaces_methods
+            .codespacesListRepositoriesForSecretForAuthenticatedUser(
           config,
           secretName: 'Example Name',
         ),
       );
     });
 
-    test('codespacesListSecretsForAuthenticatedUser refuses a body that breaks its schema', () async {
+    test(
+        'codespacesListSecretsForAuthenticatedUser refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        codespaces_methods.codespacesListSecretsForAuthenticatedUser(config, perPage: 30, page: 1),
+        codespaces_methods.codespacesListSecretsForAuthenticatedUser(config,
+            perPage: 30, page: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
     test('codespacesListSelectedReposForOrgSecret', () async {
       final example = MethodExample('codespacesListSelectedReposForOrgSecret');
-      final actual = await codespaces_methods.codespacesListSelectedReposForOrgSecret(
+      final actual =
+          await codespaces_methods.codespacesListSelectedReposForOrgSecret(
         config,
         org: 'org',
         secretName: 'Example Name',
@@ -632,8 +763,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesListSelectedReposForOrgSecret answers 404 with its declared error body', () async {
-      final example = MethodExample('codespacesListSelectedReposForOrgSecret', '404');
+    test(
+        'codespacesListSelectedReposForOrgSecret answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesListSelectedReposForOrgSecret', '404');
       await example.expectError(
         404,
         () => codespaces_methods.codespacesListSelectedReposForOrgSecret(
@@ -647,8 +781,10 @@ void main() {
     });
 
     test('codespacesPreFlightWithRepoForAuthenticatedUser', () async {
-      final example = MethodExample('codespacesPreFlightWithRepoForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesPreFlightWithRepoForAuthenticatedUser(
+      final example =
+          MethodExample('codespacesPreFlightWithRepoForAuthenticatedUser');
+      final actual = await codespaces_methods
+          .codespacesPreFlightWithRepoForAuthenticatedUser(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -658,11 +794,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesPreFlightWithRepoForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesPreFlightWithRepoForAuthenticatedUser', '401');
+    test(
+        'codespacesPreFlightWithRepoForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codespacesPreFlightWithRepoForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => codespaces_methods.codespacesPreFlightWithRepoForAuthenticatedUser(
+        () =>
+            codespaces_methods.codespacesPreFlightWithRepoForAuthenticatedUser(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
@@ -672,7 +812,9 @@ void main() {
       );
     });
 
-    test('codespacesPublishForAuthenticatedUser refuses a body that breaks its schema', () async {
+    test(
+        'codespacesPublishForAuthenticatedUser refuses a body that breaks its schema',
+        () async {
       await expectLater(
         codespaces_methods.codespacesPublishForAuthenticatedUser(
           config,
@@ -684,8 +826,11 @@ void main() {
       );
     });
 
-    test('codespacesPublishForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesPublishForAuthenticatedUser', '401');
+    test(
+        'codespacesPublishForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesPublishForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => codespaces_methods.codespacesPublishForAuthenticatedUser(
@@ -698,18 +843,23 @@ void main() {
     });
 
     test('codespacesRemoveRepositoryForSecretForAuthenticatedUser', () async {
-      await codespaces_methods.codespacesRemoveRepositoryForSecretForAuthenticatedUser(
+      await codespaces_methods
+          .codespacesRemoveRepositoryForSecretForAuthenticatedUser(
         config,
         secretName: 'Example Name',
         repositoryId: 1,
       );
     });
 
-    test('codespacesRemoveRepositoryForSecretForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesRemoveRepositoryForSecretForAuthenticatedUser', '401');
+    test(
+        'codespacesRemoveRepositoryForSecretForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codespacesRemoveRepositoryForSecretForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => codespaces_methods.codespacesRemoveRepositoryForSecretForAuthenticatedUser(
+        () => codespaces_methods
+            .codespacesRemoveRepositoryForSecretForAuthenticatedUser(
           config,
           secretName: 'Example Name',
           repositoryId: 1,
@@ -726,8 +876,11 @@ void main() {
       );
     });
 
-    test('codespacesRemoveSelectedRepoFromOrgSecret answers 404 with its declared error body', () async {
-      final example = MethodExample('codespacesRemoveSelectedRepoFromOrgSecret', '404');
+    test(
+        'codespacesRemoveSelectedRepoFromOrgSecret answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesRemoveSelectedRepoFromOrgSecret', '404');
       await example.expectError(
         404,
         () => codespaces_methods.codespacesRemoveSelectedRepoFromOrgSecret(
@@ -740,8 +893,10 @@ void main() {
     });
 
     test('codespacesRepoMachinesForAuthenticatedUser', () async {
-      final example = MethodExample('codespacesRepoMachinesForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesRepoMachinesForAuthenticatedUser(
+      final example =
+          MethodExample('codespacesRepoMachinesForAuthenticatedUser');
+      final actual =
+          await codespaces_methods.codespacesRepoMachinesForAuthenticatedUser(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -752,8 +907,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesRepoMachinesForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesRepoMachinesForAuthenticatedUser', '401');
+    test(
+        'codespacesRepoMachinesForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesRepoMachinesForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => codespaces_methods.codespacesRepoMachinesForAuthenticatedUser(
@@ -771,19 +929,24 @@ void main() {
       await codespaces_methods.codespacesSetCodespacesAccess(
         config,
         org: 'org',
-        visibility: CodespacesSetCodespacesAccessRequestBodyVisibility.fromJson('selected_members'),
+        visibility: CodespacesSetCodespacesAccessRequestBodyVisibility.fromJson(
+            'selected_members'),
         selectedUsernames: ['johnDoe', 'atomIO'],
       );
     });
 
-    test('codespacesSetCodespacesAccess answers 404 with its declared error body', () async {
+    test(
+        'codespacesSetCodespacesAccess answers 404 with its declared error body',
+        () async {
       final example = MethodExample('codespacesSetCodespacesAccess', '404');
       await example.expectError(
         404,
         () => codespaces_methods.codespacesSetCodespacesAccess(
           config,
           org: 'org',
-          visibility: CodespacesSetCodespacesAccessRequestBodyVisibility.fromJson('selected_members'),
+          visibility:
+              CodespacesSetCodespacesAccessRequestBodyVisibility.fromJson(
+                  'selected_members'),
           selectedUsernames: ['johnDoe', 'atomIO'],
         ),
       );
@@ -797,8 +960,11 @@ void main() {
       );
     });
 
-    test('codespacesSetCodespacesAccessUsers answers 404 with its declared error body', () async {
-      final example = MethodExample('codespacesSetCodespacesAccessUsers', '404');
+    test(
+        'codespacesSetCodespacesAccessUsers answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesSetCodespacesAccessUsers', '404');
       await example.expectError(
         404,
         () => codespaces_methods.codespacesSetCodespacesAccessUsers(
@@ -810,26 +976,34 @@ void main() {
     });
 
     test('codespacesSetRepositoriesForSecretForAuthenticatedUser', () async {
-      final example = MethodExample('codespacesSetRepositoriesForSecretForAuthenticatedUser');
-      await codespaces_methods.codespacesSetRepositoriesForSecretForAuthenticatedUser(
+      final example = MethodExample(
+          'codespacesSetRepositoriesForSecretForAuthenticatedUser');
+      await codespaces_methods
+          .codespacesSetRepositoriesForSecretForAuthenticatedUser(
         config,
         secretName: 'Example Name',
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 
-    test('codespacesSetRepositoriesForSecretForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesSetRepositoriesForSecretForAuthenticatedUser', '401');
+    test(
+        'codespacesSetRepositoriesForSecretForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codespacesSetRepositoriesForSecretForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => codespaces_methods.codespacesSetRepositoriesForSecretForAuthenticatedUser(
+        () => codespaces_methods
+            .codespacesSetRepositoriesForSecretForAuthenticatedUser(
           config,
           secretName: 'Example Name',
-          selectedRepositoryIds: (
-            example.argument('selectedRepositoryIds') as List
-          ).map((element) => (element as num).toInt()).toList(),
+          selectedRepositoryIds:
+              (example.argument('selectedRepositoryIds') as List)
+                  .map((element) => (element as num).toInt())
+                  .toList(),
         ),
       );
     });
@@ -840,55 +1014,71 @@ void main() {
         config,
         org: 'org',
         secretName: 'Example Name',
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 
-    test('codespacesSetSelectedReposForOrgSecret answers 404 with its declared error body', () async {
-      final example = MethodExample('codespacesSetSelectedReposForOrgSecret', '404');
+    test(
+        'codespacesSetSelectedReposForOrgSecret answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesSetSelectedReposForOrgSecret', '404');
       await example.expectError(
         404,
         () => codespaces_methods.codespacesSetSelectedReposForOrgSecret(
           config,
           org: 'org',
           secretName: 'Example Name',
-          selectedRepositoryIds: (
-            example.argument('selectedRepositoryIds') as List
-          ).map((element) => (element as num).toInt()).toList(),
+          selectedRepositoryIds:
+              (example.argument('selectedRepositoryIds') as List)
+                  .map((element) => (element as num).toInt())
+                  .toList(),
         ),
       );
     });
 
     test('codespacesStartForAuthenticatedUser', () async {
       final example = MethodExample('codespacesStartForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesStartForAuthenticatedUser(
+      final actual =
+          await codespaces_methods.codespacesStartForAuthenticatedUser(
         config,
         codespaceName: 'Example Name',
       );
       example.expectAnswer(actual);
     });
 
-    test('codespacesStartForAuthenticatedUser answers 400 with its declared error body', () async {
-      final example = MethodExample('codespacesStartForAuthenticatedUser', '400');
+    test(
+        'codespacesStartForAuthenticatedUser answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesStartForAuthenticatedUser', '400');
       await example.expectError(
         400,
-        () => codespaces_methods.codespacesStartForAuthenticatedUser(config, codespaceName: 'Example Name'),
+        () => codespaces_methods.codespacesStartForAuthenticatedUser(config,
+            codespaceName: 'Example Name'),
       );
     });
 
     test('codespacesStopForAuthenticatedUser', () async {
       final example = MethodExample('codespacesStopForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesStopForAuthenticatedUser(config, codespaceName: 'Example Name');
+      final actual =
+          await codespaces_methods.codespacesStopForAuthenticatedUser(config,
+              codespaceName: 'Example Name');
       example.expectAnswer(actual);
     });
 
-    test('codespacesStopForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesStopForAuthenticatedUser', '401');
+    test(
+        'codespacesStopForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesStopForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => codespaces_methods.codespacesStopForAuthenticatedUser(config, codespaceName: 'Example Name'),
+        () => codespaces_methods.codespacesStopForAuthenticatedUser(config,
+            codespaceName: 'Example Name'),
       );
     });
 
@@ -903,7 +1093,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesStopInOrganization answers 401 with its declared error body', () async {
+    test(
+        'codespacesStopInOrganization answers 401 with its declared error body',
+        () async {
       final example = MethodExample('codespacesStopInOrganization', '401');
       await example.expectError(
         401,
@@ -918,7 +1110,8 @@ void main() {
 
     test('codespacesUpdateForAuthenticatedUser', () async {
       final example = MethodExample('codespacesUpdateForAuthenticatedUser');
-      final actual = await codespaces_methods.codespacesUpdateForAuthenticatedUser(
+      final actual =
+          await codespaces_methods.codespacesUpdateForAuthenticatedUser(
         config,
         codespaceName: 'Example Name',
         machine: 'standardLinux',
@@ -928,8 +1121,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codespacesUpdateForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('codespacesUpdateForAuthenticatedUser', '401');
+    test(
+        'codespacesUpdateForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codespacesUpdateForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => codespaces_methods.codespacesUpdateForAuthenticatedUser(

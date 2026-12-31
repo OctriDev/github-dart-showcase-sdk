@@ -7,20 +7,30 @@ part of 'repos_repos.dart';
 sealed class ReposCreateDeploymentRequestPayload extends SdkUnion {
   const ReposCreateDeploymentRequestPayload();
   factory ReposCreateDeploymentRequestPayload.fromJson(Object? json) {
-    if (json is String) { return ReposCreateDeploymentRequestPayloadString(json); }
-    if (json is Map) { return ReposCreateDeploymentRequestPayloadMap(Map<String, Object?>.from(json)); }
-    throw FormatException("No variant matched for ReposCreateDeploymentRequestPayload");
+    if (json is String) {
+      return ReposCreateDeploymentRequestPayloadString(json);
+    }
+    if (json is Map) {
+      return ReposCreateDeploymentRequestPayloadMap(
+          Map<String, Object?>.from(json));
+    }
+    throw FormatException(
+        "No variant matched for ReposCreateDeploymentRequestPayload");
   }
 }
 
-final class ReposCreateDeploymentRequestPayloadMap extends ReposCreateDeploymentRequestPayload {
+final class ReposCreateDeploymentRequestPayloadMap
+    extends ReposCreateDeploymentRequestPayload {
   final Map<String, Object?> value;
   const ReposCreateDeploymentRequestPayloadMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ReposCreateDeploymentRequestPayloadString extends ReposCreateDeploymentRequestPayload {
+final class ReposCreateDeploymentRequestPayloadString
+    extends ReposCreateDeploymentRequestPayload {
   final String value;
   const ReposCreateDeploymentRequestPayloadString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

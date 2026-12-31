@@ -6,323 +6,478 @@ part of 'inline.dart';
 // Inline operation models
 /// The state of the milestone.
 final class WebhookIssuesMilestonedIssueMilestoneState {
-
   final String value;
 
   const WebhookIssuesMilestonedIssueMilestoneState._(this.value);
 
   factory WebhookIssuesMilestonedIssueMilestoneState.fromJson(String value) =>
-    WebhookIssuesMilestonedIssueMilestoneState._(value);
+      WebhookIssuesMilestonedIssueMilestoneState._(value);
 
   static const open = WebhookIssuesMilestonedIssueMilestoneState._('open');
   static const closed = WebhookIssuesMilestonedIssueMilestoneState._('closed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookIssuesMilestonedIssueMilestoneState && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookIssuesMilestonedIssueMilestoneState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `events[]` wire field.
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(value);
 
   static const branchProtectionRule =
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('branch_protection_rule');
-  static const checkRun = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('check_run');
-  static const checkSuite = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('check_suite');
-  static const codeScanningAlert = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('code_scanning_alert');
-  static const commitComment = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('commit_comment');
-  static const contentReference = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('content_reference');
-  static const create = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('create');
-  static const delete = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('delete');
-  static const deployment = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('deployment');
-  static const deploymentReview = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('deployment_review');
-  static const deploymentStatus = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('deployment_status');
-  static const deployKey = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('deploy_key');
-  static const discussion = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('discussion');
-  static const discussionComment = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('discussion_comment');
-  static const fork = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('fork');
-  static const gollum = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('gollum');
-  static const issues = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('issues');
-  static const issueComment = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('issue_comment');
-  static const label = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('label');
-  static const member = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('member');
-  static const membership = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('membership');
-  static const milestone = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('milestone');
-  static const organization = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('organization');
-  static const orgBlock = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('org_block');
-  static const pageBuild = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('page_build');
-  static const project = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('project');
-  static const projectCard = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('project_card');
-  static const projectColumn = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('project_column');
-  static const public = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('public');
-  static const pullRequest = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('pull_request');
-  static const pullRequestReview = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('pull_request_review');
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'branch_protection_rule');
+  static const checkRun =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'check_run');
+  static const checkSuite =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'check_suite');
+  static const codeScanningAlert =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'code_scanning_alert');
+  static const commitComment =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'commit_comment');
+  static const contentReference =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'content_reference');
+  static const create =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('create');
+  static const delete =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('delete');
+  static const deployment =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'deployment');
+  static const deploymentReview =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'deployment_review');
+  static const deploymentStatus =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'deployment_status');
+  static const deployKey =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'deploy_key');
+  static const discussion =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'discussion');
+  static const discussionComment =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'discussion_comment');
+  static const fork =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('fork');
+  static const gollum =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('gollum');
+  static const issues =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('issues');
+  static const issueComment =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'issue_comment');
+  static const label =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('label');
+  static const member =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('member');
+  static const membership =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'membership');
+  static const milestone =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'milestone');
+  static const organization =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'organization');
+  static const orgBlock =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'org_block');
+  static const pageBuild =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'page_build');
+  static const project =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('project');
+  static const projectCard =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'project_card');
+  static const projectColumn =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'project_column');
+  static const public =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('public');
+  static const pullRequest =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'pull_request');
+  static const pullRequestReview =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'pull_request_review');
   static const pullRequestReviewComment =
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('pull_request_review_comment');
-  static const push = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('push');
-  static const registryPackage = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('registry_package');
-  static const release = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('release');
-  static const repository = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('repository');
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'pull_request_review_comment');
+  static const push =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('push');
+  static const registryPackage =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'registry_package');
+  static const release =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('release');
+  static const repository =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'repository');
   static const repositoryDispatch =
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('repository_dispatch');
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'repository_dispatch');
   static const secretScanningAlert =
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('secret_scanning_alert');
-  static const star = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('star');
-  static const status = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('status');
-  static const team = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('team');
-  static const teamAdd = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('team_add');
-  static const watch = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('watch');
-  static const workflowDispatch = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('workflow_dispatch');
-  static const workflowRun = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('workflow_run');
-  static const reminder = WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('reminder');
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'secret_scanning_alert');
+  static const star =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('star');
+  static const status =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('status');
+  static const team =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('team');
+  static const teamAdd =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('team_add');
+  static const watch =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('watch');
+  static const workflowDispatch =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'workflow_dispatch');
+  static const workflowRun =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._(
+          'workflow_run');
+  static const reminder =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem._('reminder');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem && other.value == value;
+      other is WebhookIssuesMilestonedIssuePerformedViaGithubAppEventsItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType._(value);
 
-  static const bot = WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType._('Bot');
-  static const user = WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType._('User');
-  static const organization = WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType._('Organization');
+  static const bot =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType._('Bot');
+  static const user =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType._('User');
+  static const organization =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType._(
+          'Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType && other.value == value;
+      other is WebhookIssuesMilestonedIssuePerformedViaGithubAppOwnerType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `actions` wire field.
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsActions &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `administration` wire field.
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration
+          ._(value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration
+          ._('read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `checks` wire field.
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `content_references` wire field.
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences
+          ._(value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences
+          ._('read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `contents` wire field.
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `deployments` wire field.
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `discussions` wire field.
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `emails` wire field.
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

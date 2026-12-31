@@ -8,15 +8,19 @@ part of 'shared_webhook.dart';
 class WebhookConfig implements SdkJsonModel {
   /// The URL to which the payloads will be delivered.
   final String? url;
+
   /// The media type used to serialize the payloads. Supported values include `json` and `form`. The default is `form`.
   final String? contentType;
+
   /// If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for [delivery signature
   /// headers](https://docs.github.com/webhooks/event-payloads/#delivery-headers).
   final String? secret;
+
   /// Optional API value serialized in the `insecure_ssl` wire field.
   final WebhookConfigInsecureSsl? insecureSsl;
 
-  const WebhookConfig({this.url, this.contentType, this.secret, this.insecureSsl});
+  const WebhookConfig(
+      {this.url, this.contentType, this.secret, this.insecureSsl});
 
   WebhookConfig Function({
     String? url,
@@ -30,27 +34,38 @@ class WebhookConfig implements SdkJsonModel {
     Object? contentType = sdkOmittedValue,
     Object? secret = sdkOmittedValue,
     Object? insecureSsl = sdkOmittedValue,
-  }) => WebhookConfig(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    secret: identical(secret, sdkOmittedValue) ? this.secret : secret as String?,
-    insecureSsl: identical(insecureSsl, sdkOmittedValue) ? this.insecureSsl : insecureSsl as WebhookConfigInsecureSsl?,
-  );
+  }) =>
+      WebhookConfig(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        secret: identical(secret, sdkOmittedValue)
+            ? this.secret
+            : secret as String?,
+        insecureSsl: identical(insecureSsl, sdkOmittedValue)
+            ? this.insecureSsl
+            : insecureSsl as WebhookConfigInsecureSsl?,
+      );
 
-  factory WebhookConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookConfig(
-    url: json['url'] as String?,
-    contentType: json['content_type'] as String?,
-    secret: json['secret'] as String?,
-    insecureSsl: json['insecure_ssl'] != null ? WebhookConfigInsecureSsl.fromJson(json['insecure_ssl']) : null,
-  ), json);
+  factory WebhookConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebhookConfig(
+        url: json['url'] as String?,
+        contentType: json['content_type'] as String?,
+        secret: json['secret'] as String?,
+        insecureSsl: json['insecure_ssl'] != null
+            ? WebhookConfigInsecureSsl.fromJson(json['insecure_ssl'])
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-    if (contentType case final value?) 'content_type': value,
-    if (secret case final value?) 'secret': value,
-    if (insecureSsl case final value?) 'insecure_ssl': value.toJson(),
-  };
+        if (url case final value?) 'url': value,
+        if (contentType case final value?) 'content_type': value,
+        if (secret case final value?) 'secret': value,
+        if (insecureSsl case final value?) 'insecure_ssl': value.toJson(),
+      };
 }
 
 // WebhookConfigContentType = String
@@ -58,8 +73,12 @@ class WebhookConfig implements SdkJsonModel {
 sealed class WebhookConfigInsecureSsl extends SdkUnion {
   const WebhookConfigInsecureSsl();
   factory WebhookConfigInsecureSsl.fromJson(Object? json) {
-    if (json is String) { return WebhookConfigInsecureSslString(json); }
-    if (json is num) { return WebhookConfigInsecureSslDouble(json.toDouble()); }
+    if (json is String) {
+      return WebhookConfigInsecureSslString(json);
+    }
+    if (json is num) {
+      return WebhookConfigInsecureSslDouble(json.toDouble());
+    }
     throw FormatException("No variant matched for WebhookConfigInsecureSsl");
   }
 }
@@ -67,13 +86,15 @@ sealed class WebhookConfigInsecureSsl extends SdkUnion {
 final class WebhookConfigInsecureSslString extends WebhookConfigInsecureSsl {
   final String value;
   const WebhookConfigInsecureSslString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookConfigInsecureSslDouble extends WebhookConfigInsecureSsl {
   final double value;
   const WebhookConfigInsecureSslDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 // WebhookConfigSecret = String

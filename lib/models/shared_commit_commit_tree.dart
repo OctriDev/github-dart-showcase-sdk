@@ -8,6 +8,7 @@ part of 'shared_commit.dart';
 class CommitCommitTree implements SdkJsonModel {
   /// Required `string` value serialized in the `sha` wire field.
   final String sha;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
@@ -15,37 +16,48 @@ class CommitCommitTree implements SdkJsonModel {
 
   CommitCommitTree Function({String sha, String url}) get copyWith => _copyWith;
 
-  CommitCommitTree _copyWith({Object? sha = sdkOmittedValue, Object? url = sdkOmittedValue}) => CommitCommitTree(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  CommitCommitTree _copyWith(
+          {Object? sha = sdkOmittedValue, Object? url = sdkOmittedValue}) =>
+      CommitCommitTree(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory CommitCommitTree.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CommitCommitTree(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory CommitCommitTree.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CommitCommitTree(
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'url': url,
-  };
+        'sha': sha,
+        'url': url,
+      };
 }
 
 /// Required object value serialized in the `commit` wire field.
 class CommitCommit implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Metaproperties for Git author/committer information.
   final NullableGitUser? author;
+
   /// Metaproperties for Git author/committer information.
   final NullableGitUser? committer;
+
   /// Required `string` value serialized in the `message` wire field.
   final String message;
+
   /// Required `integer` value serialized in the `comment_count` wire field.
   final int commentCount;
+
   /// Required object value serialized in the `tree` wire field.
   final CommitCommitTree tree;
+
   /// Optional object value serialized in the `verification` wire field.
   final Verification? verification;
 
@@ -77,139 +89,192 @@ class CommitCommit implements SdkJsonModel {
     Object? commentCount = sdkOmittedValue,
     Object? tree = sdkOmittedValue,
     Object? verification = sdkOmittedValue,
-  }) => CommitCommit(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    author: identical(author, sdkOmittedValue) ? this.author : author as NullableGitUser?,
-    committer: identical(committer, sdkOmittedValue) ? this.committer : committer as NullableGitUser?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    commentCount: identical(commentCount, sdkOmittedValue) ? this.commentCount : commentCount as int,
-    tree: identical(tree, sdkOmittedValue) ? this.tree : tree as CommitCommitTree,
-    verification: identical(verification, sdkOmittedValue) ? this.verification : verification as Verification?,
-  );
+  }) =>
+      CommitCommit(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as NullableGitUser?,
+        committer: identical(committer, sdkOmittedValue)
+            ? this.committer
+            : committer as NullableGitUser?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        commentCount: identical(commentCount, sdkOmittedValue)
+            ? this.commentCount
+            : commentCount as int,
+        tree: identical(tree, sdkOmittedValue)
+            ? this.tree
+            : tree as CommitCommitTree,
+        verification: identical(verification, sdkOmittedValue)
+            ? this.verification
+            : verification as Verification?,
+      );
 
-  factory CommitCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CommitCommit(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    author: json['author'] != null ? NullableGitUser.fromJson(json['author'] as Map<String, dynamic>) : null,
-    committer: json['committer'] != null ? NullableGitUser.fromJson(json['committer'] as Map<String, dynamic>) : null,
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    commentCount: sdkRequired<int>((json['comment_count'] as num?)?.toInt(), 'comment_count'),
-    tree: sdkRequired<CommitCommitTree>(
-      json['tree'] != null ? CommitCommitTree.fromJson(json['tree'] as Map<String, dynamic>) : null,
-      'tree',
-    ),
-    verification: json['verification'] != null ? Verification.fromJson(
-      json['verification'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CommitCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CommitCommit(
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        author: json['author'] != null
+            ? NullableGitUser.fromJson(json['author'] as Map<String, dynamic>)
+            : null,
+        committer: json['committer'] != null
+            ? NullableGitUser.fromJson(
+                json['committer'] as Map<String, dynamic>)
+            : null,
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        commentCount: sdkRequired<int>(
+            (json['comment_count'] as num?)?.toInt(), 'comment_count'),
+        tree: sdkRequired<CommitCommitTree>(
+          json['tree'] != null
+              ? CommitCommitTree.fromJson(json['tree'] as Map<String, dynamic>)
+              : null,
+          'tree',
+        ),
+        verification: json['verification'] != null
+            ? Verification.fromJson(
+                json['verification'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'author': author?.toJson(),
-    'committer': committer?.toJson(),
-    'message': message,
-    'comment_count': commentCount,
-    'tree': tree.toJson(),
-    if (verification case final value?) 'verification': value.toJson(),
-  };
+        'url': url,
+        'author': author?.toJson(),
+        'committer': committer?.toJson(),
+        'message': message,
+        'comment_count': commentCount,
+        'tree': tree.toJson(),
+        if (verification case final value?) 'verification': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `stats` wire field.
 class CommitStats implements SdkJsonModel {
   /// Optional `integer` value serialized in the `additions` wire field.
   final int? additions;
+
   /// Optional `integer` value serialized in the `deletions` wire field.
   final int? deletions;
+
   /// Optional `integer` value serialized in the `total` wire field.
   final int? total;
 
   const CommitStats({this.additions, this.deletions, this.total});
 
-  CommitStats Function({int? additions, int? deletions, int? total}) get copyWith => _copyWith;
+  CommitStats Function({int? additions, int? deletions, int? total})
+      get copyWith => _copyWith;
 
   CommitStats _copyWith({
     Object? additions = sdkOmittedValue,
     Object? deletions = sdkOmittedValue,
     Object? total = sdkOmittedValue,
-  }) => CommitStats(
-    additions: identical(additions, sdkOmittedValue) ? this.additions : additions as int?,
-    deletions: identical(deletions, sdkOmittedValue) ? this.deletions : deletions as int?,
-    total: identical(total, sdkOmittedValue) ? this.total : total as int?,
-  );
+  }) =>
+      CommitStats(
+        additions: identical(additions, sdkOmittedValue)
+            ? this.additions
+            : additions as int?,
+        deletions: identical(deletions, sdkOmittedValue)
+            ? this.deletions
+            : deletions as int?,
+        total: identical(total, sdkOmittedValue) ? this.total : total as int?,
+      );
 
-  factory CommitStats.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CommitStats(
-    additions: (json['additions'] as num?)?.toInt(),
-    deletions: (json['deletions'] as num?)?.toInt(),
-    total: (json['total'] as num?)?.toInt(),
-  ), json);
+  factory CommitStats.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CommitStats(
+        additions: (json['additions'] as num?)?.toInt(),
+        deletions: (json['deletions'] as num?)?.toInt(),
+        total: (json['total'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (additions case final value?) 'additions': value,
-    if (deletions case final value?) 'deletions': value,
-    if (total case final value?) 'total': value,
-  };
+        if (additions case final value?) 'additions': value,
+        if (deletions case final value?) 'deletions': value,
+        if (total case final value?) 'total': value,
+      };
 }
 
 /// Required object value serialized in the `parents[]` wire field.
 class CommitParentsItem implements SdkJsonModel {
   /// Required `string` value serialized in the `sha` wire field.
   final String sha;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
 
   const CommitParentsItem({required this.sha, required this.url, this.htmlUrl});
 
-  CommitParentsItem Function({String sha, String url, String? htmlUrl}) get copyWith => _copyWith;
+  CommitParentsItem Function({String sha, String url, String? htmlUrl})
+      get copyWith => _copyWith;
 
   CommitParentsItem _copyWith({
     Object? sha = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => CommitParentsItem(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      CommitParentsItem(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory CommitParentsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CommitParentsItem(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory CommitParentsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CommitParentsItem(
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            htmlUrl: json['html_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'url': url,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        'sha': sha,
+        'url': url,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }
 
 /// Commit
 class Commit implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `string` value serialized in the `sha` wire field.
   final String sha;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
+
   /// Required object value serialized in the `commit` wire field.
   final CommitCommit commit;
+
   /// Required API value serialized in the `author` wire field.
   final CommitAuthor? author;
+
   /// Required API value serialized in the `committer` wire field.
   final CommitCommitter? committer;
+
   /// Required array value serialized in the `parents` wire field.
   final List<CommitParentsItem> parents;
+
   /// Optional object value serialized in the `stats` wire field.
   final CommitStats? stats;
+
   /// Optional array value serialized in the `files` wire field.
   final List<DiffEntry>? files;
 
@@ -253,52 +318,87 @@ class Commit implements SdkJsonModel {
     Object? parents = sdkOmittedValue,
     Object? stats = sdkOmittedValue,
     Object? files = sdkOmittedValue,
-  }) => Commit(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String,
-    commit: identical(commit, sdkOmittedValue) ? this.commit : commit as CommitCommit,
-    author: identical(author, sdkOmittedValue) ? this.author : author as CommitAuthor?,
-    committer: identical(committer, sdkOmittedValue) ? this.committer : committer as CommitCommitter?,
-    parents: identical(parents, sdkOmittedValue) ? this.parents : parents as List<CommitParentsItem>,
-    stats: identical(stats, sdkOmittedValue) ? this.stats : stats as CommitStats?,
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<DiffEntry>?,
-  );
+  }) =>
+      Commit(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        commentsUrl: identical(commentsUrl, sdkOmittedValue)
+            ? this.commentsUrl
+            : commentsUrl as String,
+        commit: identical(commit, sdkOmittedValue)
+            ? this.commit
+            : commit as CommitCommit,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as CommitAuthor?,
+        committer: identical(committer, sdkOmittedValue)
+            ? this.committer
+            : committer as CommitCommitter?,
+        parents: identical(parents, sdkOmittedValue)
+            ? this.parents
+            : parents as List<CommitParentsItem>,
+        stats: identical(stats, sdkOmittedValue)
+            ? this.stats
+            : stats as CommitStats?,
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<DiffEntry>?,
+      );
 
-  factory Commit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Commit(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    commentsUrl: sdkRequired<String>(json['comments_url'] as String?, 'comments_url'),
-    commit: sdkRequired<CommitCommit>(
-      json['commit'] != null ? CommitCommit.fromJson(json['commit'] as Map<String, dynamic>) : null,
-      'commit',
-    ),
-    author: json['author'] != null ? CommitAuthor.fromJson(json['author']) : null,
-    committer: json['committer'] != null ? CommitCommitter.fromJson(json['committer']) : null,
-    parents: sdkRequired<List<CommitParentsItem>>(
-      (json['parents'] as List?)?.map((e) => CommitParentsItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'parents',
-    ),
-    stats: json['stats'] != null ? CommitStats.fromJson(json['stats'] as Map<String, dynamic>) : null,
-    files: (json['files'] as List?)?.map((e) => DiffEntry.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory Commit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Commit(
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        commentsUrl: sdkRequired<String>(
+            json['comments_url'] as String?, 'comments_url'),
+        commit: sdkRequired<CommitCommit>(
+          json['commit'] != null
+              ? CommitCommit.fromJson(json['commit'] as Map<String, dynamic>)
+              : null,
+          'commit',
+        ),
+        author: json['author'] != null
+            ? CommitAuthor.fromJson(json['author'])
+            : null,
+        committer: json['committer'] != null
+            ? CommitCommitter.fromJson(json['committer'])
+            : null,
+        parents: sdkRequired<List<CommitParentsItem>>(
+          (json['parents'] as List?)
+              ?.map(
+                  (e) => CommitParentsItem.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'parents',
+        ),
+        stats: json['stats'] != null
+            ? CommitStats.fromJson(json['stats'] as Map<String, dynamic>)
+            : null,
+        files: (json['files'] as List?)
+            ?.map((e) => DiffEntry.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'sha': sha,
-    'node_id': nodeId,
-    'html_url': htmlUrl,
-    'comments_url': commentsUrl,
-    'commit': commit.toJson(),
-    'author': author?.toJson(),
-    'committer': committer?.toJson(),
-    'parents': parents.map((item) => item.toJson()).toList(),
-    if (stats case final value?) 'stats': value.toJson(),
-    if (files case final value?) 'files': value.map((item) => item.toJson()).toList(),
-  };
+        'url': url,
+        'sha': sha,
+        'node_id': nodeId,
+        'html_url': htmlUrl,
+        'comments_url': commentsUrl,
+        'commit': commit.toJson(),
+        'author': author?.toJson(),
+        'committer': committer?.toJson(),
+        'parents': parents.map((item) => item.toJson()).toList(),
+        if (stats case final value?) 'stats': value.toJson(),
+        if (files case final value?)
+          'files': value.map((item) => item.toJson()).toList(),
+      };
 }

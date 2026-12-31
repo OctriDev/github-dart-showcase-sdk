@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class TeamsNamespace {
   final ClientConfig _config;
   TeamsNamespace(ClientConfig config) : _config = config;
+
   /// Lists all teams in an organization that are visible to the authenticated user.
   Future<List<Team>> list(
       {required String org,
@@ -66,7 +67,8 @@ class TeamsNamespace {
       {required String org,
       required String teamSlug,
       RequestOptions? requestOptions}) async {
-    return teams_methods.teamsGetByName(_config, org: org, teamSlug: teamSlug, requestOptions: requestOptions);
+    return teams_methods.teamsGetByName(_config,
+        org: org, teamSlug: teamSlug, requestOptions: requestOptions);
   }
 
   /// To edit a team, the authenticated user must either be an organization owner or a team maintainer. &gt; [!NOTE]
@@ -105,7 +107,8 @@ class TeamsNamespace {
       {required String org,
       required String teamSlug,
       RequestOptions? requestOptions}) async {
-    return teams_methods.teamsDeleteInOrg(_config, org: org, teamSlug: teamSlug, requestOptions: requestOptions);
+    return teams_methods.teamsDeleteInOrg(_config,
+        org: org, teamSlug: teamSlug, requestOptions: requestOptions);
   }
 
   /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
@@ -351,7 +354,8 @@ class TeamsNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<TeamFull> getLegacy(
       {required int teamId, RequestOptions? requestOptions}) async {
-    return teams_methods.teamsGetLegacy(_config, teamId: teamId, requestOptions: requestOptions);
+    return teams_methods.teamsGetLegacy(_config,
+        teamId: teamId, requestOptions: requestOptions);
   }
 
   /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed
@@ -394,7 +398,8 @@ class TeamsNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<void> deleteLegacy(
       {required int teamId, RequestOptions? requestOptions}) async {
-    return teams_methods.teamsDeleteLegacy(_config, teamId: teamId, requestOptions: requestOptions);
+    return teams_methods.teamsDeleteLegacy(_config,
+        teamId: teamId, requestOptions: requestOptions);
   }
 
   /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed
@@ -725,5 +730,4 @@ class TeamsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

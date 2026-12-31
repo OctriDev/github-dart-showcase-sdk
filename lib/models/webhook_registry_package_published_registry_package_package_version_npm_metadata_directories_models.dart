@@ -4,31 +4,38 @@
 part of 'webhook_registry_package_published_registry_package_package_version_npm_metadata_directories.dart';
 
 // webhook_registry_package_published_registry_package_package_version_npm_metadata_directories domain models
-sealed class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories extends SdkUnion {
+sealed class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories
+    extends SdkUnion {
   const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories();
-  factory WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories.fromJson(Object? json) {
+  factory WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories.fromJson(
+      Object? json) {
     if (json is String) {
-      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectoriesString(json);
+      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectoriesString(
+          json);
     }
     if (json is Map) {
-      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectoriesMap(Map<String, Object?>.from(json));
+      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectoriesMap(
+          Map<String, Object?>.from(json));
     }
     throw FormatException(
-      "No variant matched for WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories"
-    );
+        "No variant matched for WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories");
   }
 }
 
 final class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectoriesString
-  extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories {
+    extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories {
   final String value;
-  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectoriesString(this.value);
-  @override Object? toJson() => value;
+  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectoriesString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectoriesMap
-  extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories {
+    extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories {
   final Map<String, Object?> value;
-  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectoriesMap(this.value);
-  @override Object? toJson() => value;
+  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectoriesMap(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

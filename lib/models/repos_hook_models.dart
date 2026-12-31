@@ -8,28 +8,40 @@ part of 'repos_hook.dart';
 class Hook implements SdkJsonModel {
   /// Required `string` value serialized in the `type` wire field.
   final String type;
+
   /// Unique identifier of the webhook.
   final int id;
+
   /// The name of a valid service, use 'web' for a webhook.
   final String name;
+
   /// Determines whether the hook is actually triggered on pushes.
   final bool active;
+
   /// Determines what events the hook is triggered for. Default: ['push'].
   final List<String> events;
+
   /// Configuration object of the webhook
   final WebhookConfig config;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `test_url` wire field.
   final String testUrl;
+
   /// Required `uri`-formatted value serialized in the `ping_url` wire field.
   final String pingUrl;
+
   /// Optional `uri`-formatted value serialized in the `deliveries_url` wire field.
   final String? deliveriesUrl;
+
   /// Required object value serialized in the `last_response` wire field.
   final HookResponse lastResponse;
 
@@ -79,95 +91,135 @@ class Hook implements SdkJsonModel {
     Object? pingUrl = sdkOmittedValue,
     Object? deliveriesUrl = sdkOmittedValue,
     Object? lastResponse = sdkOmittedValue,
-  }) => Hook(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    active: identical(active, sdkOmittedValue) ? this.active : active as bool,
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<String>,
-    config: identical(config, sdkOmittedValue) ? this.config : config as WebhookConfig,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    testUrl: identical(testUrl, sdkOmittedValue) ? this.testUrl : testUrl as String,
-    pingUrl: identical(pingUrl, sdkOmittedValue) ? this.pingUrl : pingUrl as String,
-    deliveriesUrl: identical(deliveriesUrl, sdkOmittedValue) ? this.deliveriesUrl : deliveriesUrl as String?,
-    lastResponse: identical(lastResponse, sdkOmittedValue) ? this.lastResponse : lastResponse as HookResponse,
-  );
+  }) =>
+      Hook(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        active:
+            identical(active, sdkOmittedValue) ? this.active : active as bool,
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<String>,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as WebhookConfig,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        testUrl: identical(testUrl, sdkOmittedValue)
+            ? this.testUrl
+            : testUrl as String,
+        pingUrl: identical(pingUrl, sdkOmittedValue)
+            ? this.pingUrl
+            : pingUrl as String,
+        deliveriesUrl: identical(deliveriesUrl, sdkOmittedValue)
+            ? this.deliveriesUrl
+            : deliveriesUrl as String?,
+        lastResponse: identical(lastResponse, sdkOmittedValue)
+            ? this.lastResponse
+            : lastResponse as HookResponse,
+      );
 
-  factory Hook.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Hook(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    active: sdkRequired<bool>(json['active'] as bool?, 'active'),
-    events: sdkRequired<List<String>>((json['events'] as List?)?.map((e) => e as String).toList(), 'events'),
-    config: sdkRequired<WebhookConfig>(
-      json['config'] != null ? WebhookConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-      'config',
-    ),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    testUrl: sdkRequired<String>(json['test_url'] as String?, 'test_url'),
-    pingUrl: sdkRequired<String>(json['ping_url'] as String?, 'ping_url'),
-    deliveriesUrl: json['deliveries_url'] as String?,
-    lastResponse: sdkRequired<HookResponse>(
-      json['last_response'] != null ? HookResponse.fromJson(json['last_response'] as Map<String, dynamic>) : null,
-      'last_response',
-    ),
-  ), json);
+  factory Hook.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Hook(
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        active: sdkRequired<bool>(json['active'] as bool?, 'active'),
+        events: sdkRequired<List<String>>(
+            (json['events'] as List?)?.map((e) => e as String).toList(),
+            'events'),
+        config: sdkRequired<WebhookConfig>(
+          json['config'] != null
+              ? WebhookConfig.fromJson(json['config'] as Map<String, dynamic>)
+              : null,
+          'config',
+        ),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        testUrl: sdkRequired<String>(json['test_url'] as String?, 'test_url'),
+        pingUrl: sdkRequired<String>(json['ping_url'] as String?, 'ping_url'),
+        deliveriesUrl: json['deliveries_url'] as String?,
+        lastResponse: sdkRequired<HookResponse>(
+          json['last_response'] != null
+              ? HookResponse.fromJson(
+                  json['last_response'] as Map<String, dynamic>)
+              : null,
+          'last_response',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'id': id,
-    'name': name,
-    'active': active,
-    'events': events,
-    'config': config.toJson(),
-    'updated_at': updatedAt,
-    'created_at': createdAt,
-    'url': url,
-    'test_url': testUrl,
-    'ping_url': pingUrl,
-    if (deliveriesUrl case final value?) 'deliveries_url': value,
-    'last_response': lastResponse.toJson(),
-  };
+        'type': type,
+        'id': id,
+        'name': name,
+        'active': active,
+        'events': events,
+        'config': config.toJson(),
+        'updated_at': updatedAt,
+        'created_at': createdAt,
+        'url': url,
+        'test_url': testUrl,
+        'ping_url': pingUrl,
+        if (deliveriesUrl case final value?) 'deliveries_url': value,
+        'last_response': lastResponse.toJson(),
+      };
 }
 
 /// Typed representation of the `HookResponse` API schema.
 class HookResponse implements SdkJsonModel {
   /// Required `integer` value serialized in the `code` wire field.
   final int? code;
+
   /// Required `string` value serialized in the `status` wire field.
   final String? status;
+
   /// Required `string` value serialized in the `message` wire field.
   final String? message;
 
-  const HookResponse({required this.code, required this.status, required this.message});
+  const HookResponse(
+      {required this.code, required this.status, required this.message});
 
-  HookResponse Function({int? code, String? status, String? message}) get copyWith => _copyWith;
+  HookResponse Function({int? code, String? status, String? message})
+      get copyWith => _copyWith;
 
   HookResponse _copyWith({
     Object? code = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => HookResponse(
-    code: identical(code, sdkOmittedValue) ? this.code : code as int?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      HookResponse(
+        code: identical(code, sdkOmittedValue) ? this.code : code as int?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory HookResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HookResponse(
-    code: (json['code'] as num?)?.toInt(),
-    status: json['status'] as String?,
-    message: json['message'] as String?,
-  ), json);
+  factory HookResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      HookResponse(
+        code: (json['code'] as num?)?.toInt(),
+        status: json['status'] as String?,
+        message: json['message'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code,
-    'status': status,
-    'message': message,
-  };
+        'code': code,
+        'status': status,
+        'message': message,
+      };
 }

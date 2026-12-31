@@ -7,61 +7,72 @@ part of 'inline.dart';
 /// Which type of organization repositories have access to the private registry. `selected` means only the repositories
 /// specified by `selected_repository_ids` can access the private registry.
 final class PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility {
-
   final String value;
 
-  const PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._(this.value);
+  const PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._(
+      this.value);
 
-  factory PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility.fromJson(String value) =>
-    PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._(value);
+  factory PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility.fromJson(
+          String value) =>
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._(value);
 
-  static const all = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._('all');
-  static const private = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._('private');
-  static const selected = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._('selected');
+  static const all =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._('all');
+  static const private =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._(
+          'private');
+  static const selected =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._(
+          'selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility && other.value == value;
+      other is PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of item to add to the project. Must be either Issue or PullRequest.
 final class ProjectsAddItemForOrgRequestBodyType {
-
   final String value;
 
   const ProjectsAddItemForOrgRequestBodyType._(this.value);
 
-  factory ProjectsAddItemForOrgRequestBodyType.fromJson(String value) => ProjectsAddItemForOrgRequestBodyType._(value);
+  factory ProjectsAddItemForOrgRequestBodyType.fromJson(String value) =>
+      ProjectsAddItemForOrgRequestBodyType._(value);
 
   static const issue = ProjectsAddItemForOrgRequestBodyType._('Issue');
-  static const pullrequest = ProjectsAddItemForOrgRequestBodyType._('PullRequest');
+  static const pullrequest =
+      ProjectsAddItemForOrgRequestBodyType._('PullRequest');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectsAddItemForOrgRequestBodyType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectsAddItemForOrgRequestBodyType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The layout of the view.
 final class ProjectsCreateViewForOrgRequestBodyLayout {
-
   final String value;
 
   const ProjectsCreateViewForOrgRequestBodyLayout._(this.value);
 
   factory ProjectsCreateViewForOrgRequestBodyLayout.fromJson(String value) =>
-    ProjectsCreateViewForOrgRequestBodyLayout._(value);
+      ProjectsCreateViewForOrgRequestBodyLayout._(value);
 
   static const table = ProjectsCreateViewForOrgRequestBodyLayout._('table');
   static const board = ProjectsCreateViewForOrgRequestBodyLayout._('board');
@@ -69,13 +80,16 @@ final class ProjectsCreateViewForOrgRequestBodyLayout {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ProjectsCreateViewForOrgRequestBodyLayout && other.value == value;
+  bool operator ==(Object other) =>
+      other is ProjectsCreateViewForOrgRequestBodyLayout &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit message.
@@ -83,27 +97,32 @@ final class ProjectsCreateViewForOrgRequestBodyLayout {
 /// - `PR_BODY` - default to the pull request's body.
 /// - `BLANK` - default to a blank commit message.
 final class ReposCreateInOrgRequestBodyMergeCommitMessage {
-
   final String value;
 
   const ReposCreateInOrgRequestBodyMergeCommitMessage._(this.value);
 
-  factory ReposCreateInOrgRequestBodyMergeCommitMessage.fromJson(String value) =>
-    ReposCreateInOrgRequestBodyMergeCommitMessage._(value);
+  factory ReposCreateInOrgRequestBodyMergeCommitMessage.fromJson(
+          String value) =>
+      ReposCreateInOrgRequestBodyMergeCommitMessage._(value);
 
-  static const prBody = ReposCreateInOrgRequestBodyMergeCommitMessage._('PR_BODY');
-  static const prTitle = ReposCreateInOrgRequestBodyMergeCommitMessage._('PR_TITLE');
+  static const prBody =
+      ReposCreateInOrgRequestBodyMergeCommitMessage._('PR_BODY');
+  static const prTitle =
+      ReposCreateInOrgRequestBodyMergeCommitMessage._('PR_TITLE');
   static const blank = ReposCreateInOrgRequestBodyMergeCommitMessage._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ReposCreateInOrgRequestBodyMergeCommitMessage && other.value == value;
+  bool operator ==(Object other) =>
+      other is ReposCreateInOrgRequestBodyMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required when using `merge_commit_message`.
@@ -112,26 +131,30 @@ final class ReposCreateInOrgRequestBodyMergeCommitMessage {
 /// - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
 ///   branch-name).
 final class ReposCreateInOrgRequestBodyMergeCommitTitle {
-
   final String value;
 
   const ReposCreateInOrgRequestBodyMergeCommitTitle._(this.value);
 
   factory ReposCreateInOrgRequestBodyMergeCommitTitle.fromJson(String value) =>
-    ReposCreateInOrgRequestBodyMergeCommitTitle._(value);
+      ReposCreateInOrgRequestBodyMergeCommitTitle._(value);
 
-  static const prTitle = ReposCreateInOrgRequestBodyMergeCommitTitle._('PR_TITLE');
-  static const mergeMessage = ReposCreateInOrgRequestBodyMergeCommitTitle._('MERGE_MESSAGE');
+  static const prTitle =
+      ReposCreateInOrgRequestBodyMergeCommitTitle._('PR_TITLE');
+  static const mergeMessage =
+      ReposCreateInOrgRequestBodyMergeCommitTitle._('MERGE_MESSAGE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ReposCreateInOrgRequestBodyMergeCommitTitle && other.value == value;
+  bool operator ==(Object other) =>
+      other is ReposCreateInOrgRequestBodyMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit message:
@@ -139,28 +162,33 @@ final class ReposCreateInOrgRequestBodyMergeCommitTitle {
 /// - `COMMIT_MESSAGES` - default to the branch's commit messages.
 /// - `BLANK` - default to a blank commit message.
 final class ReposCreateInOrgRequestBodySquashMergeCommitMessage {
-
   final String value;
 
   const ReposCreateInOrgRequestBodySquashMergeCommitMessage._(this.value);
 
-  factory ReposCreateInOrgRequestBodySquashMergeCommitMessage.fromJson(String value) =>
-    ReposCreateInOrgRequestBodySquashMergeCommitMessage._(value);
+  factory ReposCreateInOrgRequestBodySquashMergeCommitMessage.fromJson(
+          String value) =>
+      ReposCreateInOrgRequestBodySquashMergeCommitMessage._(value);
 
-  static const prBody = ReposCreateInOrgRequestBodySquashMergeCommitMessage._('PR_BODY');
-  static const commitMessages = ReposCreateInOrgRequestBodySquashMergeCommitMessage._('COMMIT_MESSAGES');
-  static const blank = ReposCreateInOrgRequestBodySquashMergeCommitMessage._('BLANK');
+  static const prBody =
+      ReposCreateInOrgRequestBodySquashMergeCommitMessage._('PR_BODY');
+  static const commitMessages =
+      ReposCreateInOrgRequestBodySquashMergeCommitMessage._('COMMIT_MESSAGES');
+  static const blank =
+      ReposCreateInOrgRequestBodySquashMergeCommitMessage._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ReposCreateInOrgRequestBodySquashMergeCommitMessage && other.value == value;
+      other is ReposCreateInOrgRequestBodySquashMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required when using `squash_merge_commit_message`.
@@ -169,99 +197,112 @@ final class ReposCreateInOrgRequestBodySquashMergeCommitMessage {
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class ReposCreateInOrgRequestBodySquashMergeCommitTitle {
-
   final String value;
 
   const ReposCreateInOrgRequestBodySquashMergeCommitTitle._(this.value);
 
-  factory ReposCreateInOrgRequestBodySquashMergeCommitTitle.fromJson(String value) =>
-    ReposCreateInOrgRequestBodySquashMergeCommitTitle._(value);
+  factory ReposCreateInOrgRequestBodySquashMergeCommitTitle.fromJson(
+          String value) =>
+      ReposCreateInOrgRequestBodySquashMergeCommitTitle._(value);
 
-  static const prTitle = ReposCreateInOrgRequestBodySquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = ReposCreateInOrgRequestBodySquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const prTitle =
+      ReposCreateInOrgRequestBodySquashMergeCommitTitle._('PR_TITLE');
+  static const commitOrPrTitle =
+      ReposCreateInOrgRequestBodySquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ReposCreateInOrgRequestBodySquashMergeCommitTitle && other.value == value;
+  bool operator ==(Object other) =>
+      other is ReposCreateInOrgRequestBodySquashMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The visibility of the repository.
 final class ReposCreateInOrgRequestBodyVisibility {
-
   final String value;
 
   const ReposCreateInOrgRequestBodyVisibility._(this.value);
 
   factory ReposCreateInOrgRequestBodyVisibility.fromJson(String value) =>
-    ReposCreateInOrgRequestBodyVisibility._(value);
+      ReposCreateInOrgRequestBodyVisibility._(value);
 
   static const public = ReposCreateInOrgRequestBodyVisibility._('public');
   static const private = ReposCreateInOrgRequestBodyVisibility._('private');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposCreateInOrgRequestBodyVisibility && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposCreateInOrgRequestBodyVisibility && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The target of the ruleset
 final class ReposCreateOrgRulesetRequestBodyTarget {
-
   final String value;
 
   const ReposCreateOrgRulesetRequestBodyTarget._(this.value);
 
   factory ReposCreateOrgRulesetRequestBodyTarget.fromJson(String value) =>
-    ReposCreateOrgRulesetRequestBodyTarget._(value);
+      ReposCreateOrgRulesetRequestBodyTarget._(value);
 
   static const branch = ReposCreateOrgRulesetRequestBodyTarget._('branch');
   static const tag = ReposCreateOrgRulesetRequestBodyTarget._('tag');
   static const push = ReposCreateOrgRulesetRequestBodyTarget._('push');
-  static const repository = ReposCreateOrgRulesetRequestBodyTarget._('repository');
+  static const repository =
+      ReposCreateOrgRulesetRequestBodyTarget._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposCreateOrgRulesetRequestBodyTarget && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposCreateOrgRulesetRequestBodyTarget && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The target of the ruleset
 final class ReposUpdateOrgRulesetRequestBodyTarget {
-
   final String value;
 
   const ReposUpdateOrgRulesetRequestBodyTarget._(this.value);
 
   factory ReposUpdateOrgRulesetRequestBodyTarget.fromJson(String value) =>
-    ReposUpdateOrgRulesetRequestBodyTarget._(value);
+      ReposUpdateOrgRulesetRequestBodyTarget._(value);
 
   static const branch = ReposUpdateOrgRulesetRequestBodyTarget._('branch');
   static const tag = ReposUpdateOrgRulesetRequestBodyTarget._('tag');
   static const push = ReposUpdateOrgRulesetRequestBodyTarget._('push');
-  static const repository = ReposUpdateOrgRulesetRequestBodyTarget._('repository');
+  static const repository =
+      ReposUpdateOrgRulesetRequestBodyTarget._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposUpdateOrgRulesetRequestBodyTarget && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposUpdateOrgRulesetRequestBodyTarget && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// What to do with alerts associated with the deleted patterns.
@@ -269,51 +310,68 @@ final class ReposUpdateOrgRulesetRequestBodyTarget {
 /// `resolve_alerts` resolves the alerts as "pattern deleted".
 /// Defaults to `delete_alerts` when not specified.
 final class SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction {
-
   final String value;
 
-  const SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction._(this.value);
+  const SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction._(
+      this.value);
 
-  factory SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction.fromJson(String value) =>
-    SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction._(value);
+  factory SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction.fromJson(
+          String value) =>
+      SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction._(
+          value);
 
-  static const deleteAlerts = SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction._('delete_alerts');
-  static const resolveAlerts = SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction._('resolve_alerts');
+  static const deleteAlerts =
+      SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction._(
+          'delete_alerts');
+  static const resolveAlerts =
+      SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction._(
+          'resolve_alerts');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction && other.value == value;
+      other
+          is SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Push protection setting to set for the pattern.
 final class SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting {
-
   final String value;
 
-  const SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting._(this.value);
+  const SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting._(
+      this.value);
 
-  factory SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting.fromJson(String value) =>
-    SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting._(value);
+  factory SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting.fromJson(
+          String value) =>
+      SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting
+          ._(value);
 
-  static const disabled = SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting._('disabled');
-  static const enabled = SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting._('enabled');
+  static const disabled =
+      SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting
+          ._('disabled');
+  static const enabled =
+      SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting
+          ._('enabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting
-      && other.value == value;
+      other
+          is SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItemPushProtectionSetting &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

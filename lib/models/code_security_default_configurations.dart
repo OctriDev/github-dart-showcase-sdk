@@ -7,11 +7,14 @@ part of 'code_security.dart';
 class CodeSecurityDefaultConfigurationsItem implements SdkJsonModel {
   /// The visibility of newly created repositories for which the code security configuration will be applied to by
   /// default
-  final CodeSecurityDefaultConfigurationsItemDefaultForNewRepos? defaultForNewRepos;
+  final CodeSecurityDefaultConfigurationsItemDefaultForNewRepos?
+      defaultForNewRepos;
+
   /// A code security configuration
   final CodeSecurityConfiguration? configuration;
 
-  const CodeSecurityDefaultConfigurationsItem({this.defaultForNewRepos, this.configuration});
+  const CodeSecurityDefaultConfigurationsItem(
+      {this.defaultForNewRepos, this.configuration});
 
   CodeSecurityDefaultConfigurationsItem Function({
     CodeSecurityDefaultConfigurationsItemDefaultForNewRepos? defaultForNewRepos,
@@ -21,32 +24,44 @@ class CodeSecurityDefaultConfigurationsItem implements SdkJsonModel {
   CodeSecurityDefaultConfigurationsItem _copyWith({
     Object? defaultForNewRepos = sdkOmittedValue,
     Object? configuration = sdkOmittedValue,
-  }) => CodeSecurityDefaultConfigurationsItem(
-    defaultForNewRepos: identical(
-      defaultForNewRepos,
-      sdkOmittedValue,
-    ) ? this.defaultForNewRepos : defaultForNewRepos as CodeSecurityDefaultConfigurationsItemDefaultForNewRepos?,
-    configuration: identical(
-      configuration,
-      sdkOmittedValue,
-    ) ? this.configuration : configuration as CodeSecurityConfiguration?,
-  );
+  }) =>
+      CodeSecurityDefaultConfigurationsItem(
+        defaultForNewRepos: identical(
+          defaultForNewRepos,
+          sdkOmittedValue,
+        )
+            ? this.defaultForNewRepos
+            : defaultForNewRepos
+                as CodeSecurityDefaultConfigurationsItemDefaultForNewRepos?,
+        configuration: identical(
+          configuration,
+          sdkOmittedValue,
+        )
+            ? this.configuration
+            : configuration as CodeSecurityConfiguration?,
+      );
 
-  factory CodeSecurityDefaultConfigurationsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeSecurityDefaultConfigurationsItem(
-    defaultForNewRepos: json['default_for_new_repos'] != null
-      ? CodeSecurityDefaultConfigurationsItemDefaultForNewRepos.fromJson(json['default_for_new_repos'] as String)
-      : null,
-    configuration: json['configuration'] != null ? CodeSecurityConfiguration.fromJson(
-      json['configuration'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CodeSecurityDefaultConfigurationsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeSecurityDefaultConfigurationsItem(
+            defaultForNewRepos: json['default_for_new_repos'] != null
+                ? CodeSecurityDefaultConfigurationsItemDefaultForNewRepos
+                    .fromJson(json['default_for_new_repos'] as String)
+                : null,
+            configuration: json['configuration'] != null
+                ? CodeSecurityConfiguration.fromJson(
+                    json['configuration'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (defaultForNewRepos case final value?) 'default_for_new_repos': value.toJson(),
-    if (configuration case final value?) 'configuration': value.toJson(),
-  };
+        if (defaultForNewRepos case final value?)
+          'default_for_new_repos': value.toJson(),
+        if (configuration case final value?) 'configuration': value.toJson(),
+      };
 }
 
 // CodeSecurityDefaultConfigurations = List<CodeSecurityDefaultConfigurationsItem>

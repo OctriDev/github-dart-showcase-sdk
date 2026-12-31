@@ -7,20 +7,29 @@ part of 'projects.dart';
 sealed class ProjectsUpdateItemForOrgBodyFieldsItemValue extends SdkUnion {
   const ProjectsUpdateItemForOrgBodyFieldsItemValue();
   factory ProjectsUpdateItemForOrgBodyFieldsItemValue.fromJson(Object? json) {
-    if (json is String) { return ProjectsUpdateItemForOrgBodyFieldsItemValueString(json); }
-    if (json is num) { return ProjectsUpdateItemForOrgBodyFieldsItemValueDouble(json.toDouble()); }
-    throw FormatException("No variant matched for ProjectsUpdateItemForOrgBodyFieldsItemValue");
+    if (json is String) {
+      return ProjectsUpdateItemForOrgBodyFieldsItemValueString(json);
+    }
+    if (json is num) {
+      return ProjectsUpdateItemForOrgBodyFieldsItemValueDouble(json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for ProjectsUpdateItemForOrgBodyFieldsItemValue");
   }
 }
 
-final class ProjectsUpdateItemForOrgBodyFieldsItemValueString extends ProjectsUpdateItemForOrgBodyFieldsItemValue {
+final class ProjectsUpdateItemForOrgBodyFieldsItemValueString
+    extends ProjectsUpdateItemForOrgBodyFieldsItemValue {
   final String value;
   const ProjectsUpdateItemForOrgBodyFieldsItemValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ProjectsUpdateItemForOrgBodyFieldsItemValueDouble extends ProjectsUpdateItemForOrgBodyFieldsItemValue {
+final class ProjectsUpdateItemForOrgBodyFieldsItemValueDouble
+    extends ProjectsUpdateItemForOrgBodyFieldsItemValue {
   final double value;
   const ProjectsUpdateItemForOrgBodyFieldsItemValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

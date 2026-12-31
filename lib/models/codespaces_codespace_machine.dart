@@ -8,16 +8,22 @@ part of 'codespaces.dart';
 class CodespaceMachine implements SdkJsonModel {
   /// The name of the machine.
   final String name;
+
   /// The display name of the machine includes cores, memory, and storage.
   final String displayName;
+
   /// The operating system of the machine.
   final String operatingSystem;
+
   /// How much storage is available to the codespace.
   final int storageInBytes;
+
   /// How much memory is available to the codespace.
   final int memoryInBytes;
+
   /// How many cores are available to the codespace.
   final int cpus;
+
   /// Whether a prebuild is currently available when creating a codespace for this machine and repository. If a branch
   /// was not specified as a ref, the default branch will be assumed. Value will be "null" if prebuilds are not
   /// supported or prebuild availability could not be determined. Value will be "none" if no prebuild is available.
@@ -52,39 +58,59 @@ class CodespaceMachine implements SdkJsonModel {
     Object? memoryInBytes = sdkOmittedValue,
     Object? cpus = sdkOmittedValue,
     Object? prebuildAvailability = sdkOmittedValue,
-  }) => CodespaceMachine(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String,
-    operatingSystem: identical(operatingSystem, sdkOmittedValue) ? this.operatingSystem : operatingSystem as String,
-    storageInBytes: identical(storageInBytes, sdkOmittedValue) ? this.storageInBytes : storageInBytes as int,
-    memoryInBytes: identical(memoryInBytes, sdkOmittedValue) ? this.memoryInBytes : memoryInBytes as int,
-    cpus: identical(cpus, sdkOmittedValue) ? this.cpus : cpus as int,
-    prebuildAvailability: identical(
-      prebuildAvailability,
-      sdkOmittedValue,
-    ) ? this.prebuildAvailability : prebuildAvailability as CodespaceMachinePrebuildAvailability?,
-  );
+  }) =>
+      CodespaceMachine(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String,
+        operatingSystem: identical(operatingSystem, sdkOmittedValue)
+            ? this.operatingSystem
+            : operatingSystem as String,
+        storageInBytes: identical(storageInBytes, sdkOmittedValue)
+            ? this.storageInBytes
+            : storageInBytes as int,
+        memoryInBytes: identical(memoryInBytes, sdkOmittedValue)
+            ? this.memoryInBytes
+            : memoryInBytes as int,
+        cpus: identical(cpus, sdkOmittedValue) ? this.cpus : cpus as int,
+        prebuildAvailability: identical(
+          prebuildAvailability,
+          sdkOmittedValue,
+        )
+            ? this.prebuildAvailability
+            : prebuildAvailability as CodespaceMachinePrebuildAvailability?,
+      );
 
-  factory CodespaceMachine.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodespaceMachine(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    displayName: sdkRequired<String>(json['display_name'] as String?, 'display_name'),
-    operatingSystem: sdkRequired<String>(json['operating_system'] as String?, 'operating_system'),
-    storageInBytes: sdkRequired<int>((json['storage_in_bytes'] as num?)?.toInt(), 'storage_in_bytes'),
-    memoryInBytes: sdkRequired<int>((json['memory_in_bytes'] as num?)?.toInt(), 'memory_in_bytes'),
-    cpus: sdkRequired<int>((json['cpus'] as num?)?.toInt(), 'cpus'),
-    prebuildAvailability: json['prebuild_availability'] != null
-      ? CodespaceMachinePrebuildAvailability.fromJson(json['prebuild_availability'] as String)
-      : null,
-  ), json);
+  factory CodespaceMachine.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespaceMachine(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            displayName: sdkRequired<String>(
+                json['display_name'] as String?, 'display_name'),
+            operatingSystem: sdkRequired<String>(
+                json['operating_system'] as String?, 'operating_system'),
+            storageInBytes: sdkRequired<int>(
+                (json['storage_in_bytes'] as num?)?.toInt(),
+                'storage_in_bytes'),
+            memoryInBytes: sdkRequired<int>(
+                (json['memory_in_bytes'] as num?)?.toInt(), 'memory_in_bytes'),
+            cpus: sdkRequired<int>((json['cpus'] as num?)?.toInt(), 'cpus'),
+            prebuildAvailability: json['prebuild_availability'] != null
+                ? CodespaceMachinePrebuildAvailability.fromJson(
+                    json['prebuild_availability'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'display_name': displayName,
-    'operating_system': operatingSystem,
-    'storage_in_bytes': storageInBytes,
-    'memory_in_bytes': memoryInBytes,
-    'cpus': cpus,
-    'prebuild_availability': prebuildAvailability?.toJson(),
-  };
+        'name': name,
+        'display_name': displayName,
+        'operating_system': operatingSystem,
+        'storage_in_bytes': storageInBytes,
+        'memory_in_bytes': memoryInBytes,
+        'cpus': cpus,
+        'prebuild_availability': prebuildAvailability?.toJson(),
+      };
 }

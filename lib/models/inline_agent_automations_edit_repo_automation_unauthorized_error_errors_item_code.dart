@@ -6,319 +6,473 @@ part of 'inline.dart';
 // Inline operation models
 /// Machine-readable error code
 final class AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode {
-
   final String value;
 
-  const AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._(this.value);
+  const AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._(
+      this.value);
 
-  factory AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode.fromJson(String value) =>
-    AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._(value);
+  factory AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode.fromJson(
+          String value) =>
+      AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          value);
 
-  static const missing = AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._('missing');
-  static const missingField = AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._('missing_field');
-  static const invalid = AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._('invalid');
-  static const alreadyExists = AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._('already_exists');
-  static const unprocessable = AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._('unprocessable');
-  static const custom = AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._('custom');
+  static const missing =
+      AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          'missing');
+  static const missingField =
+      AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          'missing_field');
+  static const invalid =
+      AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          'invalid');
+  static const alreadyExists =
+      AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          'already_exists');
+  static const unprocessable =
+      AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          'unprocessable');
+  static const custom =
+      AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          'custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode && other.value == value;
+      other
+          is AgentAutomationsEditRepoAutomationUnauthorizedErrorErrorsItemCode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Machine-readable error code
 final class AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode {
-
   final String value;
 
-  const AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode._(this.value);
+  const AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode._(
+      this.value);
 
-  factory AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode.fromJson(String value) =>
-    AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode._(value);
+  factory AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode.fromJson(
+          String value) =>
+      AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode
+          ._(value);
 
-  static const missing = AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode._('missing');
-  static const missingField = AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode._('missing_field');
-  static const invalid = AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode._('invalid');
-  static const alreadyExists = AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode._('already_exists');
-  static const unprocessable = AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode._('unprocessable');
-  static const custom = AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode._('custom');
+  static const missing =
+      AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode
+          ._('missing');
+  static const missingField =
+      AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode
+          ._('missing_field');
+  static const invalid =
+      AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode
+          ._('invalid');
+  static const alreadyExists =
+      AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode
+          ._('already_exists');
+  static const unprocessable =
+      AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode
+          ._('unprocessable');
+  static const custom =
+      AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode
+          ._('custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode && other.value == value;
+      other
+          is AgentAutomationsEditRepoAutomationUnprocessableEntityErrorErrorsItemCode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Machine-readable error code
 final class AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode {
-
   final String value;
 
-  const AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._(this.value);
+  const AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._(
+      this.value);
 
-  factory AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode.fromJson(String value) =>
-    AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._(value);
+  factory AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode.fromJson(
+          String value) =>
+      AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._(value);
 
-  static const missing = AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._('missing');
-  static const missingField = AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._('missing_field');
-  static const invalid = AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._('invalid');
-  static const alreadyExists = AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._('already_exists');
-  static const unprocessable = AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._('unprocessable');
-  static const custom = AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._('custom');
+  static const missing =
+      AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._('missing');
+  static const missingField =
+      AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._(
+          'missing_field');
+  static const invalid =
+      AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._('invalid');
+  static const alreadyExists =
+      AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._(
+          'already_exists');
+  static const unprocessable =
+      AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._(
+          'unprocessable');
+  static const custom =
+      AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode._('custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode && other.value == value;
+      other is AgentAutomationsGetAutomationBadRequestErrorErrorsItemCode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Machine-readable error code
 final class AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode {
-
   final String value;
 
   const AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._(this.value);
 
-  factory AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode.fromJson(String value) =>
-    AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._(value);
+  factory AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode.fromJson(
+          String value) =>
+      AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._(value);
 
-  static const missing = AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._('missing');
-  static const missingField = AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._('missing_field');
-  static const invalid = AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._('invalid');
-  static const alreadyExists = AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._('already_exists');
-  static const unprocessable = AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._('unprocessable');
-  static const custom = AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._('custom');
+  static const missing =
+      AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._('missing');
+  static const missingField =
+      AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._(
+          'missing_field');
+  static const invalid =
+      AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._('invalid');
+  static const alreadyExists =
+      AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._(
+          'already_exists');
+  static const unprocessable =
+      AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._(
+          'unprocessable');
+  static const custom =
+      AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode._('custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode && other.value == value;
+      other is AgentAutomationsGetAutomationNotFoundErrorErrorsItemCode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Machine-readable error code
 final class AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode {
-
   final String value;
 
-  const AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._(this.value);
+  const AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._(
+      this.value);
 
-  factory AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode.fromJson(String value) =>
-    AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._(value);
+  factory AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode.fromJson(
+          String value) =>
+      AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._(value);
 
-  static const missing = AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._('missing');
-  static const missingField = AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._('missing_field');
-  static const invalid = AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._('invalid');
-  static const alreadyExists = AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._('already_exists');
-  static const unprocessable = AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._('unprocessable');
-  static const custom = AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._('custom');
+  static const missing =
+      AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._('missing');
+  static const missingField =
+      AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._(
+          'missing_field');
+  static const invalid =
+      AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._('invalid');
+  static const alreadyExists =
+      AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._(
+          'already_exists');
+  static const unprocessable =
+      AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._(
+          'unprocessable');
+  static const custom =
+      AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode._('custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode && other.value == value;
+      other is AgentAutomationsGetAutomationUnauthorizedErrorErrorsItemCode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Machine-readable error code
 final class AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode {
-
   final String value;
 
-  const AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._(this.value);
+  const AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._(
+      this.value);
 
-  factory AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._(value);
+  factory AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._(value);
 
-  static const missing = AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._('missing');
-  static const missingField = AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._('missing_field');
-  static const invalid = AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._('invalid');
-  static const alreadyExists = AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._('already_exists');
-  static const unprocessable = AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._('unprocessable');
-  static const custom = AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._('custom');
+  static const missing =
+      AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._(
+          'missing');
+  static const missingField =
+      AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._(
+          'missing_field');
+  static const invalid =
+      AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._(
+          'invalid');
+  static const alreadyExists =
+      AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._(
+          'already_exists');
+  static const unprocessable =
+      AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._(
+          'unprocessable');
+  static const custom =
+      AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode._(
+          'custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode && other.value == value;
+      other is AgentAutomationsGetRepoAutomationBadRequestErrorErrorsItemCode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Machine-readable error code
 final class AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode {
-
   final String value;
 
-  const AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._(this.value);
+  const AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._(
+      this.value);
 
-  factory AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._(value);
+  factory AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._(value);
 
-  static const missing = AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._('missing');
-  static const missingField = AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._('missing_field');
-  static const invalid = AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._('invalid');
-  static const alreadyExists = AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._('already_exists');
-  static const unprocessable = AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._('unprocessable');
-  static const custom = AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._('custom');
+  static const missing =
+      AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._('missing');
+  static const missingField =
+      AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._(
+          'missing_field');
+  static const invalid =
+      AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._('invalid');
+  static const alreadyExists =
+      AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._(
+          'already_exists');
+  static const unprocessable =
+      AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._(
+          'unprocessable');
+  static const custom =
+      AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode._('custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode && other.value == value;
+      other is AgentAutomationsGetRepoAutomationNotFoundErrorErrorsItemCode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Machine-readable error code
 final class AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode {
-
   final String value;
 
-  const AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._(this.value);
+  const AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._(
+      this.value);
 
-  factory AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._(value);
+  factory AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._(value);
 
-  static const missing = AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._('missing');
-  static const missingField = AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._('missing_field');
-  static const invalid = AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._('invalid');
-  static const alreadyExists = AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._('already_exists');
-  static const unprocessable = AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._('unprocessable');
-  static const custom = AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._('custom');
+  static const missing =
+      AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          'missing');
+  static const missingField =
+      AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          'missing_field');
+  static const invalid =
+      AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          'invalid');
+  static const alreadyExists =
+      AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          'already_exists');
+  static const unprocessable =
+      AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          'unprocessable');
+  static const custom =
+      AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode._(
+          'custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode && other.value == value;
+      other
+          is AgentAutomationsGetRepoAutomationUnauthorizedErrorErrorsItemCode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Machine-readable error code
 final class AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode {
-
   final String value;
 
-  const AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._(this.value);
+  const AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode.fromJson(String value) =>
-    AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._(value);
+  factory AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._(value);
 
-  static const missing = AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._('missing');
-  static const missingField = AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._('missing_field');
-  static const invalid = AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._('invalid');
-  static const alreadyExists = AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._('already_exists');
-  static const unprocessable = AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._('unprocessable');
-  static const custom = AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._('custom');
+  static const missing =
+      AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._('missing');
+  static const missingField =
+      AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._(
+          'missing_field');
+  static const invalid =
+      AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._('invalid');
+  static const alreadyExists =
+      AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._(
+          'already_exists');
+  static const unprocessable =
+      AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._(
+          'unprocessable');
+  static const custom =
+      AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode._('custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode && other.value == value;
+      other is AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Machine-readable error code
 final class AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode {
-
   final String value;
 
-  const AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._(this.value);
+  const AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode.fromJson(String value) =>
-    AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._(value);
+  factory AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._(value);
 
-  static const missing = AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._('missing');
-  static const missingField = AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._('missing_field');
-  static const invalid = AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._('invalid');
-  static const alreadyExists = AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._('already_exists');
-  static const unprocessable = AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._('unprocessable');
-  static const custom = AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._('custom');
+  static const missing =
+      AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._(
+          'missing');
+  static const missingField =
+      AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._(
+          'missing_field');
+  static const invalid =
+      AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._(
+          'invalid');
+  static const alreadyExists =
+      AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._(
+          'already_exists');
+  static const unprocessable =
+      AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._(
+          'unprocessable');
+  static const custom =
+      AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode._(
+          'custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode && other.value == value;
+      other is AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Machine-readable error code
 final class AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode {
-
   final String value;
 
-  const AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._(this.value);
+  const AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._(
+      this.value);
 
-  factory AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode.fromJson(String value) =>
-    AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._(value);
+  factory AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._(value);
 
-  static const missing = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._('missing');
-  static const missingField = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._('missing_field');
-  static const invalid = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._('invalid');
-  static const alreadyExists = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._('already_exists');
-  static const unprocessable = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._('unprocessable');
-  static const custom = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._('custom');
+  static const missing =
+      AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._(
+          'missing');
+  static const missingField =
+      AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._(
+          'missing_field');
+  static const invalid =
+      AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._(
+          'invalid');
+  static const alreadyExists =
+      AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._(
+          'already_exists');
+  static const unprocessable =
+      AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._(
+          'unprocessable');
+  static const custom =
+      AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode._(
+          'custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode && other.value == value;
+      other is AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

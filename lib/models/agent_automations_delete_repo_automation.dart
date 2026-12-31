@@ -5,13 +5,16 @@ part of 'agent_automations.dart';
 
 // agent_automations domain models
 /// A single validation error
-class AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem implements SdkJsonModel {
+class AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem
+    implements SdkJsonModel {
   /// Machine-readable error code
   final AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItemCode code;
+
   /// Human-readable message (populated when code is "custom")
   final String? message;
 
-  const AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem({required this.code, this.message});
+  const AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem(
+      {required this.code, this.message});
 
   AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem Function({
     AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItemCode code,
@@ -21,41 +24,56 @@ class AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem implements S
   AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem(
-    code: identical(
-      code,
-      sdkOmittedValue,
-    ) ? this.code : code as AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItemCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem(
+        code: identical(
+          code,
+          sdkOmittedValue,
+        )
+            ? this.code
+            : code
+                as AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItemCode,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem(
-    code: sdkRequired<AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItemCode>(
-      json['code'] != null
-        ? AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItemCode.fromJson(json['code'] as String)
-        : null,
-      'code',
-    ),
-    message: json['message'] as String?,
-  ), json);
+  factory AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem(
+            code: sdkRequired<
+                AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItemCode>(
+              json['code'] != null
+                  ? AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItemCode
+                      .fromJson(json['code'] as String)
+                  : null,
+              'code',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'code': code.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Structured error response following GitHub REST API conventions.
 /// For 422 Unprocessable Entity the errors array contains validation
 /// details; for other error status codes only message and
 /// documentation_url are returned.
-class AgentAutomationsDeleteRepoAutomationBadRequestError implements SdkJsonModel {
+class AgentAutomationsDeleteRepoAutomationBadRequestError
+    implements SdkJsonModel {
   /// Summary message (e.g. "Validation Failed", "Not Found")
   final String message;
+
   /// List of validation errors (present only for 422 responses)
-  final List<AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem>? errors;
+  final List<AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem>?
+      errors;
+
   /// URL to relevant API documentation
   final String documentationUrl;
 
@@ -75,40 +93,58 @@ class AgentAutomationsDeleteRepoAutomationBadRequestError implements SdkJsonMode
     Object? message = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => AgentAutomationsDeleteRepoAutomationBadRequestError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    errors: identical(
-      errors,
-      sdkOmittedValue,
-    ) ? this.errors : errors as List<AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem>?,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-  );
+  }) =>
+      AgentAutomationsDeleteRepoAutomationBadRequestError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        errors: identical(
+          errors,
+          sdkOmittedValue,
+        )
+            ? this.errors
+            : errors as List<
+                AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem>?,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+      );
 
-  factory AgentAutomationsDeleteRepoAutomationBadRequestError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsDeleteRepoAutomationBadRequestError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-  ), json);
+  factory AgentAutomationsDeleteRepoAutomationBadRequestError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsDeleteRepoAutomationBadRequestError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            errors: (json['errors'] as List?)
+                ?.map((e) =>
+                    AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-    'documentation_url': documentationUrl,
-  };
+        'message': message,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+        'documentation_url': documentationUrl,
+      };
 }
 
 /// A single validation error
-class AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem implements SdkJsonModel {
+class AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem
+    implements SdkJsonModel {
   /// Machine-readable error code
   final AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItemCode code;
+
   /// Human-readable message (populated when code is "custom")
   final String? message;
 
-  const AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem({required this.code, this.message});
+  const AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem(
+      {required this.code, this.message});
 
   AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem Function({
     AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItemCode code,
@@ -118,41 +154,56 @@ class AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem implements Sdk
   AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem(
-    code: identical(
-      code,
-      sdkOmittedValue,
-    ) ? this.code : code as AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItemCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem(
+        code: identical(
+          code,
+          sdkOmittedValue,
+        )
+            ? this.code
+            : code
+                as AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItemCode,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem(
-    code: sdkRequired<AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItemCode>(
-      json['code'] != null
-        ? AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItemCode.fromJson(json['code'] as String)
-        : null,
-      'code',
-    ),
-    message: json['message'] as String?,
-  ), json);
+  factory AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem(
+            code: sdkRequired<
+                AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItemCode>(
+              json['code'] != null
+                  ? AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItemCode
+                      .fromJson(json['code'] as String)
+                  : null,
+              'code',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'code': code.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Structured error response following GitHub REST API conventions.
 /// For 422 Unprocessable Entity the errors array contains validation
 /// details; for other error status codes only message and
 /// documentation_url are returned.
-class AgentAutomationsDeleteRepoAutomationNotFoundError implements SdkJsonModel {
+class AgentAutomationsDeleteRepoAutomationNotFoundError
+    implements SdkJsonModel {
   /// Summary message (e.g. "Validation Failed", "Not Found")
   final String message;
+
   /// List of validation errors (present only for 422 responses)
-  final List<AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem>? errors;
+  final List<AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem>?
+      errors;
+
   /// URL to relevant API documentation
   final String documentationUrl;
 
@@ -172,40 +223,59 @@ class AgentAutomationsDeleteRepoAutomationNotFoundError implements SdkJsonModel 
     Object? message = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => AgentAutomationsDeleteRepoAutomationNotFoundError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    errors: identical(
-      errors,
-      sdkOmittedValue,
-    ) ? this.errors : errors as List<AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem>?,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-  );
+  }) =>
+      AgentAutomationsDeleteRepoAutomationNotFoundError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        errors: identical(
+          errors,
+          sdkOmittedValue,
+        )
+            ? this.errors
+            : errors as List<
+                AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem>?,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+      );
 
-  factory AgentAutomationsDeleteRepoAutomationNotFoundError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsDeleteRepoAutomationNotFoundError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-  ), json);
+  factory AgentAutomationsDeleteRepoAutomationNotFoundError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsDeleteRepoAutomationNotFoundError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            errors: (json['errors'] as List?)
+                ?.map((e) =>
+                    AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-    'documentation_url': documentationUrl,
-  };
+        'message': message,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+        'documentation_url': documentationUrl,
+      };
 }
 
 /// A single validation error
-class AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem implements SdkJsonModel {
+class AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem
+    implements SdkJsonModel {
   /// Machine-readable error code
-  final AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItemCode code;
+  final AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItemCode
+      code;
+
   /// Human-readable message (populated when code is "custom")
   final String? message;
 
-  const AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem({required this.code, this.message});
+  const AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem(
+      {required this.code, this.message});
 
   AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem Function({
     AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItemCode code,
@@ -215,41 +285,56 @@ class AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem implements
   AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem(
-    code: identical(
-      code,
-      sdkOmittedValue,
-    ) ? this.code : code as AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItemCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem(
+        code: identical(
+          code,
+          sdkOmittedValue,
+        )
+            ? this.code
+            : code
+                as AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItemCode,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem(
-    code: sdkRequired<AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItemCode>(
-      json['code'] != null
-        ? AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItemCode.fromJson(json['code'] as String)
-        : null,
-      'code',
-    ),
-    message: json['message'] as String?,
-  ), json);
+  factory AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem(
+            code: sdkRequired<
+                AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItemCode>(
+              json['code'] != null
+                  ? AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItemCode
+                      .fromJson(json['code'] as String)
+                  : null,
+              'code',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'code': code.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Structured error response following GitHub REST API conventions.
 /// For 422 Unprocessable Entity the errors array contains validation
 /// details; for other error status codes only message and
 /// documentation_url are returned.
-class AgentAutomationsDeleteRepoAutomationUnauthorizedError implements SdkJsonModel {
+class AgentAutomationsDeleteRepoAutomationUnauthorizedError
+    implements SdkJsonModel {
   /// Summary message (e.g. "Validation Failed", "Not Found")
   final String message;
+
   /// List of validation errors (present only for 422 responses)
-  final List<AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem>? errors;
+  final List<AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem>?
+      errors;
+
   /// URL to relevant API documentation
   final String documentationUrl;
 
@@ -261,7 +346,8 @@ class AgentAutomationsDeleteRepoAutomationUnauthorizedError implements SdkJsonMo
 
   AgentAutomationsDeleteRepoAutomationUnauthorizedError Function({
     String message,
-    List<AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem>? errors,
+    List<AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem>?
+        errors,
     String documentationUrl,
   }) get copyWith => _copyWith;
 
@@ -269,28 +355,43 @@ class AgentAutomationsDeleteRepoAutomationUnauthorizedError implements SdkJsonMo
     Object? message = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => AgentAutomationsDeleteRepoAutomationUnauthorizedError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    errors: identical(
-      errors,
-      sdkOmittedValue,
-    ) ? this.errors : errors as List<AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem>?,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-  );
+  }) =>
+      AgentAutomationsDeleteRepoAutomationUnauthorizedError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        errors: identical(
+          errors,
+          sdkOmittedValue,
+        )
+            ? this.errors
+            : errors as List<
+                AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem>?,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+      );
 
-  factory AgentAutomationsDeleteRepoAutomationUnauthorizedError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsDeleteRepoAutomationUnauthorizedError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-  ), json);
+  factory AgentAutomationsDeleteRepoAutomationUnauthorizedError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsDeleteRepoAutomationUnauthorizedError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            errors: (json['errors'] as List?)
+                ?.map((e) =>
+                    AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-    'documentation_url': documentationUrl,
-  };
+        'message': message,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+        'documentation_url': documentationUrl,
+      };
 }

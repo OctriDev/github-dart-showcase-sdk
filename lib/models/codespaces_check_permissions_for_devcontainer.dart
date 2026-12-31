@@ -11,21 +11,27 @@ class CodespacesPermissionsCheckForDevcontainer implements SdkJsonModel {
 
   const CodespacesPermissionsCheckForDevcontainer({required this.accepted});
 
-  CodespacesPermissionsCheckForDevcontainer Function({bool accepted}) get copyWith => _copyWith;
+  CodespacesPermissionsCheckForDevcontainer Function({bool accepted})
+      get copyWith => _copyWith;
 
   CodespacesPermissionsCheckForDevcontainer _copyWith(
-    {Object? accepted = sdkOmittedValue}
-  ) => CodespacesPermissionsCheckForDevcontainer(
-    accepted: identical(accepted, sdkOmittedValue) ? this.accepted : accepted as bool,
-  );
+          {Object? accepted = sdkOmittedValue}) =>
+      CodespacesPermissionsCheckForDevcontainer(
+        accepted: identical(accepted, sdkOmittedValue)
+            ? this.accepted
+            : accepted as bool,
+      );
 
-  factory CodespacesPermissionsCheckForDevcontainer.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesPermissionsCheckForDevcontainer(
-    accepted: sdkRequired<bool>(json['accepted'] as bool?, 'accepted'),
-  ), json);
+  factory CodespacesPermissionsCheckForDevcontainer.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesPermissionsCheckForDevcontainer(
+            accepted: sdkRequired<bool>(json['accepted'] as bool?, 'accepted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'accepted': accepted,
-  };
+        'accepted': accepted,
+      };
 }

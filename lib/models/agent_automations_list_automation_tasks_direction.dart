@@ -5,24 +5,26 @@ part of 'agent_automations.dart';
 
 // agent_automations domain models
 final class AgentAutomationsListAutomationTasksDirection {
-
   final String value;
 
   const AgentAutomationsListAutomationTasksDirection._(this.value);
 
   factory AgentAutomationsListAutomationTasksDirection.fromJson(String value) =>
-    AgentAutomationsListAutomationTasksDirection._(value);
+      AgentAutomationsListAutomationTasksDirection._(value);
 
   static const asc = AgentAutomationsListAutomationTasksDirection._('asc');
   static const desc = AgentAutomationsListAutomationTasksDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is AgentAutomationsListAutomationTasksDirection && other.value == value;
+  bool operator ==(Object other) =>
+      other is AgentAutomationsListAutomationTasksDirection &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

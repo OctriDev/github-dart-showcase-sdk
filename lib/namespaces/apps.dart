@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class AppsNamespace {
   final ClientConfig _config;
   AppsNamespace(ClientConfig config) : _config = config;
+
   /// Returns the GitHub App associated with the authentication credentials used. To see how many app installations are
   /// associated with this GitHub App, see the `installations_count` in the response. For more details about your app's
   /// installations, see the "[List installations for the authenticated
@@ -13,9 +14,9 @@ class AppsNamespace {
   /// a
   /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
   /// to access this endpoint.
-  Future<Integration> getAuthenticated(
-      {RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetAuthenticated(_config, requestOptions: requestOptions);
+  Future<Integration> getAuthenticated({RequestOptions? requestOptions}) async {
+    return apps_methods.appsGetAuthenticated(_config,
+        requestOptions: requestOptions);
   }
 
   /// Creates a GitHub App from a manifest to complete the GitHub App Manifest flow. Use the temporary `code` to
@@ -27,7 +28,8 @@ class AppsNamespace {
   /// (private key), and `webhook_secret`.
   Future<AppsCreateFromManifestResponse> createFromManifest(
       {required String code, RequestOptions? requestOptions}) async {
-    return apps_methods.appsCreateFromManifest(_config, code: code, requestOptions: requestOptions);
+    return apps_methods.appsCreateFromManifest(_config,
+        code: code, requestOptions: requestOptions);
   }
 
   /// Returns the webhook configuration for a GitHub App. For more information about configuring a webhook for your app,
@@ -36,7 +38,8 @@ class AppsNamespace {
   /// to access this endpoint.
   Future<WebhookConfig> getWebhookConfigForApp(
       {RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetWebhookConfigForApp(_config, requestOptions: requestOptions);
+    return apps_methods.appsGetWebhookConfigForApp(_config,
+        requestOptions: requestOptions);
   }
 
   /// Updates the webhook configuration for a GitHub App, including its payload URL and delivery settings. Supply `url`
@@ -89,7 +92,8 @@ class AppsNamespace {
   /// to access this endpoint.
   Future<HookDelivery> getWebhookDelivery(
       {required int deliveryId, RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetWebhookDelivery(_config, deliveryId: deliveryId, requestOptions: requestOptions);
+    return apps_methods.appsGetWebhookDelivery(_config,
+        deliveryId: deliveryId, requestOptions: requestOptions);
   }
 
   /// Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App. Supply `delivery_id`
@@ -100,12 +104,14 @@ class AppsNamespace {
   /// to access this endpoint.
   Future<Map<String, dynamic>> redeliverWebhookDelivery(
       {required int deliveryId, RequestOptions? requestOptions}) async {
-    return apps_methods.appsRedeliverWebhookDelivery(_config, deliveryId: deliveryId, requestOptions: requestOptions);
+    return apps_methods.appsRedeliverWebhookDelivery(_config,
+        deliveryId: deliveryId, requestOptions: requestOptions);
   }
 
   /// Lists all the pending installation requests for the authenticated GitHub App.
-  Future<List<IntegrationInstallationRequest>> listInstallationRequestsForAuthenticatedApp(
-      {int? perPage, int? page, RequestOptions? requestOptions}) async {
+  Future<List<IntegrationInstallationRequest>>
+      listInstallationRequestsForAuthenticatedApp(
+          {int? perPage, int? page, RequestOptions? requestOptions}) async {
     return apps_methods.appsListInstallationRequestsForAuthenticatedApp(
       _config,
       perPage: perPage,
@@ -143,7 +149,8 @@ class AppsNamespace {
   /// to access this endpoint.
   Future<Installation> getInstallation(
       {required int installationId, RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetInstallation(_config, installationId: installationId, requestOptions: requestOptions);
+    return apps_methods.appsGetInstallation(_config,
+        installationId: installationId, requestOptions: requestOptions);
   }
 
   /// Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to temporarily suspend an
@@ -153,7 +160,8 @@ class AppsNamespace {
   /// to access this endpoint.
   Future<void> deleteInstallation(
       {required int installationId, RequestOptions? requestOptions}) async {
-    return apps_methods.appsDeleteInstallation(_config, installationId: installationId, requestOptions: requestOptions);
+    return apps_methods.appsDeleteInstallation(_config,
+        installationId: installationId, requestOptions: requestOptions);
   }
 
   /// Creates an installation access token that enables a GitHub App to make authenticated API requests for the app's
@@ -310,12 +318,14 @@ class AppsNamespace {
   /// settings page for your GitHub App (e.g., `https://github.com/settings/apps/:app_slug`).
   Future<Integration> getBySlug(
       {required String appSlug, RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetBySlug(_config, appSlug: appSlug, requestOptions: requestOptions);
+    return apps_methods.appsGetBySlug(_config,
+        appSlug: appSlug, requestOptions: requestOptions);
   }
 
   /// List repositories that an app installation can access.
-  Future<AppsListReposAccessibleToInstallationResponse> listReposAccessibleToInstallation(
-      {int? perPage, int? page, RequestOptions? requestOptions}) async {
+  Future<AppsListReposAccessibleToInstallationResponse>
+      listReposAccessibleToInstallation(
+          {int? perPage, int? page, RequestOptions? requestOptions}) async {
     return apps_methods.appsListReposAccessibleToInstallation(
       _config,
       perPage: perPage,
@@ -331,7 +341,8 @@ class AppsNamespace {
   /// app](https://docs.github.com/rest/apps/apps#create-an-installation-access-token-for-an-app)" endpoint.
   Future<void> revokeInstallationAccessToken(
       {RequestOptions? requestOptions}) async {
-    return apps_methods.appsRevokeInstallationAccessToken(_config, requestOptions: requestOptions);
+    return apps_methods.appsRevokeInstallationAccessToken(_config,
+        requestOptions: requestOptions);
   }
 
   /// Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub
@@ -357,7 +368,8 @@ class AppsNamespace {
   /// with their client ID and client secret to access this endpoint.
   Future<List<MarketplaceListingPlan>> listPlans(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return apps_methods.appsListPlans(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return apps_methods.appsListPlans(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// Returns user and organization accounts associated with the specified plan, including free plans. For per-seat
@@ -409,7 +421,8 @@ class AppsNamespace {
   /// with their client ID and client secret to access this endpoint.
   Future<List<MarketplaceListingPlan>> listPlansStubbed(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return apps_methods.appsListPlansStubbed(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return apps_methods.appsListPlansStubbed(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// Returns repository and organization accounts associated with the specified plan, including free plans. For
@@ -443,7 +456,8 @@ class AppsNamespace {
   /// to access this endpoint.
   Future<Installation> getOrgInstallation(
       {required String org, RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetOrgInstallation(_config, org: org, requestOptions: requestOptions);
+    return apps_methods.appsGetOrgInstallation(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Enables an authenticated GitHub App to find the repository's installation information. The installation's account
@@ -455,15 +469,17 @@ class AppsNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetRepoInstallation(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return apps_methods.appsGetRepoInstallation(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Lists installations of your GitHub App that the authenticated user has explicit permission (`:read`, `:write`, or
   /// `:admin`) to access. The authenticated user has explicit permission to access repositories they own, repositories
   /// where they are a collaborator, and repositories that they can access through an organization membership. You can
   /// find the permissions for the installation under the `permissions` key.
-  Future<AppsListInstallationsForAuthenticatedUserResponse> listInstallationsForAuthenticatedUser(
-      {int? perPage, int? page, RequestOptions? requestOptions}) async {
+  Future<AppsListInstallationsForAuthenticatedUserResponse>
+      listInstallationsForAuthenticatedUser(
+          {int? perPage, int? page, RequestOptions? requestOptions}) async {
     return apps_methods.appsListInstallationsForAuthenticatedUser(
       _config,
       perPage: perPage,
@@ -531,8 +547,9 @@ class AppsNamespace {
   }
 
   /// Lists the active subscriptions for the authenticated user.
-  Future<List<UserMarketplacePurchase>> listSubscriptionsForAuthenticatedUserStubbed(
-      {int? perPage, int? page, RequestOptions? requestOptions}) async {
+  Future<List<UserMarketplacePurchase>>
+      listSubscriptionsForAuthenticatedUserStubbed(
+          {int? perPage, int? page, RequestOptions? requestOptions}) async {
     return apps_methods.appsListSubscriptionsForAuthenticatedUserStubbed(
       _config,
       perPage: perPage,
@@ -546,7 +563,7 @@ class AppsNamespace {
   /// to access this endpoint.
   Future<Installation> getUserInstallation(
       {required String username, RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetUserInstallation(_config, username: username, requestOptions: requestOptions);
+    return apps_methods.appsGetUserInstallation(_config,
+        username: username, requestOptions: requestOptions);
   }
-
 }

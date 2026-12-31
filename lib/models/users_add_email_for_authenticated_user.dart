@@ -12,53 +12,73 @@ class UsersAddEmailForAuthenticatedUserBodyObject implements SdkJsonModel {
 
   const UsersAddEmailForAuthenticatedUserBodyObject({required this.emails});
 
-  UsersAddEmailForAuthenticatedUserBodyObject Function({List<String> emails}) get copyWith => _copyWith;
+  UsersAddEmailForAuthenticatedUserBodyObject Function({List<String> emails})
+      get copyWith => _copyWith;
 
   UsersAddEmailForAuthenticatedUserBodyObject _copyWith(
-    {Object? emails = sdkOmittedValue}
-  ) => UsersAddEmailForAuthenticatedUserBodyObject(
-    emails: identical(emails, sdkOmittedValue) ? this.emails : emails as List<String>,
-  );
+          {Object? emails = sdkOmittedValue}) =>
+      UsersAddEmailForAuthenticatedUserBodyObject(
+        emails: identical(emails, sdkOmittedValue)
+            ? this.emails
+            : emails as List<String>,
+      );
 
-  factory UsersAddEmailForAuthenticatedUserBodyObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersAddEmailForAuthenticatedUserBodyObject(
-    emails: sdkRequired<List<String>>((json['emails'] as List?)?.map((e) => e as String).toList(), 'emails'),
-  ), json);
+  factory UsersAddEmailForAuthenticatedUserBodyObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersAddEmailForAuthenticatedUserBodyObject(
+            emails: sdkRequired<List<String>>(
+                (json['emails'] as List?)?.map((e) => e as String).toList(),
+                'emails'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'emails': emails,
-  };
+        'emails': emails,
+      };
 }
 
 sealed class UsersAddEmailForAuthenticatedUserBody extends SdkUnion {
   const UsersAddEmailForAuthenticatedUserBody();
   factory UsersAddEmailForAuthenticatedUserBody.fromJson(Object? json) {
-    if (json is String) { return UsersAddEmailForAuthenticatedUserBodyString(json); }
-    if (json is List) { return UsersAddEmailForAuthenticatedUserBodyList(json.map((item) => item as String).toList()); }
+    if (json is String) {
+      return UsersAddEmailForAuthenticatedUserBodyString(json);
+    }
+    if (json is List) {
+      return UsersAddEmailForAuthenticatedUserBodyList(
+          json.map((item) => item as String).toList());
+    }
     try {
       return UsersAddEmailForAuthenticatedUserBodyObjectModel(
-        UsersAddEmailForAuthenticatedUserBodyObject.fromJson(json as Map<String, dynamic>)
-      );
+          UsersAddEmailForAuthenticatedUserBodyObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for UsersAddEmailForAuthenticatedUserBody");
+    throw FormatException(
+        "No variant matched for UsersAddEmailForAuthenticatedUserBody");
   }
 }
 
-final class UsersAddEmailForAuthenticatedUserBodyObjectModel extends UsersAddEmailForAuthenticatedUserBody {
+final class UsersAddEmailForAuthenticatedUserBodyObjectModel
+    extends UsersAddEmailForAuthenticatedUserBody {
   final UsersAddEmailForAuthenticatedUserBodyObject value;
   const UsersAddEmailForAuthenticatedUserBodyObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsersAddEmailForAuthenticatedUserBodyList extends UsersAddEmailForAuthenticatedUserBody {
+final class UsersAddEmailForAuthenticatedUserBodyList
+    extends UsersAddEmailForAuthenticatedUserBody {
   final List<String> value;
   const UsersAddEmailForAuthenticatedUserBodyList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class UsersAddEmailForAuthenticatedUserBodyString extends UsersAddEmailForAuthenticatedUserBody {
+final class UsersAddEmailForAuthenticatedUserBodyString
+    extends UsersAddEmailForAuthenticatedUserBody {
   final String value;
   const UsersAddEmailForAuthenticatedUserBodyString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

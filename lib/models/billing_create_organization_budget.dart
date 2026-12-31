@@ -8,56 +8,78 @@ part of 'billing.dart';
 class CreateBudgetBudgetBudgetAlerting implements SdkJsonModel {
   /// Whether alerts are enabled for this budget. Rejected for user-scope as alerting is always disabled for them.
   final bool? willAlert;
+
   /// Array of user login names who will receive alerts. Rejected for user-scope as alerting is always disabled for
   /// them.
   final List<String>? alertRecipients;
 
-  const CreateBudgetBudgetBudgetAlerting({this.willAlert, this.alertRecipients});
+  const CreateBudgetBudgetBudgetAlerting(
+      {this.willAlert, this.alertRecipients});
 
-  CreateBudgetBudgetBudgetAlerting Function({bool? willAlert, List<String>? alertRecipients}) get copyWith => _copyWith;
+  CreateBudgetBudgetBudgetAlerting Function(
+      {bool? willAlert,
+      List<String>? alertRecipients}) get copyWith => _copyWith;
 
   CreateBudgetBudgetBudgetAlerting _copyWith({
     Object? willAlert = sdkOmittedValue,
     Object? alertRecipients = sdkOmittedValue,
-  }) => CreateBudgetBudgetBudgetAlerting(
-    willAlert: identical(willAlert, sdkOmittedValue) ? this.willAlert : willAlert as bool?,
-    alertRecipients: identical(
-      alertRecipients,
-      sdkOmittedValue,
-    ) ? this.alertRecipients : alertRecipients as List<String>?,
-  );
+  }) =>
+      CreateBudgetBudgetBudgetAlerting(
+        willAlert: identical(willAlert, sdkOmittedValue)
+            ? this.willAlert
+            : willAlert as bool?,
+        alertRecipients: identical(
+          alertRecipients,
+          sdkOmittedValue,
+        )
+            ? this.alertRecipients
+            : alertRecipients as List<String>?,
+      );
 
-  factory CreateBudgetBudgetBudgetAlerting.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateBudgetBudgetBudgetAlerting(
-    willAlert: json['will_alert'] as bool?,
-    alertRecipients: (json['alert_recipients'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory CreateBudgetBudgetBudgetAlerting.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateBudgetBudgetBudgetAlerting(
+            willAlert: json['will_alert'] as bool?,
+            alertRecipients: (json['alert_recipients'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (willAlert case final value?) 'will_alert': value,
-    if (alertRecipients case final value?) 'alert_recipients': value,
-  };
+        if (willAlert case final value?) 'will_alert': value,
+        if (alertRecipients case final value?) 'alert_recipients': value,
+      };
 }
 
 /// Required object value serialized in the `budget` wire field.
 class CreateBudgetBudget implements SdkJsonModel {
   /// ID of the budget.
   final String? id;
+
   /// The type of scope for the budget
   final CreateBudgetBudgetBudgetScope? budgetScope;
+
   /// The name of the entity to apply the budget to
   final String? budgetEntityName;
+
   /// The budget amount in whole dollars. For license-based products, this represents the number of licenses.
   final int? budgetAmount;
+
   /// Whether to prevent additional spending once the budget is exceeded
   final bool? preventFurtherUsage;
+
   /// A single product or sku to apply the budget to.
   final String? budgetProductSku;
+
   /// The type of pricing for the budget
   final CreateBudgetBudgetBudgetType? budgetType;
+
   /// Optional object value serialized in the `budget_alerting` wire field.
   final CreateBudgetBudgetBudgetAlerting? budgetAlerting;
+
   /// The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted.
   /// If not provided, the budget will not expire.
   /// Only supported for budgets with `budget_scope` of `user`
@@ -97,92 +119,130 @@ class CreateBudgetBudget implements SdkJsonModel {
     Object? budgetType = sdkOmittedValue,
     Object? budgetAlerting = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => CreateBudgetBudget(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    budgetScope: identical(
-      budgetScope,
-      sdkOmittedValue,
-    ) ? this.budgetScope : budgetScope as CreateBudgetBudgetBudgetScope?,
-    budgetEntityName: identical(
-      budgetEntityName,
-      sdkOmittedValue,
-    ) ? this.budgetEntityName : budgetEntityName as String?,
-    budgetAmount: identical(budgetAmount, sdkOmittedValue) ? this.budgetAmount : budgetAmount as int?,
-    preventFurtherUsage: identical(
-      preventFurtherUsage,
-      sdkOmittedValue,
-    ) ? this.preventFurtherUsage : preventFurtherUsage as bool?,
-    budgetProductSku: identical(
-      budgetProductSku,
-      sdkOmittedValue,
-    ) ? this.budgetProductSku : budgetProductSku as String?,
-    budgetType: identical(budgetType, sdkOmittedValue) ? this.budgetType : budgetType as CreateBudgetBudgetBudgetType?,
-    budgetAlerting: identical(
-      budgetAlerting,
-      sdkOmittedValue,
-    ) ? this.budgetAlerting : budgetAlerting as CreateBudgetBudgetBudgetAlerting?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      CreateBudgetBudget(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        budgetScope: identical(
+          budgetScope,
+          sdkOmittedValue,
+        )
+            ? this.budgetScope
+            : budgetScope as CreateBudgetBudgetBudgetScope?,
+        budgetEntityName: identical(
+          budgetEntityName,
+          sdkOmittedValue,
+        )
+            ? this.budgetEntityName
+            : budgetEntityName as String?,
+        budgetAmount: identical(budgetAmount, sdkOmittedValue)
+            ? this.budgetAmount
+            : budgetAmount as int?,
+        preventFurtherUsage: identical(
+          preventFurtherUsage,
+          sdkOmittedValue,
+        )
+            ? this.preventFurtherUsage
+            : preventFurtherUsage as bool?,
+        budgetProductSku: identical(
+          budgetProductSku,
+          sdkOmittedValue,
+        )
+            ? this.budgetProductSku
+            : budgetProductSku as String?,
+        budgetType: identical(budgetType, sdkOmittedValue)
+            ? this.budgetType
+            : budgetType as CreateBudgetBudgetBudgetType?,
+        budgetAlerting: identical(
+          budgetAlerting,
+          sdkOmittedValue,
+        )
+            ? this.budgetAlerting
+            : budgetAlerting as CreateBudgetBudgetBudgetAlerting?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory CreateBudgetBudget.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateBudgetBudget(
-    id: json['id'] as String?,
-    budgetScope: json['budget_scope'] != null
-      ? CreateBudgetBudgetBudgetScope.fromJson(json['budget_scope'] as String)
-      : null,
-    budgetEntityName: json['budget_entity_name'] as String?,
-    budgetAmount: (json['budget_amount'] as num?)?.toInt(),
-    preventFurtherUsage: json['prevent_further_usage'] as bool?,
-    budgetProductSku: json['budget_product_sku'] as String?,
-    budgetType: json['budget_type'] != null
-      ? CreateBudgetBudgetBudgetType.fromJson(json['budget_type'] as String)
-      : null,
-    budgetAlerting: json['budget_alerting'] != null ? CreateBudgetBudgetBudgetAlerting.fromJson(
-      json['budget_alerting'] as Map<String, dynamic>
-    ) : null,
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory CreateBudgetBudget.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateBudgetBudget(
+            id: json['id'] as String?,
+            budgetScope: json['budget_scope'] != null
+                ? CreateBudgetBudgetBudgetScope.fromJson(
+                    json['budget_scope'] as String)
+                : null,
+            budgetEntityName: json['budget_entity_name'] as String?,
+            budgetAmount: (json['budget_amount'] as num?)?.toInt(),
+            preventFurtherUsage: json['prevent_further_usage'] as bool?,
+            budgetProductSku: json['budget_product_sku'] as String?,
+            budgetType: json['budget_type'] != null
+                ? CreateBudgetBudgetBudgetType.fromJson(
+                    json['budget_type'] as String)
+                : null,
+            budgetAlerting: json['budget_alerting'] != null
+                ? CreateBudgetBudgetBudgetAlerting.fromJson(
+                    json['budget_alerting'] as Map<String, dynamic>)
+                : null,
+            expiresAt: json['expires_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (budgetScope case final value?) 'budget_scope': value.toJson(),
-    if (budgetEntityName case final value?) 'budget_entity_name': value,
-    if (budgetAmount case final value?) 'budget_amount': value,
-    if (preventFurtherUsage case final value?) 'prevent_further_usage': value,
-    if (budgetProductSku case final value?) 'budget_product_sku': value,
-    if (budgetType case final value?) 'budget_type': value.toJson(),
-    if (budgetAlerting case final value?) 'budget_alerting': value.toJson(),
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (budgetScope case final value?) 'budget_scope': value.toJson(),
+        if (budgetEntityName case final value?) 'budget_entity_name': value,
+        if (budgetAmount case final value?) 'budget_amount': value,
+        if (preventFurtherUsage case final value?)
+          'prevent_further_usage': value,
+        if (budgetProductSku case final value?) 'budget_product_sku': value,
+        if (budgetType case final value?) 'budget_type': value.toJson(),
+        if (budgetAlerting case final value?) 'budget_alerting': value.toJson(),
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }
 
 /// Typed representation of the `CreateBudget` API schema.
 class CreateBudget implements SdkJsonModel {
   /// A message indicating the result of the create operation
   final String message;
+
   /// Required object value serialized in the `budget` wire field.
   final CreateBudgetBudget budget;
 
   const CreateBudget({required this.message, required this.budget});
 
-  CreateBudget Function({String message, CreateBudgetBudget budget}) get copyWith => _copyWith;
+  CreateBudget Function({String message, CreateBudgetBudget budget})
+      get copyWith => _copyWith;
 
-  CreateBudget _copyWith({Object? message = sdkOmittedValue, Object? budget = sdkOmittedValue}) => CreateBudget(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    budget: identical(budget, sdkOmittedValue) ? this.budget : budget as CreateBudgetBudget,
-  );
+  CreateBudget _copyWith(
+          {Object? message = sdkOmittedValue,
+          Object? budget = sdkOmittedValue}) =>
+      CreateBudget(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        budget: identical(budget, sdkOmittedValue)
+            ? this.budget
+            : budget as CreateBudgetBudget,
+      );
 
-  factory CreateBudget.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateBudget(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    budget: sdkRequired<CreateBudgetBudget>(
-      json['budget'] != null ? CreateBudgetBudget.fromJson(json['budget'] as Map<String, dynamic>) : null,
-      'budget',
-    ),
-  ), json);
+  factory CreateBudget.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CreateBudget(
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        budget: sdkRequired<CreateBudgetBudget>(
+          json['budget'] != null
+              ? CreateBudgetBudget.fromJson(
+                  json['budget'] as Map<String, dynamic>)
+              : null,
+          'budget',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'budget': budget.toJson(),
-  };
+        'message': message,
+        'budget': budget.toJson(),
+      };
 }

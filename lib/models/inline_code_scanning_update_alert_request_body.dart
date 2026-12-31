@@ -8,15 +8,20 @@ class CodeScanningUpdateAlertRequestBody implements SdkJsonModel {
   /// Sets the state of the code scanning alert. You must provide `dismissed_reason` when you set the state to
   /// `dismissed`.
   final CodeScanningAlertSetState? state;
+
   /// **Required when the state is dismissed.** The reason for dismissing or closing the alert.
   final CodeScanningAlertDismissedReason? dismissedReason;
+
   /// The dismissal comment associated with the dismissal of the alert.
   final String? dismissedComment;
+
   /// If `true`, attempt to create an alert dismissal request.
   final bool? createRequest;
+
   /// The list of users to assign to the code scanning alert. An empty array unassigns all previous assignees from the
   /// alert.
   final List<String>? assignees;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -43,54 +48,78 @@ class CodeScanningUpdateAlertRequestBody implements SdkJsonModel {
     Object? dismissedComment = sdkOmittedValue,
     Object? createRequest = sdkOmittedValue,
     Object? assignees = sdkOmittedValue,
-  }) => CodeScanningUpdateAlertRequestBody(
-    state: identical(state, sdkOmittedValue) ? this.state : state as CodeScanningAlertSetState?,
-    dismissedReason: identical(
-      dismissedReason,
-      sdkOmittedValue,
-    ) ? this.dismissedReason : dismissedReason as CodeScanningAlertDismissedReason?,
-    dismissedComment: identical(
-      dismissedComment,
-      sdkOmittedValue,
-    ) ? this.dismissedComment : dismissedComment as String?,
-    createRequest: identical(createRequest, sdkOmittedValue) ? this.createRequest : createRequest as bool?,
-    assignees: identical(assignees, sdkOmittedValue) ? this.assignees : assignees as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      CodeScanningUpdateAlertRequestBody(
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as CodeScanningAlertSetState?,
+        dismissedReason: identical(
+          dismissedReason,
+          sdkOmittedValue,
+        )
+            ? this.dismissedReason
+            : dismissedReason as CodeScanningAlertDismissedReason?,
+        dismissedComment: identical(
+          dismissedComment,
+          sdkOmittedValue,
+        )
+            ? this.dismissedComment
+            : dismissedComment as String?,
+        createRequest: identical(createRequest, sdkOmittedValue)
+            ? this.createRequest
+            : createRequest as bool?,
+        assignees: identical(assignees, sdkOmittedValue)
+            ? this.assignees
+            : assignees as List<String>?,
+        clear: clear,
+      );
 
-  factory CodeScanningUpdateAlertRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningUpdateAlertRequestBody(
-    state: json['state'] != null ? CodeScanningAlertSetState.fromJson(json['state'] as String) : null,
-    dismissedReason: json['dismissed_reason'] != null
-      ? CodeScanningAlertDismissedReason.fromJson(json['dismissed_reason'] as String)
-      : null,
-    dismissedComment: json['dismissed_comment'] as String?,
-    createRequest: json['create_request'] as bool?,
-    assignees: (json['assignees'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory CodeScanningUpdateAlertRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningUpdateAlertRequestBody(
+            state: json['state'] != null
+                ? CodeScanningAlertSetState.fromJson(json['state'] as String)
+                : null,
+            dismissedReason: json['dismissed_reason'] != null
+                ? CodeScanningAlertDismissedReason.fromJson(
+                    json['dismissed_reason'] as String)
+                : null,
+            dismissedComment: json['dismissed_comment'] as String?,
+            createRequest: json['create_request'] as bool?,
+            assignees:
+                (json['assignees'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'dismissed_reason', 'dismissed_comment'}),
-    if (state case final value?) 'state': value.toJson(),
-    if (dismissedReason case final value?) 'dismissed_reason': value.toJson(),
-    if (dismissedComment case final value?) 'dismissed_comment': value,
-    if (createRequest case final value?) 'create_request': value,
-    if (assignees case final value?) 'assignees': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'dismissed_reason', 'dismissed_comment'}),
+        if (state case final value?) 'state': value.toJson(),
+        if (dismissedReason case final value?)
+          'dismissed_reason': value.toJson(),
+        if (dismissedComment case final value?) 'dismissed_comment': value,
+        if (createRequest case final value?) 'create_request': value,
+        if (assignees case final value?) 'assignees': value,
+      };
 }
 
 class CodeScanningCreateVariantAnalysisRequestBody implements SdkJsonModel {
   /// The language targeted by the CodeQL query
   final CodeScanningVariantAnalysisLanguage language;
+
   /// A Base64-encoded tarball containing a CodeQL query and all its dependencies
   final String queryPack;
+
   /// List of repository names (in the form `owner/repo-name`) to run the query against. Precisely one property from
   /// `repositories`, `repository_lists` and `repository_owners` is required.
   final List<String>? repositories;
+
   /// List of repository lists to run the query against. Precisely one property from `repositories`, `repository_lists`
   /// and `repository_owners` is required.
   final List<String>? repositoryLists;
+
   /// List of organization or user names whose repositories the query should be run against. Precisely one property from
   /// `repositories`, `repository_lists` and `repository_owners` is required.
   final List<String>? repositoryOwners;
@@ -117,64 +146,94 @@ class CodeScanningCreateVariantAnalysisRequestBody implements SdkJsonModel {
     Object? repositories = sdkOmittedValue,
     Object? repositoryLists = sdkOmittedValue,
     Object? repositoryOwners = sdkOmittedValue,
-  }) => CodeScanningCreateVariantAnalysisRequestBody(
-    language: identical(language, sdkOmittedValue) ? this.language : language as CodeScanningVariantAnalysisLanguage,
-    queryPack: identical(queryPack, sdkOmittedValue) ? this.queryPack : queryPack as String,
-    repositories: identical(repositories, sdkOmittedValue) ? this.repositories : repositories as List<String>?,
-    repositoryLists: identical(
-      repositoryLists,
-      sdkOmittedValue,
-    ) ? this.repositoryLists : repositoryLists as List<String>?,
-    repositoryOwners: identical(
-      repositoryOwners,
-      sdkOmittedValue,
-    ) ? this.repositoryOwners : repositoryOwners as List<String>?,
-  );
+  }) =>
+      CodeScanningCreateVariantAnalysisRequestBody(
+        language: identical(language, sdkOmittedValue)
+            ? this.language
+            : language as CodeScanningVariantAnalysisLanguage,
+        queryPack: identical(queryPack, sdkOmittedValue)
+            ? this.queryPack
+            : queryPack as String,
+        repositories: identical(repositories, sdkOmittedValue)
+            ? this.repositories
+            : repositories as List<String>?,
+        repositoryLists: identical(
+          repositoryLists,
+          sdkOmittedValue,
+        )
+            ? this.repositoryLists
+            : repositoryLists as List<String>?,
+        repositoryOwners: identical(
+          repositoryOwners,
+          sdkOmittedValue,
+        )
+            ? this.repositoryOwners
+            : repositoryOwners as List<String>?,
+      );
 
-  factory CodeScanningCreateVariantAnalysisRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningCreateVariantAnalysisRequestBody(
-    language: sdkRequired<CodeScanningVariantAnalysisLanguage>(
-      json['language'] != null ? CodeScanningVariantAnalysisLanguage.fromJson(json['language'] as String) : null,
-      'language',
-    ),
-    queryPack: sdkRequired<String>(json['query_pack'] as String?, 'query_pack'),
-    repositories: (json['repositories'] as List?)?.map((e) => e as String).toList(),
-    repositoryLists: (json['repository_lists'] as List?)?.map((e) => e as String).toList(),
-    repositoryOwners: (json['repository_owners'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory CodeScanningCreateVariantAnalysisRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningCreateVariantAnalysisRequestBody(
+            language: sdkRequired<CodeScanningVariantAnalysisLanguage>(
+              json['language'] != null
+                  ? CodeScanningVariantAnalysisLanguage.fromJson(
+                      json['language'] as String)
+                  : null,
+              'language',
+            ),
+            queryPack: sdkRequired<String>(
+                json['query_pack'] as String?, 'query_pack'),
+            repositories: (json['repositories'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            repositoryLists: (json['repository_lists'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            repositoryOwners: (json['repository_owners'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'language': language.toJson(),
-    'query_pack': queryPack,
-    if (repositories case final value?) 'repositories': value,
-    if (repositoryLists case final value?) 'repository_lists': value,
-    if (repositoryOwners case final value?) 'repository_owners': value,
-  };
+        'language': language.toJson(),
+        'query_pack': queryPack,
+        if (repositories case final value?) 'repositories': value,
+        if (repositoryLists case final value?) 'repository_lists': value,
+        if (repositoryOwners case final value?) 'repository_owners': value,
+      };
 }
 
 class CodeScanningUploadSarifRequestBody implements SdkJsonModel {
   /// The SHA of the commit to which the analysis you are uploading relates.
   final String commitSha;
+
   /// The full Git reference, formatted as `refs/heads/&lt;branch name&gt;`,
   /// `refs/tags/&lt;tag&gt;`, `refs/pull/&lt;number&gt;/merge`, or `refs/pull/&lt;number&gt;/head`.
   final String ref;
+
   /// A Base64 string representing the SARIF file to upload. You must first compress your SARIF file using
   /// [`gzip`](http://www.gnu.org/software/gzip/manual/gzip.html) and then translate the contents of the file into a
   /// Base64 encoding string. For more information, see "[SARIF support for code
   /// scanning](https://docs.github.com/code-security/secure-coding/sarif-support-for-code-scanning)."
   final String sarif;
+
   /// The base directory used in the analysis, as it appears in the SARIF file.
   /// This property is used to convert file paths from absolute to relative, so that alerts can be mapped to their
   /// correct location in the repository.
   final String? checkoutUri;
+
   /// The time that the analysis run began. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)
   /// format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String? startedAt;
+
   /// The name of the tool used to generate the code scanning analysis. If this parameter is not used, the tool name
   /// defaults to "API". If the uploaded SARIF contains a tool GUID, this will be available for filtering using the
   /// `tool_guid` parameter of operations such as `GET /repos/{owner}/{repo}/code-scanning/alerts`.
   final String? toolName;
+
   /// Whether the SARIF file will be validated according to the code scanning specifications.
   /// This parameter is intended to help integrators ensure that the uploaded SARIF files are correctly rendered by code
   /// scanning.
@@ -208,80 +267,110 @@ class CodeScanningUploadSarifRequestBody implements SdkJsonModel {
     Object? startedAt = sdkOmittedValue,
     Object? toolName = sdkOmittedValue,
     Object? validate = sdkOmittedValue,
-  }) => CodeScanningUploadSarifRequestBody(
-    commitSha: identical(commitSha, sdkOmittedValue) ? this.commitSha : commitSha as String,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    sarif: identical(sarif, sdkOmittedValue) ? this.sarif : sarif as String,
-    checkoutUri: identical(checkoutUri, sdkOmittedValue) ? this.checkoutUri : checkoutUri as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    toolName: identical(toolName, sdkOmittedValue) ? this.toolName : toolName as String?,
-    validate: identical(validate, sdkOmittedValue) ? this.validate : validate as bool?,
-  );
+  }) =>
+      CodeScanningUploadSarifRequestBody(
+        commitSha: identical(commitSha, sdkOmittedValue)
+            ? this.commitSha
+            : commitSha as String,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        sarif: identical(sarif, sdkOmittedValue) ? this.sarif : sarif as String,
+        checkoutUri: identical(checkoutUri, sdkOmittedValue)
+            ? this.checkoutUri
+            : checkoutUri as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        toolName: identical(toolName, sdkOmittedValue)
+            ? this.toolName
+            : toolName as String?,
+        validate: identical(validate, sdkOmittedValue)
+            ? this.validate
+            : validate as bool?,
+      );
 
-  factory CodeScanningUploadSarifRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningUploadSarifRequestBody(
-    commitSha: sdkRequired<String>(json['commit_sha'] as String?, 'commit_sha'),
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    sarif: sdkRequired<String>(json['sarif'] as String?, 'sarif'),
-    checkoutUri: json['checkout_uri'] as String?,
-    startedAt: json['started_at'] as String?,
-    toolName: json['tool_name'] as String?,
-    validate: json['validate'] as bool?,
-  ), json);
+  factory CodeScanningUploadSarifRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningUploadSarifRequestBody(
+            commitSha: sdkRequired<String>(
+                json['commit_sha'] as String?, 'commit_sha'),
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            sarif: sdkRequired<String>(json['sarif'] as String?, 'sarif'),
+            checkoutUri: json['checkout_uri'] as String?,
+            startedAt: json['started_at'] as String?,
+            toolName: json['tool_name'] as String?,
+            validate: json['validate'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'commit_sha': commitSha,
-    'ref': ref,
-    'sarif': sarif,
-    if (checkoutUri case final value?) 'checkout_uri': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (toolName case final value?) 'tool_name': value,
-    if (validate case final value?) 'validate': value,
-  };
+        'commit_sha': commitSha,
+        'ref': ref,
+        'sarif': sarif,
+        if (checkoutUri case final value?) 'checkout_uri': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (toolName case final value?) 'tool_name': value,
+        if (validate case final value?) 'validate': value,
+      };
 }
 
 class CodespacesListInOrganizationResponse implements SdkJsonModel {
   final int totalCount;
   final List<Codespace> codespaces;
 
-  const CodespacesListInOrganizationResponse({required this.totalCount, required this.codespaces});
+  const CodespacesListInOrganizationResponse(
+      {required this.totalCount, required this.codespaces});
 
-  CodespacesListInOrganizationResponse Function({int totalCount, List<Codespace> codespaces}) get copyWith => _copyWith;
+  CodespacesListInOrganizationResponse Function(
+      {int totalCount, List<Codespace> codespaces}) get copyWith => _copyWith;
 
   CodespacesListInOrganizationResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? codespaces = sdkOmittedValue,
-  }) => CodespacesListInOrganizationResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    codespaces: identical(codespaces, sdkOmittedValue) ? this.codespaces : codespaces as List<Codespace>,
-  );
+  }) =>
+      CodespacesListInOrganizationResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        codespaces: identical(codespaces, sdkOmittedValue)
+            ? this.codespaces
+            : codespaces as List<Codespace>,
+      );
 
-  factory CodespacesListInOrganizationResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesListInOrganizationResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    codespaces: sdkRequired<List<Codespace>>(
-      (json['codespaces'] as List?)?.map((e) => Codespace.fromJson(e as Map<String, dynamic>)).toList(),
-      'codespaces',
-    ),
-  ), json);
+  factory CodespacesListInOrganizationResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesListInOrganizationResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            codespaces: sdkRequired<List<Codespace>>(
+              (json['codespaces'] as List?)
+                  ?.map((e) => Codespace.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'codespaces',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'codespaces': codespaces.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'codespaces': codespaces.map((item) => item.toJson()).toList(),
+      };
 }
 
 class CodespacesSetCodespacesAccessRequestBody implements SdkJsonModel {
   /// Which users can access codespaces in the organization. `disabled` means that no users can access codespaces in the
   /// organization.
   final CodespacesSetCodespacesAccessRequestBodyVisibility visibility;
+
   /// The usernames of the organization members who should have access to codespaces in the organization. Required when
   /// `visibility` is `selected_members`. The provided list of usernames will replace any existing value.
   final List<String>? selectedUsernames;
 
-  const CodespacesSetCodespacesAccessRequestBody({required this.visibility, this.selectedUsernames});
+  const CodespacesSetCodespacesAccessRequestBody(
+      {required this.visibility, this.selectedUsernames});
 
   CodespacesSetCodespacesAccessRequestBody Function({
     CodespacesSetCodespacesAccessRequestBodyVisibility visibility,
@@ -291,33 +380,45 @@ class CodespacesSetCodespacesAccessRequestBody implements SdkJsonModel {
   CodespacesSetCodespacesAccessRequestBody _copyWith({
     Object? visibility = sdkOmittedValue,
     Object? selectedUsernames = sdkOmittedValue,
-  }) => CodespacesSetCodespacesAccessRequestBody(
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as CodespacesSetCodespacesAccessRequestBodyVisibility,
-    selectedUsernames: identical(
-      selectedUsernames,
-      sdkOmittedValue,
-    ) ? this.selectedUsernames : selectedUsernames as List<String>?,
-  );
+  }) =>
+      CodespacesSetCodespacesAccessRequestBody(
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as CodespacesSetCodespacesAccessRequestBodyVisibility,
+        selectedUsernames: identical(
+          selectedUsernames,
+          sdkOmittedValue,
+        )
+            ? this.selectedUsernames
+            : selectedUsernames as List<String>?,
+      );
 
-  factory CodespacesSetCodespacesAccessRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesSetCodespacesAccessRequestBody(
-    visibility: sdkRequired<CodespacesSetCodespacesAccessRequestBodyVisibility>(
-      json['visibility'] != null
-        ? CodespacesSetCodespacesAccessRequestBodyVisibility.fromJson(json['visibility'] as String)
-        : null,
-      'visibility',
-    ),
-    selectedUsernames: (json['selected_usernames'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory CodespacesSetCodespacesAccessRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesSetCodespacesAccessRequestBody(
+            visibility:
+                sdkRequired<CodespacesSetCodespacesAccessRequestBodyVisibility>(
+              json['visibility'] != null
+                  ? CodespacesSetCodespacesAccessRequestBodyVisibility.fromJson(
+                      json['visibility'] as String)
+                  : null,
+              'visibility',
+            ),
+            selectedUsernames: (json['selected_usernames'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'visibility': visibility.toJson(),
-    if (selectedUsernames case final value?) 'selected_usernames': value,
-  };
+        'visibility': visibility.toJson(),
+        if (selectedUsernames case final value?) 'selected_usernames': value,
+      };
 }
 
 class CodespacesSetCodespacesAccessUsersRequestBody implements SdkJsonModel {
@@ -325,31 +426,40 @@ class CodespacesSetCodespacesAccessUsersRequestBody implements SdkJsonModel {
   /// organization.
   final List<String> selectedUsernames;
 
-  const CodespacesSetCodespacesAccessUsersRequestBody({required this.selectedUsernames});
+  const CodespacesSetCodespacesAccessUsersRequestBody(
+      {required this.selectedUsernames});
 
-  CodespacesSetCodespacesAccessUsersRequestBody Function({List<String> selectedUsernames}) get copyWith => _copyWith;
+  CodespacesSetCodespacesAccessUsersRequestBody Function(
+      {List<String> selectedUsernames}) get copyWith => _copyWith;
 
-  CodespacesSetCodespacesAccessUsersRequestBody _copyWith({
-    Object? selectedUsernames = sdkOmittedValue
-  }) => CodespacesSetCodespacesAccessUsersRequestBody(
-    selectedUsernames: identical(
-      selectedUsernames,
-      sdkOmittedValue,
-    ) ? this.selectedUsernames : selectedUsernames as List<String>,
-  );
+  CodespacesSetCodespacesAccessUsersRequestBody _copyWith(
+          {Object? selectedUsernames = sdkOmittedValue}) =>
+      CodespacesSetCodespacesAccessUsersRequestBody(
+        selectedUsernames: identical(
+          selectedUsernames,
+          sdkOmittedValue,
+        )
+            ? this.selectedUsernames
+            : selectedUsernames as List<String>,
+      );
 
-  factory CodespacesSetCodespacesAccessUsersRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesSetCodespacesAccessUsersRequestBody(
-    selectedUsernames: sdkRequired<List<String>>(
-      (json['selected_usernames'] as List?)?.map((e) => e as String).toList(),
-      'selected_usernames',
-    ),
-  ), json);
+  factory CodespacesSetCodespacesAccessUsersRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesSetCodespacesAccessUsersRequestBody(
+            selectedUsernames: sdkRequired<List<String>>(
+              (json['selected_usernames'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'selected_usernames',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'selected_usernames': selectedUsernames,
-  };
+        'selected_usernames': selectedUsernames,
+      };
 }
 
 class CodespacesDeleteCodespacesAccessUsersRequestBody implements SdkJsonModel {
@@ -357,38 +467,48 @@ class CodespacesDeleteCodespacesAccessUsersRequestBody implements SdkJsonModel {
   /// organization.
   final List<String> selectedUsernames;
 
-  const CodespacesDeleteCodespacesAccessUsersRequestBody({required this.selectedUsernames});
+  const CodespacesDeleteCodespacesAccessUsersRequestBody(
+      {required this.selectedUsernames});
 
-  CodespacesDeleteCodespacesAccessUsersRequestBody Function({List<String> selectedUsernames}) get copyWith => _copyWith;
+  CodespacesDeleteCodespacesAccessUsersRequestBody Function(
+      {List<String> selectedUsernames}) get copyWith => _copyWith;
 
-  CodespacesDeleteCodespacesAccessUsersRequestBody _copyWith({
-    Object? selectedUsernames = sdkOmittedValue
-  }) => CodespacesDeleteCodespacesAccessUsersRequestBody(
-    selectedUsernames: identical(
-      selectedUsernames,
-      sdkOmittedValue,
-    ) ? this.selectedUsernames : selectedUsernames as List<String>,
-  );
+  CodespacesDeleteCodespacesAccessUsersRequestBody _copyWith(
+          {Object? selectedUsernames = sdkOmittedValue}) =>
+      CodespacesDeleteCodespacesAccessUsersRequestBody(
+        selectedUsernames: identical(
+          selectedUsernames,
+          sdkOmittedValue,
+        )
+            ? this.selectedUsernames
+            : selectedUsernames as List<String>,
+      );
 
-  factory CodespacesDeleteCodespacesAccessUsersRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesDeleteCodespacesAccessUsersRequestBody(
-    selectedUsernames: sdkRequired<List<String>>(
-      (json['selected_usernames'] as List?)?.map((e) => e as String).toList(),
-      'selected_usernames',
-    ),
-  ), json);
+  factory CodespacesDeleteCodespacesAccessUsersRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesDeleteCodespacesAccessUsersRequestBody(
+            selectedUsernames: sdkRequired<List<String>>(
+              (json['selected_usernames'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'selected_usernames',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'selected_usernames': selectedUsernames,
-  };
+        'selected_usernames': selectedUsernames,
+      };
 }
 
 class CodespacesListOrgSecretsResponse implements SdkJsonModel {
   final int totalCount;
   final List<CodespacesOrgSecret> secrets;
 
-  const CodespacesListOrgSecretsResponse({required this.totalCount, required this.secrets});
+  const CodespacesListOrgSecretsResponse(
+      {required this.totalCount, required this.secrets});
 
   CodespacesListOrgSecretsResponse Function({
     int totalCount,
@@ -398,23 +518,35 @@ class CodespacesListOrgSecretsResponse implements SdkJsonModel {
   CodespacesListOrgSecretsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? secrets = sdkOmittedValue,
-  }) => CodespacesListOrgSecretsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    secrets: identical(secrets, sdkOmittedValue) ? this.secrets : secrets as List<CodespacesOrgSecret>,
-  );
+  }) =>
+      CodespacesListOrgSecretsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        secrets: identical(secrets, sdkOmittedValue)
+            ? this.secrets
+            : secrets as List<CodespacesOrgSecret>,
+      );
 
-  factory CodespacesListOrgSecretsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesListOrgSecretsResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    secrets: sdkRequired<List<CodespacesOrgSecret>>(
-      (json['secrets'] as List?)?.map((e) => CodespacesOrgSecret.fromJson(e as Map<String, dynamic>)).toList(),
-      'secrets',
-    ),
-  ), json);
+  factory CodespacesListOrgSecretsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesListOrgSecretsResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            secrets: sdkRequired<List<CodespacesOrgSecret>>(
+              (json['secrets'] as List?)
+                  ?.map((e) =>
+                      CodespacesOrgSecret.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'secrets',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'secrets': secrets.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'secrets': secrets.map((item) => item.toJson()).toList(),
+      };
 }

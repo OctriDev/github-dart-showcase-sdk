@@ -10,43 +10,53 @@ sealed class GitCreateBlobUnprocessableEntityError extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ValidationError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return GitCreateBlobUnprocessableEntityErrorValidation(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return GitCreateBlobUnprocessableEntityErrorValidation(value);
+        }
       } catch (_) {}
       try {
         final value = RepositoryRuleViolationError.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation(value);
+          return GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation(
+              value);
         }
       } catch (_) {}
     }
     try {
-      return GitCreateBlobUnprocessableEntityErrorValidation(ValidationError.fromJson(json as Map<String, dynamic>));
+      return GitCreateBlobUnprocessableEntityErrorValidation(
+          ValidationError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation(
-        RepositoryRuleViolationError.fromJson(json as Map<String, dynamic>)
-      );
+          RepositoryRuleViolationError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for GitCreateBlobUnprocessableEntityError");
+    throw FormatException(
+        "No variant matched for GitCreateBlobUnprocessableEntityError");
   }
 }
 
-final class GitCreateBlobUnprocessableEntityErrorValidation extends GitCreateBlobUnprocessableEntityError {
+final class GitCreateBlobUnprocessableEntityErrorValidation
+    extends GitCreateBlobUnprocessableEntityError {
   final ValidationError value;
   const GitCreateBlobUnprocessableEntityErrorValidation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation extends GitCreateBlobUnprocessableEntityError {
+final class GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation
+    extends GitCreateBlobUnprocessableEntityError {
   final RepositoryRuleViolationError value;
-  const GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation(this.value);
-  @override Object? toJson() => value.toJson();
+  const GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Short Blob
 class ShortBlob implements SdkJsonModel {
   /// Required `string` value serialized in the `url` wire field.
   final String url;
+
   /// Required `string` value serialized in the `sha` wire field.
   final String sha;
 
@@ -54,19 +64,23 @@ class ShortBlob implements SdkJsonModel {
 
   ShortBlob Function({String url, String sha}) get copyWith => _copyWith;
 
-  ShortBlob _copyWith({Object? url = sdkOmittedValue, Object? sha = sdkOmittedValue}) => ShortBlob(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-  );
+  ShortBlob _copyWith(
+          {Object? url = sdkOmittedValue, Object? sha = sdkOmittedValue}) =>
+      ShortBlob(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+      );
 
-  factory ShortBlob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ShortBlob(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-  ), json);
+  factory ShortBlob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ShortBlob(
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'sha': sha,
-  };
+        'url': url,
+        'sha': sha,
+      };
 }

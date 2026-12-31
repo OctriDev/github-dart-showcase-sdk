@@ -4,92 +4,122 @@
 part of 'repos_repository_rule.dart';
 
 // repos_repository_rule domain models
-final class RepositoryRuleDetailedCommitMessagePatternModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedCommitMessagePatternModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedCommitMessagePattern value;
   const RepositoryRuleDetailedCommitMessagePatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedCommitAuthorEmailPatternModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedCommitAuthorEmailPatternModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedCommitAuthorEmailPattern value;
   const RepositoryRuleDetailedCommitAuthorEmailPatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedCommitterEmailPatternModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedCommitterEmailPatternModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedCommitterEmailPattern value;
   const RepositoryRuleDetailedCommitterEmailPatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedBranchNamePatternModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedBranchNamePatternModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedBranchNamePattern value;
   const RepositoryRuleDetailedBranchNamePatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedTagNamePatternModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedTagNamePatternModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedTagNamePattern value;
   const RepositoryRuleDetailedTagNamePatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedWorkflowsModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedWorkflowsModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedWorkflows value;
   const RepositoryRuleDetailedWorkflowsModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedCodeScanningModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedCodeScanningModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedCodeScanning value;
   const RepositoryRuleDetailedCodeScanningModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedCodeQualityModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedCodeQualityModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedCodeQuality value;
   const RepositoryRuleDetailedCodeQualityModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedCodeCoverageModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedCodeCoverageModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedCodeCoverage value;
   const RepositoryRuleDetailedCodeCoverageModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedCopilotCodeReviewModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedCopilotCodeReviewModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedCopilotCodeReview value;
   const RepositoryRuleDetailedCopilotCodeReviewModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedLicenseComplianceScanningModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedLicenseComplianceScanningModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedLicenseComplianceScanning value;
   const RepositoryRuleDetailedLicenseComplianceScanningModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedFilePathRestrictionModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedFilePathRestrictionModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedFilePathRestriction value;
   const RepositoryRuleDetailedFilePathRestrictionModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedMaxFilePathLengthModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedMaxFilePathLengthModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedMaxFilePathLength value;
   const RepositoryRuleDetailedMaxFilePathLengthModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedFileExtensionRestrictionModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedFileExtensionRestrictionModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedFileExtensionRestriction value;
   const RepositoryRuleDetailedFileExtensionRestrictionModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedMaxFileSizeModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedMaxFileSizeModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedMaxFileSize value;
   const RepositoryRuleDetailedMaxFileSizeModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

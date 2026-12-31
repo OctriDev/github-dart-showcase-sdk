@@ -8,28 +8,40 @@ part of 'licenses.dart';
 class License implements SdkJsonModel {
   /// Required `string` value serialized in the `key` wire field.
   final String key;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `string` value serialized in the `spdx_id` wire field.
   final String? spdxId;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String? url;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `string` value serialized in the `description` wire field.
   final String description;
+
   /// Required `string` value serialized in the `implementation` wire field.
   final String implementation;
+
   /// Required array value serialized in the `permissions` wire field.
   final List<String> permissions;
+
   /// Required array value serialized in the `conditions` wire field.
   final List<String> conditions;
+
   /// Required array value serialized in the `limitations` wire field.
   final List<String> limitations;
+
   /// Required `string` value serialized in the `body` wire field.
   final String body;
+
   /// Required `boolean` value serialized in the `featured` wire field.
   final bool featured;
 
@@ -79,128 +91,170 @@ class License implements SdkJsonModel {
     Object? limitations = sdkOmittedValue,
     Object? body = sdkOmittedValue,
     Object? featured = sdkOmittedValue,
-  }) => License(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    spdxId: identical(spdxId, sdkOmittedValue) ? this.spdxId : spdxId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    implementation: identical(implementation, sdkOmittedValue) ? this.implementation : implementation as String,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as List<String>,
-    conditions: identical(conditions, sdkOmittedValue) ? this.conditions : conditions as List<String>,
-    limitations: identical(limitations, sdkOmittedValue) ? this.limitations : limitations as List<String>,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    featured: identical(featured, sdkOmittedValue) ? this.featured : featured as bool,
-  );
+  }) =>
+      License(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        spdxId: identical(spdxId, sdkOmittedValue)
+            ? this.spdxId
+            : spdxId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        implementation: identical(implementation, sdkOmittedValue)
+            ? this.implementation
+            : implementation as String,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as List<String>,
+        conditions: identical(conditions, sdkOmittedValue)
+            ? this.conditions
+            : conditions as List<String>,
+        limitations: identical(limitations, sdkOmittedValue)
+            ? this.limitations
+            : limitations as List<String>,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        featured: identical(featured, sdkOmittedValue)
+            ? this.featured
+            : featured as bool,
+      );
 
-  factory License.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(License(
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    spdxId: json['spdx_id'] as String?,
-    url: json['url'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    implementation: sdkRequired<String>(json['implementation'] as String?, 'implementation'),
-    permissions: sdkRequired<List<String>>(
-      (json['permissions'] as List?)?.map((e) => e as String).toList(),
-      'permissions',
-    ),
-    conditions: sdkRequired<List<String>>(
-      (json['conditions'] as List?)?.map((e) => e as String).toList(),
-      'conditions',
-    ),
-    limitations: sdkRequired<List<String>>(
-      (json['limitations'] as List?)?.map((e) => e as String).toList(),
-      'limitations',
-    ),
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    featured: sdkRequired<bool>(json['featured'] as bool?, 'featured'),
-  ), json);
+  factory License.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      License(
+        key: sdkRequired<String>(json['key'] as String?, 'key'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        spdxId: json['spdx_id'] as String?,
+        url: json['url'] as String?,
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        description:
+            sdkRequired<String>(json['description'] as String?, 'description'),
+        implementation: sdkRequired<String>(
+            json['implementation'] as String?, 'implementation'),
+        permissions: sdkRequired<List<String>>(
+          (json['permissions'] as List?)?.map((e) => e as String).toList(),
+          'permissions',
+        ),
+        conditions: sdkRequired<List<String>>(
+          (json['conditions'] as List?)?.map((e) => e as String).toList(),
+          'conditions',
+        ),
+        limitations: sdkRequired<List<String>>(
+          (json['limitations'] as List?)?.map((e) => e as String).toList(),
+          'limitations',
+        ),
+        body: sdkRequired<String>(json['body'] as String?, 'body'),
+        featured: sdkRequired<bool>(json['featured'] as bool?, 'featured'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key,
-    'name': name,
-    'spdx_id': spdxId,
-    'url': url,
-    'node_id': nodeId,
-    'html_url': htmlUrl,
-    'description': description,
-    'implementation': implementation,
-    'permissions': permissions,
-    'conditions': conditions,
-    'limitations': limitations,
-    'body': body,
-    'featured': featured,
-  };
+        'key': key,
+        'name': name,
+        'spdx_id': spdxId,
+        'url': url,
+        'node_id': nodeId,
+        'html_url': htmlUrl,
+        'description': description,
+        'implementation': implementation,
+        'permissions': permissions,
+        'conditions': conditions,
+        'limitations': limitations,
+        'body': body,
+        'featured': featured,
+      };
 }
 
 /// Required object value serialized in the `_links` wire field.
 class LicenseContentLinks implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `git` wire field.
   final String? git;
+
   /// Required `uri`-formatted value serialized in the `html` wire field.
   final String? html;
+
   /// Required `uri`-formatted value serialized in the `self` wire field.
   final String self;
 
-  const LicenseContentLinks({required this.git, required this.html, required this.self});
+  const LicenseContentLinks(
+      {required this.git, required this.html, required this.self});
 
-  LicenseContentLinks Function({String? git, String? html, String self}) get copyWith => _copyWith;
+  LicenseContentLinks Function({String? git, String? html, String self})
+      get copyWith => _copyWith;
 
   LicenseContentLinks _copyWith({
     Object? git = sdkOmittedValue,
     Object? html = sdkOmittedValue,
     Object? self = sdkOmittedValue,
-  }) => LicenseContentLinks(
-    git: identical(git, sdkOmittedValue) ? this.git : git as String?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String?,
-    self: identical(self, sdkOmittedValue) ? this.self : self as String,
-  );
+  }) =>
+      LicenseContentLinks(
+        git: identical(git, sdkOmittedValue) ? this.git : git as String?,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String?,
+        self: identical(self, sdkOmittedValue) ? this.self : self as String,
+      );
 
-  factory LicenseContentLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LicenseContentLinks(
-    git: json['git'] as String?,
-    html: json['html'] as String?,
-    self: sdkRequired<String>(json['self'] as String?, 'self'),
-  ), json);
+  factory LicenseContentLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LicenseContentLinks(
+            git: json['git'] as String?,
+            html: json['html'] as String?,
+            self: sdkRequired<String>(json['self'] as String?, 'self'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'git': git,
-    'html': html,
-    'self': self,
-  };
+        'git': git,
+        'html': html,
+        'self': self,
+      };
 }
 
 /// License Content
 class LicenseContent implements SdkJsonModel {
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `string` value serialized in the `path` wire field.
   final String path;
+
   /// Required `string` value serialized in the `sha` wire field.
   final String sha;
+
   /// Required `integer` value serialized in the `size` wire field.
   final int size;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Required `uri`-formatted value serialized in the `git_url` wire field.
   final String? gitUrl;
+
   /// Required `uri`-formatted value serialized in the `download_url` wire field.
   final String? downloadUrl;
+
   /// Required `string` value serialized in the `type` wire field.
   final String type;
+
   /// Required `string` value serialized in the `content` wire field.
   final String content;
+
   /// Required `string` value serialized in the `encoding` wire field.
   final String encoding;
+
   /// Required object value serialized in the `_links` wire field.
   final LicenseContentLinks links;
+
   /// License Simple
   final NullableLicenseSimple? license;
 
@@ -250,71 +304,99 @@ class LicenseContent implements SdkJsonModel {
     Object? encoding = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? license = sdkOmittedValue,
-  }) => LicenseContent(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    gitUrl: identical(gitUrl, sdkOmittedValue) ? this.gitUrl : gitUrl as String?,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-    encoding: identical(encoding, sdkOmittedValue) ? this.encoding : encoding as String,
-    links: identical(links, sdkOmittedValue) ? this.links : links as LicenseContentLinks,
-    license: identical(license, sdkOmittedValue) ? this.license : license as NullableLicenseSimple?,
-  );
+  }) =>
+      LicenseContent(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        gitUrl: identical(gitUrl, sdkOmittedValue)
+            ? this.gitUrl
+            : gitUrl as String?,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+        encoding: identical(encoding, sdkOmittedValue)
+            ? this.encoding
+            : encoding as String,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as LicenseContentLinks,
+        license: identical(license, sdkOmittedValue)
+            ? this.license
+            : license as NullableLicenseSimple?,
+      );
 
-  factory LicenseContent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LicenseContent(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: json['html_url'] as String?,
-    gitUrl: json['git_url'] as String?,
-    downloadUrl: json['download_url'] as String?,
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-    encoding: sdkRequired<String>(json['encoding'] as String?, 'encoding'),
-    links: sdkRequired<LicenseContentLinks>(
-      json['_links'] != null ? LicenseContentLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-    license: json['license'] != null ? NullableLicenseSimple.fromJson(json['license'] as Map<String, dynamic>) : null,
-  ), json);
+  factory LicenseContent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LicenseContent(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        path: sdkRequired<String>(json['path'] as String?, 'path'),
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        htmlUrl: json['html_url'] as String?,
+        gitUrl: json['git_url'] as String?,
+        downloadUrl: json['download_url'] as String?,
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        content: sdkRequired<String>(json['content'] as String?, 'content'),
+        encoding: sdkRequired<String>(json['encoding'] as String?, 'encoding'),
+        links: sdkRequired<LicenseContentLinks>(
+          json['_links'] != null
+              ? LicenseContentLinks.fromJson(
+                  json['_links'] as Map<String, dynamic>)
+              : null,
+          '_links',
+        ),
+        license: json['license'] != null
+            ? NullableLicenseSimple.fromJson(
+                json['license'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'path': path,
-    'sha': sha,
-    'size': size,
-    'url': url,
-    'html_url': htmlUrl,
-    'git_url': gitUrl,
-    'download_url': downloadUrl,
-    'type': type,
-    'content': content,
-    'encoding': encoding,
-    '_links': links.toJson(),
-    'license': license?.toJson(),
-  };
+        'name': name,
+        'path': path,
+        'sha': sha,
+        'size': size,
+        'url': url,
+        'html_url': htmlUrl,
+        'git_url': gitUrl,
+        'download_url': downloadUrl,
+        'type': type,
+        'content': content,
+        'encoding': encoding,
+        '_links': links.toJson(),
+        'license': license?.toJson(),
+      };
 }
 
 /// License Simple
 class LicenseSimple implements SdkJsonModel {
   /// Required `string` value serialized in the `key` wire field.
   final String key;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String? url;
+
   /// Required `string` value serialized in the `spdx_id` wire field.
   final String? spdxId;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
 
@@ -343,31 +425,39 @@ class LicenseSimple implements SdkJsonModel {
     Object? spdxId = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => LicenseSimple(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    spdxId: identical(spdxId, sdkOmittedValue) ? this.spdxId : spdxId as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      LicenseSimple(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        spdxId: identical(spdxId, sdkOmittedValue)
+            ? this.spdxId
+            : spdxId as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory LicenseSimple.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LicenseSimple(
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: json['url'] as String?,
-    spdxId: json['spdx_id'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory LicenseSimple.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LicenseSimple(
+        key: sdkRequired<String>(json['key'] as String?, 'key'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        url: json['url'] as String?,
+        spdxId: json['spdx_id'] as String?,
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        htmlUrl: json['html_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key,
-    'name': name,
-    'url': url,
-    'spdx_id': spdxId,
-    'node_id': nodeId,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        'key': key,
+        'name': name,
+        'url': url,
+        'spdx_id': spdxId,
+        'node_id': nodeId,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }

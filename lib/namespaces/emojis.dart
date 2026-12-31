@@ -6,13 +6,12 @@ part of '../git_hub.dart';
 class EmojisNamespace {
   final ClientConfig _config;
   EmojisNamespace(ClientConfig config) : _config = config;
+
   /// Lists the emojis available to use on GitHub. Use the emoji names as keys and their string values to identify the
   /// corresponding entries.
   ///
   /// Lists all the emojis available to use on GitHub.
-  Future<Map<String, String>> get(
-      {RequestOptions? requestOptions}) async {
+  Future<Map<String, String>> get({RequestOptions? requestOptions}) async {
     return emojis_methods.emojisGet(_config, requestOptions: requestOptions);
   }
-
 }

@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class CodespacesNamespace {
   final ClientConfig _config;
   CodespacesNamespace(ClientConfig config) : _config = config;
+
   /// Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens (classic)
   /// need the `admin:org` scope to use this endpoint.
   Future<CodespacesListInOrganizationResponse> listInOrganization(
@@ -101,7 +102,8 @@ class CodespacesNamespace {
   /// need the `admin:org` scope to use this endpoint.
   Future<CodespacesPublicKey> getOrgPublicKey(
       {required String org, RequestOptions? requestOptions}) async {
-    return codespaces_methods.codespacesGetOrgPublicKey(_config, org: org, requestOptions: requestOptions);
+    return codespaces_methods.codespacesGetOrgPublicKey(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Gets an organization development environment secret without revealing its encrypted value. OAuth app tokens and
@@ -125,7 +127,8 @@ class CodespacesNamespace {
   Future<Map<String, dynamic>> createOrUpdateOrgSecret(
       {required String org,
       required String secretName,
-      required CodespacesCreateOrUpdateOrgSecretRequestBodyVisibility visibility,
+      required CodespacesCreateOrUpdateOrgSecretRequestBodyVisibility
+          visibility,
       String? encryptedValue,
       String? keyId,
       List<int>? selectedRepositoryIds,
@@ -239,13 +242,12 @@ class CodespacesNamespace {
 
   /// Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app tokens
   /// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-  Future<CodespacesGetCodespacesForUserInOrgResponse>
-      getCodespacesForUserInOrg(
-          {required String org,
-          required String username,
-          int? perPage,
-          int? page,
-          RequestOptions? requestOptions}) async {
+  Future<CodespacesGetCodespacesForUserInOrgResponse> getCodespacesForUserInOrg(
+      {required String org,
+      required String username,
+      int? perPage,
+      int? page,
+      RequestOptions? requestOptions}) async {
     return codespaces_methods.codespacesGetCodespacesForUserInOrg(
       _config,
       org: org,
@@ -353,7 +355,8 @@ class CodespacesNamespace {
           int? perPage,
           int? page,
           RequestOptions? requestOptions}) async {
-    return codespaces_methods.codespacesListDevcontainersInRepositoryForAuthenticatedUser(
+    return codespaces_methods
+        .codespacesListDevcontainersInRepositoryForAuthenticatedUser(
       _config,
       owner: owner,
       repo: repo,
@@ -550,12 +553,11 @@ class CodespacesNamespace {
 
   /// Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
   /// `codespace` scope to use this endpoint.
-  Future<CodespacesListForAuthenticatedUserResponse>
-      listForAuthenticatedUser(
-          {int? perPage,
-          int? page,
-          int? repositoryId,
-          RequestOptions? requestOptions}) async {
+  Future<CodespacesListForAuthenticatedUserResponse> listForAuthenticatedUser(
+      {int? perPage,
+      int? page,
+      int? repositoryId,
+      RequestOptions? requestOptions}) async {
     return codespaces_methods.codespacesListForAuthenticatedUser(
       _config,
       perPage: perPage,
@@ -575,14 +577,16 @@ class CodespacesNamespace {
   Future<Codespace> createForAuthenticatedUser(
       {required CodespacesCreateForAuthenticatedUserBody body,
       RequestOptions? requestOptions}) async {
-    return codespaces_methods.codespacesCreateForAuthenticatedUser(_config, body: body, requestOptions: requestOptions);
+    return codespaces_methods.codespacesCreateForAuthenticatedUser(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// Lists all development environment secrets available for a user's codespaces without revealing their encrypted
   /// values. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal
   /// access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-  Future<CodespacesListSecretsForAuthenticatedUserResponse> listSecretsForAuthenticatedUser(
-      {int? perPage, int? page, RequestOptions? requestOptions}) async {
+  Future<CodespacesListSecretsForAuthenticatedUserResponse>
+      listSecretsForAuthenticatedUser(
+          {int? perPage, int? page, RequestOptions? requestOptions}) async {
     return codespaces_methods.codespacesListSecretsForAuthenticatedUser(
       _config,
       perPage: perPage,
@@ -596,7 +600,9 @@ class CodespacesNamespace {
   /// personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
   Future<CodespacesUserPublicKey> getPublicKeyForAuthenticatedUser(
       {RequestOptions? requestOptions}) async {
-    return codespaces_methods.codespacesGetPublicKeyForAuthenticatedUser(_config, requestOptions: requestOptions);
+    return codespaces_methods.codespacesGetPublicKeyForAuthenticatedUser(
+        _config,
+        requestOptions: requestOptions);
   }
 
   /// Gets a development environment secret available to a user's codespaces without revealing its encrypted value. The
@@ -616,14 +622,15 @@ class CodespacesNamespace {
   /// "[Encrypting secrets for the REST API](https://docs.github.com/rest/guides/encrypting-secrets-for-the-rest-api)."
   /// The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access
   /// tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-  Future<Map<String, dynamic>>
-      createOrUpdateSecretForAuthenticatedUser(
-          {required String secretName,
-          required String keyId,
-          String? encryptedValue,
-          List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>? selectedRepositoryIds,
-          RequestOptions? requestOptions}) async {
-    return codespaces_methods.codespacesCreateOrUpdateSecretForAuthenticatedUser(
+  Future<Map<String, dynamic>> createOrUpdateSecretForAuthenticatedUser(
+      {required String secretName,
+      required String keyId,
+      String? encryptedValue,
+      List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>?
+          selectedRepositoryIds,
+      RequestOptions? requestOptions}) async {
+    return codespaces_methods
+        .codespacesCreateOrUpdateSecretForAuthenticatedUser(
       _config,
       secretName: secretName,
       keyId: keyId,
@@ -649,9 +656,11 @@ class CodespacesNamespace {
   /// List the repositories that have been granted the ability to use a user's development environment secret. The
   /// authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens
   /// (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-  Future<CodespacesListRepositoriesForSecretForAuthenticatedUserResponse> listRepositoriesForSecretForAuthenticatedUser(
-      {required String secretName, RequestOptions? requestOptions}) async {
-    return codespaces_methods.codespacesListRepositoriesForSecretForAuthenticatedUser(
+  Future<CodespacesListRepositoriesForSecretForAuthenticatedUserResponse>
+      listRepositoriesForSecretForAuthenticatedUser(
+          {required String secretName, RequestOptions? requestOptions}) async {
+    return codespaces_methods
+        .codespacesListRepositoriesForSecretForAuthenticatedUser(
       _config,
       secretName: secretName,
       requestOptions: requestOptions,
@@ -665,7 +674,8 @@ class CodespacesNamespace {
       {required String secretName,
       required List<int> selectedRepositoryIds,
       RequestOptions? requestOptions}) async {
-    return codespaces_methods.codespacesSetRepositoriesForSecretForAuthenticatedUser(
+    return codespaces_methods
+        .codespacesSetRepositoriesForSecretForAuthenticatedUser(
       _config,
       secretName: secretName,
       selectedRepositoryIds: selectedRepositoryIds,
@@ -684,7 +694,8 @@ class CodespacesNamespace {
       {required String secretName,
       required int repositoryId,
       RequestOptions? requestOptions}) async {
-    return codespaces_methods.codespacesAddRepositoryForSecretForAuthenticatedUser(
+    return codespaces_methods
+        .codespacesAddRepositoryForSecretForAuthenticatedUser(
       _config,
       secretName: secretName,
       repositoryId: repositoryId,
@@ -704,7 +715,8 @@ class CodespacesNamespace {
       {required String secretName,
       required int repositoryId,
       RequestOptions? requestOptions}) async {
-    return codespaces_methods.codespacesRemoveRepositoryForSecretForAuthenticatedUser(
+    return codespaces_methods
+        .codespacesRemoveRepositoryForSecretForAuthenticatedUser(
       _config,
       secretName: secretName,
       repositoryId: repositoryId,
@@ -783,8 +795,10 @@ class CodespacesNamespace {
 
   /// List the machine types a codespace can transition to use. OAuth app tokens and personal access tokens (classic)
   /// need the `codespace` scope to use this endpoint.
-  Future<CodespacesCodespaceMachinesForAuthenticatedUserResponse> codespaceMachinesForAuthenticatedUser(
-      {required String codespaceName, RequestOptions? requestOptions}) async {
+  Future<CodespacesCodespaceMachinesForAuthenticatedUserResponse>
+      codespaceMachinesForAuthenticatedUser(
+          {required String codespaceName,
+          RequestOptions? requestOptions}) async {
     return codespaces_methods.codespacesCodespaceMachinesForAuthenticatedUser(
       _config,
       codespaceName: codespaceName,
@@ -831,5 +845,4 @@ class CodespacesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

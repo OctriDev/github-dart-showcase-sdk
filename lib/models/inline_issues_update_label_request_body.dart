@@ -10,16 +10,20 @@ class IssuesUpdateLabelRequestBody implements SdkJsonModel {
   /// ![:strawberry:](https://github.githubassets.com/images/icons/emoji/unicode/1f353.png ":strawberry:"). For a full
   /// list of available emoji and codes, see "[Emoji cheat sheet](https://github.com/ikatyang/emoji-cheat-sheet)."
   final String? newName;
+
   /// The [hexadecimal color code](http://www.color-hex.com/) for the label, without the leading `#`.
   final String? color;
+
   /// A short description of the label. Must be 100 characters or fewer.
   final String? description;
+
   /// Whether to archive or unarchive the label. Archived labels cannot be added to issues or pull requests. For more
   /// information, see "[Archiving
   /// labels](https://docs.github.com/issues/organizing-your-work-with-labels/managing-labels)."
   final bool? archived;
 
-  const IssuesUpdateLabelRequestBody({this.newName, this.color, this.description, this.archived});
+  const IssuesUpdateLabelRequestBody(
+      {this.newName, this.color, this.description, this.archived});
 
   IssuesUpdateLabelRequestBody Function({
     String? newName,
@@ -33,42 +37,56 @@ class IssuesUpdateLabelRequestBody implements SdkJsonModel {
     Object? color = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? archived = sdkOmittedValue,
-  }) => IssuesUpdateLabelRequestBody(
-    newName: identical(newName, sdkOmittedValue) ? this.newName : newName as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    archived: identical(archived, sdkOmittedValue) ? this.archived : archived as bool?,
-  );
+  }) =>
+      IssuesUpdateLabelRequestBody(
+        newName: identical(newName, sdkOmittedValue)
+            ? this.newName
+            : newName as String?,
+        color:
+            identical(color, sdkOmittedValue) ? this.color : color as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        archived: identical(archived, sdkOmittedValue)
+            ? this.archived
+            : archived as bool?,
+      );
 
   factory IssuesUpdateLabelRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesUpdateLabelRequestBody(
-    newName: json['new_name'] as String?,
-    color: json['color'] as String?,
-    description: json['description'] as String?,
-    archived: json['archived'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          IssuesUpdateLabelRequestBody(
+            newName: json['new_name'] as String?,
+            color: json['color'] as String?,
+            description: json['description'] as String?,
+            archived: json['archived'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (newName case final value?) 'new_name': value,
-    if (color case final value?) 'color': value,
-    if (description case final value?) 'description': value,
-    if (archived case final value?) 'archived': value,
-  };
+        if (newName case final value?) 'new_name': value,
+        if (color case final value?) 'color': value,
+        if (description case final value?) 'description': value,
+        if (archived case final value?) 'archived': value,
+      };
 }
 
 class IssuesCreateMilestoneRequestBody implements SdkJsonModel {
   /// The title of the milestone.
   final String title;
+
   /// The state of the milestone. Either `open` or `closed`.
   final IssuesCreateMilestoneRequestBodyState? state;
+
   /// A description of the milestone.
   final String? description;
+
   /// The milestone due date. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
   /// `YYYY-MM-DDTHH:MM:SSZ`.
   final String? dueOn;
 
-  const IssuesCreateMilestoneRequestBody({required this.title, this.state, this.description, this.dueOn});
+  const IssuesCreateMilestoneRequestBody(
+      {required this.title, this.state, this.description, this.dueOn});
 
   IssuesCreateMilestoneRequestBody Function({
     String title,
@@ -82,42 +100,58 @@ class IssuesCreateMilestoneRequestBody implements SdkJsonModel {
     Object? state = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? dueOn = sdkOmittedValue,
-  }) => IssuesCreateMilestoneRequestBody(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as IssuesCreateMilestoneRequestBodyState?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    dueOn: identical(dueOn, sdkOmittedValue) ? this.dueOn : dueOn as String?,
-  );
+  }) =>
+      IssuesCreateMilestoneRequestBody(
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as IssuesCreateMilestoneRequestBodyState?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        dueOn:
+            identical(dueOn, sdkOmittedValue) ? this.dueOn : dueOn as String?,
+      );
 
-  factory IssuesCreateMilestoneRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesCreateMilestoneRequestBody(
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    state: json['state'] != null ? IssuesCreateMilestoneRequestBodyState.fromJson(json['state'] as String) : null,
-    description: json['description'] as String?,
-    dueOn: json['due_on'] as String?,
-  ), json);
+  factory IssuesCreateMilestoneRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesCreateMilestoneRequestBody(
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            state: json['state'] != null
+                ? IssuesCreateMilestoneRequestBodyState.fromJson(
+                    json['state'] as String)
+                : null,
+            description: json['description'] as String?,
+            dueOn: json['due_on'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'title': title,
-    if (state case final value?) 'state': value.toJson(),
-    if (description case final value?) 'description': value,
-    if (dueOn case final value?) 'due_on': value,
-  };
+        'title': title,
+        if (state case final value?) 'state': value.toJson(),
+        if (description case final value?) 'description': value,
+        if (dueOn case final value?) 'due_on': value,
+      };
 }
 
 class IssuesUpdateMilestoneRequestBody implements SdkJsonModel {
   /// The title of the milestone.
   final String? title;
+
   /// The state of the milestone. Either `open` or `closed`.
   final IssuesUpdateMilestoneRequestBodyState? state;
+
   /// A description of the milestone.
   final String? description;
+
   /// The milestone due date. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
   /// `YYYY-MM-DDTHH:MM:SSZ`.
   final String? dueOn;
 
-  const IssuesUpdateMilestoneRequestBody({this.title, this.state, this.description, this.dueOn});
+  const IssuesUpdateMilestoneRequestBody(
+      {this.title, this.state, this.description, this.dueOn});
 
   IssuesUpdateMilestoneRequestBody Function({
     String? title,
@@ -131,41 +165,57 @@ class IssuesUpdateMilestoneRequestBody implements SdkJsonModel {
     Object? state = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? dueOn = sdkOmittedValue,
-  }) => IssuesUpdateMilestoneRequestBody(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as IssuesUpdateMilestoneRequestBodyState?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    dueOn: identical(dueOn, sdkOmittedValue) ? this.dueOn : dueOn as String?,
-  );
+  }) =>
+      IssuesUpdateMilestoneRequestBody(
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as IssuesUpdateMilestoneRequestBodyState?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        dueOn:
+            identical(dueOn, sdkOmittedValue) ? this.dueOn : dueOn as String?,
+      );
 
-  factory IssuesUpdateMilestoneRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesUpdateMilestoneRequestBody(
-    title: json['title'] as String?,
-    state: json['state'] != null ? IssuesUpdateMilestoneRequestBodyState.fromJson(json['state'] as String) : null,
-    description: json['description'] as String?,
-    dueOn: json['due_on'] as String?,
-  ), json);
+  factory IssuesUpdateMilestoneRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesUpdateMilestoneRequestBody(
+            title: json['title'] as String?,
+            state: json['state'] != null
+                ? IssuesUpdateMilestoneRequestBodyState.fromJson(
+                    json['state'] as String)
+                : null,
+            description: json['description'] as String?,
+            dueOn: json['due_on'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (title case final value?) 'title': value,
-    if (state case final value?) 'state': value.toJson(),
-    if (description case final value?) 'description': value,
-    if (dueOn case final value?) 'due_on': value,
-  };
+        if (title case final value?) 'title': value,
+        if (state case final value?) 'state': value.toJson(),
+        if (description case final value?) 'description': value,
+        if (dueOn case final value?) 'due_on': value,
+      };
 }
 
 class MarkdownRenderRequestBody implements SdkJsonModel {
   /// The Markdown text to render in HTML.
   final String text;
+
   /// The rendering mode.
   final MarkdownRenderRequestBodyMode? mode;
+
   /// The repository context to use when creating references in `gfm` mode. For example, setting `context` to
   /// `octo-org/octo-repo` will change the text `#42` into an HTML link to issue 42 in the `octo-org/octo-repo`
   /// repository.
   final String? context;
 
-  const MarkdownRenderRequestBody({required this.text, this.mode, this.context});
+  const MarkdownRenderRequestBody(
+      {required this.text, this.mode, this.context});
 
   MarkdownRenderRequestBody Function({
     String text,
@@ -177,22 +227,32 @@ class MarkdownRenderRequestBody implements SdkJsonModel {
     Object? text = sdkOmittedValue,
     Object? mode = sdkOmittedValue,
     Object? context = sdkOmittedValue,
-  }) => MarkdownRenderRequestBody(
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as MarkdownRenderRequestBodyMode?,
-    context: identical(context, sdkOmittedValue) ? this.context : context as String?,
-  );
+  }) =>
+      MarkdownRenderRequestBody(
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as MarkdownRenderRequestBodyMode?,
+        context: identical(context, sdkOmittedValue)
+            ? this.context
+            : context as String?,
+      );
 
-  factory MarkdownRenderRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MarkdownRenderRequestBody(
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    mode: json['mode'] != null ? MarkdownRenderRequestBodyMode.fromJson(json['mode'] as String) : null,
-    context: json['context'] as String?,
-  ), json);
+  factory MarkdownRenderRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MarkdownRenderRequestBody(
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            mode: json['mode'] != null
+                ? MarkdownRenderRequestBodyMode.fromJson(json['mode'] as String)
+                : null,
+            context: json['context'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'text': text,
-    if (mode case final value?) 'mode': value.toJson(),
-    if (context case final value?) 'context': value,
-  };
+        'text': text,
+        if (mode case final value?) 'mode': value.toJson(),
+        if (context case final value?) 'context': value,
+      };
 }

@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class LicensesNamespace {
   final ClientConfig _config;
   LicensesNamespace(ClientConfig config) : _config = config;
+
   /// Lists commonly used licenses available on GitHub. Use `featured` to filter the results to featured licenses, and
   /// use `page` and `per_page` to paginate the results.
   ///
@@ -32,7 +33,8 @@ class LicensesNamespace {
   /// ](https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)."
   Future<License> get(
       {required String license, RequestOptions? requestOptions}) async {
-    return licenses_methods.licensesGet(_config, license: license, requestOptions: requestOptions);
+    return licenses_methods.licensesGet(_config,
+        license: license, requestOptions: requestOptions);
   }
 
   /// This method returns the contents of the repository's license file, if one is detected. This endpoint supports the
@@ -54,5 +56,4 @@ class LicensesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

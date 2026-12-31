@@ -5,43 +5,49 @@ part of 'shared_apps.dart';
 
 // shared_apps domain models
 final class AppsListAccountsForPlanSort {
-
   final String value;
 
   const AppsListAccountsForPlanSort._(this.value);
 
-  factory AppsListAccountsForPlanSort.fromJson(String value) => AppsListAccountsForPlanSort._(value);
+  factory AppsListAccountsForPlanSort.fromJson(String value) =>
+      AppsListAccountsForPlanSort._(value);
 
   static const created = AppsListAccountsForPlanSort._('created');
   static const updated = AppsListAccountsForPlanSort._('updated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppsListAccountsForPlanSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppsListAccountsForPlanSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class AppsListWebhookDeliveriesStatus {
-
   final String value;
 
   const AppsListWebhookDeliveriesStatus._(this.value);
 
-  factory AppsListWebhookDeliveriesStatus.fromJson(String value) => AppsListWebhookDeliveriesStatus._(value);
+  factory AppsListWebhookDeliveriesStatus.fromJson(String value) =>
+      AppsListWebhookDeliveriesStatus._(value);
 
   static const success = AppsListWebhookDeliveriesStatus._('success');
   static const failure = AppsListWebhookDeliveriesStatus._('failure');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppsListWebhookDeliveriesStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppsListWebhookDeliveriesStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

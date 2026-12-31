@@ -10,26 +10,35 @@ class SecretScanningLocationDiscussionComment implements SdkJsonModel {
   /// The API URL to get the discussion comment where the secret was detected.
   final String discussionCommentUrl;
 
-  const SecretScanningLocationDiscussionComment({required this.discussionCommentUrl});
+  const SecretScanningLocationDiscussionComment(
+      {required this.discussionCommentUrl});
 
-  SecretScanningLocationDiscussionComment Function({String discussionCommentUrl}) get copyWith => _copyWith;
+  SecretScanningLocationDiscussionComment Function(
+      {String discussionCommentUrl}) get copyWith => _copyWith;
 
-  SecretScanningLocationDiscussionComment _copyWith({
-    Object? discussionCommentUrl = sdkOmittedValue
-  }) => SecretScanningLocationDiscussionComment(
-    discussionCommentUrl: identical(
-      discussionCommentUrl,
-      sdkOmittedValue,
-    ) ? this.discussionCommentUrl : discussionCommentUrl as String,
-  );
+  SecretScanningLocationDiscussionComment _copyWith(
+          {Object? discussionCommentUrl = sdkOmittedValue}) =>
+      SecretScanningLocationDiscussionComment(
+        discussionCommentUrl: identical(
+          discussionCommentUrl,
+          sdkOmittedValue,
+        )
+            ? this.discussionCommentUrl
+            : discussionCommentUrl as String,
+      );
 
-  factory SecretScanningLocationDiscussionComment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningLocationDiscussionComment(
-    discussionCommentUrl: sdkRequired<String>(json['discussion_comment_url'] as String?, 'discussion_comment_url'),
-  ), json);
+  factory SecretScanningLocationDiscussionComment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningLocationDiscussionComment(
+            discussionCommentUrl: sdkRequired<String>(
+                json['discussion_comment_url'] as String?,
+                'discussion_comment_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'discussion_comment_url': discussionCommentUrl,
-  };
+        'discussion_comment_url': discussionCommentUrl,
+      };
 }

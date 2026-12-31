@@ -4,17 +4,28 @@
 part of 'webhook_pull_request_review_request_removed.dart';
 
 // webhook_pull_request_review_request_removed domain models
-class WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest implements SdkJsonModel {
-  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks links;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestActiveLockReason? activeLockReason;
+class WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
+    implements SdkJsonModel {
+  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks
+      links;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestActiveLockReason?
+      activeLockReason;
   final int? additions;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssignee? assignee;
-  final List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssigneesItem?> assignees;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssignee?
+      assignee;
+  final List<
+          WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssigneesItem?>
+      assignees;
+
   /// How the author is associated with the repository.
-  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAuthorAssociation authorAssociation;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAuthorAssociation
+      authorAssociation;
+
   /// The status of auto merging a pull request.
-  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAutoMerge? autoMerge;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBase base;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAutoMerge?
+      autoMerge;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBase
+      base;
   final String? body;
   final int? changedFiles;
   final String? closedAt;
@@ -25,14 +36,19 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest imp
   final String createdAt;
   final int? deletions;
   final String diffUrl;
+
   /// Indicates whether or not the pull request is a draft.
   final bool draft;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHead head;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHead
+      head;
   final String htmlUrl;
   final int id;
   final String issueUrl;
-  final List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLabelsItem> labels;
+  final List<
+          WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLabelsItem>
+      labels;
   final bool locked;
+
   /// Indicates whether maintainers can modify the pull request.
   final bool? maintainerCanModify;
   final String? mergeCommitSha;
@@ -40,29 +56,42 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest imp
   final String? mergeableState;
   final bool? merged;
   final String? mergedAt;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMergedBy? mergedBy;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMergedBy?
+      mergedBy;
+
   /// A collection of related issues and pull requests.
-  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMilestone? milestone;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMilestone?
+      milestone;
   final String nodeId;
+
   /// Number uniquely identifying the pull request within its repository.
   final int number;
   final String patchUrl;
   final bool? rebaseable;
-  final List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem?> requestedReviewers;
-  final List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem> requestedTeams;
+  final List<
+          WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem?>
+      requestedReviewers;
+  final List<
+          WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem>
+      requestedTeams;
   final String reviewCommentUrl;
   final int? reviewComments;
   final String reviewCommentsUrl;
+
   /// The stack information associated with a pull request.
   final PullRequestStack? stack;
+
   /// State of this Pull Request. Either `open` or `closed`.
-  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestState state;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestState
+      state;
   final String statusesUrl;
+
   /// The title of the pull request.
   final String title;
   final String updatedAt;
   final String url;
-  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestUser? user;
+  final WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestUser?
+      user;
 
   const WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest({
     required this.links,
@@ -116,15 +145,23 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest imp
     required this.user,
   });
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest Function({
-    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks links,
-    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestActiveLockReason? activeLockReason,
+  WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
+      Function({
+    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks
+        links,
+    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestActiveLockReason?
+        activeLockReason,
     int? additions,
-    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssignee? assignee,
-    List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssigneesItem?> assignees,
-    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAuthorAssociation authorAssociation,
-    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAutoMerge? autoMerge,
-    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBase base,
+    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssignee?
+        assignee,
+    List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssigneesItem?>
+        assignees,
+    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAuthorAssociation
+        authorAssociation,
+    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAutoMerge?
+        autoMerge,
+    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBase
+        base,
     String? body,
     int? changedFiles,
     String? closedAt,
@@ -136,11 +173,13 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest imp
     int? deletions,
     String diffUrl,
     bool draft,
-    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHead head,
+    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHead
+        head,
     String htmlUrl,
     int id,
     String issueUrl,
-    List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLabelsItem> labels,
+    List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLabelsItem>
+        labels,
     bool locked,
     bool? maintainerCanModify,
     String? mergeCommitSha,
@@ -148,27 +187,34 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest imp
     String? mergeableState,
     bool? merged,
     String? mergedAt,
-    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMergedBy? mergedBy,
-    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMilestone? milestone,
+    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMergedBy?
+        mergedBy,
+    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMilestone?
+        milestone,
     String nodeId,
     int number,
     String patchUrl,
     bool? rebaseable,
-    List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem?> requestedReviewers,
-    List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem> requestedTeams,
+    List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem?>
+        requestedReviewers,
+    List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem>
+        requestedTeams,
     String reviewCommentUrl,
     int? reviewComments,
     String reviewCommentsUrl,
     PullRequestStack? stack,
-    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestState state,
+    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestState
+        state,
     String statusesUrl,
     String title,
     String updatedAt,
     String url,
-    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestUser? user,
+    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestUser?
+        user,
   }) get copyWith => _copyWith;
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest _copyWith({
+  WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
+      _copyWith({
     Object? links = sdkOmittedValue,
     Object? activeLockReason = sdkOmittedValue,
     Object? additions = sdkOmittedValue,
@@ -218,287 +264,431 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest imp
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest(
-    links: identical(
-      links,
-      sdkOmittedValue,
-    ) ? this.links : links as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks,
-    activeLockReason: identical(
-      activeLockReason,
-      sdkOmittedValue,
-    )
-      ? this.activeLockReason
-      : activeLockReason as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestActiveLockReason?,
-    additions: identical(additions, sdkOmittedValue) ? this.additions : additions as int?,
-    assignee: identical(
-      assignee,
-      sdkOmittedValue,
-    ) ? this.assignee : assignee as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssignee?,
-    assignees: identical(
-      assignees,
-      sdkOmittedValue,
-    )
-      ? this.assignees
-      : assignees as List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssigneesItem?>,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    )
-      ? this.authorAssociation
-      : authorAssociation as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAuthorAssociation,
-    autoMerge: identical(
-      autoMerge,
-      sdkOmittedValue,
-    ) ? this.autoMerge : autoMerge as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAutoMerge?,
-    base: identical(
-      base,
-      sdkOmittedValue,
-    ) ? this.base : base as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBase,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    changedFiles: identical(changedFiles, sdkOmittedValue) ? this.changedFiles : changedFiles as int?,
-    closedAt: identical(closedAt, sdkOmittedValue) ? this.closedAt : closedAt as String?,
-    comments: identical(comments, sdkOmittedValue) ? this.comments : comments as int?,
-    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String,
-    commits: identical(commits, sdkOmittedValue) ? this.commits : commits as int?,
-    commitsUrl: identical(commitsUrl, sdkOmittedValue) ? this.commitsUrl : commitsUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    deletions: identical(deletions, sdkOmittedValue) ? this.deletions : deletions as int?,
-    diffUrl: identical(diffUrl, sdkOmittedValue) ? this.diffUrl : diffUrl as String,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
-    head: identical(
-      head,
-      sdkOmittedValue,
-    ) ? this.head : head as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHead,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    issueUrl: identical(issueUrl, sdkOmittedValue) ? this.issueUrl : issueUrl as String,
-    labels: identical(
-      labels,
-      sdkOmittedValue,
-    ) ? this.labels : labels as List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLabelsItem>,
-    locked: identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
-    maintainerCanModify: identical(
-      maintainerCanModify,
-      sdkOmittedValue,
-    ) ? this.maintainerCanModify : maintainerCanModify as bool?,
-    mergeCommitSha: identical(mergeCommitSha, sdkOmittedValue) ? this.mergeCommitSha : mergeCommitSha as String?,
-    mergeable: identical(mergeable, sdkOmittedValue) ? this.mergeable : mergeable as bool?,
-    mergeableState: identical(mergeableState, sdkOmittedValue) ? this.mergeableState : mergeableState as String?,
-    merged: identical(merged, sdkOmittedValue) ? this.merged : merged as bool?,
-    mergedAt: identical(mergedAt, sdkOmittedValue) ? this.mergedAt : mergedAt as String?,
-    mergedBy: identical(
-      mergedBy,
-      sdkOmittedValue,
-    ) ? this.mergedBy : mergedBy as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMergedBy?,
-    milestone: identical(
-      milestone,
-      sdkOmittedValue,
-    ) ? this.milestone : milestone as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMilestone?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    patchUrl: identical(patchUrl, sdkOmittedValue) ? this.patchUrl : patchUrl as String,
-    rebaseable: identical(rebaseable, sdkOmittedValue) ? this.rebaseable : rebaseable as bool?,
-    requestedReviewers: identical(
-      requestedReviewers,
-      sdkOmittedValue,
-    )
-      ? this.requestedReviewers
-      : requestedReviewers as List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem?>,
-    requestedTeams: identical(
-      requestedTeams,
-      sdkOmittedValue,
-    )
-      ? this.requestedTeams
-      : requestedTeams as List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem>,
-    reviewCommentUrl: identical(reviewCommentUrl, sdkOmittedValue) ? this.reviewCommentUrl : reviewCommentUrl as String,
-    reviewComments: identical(reviewComments, sdkOmittedValue) ? this.reviewComments : reviewComments as int?,
-    reviewCommentsUrl: identical(
-      reviewCommentsUrl,
-      sdkOmittedValue,
-    ) ? this.reviewCommentsUrl : reviewCommentsUrl as String,
-    stack: identical(stack, sdkOmittedValue) ? this.stack : stack as PullRequestStack?,
-    state: identical(
-      state,
-      sdkOmittedValue,
-    ) ? this.state : state as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestState,
-    statusesUrl: identical(statusesUrl, sdkOmittedValue) ? this.statusesUrl : statusesUrl as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    user: identical(
-      user,
-      sdkOmittedValue,
-    ) ? this.user : user as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestUser?,
-  );
+  }) =>
+          WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest(
+            links: identical(
+              links,
+              sdkOmittedValue,
+            )
+                ? this.links
+                : links
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks,
+            activeLockReason: identical(
+              activeLockReason,
+              sdkOmittedValue,
+            )
+                ? this.activeLockReason
+                : activeLockReason
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestActiveLockReason?,
+            additions: identical(additions, sdkOmittedValue)
+                ? this.additions
+                : additions as int?,
+            assignee: identical(
+              assignee,
+              sdkOmittedValue,
+            )
+                ? this.assignee
+                : assignee
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssignee?,
+            assignees: identical(
+              assignees,
+              sdkOmittedValue,
+            )
+                ? this.assignees
+                : assignees as List<
+                    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssigneesItem?>,
+            authorAssociation: identical(
+              authorAssociation,
+              sdkOmittedValue,
+            )
+                ? this.authorAssociation
+                : authorAssociation
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAuthorAssociation,
+            autoMerge: identical(
+              autoMerge,
+              sdkOmittedValue,
+            )
+                ? this.autoMerge
+                : autoMerge
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAutoMerge?,
+            base: identical(
+              base,
+              sdkOmittedValue,
+            )
+                ? this.base
+                : base
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBase,
+            body:
+                identical(body, sdkOmittedValue) ? this.body : body as String?,
+            changedFiles: identical(changedFiles, sdkOmittedValue)
+                ? this.changedFiles
+                : changedFiles as int?,
+            closedAt: identical(closedAt, sdkOmittedValue)
+                ? this.closedAt
+                : closedAt as String?,
+            comments: identical(comments, sdkOmittedValue)
+                ? this.comments
+                : comments as int?,
+            commentsUrl: identical(commentsUrl, sdkOmittedValue)
+                ? this.commentsUrl
+                : commentsUrl as String,
+            commits: identical(commits, sdkOmittedValue)
+                ? this.commits
+                : commits as int?,
+            commitsUrl: identical(commitsUrl, sdkOmittedValue)
+                ? this.commitsUrl
+                : commitsUrl as String,
+            createdAt: identical(createdAt, sdkOmittedValue)
+                ? this.createdAt
+                : createdAt as String,
+            deletions: identical(deletions, sdkOmittedValue)
+                ? this.deletions
+                : deletions as int?,
+            diffUrl: identical(diffUrl, sdkOmittedValue)
+                ? this.diffUrl
+                : diffUrl as String,
+            draft:
+                identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
+            head: identical(
+              head,
+              sdkOmittedValue,
+            )
+                ? this.head
+                : head
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHead,
+            htmlUrl: identical(htmlUrl, sdkOmittedValue)
+                ? this.htmlUrl
+                : htmlUrl as String,
+            id: identical(id, sdkOmittedValue) ? this.id : id as int,
+            issueUrl: identical(issueUrl, sdkOmittedValue)
+                ? this.issueUrl
+                : issueUrl as String,
+            labels: identical(
+              labels,
+              sdkOmittedValue,
+            )
+                ? this.labels
+                : labels as List<
+                    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLabelsItem>,
+            locked: identical(locked, sdkOmittedValue)
+                ? this.locked
+                : locked as bool,
+            maintainerCanModify: identical(
+              maintainerCanModify,
+              sdkOmittedValue,
+            )
+                ? this.maintainerCanModify
+                : maintainerCanModify as bool?,
+            mergeCommitSha: identical(mergeCommitSha, sdkOmittedValue)
+                ? this.mergeCommitSha
+                : mergeCommitSha as String?,
+            mergeable: identical(mergeable, sdkOmittedValue)
+                ? this.mergeable
+                : mergeable as bool?,
+            mergeableState: identical(mergeableState, sdkOmittedValue)
+                ? this.mergeableState
+                : mergeableState as String?,
+            merged: identical(merged, sdkOmittedValue)
+                ? this.merged
+                : merged as bool?,
+            mergedAt: identical(mergedAt, sdkOmittedValue)
+                ? this.mergedAt
+                : mergedAt as String?,
+            mergedBy: identical(
+              mergedBy,
+              sdkOmittedValue,
+            )
+                ? this.mergedBy
+                : mergedBy
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMergedBy?,
+            milestone: identical(
+              milestone,
+              sdkOmittedValue,
+            )
+                ? this.milestone
+                : milestone
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMilestone?,
+            nodeId: identical(nodeId, sdkOmittedValue)
+                ? this.nodeId
+                : nodeId as String,
+            number: identical(number, sdkOmittedValue)
+                ? this.number
+                : number as int,
+            patchUrl: identical(patchUrl, sdkOmittedValue)
+                ? this.patchUrl
+                : patchUrl as String,
+            rebaseable: identical(rebaseable, sdkOmittedValue)
+                ? this.rebaseable
+                : rebaseable as bool?,
+            requestedReviewers: identical(
+              requestedReviewers,
+              sdkOmittedValue,
+            )
+                ? this.requestedReviewers
+                : requestedReviewers as List<
+                    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem?>,
+            requestedTeams: identical(
+              requestedTeams,
+              sdkOmittedValue,
+            )
+                ? this.requestedTeams
+                : requestedTeams as List<
+                    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem>,
+            reviewCommentUrl: identical(reviewCommentUrl, sdkOmittedValue)
+                ? this.reviewCommentUrl
+                : reviewCommentUrl as String,
+            reviewComments: identical(reviewComments, sdkOmittedValue)
+                ? this.reviewComments
+                : reviewComments as int?,
+            reviewCommentsUrl: identical(
+              reviewCommentsUrl,
+              sdkOmittedValue,
+            )
+                ? this.reviewCommentsUrl
+                : reviewCommentsUrl as String,
+            stack: identical(stack, sdkOmittedValue)
+                ? this.stack
+                : stack as PullRequestStack?,
+            state: identical(
+              state,
+              sdkOmittedValue,
+            )
+                ? this.state
+                : state
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestState,
+            statusesUrl: identical(statusesUrl, sdkOmittedValue)
+                ? this.statusesUrl
+                : statusesUrl as String,
+            title: identical(title, sdkOmittedValue)
+                ? this.title
+                : title as String,
+            updatedAt: identical(updatedAt, sdkOmittedValue)
+                ? this.updatedAt
+                : updatedAt as String,
+            url: identical(url, sdkOmittedValue) ? this.url : url as String,
+            user: identical(
+              user,
+              sdkOmittedValue,
+            )
+                ? this.user
+                : user
+                    as WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestUser?,
+          );
 
-  factory WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest(
-    links: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks>(
-      json['_links'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks.fromJson(json['_links'] as Map<String, dynamic>)
-        : null,
-      '_links',
-    ),
-    activeLockReason: json['active_lock_reason'] != null
-      ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestActiveLockReason.fromJson(json['active_lock_reason'] as String)
-      : null,
-    additions: (json['additions'] as num?)?.toInt(),
-    assignee: json['assignee'] != null
-      ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssignee.fromJson(
-      json['assignee'] as Map<String, dynamic>
-    ) : null,
-    assignees: sdkRequired<List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssigneesItem?>>(
-      (json['assignees'] as List?)?.map(
-        (e) => e == null
-          ? null
-          : WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssigneesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'assignees',
-    ),
-    authorAssociation: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAuthorAssociation>(
-      json['author_association'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAuthorAssociation.fromJson(json['author_association'] as String)
-        : null,
-      'author_association',
-    ),
-    autoMerge: json['auto_merge'] != null
-      ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAutoMerge.fromJson(
-      json['auto_merge'] as Map<String, dynamic>
-    ) : null,
-    base: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBase>(
-      json['base'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBase.fromJson(json['base'] as Map<String, dynamic>)
-        : null,
-      'base',
-    ),
-    body: json['body'] as String?,
-    changedFiles: (json['changed_files'] as num?)?.toInt(),
-    closedAt: json['closed_at'] as String?,
-    comments: (json['comments'] as num?)?.toInt(),
-    commentsUrl: sdkRequired<String>(json['comments_url'] as String?, 'comments_url'),
-    commits: (json['commits'] as num?)?.toInt(),
-    commitsUrl: sdkRequired<String>(json['commits_url'] as String?, 'commits_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    deletions: (json['deletions'] as num?)?.toInt(),
-    diffUrl: sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
-    draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
-    head: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHead>(
-      json['head'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHead.fromJson(json['head'] as Map<String, dynamic>)
-        : null,
-      'head',
-    ),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    issueUrl: sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
-    labels: sdkRequired<List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLabelsItem>>(
-      (json['labels'] as List?)?.map(
-        (e) => WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLabelsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'labels',
-    ),
-    locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
-    maintainerCanModify: json['maintainer_can_modify'] as bool?,
-    mergeCommitSha: json['merge_commit_sha'] as String?,
-    mergeable: json['mergeable'] as bool?,
-    mergeableState: json['mergeable_state'] as String?,
-    merged: json['merged'] as bool?,
-    mergedAt: json['merged_at'] as String?,
-    mergedBy: json['merged_by'] != null
-      ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMergedBy.fromJson(
-      json['merged_by'] as Map<String, dynamic>
-    ) : null,
-    milestone: json['milestone'] != null
-      ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMilestone.fromJson(
-      json['milestone'] as Map<String, dynamic>
-    ) : null,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    patchUrl: sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
-    rebaseable: json['rebaseable'] as bool?,
-    requestedReviewers: sdkRequired<List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem?>>(
-      (json['requested_reviewers'] as List?)?.map(
-        (e) => e == null
-          ? null
-          : WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem.fromJson(e)
-      ).toList(),
-      'requested_reviewers',
-    ),
-    requestedTeams: sdkRequired<List<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem>>(
-      (json['requested_teams'] as List?)?.map(
-        (e) => WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'requested_teams',
-    ),
-    reviewCommentUrl: sdkRequired<String>(json['review_comment_url'] as String?, 'review_comment_url'),
-    reviewComments: (json['review_comments'] as num?)?.toInt(),
-    reviewCommentsUrl: sdkRequired<String>(json['review_comments_url'] as String?, 'review_comments_url'),
-    stack: json['stack'] != null ? PullRequestStack.fromJson(json['stack'] as Map<String, dynamic>) : null,
-    state: sdkRequired<WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestState>(
-      json['state'] != null
-        ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestState.fromJson(json['state'] as String)
-        : null,
-      'state',
-    ),
-    statusesUrl: sdkRequired<String>(json['statuses_url'] as String?, 'statuses_url'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    user: json['user'] != null
-      ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestUser.fromJson(json['user'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest(
+            links: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks>(
+              json['_links'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks
+                      .fromJson(json['_links'] as Map<String, dynamic>)
+                  : null,
+              '_links',
+            ),
+            activeLockReason: json['active_lock_reason'] != null
+                ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestActiveLockReason
+                    .fromJson(json['active_lock_reason'] as String)
+                : null,
+            additions: (json['additions'] as num?)?.toInt(),
+            assignee: json['assignee'] != null
+                ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssignee
+                    .fromJson(json['assignee'] as Map<String, dynamic>)
+                : null,
+            assignees: sdkRequired<
+                List<
+                    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssigneesItem?>>(
+              (json['assignees'] as List?)
+                  ?.map((e) => e == null
+                      ? null
+                      : WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssigneesItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'assignees',
+            ),
+            authorAssociation: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAuthorAssociation>(
+              json['author_association'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAuthorAssociation
+                      .fromJson(json['author_association'] as String)
+                  : null,
+              'author_association',
+            ),
+            autoMerge: json['auto_merge'] != null
+                ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAutoMerge
+                    .fromJson(json['auto_merge'] as Map<String, dynamic>)
+                : null,
+            base: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBase>(
+              json['base'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBase
+                      .fromJson(json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            body: json['body'] as String?,
+            changedFiles: (json['changed_files'] as num?)?.toInt(),
+            closedAt: json['closed_at'] as String?,
+            comments: (json['comments'] as num?)?.toInt(),
+            commentsUrl: sdkRequired<String>(
+                json['comments_url'] as String?, 'comments_url'),
+            commits: (json['commits'] as num?)?.toInt(),
+            commitsUrl: sdkRequired<String>(
+                json['commits_url'] as String?, 'commits_url'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            deletions: (json['deletions'] as num?)?.toInt(),
+            diffUrl:
+                sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
+            draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
+            head: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHead>(
+              json['head'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHead
+                      .fromJson(json['head'] as Map<String, dynamic>)
+                  : null,
+              'head',
+            ),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            issueUrl:
+                sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
+            labels: sdkRequired<
+                List<
+                    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLabelsItem>>(
+              (json['labels'] as List?)
+                  ?.map((e) =>
+                      WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLabelsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'labels',
+            ),
+            locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
+            maintainerCanModify: json['maintainer_can_modify'] as bool?,
+            mergeCommitSha: json['merge_commit_sha'] as String?,
+            mergeable: json['mergeable'] as bool?,
+            mergeableState: json['mergeable_state'] as String?,
+            merged: json['merged'] as bool?,
+            mergedAt: json['merged_at'] as String?,
+            mergedBy: json['merged_by'] != null
+                ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMergedBy
+                    .fromJson(json['merged_by'] as Map<String, dynamic>)
+                : null,
+            milestone: json['milestone'] != null
+                ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMilestone
+                    .fromJson(json['milestone'] as Map<String, dynamic>)
+                : null,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            patchUrl:
+                sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
+            rebaseable: json['rebaseable'] as bool?,
+            requestedReviewers: sdkRequired<
+                List<
+                    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem?>>(
+              (json['requested_reviewers'] as List?)
+                  ?.map((e) => e == null
+                      ? null
+                      : WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem
+                          .fromJson(e))
+                  .toList(),
+              'requested_reviewers',
+            ),
+            requestedTeams: sdkRequired<
+                List<
+                    WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem>>(
+              (json['requested_teams'] as List?)
+                  ?.map((e) =>
+                      WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'requested_teams',
+            ),
+            reviewCommentUrl: sdkRequired<String>(
+                json['review_comment_url'] as String?, 'review_comment_url'),
+            reviewComments: (json['review_comments'] as num?)?.toInt(),
+            reviewCommentsUrl: sdkRequired<String>(
+                json['review_comments_url'] as String?, 'review_comments_url'),
+            stack: json['stack'] != null
+                ? PullRequestStack.fromJson(
+                    json['stack'] as Map<String, dynamic>)
+                : null,
+            state: sdkRequired<
+                WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestState>(
+              json['state'] != null
+                  ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestState
+                      .fromJson(json['state'] as String)
+                  : null,
+              'state',
+            ),
+            statusesUrl: sdkRequired<String>(
+                json['statuses_url'] as String?, 'statuses_url'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            user: json['user'] != null
+                ? WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestUser
+                    .fromJson(json['user'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    '_links': links.toJson(),
-    'active_lock_reason': activeLockReason?.toJson(),
-    if (additions case final value?) 'additions': value,
-    'assignee': assignee?.toJson(),
-    'assignees': assignees.map((item) => item?.toJson()).toList(),
-    'author_association': authorAssociation.toJson(),
-    'auto_merge': autoMerge?.toJson(),
-    'base': base.toJson(),
-    'body': body,
-    if (changedFiles case final value?) 'changed_files': value,
-    'closed_at': closedAt,
-    if (comments case final value?) 'comments': value,
-    'comments_url': commentsUrl,
-    if (commits case final value?) 'commits': value,
-    'commits_url': commitsUrl,
-    'created_at': createdAt,
-    if (deletions case final value?) 'deletions': value,
-    'diff_url': diffUrl,
-    'draft': draft,
-    'head': head.toJson(),
-    'html_url': htmlUrl,
-    'id': id,
-    'issue_url': issueUrl,
-    'labels': labels.map((item) => item.toJson()).toList(),
-    'locked': locked,
-    if (maintainerCanModify case final value?) 'maintainer_can_modify': value,
-    'merge_commit_sha': mergeCommitSha,
-    if (mergeable case final value?) 'mergeable': value,
-    if (mergeableState case final value?) 'mergeable_state': value,
-    if (merged case final value?) 'merged': value,
-    'merged_at': mergedAt,
-    if (mergedBy case final value?) 'merged_by': value.toJson(),
-    'milestone': milestone?.toJson(),
-    'node_id': nodeId,
-    'number': number,
-    'patch_url': patchUrl,
-    if (rebaseable case final value?) 'rebaseable': value,
-    'requested_reviewers': requestedReviewers.map((item) => item?.toJson()).toList(),
-    'requested_teams': requestedTeams.map((item) => item.toJson()).toList(),
-    'review_comment_url': reviewCommentUrl,
-    if (reviewComments case final value?) 'review_comments': value,
-    'review_comments_url': reviewCommentsUrl,
-    if (stack case final value?) 'stack': value.toJson(),
-    'state': state.toJson(),
-    'statuses_url': statusesUrl,
-    'title': title,
-    'updated_at': updatedAt,
-    'url': url,
-    'user': user?.toJson(),
-  };
+        '_links': links.toJson(),
+        'active_lock_reason': activeLockReason?.toJson(),
+        if (additions case final value?) 'additions': value,
+        'assignee': assignee?.toJson(),
+        'assignees': assignees.map((item) => item?.toJson()).toList(),
+        'author_association': authorAssociation.toJson(),
+        'auto_merge': autoMerge?.toJson(),
+        'base': base.toJson(),
+        'body': body,
+        if (changedFiles case final value?) 'changed_files': value,
+        'closed_at': closedAt,
+        if (comments case final value?) 'comments': value,
+        'comments_url': commentsUrl,
+        if (commits case final value?) 'commits': value,
+        'commits_url': commitsUrl,
+        'created_at': createdAt,
+        if (deletions case final value?) 'deletions': value,
+        'diff_url': diffUrl,
+        'draft': draft,
+        'head': head.toJson(),
+        'html_url': htmlUrl,
+        'id': id,
+        'issue_url': issueUrl,
+        'labels': labels.map((item) => item.toJson()).toList(),
+        'locked': locked,
+        if (maintainerCanModify case final value?)
+          'maintainer_can_modify': value,
+        'merge_commit_sha': mergeCommitSha,
+        if (mergeable case final value?) 'mergeable': value,
+        if (mergeableState case final value?) 'mergeable_state': value,
+        if (merged case final value?) 'merged': value,
+        'merged_at': mergedAt,
+        if (mergedBy case final value?) 'merged_by': value.toJson(),
+        'milestone': milestone?.toJson(),
+        'node_id': nodeId,
+        'number': number,
+        'patch_url': patchUrl,
+        if (rebaseable case final value?) 'rebaseable': value,
+        'requested_reviewers':
+            requestedReviewers.map((item) => item?.toJson()).toList(),
+        'requested_teams': requestedTeams.map((item) => item.toJson()).toList(),
+        'review_comment_url': reviewCommentUrl,
+        if (reviewComments case final value?) 'review_comments': value,
+        'review_comments_url': reviewCommentsUrl,
+        if (stack case final value?) 'stack': value.toJson(),
+        'state': state.toJson(),
+        'statuses_url': statusesUrl,
+        'title': title,
+        'updated_at': updatedAt,
+        'url': url,
+        'user': user?.toJson(),
+      };
 }

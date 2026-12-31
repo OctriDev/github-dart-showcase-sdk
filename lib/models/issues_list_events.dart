@@ -8,28 +8,39 @@ part of 'issues.dart';
 class AssignedIssueEvent implements SdkJsonModel {
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `string` value serialized in the `url` wire field.
   final String url;
+
   /// A GitHub user.
   final SimpleUser actor;
+
   /// Required `string` value serialized in the `event` wire field.
   final String event;
+
   /// Required `string` value serialized in the `commit_id` wire field.
   final String? commitId;
+
   /// Required `string` value serialized in the `commit_url` wire field.
   final String? commitUrl;
+
   /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final Integration? performedViaGithubApp;
+
   /// A GitHub user.
   final SimpleUser assignee;
+
   /// A GitHub user.
   final SimpleUser assigner;
+
   /// The intent behind an agent's action on an issue, including the rationale and confidence. Present (and `null` when
   /// the event carried no agent intent) on supported event types while the issue suggestions feature is enabled for the
   /// repository; the property is omitted entirely when the feature is disabled or the event type does not support
@@ -79,91 +90,135 @@ class AssignedIssueEvent implements SdkJsonModel {
     Object? assignee = sdkOmittedValue,
     Object? assigner = sdkOmittedValue,
     Object? intent = sdkOmittedValue,
-  }) => AssignedIssueEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as Integration?,
-    assignee: identical(assignee, sdkOmittedValue) ? this.assignee : assignee as SimpleUser,
-    assigner: identical(assigner, sdkOmittedValue) ? this.assigner : assigner as SimpleUser,
-    intent: identical(intent, sdkOmittedValue) ? this.intent : intent as NullableIssueEventIntent?,
-  );
+  }) =>
+      AssignedIssueEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as Integration?,
+        assignee: identical(assignee, sdkOmittedValue)
+            ? this.assignee
+            : assignee as SimpleUser,
+        assigner: identical(assigner, sdkOmittedValue)
+            ? this.assigner
+            : assigner as SimpleUser,
+        intent: identical(intent, sdkOmittedValue)
+            ? this.intent
+            : intent as NullableIssueEventIntent?,
+      );
 
-  factory AssignedIssueEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AssignedIssueEvent(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    actor: sdkRequired<SimpleUser>(
-      json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    commitId: json['commit_id'] as String?,
-    commitUrl: json['commit_url'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    performedViaGithubApp: json['performed_via_github_app'] != null ? Integration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    assignee: sdkRequired<SimpleUser>(
-      json['assignee'] != null ? SimpleUser.fromJson(json['assignee'] as Map<String, dynamic>) : null,
-      'assignee',
-    ),
-    assigner: sdkRequired<SimpleUser>(
-      json['assigner'] != null ? SimpleUser.fromJson(json['assigner'] as Map<String, dynamic>) : null,
-      'assigner',
-    ),
-    intent: json['intent'] != null ? NullableIssueEventIntent.fromJson(json['intent'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AssignedIssueEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssignedIssueEvent(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            actor: sdkRequired<SimpleUser>(
+              json['actor'] != null
+                  ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            commitId: json['commit_id'] as String?,
+            commitUrl: json['commit_url'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? Integration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+            assignee: sdkRequired<SimpleUser>(
+              json['assignee'] != null
+                  ? SimpleUser.fromJson(
+                      json['assignee'] as Map<String, dynamic>)
+                  : null,
+              'assignee',
+            ),
+            assigner: sdkRequired<SimpleUser>(
+              json['assigner'] != null
+                  ? SimpleUser.fromJson(
+                      json['assigner'] as Map<String, dynamic>)
+                  : null,
+              'assigner',
+            ),
+            intent: json['intent'] != null
+                ? NullableIssueEventIntent.fromJson(
+                    json['intent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'actor': actor.toJson(),
-    'event': event,
-    'commit_id': commitId,
-    'commit_url': commitUrl,
-    'created_at': createdAt,
-    'performed_via_github_app': performedViaGithubApp?.toJson(),
-    'assignee': assignee.toJson(),
-    'assigner': assigner.toJson(),
-    if (intent case final value?) 'intent': value.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'actor': actor.toJson(),
+        'event': event,
+        'commit_id': commitId,
+        'commit_url': commitUrl,
+        'created_at': createdAt,
+        'performed_via_github_app': performedViaGithubApp?.toJson(),
+        'assignee': assignee.toJson(),
+        'assigner': assigner.toJson(),
+        if (intent case final value?) 'intent': value.toJson(),
+      };
 }
 
 /// Unassigned Issue Event
 class UnassignedIssueEvent implements SdkJsonModel {
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `string` value serialized in the `url` wire field.
   final String url;
+
   /// A GitHub user.
   final SimpleUser actor;
+
   /// Required `string` value serialized in the `event` wire field.
   final String event;
+
   /// Required `string` value serialized in the `commit_id` wire field.
   final String? commitId;
+
   /// Required `string` value serialized in the `commit_url` wire field.
   final String? commitUrl;
+
   /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final NullableIntegration? performedViaGithubApp;
+
   /// A GitHub user.
   final SimpleUser assignee;
+
   /// A GitHub user.
   final SimpleUser assigner;
 
@@ -207,60 +262,89 @@ class UnassignedIssueEvent implements SdkJsonModel {
     Object? performedViaGithubApp = sdkOmittedValue,
     Object? assignee = sdkOmittedValue,
     Object? assigner = sdkOmittedValue,
-  }) => UnassignedIssueEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-    assignee: identical(assignee, sdkOmittedValue) ? this.assignee : assignee as SimpleUser,
-    assigner: identical(assigner, sdkOmittedValue) ? this.assigner : assigner as SimpleUser,
-  );
+  }) =>
+      UnassignedIssueEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+        assignee: identical(assignee, sdkOmittedValue)
+            ? this.assignee
+            : assignee as SimpleUser,
+        assigner: identical(assigner, sdkOmittedValue)
+            ? this.assigner
+            : assigner as SimpleUser,
+      );
 
-  factory UnassignedIssueEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UnassignedIssueEvent(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    actor: sdkRequired<SimpleUser>(
-      json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    commitId: json['commit_id'] as String?,
-    commitUrl: json['commit_url'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    assignee: sdkRequired<SimpleUser>(
-      json['assignee'] != null ? SimpleUser.fromJson(json['assignee'] as Map<String, dynamic>) : null,
-      'assignee',
-    ),
-    assigner: sdkRequired<SimpleUser>(
-      json['assigner'] != null ? SimpleUser.fromJson(json['assigner'] as Map<String, dynamic>) : null,
-      'assigner',
-    ),
-  ), json);
+  factory UnassignedIssueEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UnassignedIssueEvent(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            actor: sdkRequired<SimpleUser>(
+              json['actor'] != null
+                  ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            commitId: json['commit_id'] as String?,
+            commitUrl: json['commit_url'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+            assignee: sdkRequired<SimpleUser>(
+              json['assignee'] != null
+                  ? SimpleUser.fromJson(
+                      json['assignee'] as Map<String, dynamic>)
+                  : null,
+              'assignee',
+            ),
+            assigner: sdkRequired<SimpleUser>(
+              json['assigner'] != null
+                  ? SimpleUser.fromJson(
+                      json['assigner'] as Map<String, dynamic>)
+                  : null,
+              'assigner',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'actor': actor.toJson(),
-    'event': event,
-    'commit_id': commitId,
-    'commit_url': commitUrl,
-    'created_at': createdAt,
-    'performed_via_github_app': performedViaGithubApp?.toJson(),
-    'assignee': assignee.toJson(),
-    'assigner': assigner.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'actor': actor.toJson(),
+        'event': event,
+        'commit_id': commitId,
+        'commit_url': commitUrl,
+        'created_at': createdAt,
+        'performed_via_github_app': performedViaGithubApp?.toJson(),
+        'assignee': assignee.toJson(),
+        'assigner': assigner.toJson(),
+      };
 }

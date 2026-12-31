@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class GitNamespace {
   final ClientConfig _config;
   GitNamespace(ClientConfig config) : _config = config;
+
   /// Creates a Git blob in a repository from the supplied content. Provide `content` and, if needed, set `encoding` to
   /// control how the content is decoded; the default encoding is UTF-8. A 201 response returns the blob's URL and SHA.
   Future<ShortBlob> createBlob(
@@ -38,7 +39,11 @@ class GitNamespace {
       required String repo,
       required String fileSha,
       RequestOptions? requestOptions}) async {
-    return git_methods.gitGetBlob(_config, owner: owner, repo: repo, fileSha: fileSha, requestOptions: requestOptions);
+    return git_methods.gitGetBlob(_config,
+        owner: owner,
+        repo: repo,
+        fileSha: fileSha,
+        requestOptions: requestOptions);
   }
 
   /// Creates a new Git [commit object](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects). **Signature
@@ -132,7 +137,8 @@ class GitNamespace {
       required String repo,
       required String ref,
       RequestOptions? requestOptions}) async {
-    return git_methods.gitListMatchingRefs(_config, owner: owner, repo: repo, ref: ref, requestOptions: requestOptions);
+    return git_methods.gitListMatchingRefs(_config,
+        owner: owner, repo: repo, ref: ref, requestOptions: requestOptions);
   }
 
   /// Returns a single reference from your Git database. The `:ref` in the URL must be formatted as `heads/&lt;branch
@@ -146,7 +152,8 @@ class GitNamespace {
       required String repo,
       required String ref,
       RequestOptions? requestOptions}) async {
-    return git_methods.gitGetRef(_config, owner: owner, repo: repo, ref: ref, requestOptions: requestOptions);
+    return git_methods.gitGetRef(_config,
+        owner: owner, repo: repo, ref: ref, requestOptions: requestOptions);
   }
 
   /// Creates a reference for your repository. You are unable to create new references for empty repositories, even if
@@ -196,7 +203,8 @@ class GitNamespace {
       required String repo,
       required String ref,
       RequestOptions? requestOptions}) async {
-    return git_methods.gitDeleteRef(_config, owner: owner, repo: repo, ref: ref, requestOptions: requestOptions);
+    return git_methods.gitDeleteRef(_config,
+        owner: owner, repo: repo, ref: ref, requestOptions: requestOptions);
   }
 
   /// Note that creating a tag object does not create the reference that makes a tag in Git. If you want to create an
@@ -267,7 +275,11 @@ class GitNamespace {
       required String repo,
       required String tagSha,
       RequestOptions? requestOptions}) async {
-    return git_methods.gitGetTag(_config, owner: owner, repo: repo, tagSha: tagSha, requestOptions: requestOptions);
+    return git_methods.gitGetTag(_config,
+        owner: owner,
+        repo: repo,
+        tagSha: tagSha,
+        requestOptions: requestOptions);
   }
 
   /// The tree creation API accepts nested entries. If you specify both a tree and a nested path modifying that tree,
@@ -312,5 +324,4 @@ class GitNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

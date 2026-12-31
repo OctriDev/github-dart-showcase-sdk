@@ -4,14 +4,18 @@
 part of 'inline.dart';
 
 // Inline operation models
-class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict
+    implements SdkJsonModel {
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Gitignore-style changed-file path globs.
   final List<String>? paths;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflictWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflictWriteScope?
+      writeScope;
 
   const AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict({
     this.query,
@@ -19,54 +23,74 @@ class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConfli
     this.writeScope,
   });
 
-  AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict Function({
+  AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict
+      Function({
     String? query,
     List<String>? paths,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflictWriteScope? writeScope,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflictWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict _copyWith({
+  AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict
+      _copyWith({
     Object? query = sdkOmittedValue,
     Object? paths = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    paths: identical(paths, sdkOmittedValue) ? this.paths : paths as List<String>?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    )
-      ? this.writeScope
-      : writeScope as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflictWriteScope?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict(
+            query: identical(query, sdkOmittedValue)
+                ? this.query
+                : query as String?,
+            paths: identical(paths, sdkOmittedValue)
+                ? this.paths
+                : paths as List<String>?,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflictWriteScope?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict(
-    query: json['query'] as String?,
-    paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflictWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict(
+            query: json['query'] as String?,
+            paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflictWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (query case final value?) 'query': value,
-    if (paths case final value?) 'paths': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (query case final value?) 'query': value,
+        if (paths case final value?) 'paths': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted
+    implements SdkJsonModel {
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Gitignore-style changed-file path globs.
   final List<String>? paths;
+
   /// Submitted review states to match.
-  final List<AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem> states;
+  final List<
+          AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem>
+      states;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope?
+      writeScope;
 
   const AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted({
     this.query,
@@ -75,67 +99,90 @@ class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmi
     this.writeScope,
   });
 
-  AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted Function({
+  AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted
+      Function({
     String? query,
     List<String>? paths,
-    List<AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem> states,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope? writeScope,
+    List<AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem>
+        states,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted _copyWith({
+  AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted
+      _copyWith({
     Object? query = sdkOmittedValue,
     Object? paths = sdkOmittedValue,
     Object? states = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    paths: identical(paths, sdkOmittedValue) ? this.paths : paths as List<String>?,
-    states: identical(
-      states,
-      sdkOmittedValue,
-    )
-      ? this.states
-      : states as List<AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem>,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    )
-      ? this.writeScope
-      : writeScope as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted(
+            query: identical(query, sdkOmittedValue)
+                ? this.query
+                : query as String?,
+            paths: identical(paths, sdkOmittedValue)
+                ? this.paths
+                : paths as List<String>?,
+            states: identical(
+              states,
+              sdkOmittedValue,
+            )
+                ? this.states
+                : states as List<
+                    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem>,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted(
-    query: json['query'] as String?,
-    paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
-    states: sdkRequired<List<AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem>>(
-      (json['states'] as List?)?.map(
-        (e) => AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem.fromJson(e as String)
-      ).toList(),
-      'states',
-    ),
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted(
+            query: json['query'] as String?,
+            paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
+            states: sdkRequired<
+                List<
+                    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem>>(
+              (json['states'] as List?)
+                  ?.map((e) =>
+                      AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem
+                          .fromJson(e as String))
+                  .toList(),
+              'states',
+            ),
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (query case final value?) 'query': value,
-    if (paths case final value?) 'paths': value,
-    'states': states.map((item) => item.toJson()).toList(),
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (query case final value?) 'query': value,
+        if (paths case final value?) 'paths': value,
+        'states': states.map((item) => item.toJson()).toList(),
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested
+    implements SdkJsonModel {
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Gitignore-style changed-file path globs.
   final List<String>? paths;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope?
+      writeScope;
 
   const AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested({
     this.query,
@@ -143,116 +190,166 @@ class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewReque
     this.writeScope,
   });
 
-  AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested Function({
+  AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested
+      Function({
     String? query,
     List<String>? paths,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope? writeScope,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested _copyWith({
+  AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested
+      _copyWith({
     Object? query = sdkOmittedValue,
     Object? paths = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    paths: identical(paths, sdkOmittedValue) ? this.paths : paths as List<String>?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    )
-      ? this.writeScope
-      : writeScope as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested(
+            query: identical(query, sdkOmittedValue)
+                ? this.query
+                : query as String?,
+            paths: identical(paths, sdkOmittedValue)
+                ? this.paths
+                : paths as List<String>?,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested(
-    query: json['query'] as String?,
-    paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested(
+            query: json['query'] as String?,
+            paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (query case final value?) 'query': value,
-    if (paths case final value?) 'paths': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (query case final value?) 'query': value,
+        if (paths case final value?) 'paths': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted
+    implements SdkJsonModel {
   /// Upstream Automation IDs in the same repository.
   final List<String> automationIds;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompletedWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompletedWriteScope?
+      writeScope;
 
   const AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted({
     required this.automationIds,
     this.writeScope,
   });
 
-  AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted Function({
+  AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted
+      Function({
     List<String> automationIds,
-    AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompletedWriteScope? writeScope,
+    AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompletedWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted _copyWith({
+  AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted
+      _copyWith({
     Object? automationIds = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted(
-    automationIds: identical(automationIds, sdkOmittedValue) ? this.automationIds : automationIds as List<String>,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    )
-      ? this.writeScope
-      : writeScope as AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompletedWriteScope?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted(
+            automationIds: identical(automationIds, sdkOmittedValue)
+                ? this.automationIds
+                : automationIds as List<String>,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompletedWriteScope?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted(
-    automationIds: sdkRequired<List<String>>(
-      (json['automation_ids'] as List?)?.map((e) => e as String).toList(),
-      'automation_ids',
-    ),
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompletedWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted(
+            automationIds: sdkRequired<List<String>>(
+              (json['automation_ids'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'automation_ids',
+            ),
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompletedWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'automation_ids': automationIds,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        'automation_ids': automationIds,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
 /// Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed, trigger-specific
 /// configuration schema.
-class AgentAutomationsCreateRepoAutomationResponseTriggers implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationResponseTriggers
+    implements SdkJsonModel {
   final AgentAutomationsCreateRepoAutomationResponseTriggersInterval? interval;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersIssueOpened? issueOpened;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersIssueLabeled? issueLabeled;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun? workflowRun;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened? pullRequestOpened;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronize? pullRequestSynchronize;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMerged? pullRequestMerged;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersIssueComment? issueComment;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment? pullRequestComment;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened? discussionOpened;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdated? discussionUpdated;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionComment? discussionComment;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned? issueAssigned;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned? pullRequestAssigned;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded? subIssueAdded;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview? pullRequestReadyForReview;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled? pullRequestLabeled;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict? pullRequestMergeConflict;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted? pullRequestReviewSubmitted;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested? pullRequestReviewRequested;
-  final AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted? automationCompleted;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersIssueOpened?
+      issueOpened;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersIssueLabeled?
+      issueLabeled;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun?
+      workflowRun;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened?
+      pullRequestOpened;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronize?
+      pullRequestSynchronize;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMerged?
+      pullRequestMerged;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersIssueComment?
+      issueComment;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment?
+      pullRequestComment;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened?
+      discussionOpened;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdated?
+      discussionUpdated;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionComment?
+      discussionComment;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned?
+      issueAssigned;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned?
+      pullRequestAssigned;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded?
+      subIssueAdded;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview?
+      pullRequestReadyForReview;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled?
+      pullRequestLabeled;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict?
+      pullRequestMergeConflict;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted?
+      pullRequestReviewSubmitted;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested?
+      pullRequestReviewRequested;
+  final AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted?
+      automationCompleted;
 
   const AgentAutomationsCreateRepoAutomationResponseTriggers({
     this.interval,
@@ -280,26 +377,46 @@ class AgentAutomationsCreateRepoAutomationResponseTriggers implements SdkJsonMod
 
   AgentAutomationsCreateRepoAutomationResponseTriggers Function({
     AgentAutomationsCreateRepoAutomationResponseTriggersInterval? interval,
-    AgentAutomationsCreateRepoAutomationResponseTriggersIssueOpened? issueOpened,
-    AgentAutomationsCreateRepoAutomationResponseTriggersIssueLabeled? issueLabeled,
-    AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun? workflowRun,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened? pullRequestOpened,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronize? pullRequestSynchronize,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMerged? pullRequestMerged,
-    AgentAutomationsCreateRepoAutomationResponseTriggersIssueComment? issueComment,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment? pullRequestComment,
-    AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened? discussionOpened,
-    AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdated? discussionUpdated,
-    AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionComment? discussionComment,
-    AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned? issueAssigned,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned? pullRequestAssigned,
-    AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded? subIssueAdded,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview? pullRequestReadyForReview,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled? pullRequestLabeled,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict? pullRequestMergeConflict,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted? pullRequestReviewSubmitted,
-    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested? pullRequestReviewRequested,
-    AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted? automationCompleted,
+    AgentAutomationsCreateRepoAutomationResponseTriggersIssueOpened?
+        issueOpened,
+    AgentAutomationsCreateRepoAutomationResponseTriggersIssueLabeled?
+        issueLabeled,
+    AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun?
+        workflowRun,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened?
+        pullRequestOpened,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronize?
+        pullRequestSynchronize,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMerged?
+        pullRequestMerged,
+    AgentAutomationsCreateRepoAutomationResponseTriggersIssueComment?
+        issueComment,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment?
+        pullRequestComment,
+    AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened?
+        discussionOpened,
+    AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdated?
+        discussionUpdated,
+    AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionComment?
+        discussionComment,
+    AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned?
+        issueAssigned,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned?
+        pullRequestAssigned,
+    AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded?
+        subIssueAdded,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview?
+        pullRequestReadyForReview,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled?
+        pullRequestLabeled,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict?
+        pullRequestMergeConflict,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted?
+        pullRequestReviewSubmitted,
+    AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested?
+        pullRequestReviewRequested,
+    AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted?
+        automationCompleted,
   }) get copyWith => _copyWith;
 
   AgentAutomationsCreateRepoAutomationResponseTriggers _copyWith({
@@ -324,256 +441,332 @@ class AgentAutomationsCreateRepoAutomationResponseTriggers implements SdkJsonMod
     Object? pullRequestReviewSubmitted = sdkOmittedValue,
     Object? pullRequestReviewRequested = sdkOmittedValue,
     Object? automationCompleted = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationResponseTriggers(
-    interval: identical(
-      interval,
-      sdkOmittedValue,
-    ) ? this.interval : interval as AgentAutomationsCreateRepoAutomationResponseTriggersInterval?,
-    issueOpened: identical(
-      issueOpened,
-      sdkOmittedValue,
-    ) ? this.issueOpened : issueOpened as AgentAutomationsCreateRepoAutomationResponseTriggersIssueOpened?,
-    issueLabeled: identical(
-      issueLabeled,
-      sdkOmittedValue,
-    ) ? this.issueLabeled : issueLabeled as AgentAutomationsCreateRepoAutomationResponseTriggersIssueLabeled?,
-    workflowRun: identical(
-      workflowRun,
-      sdkOmittedValue,
-    ) ? this.workflowRun : workflowRun as AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun?,
-    pullRequestOpened: identical(
-      pullRequestOpened,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestOpened
-      : pullRequestOpened as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened?,
-    pullRequestSynchronize: identical(
-      pullRequestSynchronize,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestSynchronize
-      : pullRequestSynchronize as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronize?,
-    pullRequestMerged: identical(
-      pullRequestMerged,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestMerged
-      : pullRequestMerged as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMerged?,
-    issueComment: identical(
-      issueComment,
-      sdkOmittedValue,
-    ) ? this.issueComment : issueComment as AgentAutomationsCreateRepoAutomationResponseTriggersIssueComment?,
-    pullRequestComment: identical(
-      pullRequestComment,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestComment
-      : pullRequestComment as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment?,
-    discussionOpened: identical(
-      discussionOpened,
-      sdkOmittedValue,
-    )
-      ? this.discussionOpened
-      : discussionOpened as AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened?,
-    discussionUpdated: identical(
-      discussionUpdated,
-      sdkOmittedValue,
-    )
-      ? this.discussionUpdated
-      : discussionUpdated as AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdated?,
-    discussionComment: identical(
-      discussionComment,
-      sdkOmittedValue,
-    )
-      ? this.discussionComment
-      : discussionComment as AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionComment?,
-    issueAssigned: identical(
-      issueAssigned,
-      sdkOmittedValue,
-    ) ? this.issueAssigned : issueAssigned as AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned?,
-    pullRequestAssigned: identical(
-      pullRequestAssigned,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestAssigned
-      : pullRequestAssigned as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned?,
-    subIssueAdded: identical(
-      subIssueAdded,
-      sdkOmittedValue,
-    ) ? this.subIssueAdded : subIssueAdded as AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded?,
-    pullRequestReadyForReview: identical(
-      pullRequestReadyForReview,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestReadyForReview
-      : pullRequestReadyForReview as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview?,
-    pullRequestLabeled: identical(
-      pullRequestLabeled,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestLabeled
-      : pullRequestLabeled as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled?,
-    pullRequestMergeConflict: identical(
-      pullRequestMergeConflict,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestMergeConflict
-      : pullRequestMergeConflict as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict?,
-    pullRequestReviewSubmitted: identical(
-      pullRequestReviewSubmitted,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestReviewSubmitted
-      : pullRequestReviewSubmitted as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted?,
-    pullRequestReviewRequested: identical(
-      pullRequestReviewRequested,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestReviewRequested
-      : pullRequestReviewRequested as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested?,
-    automationCompleted: identical(
-      automationCompleted,
-      sdkOmittedValue,
-    )
-      ? this.automationCompleted
-      : automationCompleted as AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted?,
-  );
+  }) =>
+      AgentAutomationsCreateRepoAutomationResponseTriggers(
+        interval: identical(
+          interval,
+          sdkOmittedValue,
+        )
+            ? this.interval
+            : interval
+                as AgentAutomationsCreateRepoAutomationResponseTriggersInterval?,
+        issueOpened: identical(
+          issueOpened,
+          sdkOmittedValue,
+        )
+            ? this.issueOpened
+            : issueOpened
+                as AgentAutomationsCreateRepoAutomationResponseTriggersIssueOpened?,
+        issueLabeled: identical(
+          issueLabeled,
+          sdkOmittedValue,
+        )
+            ? this.issueLabeled
+            : issueLabeled
+                as AgentAutomationsCreateRepoAutomationResponseTriggersIssueLabeled?,
+        workflowRun: identical(
+          workflowRun,
+          sdkOmittedValue,
+        )
+            ? this.workflowRun
+            : workflowRun
+                as AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun?,
+        pullRequestOpened: identical(
+          pullRequestOpened,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestOpened
+            : pullRequestOpened
+                as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened?,
+        pullRequestSynchronize: identical(
+          pullRequestSynchronize,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestSynchronize
+            : pullRequestSynchronize
+                as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronize?,
+        pullRequestMerged: identical(
+          pullRequestMerged,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestMerged
+            : pullRequestMerged
+                as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMerged?,
+        issueComment: identical(
+          issueComment,
+          sdkOmittedValue,
+        )
+            ? this.issueComment
+            : issueComment
+                as AgentAutomationsCreateRepoAutomationResponseTriggersIssueComment?,
+        pullRequestComment: identical(
+          pullRequestComment,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestComment
+            : pullRequestComment
+                as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment?,
+        discussionOpened: identical(
+          discussionOpened,
+          sdkOmittedValue,
+        )
+            ? this.discussionOpened
+            : discussionOpened
+                as AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened?,
+        discussionUpdated: identical(
+          discussionUpdated,
+          sdkOmittedValue,
+        )
+            ? this.discussionUpdated
+            : discussionUpdated
+                as AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdated?,
+        discussionComment: identical(
+          discussionComment,
+          sdkOmittedValue,
+        )
+            ? this.discussionComment
+            : discussionComment
+                as AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionComment?,
+        issueAssigned: identical(
+          issueAssigned,
+          sdkOmittedValue,
+        )
+            ? this.issueAssigned
+            : issueAssigned
+                as AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned?,
+        pullRequestAssigned: identical(
+          pullRequestAssigned,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestAssigned
+            : pullRequestAssigned
+                as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned?,
+        subIssueAdded: identical(
+          subIssueAdded,
+          sdkOmittedValue,
+        )
+            ? this.subIssueAdded
+            : subIssueAdded
+                as AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded?,
+        pullRequestReadyForReview: identical(
+          pullRequestReadyForReview,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReadyForReview
+            : pullRequestReadyForReview
+                as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview?,
+        pullRequestLabeled: identical(
+          pullRequestLabeled,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestLabeled
+            : pullRequestLabeled
+                as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled?,
+        pullRequestMergeConflict: identical(
+          pullRequestMergeConflict,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestMergeConflict
+            : pullRequestMergeConflict
+                as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict?,
+        pullRequestReviewSubmitted: identical(
+          pullRequestReviewSubmitted,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReviewSubmitted
+            : pullRequestReviewSubmitted
+                as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted?,
+        pullRequestReviewRequested: identical(
+          pullRequestReviewRequested,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReviewRequested
+            : pullRequestReviewRequested
+                as AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested?,
+        automationCompleted: identical(
+          automationCompleted,
+          sdkOmittedValue,
+        )
+            ? this.automationCompleted
+            : automationCompleted
+                as AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted?,
+      );
 
-  factory AgentAutomationsCreateRepoAutomationResponseTriggers.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationResponseTriggers(
-    interval: json['interval'] != null ? AgentAutomationsCreateRepoAutomationResponseTriggersInterval.fromJson(
-      json['interval'] as Map<String, dynamic>
-    ) : null,
-    issueOpened: json['issue_opened'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersIssueOpened.fromJson(
-      json['issue_opened'] as Map<String, dynamic>
-    ) : null,
-    issueLabeled: json['issue_labeled'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersIssueLabeled.fromJson(
-      json['issue_labeled'] as Map<String, dynamic>
-    ) : null,
-    workflowRun: json['workflow_run'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun.fromJson(
-      json['workflow_run'] as Map<String, dynamic>
-    ) : null,
-    pullRequestOpened: json['pull_request_opened'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened.fromJson(
-      json['pull_request_opened'] as Map<String, dynamic>
-    ) : null,
-    pullRequestSynchronize: json['pull_request_synchronize'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronize.fromJson(
-      json['pull_request_synchronize'] as Map<String, dynamic>
-    ) : null,
-    pullRequestMerged: json['pull_request_merged'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMerged.fromJson(
-      json['pull_request_merged'] as Map<String, dynamic>
-    ) : null,
-    issueComment: json['issue_comment'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersIssueComment.fromJson(
-      json['issue_comment'] as Map<String, dynamic>
-    ) : null,
-    pullRequestComment: json['pull_request_comment'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment.fromJson(
-      json['pull_request_comment'] as Map<String, dynamic>
-    ) : null,
-    discussionOpened: json['discussion_opened'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened.fromJson(
-      json['discussion_opened'] as Map<String, dynamic>
-    ) : null,
-    discussionUpdated: json['discussion_updated'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdated.fromJson(
-      json['discussion_updated'] as Map<String, dynamic>
-    ) : null,
-    discussionComment: json['discussion_comment'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionComment.fromJson(
-      json['discussion_comment'] as Map<String, dynamic>
-    ) : null,
-    issueAssigned: json['issue_assigned'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned.fromJson(
-      json['issue_assigned'] as Map<String, dynamic>
-    ) : null,
-    pullRequestAssigned: json['pull_request_assigned'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned.fromJson(
-      json['pull_request_assigned'] as Map<String, dynamic>
-    ) : null,
-    subIssueAdded: json['sub_issue_added'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded.fromJson(
-      json['sub_issue_added'] as Map<String, dynamic>
-    ) : null,
-    pullRequestReadyForReview: json['pull_request_ready_for_review'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview.fromJson(
-      json['pull_request_ready_for_review'] as Map<String, dynamic>
-    ) : null,
-    pullRequestLabeled: json['pull_request_labeled'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled.fromJson(
-      json['pull_request_labeled'] as Map<String, dynamic>
-    ) : null,
-    pullRequestMergeConflict: json['pull_request_merge_conflict'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict.fromJson(
-      json['pull_request_merge_conflict'] as Map<String, dynamic>
-    ) : null,
-    pullRequestReviewSubmitted: json['pull_request_review_submitted'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted.fromJson(
-      json['pull_request_review_submitted'] as Map<String, dynamic>
-    ) : null,
-    pullRequestReviewRequested: json['pull_request_review_requested'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested.fromJson(
-      json['pull_request_review_requested'] as Map<String, dynamic>
-    ) : null,
-    automationCompleted: json['automation_completed'] != null
-      ? AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted.fromJson(
-      json['automation_completed'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationResponseTriggers.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationResponseTriggers(
+            interval: json['interval'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersInterval
+                    .fromJson(json['interval'] as Map<String, dynamic>)
+                : null,
+            issueOpened: json['issue_opened'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersIssueOpened
+                    .fromJson(json['issue_opened'] as Map<String, dynamic>)
+                : null,
+            issueLabeled: json['issue_labeled'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersIssueLabeled
+                    .fromJson(json['issue_labeled'] as Map<String, dynamic>)
+                : null,
+            workflowRun: json['workflow_run'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun
+                    .fromJson(json['workflow_run'] as Map<String, dynamic>)
+                : null,
+            pullRequestOpened: json['pull_request_opened'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened
+                    .fromJson(
+                        json['pull_request_opened'] as Map<String, dynamic>)
+                : null,
+            pullRequestSynchronize: json['pull_request_synchronize'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronize
+                    .fromJson(json['pull_request_synchronize']
+                        as Map<String, dynamic>)
+                : null,
+            pullRequestMerged: json['pull_request_merged'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMerged
+                    .fromJson(
+                        json['pull_request_merged'] as Map<String, dynamic>)
+                : null,
+            issueComment: json['issue_comment'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersIssueComment
+                    .fromJson(json['issue_comment'] as Map<String, dynamic>)
+                : null,
+            pullRequestComment: json['pull_request_comment'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment
+                    .fromJson(
+                        json['pull_request_comment'] as Map<String, dynamic>)
+                : null,
+            discussionOpened: json['discussion_opened'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened
+                    .fromJson(json['discussion_opened'] as Map<String, dynamic>)
+                : null,
+            discussionUpdated: json['discussion_updated'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdated
+                    .fromJson(
+                        json['discussion_updated'] as Map<String, dynamic>)
+                : null,
+            discussionComment: json['discussion_comment'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionComment
+                    .fromJson(
+                        json['discussion_comment'] as Map<String, dynamic>)
+                : null,
+            issueAssigned: json['issue_assigned'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned
+                    .fromJson(json['issue_assigned'] as Map<String, dynamic>)
+                : null,
+            pullRequestAssigned: json['pull_request_assigned'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned
+                    .fromJson(
+                        json['pull_request_assigned'] as Map<String, dynamic>)
+                : null,
+            subIssueAdded: json['sub_issue_added'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded
+                    .fromJson(json['sub_issue_added'] as Map<String, dynamic>)
+                : null,
+            pullRequestReadyForReview: json['pull_request_ready_for_review'] !=
+                    null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview
+                    .fromJson(json['pull_request_ready_for_review']
+                        as Map<String, dynamic>)
+                : null,
+            pullRequestLabeled: json['pull_request_labeled'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled
+                    .fromJson(
+                        json['pull_request_labeled'] as Map<String, dynamic>)
+                : null,
+            pullRequestMergeConflict: json['pull_request_merge_conflict'] !=
+                    null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict
+                    .fromJson(json['pull_request_merge_conflict']
+                        as Map<String, dynamic>)
+                : null,
+            pullRequestReviewSubmitted: json['pull_request_review_submitted'] !=
+                    null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted
+                    .fromJson(json['pull_request_review_submitted']
+                        as Map<String, dynamic>)
+                : null,
+            pullRequestReviewRequested: json['pull_request_review_requested'] !=
+                    null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested
+                    .fromJson(json['pull_request_review_requested']
+                        as Map<String, dynamic>)
+                : null,
+            automationCompleted: json['automation_completed'] != null
+                ? AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted
+                    .fromJson(
+                        json['automation_completed'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (interval case final value?) 'interval': value.toJson(),
-    if (issueOpened case final value?) 'issue_opened': value.toJson(),
-    if (issueLabeled case final value?) 'issue_labeled': value.toJson(),
-    if (workflowRun case final value?) 'workflow_run': value.toJson(),
-    if (pullRequestOpened case final value?) 'pull_request_opened': value.toJson(),
-    if (pullRequestSynchronize case final value?) 'pull_request_synchronize': value.toJson(),
-    if (pullRequestMerged case final value?) 'pull_request_merged': value.toJson(),
-    if (issueComment case final value?) 'issue_comment': value.toJson(),
-    if (pullRequestComment case final value?) 'pull_request_comment': value.toJson(),
-    if (discussionOpened case final value?) 'discussion_opened': value.toJson(),
-    if (discussionUpdated case final value?) 'discussion_updated': value.toJson(),
-    if (discussionComment case final value?) 'discussion_comment': value.toJson(),
-    if (issueAssigned case final value?) 'issue_assigned': value.toJson(),
-    if (pullRequestAssigned case final value?) 'pull_request_assigned': value.toJson(),
-    if (subIssueAdded case final value?) 'sub_issue_added': value.toJson(),
-    if (pullRequestReadyForReview case final value?) 'pull_request_ready_for_review': value.toJson(),
-    if (pullRequestLabeled case final value?) 'pull_request_labeled': value.toJson(),
-    if (pullRequestMergeConflict case final value?) 'pull_request_merge_conflict': value.toJson(),
-    if (pullRequestReviewSubmitted case final value?) 'pull_request_review_submitted': value.toJson(),
-    if (pullRequestReviewRequested case final value?) 'pull_request_review_requested': value.toJson(),
-    if (automationCompleted case final value?) 'automation_completed': value.toJson(),
-  };
+        if (interval case final value?) 'interval': value.toJson(),
+        if (issueOpened case final value?) 'issue_opened': value.toJson(),
+        if (issueLabeled case final value?) 'issue_labeled': value.toJson(),
+        if (workflowRun case final value?) 'workflow_run': value.toJson(),
+        if (pullRequestOpened case final value?)
+          'pull_request_opened': value.toJson(),
+        if (pullRequestSynchronize case final value?)
+          'pull_request_synchronize': value.toJson(),
+        if (pullRequestMerged case final value?)
+          'pull_request_merged': value.toJson(),
+        if (issueComment case final value?) 'issue_comment': value.toJson(),
+        if (pullRequestComment case final value?)
+          'pull_request_comment': value.toJson(),
+        if (discussionOpened case final value?)
+          'discussion_opened': value.toJson(),
+        if (discussionUpdated case final value?)
+          'discussion_updated': value.toJson(),
+        if (discussionComment case final value?)
+          'discussion_comment': value.toJson(),
+        if (issueAssigned case final value?) 'issue_assigned': value.toJson(),
+        if (pullRequestAssigned case final value?)
+          'pull_request_assigned': value.toJson(),
+        if (subIssueAdded case final value?) 'sub_issue_added': value.toJson(),
+        if (pullRequestReadyForReview case final value?)
+          'pull_request_ready_for_review': value.toJson(),
+        if (pullRequestLabeled case final value?)
+          'pull_request_labeled': value.toJson(),
+        if (pullRequestMergeConflict case final value?)
+          'pull_request_merge_conflict': value.toJson(),
+        if (pullRequestReviewSubmitted case final value?)
+          'pull_request_review_submitted': value.toJson(),
+        if (pullRequestReviewRequested case final value?)
+          'pull_request_review_requested': value.toJson(),
+        if (automationCompleted case final value?)
+          'automation_completed': value.toJson(),
+      };
 }
 
 /// A GitHub user
-class AgentAutomationsCreateRepoAutomationResponseCreatedBy implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationResponseCreatedBy
+    implements SdkJsonModel {
   /// The unique identifier of the user
   final int? id;
 
   const AgentAutomationsCreateRepoAutomationResponseCreatedBy({this.id});
 
-  AgentAutomationsCreateRepoAutomationResponseCreatedBy Function({int? id}) get copyWith => _copyWith;
+  AgentAutomationsCreateRepoAutomationResponseCreatedBy Function({int? id})
+      get copyWith => _copyWith;
 
   AgentAutomationsCreateRepoAutomationResponseCreatedBy _copyWith(
-    {Object? id = sdkOmittedValue}
-  ) => AgentAutomationsCreateRepoAutomationResponseCreatedBy(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-  );
+          {Object? id = sdkOmittedValue}) =>
+      AgentAutomationsCreateRepoAutomationResponseCreatedBy(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+      );
 
-  factory AgentAutomationsCreateRepoAutomationResponseCreatedBy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationResponseCreatedBy(
-    id: (json['id'] as num?)?.toInt(),
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationResponseCreatedBy.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationResponseCreatedBy(
+            id: (json['id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }

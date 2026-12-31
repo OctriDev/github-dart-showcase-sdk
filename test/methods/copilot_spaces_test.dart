@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/octridev_github.dart';
-import 'package:octridev_github/methods/copilot_spaces.dart' as copilot_spaces_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_github/methods/copilot_spaces.dart'
+    as copilot_spaces_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,56 +13,76 @@ void main() {
   groupMethodTests('copilot_spaces', (config) {
     test('copilotSpacesAddCollaboratorForOrg', () async {
       final example = MethodExample('copilotSpacesAddCollaboratorForOrg');
-      final actual = await copilot_spaces_methods.copilotSpacesAddCollaboratorForOrg(
+      final actual =
+          await copilot_spaces_methods.copilotSpacesAddCollaboratorForOrg(
         config,
         org: 'org',
         spaceNumber: 1,
-        actorType: CopilotSpacesAddCollaboratorForOrgRequestBodyActorType.fromJson('User'),
+        actorType:
+            CopilotSpacesAddCollaboratorForOrgRequestBodyActorType.fromJson(
+                'User'),
         actorIdentifier: 'octocat',
-        role: CopilotSpacesAddCollaboratorForOrgRequestBodyRole.fromJson('writer'),
+        role: CopilotSpacesAddCollaboratorForOrgRequestBodyRole.fromJson(
+            'writer'),
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesAddCollaboratorForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotSpacesAddCollaboratorForOrg', '403');
+    test(
+        'copilotSpacesAddCollaboratorForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotSpacesAddCollaboratorForOrg', '403');
       await example.expectError(
         403,
         () => copilot_spaces_methods.copilotSpacesAddCollaboratorForOrg(
           config,
           org: 'org',
           spaceNumber: 1,
-          actorType: CopilotSpacesAddCollaboratorForOrgRequestBodyActorType.fromJson('User'),
+          actorType:
+              CopilotSpacesAddCollaboratorForOrgRequestBodyActorType.fromJson(
+                  'User'),
           actorIdentifier: 'octocat',
-          role: CopilotSpacesAddCollaboratorForOrgRequestBodyRole.fromJson('writer'),
+          role: CopilotSpacesAddCollaboratorForOrgRequestBodyRole.fromJson(
+              'writer'),
         ),
       );
     });
 
     test('copilotSpacesAddCollaboratorForUser', () async {
       final example = MethodExample('copilotSpacesAddCollaboratorForUser');
-      final actual = await copilot_spaces_methods.copilotSpacesAddCollaboratorForUser(
+      final actual =
+          await copilot_spaces_methods.copilotSpacesAddCollaboratorForUser(
         config,
         username: 'Example Name',
         spaceNumber: 1,
-        actorType: CopilotSpacesAddCollaboratorForUserRequestBodyActorType.fromJson('User'),
+        actorType:
+            CopilotSpacesAddCollaboratorForUserRequestBodyActorType.fromJson(
+                'User'),
         actorIdentifier: 'octocat',
-        role: CopilotSpacesAddCollaboratorForUserRequestBodyRole.fromJson('writer'),
+        role: CopilotSpacesAddCollaboratorForUserRequestBodyRole.fromJson(
+            'writer'),
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesAddCollaboratorForUser answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotSpacesAddCollaboratorForUser', '403');
+    test(
+        'copilotSpacesAddCollaboratorForUser answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotSpacesAddCollaboratorForUser', '403');
       await example.expectError(
         403,
         () => copilot_spaces_methods.copilotSpacesAddCollaboratorForUser(
           config,
           username: 'Example Name',
           spaceNumber: 1,
-          actorType: CopilotSpacesAddCollaboratorForUserRequestBodyActorType.fromJson('User'),
+          actorType:
+              CopilotSpacesAddCollaboratorForUserRequestBodyActorType.fromJson(
+                  'User'),
           actorIdentifier: 'octocat',
-          role: CopilotSpacesAddCollaboratorForUserRequestBodyRole.fromJson('writer'),
+          role: CopilotSpacesAddCollaboratorForUserRequestBodyRole.fromJson(
+              'writer'),
         ),
       );
     });
@@ -72,18 +94,20 @@ void main() {
         org: 'org',
         name: 'Team Planning Space',
         description: 'Organization space for team planning and coordination',
-        generalInstructions: 'Help the team with planning and coordination tasks',
+        generalInstructions:
+            'Help the team with planning and coordination tasks',
         baseRole: null,
-        resourcesAttributes: (example.argument('resourcesAttributes') as List).map(
-          (element) => CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem.fromJson(
-            (element as Map).cast<String, dynamic>()
-          )
-        ).toList(),
+        resourcesAttributes: (example.argument('resourcesAttributes') as List)
+            .map((element) =>
+                CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem
+                    .fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesCreateForOrg answers 403 with its declared error body', () async {
+    test('copilotSpacesCreateForOrg answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesCreateForOrg', '403');
       await example.expectError(
         403,
@@ -92,13 +116,14 @@ void main() {
           org: 'org',
           name: 'Team Planning Space',
           description: 'Organization space for team planning and coordination',
-          generalInstructions: 'Help the team with planning and coordination tasks',
+          generalInstructions:
+              'Help the team with planning and coordination tasks',
           baseRole: null,
-          resourcesAttributes: (example.argument('resourcesAttributes') as List).map(
-            (element) => CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
+          resourcesAttributes: (example.argument('resourcesAttributes') as List)
+              .map((element) =>
+                  CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem
+                      .fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -110,18 +135,20 @@ void main() {
         username: 'Example Name',
         name: 'My Development Space',
         description: 'Personal space for development assistance',
-        generalInstructions: 'Help me with React development patterns and best practices',
+        generalInstructions:
+            'Help me with React development patterns and best practices',
         baseRole: null,
-        resourcesAttributes: (example.argument('resourcesAttributes') as List).map(
-          (element) => CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem.fromJson(
-            (element as Map).cast<String, dynamic>()
-          )
-        ).toList(),
+        resourcesAttributes: (example.argument('resourcesAttributes') as List)
+            .map((element) =>
+                CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem
+                    .fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesCreateForUser answers 403 with its declared error body', () async {
+    test('copilotSpacesCreateForUser answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesCreateForUser', '403');
       await example.expectError(
         403,
@@ -130,30 +157,37 @@ void main() {
           username: 'Example Name',
           name: 'My Development Space',
           description: 'Personal space for development assistance',
-          generalInstructions: 'Help me with React development patterns and best practices',
+          generalInstructions:
+              'Help me with React development patterns and best practices',
           baseRole: null,
-          resourcesAttributes: (example.argument('resourcesAttributes') as List).map(
-            (element) => CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
+          resourcesAttributes: (example.argument('resourcesAttributes') as List)
+              .map((element) =>
+                  CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem
+                      .fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
 
     test('copilotSpacesCreateResourceForOrg', () async {
       final example = MethodExample('copilotSpacesCreateResourceForOrg');
-      final actual = await copilot_spaces_methods.copilotSpacesCreateResourceForOrg(
+      final actual =
+          await copilot_spaces_methods.copilotSpacesCreateResourceForOrg(
         config,
         org: 'org',
         spaceNumber: 1,
-        resourceType: CopilotSpacesCreateResourceForOrgRequestBodyResourceType.fromJson('free_text'),
-        metadata: (example.argument('metadata') as Map).map((key, value) => MapEntry((key as String), value)),
+        resourceType:
+            CopilotSpacesCreateResourceForOrgRequestBodyResourceType.fromJson(
+                'free_text'),
+        metadata: (example.argument('metadata') as Map)
+            .map((key, value) => MapEntry((key as String), value)),
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesCreateResourceForOrg answers 403 with its declared error body', () async {
+    test(
+        'copilotSpacesCreateResourceForOrg answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesCreateResourceForOrg', '403');
       await example.expectError(
         403,
@@ -161,59 +195,78 @@ void main() {
           config,
           org: 'org',
           spaceNumber: 1,
-          resourceType: CopilotSpacesCreateResourceForOrgRequestBodyResourceType.fromJson('free_text'),
-          metadata: (example.argument('metadata') as Map).map((key, value) => MapEntry((key as String), value)),
+          resourceType:
+              CopilotSpacesCreateResourceForOrgRequestBodyResourceType.fromJson(
+                  'free_text'),
+          metadata: (example.argument('metadata') as Map)
+              .map((key, value) => MapEntry((key as String), value)),
         ),
       );
     });
 
     test('copilotSpacesCreateResourceForUser', () async {
       final example = MethodExample('copilotSpacesCreateResourceForUser');
-      final actual = await copilot_spaces_methods.copilotSpacesCreateResourceForUser(
+      final actual =
+          await copilot_spaces_methods.copilotSpacesCreateResourceForUser(
         config,
         username: 'Example Name',
         spaceNumber: 1,
-        resourceType: CopilotSpacesCreateResourceForUserRequestBodyResourceType.fromJson('free_text'),
-        metadata: (example.argument('metadata') as Map).map((key, value) => MapEntry((key as String), value)),
+        resourceType:
+            CopilotSpacesCreateResourceForUserRequestBodyResourceType.fromJson(
+                'free_text'),
+        metadata: (example.argument('metadata') as Map)
+            .map((key, value) => MapEntry((key as String), value)),
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesCreateResourceForUser answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotSpacesCreateResourceForUser', '403');
+    test(
+        'copilotSpacesCreateResourceForUser answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotSpacesCreateResourceForUser', '403');
       await example.expectError(
         403,
         () => copilot_spaces_methods.copilotSpacesCreateResourceForUser(
           config,
           username: 'Example Name',
           spaceNumber: 1,
-          resourceType: CopilotSpacesCreateResourceForUserRequestBodyResourceType.fromJson('free_text'),
-          metadata: (example.argument('metadata') as Map).map((key, value) => MapEntry((key as String), value)),
+          resourceType:
+              CopilotSpacesCreateResourceForUserRequestBodyResourceType
+                  .fromJson('free_text'),
+          metadata: (example.argument('metadata') as Map)
+              .map((key, value) => MapEntry((key as String), value)),
         ),
       );
     });
 
     test('copilotSpacesDeleteForOrg', () async {
-      await copilot_spaces_methods.copilotSpacesDeleteForOrg(config, org: 'org', spaceNumber: 1);
+      await copilot_spaces_methods.copilotSpacesDeleteForOrg(config,
+          org: 'org', spaceNumber: 1);
     });
 
-    test('copilotSpacesDeleteForOrg answers 404 with its declared error body', () async {
+    test('copilotSpacesDeleteForOrg answers 404 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesDeleteForOrg', '404');
       await example.expectError(
         404,
-        () => copilot_spaces_methods.copilotSpacesDeleteForOrg(config, org: 'org', spaceNumber: 1),
+        () => copilot_spaces_methods.copilotSpacesDeleteForOrg(config,
+            org: 'org', spaceNumber: 1),
       );
     });
 
     test('copilotSpacesDeleteForUser', () async {
-      await copilot_spaces_methods.copilotSpacesDeleteForUser(config, username: 'Example Name', spaceNumber: 1);
+      await copilot_spaces_methods.copilotSpacesDeleteForUser(config,
+          username: 'Example Name', spaceNumber: 1);
     });
 
-    test('copilotSpacesDeleteForUser answers 404 with its declared error body', () async {
+    test('copilotSpacesDeleteForUser answers 404 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesDeleteForUser', '404');
       await example.expectError(
         404,
-        () => copilot_spaces_methods.copilotSpacesDeleteForUser(config, username: 'Example Name', spaceNumber: 1),
+        () => copilot_spaces_methods.copilotSpacesDeleteForUser(config,
+            username: 'Example Name', spaceNumber: 1),
       );
     });
 
@@ -226,7 +279,9 @@ void main() {
       );
     });
 
-    test('copilotSpacesDeleteResourceForOrg answers 403 with its declared error body', () async {
+    test(
+        'copilotSpacesDeleteResourceForOrg answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesDeleteResourceForOrg', '403');
       await example.expectError(
         403,
@@ -248,8 +303,11 @@ void main() {
       );
     });
 
-    test('copilotSpacesDeleteResourceForUser answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotSpacesDeleteResourceForUser', '403');
+    test(
+        'copilotSpacesDeleteResourceForUser answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotSpacesDeleteResourceForUser', '403');
       await example.expectError(
         403,
         () => copilot_spaces_methods.copilotSpacesDeleteResourceForUser(
@@ -263,15 +321,18 @@ void main() {
 
     test('copilotSpacesGetForOrg', () async {
       final example = MethodExample('copilotSpacesGetForOrg');
-      final actual = await copilot_spaces_methods.copilotSpacesGetForOrg(config, org: 'org', spaceNumber: 1);
+      final actual = await copilot_spaces_methods.copilotSpacesGetForOrg(config,
+          org: 'org', spaceNumber: 1);
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesGetForOrg answers 403 with its declared error body', () async {
+    test('copilotSpacesGetForOrg answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesGetForOrg', '403');
       await example.expectError(
         403,
-        () => copilot_spaces_methods.copilotSpacesGetForOrg(config, org: 'org', spaceNumber: 1),
+        () => copilot_spaces_methods.copilotSpacesGetForOrg(config,
+            org: 'org', spaceNumber: 1),
       );
     });
 
@@ -285,17 +346,20 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesGetForUser answers 403 with its declared error body', () async {
+    test('copilotSpacesGetForUser answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesGetForUser', '403');
       await example.expectError(
         403,
-        () => copilot_spaces_methods.copilotSpacesGetForUser(config, username: 'Example Name', spaceNumber: 1),
+        () => copilot_spaces_methods.copilotSpacesGetForUser(config,
+            username: 'Example Name', spaceNumber: 1),
       );
     });
 
     test('copilotSpacesGetResourceForOrg', () async {
       final example = MethodExample('copilotSpacesGetResourceForOrg');
-      final actual = await copilot_spaces_methods.copilotSpacesGetResourceForOrg(
+      final actual =
+          await copilot_spaces_methods.copilotSpacesGetResourceForOrg(
         config,
         org: 'org',
         spaceNumber: 1,
@@ -304,7 +368,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesGetResourceForOrg answers 403 with its declared error body', () async {
+    test(
+        'copilotSpacesGetResourceForOrg answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesGetResourceForOrg', '403');
       await example.expectError(
         403,
@@ -319,7 +385,8 @@ void main() {
 
     test('copilotSpacesGetResourceForUser', () async {
       final example = MethodExample('copilotSpacesGetResourceForUser');
-      final actual = await copilot_spaces_methods.copilotSpacesGetResourceForUser(
+      final actual =
+          await copilot_spaces_methods.copilotSpacesGetResourceForUser(
         config,
         username: 'Example Name',
         spaceNumber: 1,
@@ -328,7 +395,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesGetResourceForUser answers 403 with its declared error body', () async {
+    test(
+        'copilotSpacesGetResourceForUser answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesGetResourceForUser', '403');
       await example.expectError(
         403,
@@ -341,24 +410,34 @@ void main() {
       );
     });
 
-    test('copilotSpacesListCollaboratorsForOrg refuses a body that breaks its schema', () async {
+    test(
+        'copilotSpacesListCollaboratorsForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        copilot_spaces_methods.copilotSpacesListCollaboratorsForOrg(config, org: 'org', spaceNumber: 1),
+        copilot_spaces_methods.copilotSpacesListCollaboratorsForOrg(config,
+            org: 'org', spaceNumber: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('copilotSpacesListCollaboratorsForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotSpacesListCollaboratorsForOrg', '403');
+    test(
+        'copilotSpacesListCollaboratorsForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotSpacesListCollaboratorsForOrg', '403');
       await example.expectError(
         403,
-        () => copilot_spaces_methods.copilotSpacesListCollaboratorsForOrg(config, org: 'org', spaceNumber: 1),
+        () => copilot_spaces_methods.copilotSpacesListCollaboratorsForOrg(
+            config,
+            org: 'org',
+            spaceNumber: 1),
       );
     });
 
     test('copilotSpacesListCollaboratorsForUser', () async {
       final example = MethodExample('copilotSpacesListCollaboratorsForUser');
-      final actual = await copilot_spaces_methods.copilotSpacesListCollaboratorsForUser(
+      final actual =
+          await copilot_spaces_methods.copilotSpacesListCollaboratorsForUser(
         config,
         username: 'Example Name',
         spaceNumber: 1,
@@ -366,8 +445,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesListCollaboratorsForUser answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotSpacesListCollaboratorsForUser', '403');
+    test(
+        'copilotSpacesListCollaboratorsForUser answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotSpacesListCollaboratorsForUser', '403');
       await example.expectError(
         403,
         () => copilot_spaces_methods.copilotSpacesListCollaboratorsForUser(
@@ -378,7 +460,8 @@ void main() {
       );
     });
 
-    test('copilotSpacesListForOrg refuses a body that breaks its schema', () async {
+    test('copilotSpacesListForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
         copilot_spaces_methods.copilotSpacesListForOrg(
           config,
@@ -391,7 +474,8 @@ void main() {
       );
     });
 
-    test('copilotSpacesListForOrg answers 403 with its declared error body', () async {
+    test('copilotSpacesListForOrg answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesListForOrg', '403');
       await example.expectError(
         403,
@@ -405,7 +489,8 @@ void main() {
       );
     });
 
-    test('copilotSpacesListForUser refuses a body that breaks its schema', () async {
+    test('copilotSpacesListForUser refuses a body that breaks its schema',
+        () async {
       await expectLater(
         copilot_spaces_methods.copilotSpacesListForUser(
           config,
@@ -418,7 +503,8 @@ void main() {
       );
     });
 
-    test('copilotSpacesListForUser answers 403 with its declared error body', () async {
+    test('copilotSpacesListForUser answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesListForUser', '403');
       await example.expectError(
         403,
@@ -434,21 +520,26 @@ void main() {
 
     test('copilotSpacesListResourcesForOrg', () async {
       final example = MethodExample('copilotSpacesListResourcesForOrg');
-      final actual = await copilot_spaces_methods.copilotSpacesListResourcesForOrg(config, org: 'org', spaceNumber: 1);
+      final actual = await copilot_spaces_methods
+          .copilotSpacesListResourcesForOrg(config, org: 'org', spaceNumber: 1);
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesListResourcesForOrg answers 403 with its declared error body', () async {
+    test(
+        'copilotSpacesListResourcesForOrg answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesListResourcesForOrg', '403');
       await example.expectError(
         403,
-        () => copilot_spaces_methods.copilotSpacesListResourcesForOrg(config, org: 'org', spaceNumber: 1),
+        () => copilot_spaces_methods.copilotSpacesListResourcesForOrg(config,
+            org: 'org', spaceNumber: 1),
       );
     });
 
     test('copilotSpacesListResourcesForUser', () async {
       final example = MethodExample('copilotSpacesListResourcesForUser');
-      final actual = await copilot_spaces_methods.copilotSpacesListResourcesForUser(
+      final actual =
+          await copilot_spaces_methods.copilotSpacesListResourcesForUser(
         config,
         username: 'Example Name',
         spaceNumber: 1,
@@ -456,7 +547,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesListResourcesForUser answers 403 with its declared error body', () async {
+    test(
+        'copilotSpacesListResourcesForUser answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesListResourcesForUser', '403');
       await example.expectError(
         403,
@@ -473,20 +566,25 @@ void main() {
         config,
         org: 'org',
         spaceNumber: 1,
-        actorType: CopilotSpacesRemoveCollaboratorForOrgActorType.fromJson('User'),
+        actorType:
+            CopilotSpacesRemoveCollaboratorForOrgActorType.fromJson('User'),
         actorIdentifier: 'actor_identifier',
       );
     });
 
-    test('copilotSpacesRemoveCollaboratorForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotSpacesRemoveCollaboratorForOrg', '403');
+    test(
+        'copilotSpacesRemoveCollaboratorForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotSpacesRemoveCollaboratorForOrg', '403');
       await example.expectError(
         403,
         () => copilot_spaces_methods.copilotSpacesRemoveCollaboratorForOrg(
           config,
           org: 'org',
           spaceNumber: 1,
-          actorType: CopilotSpacesRemoveCollaboratorForOrgActorType.fromJson('User'),
+          actorType:
+              CopilotSpacesRemoveCollaboratorForOrgActorType.fromJson('User'),
           actorIdentifier: 'actor_identifier',
         ),
       );
@@ -497,20 +595,25 @@ void main() {
         config,
         username: 'Example Name',
         spaceNumber: 1,
-        actorType: CopilotSpacesRemoveCollaboratorForUserActorType.fromJson('User'),
+        actorType:
+            CopilotSpacesRemoveCollaboratorForUserActorType.fromJson('User'),
         actorIdentifier: 'actor_identifier',
       );
     });
 
-    test('copilotSpacesRemoveCollaboratorForUser answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotSpacesRemoveCollaboratorForUser', '403');
+    test(
+        'copilotSpacesRemoveCollaboratorForUser answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotSpacesRemoveCollaboratorForUser', '403');
       await example.expectError(
         403,
         () => copilot_spaces_methods.copilotSpacesRemoveCollaboratorForUser(
           config,
           username: 'Example Name',
           spaceNumber: 1,
-          actorType: CopilotSpacesRemoveCollaboratorForUserActorType.fromJson('User'),
+          actorType:
+              CopilotSpacesRemoveCollaboratorForUserActorType.fromJson('User'),
           actorIdentifier: 'actor_identifier',
         ),
       );
@@ -518,56 +621,72 @@ void main() {
 
     test('copilotSpacesUpdateCollaboratorForOrg', () async {
       final example = MethodExample('copilotSpacesUpdateCollaboratorForOrg');
-      final actual = await copilot_spaces_methods.copilotSpacesUpdateCollaboratorForOrg(
+      final actual =
+          await copilot_spaces_methods.copilotSpacesUpdateCollaboratorForOrg(
         config,
         org: 'org',
         spaceNumber: 1,
-        actorType: CopilotSpacesUpdateCollaboratorForOrgActorType.fromJson('User'),
+        actorType:
+            CopilotSpacesUpdateCollaboratorForOrgActorType.fromJson('User'),
         actorIdentifier: 'actor_identifier',
-        role: CopilotSpacesUpdateCollaboratorForOrgRequestBodyRole.fromJson('admin'),
+        role: CopilotSpacesUpdateCollaboratorForOrgRequestBodyRole.fromJson(
+            'admin'),
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesUpdateCollaboratorForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotSpacesUpdateCollaboratorForOrg', '403');
+    test(
+        'copilotSpacesUpdateCollaboratorForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotSpacesUpdateCollaboratorForOrg', '403');
       await example.expectError(
         403,
         () => copilot_spaces_methods.copilotSpacesUpdateCollaboratorForOrg(
           config,
           org: 'org',
           spaceNumber: 1,
-          actorType: CopilotSpacesUpdateCollaboratorForOrgActorType.fromJson('User'),
+          actorType:
+              CopilotSpacesUpdateCollaboratorForOrgActorType.fromJson('User'),
           actorIdentifier: 'actor_identifier',
-          role: CopilotSpacesUpdateCollaboratorForOrgRequestBodyRole.fromJson('admin'),
+          role: CopilotSpacesUpdateCollaboratorForOrgRequestBodyRole.fromJson(
+              'admin'),
         ),
       );
     });
 
     test('copilotSpacesUpdateCollaboratorForUser', () async {
       final example = MethodExample('copilotSpacesUpdateCollaboratorForUser');
-      final actual = await copilot_spaces_methods.copilotSpacesUpdateCollaboratorForUser(
+      final actual =
+          await copilot_spaces_methods.copilotSpacesUpdateCollaboratorForUser(
         config,
         username: 'Example Name',
         spaceNumber: 1,
-        actorType: CopilotSpacesUpdateCollaboratorForUserActorType.fromJson('User'),
+        actorType:
+            CopilotSpacesUpdateCollaboratorForUserActorType.fromJson('User'),
         actorIdentifier: 'actor_identifier',
-        role: CopilotSpacesUpdateCollaboratorForUserRequestBodyRole.fromJson('admin'),
+        role: CopilotSpacesUpdateCollaboratorForUserRequestBodyRole.fromJson(
+            'admin'),
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesUpdateCollaboratorForUser answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotSpacesUpdateCollaboratorForUser', '403');
+    test(
+        'copilotSpacesUpdateCollaboratorForUser answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotSpacesUpdateCollaboratorForUser', '403');
       await example.expectError(
         403,
         () => copilot_spaces_methods.copilotSpacesUpdateCollaboratorForUser(
           config,
           username: 'Example Name',
           spaceNumber: 1,
-          actorType: CopilotSpacesUpdateCollaboratorForUserActorType.fromJson('User'),
+          actorType:
+              CopilotSpacesUpdateCollaboratorForUserActorType.fromJson('User'),
           actorIdentifier: 'actor_identifier',
-          role: CopilotSpacesUpdateCollaboratorForUserRequestBodyRole.fromJson('admin'),
+          role: CopilotSpacesUpdateCollaboratorForUserRequestBodyRole.fromJson(
+              'admin'),
         ),
       );
     });
@@ -579,19 +698,22 @@ void main() {
         org: 'org',
         spaceNumber: 1,
         name: 'Updated Team Planning Space',
-        description: 'Updated organization space for team planning and coordination',
-        generalInstructions: 'Updated instructions to help the team with planning and coordination tasks',
+        description:
+            'Updated organization space for team planning and coordination',
+        generalInstructions:
+            'Updated instructions to help the team with planning and coordination tasks',
         baseRole: null,
-        resourcesAttributes: (example.argument('resourcesAttributes') as List).map(
-          (element) => CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem.fromJson(
-            (element as Map).cast<String, dynamic>()
-          )
-        ).toList(),
+        resourcesAttributes: (example.argument('resourcesAttributes') as List)
+            .map((element) =>
+                CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem
+                    .fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesUpdateForOrg answers 403 with its declared error body', () async {
+    test('copilotSpacesUpdateForOrg answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesUpdateForOrg', '403');
       await example.expectError(
         403,
@@ -600,14 +722,16 @@ void main() {
           org: 'org',
           spaceNumber: 1,
           name: 'Updated Team Planning Space',
-          description: 'Updated organization space for team planning and coordination',
-          generalInstructions: 'Updated instructions to help the team with planning and coordination tasks',
+          description:
+              'Updated organization space for team planning and coordination',
+          generalInstructions:
+              'Updated instructions to help the team with planning and coordination tasks',
           baseRole: null,
-          resourcesAttributes: (example.argument('resourcesAttributes') as List).map(
-            (element) => CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
+          resourcesAttributes: (example.argument('resourcesAttributes') as List)
+              .map((element) =>
+                  CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem
+                      .fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -620,18 +744,20 @@ void main() {
         spaceNumber: 1,
         name: 'Updated Development Space',
         description: 'Updated personal space for development assistance',
-        generalInstructions: 'Updated instructions to help me with React development patterns and best practices',
+        generalInstructions:
+            'Updated instructions to help me with React development patterns and best practices',
         baseRole: null,
-        resourcesAttributes: (example.argument('resourcesAttributes') as List).map(
-          (element) => CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem.fromJson(
-            (element as Map).cast<String, dynamic>()
-          )
-        ).toList(),
+        resourcesAttributes: (example.argument('resourcesAttributes') as List)
+            .map((element) =>
+                CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem
+                    .fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesUpdateForUser answers 403 with its declared error body', () async {
+    test('copilotSpacesUpdateForUser answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesUpdateForUser', '403');
       await example.expectError(
         403,
@@ -641,30 +767,35 @@ void main() {
           spaceNumber: 1,
           name: 'Updated Development Space',
           description: 'Updated personal space for development assistance',
-          generalInstructions: 'Updated instructions to help me with React development patterns and best practices',
+          generalInstructions:
+              'Updated instructions to help me with React development patterns and best practices',
           baseRole: null,
-          resourcesAttributes: (example.argument('resourcesAttributes') as List).map(
-            (element) => CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
+          resourcesAttributes: (example.argument('resourcesAttributes') as List)
+              .map((element) =>
+                  CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem
+                      .fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
 
     test('copilotSpacesUpdateResourceForOrg', () async {
       final example = MethodExample('copilotSpacesUpdateResourceForOrg');
-      final actual = await copilot_spaces_methods.copilotSpacesUpdateResourceForOrg(
+      final actual =
+          await copilot_spaces_methods.copilotSpacesUpdateResourceForOrg(
         config,
         org: 'org',
         spaceNumber: 1,
         spaceResourceId: 1,
-        metadata: (example.argument('metadata') as Map).map((key, value) => MapEntry((key as String), value)),
+        metadata: (example.argument('metadata') as Map)
+            .map((key, value) => MapEntry((key as String), value)),
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesUpdateResourceForOrg answers 403 with its declared error body', () async {
+    test(
+        'copilotSpacesUpdateResourceForOrg answers 403 with its declared error body',
+        () async {
       final example = MethodExample('copilotSpacesUpdateResourceForOrg', '403');
       await example.expectError(
         403,
@@ -673,25 +804,31 @@ void main() {
           org: 'org',
           spaceNumber: 1,
           spaceResourceId: 1,
-          metadata: (example.argument('metadata') as Map).map((key, value) => MapEntry((key as String), value)),
+          metadata: (example.argument('metadata') as Map)
+              .map((key, value) => MapEntry((key as String), value)),
         ),
       );
     });
 
     test('copilotSpacesUpdateResourceForUser', () async {
       final example = MethodExample('copilotSpacesUpdateResourceForUser');
-      final actual = await copilot_spaces_methods.copilotSpacesUpdateResourceForUser(
+      final actual =
+          await copilot_spaces_methods.copilotSpacesUpdateResourceForUser(
         config,
         username: 'Example Name',
         spaceNumber: 1,
         spaceResourceId: 1,
-        metadata: (example.argument('metadata') as Map).map((key, value) => MapEntry((key as String), value)),
+        metadata: (example.argument('metadata') as Map)
+            .map((key, value) => MapEntry((key as String), value)),
       );
       example.expectAnswer(actual);
     });
 
-    test('copilotSpacesUpdateResourceForUser answers 403 with its declared error body', () async {
-      final example = MethodExample('copilotSpacesUpdateResourceForUser', '403');
+    test(
+        'copilotSpacesUpdateResourceForUser answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('copilotSpacesUpdateResourceForUser', '403');
       await example.expectError(
         403,
         () => copilot_spaces_methods.copilotSpacesUpdateResourceForUser(
@@ -699,7 +836,8 @@ void main() {
           username: 'Example Name',
           spaceNumber: 1,
           spaceResourceId: 1,
-          metadata: (example.argument('metadata') as Map).map((key, value) => MapEntry((key as String), value)),
+          metadata: (example.argument('metadata') as Map)
+              .map((key, value) => MapEntry((key as String), value)),
         ),
       );
     });

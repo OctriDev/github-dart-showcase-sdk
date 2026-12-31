@@ -7,20 +7,29 @@ part of 'webhook_team_deleted_repository_created_at.dart';
 sealed class WebhookTeamDeletedRepositoryCreatedAt extends SdkUnion {
   const WebhookTeamDeletedRepositoryCreatedAt();
   factory WebhookTeamDeletedRepositoryCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookTeamDeletedRepositoryCreatedAtString(json); }
-    if (json is num) { return WebhookTeamDeletedRepositoryCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookTeamDeletedRepositoryCreatedAt");
+    if (json is String) {
+      return WebhookTeamDeletedRepositoryCreatedAtString(json);
+    }
+    if (json is num) {
+      return WebhookTeamDeletedRepositoryCreatedAtInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookTeamDeletedRepositoryCreatedAt");
   }
 }
 
-final class WebhookTeamDeletedRepositoryCreatedAtInt extends WebhookTeamDeletedRepositoryCreatedAt {
+final class WebhookTeamDeletedRepositoryCreatedAtInt
+    extends WebhookTeamDeletedRepositoryCreatedAt {
   final int value;
   const WebhookTeamDeletedRepositoryCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class WebhookTeamDeletedRepositoryCreatedAtString extends WebhookTeamDeletedRepositoryCreatedAt {
+final class WebhookTeamDeletedRepositoryCreatedAtString
+    extends WebhookTeamDeletedRepositoryCreatedAt {
   final String value;
   const WebhookTeamDeletedRepositoryCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

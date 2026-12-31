@@ -8,12 +8,16 @@ part of 'orgs_organization.dart';
 class OrganizationCreateIssueFieldOptionsItem implements SdkJsonModel {
   /// Name of the option.
   final String name;
+
   /// Description of the option.
   final String? description;
+
   /// Color for the option.
   final OrganizationCreateIssueFieldOptionsItemColor color;
+
   /// Priority of the option for ordering.
   final int priority;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -37,49 +41,68 @@ class OrganizationCreateIssueFieldOptionsItem implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? color = sdkOmittedValue,
     Object? priority = sdkOmittedValue,
-  }) => OrganizationCreateIssueFieldOptionsItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as OrganizationCreateIssueFieldOptionsItemColor,
-    priority: identical(priority, sdkOmittedValue) ? this.priority : priority as int,
-    clear: clear,
-  );
+  }) =>
+      OrganizationCreateIssueFieldOptionsItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        color: identical(color, sdkOmittedValue)
+            ? this.color
+            : color as OrganizationCreateIssueFieldOptionsItemColor,
+        priority: identical(priority, sdkOmittedValue)
+            ? this.priority
+            : priority as int,
+        clear: clear,
+      );
 
-  factory OrganizationCreateIssueFieldOptionsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationCreateIssueFieldOptionsItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    color: sdkRequired<OrganizationCreateIssueFieldOptionsItemColor>(
-      json['color'] != null ? OrganizationCreateIssueFieldOptionsItemColor.fromJson(json['color'] as String) : null,
-      'color',
-    ),
-    priority: sdkRequired<int>((json['priority'] as num?)?.toInt(), 'priority'),
-  ), json);
+  factory OrganizationCreateIssueFieldOptionsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationCreateIssueFieldOptionsItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            color: sdkRequired<OrganizationCreateIssueFieldOptionsItemColor>(
+              json['color'] != null
+                  ? OrganizationCreateIssueFieldOptionsItemColor.fromJson(
+                      json['color'] as String)
+                  : null,
+              'color',
+            ),
+            priority: sdkRequired<int>(
+                (json['priority'] as num?)?.toInt(), 'priority'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description'}),
-    'name': name,
-    if (description case final value?) 'description': value,
-    'color': color.toJson(),
-    'priority': priority,
-  };
+        ...sdkClearedFields(clear, const {'description'}),
+        'name': name,
+        if (description case final value?) 'description': value,
+        'color': color.toJson(),
+        'priority': priority,
+      };
 }
 
 /// Typed representation of the `OrganizationCreateIssueField` API schema.
 class OrganizationCreateIssueField implements SdkJsonModel {
   /// Name of the issue field.
   final String name;
+
   /// Description of the issue field.
   final String? description;
+
   /// The data type of the issue field.
   final OrganizationCreateIssueFieldDataType dataType;
+
   /// The visibility of the issue field. Can be `organization_members_only` (visible only within the organization) or
   /// `all` (visible to all users who can see issues). Only used when the visibility settings feature is enabled.
   /// Defaults to `organization_members_only`.
   final OrganizationCreateIssueFieldVisibility? visibility;
+
   /// Options for select fields. Required when data_type is 'single_select' or 'multi_select'.
   final List<OrganizationCreateIssueFieldOptionsItem>? options;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -106,44 +129,61 @@ class OrganizationCreateIssueField implements SdkJsonModel {
     Object? dataType = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? options = sdkOmittedValue,
-  }) => OrganizationCreateIssueField(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    dataType: identical(dataType, sdkOmittedValue) ? this.dataType : dataType as OrganizationCreateIssueFieldDataType,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as OrganizationCreateIssueFieldVisibility?,
-    options: identical(
-      options,
-      sdkOmittedValue,
-    ) ? this.options : options as List<OrganizationCreateIssueFieldOptionsItem>?,
-    clear: clear,
-  );
+  }) =>
+      OrganizationCreateIssueField(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        dataType: identical(dataType, sdkOmittedValue)
+            ? this.dataType
+            : dataType as OrganizationCreateIssueFieldDataType,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as OrganizationCreateIssueFieldVisibility?,
+        options: identical(
+          options,
+          sdkOmittedValue,
+        )
+            ? this.options
+            : options as List<OrganizationCreateIssueFieldOptionsItem>?,
+        clear: clear,
+      );
 
   factory OrganizationCreateIssueField.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationCreateIssueField(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    dataType: sdkRequired<OrganizationCreateIssueFieldDataType>(
-      json['data_type'] != null ? OrganizationCreateIssueFieldDataType.fromJson(json['data_type'] as String) : null,
-      'data_type',
-    ),
-    visibility: json['visibility'] != null
-      ? OrganizationCreateIssueFieldVisibility.fromJson(json['visibility'] as String)
-      : null,
-    options: (json['options'] as List?)?.map(
-      (e) => OrganizationCreateIssueFieldOptionsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          OrganizationCreateIssueField(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            dataType: sdkRequired<OrganizationCreateIssueFieldDataType>(
+              json['data_type'] != null
+                  ? OrganizationCreateIssueFieldDataType.fromJson(
+                      json['data_type'] as String)
+                  : null,
+              'data_type',
+            ),
+            visibility: json['visibility'] != null
+                ? OrganizationCreateIssueFieldVisibility.fromJson(
+                    json['visibility'] as String)
+                : null,
+            options: (json['options'] as List?)
+                ?.map((e) => OrganizationCreateIssueFieldOptionsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description', 'options'}),
-    'name': name,
-    if (description case final value?) 'description': value,
-    'data_type': dataType.toJson(),
-    if (visibility case final value?) 'visibility': value.toJson(),
-    if (options case final value?) 'options': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'description', 'options'}),
+        'name': name,
+        if (description case final value?) 'description': value,
+        'data_type': dataType.toJson(),
+        if (visibility case final value?) 'visibility': value.toJson(),
+        if (options case final value?)
+          'options': value.map((item) => item.toJson()).toList(),
+      };
 }

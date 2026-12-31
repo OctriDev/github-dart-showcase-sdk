@@ -8,12 +8,16 @@ part of 'misc.dart';
 class MergeGroup implements SdkJsonModel {
   /// The SHA of the merge group.
   final String headSha;
+
   /// The full ref of the merge group.
   final String headRef;
+
   /// The SHA of the merge group's parent commit.
   final String baseSha;
+
   /// The full ref of the branch the merge group will be merged into.
   final String baseRef;
+
   /// A commit.
   final SimpleCommit headCommit;
 
@@ -39,31 +43,47 @@ class MergeGroup implements SdkJsonModel {
     Object? baseSha = sdkOmittedValue,
     Object? baseRef = sdkOmittedValue,
     Object? headCommit = sdkOmittedValue,
-  }) => MergeGroup(
-    headSha: identical(headSha, sdkOmittedValue) ? this.headSha : headSha as String,
-    headRef: identical(headRef, sdkOmittedValue) ? this.headRef : headRef as String,
-    baseSha: identical(baseSha, sdkOmittedValue) ? this.baseSha : baseSha as String,
-    baseRef: identical(baseRef, sdkOmittedValue) ? this.baseRef : baseRef as String,
-    headCommit: identical(headCommit, sdkOmittedValue) ? this.headCommit : headCommit as SimpleCommit,
-  );
+  }) =>
+      MergeGroup(
+        headSha: identical(headSha, sdkOmittedValue)
+            ? this.headSha
+            : headSha as String,
+        headRef: identical(headRef, sdkOmittedValue)
+            ? this.headRef
+            : headRef as String,
+        baseSha: identical(baseSha, sdkOmittedValue)
+            ? this.baseSha
+            : baseSha as String,
+        baseRef: identical(baseRef, sdkOmittedValue)
+            ? this.baseRef
+            : baseRef as String,
+        headCommit: identical(headCommit, sdkOmittedValue)
+            ? this.headCommit
+            : headCommit as SimpleCommit,
+      );
 
-  factory MergeGroup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MergeGroup(
-    headSha: sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
-    headRef: sdkRequired<String>(json['head_ref'] as String?, 'head_ref'),
-    baseSha: sdkRequired<String>(json['base_sha'] as String?, 'base_sha'),
-    baseRef: sdkRequired<String>(json['base_ref'] as String?, 'base_ref'),
-    headCommit: sdkRequired<SimpleCommit>(
-      json['head_commit'] != null ? SimpleCommit.fromJson(json['head_commit'] as Map<String, dynamic>) : null,
-      'head_commit',
-    ),
-  ), json);
+  factory MergeGroup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MergeGroup(
+        headSha: sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
+        headRef: sdkRequired<String>(json['head_ref'] as String?, 'head_ref'),
+        baseSha: sdkRequired<String>(json['base_sha'] as String?, 'base_sha'),
+        baseRef: sdkRequired<String>(json['base_ref'] as String?, 'base_ref'),
+        headCommit: sdkRequired<SimpleCommit>(
+          json['head_commit'] != null
+              ? SimpleCommit.fromJson(
+                  json['head_commit'] as Map<String, dynamic>)
+              : null,
+          'head_commit',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'head_sha': headSha,
-    'head_ref': headRef,
-    'base_sha': baseSha,
-    'base_ref': baseRef,
-    'head_commit': headCommit.toJson(),
-  };
+        'head_sha': headSha,
+        'head_ref': headRef,
+        'base_sha': baseSha,
+        'base_ref': baseRef,
+        'head_commit': headCommit.toJson(),
+      };
 }

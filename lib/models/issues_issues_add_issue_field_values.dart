@@ -4,35 +4,49 @@
 part of 'issues_issues.dart';
 
 // issues_issues domain models
-sealed class IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue extends SdkUnion {
+sealed class IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue
+    extends SdkUnion {
   const IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue();
-  factory IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue.fromJson(Object? json) {
-    if (json is String) { return IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueString(json); }
-    if (json is num) { return IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueDouble(json.toDouble()); }
-    if (json is List) {
-      return IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueList(json.map((item) => item as String).toList());
+  factory IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue.fromJson(
+      Object? json) {
+    if (json is String) {
+      return IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueString(json);
     }
-    throw FormatException("No variant matched for IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue");
+    if (json is num) {
+      return IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueDouble(
+          json.toDouble());
+    }
+    if (json is List) {
+      return IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueList(
+          json.map((item) => item as String).toList());
+    }
+    throw FormatException(
+        "No variant matched for IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue");
   }
 }
 
 final class IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueString
-  extends IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue {
+    extends IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue {
   final String value;
-  const IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueString(this.value);
-  @override Object? toJson() => value;
+  const IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueDouble
-  extends IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue {
+    extends IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue {
   final double value;
-  const IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueDouble(this.value);
-  @override Object? toJson() => value;
+  const IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueDouble(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueList
-  extends IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue {
+    extends IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue {
   final List<String> value;
   const IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValueList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -44,17 +44,22 @@ Future<List<AgentAutomationsListAutomationsResponseItem>>
           config: config,
           query: {'page': page, 'per_page': perPage, 'owner_type': ownerType},
           operationId: 'agentAutomationsListAutomations',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => AgentAutomationsListAutomationsResponseItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  AgentAutomationsListAutomationsResponseItem.fromJson(
+                      item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => AgentAutomationsListAutomationsBadRequestError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => AgentAutomationsListAutomationsUnauthorizedError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                AgentAutomationsListAutomationsBadRequestError.fromJson(
+                    value as Map<String, dynamic>),
+            '401': (value) =>
+                AgentAutomationsListAutomationsUnauthorizedError.fromJson(
+                    value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns the tools available to the authenticated caller for use when creating or updating an automation.
 /// **Fine-grained access tokens for "List available automation tools"** This endpoint works with the following
@@ -64,23 +69,27 @@ Future<List<AgentAutomationsListAutomationsResponseItem>>
 /// tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
 /// This endpoint does not require repository permissions. GitHub App installation access tokens are not supported for
 /// this endpoint.
-Future<List<AgentAutomationsListAvailableAutomationToolsResponseItem>> agentAutomationsListAvailableAutomationTools(
-  ClientConfig config,
-      {RequestOptions? requestOptions}) async {
-    return (await sdkRequest<List<AgentAutomationsListAvailableAutomationToolsResponseItem>>(
-            'GET', '/agents/automations/available-tools',
-            config: config,
-            operationId: 'agentAutomationsListAvailableAutomationTools',
-            fromJsonRaw: (value) => (value as List).map(
-              (item) => AgentAutomationsListAvailableAutomationToolsResponseItem.fromJson(item as Map<String, dynamic>)
-            ).toList(),
-            options: requestOptions,
-            errors: {
-              '401': (value) => AgentAutomationsListAvailableAutomationToolsUnauthorizedError.fromJson(value as Map<String, dynamic>)
-            }))
-        .data;
-  }
-
+Future<List<AgentAutomationsListAvailableAutomationToolsResponseItem>>
+    agentAutomationsListAvailableAutomationTools(ClientConfig config,
+        {RequestOptions? requestOptions}) async {
+  return (await sdkRequest<
+              List<AgentAutomationsListAvailableAutomationToolsResponseItem>>(
+          'GET', '/agents/automations/available-tools',
+          config: config,
+          operationId: 'agentAutomationsListAvailableAutomationTools',
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  AgentAutomationsListAvailableAutomationToolsResponseItem
+                      .fromJson(item as Map<String, dynamic>))
+              .toList(),
+          options: requestOptions,
+          errors: {
+        '401': (value) =>
+            AgentAutomationsListAvailableAutomationToolsUnauthorizedError
+                .fromJson(value as Map<String, dynamic>)
+      }))
+      .data;
+}
 
 /// Returns the triggers available to the authenticated caller, including machine-readable schemas for their
 /// configurable fields. **Fine-grained access tokens for "List available automation triggers"** This endpoint works
@@ -90,23 +99,28 @@ Future<List<AgentAutomationsListAvailableAutomationToolsResponseItem>> agentAuto
 /// tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
 /// This endpoint does not require repository permissions. GitHub App installation access tokens are not supported for
 /// this endpoint.
-Future<List<AgentAutomationsListAvailableAutomationTriggersResponseItem>> agentAutomationsListAvailableAutomationTriggers(
-  ClientConfig config,
-      {RequestOptions? requestOptions}) async {
-    return (await sdkRequest<List<AgentAutomationsListAvailableAutomationTriggersResponseItem>>(
-            'GET', '/agents/automations/available-triggers',
-            config: config,
-            operationId: 'agentAutomationsListAvailableAutomationTriggers',
-            fromJsonRaw: (value) => (value as List).map(
-              (item) => AgentAutomationsListAvailableAutomationTriggersResponseItem.fromJson(item as Map<String, dynamic>)
-            ).toList(),
-            options: requestOptions,
-            errors: {
-              '401': (value) => AgentAutomationsListAvailableAutomationTriggersUnauthorizedError.fromJson(value as Map<String, dynamic>)
-            }))
-        .data;
-  }
-
+Future<List<AgentAutomationsListAvailableAutomationTriggersResponseItem>>
+    agentAutomationsListAvailableAutomationTriggers(ClientConfig config,
+        {RequestOptions? requestOptions}) async {
+  return (await sdkRequest<
+              List<
+                  AgentAutomationsListAvailableAutomationTriggersResponseItem>>(
+          'GET', '/agents/automations/available-triggers',
+          config: config,
+          operationId: 'agentAutomationsListAvailableAutomationTriggers',
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  AgentAutomationsListAvailableAutomationTriggersResponseItem
+                      .fromJson(item as Map<String, dynamic>))
+              .toList(),
+          options: requestOptions,
+          errors: {
+        '401': (value) =>
+            AgentAutomationsListAvailableAutomationTriggersUnauthorizedError
+                .fromJson(value as Map<String, dynamic>)
+      }))
+      .data;
+}
 
 /// Returns an automation by ID without requiring repository context when its `created_by` user is the authenticated
 /// caller and the caller can read its repository. This includes both user-owned and repository-owned automations
@@ -123,23 +137,31 @@ Future<List<AgentAutomationsListAvailableAutomationTriggersResponseItem>> agentA
 /// supported for this endpoint.
 ///
 /// [automationId] The unique identifier of the automation.
-Future<AgentAutomationsGetAutomationResponse> agentAutomationsGetAutomation(ClientConfig config,
-    {required String automationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AgentAutomationsGetAutomationResponse>('GET',
+Future<AgentAutomationsGetAutomationResponse> agentAutomationsGetAutomation(
+    ClientConfig config,
+    {required String automationId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<AgentAutomationsGetAutomationResponse>(
+          'GET',
           '/agents/automations'
-'/${SdkUtils.pathSegment('automation_id', automationId)}',
+              '/${SdkUtils.pathSegment('automation_id', automationId)}',
           config: config,
           operationId: 'agentAutomationsGetAutomation',
-          fromJsonRaw: (value) => AgentAutomationsGetAutomationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentAutomationsGetAutomationResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => AgentAutomationsGetAutomationBadRequestError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => AgentAutomationsGetAutomationUnauthorizedError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => AgentAutomationsGetAutomationNotFoundError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => AgentAutomationsGetAutomationBadRequestError.fromJson(
+            value as Map<String, dynamic>),
+        '401': (value) =>
+            AgentAutomationsGetAutomationUnauthorizedError.fromJson(
+                value as Map<String, dynamic>),
+        '404': (value) => AgentAutomationsGetAutomationNotFoundError.fromJson(
+            value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Returns a list of tasks triggered by the specified automation. User-owned automation history is available only to
 /// its creator, while repository-owned automation history is available to anyone with read access to the repository.
@@ -182,9 +204,10 @@ Future<AgentAutomationsListAutomationTasksResponse>
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AgentAutomationsListAutomationTasksResponse>('GET',
+  return (await sdkRequest<AgentAutomationsListAutomationTasksResponse>(
+          'GET',
           '/agents/automations'
-'/${SdkUtils.pathSegment('automation_id', automationId)}/tasks',
+              '/${SdkUtils.pathSegment('automation_id', automationId)}/tasks',
           config: config,
           query: {
             'per_page': perPage,
@@ -195,16 +218,23 @@ Future<AgentAutomationsListAutomationTasksResponse>
             'is_archived': isArchived
           },
           operationId: 'agentAutomationsListAutomationTasks',
-          fromJsonRaw: (value) => AgentAutomationsListAutomationTasksResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentAutomationsListAutomationTasksResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => AgentAutomationsListAutomationTasksUnauthorizedError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => AgentAutomationsListAutomationTasksNotFoundError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => AgentAutomationsListAutomationTasksUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                AgentAutomationsListAutomationTasksUnauthorizedError.fromJson(
+                    value as Map<String, dynamic>),
+            '404': (value) =>
+                AgentAutomationsListAutomationTasksNotFoundError.fromJson(
+                    value as Map<String, dynamic>),
+            '422': (value) =>
+                AgentAutomationsListAutomationTasksUnprocessableEntityError
+                    .fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns a paginated list of the authenticated user's automations for a repository, together with every
 /// repository-owned automation in it. `total_count` is the number of caller-visible automations matching the supplied
@@ -242,22 +272,30 @@ Future<AgentAutomationsListRepoAutomationsResponse>
     validateRange('per_page', perPage, min: 1, max: 100);
   }
 
-  return (await sdkRequest<AgentAutomationsListRepoAutomationsResponse>('GET',
+  return (await sdkRequest<AgentAutomationsListRepoAutomationsResponse>(
+          'GET',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/automations',
+              '/${SdkUtils.pathSegment('repo', repo)}/automations',
           config: config,
           query: {'page': page, 'per_page': perPage, 'owner_type': ownerType},
           operationId: 'agentAutomationsListRepoAutomations',
-          fromJsonRaw: (value) => AgentAutomationsListRepoAutomationsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentAutomationsListRepoAutomationsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => AgentAutomationsListRepoAutomationsBadRequestError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => AgentAutomationsListRepoAutomationsUnauthorizedError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => AgentAutomationsListRepoAutomationsNotFoundError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                AgentAutomationsListRepoAutomationsBadRequestError.fromJson(
+                    value as Map<String, dynamic>),
+            '401': (value) =>
+                AgentAutomationsListRepoAutomationsUnauthorizedError.fromJson(
+                    value as Map<String, dynamic>),
+            '404': (value) =>
+                AgentAutomationsListRepoAutomationsNotFoundError.fromJson(
+                    value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a new automation in a repository. User-owned automations remain private to their creator. Repository-owned
 /// automations are visible to anyone with read access to the repository and manageable by anyone with write access to
@@ -312,7 +350,8 @@ Future<AgentAutomationsCreateRepoAutomationResponse>
         required String prompt,
         AgentAutomationsCreateRepoAutomationRequestBodyTriggers? triggers,
         String? model,
-        AgentAutomationsCreateRepoAutomationRequestBodyReasoningEffort? reasoningEffort,
+        AgentAutomationsCreateRepoAutomationRequestBodyReasoningEffort?
+            reasoningEffort,
         List<String>? tools,
         List<String>? allowedCustomAgents,
         bool? enabled,
@@ -320,9 +359,10 @@ Future<AgentAutomationsCreateRepoAutomationResponse>
         AgentAutomationsCreateRepoAutomationRequestBodyWriteScope? writeScope,
         bool? requireActorWritePermission,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AgentAutomationsCreateRepoAutomationResponse>('POST',
+  return (await sdkRequest<AgentAutomationsCreateRepoAutomationResponse>(
+          'POST',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/automations',
+              '/${SdkUtils.pathSegment('repo', repo)}/automations',
           config: config,
           body: {
             'name': name,
@@ -335,21 +375,33 @@ Future<AgentAutomationsCreateRepoAutomationResponse>
             'enabled': SdkUtils.optional(enabled),
             'owner_type': SdkUtils.optional(ownerType),
             'write_scope': SdkUtils.optional(writeScope),
-            'require_actor_write_permission': SdkUtils.optional(requireActorWritePermission)
+            'require_actor_write_permission':
+                SdkUtils.optional(requireActorWritePermission)
           },
           operationId: 'agentAutomationsCreateRepoAutomation',
-          fromJsonRaw: (value) => AgentAutomationsCreateRepoAutomationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentAutomationsCreateRepoAutomationResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => AgentAutomationsCreateRepoAutomationBadRequestError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => AgentAutomationsCreateRepoAutomationUnauthorizedError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => AgentAutomationsCreateRepoAutomationPermissionDeniedError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => AgentAutomationsCreateRepoAutomationNotFoundError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => AgentAutomationsCreateRepoAutomationUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                AgentAutomationsCreateRepoAutomationBadRequestError.fromJson(
+                    value as Map<String, dynamic>),
+            '401': (value) =>
+                AgentAutomationsCreateRepoAutomationUnauthorizedError.fromJson(
+                    value as Map<String, dynamic>),
+            '403': (value) =>
+                AgentAutomationsCreateRepoAutomationPermissionDeniedError
+                    .fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                AgentAutomationsCreateRepoAutomationNotFoundError.fromJson(
+                    value as Map<String, dynamic>),
+            '422': (value) =>
+                AgentAutomationsCreateRepoAutomationUnprocessableEntityError
+                    .fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns an automation by ID in a repository. User-owned automations are visible only to their creator.
 /// Repository-owned automations are visible to anyone with read access to the repository. The `created_by` field
@@ -373,22 +425,30 @@ Future<AgentAutomationsGetRepoAutomationResponse>
         required String repo,
         required String automationId,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AgentAutomationsGetRepoAutomationResponse>('GET',
+  return (await sdkRequest<AgentAutomationsGetRepoAutomationResponse>(
+          'GET',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/automations'
-'/${SdkUtils.pathSegment('automation_id', automationId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/automations'
+              '/${SdkUtils.pathSegment('automation_id', automationId)}',
           config: config,
           operationId: 'agentAutomationsGetRepoAutomation',
-          fromJsonRaw: (value) => AgentAutomationsGetRepoAutomationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentAutomationsGetRepoAutomationResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => AgentAutomationsGetRepoAutomationBadRequestError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => AgentAutomationsGetRepoAutomationUnauthorizedError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => AgentAutomationsGetRepoAutomationNotFoundError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            AgentAutomationsGetRepoAutomationBadRequestError.fromJson(
+                value as Map<String, dynamic>),
+        '401': (value) =>
+            AgentAutomationsGetRepoAutomationUnauthorizedError.fromJson(
+                value as Map<String, dynamic>),
+        '404': (value) =>
+            AgentAutomationsGetRepoAutomationNotFoundError.fromJson(
+                value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Edits specified fields on an existing automation in a repository. Omitted fields are left unchanged. The
 /// automation's `owner_type` is immutable and cannot be changed by this operation. **Fine-grained access tokens for
@@ -442,22 +502,25 @@ Future<AgentAutomationsEditRepoAutomationResponse>
         AgentAutomationsEditRepoAutomationRequestBodyWriteScope? writeScope,
         bool? requireActorWritePermission,
         String? model,
-        AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort? reasoningEffort,
+        AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort?
+            reasoningEffort,
         AgentAutomationsEditRepoAutomationRequestBodyTriggers? triggers,
         String? prompt,
         List<String>? tools,
         List<String>? allowedCustomAgents,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AgentAutomationsEditRepoAutomationResponse>('PATCH',
+  return (await sdkRequest<AgentAutomationsEditRepoAutomationResponse>(
+          'PATCH',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/automations'
-'/${SdkUtils.pathSegment('automation_id', automationId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/automations'
+              '/${SdkUtils.pathSegment('automation_id', automationId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
             'enabled': SdkUtils.optional(enabled),
             'write_scope': SdkUtils.optional(writeScope),
-            'require_actor_write_permission': SdkUtils.optional(requireActorWritePermission),
+            'require_actor_write_permission':
+                SdkUtils.optional(requireActorWritePermission),
             'model': SdkUtils.optional(model),
             'reasoning_effort': SdkUtils.optional(reasoningEffort),
             'triggers': SdkUtils.optional(triggers),
@@ -466,17 +529,26 @@ Future<AgentAutomationsEditRepoAutomationResponse>
             'allowed_custom_agents': SdkUtils.optional(allowedCustomAgents)
           },
           operationId: 'agentAutomationsEditRepoAutomation',
-          fromJsonRaw: (value) => AgentAutomationsEditRepoAutomationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentAutomationsEditRepoAutomationResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => AgentAutomationsEditRepoAutomationBadRequestError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => AgentAutomationsEditRepoAutomationUnauthorizedError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => AgentAutomationsEditRepoAutomationNotFoundError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => AgentAutomationsEditRepoAutomationUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                AgentAutomationsEditRepoAutomationBadRequestError.fromJson(
+                    value as Map<String, dynamic>),
+            '401': (value) =>
+                AgentAutomationsEditRepoAutomationUnauthorizedError.fromJson(
+                    value as Map<String, dynamic>),
+            '404': (value) =>
+                AgentAutomationsEditRepoAutomationNotFoundError.fromJson(
+                    value as Map<String, dynamic>),
+            '422': (value) =>
+                AgentAutomationsEditRepoAutomationUnprocessableEntityError
+                    .fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes an automation in a repository. **Fine-grained access tokens for "Delete an automation for a repository"**
 /// This endpoint works with the following fine-grained token types: * [GitHub App user access
@@ -496,18 +568,25 @@ Future<void> agentAutomationsDeleteRepoAutomation(ClientConfig config,
     required String repo,
     required String automationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/automations'
-'/${SdkUtils.pathSegment('automation_id', automationId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/automations'
+              '/${SdkUtils.pathSegment('automation_id', automationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'agentAutomationsDeleteRepoAutomation',
           options: requestOptions,
           errors: {
-            '400': (value) => AgentAutomationsDeleteRepoAutomationBadRequestError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => AgentAutomationsDeleteRepoAutomationUnauthorizedError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => AgentAutomationsDeleteRepoAutomationNotFoundError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            AgentAutomationsDeleteRepoAutomationBadRequestError.fromJson(
+                value as Map<String, dynamic>),
+        '401': (value) =>
+            AgentAutomationsDeleteRepoAutomationUnauthorizedError.fromJson(
+                value as Map<String, dynamic>),
+        '404': (value) =>
+            AgentAutomationsDeleteRepoAutomationNotFoundError.fromJson(
+                value as Map<String, dynamic>),
+      }))
       .data;
 }

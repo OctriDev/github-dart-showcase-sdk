@@ -5,28 +5,36 @@ part of 'packages.dart';
 
 // packages domain models
 final class PackagesListPackagesForOrganizationPackageType {
-
   final String value;
 
   const PackagesListPackagesForOrganizationPackageType._(this.value);
 
-  factory PackagesListPackagesForOrganizationPackageType.fromJson(String value) =>
-    PackagesListPackagesForOrganizationPackageType._(value);
+  factory PackagesListPackagesForOrganizationPackageType.fromJson(
+          String value) =>
+      PackagesListPackagesForOrganizationPackageType._(value);
 
   static const npm = PackagesListPackagesForOrganizationPackageType._('npm');
-  static const maven = PackagesListPackagesForOrganizationPackageType._('maven');
-  static const rubygems = PackagesListPackagesForOrganizationPackageType._('rubygems');
-  static const docker = PackagesListPackagesForOrganizationPackageType._('docker');
-  static const nuget = PackagesListPackagesForOrganizationPackageType._('nuget');
-  static const container = PackagesListPackagesForOrganizationPackageType._('container');
+  static const maven =
+      PackagesListPackagesForOrganizationPackageType._('maven');
+  static const rubygems =
+      PackagesListPackagesForOrganizationPackageType._('rubygems');
+  static const docker =
+      PackagesListPackagesForOrganizationPackageType._('docker');
+  static const nuget =
+      PackagesListPackagesForOrganizationPackageType._('nuget');
+  static const container =
+      PackagesListPackagesForOrganizationPackageType._('container');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PackagesListPackagesForOrganizationPackageType && other.value == value;
+  bool operator ==(Object other) =>
+      other is PackagesListPackagesForOrganizationPackageType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

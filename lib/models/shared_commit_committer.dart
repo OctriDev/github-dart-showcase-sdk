@@ -10,11 +10,18 @@ sealed class CommitCommitter extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = SimpleUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CommitCommitterSimpleUser(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CommitCommitterSimpleUser(value);
+        }
       } catch (_) {}
     }
-    if (json is Map) { return CommitCommitterMap(Map<String, Object?>.from(json)); }
-    try { return CommitCommitterSimpleUser(SimpleUser.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    if (json is Map) {
+      return CommitCommitterMap(Map<String, Object?>.from(json));
+    }
+    try {
+      return CommitCommitterSimpleUser(
+          SimpleUser.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for CommitCommitter");
   }
 }
@@ -22,11 +29,13 @@ sealed class CommitCommitter extends SdkUnion {
 final class CommitCommitterSimpleUser extends CommitCommitter {
   final SimpleUser value;
   const CommitCommitterSimpleUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CommitCommitterMap extends CommitCommitter {
   final Map<String, Object?> value;
   const CommitCommitterMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

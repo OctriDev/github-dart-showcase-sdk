@@ -5,25 +5,34 @@ part of 'packages.dart';
 
 // packages domain models
 final class PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState {
-
   final String value;
 
-  const PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState._(this.value);
+  const PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState._(
+      this.value);
 
-  factory PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState.fromJson(String value) =>
-    PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState._(value);
+  factory PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState.fromJson(
+          String value) =>
+      PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState._(
+          value);
 
-  static const active = PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState._('active');
-  static const deleted = PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState._('deleted');
+  static const active =
+      PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState._(
+          'active');
+  static const deleted =
+      PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState._(
+          'deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState && other.value == value;
+      other
+          is PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

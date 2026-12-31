@@ -7,59 +7,77 @@ part of 'actions_actions_policy.dart';
 /// Optional API value serialized in the `conditions` wire field.
 class ActionsPolicyOrgConditionsWithRepositoryName implements SdkJsonModel {
   /// Required object value serialized in the `repository_name` wire field.
-  final RepositoryRulesetConditionsRepositoryNameTargetRepositoryName repositoryName;
+  final RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
+      repositoryName;
+
   /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath;
 
-  const ActionsPolicyOrgConditionsWithRepositoryName({required this.repositoryName, this.workflowPath});
+  const ActionsPolicyOrgConditionsWithRepositoryName(
+      {required this.repositoryName, this.workflowPath});
 
   ActionsPolicyOrgConditionsWithRepositoryName Function({
-    RepositoryRulesetConditionsRepositoryNameTargetRepositoryName repositoryName,
+    RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
+        repositoryName,
     ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath,
   }) get copyWith => _copyWith;
 
   ActionsPolicyOrgConditionsWithRepositoryName _copyWith({
     Object? repositoryName = sdkOmittedValue,
     Object? workflowPath = sdkOmittedValue,
-  }) => ActionsPolicyOrgConditionsWithRepositoryName(
-    repositoryName: identical(
-      repositoryName,
-      sdkOmittedValue,
-    ) ? this.repositoryName : repositoryName as RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
-    workflowPath: identical(
-      workflowPath,
-      sdkOmittedValue,
-    ) ? this.workflowPath : workflowPath as ActionsPolicyWorkflowPathConditionWorkflowPath?,
-  );
+  }) =>
+      ActionsPolicyOrgConditionsWithRepositoryName(
+        repositoryName: identical(
+          repositoryName,
+          sdkOmittedValue,
+        )
+            ? this.repositoryName
+            : repositoryName
+                as RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
+        workflowPath: identical(
+          workflowPath,
+          sdkOmittedValue,
+        )
+            ? this.workflowPath
+            : workflowPath as ActionsPolicyWorkflowPathConditionWorkflowPath?,
+      );
 
-  factory ActionsPolicyOrgConditionsWithRepositoryName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsPolicyOrgConditionsWithRepositoryName(
-    repositoryName: sdkRequired<RepositoryRulesetConditionsRepositoryNameTargetRepositoryName>(
-      json['repository_name'] != null ? RepositoryRulesetConditionsRepositoryNameTargetRepositoryName.fromJson(
-        json['repository_name'] as Map<String, dynamic>
-      ) : null,
-      'repository_name',
-    ),
-    workflowPath: json['workflow_path'] != null ? ActionsPolicyWorkflowPathConditionWorkflowPath.fromJson(
-      json['workflow_path'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ActionsPolicyOrgConditionsWithRepositoryName.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsPolicyOrgConditionsWithRepositoryName(
+            repositoryName: sdkRequired<
+                RepositoryRulesetConditionsRepositoryNameTargetRepositoryName>(
+              json['repository_name'] != null
+                  ? RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
+                      .fromJson(json['repository_name'] as Map<String, dynamic>)
+                  : null,
+              'repository_name',
+            ),
+            workflowPath: json['workflow_path'] != null
+                ? ActionsPolicyWorkflowPathConditionWorkflowPath.fromJson(
+                    json['workflow_path'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_name': repositoryName.toJson(),
-    if (workflowPath case final value?) 'workflow_path': value.toJson(),
-  };
+        'repository_name': repositoryName.toJson(),
+        if (workflowPath case final value?) 'workflow_path': value.toJson(),
+      };
 }
 
 /// Optional API value serialized in the `conditions` wire field.
 class ActionsPolicyOrgConditionsWithRepositoryId implements SdkJsonModel {
   /// Required object value serialized in the `repository_id` wire field.
   final RepositoryRulesetConditionsRepositoryIdTargetRepositoryId repositoryId;
+
   /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath;
 
-  const ActionsPolicyOrgConditionsWithRepositoryId({required this.repositoryId, this.workflowPath});
+  const ActionsPolicyOrgConditionsWithRepositoryId(
+      {required this.repositoryId, this.workflowPath});
 
   ActionsPolicyOrgConditionsWithRepositoryId Function({
     RepositoryRulesetConditionsRepositoryIdTargetRepositoryId repositoryId,
@@ -69,86 +87,112 @@ class ActionsPolicyOrgConditionsWithRepositoryId implements SdkJsonModel {
   ActionsPolicyOrgConditionsWithRepositoryId _copyWith({
     Object? repositoryId = sdkOmittedValue,
     Object? workflowPath = sdkOmittedValue,
-  }) => ActionsPolicyOrgConditionsWithRepositoryId(
-    repositoryId: identical(
-      repositoryId,
-      sdkOmittedValue,
-    ) ? this.repositoryId : repositoryId as RepositoryRulesetConditionsRepositoryIdTargetRepositoryId,
-    workflowPath: identical(
-      workflowPath,
-      sdkOmittedValue,
-    ) ? this.workflowPath : workflowPath as ActionsPolicyWorkflowPathConditionWorkflowPath?,
-  );
+  }) =>
+      ActionsPolicyOrgConditionsWithRepositoryId(
+        repositoryId: identical(
+          repositoryId,
+          sdkOmittedValue,
+        )
+            ? this.repositoryId
+            : repositoryId
+                as RepositoryRulesetConditionsRepositoryIdTargetRepositoryId,
+        workflowPath: identical(
+          workflowPath,
+          sdkOmittedValue,
+        )
+            ? this.workflowPath
+            : workflowPath as ActionsPolicyWorkflowPathConditionWorkflowPath?,
+      );
 
-  factory ActionsPolicyOrgConditionsWithRepositoryId.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsPolicyOrgConditionsWithRepositoryId(
-    repositoryId: sdkRequired<RepositoryRulesetConditionsRepositoryIdTargetRepositoryId>(
-      json['repository_id'] != null ? RepositoryRulesetConditionsRepositoryIdTargetRepositoryId.fromJson(
-        json['repository_id'] as Map<String, dynamic>
-      ) : null,
-      'repository_id',
-    ),
-    workflowPath: json['workflow_path'] != null ? ActionsPolicyWorkflowPathConditionWorkflowPath.fromJson(
-      json['workflow_path'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ActionsPolicyOrgConditionsWithRepositoryId.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsPolicyOrgConditionsWithRepositoryId(
+            repositoryId: sdkRequired<
+                RepositoryRulesetConditionsRepositoryIdTargetRepositoryId>(
+              json['repository_id'] != null
+                  ? RepositoryRulesetConditionsRepositoryIdTargetRepositoryId
+                      .fromJson(json['repository_id'] as Map<String, dynamic>)
+                  : null,
+              'repository_id',
+            ),
+            workflowPath: json['workflow_path'] != null
+                ? ActionsPolicyWorkflowPathConditionWorkflowPath.fromJson(
+                    json['workflow_path'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_id': repositoryId.toJson(),
-    if (workflowPath case final value?) 'workflow_path': value.toJson(),
-  };
+        'repository_id': repositoryId.toJson(),
+        if (workflowPath case final value?) 'workflow_path': value.toJson(),
+      };
 }
 
 /// Optional API value serialized in the `conditions` wire field.
 class ActionsPolicyOrgConditionsWithRepositoryProperty implements SdkJsonModel {
   /// Required object value serialized in the `repository_property` wire field.
-  final RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty repositoryProperty;
+  final RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
+      repositoryProperty;
+
   /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath;
 
-  const ActionsPolicyOrgConditionsWithRepositoryProperty({required this.repositoryProperty, this.workflowPath});
+  const ActionsPolicyOrgConditionsWithRepositoryProperty(
+      {required this.repositoryProperty, this.workflowPath});
 
   ActionsPolicyOrgConditionsWithRepositoryProperty Function({
-    RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty repositoryProperty,
+    RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
+        repositoryProperty,
     ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath,
   }) get copyWith => _copyWith;
 
   ActionsPolicyOrgConditionsWithRepositoryProperty _copyWith({
     Object? repositoryProperty = sdkOmittedValue,
     Object? workflowPath = sdkOmittedValue,
-  }) => ActionsPolicyOrgConditionsWithRepositoryProperty(
-    repositoryProperty: identical(
-      repositoryProperty,
-      sdkOmittedValue,
-    )
-      ? this.repositoryProperty
-      : repositoryProperty as RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty,
-    workflowPath: identical(
-      workflowPath,
-      sdkOmittedValue,
-    ) ? this.workflowPath : workflowPath as ActionsPolicyWorkflowPathConditionWorkflowPath?,
-  );
+  }) =>
+      ActionsPolicyOrgConditionsWithRepositoryProperty(
+        repositoryProperty: identical(
+          repositoryProperty,
+          sdkOmittedValue,
+        )
+            ? this.repositoryProperty
+            : repositoryProperty
+                as RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty,
+        workflowPath: identical(
+          workflowPath,
+          sdkOmittedValue,
+        )
+            ? this.workflowPath
+            : workflowPath as ActionsPolicyWorkflowPathConditionWorkflowPath?,
+      );
 
-  factory ActionsPolicyOrgConditionsWithRepositoryProperty.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsPolicyOrgConditionsWithRepositoryProperty(
-    repositoryProperty: sdkRequired<RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty>(
-      json['repository_property'] != null
-        ? RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty.fromJson(
-        json['repository_property'] as Map<String, dynamic>
-      ) : null,
-      'repository_property',
-    ),
-    workflowPath: json['workflow_path'] != null ? ActionsPolicyWorkflowPathConditionWorkflowPath.fromJson(
-      json['workflow_path'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ActionsPolicyOrgConditionsWithRepositoryProperty.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsPolicyOrgConditionsWithRepositoryProperty(
+            repositoryProperty: sdkRequired<
+                RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty>(
+              json['repository_property'] != null
+                  ? RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
+                      .fromJson(
+                          json['repository_property'] as Map<String, dynamic>)
+                  : null,
+              'repository_property',
+            ),
+            workflowPath: json['workflow_path'] != null
+                ? ActionsPolicyWorkflowPathConditionWorkflowPath.fromJson(
+                    json['workflow_path'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_property': repositoryProperty.toJson(),
-    if (workflowPath case final value?) 'workflow_path': value.toJson(),
-  };
+        'repository_property': repositoryProperty.toJson(),
+        if (workflowPath case final value?) 'workflow_path': value.toJson(),
+      };
 }
 
 sealed class ActionsPolicyOrgConditions extends SdkUnion {
@@ -156,15 +200,21 @@ sealed class ActionsPolicyOrgConditions extends SdkUnion {
   factory ActionsPolicyOrgConditions.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = ActionsPolicyOrgConditionsWithRepositoryName.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ActionsPolicyOrgConditionsWithRepositoryNameModel(value); }
+        final value =
+            ActionsPolicyOrgConditionsWithRepositoryName.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ActionsPolicyOrgConditionsWithRepositoryNameModel(value);
+        }
       } catch (_) {}
       try {
         final value = ActionsPolicyOrgConditionsWithRepositoryId.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ActionsPolicyOrgConditionsWithRepositoryIdModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ActionsPolicyOrgConditionsWithRepositoryIdModel(value);
+        }
       } catch (_) {}
       try {
-        final value = ActionsPolicyOrgConditionsWithRepositoryProperty.fromJson(json);
+        final value =
+            ActionsPolicyOrgConditionsWithRepositoryProperty.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ActionsPolicyOrgConditionsWithRepositoryPropertyModel(value);
         }
@@ -172,37 +222,43 @@ sealed class ActionsPolicyOrgConditions extends SdkUnion {
     }
     try {
       return ActionsPolicyOrgConditionsWithRepositoryNameModel(
-        ActionsPolicyOrgConditionsWithRepositoryName.fromJson(json as Map<String, dynamic>)
-      );
+          ActionsPolicyOrgConditionsWithRepositoryName.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ActionsPolicyOrgConditionsWithRepositoryIdModel(
-        ActionsPolicyOrgConditionsWithRepositoryId.fromJson(json as Map<String, dynamic>)
-      );
+          ActionsPolicyOrgConditionsWithRepositoryId.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ActionsPolicyOrgConditionsWithRepositoryPropertyModel(
-        ActionsPolicyOrgConditionsWithRepositoryProperty.fromJson(json as Map<String, dynamic>)
-      );
+          ActionsPolicyOrgConditionsWithRepositoryProperty.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for ActionsPolicyOrgConditions");
   }
 }
 
-final class ActionsPolicyOrgConditionsWithRepositoryNameModel extends ActionsPolicyOrgConditions {
+final class ActionsPolicyOrgConditionsWithRepositoryNameModel
+    extends ActionsPolicyOrgConditions {
   final ActionsPolicyOrgConditionsWithRepositoryName value;
   const ActionsPolicyOrgConditionsWithRepositoryNameModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ActionsPolicyOrgConditionsWithRepositoryIdModel extends ActionsPolicyOrgConditions {
+final class ActionsPolicyOrgConditionsWithRepositoryIdModel
+    extends ActionsPolicyOrgConditions {
   final ActionsPolicyOrgConditionsWithRepositoryId value;
   const ActionsPolicyOrgConditionsWithRepositoryIdModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ActionsPolicyOrgConditionsWithRepositoryPropertyModel extends ActionsPolicyOrgConditions {
+final class ActionsPolicyOrgConditionsWithRepositoryPropertyModel
+    extends ActionsPolicyOrgConditions {
   final ActionsPolicyOrgConditionsWithRepositoryProperty value;
   const ActionsPolicyOrgConditionsWithRepositoryPropertyModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/methods/gitignore.dart' as gitignore_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -10,7 +11,8 @@ void main() {
   groupMethodTests('gitignore', (config) {
     test('gitignoreGetTemplate', () async {
       final example = MethodExample('gitignoreGetTemplate');
-      final actual = await gitignore_methods.gitignoreGetTemplate(config, name: 'Example Name');
+      final actual = await gitignore_methods.gitignoreGetTemplate(config,
+          name: 'Example Name');
       example.expectAnswer(actual);
     });
 

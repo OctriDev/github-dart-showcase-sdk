@@ -9,28 +9,39 @@ part of 'inline.dart';
 /// - `PR_BODY` - default to the pull request's body.
 /// - `BLANK` - default to a blank commit message.
 final class AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage {
-
   final String value;
 
-  const AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage._(this.value);
+  const AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage._(
+      this.value);
 
-  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage.fromJson(String value) =>
-    AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage._(value);
+  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage.fromJson(
+          String value) =>
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage
+          ._(value);
 
-  static const prBody = AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage._('PR_BODY');
-  static const prTitle = AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage._('PR_TITLE');
-  static const blank = AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage._('BLANK');
+  static const prBody =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage
+          ._('PR_BODY');
+  static const prTitle =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage
+          ._('PR_TITLE');
+  static const blank =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage
+          ._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage && other.value == value;
+      other
+          is AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit title.
@@ -38,54 +49,70 @@ final class AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCo
 /// - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
 ///   branch-name).
 final class AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle {
-
   final String value;
 
-  const AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle._(this.value);
+  const AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle._(
+      this.value);
 
-  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle.fromJson(String value) =>
-    AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle._(value);
+  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle.fromJson(
+          String value) =>
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle
+          ._(value);
 
-  static const prTitle = AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle._('PR_TITLE');
-  static const mergeMessage = AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle._('MERGE_MESSAGE');
+  static const prTitle =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle
+          ._('PR_TITLE');
+  static const mergeMessage =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle
+          ._('MERGE_MESSAGE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle && other.value == value;
+      other
+          is AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The policy controlling who can create pull requests: all or collaborators_only.
 final class AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy {
-
   final String value;
 
-  const AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy._(this.value);
+  const AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy._(
+      this.value);
 
-  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy.fromJson(String value) =>
-    AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy._(value);
+  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy.fromJson(
+          String value) =>
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy
+          ._(value);
 
-  static const all = AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy._('all');
+  static const all =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy
+          ._('all');
   static const collaboratorsOnly =
-    AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy._('collaborators_only');
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy
+          ._('collaborators_only');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy
-      && other.value == value;
+      other
+          is AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit message:
@@ -93,29 +120,39 @@ final class AppsListReposAccessibleToInstallationResponseRepositoriesItemPullReq
 /// - `COMMIT_MESSAGES` - default to the branch's commit messages.
 /// - `BLANK` - default to a blank commit message.
 final class AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage {
-
   final String value;
 
-  const AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage._(this.value);
+  const AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage._(
+      this.value);
 
-  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage.fromJson(String value) =>
-    AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage._(value);
+  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage.fromJson(
+          String value) =>
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage
+          ._(value);
 
-  static const prBody = AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage._('PR_BODY');
-  static const commitMessages = AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage._('COMMIT_MESSAGES');
-  static const blank = AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage._('BLANK');
+  static const prBody =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage
+          ._('PR_BODY');
+  static const commitMessages =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage
+          ._('COMMIT_MESSAGES');
+  static const blank =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage
+          ._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage
-      && other.value == value;
+      other
+          is AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit title:
@@ -123,50 +160,61 @@ final class AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashM
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle {
-
   final String value;
 
-  const AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle._(this.value);
+  const AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle._(
+      this.value);
 
-  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle.fromJson(String value) =>
-    AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle._(value);
+  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle.fromJson(
+          String value) =>
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle
+          ._(value);
 
-  static const prTitle = AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const prTitle =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle
+          ._('PR_TITLE');
+  static const commitOrPrTitle =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle
+          ._('COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle
-      && other.value == value;
+      other
+          is AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The rendering mode.
 final class MarkdownRenderRequestBodyMode {
-
   final String value;
 
   const MarkdownRenderRequestBodyMode._(this.value);
 
-  factory MarkdownRenderRequestBodyMode.fromJson(String value) => MarkdownRenderRequestBodyMode._(value);
+  factory MarkdownRenderRequestBodyMode.fromJson(String value) =>
+      MarkdownRenderRequestBodyMode._(value);
 
   static const markdown = MarkdownRenderRequestBodyMode._('markdown');
   static const gfm = MarkdownRenderRequestBodyMode._('gfm');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MarkdownRenderRequestBodyMode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MarkdownRenderRequestBodyMode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The scope of the budget for this organization.
@@ -177,29 +225,36 @@ final class MarkdownRenderRequestBodyMode {
 /// `user` and `multi_user_customer` scopes are only supported when
 /// `budget_product_sku` is `ai_credits` or `premium_requests`.
 final class BillingCreateOrganizationBudgetRequestBodyBudgetScope {
-
   final String value;
 
   const BillingCreateOrganizationBudgetRequestBodyBudgetScope._(this.value);
 
-  factory BillingCreateOrganizationBudgetRequestBodyBudgetScope.fromJson(String value) =>
-    BillingCreateOrganizationBudgetRequestBodyBudgetScope._(value);
+  factory BillingCreateOrganizationBudgetRequestBodyBudgetScope.fromJson(
+          String value) =>
+      BillingCreateOrganizationBudgetRequestBodyBudgetScope._(value);
 
-  static const organization = BillingCreateOrganizationBudgetRequestBodyBudgetScope._('organization');
-  static const repository = BillingCreateOrganizationBudgetRequestBodyBudgetScope._('repository');
-  static const multiUserCustomer = BillingCreateOrganizationBudgetRequestBodyBudgetScope._('multi_user_customer');
-  static const user = BillingCreateOrganizationBudgetRequestBodyBudgetScope._('user');
+  static const organization =
+      BillingCreateOrganizationBudgetRequestBodyBudgetScope._('organization');
+  static const repository =
+      BillingCreateOrganizationBudgetRequestBodyBudgetScope._('repository');
+  static const multiUserCustomer =
+      BillingCreateOrganizationBudgetRequestBodyBudgetScope._(
+          'multi_user_customer');
+  static const user =
+      BillingCreateOrganizationBudgetRequestBodyBudgetScope._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is BillingCreateOrganizationBudgetRequestBodyBudgetScope && other.value == value;
+      other is BillingCreateOrganizationBudgetRequestBodyBudgetScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of pricing model used by the budget. Determines how `budget_product_sku` is interpreted.
@@ -208,54 +263,66 @@ final class BillingCreateOrganizationBudgetRequestBodyBudgetScope {
 ///   `actions` or `packages`.
 /// - `SkuPricing`: Covers a single, specific SKU. Set `budget_product_sku` to a SKU such as `actions_linux`.
 final class BillingCreateOrganizationBudgetRequestBodyBudgetType {
-
   final String value;
 
   const BillingCreateOrganizationBudgetRequestBodyBudgetType._(this.value);
 
-  factory BillingCreateOrganizationBudgetRequestBodyBudgetType.fromJson(String value) =>
-    BillingCreateOrganizationBudgetRequestBodyBudgetType._(value);
+  factory BillingCreateOrganizationBudgetRequestBodyBudgetType.fromJson(
+          String value) =>
+      BillingCreateOrganizationBudgetRequestBodyBudgetType._(value);
 
-  static const bundlepricing = BillingCreateOrganizationBudgetRequestBodyBudgetType._('BundlePricing');
-  static const productpricing = BillingCreateOrganizationBudgetRequestBodyBudgetType._('ProductPricing');
-  static const skupricing = BillingCreateOrganizationBudgetRequestBodyBudgetType._('SkuPricing');
+  static const bundlepricing =
+      BillingCreateOrganizationBudgetRequestBodyBudgetType._('BundlePricing');
+  static const productpricing =
+      BillingCreateOrganizationBudgetRequestBodyBudgetType._('ProductPricing');
+  static const skupricing =
+      BillingCreateOrganizationBudgetRequestBodyBudgetType._('SkuPricing');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is BillingCreateOrganizationBudgetRequestBodyBudgetType && other.value == value;
+      other is BillingCreateOrganizationBudgetRequestBodyBudgetType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Default permission level members have for organization repositories.
 final class OrgsUpdateRequestBodyDefaultRepositoryPermission {
-
   final String value;
 
   const OrgsUpdateRequestBodyDefaultRepositoryPermission._(this.value);
 
-  factory OrgsUpdateRequestBodyDefaultRepositoryPermission.fromJson(String value) =>
-    OrgsUpdateRequestBodyDefaultRepositoryPermission._(value);
+  factory OrgsUpdateRequestBodyDefaultRepositoryPermission.fromJson(
+          String value) =>
+      OrgsUpdateRequestBodyDefaultRepositoryPermission._(value);
 
-  static const read = OrgsUpdateRequestBodyDefaultRepositoryPermission._('read');
-  static const write = OrgsUpdateRequestBodyDefaultRepositoryPermission._('write');
-  static const admin = OrgsUpdateRequestBodyDefaultRepositoryPermission._('admin');
-  static const none = OrgsUpdateRequestBodyDefaultRepositoryPermission._('none');
+  static const read =
+      OrgsUpdateRequestBodyDefaultRepositoryPermission._('read');
+  static const write =
+      OrgsUpdateRequestBodyDefaultRepositoryPermission._('write');
+  static const admin =
+      OrgsUpdateRequestBodyDefaultRepositoryPermission._('admin');
+  static const none =
+      OrgsUpdateRequestBodyDefaultRepositoryPermission._('none');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is OrgsUpdateRequestBodyDefaultRepositoryPermission && other.value == value;
+  bool operator ==(Object other) =>
+      other is OrgsUpdateRequestBodyDefaultRepositoryPermission &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Specifies which types of repositories non-admin organization members can create. `private` is only available to
@@ -264,28 +331,33 @@ final class OrgsUpdateRequestBodyDefaultRepositoryPermission {
 /// repositories. Using this parameter overrides values set in `members_can_create_repositories`. See the parameter
 /// deprecation notice in the operation description for details.
 final class OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType {
-
   final String value;
 
   const OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._(this.value);
 
-  factory OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType.fromJson(String value) =>
-    OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._(value);
+  factory OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType.fromJson(
+          String value) =>
+      OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._(value);
 
-  static const all = OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._('all');
-  static const private = OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._('private');
-  static const none = OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._('none');
+  static const all =
+      OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._('all');
+  static const private =
+      OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._('private');
+  static const none =
+      OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._('none');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType && other.value == value;
+      other is OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// CodeQL query suite to be used. If you specify the `query_suite` parameter, the default setup will be configured with
@@ -294,25 +366,34 @@ final class OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType {
 /// If you don't specify any `query_suite` in your request, the preferred query suite of the organization will be
 /// applied.
 final class OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite {
-
   final String value;
 
-  const OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._(this.value);
+  const OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._(
+      this.value);
 
-  factory OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite.fromJson(String value) =>
-    OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._(value);
+  factory OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite.fromJson(
+          String value) =>
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._(
+          value);
 
-  static const default_ = OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._('default');
-  static const extended = OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._('extended');
+  static const default_ =
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._(
+          'default');
+  static const extended =
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._(
+          'extended');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite && other.value == value;
+      other
+          is OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -11,24 +11,33 @@ class CodeScanningAiScanEnablement implements SdkJsonModel {
 
   const CodeScanningAiScanEnablement({required this.prScan});
 
-  CodeScanningAiScanEnablement Function({CodeScanningAiScanEnablementPrScan prScan}) get copyWith => _copyWith;
+  CodeScanningAiScanEnablement Function(
+      {CodeScanningAiScanEnablementPrScan prScan}) get copyWith => _copyWith;
 
-  CodeScanningAiScanEnablement _copyWith({Object? prScan = sdkOmittedValue}) => CodeScanningAiScanEnablement(
-    prScan: identical(prScan, sdkOmittedValue) ? this.prScan : prScan as CodeScanningAiScanEnablementPrScan,
-  );
+  CodeScanningAiScanEnablement _copyWith({Object? prScan = sdkOmittedValue}) =>
+      CodeScanningAiScanEnablement(
+        prScan: identical(prScan, sdkOmittedValue)
+            ? this.prScan
+            : prScan as CodeScanningAiScanEnablementPrScan,
+      );
 
   factory CodeScanningAiScanEnablement.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningAiScanEnablement(
-    prScan: sdkRequired<CodeScanningAiScanEnablementPrScan>(
-      json['pr_scan'] != null ? CodeScanningAiScanEnablementPrScan.fromJson(json['pr_scan'] as String) : null,
-      'pr_scan',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          CodeScanningAiScanEnablement(
+            prScan: sdkRequired<CodeScanningAiScanEnablementPrScan>(
+              json['pr_scan'] != null
+                  ? CodeScanningAiScanEnablementPrScan.fromJson(
+                      json['pr_scan'] as String)
+                  : null,
+              'pr_scan',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pr_scan': prScan.toJson(),
-  };
+        'pr_scan': prScan.toJson(),
+      };
 }
 
 /// AI Scan enablement update for a repository.
@@ -38,27 +47,33 @@ class CodeScanningAiScanEnablementUpdate implements SdkJsonModel {
 
   const CodeScanningAiScanEnablementUpdate({this.prScan});
 
-  CodeScanningAiScanEnablementUpdate Function({
-    CodeScanningAiScanEnablementUpdatePrScan? prScan
-  }) get copyWith => _copyWith;
+  CodeScanningAiScanEnablementUpdate Function(
+          {CodeScanningAiScanEnablementUpdatePrScan? prScan})
+      get copyWith => _copyWith;
 
   CodeScanningAiScanEnablementUpdate _copyWith(
-    {Object? prScan = sdkOmittedValue}
-  ) => CodeScanningAiScanEnablementUpdate(
-    prScan: identical(prScan, sdkOmittedValue) ? this.prScan : prScan as CodeScanningAiScanEnablementUpdatePrScan?,
-  );
+          {Object? prScan = sdkOmittedValue}) =>
+      CodeScanningAiScanEnablementUpdate(
+        prScan: identical(prScan, sdkOmittedValue)
+            ? this.prScan
+            : prScan as CodeScanningAiScanEnablementUpdatePrScan?,
+      );
 
-  factory CodeScanningAiScanEnablementUpdate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningAiScanEnablementUpdate(
-    prScan: json['pr_scan'] != null
-      ? CodeScanningAiScanEnablementUpdatePrScan.fromJson(json['pr_scan'] as String)
-      : null,
-  ), json);
+  factory CodeScanningAiScanEnablementUpdate.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningAiScanEnablementUpdate(
+            prScan: json['pr_scan'] != null
+                ? CodeScanningAiScanEnablementUpdatePrScan.fromJson(
+                    json['pr_scan'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (prScan case final value?) 'pr_scan': value.toJson(),
-  };
+        if (prScan case final value?) 'pr_scan': value.toJson(),
+      };
 }
 
 /// The AI Scan organization setting to apply
@@ -70,27 +85,33 @@ class CodeScanningAiScanOrgEnablementUpdate implements SdkJsonModel {
 
   const CodeScanningAiScanOrgEnablementUpdate({this.prScan});
 
-  CodeScanningAiScanOrgEnablementUpdate Function({
-    CodeScanningAiScanOrgEnablementUpdatePrScan? prScan
-  }) get copyWith => _copyWith;
+  CodeScanningAiScanOrgEnablementUpdate Function(
+          {CodeScanningAiScanOrgEnablementUpdatePrScan? prScan})
+      get copyWith => _copyWith;
 
   CodeScanningAiScanOrgEnablementUpdate _copyWith(
-    {Object? prScan = sdkOmittedValue}
-  ) => CodeScanningAiScanOrgEnablementUpdate(
-    prScan: identical(prScan, sdkOmittedValue) ? this.prScan : prScan as CodeScanningAiScanOrgEnablementUpdatePrScan?,
-  );
+          {Object? prScan = sdkOmittedValue}) =>
+      CodeScanningAiScanOrgEnablementUpdate(
+        prScan: identical(prScan, sdkOmittedValue)
+            ? this.prScan
+            : prScan as CodeScanningAiScanOrgEnablementUpdatePrScan?,
+      );
 
-  factory CodeScanningAiScanOrgEnablementUpdate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningAiScanOrgEnablementUpdate(
-    prScan: json['pr_scan'] != null
-      ? CodeScanningAiScanOrgEnablementUpdatePrScan.fromJson(json['pr_scan'] as String)
-      : null,
-  ), json);
+  factory CodeScanningAiScanOrgEnablementUpdate.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningAiScanOrgEnablementUpdate(
+            prScan: json['pr_scan'] != null
+                ? CodeScanningAiScanOrgEnablementUpdatePrScan.fromJson(
+                    json['pr_scan'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (prScan case final value?) 'pr_scan': value.toJson(),
-  };
+        if (prScan case final value?) 'pr_scan': value.toJson(),
+      };
 }
 
 /// The AI Scan organization setting
@@ -102,22 +123,31 @@ class CodeScanningAiScanOrgSettings implements SdkJsonModel {
 
   const CodeScanningAiScanOrgSettings({required this.prScan});
 
-  CodeScanningAiScanOrgSettings Function({CodeScanningAiScanOrgSettingsPrScan prScan}) get copyWith => _copyWith;
+  CodeScanningAiScanOrgSettings Function(
+      {CodeScanningAiScanOrgSettingsPrScan prScan}) get copyWith => _copyWith;
 
-  CodeScanningAiScanOrgSettings _copyWith({Object? prScan = sdkOmittedValue}) => CodeScanningAiScanOrgSettings(
-    prScan: identical(prScan, sdkOmittedValue) ? this.prScan : prScan as CodeScanningAiScanOrgSettingsPrScan,
-  );
+  CodeScanningAiScanOrgSettings _copyWith({Object? prScan = sdkOmittedValue}) =>
+      CodeScanningAiScanOrgSettings(
+        prScan: identical(prScan, sdkOmittedValue)
+            ? this.prScan
+            : prScan as CodeScanningAiScanOrgSettingsPrScan,
+      );
 
   factory CodeScanningAiScanOrgSettings.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningAiScanOrgSettings(
-    prScan: sdkRequired<CodeScanningAiScanOrgSettingsPrScan>(
-      json['pr_scan'] != null ? CodeScanningAiScanOrgSettingsPrScan.fromJson(json['pr_scan'] as String) : null,
-      'pr_scan',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          CodeScanningAiScanOrgSettings(
+            prScan: sdkRequired<CodeScanningAiScanOrgSettingsPrScan>(
+              json['pr_scan'] != null
+                  ? CodeScanningAiScanOrgSettingsPrScan.fromJson(
+                      json['pr_scan'] as String)
+                  : null,
+              'pr_scan',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pr_scan': prScan.toJson(),
-  };
+        'pr_scan': prScan.toJson(),
+      };
 }

@@ -8,18 +8,29 @@ part of 'activity.dart';
 class GollumEventPagesItem implements SdkJsonModel {
   /// Optional `string` value serialized in the `page_name` wire field.
   final String? pageName;
+
   /// Optional `string` value serialized in the `title` wire field.
   final String? title;
+
   /// Optional `string` value serialized in the `summary` wire field.
   final String? summary;
+
   /// Optional `string` value serialized in the `action` wire field.
   final String? action;
+
   /// Optional `string` value serialized in the `sha` wire field.
   final String? sha;
+
   /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
 
-  const GollumEventPagesItem({this.pageName, this.title, this.summary, this.action, this.sha, this.htmlUrl});
+  const GollumEventPagesItem(
+      {this.pageName,
+      this.title,
+      this.summary,
+      this.action,
+      this.sha,
+      this.htmlUrl});
 
   GollumEventPagesItem Function({
     String? pageName,
@@ -37,33 +48,46 @@ class GollumEventPagesItem implements SdkJsonModel {
     Object? action = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => GollumEventPagesItem(
-    pageName: identical(pageName, sdkOmittedValue) ? this.pageName : pageName as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as String?,
-    action: identical(action, sdkOmittedValue) ? this.action : action as String?,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      GollumEventPagesItem(
+        pageName: identical(pageName, sdkOmittedValue)
+            ? this.pageName
+            : pageName as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as String?,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as String?,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory GollumEventPagesItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GollumEventPagesItem(
-    pageName: json['page_name'] as String?,
-    title: json['title'] as String?,
-    summary: json['summary'] as String?,
-    action: json['action'] as String?,
-    sha: json['sha'] as String?,
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory GollumEventPagesItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GollumEventPagesItem(
+            pageName: json['page_name'] as String?,
+            title: json['title'] as String?,
+            summary: json['summary'] as String?,
+            action: json['action'] as String?,
+            sha: json['sha'] as String?,
+            htmlUrl: json['html_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (pageName case final value?) 'page_name': value,
-    if (title case final value?) 'title': value,
-    if (summary case final value?) 'summary': value,
-    if (action case final value?) 'action': value,
-    if (sha case final value?) 'sha': value,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        if (pageName case final value?) 'page_name': value,
+        if (title case final value?) 'title': value,
+        if (summary case final value?) 'summary': value,
+        if (action case final value?) 'action': value,
+        if (sha case final value?) 'sha': value,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }
 
 /// Typed representation of the `GollumEvent` API schema.
@@ -73,21 +97,29 @@ class GollumEvent implements SdkJsonModel {
 
   const GollumEvent({required this.pages});
 
-  GollumEvent Function({List<GollumEventPagesItem> pages}) get copyWith => _copyWith;
+  GollumEvent Function({List<GollumEventPagesItem> pages}) get copyWith =>
+      _copyWith;
 
   GollumEvent _copyWith({Object? pages = sdkOmittedValue}) => GollumEvent(
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as List<GollumEventPagesItem>,
-  );
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as List<GollumEventPagesItem>,
+      );
 
-  factory GollumEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GollumEvent(
-    pages: sdkRequired<List<GollumEventPagesItem>>(
-      (json['pages'] as List?)?.map((e) => GollumEventPagesItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'pages',
-    ),
-  ), json);
+  factory GollumEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GollumEvent(
+        pages: sdkRequired<List<GollumEventPagesItem>>(
+          (json['pages'] as List?)
+              ?.map((e) =>
+                  GollumEventPagesItem.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'pages',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pages': pages.map((item) => item.toJson()).toList(),
-  };
+        'pages': pages.map((item) => item.toJson()).toList(),
+      };
 }

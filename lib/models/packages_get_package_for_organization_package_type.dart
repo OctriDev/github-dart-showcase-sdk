@@ -5,28 +5,33 @@ part of 'packages.dart';
 
 // packages domain models
 final class PackagesGetPackageForOrganizationPackageType {
-
   final String value;
 
   const PackagesGetPackageForOrganizationPackageType._(this.value);
 
   factory PackagesGetPackageForOrganizationPackageType.fromJson(String value) =>
-    PackagesGetPackageForOrganizationPackageType._(value);
+      PackagesGetPackageForOrganizationPackageType._(value);
 
   static const npm = PackagesGetPackageForOrganizationPackageType._('npm');
   static const maven = PackagesGetPackageForOrganizationPackageType._('maven');
-  static const rubygems = PackagesGetPackageForOrganizationPackageType._('rubygems');
-  static const docker = PackagesGetPackageForOrganizationPackageType._('docker');
+  static const rubygems =
+      PackagesGetPackageForOrganizationPackageType._('rubygems');
+  static const docker =
+      PackagesGetPackageForOrganizationPackageType._('docker');
   static const nuget = PackagesGetPackageForOrganizationPackageType._('nuget');
-  static const container = PackagesGetPackageForOrganizationPackageType._('container');
+  static const container =
+      PackagesGetPackageForOrganizationPackageType._('container');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PackagesGetPackageForOrganizationPackageType && other.value == value;
+  bool operator ==(Object other) =>
+      other is PackagesGetPackageForOrganizationPackageType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

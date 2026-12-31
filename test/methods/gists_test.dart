@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/gists.dart' as gists_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,16 +14,21 @@ void main() {
       await gists_methods.gistsCheckIsStarred(config, gistId: 'gist-1');
     });
 
-    test('gistsCheckIsStarred answers 403 with its declared error body', () async {
+    test('gistsCheckIsStarred answers 403 with its declared error body',
+        () async {
       final example = MethodExample('gistsCheckIsStarred', '403');
-      await example.expectError(403, () => gists_methods.gistsCheckIsStarred(config, gistId: 'gist-1'));
+      await example.expectError(403,
+          () => gists_methods.gistsCheckIsStarred(config, gistId: 'gist-1'));
     });
 
     test('gistsCreate', () async {
       final example = MethodExample('gistsCreate');
       final actual = await gists_methods.gistsCreate(
         config,
-        files: {'README.md': GistsCreateRequestBodyFilesValue.fromJson({'content': 'Hello World'})},
+        files: {
+          'README.md': GistsCreateRequestBodyFilesValue.fromJson(
+              {'content': 'Hello World'})
+        },
         description: 'Example of a gist',
         public: GistsCreateBodyPublic.fromJson(false),
       );
@@ -35,7 +41,10 @@ void main() {
         403,
         () => gists_methods.gistsCreate(
           config,
-          files: {'README.md': GistsCreateRequestBodyFilesValue.fromJson({'content': 'Hello World'})},
+          files: {
+            'README.md': GistsCreateRequestBodyFilesValue.fromJson(
+                {'content': 'Hello World'})
+          },
           description: 'Example of a gist',
           public: GistsCreateBodyPublic.fromJson(false),
         ),
@@ -52,11 +61,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('gistsCreateComment answers 403 with its declared error body', () async {
+    test('gistsCreateComment answers 403 with its declared error body',
+        () async {
       final example = MethodExample('gistsCreateComment', '403');
       await example.expectError(
         403,
-        () => gists_methods.gistsCreateComment(config, gistId: 'gist-1', body: 'This is a comment to a gist'),
+        () => gists_methods.gistsCreateComment(config,
+            gistId: 'gist-1', body: 'This is a comment to a gist'),
       );
     });
 
@@ -66,16 +77,22 @@ void main() {
 
     test('gistsDelete answers 403 with its declared error body', () async {
       final example = MethodExample('gistsDelete', '403');
-      await example.expectError(403, () => gists_methods.gistsDelete(config, gistId: 'gist-1'));
+      await example.expectError(
+          403, () => gists_methods.gistsDelete(config, gistId: 'gist-1'));
     });
 
     test('gistsDeleteComment', () async {
-      await gists_methods.gistsDeleteComment(config, gistId: 'gist-1', commentId: 1);
+      await gists_methods.gistsDeleteComment(config,
+          gistId: 'gist-1', commentId: 1);
     });
 
-    test('gistsDeleteComment answers 403 with its declared error body', () async {
+    test('gistsDeleteComment answers 403 with its declared error body',
+        () async {
       final example = MethodExample('gistsDeleteComment', '403');
-      await example.expectError(403, () => gists_methods.gistsDeleteComment(config, gistId: 'gist-1', commentId: 1));
+      await example.expectError(
+          403,
+          () => gists_methods.gistsDeleteComment(config,
+              gistId: 'gist-1', commentId: 1));
     });
 
     test('gistsFork', () async {
@@ -86,7 +103,8 @@ void main() {
 
     test('gistsFork answers 403 with its declared error body', () async {
       final example = MethodExample('gistsFork', '403');
-      await example.expectError(403, () => gists_methods.gistsFork(config, gistId: 'gist-1'));
+      await example.expectError(
+          403, () => gists_methods.gistsFork(config, gistId: 'gist-1'));
     });
 
     test('gistsGet', () async {
@@ -97,34 +115,44 @@ void main() {
 
     test('gistsGet answers 403 with its declared error body', () async {
       final example = MethodExample('gistsGet', '403');
-      await example.expectError(403, () => gists_methods.gistsGet(config, gistId: 'gist-1'));
+      await example.expectError(
+          403, () => gists_methods.gistsGet(config, gistId: 'gist-1'));
     });
 
     test('gistsGetComment', () async {
       final example = MethodExample('gistsGetComment');
-      final actual = await gists_methods.gistsGetComment(config, gistId: 'gist-1', commentId: 1);
+      final actual = await gists_methods.gistsGetComment(config,
+          gistId: 'gist-1', commentId: 1);
       example.expectAnswer(actual);
     });
 
     test('gistsGetComment answers 403 with its declared error body', () async {
       final example = MethodExample('gistsGetComment', '403');
-      await example.expectError(403, () => gists_methods.gistsGetComment(config, gistId: 'gist-1', commentId: 1));
+      await example.expectError(
+          403,
+          () => gists_methods.gistsGetComment(config,
+              gistId: 'gist-1', commentId: 1));
     });
 
     test('gistsGetRevision', () async {
       final example = MethodExample('gistsGetRevision');
-      final actual = await gists_methods.gistsGetRevision(config, gistId: 'gist-1', sha: 'sha');
+      final actual = await gists_methods.gistsGetRevision(config,
+          gistId: 'gist-1', sha: 'sha');
       example.expectAnswer(actual);
     });
 
     test('gistsGetRevision answers 403 with its declared error body', () async {
       final example = MethodExample('gistsGetRevision', '403');
-      await example.expectError(403, () => gists_methods.gistsGetRevision(config, gistId: 'gist-1', sha: 'sha'));
+      await example.expectError(
+          403,
+          () => gists_methods.gistsGetRevision(config,
+              gistId: 'gist-1', sha: 'sha'));
     });
 
     test('gistsList', () async {
       final example = MethodExample('gistsList');
-      final actual = await gists_methods.gistsList(config, since: '2024-01-01T00:00:00Z', perPage: 30, page: 1);
+      final actual = await gists_methods.gistsList(config,
+          since: '2024-01-01T00:00:00Z', perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
@@ -132,27 +160,32 @@ void main() {
       final example = MethodExample('gistsList', '403');
       await example.expectError(
         403,
-        () => gists_methods.gistsList(config, since: '2024-01-01T00:00:00Z', perPage: 30, page: 1),
+        () => gists_methods.gistsList(config,
+            since: '2024-01-01T00:00:00Z', perPage: 30, page: 1),
       );
     });
 
     test('gistsListComments', () async {
       final example = MethodExample('gistsListComments');
-      final actual = await gists_methods.gistsListComments(config, gistId: 'gist-1', perPage: 30, page: 1);
+      final actual = await gists_methods.gistsListComments(config,
+          gistId: 'gist-1', perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('gistsListComments answers 403 with its declared error body', () async {
+    test('gistsListComments answers 403 with its declared error body',
+        () async {
       final example = MethodExample('gistsListComments', '403');
       await example.expectError(
         403,
-        () => gists_methods.gistsListComments(config, gistId: 'gist-1', perPage: 30, page: 1),
+        () => gists_methods.gistsListComments(config,
+            gistId: 'gist-1', perPage: 30, page: 1),
       );
     });
 
     test('gistsListCommits', () async {
       final example = MethodExample('gistsListCommits');
-      final actual = await gists_methods.gistsListCommits(config, gistId: 'gist-1', perPage: 30, page: 1);
+      final actual = await gists_methods.gistsListCommits(config,
+          gistId: 'gist-1', perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
@@ -160,13 +193,15 @@ void main() {
       final example = MethodExample('gistsListCommits', '403');
       await example.expectError(
         403,
-        () => gists_methods.gistsListCommits(config, gistId: 'gist-1', perPage: 30, page: 1),
+        () => gists_methods.gistsListCommits(config,
+            gistId: 'gist-1', perPage: 30, page: 1),
       );
     });
 
     test('gistsListForks', () async {
       final example = MethodExample('gistsListForks');
-      final actual = await gists_methods.gistsListForks(config, gistId: 'gist-1', perPage: 30, page: 1);
+      final actual = await gists_methods.gistsListForks(config,
+          gistId: 'gist-1', perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
@@ -174,7 +209,8 @@ void main() {
       final example = MethodExample('gistsListForks', '403');
       await example.expectError(
         403,
-        () => gists_methods.gistsListForks(config, gistId: 'gist-1', perPage: 30, page: 1),
+        () => gists_methods.gistsListForks(config,
+            gistId: 'gist-1', perPage: 30, page: 1),
       );
     });
 
@@ -206,7 +242,8 @@ void main() {
 
     test('gistsListPublic', () async {
       final example = MethodExample('gistsListPublic');
-      final actual = await gists_methods.gistsListPublic(config, since: '2024-01-01T00:00:00Z', perPage: 30, page: 1);
+      final actual = await gists_methods.gistsListPublic(config,
+          since: '2024-01-01T00:00:00Z', perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
@@ -214,13 +251,15 @@ void main() {
       final example = MethodExample('gistsListPublic', '403');
       await example.expectError(
         403,
-        () => gists_methods.gistsListPublic(config, since: '2024-01-01T00:00:00Z', perPage: 30, page: 1),
+        () => gists_methods.gistsListPublic(config,
+            since: '2024-01-01T00:00:00Z', perPage: 30, page: 1),
       );
     });
 
     test('gistsListStarred', () async {
       final example = MethodExample('gistsListStarred');
-      final actual = await gists_methods.gistsListStarred(config, since: '2024-01-01T00:00:00Z', perPage: 30, page: 1);
+      final actual = await gists_methods.gistsListStarred(config,
+          since: '2024-01-01T00:00:00Z', perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
@@ -228,7 +267,8 @@ void main() {
       final example = MethodExample('gistsListStarred', '401');
       await example.expectError(
         401,
-        () => gists_methods.gistsListStarred(config, since: '2024-01-01T00:00:00Z', perPage: 30, page: 1),
+        () => gists_methods.gistsListStarred(config,
+            since: '2024-01-01T00:00:00Z', perPage: 30, page: 1),
       );
     });
 
@@ -238,7 +278,8 @@ void main() {
 
     test('gistsStar answers 403 with its declared error body', () async {
       final example = MethodExample('gistsStar', '403');
-      await example.expectError(403, () => gists_methods.gistsStar(config, gistId: 'gist-1'));
+      await example.expectError(
+          403, () => gists_methods.gistsStar(config, gistId: 'gist-1'));
     });
 
     test('gistsUnstar', () async {
@@ -247,7 +288,8 @@ void main() {
 
     test('gistsUnstar answers 403 with its declared error body', () async {
       final example = MethodExample('gistsUnstar', '403');
-      await example.expectError(403, () => gists_methods.gistsUnstar(config, gistId: 'gist-1'));
+      await example.expectError(
+          403, () => gists_methods.gistsUnstar(config, gistId: 'gist-1'));
     });
 
     test('gistsUpdate', () async {
@@ -256,7 +298,10 @@ void main() {
         config,
         gistId: 'gist-1',
         description: 'An updated gist description',
-        files: {'README.md': GistsUpdateRequestBodyFilesValue.fromJson({'content': 'Hello World from GitHub'})},
+        files: {
+          'README.md': GistsUpdateRequestBodyFilesValue.fromJson(
+              {'content': 'Hello World from GitHub'})
+        },
       );
       example.expectAnswer(actual);
     });
@@ -269,7 +314,10 @@ void main() {
           config,
           gistId: 'gist-1',
           description: 'An updated gist description',
-          files: {'README.md': GistsUpdateRequestBodyFilesValue.fromJson({'content': 'Hello World from GitHub'})},
+          files: {
+            'README.md': GistsUpdateRequestBodyFilesValue.fromJson(
+                {'content': 'Hello World from GitHub'})
+          },
         ),
       );
     });
@@ -285,7 +333,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('gistsUpdateComment answers 404 with its declared error body', () async {
+    test('gistsUpdateComment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('gistsUpdateComment', '404');
       await example.expectError(
         404,

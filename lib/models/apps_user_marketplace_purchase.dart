@@ -8,18 +8,25 @@ part of 'apps.dart';
 class UserMarketplacePurchase implements SdkJsonModel {
   /// Required `string` value serialized in the `billing_cycle` wire field.
   final String billingCycle;
+
   /// Required `date-time`-formatted value serialized in the `next_billing_date` wire field.
   final String? nextBillingDate;
+
   /// Required `integer` value serialized in the `unit_count` wire field.
   final int? unitCount;
+
   /// Required `boolean` value serialized in the `on_free_trial` wire field.
   final bool onFreeTrial;
+
   /// Required `date-time`-formatted value serialized in the `free_trial_ends_on` wire field.
   final String? freeTrialEndsOn;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
+
   /// Required object value serialized in the `account` wire field.
   final MarketplaceAccount account;
+
   /// Marketplace Listing Plan
   final MarketplaceListingPlan plan;
 
@@ -54,43 +61,71 @@ class UserMarketplacePurchase implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? account = sdkOmittedValue,
     Object? plan = sdkOmittedValue,
-  }) => UserMarketplacePurchase(
-    billingCycle: identical(billingCycle, sdkOmittedValue) ? this.billingCycle : billingCycle as String,
-    nextBillingDate: identical(nextBillingDate, sdkOmittedValue) ? this.nextBillingDate : nextBillingDate as String?,
-    unitCount: identical(unitCount, sdkOmittedValue) ? this.unitCount : unitCount as int?,
-    onFreeTrial: identical(onFreeTrial, sdkOmittedValue) ? this.onFreeTrial : onFreeTrial as bool,
-    freeTrialEndsOn: identical(freeTrialEndsOn, sdkOmittedValue) ? this.freeTrialEndsOn : freeTrialEndsOn as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    account: identical(account, sdkOmittedValue) ? this.account : account as MarketplaceAccount,
-    plan: identical(plan, sdkOmittedValue) ? this.plan : plan as MarketplaceListingPlan,
-  );
+  }) =>
+      UserMarketplacePurchase(
+        billingCycle: identical(billingCycle, sdkOmittedValue)
+            ? this.billingCycle
+            : billingCycle as String,
+        nextBillingDate: identical(nextBillingDate, sdkOmittedValue)
+            ? this.nextBillingDate
+            : nextBillingDate as String?,
+        unitCount: identical(unitCount, sdkOmittedValue)
+            ? this.unitCount
+            : unitCount as int?,
+        onFreeTrial: identical(onFreeTrial, sdkOmittedValue)
+            ? this.onFreeTrial
+            : onFreeTrial as bool,
+        freeTrialEndsOn: identical(freeTrialEndsOn, sdkOmittedValue)
+            ? this.freeTrialEndsOn
+            : freeTrialEndsOn as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        account: identical(account, sdkOmittedValue)
+            ? this.account
+            : account as MarketplaceAccount,
+        plan: identical(plan, sdkOmittedValue)
+            ? this.plan
+            : plan as MarketplaceListingPlan,
+      );
 
-  factory UserMarketplacePurchase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UserMarketplacePurchase(
-    billingCycle: sdkRequired<String>(json['billing_cycle'] as String?, 'billing_cycle'),
-    nextBillingDate: json['next_billing_date'] as String?,
-    unitCount: (json['unit_count'] as num?)?.toInt(),
-    onFreeTrial: sdkRequired<bool>(json['on_free_trial'] as bool?, 'on_free_trial'),
-    freeTrialEndsOn: json['free_trial_ends_on'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    account: sdkRequired<MarketplaceAccount>(
-      json['account'] != null ? MarketplaceAccount.fromJson(json['account'] as Map<String, dynamic>) : null,
-      'account',
-    ),
-    plan: sdkRequired<MarketplaceListingPlan>(
-      json['plan'] != null ? MarketplaceListingPlan.fromJson(json['plan'] as Map<String, dynamic>) : null,
-      'plan',
-    ),
-  ), json);
+  factory UserMarketplacePurchase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UserMarketplacePurchase(
+            billingCycle: sdkRequired<String>(
+                json['billing_cycle'] as String?, 'billing_cycle'),
+            nextBillingDate: json['next_billing_date'] as String?,
+            unitCount: (json['unit_count'] as num?)?.toInt(),
+            onFreeTrial: sdkRequired<bool>(
+                json['on_free_trial'] as bool?, 'on_free_trial'),
+            freeTrialEndsOn: json['free_trial_ends_on'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            account: sdkRequired<MarketplaceAccount>(
+              json['account'] != null
+                  ? MarketplaceAccount.fromJson(
+                      json['account'] as Map<String, dynamic>)
+                  : null,
+              'account',
+            ),
+            plan: sdkRequired<MarketplaceListingPlan>(
+              json['plan'] != null
+                  ? MarketplaceListingPlan.fromJson(
+                      json['plan'] as Map<String, dynamic>)
+                  : null,
+              'plan',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'billing_cycle': billingCycle,
-    'next_billing_date': nextBillingDate,
-    'unit_count': unitCount,
-    'on_free_trial': onFreeTrial,
-    'free_trial_ends_on': freeTrialEndsOn,
-    'updated_at': updatedAt,
-    'account': account.toJson(),
-    'plan': plan.toJson(),
-  };
+        'billing_cycle': billingCycle,
+        'next_billing_date': nextBillingDate,
+        'unit_count': unitCount,
+        'on_free_trial': onFreeTrial,
+        'free_trial_ends_on': freeTrialEndsOn,
+        'updated_at': updatedAt,
+        'account': account.toJson(),
+        'plan': plan.toJson(),
+      };
 }

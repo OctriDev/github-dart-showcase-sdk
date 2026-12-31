@@ -11,23 +11,27 @@ class PullRequestReviewEventReviewLinksHtml implements SdkJsonModel {
 
   const PullRequestReviewEventReviewLinksHtml({required this.href});
 
-  PullRequestReviewEventReviewLinksHtml Function({String href}) get copyWith => _copyWith;
+  PullRequestReviewEventReviewLinksHtml Function({String href}) get copyWith =>
+      _copyWith;
 
   PullRequestReviewEventReviewLinksHtml _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => PullRequestReviewEventReviewLinksHtml(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      PullRequestReviewEventReviewLinksHtml(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory PullRequestReviewEventReviewLinksHtml.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestReviewEventReviewLinksHtml(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory PullRequestReviewEventReviewLinksHtml.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestReviewEventReviewLinksHtml(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 /// Required object value serialized in the `pull_request` wire field.
@@ -37,33 +41,39 @@ class PullRequestReviewEventReviewLinksPullRequest implements SdkJsonModel {
 
   const PullRequestReviewEventReviewLinksPullRequest({required this.href});
 
-  PullRequestReviewEventReviewLinksPullRequest Function({String href}) get copyWith => _copyWith;
+  PullRequestReviewEventReviewLinksPullRequest Function({String href})
+      get copyWith => _copyWith;
 
   PullRequestReviewEventReviewLinksPullRequest _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => PullRequestReviewEventReviewLinksPullRequest(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      PullRequestReviewEventReviewLinksPullRequest(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory PullRequestReviewEventReviewLinksPullRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestReviewEventReviewLinksPullRequest(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory PullRequestReviewEventReviewLinksPullRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestReviewEventReviewLinksPullRequest(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 /// Optional object value serialized in the `_links` wire field.
 class PullRequestReviewEventReviewLinks implements SdkJsonModel {
   /// Required object value serialized in the `html` wire field.
   final PullRequestReviewEventReviewLinksHtml html;
+
   /// Required object value serialized in the `pull_request` wire field.
   final PullRequestReviewEventReviewLinksPullRequest pullRequest;
 
-  const PullRequestReviewEventReviewLinks({required this.html, required this.pullRequest});
+  const PullRequestReviewEventReviewLinks(
+      {required this.html, required this.pullRequest});
 
   PullRequestReviewEventReviewLinks Function({
     PullRequestReviewEventReviewLinksHtml html,
@@ -73,59 +83,80 @@ class PullRequestReviewEventReviewLinks implements SdkJsonModel {
   PullRequestReviewEventReviewLinks _copyWith({
     Object? html = sdkOmittedValue,
     Object? pullRequest = sdkOmittedValue,
-  }) => PullRequestReviewEventReviewLinks(
-    html: identical(html, sdkOmittedValue) ? this.html : html as PullRequestReviewEventReviewLinksHtml,
-    pullRequest: identical(
-      pullRequest,
-      sdkOmittedValue,
-    ) ? this.pullRequest : pullRequest as PullRequestReviewEventReviewLinksPullRequest,
-  );
+  }) =>
+      PullRequestReviewEventReviewLinks(
+        html: identical(html, sdkOmittedValue)
+            ? this.html
+            : html as PullRequestReviewEventReviewLinksHtml,
+        pullRequest: identical(
+          pullRequest,
+          sdkOmittedValue,
+        )
+            ? this.pullRequest
+            : pullRequest as PullRequestReviewEventReviewLinksPullRequest,
+      );
 
-  factory PullRequestReviewEventReviewLinks.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestReviewEventReviewLinks(
-    html: sdkRequired<PullRequestReviewEventReviewLinksHtml>(
-      json['html'] != null
-        ? PullRequestReviewEventReviewLinksHtml.fromJson(json['html'] as Map<String, dynamic>)
-        : null,
-      'html',
-    ),
-    pullRequest: sdkRequired<PullRequestReviewEventReviewLinksPullRequest>(
-      json['pull_request'] != null ? PullRequestReviewEventReviewLinksPullRequest.fromJson(
-        json['pull_request'] as Map<String, dynamic>
-      ) : null,
-      'pull_request',
-    ),
-  ), json);
+  factory PullRequestReviewEventReviewLinks.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestReviewEventReviewLinks(
+            html: sdkRequired<PullRequestReviewEventReviewLinksHtml>(
+              json['html'] != null
+                  ? PullRequestReviewEventReviewLinksHtml.fromJson(
+                      json['html'] as Map<String, dynamic>)
+                  : null,
+              'html',
+            ),
+            pullRequest:
+                sdkRequired<PullRequestReviewEventReviewLinksPullRequest>(
+              json['pull_request'] != null
+                  ? PullRequestReviewEventReviewLinksPullRequest.fromJson(
+                      json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'html': html.toJson(),
-    'pull_request': pullRequest.toJson(),
-  };
+        'html': html.toJson(),
+        'pull_request': pullRequest.toJson(),
+      };
 }
 
 /// Required object value serialized in the `review` wire field.
 class PullRequestReviewEventReview implements SdkJsonModel {
   /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
+
   /// Optional `string` value serialized in the `body` wire field.
   final String? body;
+
   /// Optional `string` value serialized in the `commit_id` wire field.
   final String? commitId;
+
   /// Optional `string` value serialized in the `submitted_at` wire field.
   final String? submittedAt;
+
   /// Optional `string` value serialized in the `state` wire field.
   final String? state;
+
   /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Optional `uri`-formatted value serialized in the `pull_request_url` wire field.
   final String? pullRequestUrl;
+
   /// Optional object value serialized in the `_links` wire field.
   final PullRequestReviewEventReviewLinks? links;
+
   /// Optional `string` value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
@@ -169,63 +200,90 @@ class PullRequestReviewEventReview implements SdkJsonModel {
     Object? pullRequestUrl = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => PullRequestReviewEventReview(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    submittedAt: identical(submittedAt, sdkOmittedValue) ? this.submittedAt : submittedAt as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    pullRequestUrl: identical(pullRequestUrl, sdkOmittedValue) ? this.pullRequestUrl : pullRequestUrl as String?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PullRequestReviewEventReviewLinks?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      PullRequestReviewEventReview(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        submittedAt: identical(submittedAt, sdkOmittedValue)
+            ? this.submittedAt
+            : submittedAt as String?,
+        state:
+            identical(state, sdkOmittedValue) ? this.state : state as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        pullRequestUrl: identical(pullRequestUrl, sdkOmittedValue)
+            ? this.pullRequestUrl
+            : pullRequestUrl as String?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PullRequestReviewEventReviewLinks?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
   factory PullRequestReviewEventReview.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestReviewEventReview(
-    id: (json['id'] as num?)?.toInt(),
-    nodeId: json['node_id'] as String?,
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    body: json['body'] as String?,
-    commitId: json['commit_id'] as String?,
-    submittedAt: json['submitted_at'] as String?,
-    state: json['state'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    pullRequestUrl: json['pull_request_url'] as String?,
-    links: json['_links'] != null
-      ? PullRequestReviewEventReviewLinks.fromJson(json['_links'] as Map<String, dynamic>)
-      : null,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          PullRequestReviewEventReview(
+            id: (json['id'] as num?)?.toInt(),
+            nodeId: json['node_id'] as String?,
+            user: json['user'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            body: json['body'] as String?,
+            commitId: json['commit_id'] as String?,
+            submittedAt: json['submitted_at'] as String?,
+            state: json['state'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            pullRequestUrl: json['pull_request_url'] as String?,
+            links: json['_links'] != null
+                ? PullRequestReviewEventReviewLinks.fromJson(
+                    json['_links'] as Map<String, dynamic>)
+                : null,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (user case final value?) 'user': value.toJson(),
-    if (body case final value?) 'body': value,
-    if (commitId case final value?) 'commit_id': value,
-    if (submittedAt case final value?) 'submitted_at': value,
-    if (state case final value?) 'state': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (pullRequestUrl case final value?) 'pull_request_url': value,
-    if (links case final value?) '_links': value.toJson(),
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (user case final value?) 'user': value.toJson(),
+        if (body case final value?) 'body': value,
+        if (commitId case final value?) 'commit_id': value,
+        if (submittedAt case final value?) 'submitted_at': value,
+        if (state case final value?) 'state': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (pullRequestUrl case final value?) 'pull_request_url': value,
+        if (links case final value?) '_links': value.toJson(),
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// Typed representation of the `PullRequestReviewEvent` API schema.
 class PullRequestReviewEvent implements SdkJsonModel {
   /// Required `string` value serialized in the `action` wire field.
   final String action;
+
   /// Required object value serialized in the `review` wire field.
   final PullRequestReviewEventReview review;
+
   /// Required object value serialized in the `pull_request` wire field.
   final PullRequestMinimal pullRequest;
 
-  const PullRequestReviewEvent({required this.action, required this.review, required this.pullRequest});
+  const PullRequestReviewEvent(
+      {required this.action, required this.review, required this.pullRequest});
 
   PullRequestReviewEvent Function({
     String action,
@@ -237,28 +295,43 @@ class PullRequestReviewEvent implements SdkJsonModel {
     Object? action = sdkOmittedValue,
     Object? review = sdkOmittedValue,
     Object? pullRequest = sdkOmittedValue,
-  }) => PullRequestReviewEvent(
-    action: identical(action, sdkOmittedValue) ? this.action : action as String,
-    review: identical(review, sdkOmittedValue) ? this.review : review as PullRequestReviewEventReview,
-    pullRequest: identical(pullRequest, sdkOmittedValue) ? this.pullRequest : pullRequest as PullRequestMinimal,
-  );
+  }) =>
+      PullRequestReviewEvent(
+        action:
+            identical(action, sdkOmittedValue) ? this.action : action as String,
+        review: identical(review, sdkOmittedValue)
+            ? this.review
+            : review as PullRequestReviewEventReview,
+        pullRequest: identical(pullRequest, sdkOmittedValue)
+            ? this.pullRequest
+            : pullRequest as PullRequestMinimal,
+      );
 
-  factory PullRequestReviewEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestReviewEvent(
-    action: sdkRequired<String>(json['action'] as String?, 'action'),
-    review: sdkRequired<PullRequestReviewEventReview>(
-      json['review'] != null ? PullRequestReviewEventReview.fromJson(json['review'] as Map<String, dynamic>) : null,
-      'review',
-    ),
-    pullRequest: sdkRequired<PullRequestMinimal>(
-      json['pull_request'] != null ? PullRequestMinimal.fromJson(json['pull_request'] as Map<String, dynamic>) : null,
-      'pull_request',
-    ),
-  ), json);
+  factory PullRequestReviewEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestReviewEvent(
+            action: sdkRequired<String>(json['action'] as String?, 'action'),
+            review: sdkRequired<PullRequestReviewEventReview>(
+              json['review'] != null
+                  ? PullRequestReviewEventReview.fromJson(
+                      json['review'] as Map<String, dynamic>)
+                  : null,
+              'review',
+            ),
+            pullRequest: sdkRequired<PullRequestMinimal>(
+              json['pull_request'] != null
+                  ? PullRequestMinimal.fromJson(
+                      json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action,
-    'review': review.toJson(),
-    'pull_request': pullRequest.toJson(),
-  };
+        'action': action,
+        'review': review.toJson(),
+        'pull_request': pullRequest.toJson(),
+      };
 }

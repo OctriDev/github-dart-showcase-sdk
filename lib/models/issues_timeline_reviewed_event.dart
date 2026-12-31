@@ -11,21 +11,25 @@ class TimelineReviewedEventLinksHtml implements SdkJsonModel {
 
   const TimelineReviewedEventLinksHtml({required this.href});
 
-  TimelineReviewedEventLinksHtml Function({String href}) get copyWith => _copyWith;
+  TimelineReviewedEventLinksHtml Function({String href}) get copyWith =>
+      _copyWith;
 
-  TimelineReviewedEventLinksHtml _copyWith({Object? href = sdkOmittedValue}) => TimelineReviewedEventLinksHtml(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+  TimelineReviewedEventLinksHtml _copyWith({Object? href = sdkOmittedValue}) =>
+      TimelineReviewedEventLinksHtml(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
   factory TimelineReviewedEventLinksHtml.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TimelineReviewedEventLinksHtml(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+      sdkKeepRawJson(
+          TimelineReviewedEventLinksHtml(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 /// Required object value serialized in the `pull_request` wire field.
@@ -35,33 +39,39 @@ class TimelineReviewedEventLinksPullRequest implements SdkJsonModel {
 
   const TimelineReviewedEventLinksPullRequest({required this.href});
 
-  TimelineReviewedEventLinksPullRequest Function({String href}) get copyWith => _copyWith;
+  TimelineReviewedEventLinksPullRequest Function({String href}) get copyWith =>
+      _copyWith;
 
   TimelineReviewedEventLinksPullRequest _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => TimelineReviewedEventLinksPullRequest(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      TimelineReviewedEventLinksPullRequest(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory TimelineReviewedEventLinksPullRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TimelineReviewedEventLinksPullRequest(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory TimelineReviewedEventLinksPullRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TimelineReviewedEventLinksPullRequest(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 /// Required object value serialized in the `_links` wire field.
 class TimelineReviewedEventLinks implements SdkJsonModel {
   /// Required object value serialized in the `html` wire field.
   final TimelineReviewedEventLinksHtml html;
+
   /// Required object value serialized in the `pull_request` wire field.
   final TimelineReviewedEventLinksPullRequest pullRequest;
 
-  const TimelineReviewedEventLinks({required this.html, required this.pullRequest});
+  const TimelineReviewedEventLinks(
+      {required this.html, required this.pullRequest});
 
   TimelineReviewedEventLinks Function({
     TimelineReviewedEventLinksHtml html,
@@ -71,64 +81,90 @@ class TimelineReviewedEventLinks implements SdkJsonModel {
   TimelineReviewedEventLinks _copyWith({
     Object? html = sdkOmittedValue,
     Object? pullRequest = sdkOmittedValue,
-  }) => TimelineReviewedEventLinks(
-    html: identical(html, sdkOmittedValue) ? this.html : html as TimelineReviewedEventLinksHtml,
-    pullRequest: identical(
-      pullRequest,
-      sdkOmittedValue,
-    ) ? this.pullRequest : pullRequest as TimelineReviewedEventLinksPullRequest,
-  );
+  }) =>
+      TimelineReviewedEventLinks(
+        html: identical(html, sdkOmittedValue)
+            ? this.html
+            : html as TimelineReviewedEventLinksHtml,
+        pullRequest: identical(
+          pullRequest,
+          sdkOmittedValue,
+        )
+            ? this.pullRequest
+            : pullRequest as TimelineReviewedEventLinksPullRequest,
+      );
 
-  factory TimelineReviewedEventLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TimelineReviewedEventLinks(
-    html: sdkRequired<TimelineReviewedEventLinksHtml>(
-      json['html'] != null ? TimelineReviewedEventLinksHtml.fromJson(json['html'] as Map<String, dynamic>) : null,
-      'html',
-    ),
-    pullRequest: sdkRequired<TimelineReviewedEventLinksPullRequest>(
-      json['pull_request'] != null ? TimelineReviewedEventLinksPullRequest.fromJson(
-        json['pull_request'] as Map<String, dynamic>
-      ) : null,
-      'pull_request',
-    ),
-  ), json);
+  factory TimelineReviewedEventLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TimelineReviewedEventLinks(
+            html: sdkRequired<TimelineReviewedEventLinksHtml>(
+              json['html'] != null
+                  ? TimelineReviewedEventLinksHtml.fromJson(
+                      json['html'] as Map<String, dynamic>)
+                  : null,
+              'html',
+            ),
+            pullRequest: sdkRequired<TimelineReviewedEventLinksPullRequest>(
+              json['pull_request'] != null
+                  ? TimelineReviewedEventLinksPullRequest.fromJson(
+                      json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'html': html.toJson(),
-    'pull_request': pullRequest.toJson(),
-  };
+        'html': html.toJson(),
+        'pull_request': pullRequest.toJson(),
+      };
 }
 
 /// Timeline Reviewed Event
 class TimelineReviewedEvent implements SdkJsonModel {
   /// Required `string` value serialized in the `event` wire field.
   final String event;
+
   /// Unique identifier of the review
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// A GitHub user.
   final SimpleUser user;
+
   /// The text of the review.
   final String? body;
+
   /// Required `string` value serialized in the `state` wire field.
   final String state;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `uri`-formatted value serialized in the `pull_request_url` wire field.
   final String pullRequestUrl;
+
   /// Required object value serialized in the `_links` wire field.
   final TimelineReviewedEventLinks links;
+
   /// Optional `date-time`-formatted value serialized in the `submitted_at` wire field.
   final String? submittedAt;
+
   /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
+
   /// A commit SHA for the review.
   final String commitId;
+
   /// Optional `string` value serialized in the `body_html` wire field.
   final String? bodyHtml;
+
   /// Optional `string` value serialized in the `body_text` wire field.
   final String? bodyText;
+
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;
 
@@ -184,70 +220,104 @@ class TimelineReviewedEvent implements SdkJsonModel {
     Object? bodyHtml = sdkOmittedValue,
     Object? bodyText = sdkOmittedValue,
     Object? authorAssociation = sdkOmittedValue,
-  }) => TimelineReviewedEvent(
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as SimpleUser,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    pullRequestUrl: identical(pullRequestUrl, sdkOmittedValue) ? this.pullRequestUrl : pullRequestUrl as String,
-    links: identical(links, sdkOmittedValue) ? this.links : links as TimelineReviewedEventLinks,
-    submittedAt: identical(submittedAt, sdkOmittedValue) ? this.submittedAt : submittedAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String,
-    bodyHtml: identical(bodyHtml, sdkOmittedValue) ? this.bodyHtml : bodyHtml as String?,
-    bodyText: identical(bodyText, sdkOmittedValue) ? this.bodyText : bodyText as String?,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as AuthorAssociation,
-  );
+  }) =>
+      TimelineReviewedEvent(
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        user: identical(user, sdkOmittedValue) ? this.user : user as SimpleUser,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        pullRequestUrl: identical(pullRequestUrl, sdkOmittedValue)
+            ? this.pullRequestUrl
+            : pullRequestUrl as String,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as TimelineReviewedEventLinks,
+        submittedAt: identical(submittedAt, sdkOmittedValue)
+            ? this.submittedAt
+            : submittedAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String,
+        bodyHtml: identical(bodyHtml, sdkOmittedValue)
+            ? this.bodyHtml
+            : bodyHtml as String?,
+        bodyText: identical(bodyText, sdkOmittedValue)
+            ? this.bodyText
+            : bodyText as String?,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation as AuthorAssociation,
+      );
 
-  factory TimelineReviewedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TimelineReviewedEvent(
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    user: sdkRequired<SimpleUser>(
-      json['user'] != null ? SimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-      'user',
-    ),
-    body: json['body'] as String?,
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    pullRequestUrl: sdkRequired<String>(json['pull_request_url'] as String?, 'pull_request_url'),
-    links: sdkRequired<TimelineReviewedEventLinks>(
-      json['_links'] != null ? TimelineReviewedEventLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-    submittedAt: json['submitted_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    commitId: sdkRequired<String>(json['commit_id'] as String?, 'commit_id'),
-    bodyHtml: json['body_html'] as String?,
-    bodyText: json['body_text'] as String?,
-    authorAssociation: sdkRequired<AuthorAssociation>(
-      json['author_association'] != null ? AuthorAssociation.fromJson(json['author_association'] as String) : null,
-      'author_association',
-    ),
-  ), json);
+  factory TimelineReviewedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TimelineReviewedEvent(
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            user: sdkRequired<SimpleUser>(
+              json['user'] != null
+                  ? SimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+                  : null,
+              'user',
+            ),
+            body: json['body'] as String?,
+            state: sdkRequired<String>(json['state'] as String?, 'state'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            pullRequestUrl: sdkRequired<String>(
+                json['pull_request_url'] as String?, 'pull_request_url'),
+            links: sdkRequired<TimelineReviewedEventLinks>(
+              json['_links'] != null
+                  ? TimelineReviewedEventLinks.fromJson(
+                      json['_links'] as Map<String, dynamic>)
+                  : null,
+              '_links',
+            ),
+            submittedAt: json['submitted_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            commitId:
+                sdkRequired<String>(json['commit_id'] as String?, 'commit_id'),
+            bodyHtml: json['body_html'] as String?,
+            bodyText: json['body_text'] as String?,
+            authorAssociation: sdkRequired<AuthorAssociation>(
+              json['author_association'] != null
+                  ? AuthorAssociation.fromJson(
+                      json['author_association'] as String)
+                  : null,
+              'author_association',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event,
-    'id': id,
-    'node_id': nodeId,
-    'user': user.toJson(),
-    'body': body,
-    'state': state,
-    'html_url': htmlUrl,
-    'pull_request_url': pullRequestUrl,
-    '_links': links.toJson(),
-    if (submittedAt case final value?) 'submitted_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    'commit_id': commitId,
-    if (bodyHtml case final value?) 'body_html': value,
-    if (bodyText case final value?) 'body_text': value,
-    'author_association': authorAssociation.toJson(),
-  };
+        'event': event,
+        'id': id,
+        'node_id': nodeId,
+        'user': user.toJson(),
+        'body': body,
+        'state': state,
+        'html_url': htmlUrl,
+        'pull_request_url': pullRequestUrl,
+        '_links': links.toJson(),
+        if (submittedAt case final value?) 'submitted_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        'commit_id': commitId,
+        if (bodyHtml case final value?) 'body_html': value,
+        if (bodyText case final value?) 'body_text': value,
+        'author_association': authorAssociation.toJson(),
+      };
 }

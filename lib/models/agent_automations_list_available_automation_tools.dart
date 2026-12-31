@@ -5,57 +5,80 @@ part of 'agent_automations.dart';
 
 // agent_automations domain models
 /// A single validation error
-class AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem implements SdkJsonModel {
+class AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem
+    implements SdkJsonModel {
   /// Machine-readable error code
-  final AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItemCode code;
+  final AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItemCode
+      code;
+
   /// Human-readable message (populated when code is "custom")
   final String? message;
 
-  const AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem({required this.code, this.message});
+  const AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem(
+      {required this.code, this.message});
 
-  AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem Function({
-    AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItemCode code,
+  AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem
+      Function({
+    AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItemCode
+        code,
     String? message,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem _copyWith({
+  AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem
+      _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem(
-    code: identical(
-      code,
-      sdkOmittedValue,
-    ) ? this.code : code as AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItemCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+          AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem(
+            code: identical(
+              code,
+              sdkOmittedValue,
+            )
+                ? this.code
+                : code
+                    as AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItemCode,
+            message: identical(message, sdkOmittedValue)
+                ? this.message
+                : message as String?,
+          );
 
-  factory AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem(
-    code: sdkRequired<AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItemCode>(
-      json['code'] != null
-        ? AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItemCode.fromJson(json['code'] as String)
-        : null,
-      'code',
-    ),
-    message: json['message'] as String?,
-  ), json);
+  factory AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem(
+            code: sdkRequired<
+                AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItemCode>(
+              json['code'] != null
+                  ? AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItemCode
+                      .fromJson(json['code'] as String)
+                  : null,
+              'code',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'code': code.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Structured error response following GitHub REST API conventions.
 /// For 422 Unprocessable Entity the errors array contains validation
 /// details; for other error status codes only message and
 /// documentation_url are returned.
-class AgentAutomationsListAvailableAutomationToolsUnauthorizedError implements SdkJsonModel {
+class AgentAutomationsListAvailableAutomationToolsUnauthorizedError
+    implements SdkJsonModel {
   /// Summary message (e.g. "Validation Failed", "Not Found")
   final String message;
+
   /// List of validation errors (present only for 422 responses)
-  final List<AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem>? errors;
+  final List<
+          AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem>?
+      errors;
+
   /// URL to relevant API documentation
   final String documentationUrl;
 
@@ -67,7 +90,8 @@ class AgentAutomationsListAvailableAutomationToolsUnauthorizedError implements S
 
   AgentAutomationsListAvailableAutomationToolsUnauthorizedError Function({
     String message,
-    List<AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem>? errors,
+    List<AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem>?
+        errors,
     String documentationUrl,
   }) get copyWith => _copyWith;
 
@@ -75,28 +99,43 @@ class AgentAutomationsListAvailableAutomationToolsUnauthorizedError implements S
     Object? message = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => AgentAutomationsListAvailableAutomationToolsUnauthorizedError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    errors: identical(
-      errors,
-      sdkOmittedValue,
-    ) ? this.errors : errors as List<AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem>?,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-  );
+  }) =>
+      AgentAutomationsListAvailableAutomationToolsUnauthorizedError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        errors: identical(
+          errors,
+          sdkOmittedValue,
+        )
+            ? this.errors
+            : errors as List<
+                AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem>?,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+      );
 
-  factory AgentAutomationsListAvailableAutomationToolsUnauthorizedError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAvailableAutomationToolsUnauthorizedError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-  ), json);
+  factory AgentAutomationsListAvailableAutomationToolsUnauthorizedError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAvailableAutomationToolsUnauthorizedError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            errors: (json['errors'] as List?)
+                ?.map((e) =>
+                    AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-    'documentation_url': documentationUrl,
-  };
+        'message': message,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+        'documentation_url': documentationUrl,
+      };
 }

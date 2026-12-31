@@ -12,108 +12,129 @@ class AgentTasksGetTaskByRepoAndIdResponseCustomAgent implements SdkJsonModel {
 
   const AgentTasksGetTaskByRepoAndIdResponseCustomAgent({this.id});
 
-  AgentTasksGetTaskByRepoAndIdResponseCustomAgent Function({String? id}) get copyWith => _copyWith;
+  AgentTasksGetTaskByRepoAndIdResponseCustomAgent Function({String? id})
+      get copyWith => _copyWith;
 
   AgentTasksGetTaskByRepoAndIdResponseCustomAgent _copyWith(
-    {Object? id = sdkOmittedValue}
-  ) => AgentTasksGetTaskByRepoAndIdResponseCustomAgent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+          {Object? id = sdkOmittedValue}) =>
+      AgentTasksGetTaskByRepoAndIdResponseCustomAgent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory AgentTasksGetTaskByRepoAndIdResponseCustomAgent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksGetTaskByRepoAndIdResponseCustomAgent(
-    id: json['id'] as String?,
-  ), json);
+  factory AgentTasksGetTaskByRepoAndIdResponseCustomAgent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksGetTaskByRepoAndIdResponseCustomAgent(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The user who created this session
-class AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser implements SdkJsonModel {
+class AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser
+    implements SdkJsonModel {
   /// The unique identifier of the user
   final int? id;
 
   const AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser({this.id});
 
-  AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser Function({int? id}) get copyWith => _copyWith;
+  AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser Function({int? id})
+      get copyWith => _copyWith;
 
   AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser _copyWith(
-    {Object? id = sdkOmittedValue}
-  ) => AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-  );
+          {Object? id = sdkOmittedValue}) =>
+      AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+      );
 
-  factory AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser(
-    id: (json['id'] as num?)?.toInt(),
-  ), json);
+  factory AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser(
+            id: (json['id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The owner of the repository
-class AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner implements SdkJsonModel {
+class AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner
+    implements SdkJsonModel {
   /// The unique identifier of the user
   final int? id;
 
   const AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner({this.id});
 
-  AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner Function({int? id}) get copyWith => _copyWith;
+  AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner Function({int? id})
+      get copyWith => _copyWith;
 
   AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner _copyWith(
-    {Object? id = sdkOmittedValue}
-  ) => AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-  );
+          {Object? id = sdkOmittedValue}) =>
+      AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+      );
 
-  factory AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner(
-    id: (json['id'] as num?)?.toInt(),
-  ), json);
+  factory AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner(
+            id: (json['id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The repository this session belongs to
-class AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository implements SdkJsonModel {
+class AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository
+    implements SdkJsonModel {
   /// The unique identifier of the repository
   final int? id;
 
   const AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository({this.id});
 
-  AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository Function({int? id}) get copyWith => _copyWith;
+  AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository Function({int? id})
+      get copyWith => _copyWith;
 
   AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository _copyWith(
-    {Object? id = sdkOmittedValue}
-  ) => AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-  );
+          {Object? id = sdkOmittedValue}) =>
+      AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+      );
 
-  factory AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository(
-    id: (json['id'] as num?)?.toInt(),
-  ), json);
+  factory AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository(
+            id: (json['id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// Structured information about billing units consumed by the session.
-class AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage implements SdkJsonModel {
+class AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage
+    implements SdkJsonModel {
   /// Billing unit used for this session. New sessions since June 1, 2026 use `ai_credits`, but older sessions use
   /// `premium_requests`.
   final AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsageType type;
+
   /// Number of billing units used by this session. When the `type` is `ai_credits`, the value is a whole number,
   /// expressed in nano units. When presenting this to a human, divide by 1,000,000,000 and round to one decimal place.
   /// When aggregating (for example, summing usage across sessions), sum the nano values first, and divide once at the
@@ -121,7 +142,8 @@ class AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage implements SdkJsonMo
   /// be fractional (for example `1.5`).
   final double amount;
 
-  const AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage({required this.type, required this.amount});
+  const AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage(
+      {required this.type, required this.amount});
 
   AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage Function({
     AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsageType type,
@@ -131,90 +153,122 @@ class AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage implements SdkJsonMo
   AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage _copyWith({
     Object? type = sdkOmittedValue,
     Object? amount = sdkOmittedValue,
-  }) => AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsageType,
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as double,
-  );
+  }) =>
+      AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsageType,
+        amount:
+            identical(amount, sdkOmittedValue) ? this.amount : amount as double,
+      );
 
-  factory AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage(
-    type: sdkRequired<AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsageType>(
-      json['type'] != null
-        ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsageType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    amount: sdkRequired<double>((json['amount'] as num?)?.toDouble(), 'amount'),
-  ), json);
+  factory AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage(
+            type: sdkRequired<
+                AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsageType>(
+              json['type'] != null
+                  ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsageType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            amount: sdkRequired<double>(
+                (json['amount'] as num?)?.toDouble(), 'amount'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'amount': amount,
-  };
+        'type': type.toJson(),
+        'amount': amount,
+      };
 }
 
 /// Error details for a failed session
-class AgentTasksGetTaskByRepoAndIdResponseSessionsItemError implements SdkJsonModel {
+class AgentTasksGetTaskByRepoAndIdResponseSessionsItemError
+    implements SdkJsonModel {
   /// Error message
   final String? message;
 
   const AgentTasksGetTaskByRepoAndIdResponseSessionsItemError({this.message});
 
-  AgentTasksGetTaskByRepoAndIdResponseSessionsItemError Function({String? message}) get copyWith => _copyWith;
+  AgentTasksGetTaskByRepoAndIdResponseSessionsItemError Function(
+      {String? message}) get copyWith => _copyWith;
 
   AgentTasksGetTaskByRepoAndIdResponseSessionsItemError _copyWith(
-    {Object? message = sdkOmittedValue}
-  ) => AgentTasksGetTaskByRepoAndIdResponseSessionsItemError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+          {Object? message = sdkOmittedValue}) =>
+      AgentTasksGetTaskByRepoAndIdResponseSessionsItemError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory AgentTasksGetTaskByRepoAndIdResponseSessionsItemError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksGetTaskByRepoAndIdResponseSessionsItemError(
-    message: json['message'] as String?,
-  ), json);
+  factory AgentTasksGetTaskByRepoAndIdResponseSessionsItemError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksGetTaskByRepoAndIdResponseSessionsItemError(
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-  };
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Full session details within a task
 class AgentTasksGetTaskByRepoAndIdResponseSessionsItem implements SdkJsonModel {
   /// Session ID
   final String id;
+
   /// Session name
   final String? name;
+
   /// The user who created this session
   final AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser? user;
+
   /// The owner of the repository
   final AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner? owner;
+
   /// The repository this session belongs to
   final AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository? repository;
+
   /// Task ID this session belongs to
   final String? taskId;
+
   /// Current state of a session
   final AgentTasksGetTaskByRepoAndIdResponseSessionsItemState state;
+
   /// Creation timestamp
   final String createdAt;
+
   /// Last update timestamp
   final String? updatedAt;
+
   /// Completion timestamp
   final String? completedAt;
+
   /// Content of the triggering event
   final String? prompt;
+
   /// Head branch name
   final String? headRef;
+
   /// Base branch name
   final String? baseRef;
+
   /// Model used for this session
   final String? model;
+
   /// Structured information about billing units consumed by the session.
   final AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage? usage;
+
   /// Error details for a failed session
   final AgentTasksGetTaskByRepoAndIdResponseSessionsItemError? error;
 
@@ -273,92 +327,132 @@ class AgentTasksGetTaskByRepoAndIdResponseSessionsItem implements SdkJsonModel {
     Object? model = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => AgentTasksGetTaskByRepoAndIdResponseSessionsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser?,
-    owner: identical(
-      owner,
-      sdkOmittedValue,
-    ) ? this.owner : owner as AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner?,
-    repository: identical(
-      repository,
-      sdkOmittedValue,
-    ) ? this.repository : repository as AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository?,
-    taskId: identical(taskId, sdkOmittedValue) ? this.taskId : taskId as String?,
-    state: identical(
-      state,
-      sdkOmittedValue,
-    ) ? this.state : state as AgentTasksGetTaskByRepoAndIdResponseSessionsItemState,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String?,
-    headRef: identical(headRef, sdkOmittedValue) ? this.headRef : headRef as String?,
-    baseRef: identical(baseRef, sdkOmittedValue) ? this.baseRef : baseRef as String?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    usage: identical(
-      usage,
-      sdkOmittedValue,
-    ) ? this.usage : usage as AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage?,
-    error: identical(
-      error,
-      sdkOmittedValue,
-    ) ? this.error : error as AgentTasksGetTaskByRepoAndIdResponseSessionsItemError?,
-  );
+  }) =>
+      AgentTasksGetTaskByRepoAndIdResponseSessionsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser?,
+        owner: identical(
+          owner,
+          sdkOmittedValue,
+        )
+            ? this.owner
+            : owner as AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner?,
+        repository: identical(
+          repository,
+          sdkOmittedValue,
+        )
+            ? this.repository
+            : repository
+                as AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository?,
+        taskId: identical(taskId, sdkOmittedValue)
+            ? this.taskId
+            : taskId as String?,
+        state: identical(
+          state,
+          sdkOmittedValue,
+        )
+            ? this.state
+            : state as AgentTasksGetTaskByRepoAndIdResponseSessionsItemState,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        prompt: identical(prompt, sdkOmittedValue)
+            ? this.prompt
+            : prompt as String?,
+        headRef: identical(headRef, sdkOmittedValue)
+            ? this.headRef
+            : headRef as String?,
+        baseRef: identical(baseRef, sdkOmittedValue)
+            ? this.baseRef
+            : baseRef as String?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        usage: identical(
+          usage,
+          sdkOmittedValue,
+        )
+            ? this.usage
+            : usage as AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage?,
+        error: identical(
+          error,
+          sdkOmittedValue,
+        )
+            ? this.error
+            : error as AgentTasksGetTaskByRepoAndIdResponseSessionsItemError?,
+      );
 
-  factory AgentTasksGetTaskByRepoAndIdResponseSessionsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksGetTaskByRepoAndIdResponseSessionsItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: json['name'] as String?,
-    user: json['user'] != null
-      ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser.fromJson(json['user'] as Map<String, dynamic>)
-      : null,
-    owner: json['owner'] != null
-      ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner.fromJson(json['owner'] as Map<String, dynamic>)
-      : null,
-    repository: json['repository'] != null ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    taskId: json['task_id'] as String?,
-    state: sdkRequired<AgentTasksGetTaskByRepoAndIdResponseSessionsItemState>(
-      json['state'] != null
-        ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemState.fromJson(json['state'] as String)
-        : null,
-      'state',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: json['updated_at'] as String?,
-    completedAt: json['completed_at'] as String?,
-    prompt: json['prompt'] as String?,
-    headRef: json['head_ref'] as String?,
-    baseRef: json['base_ref'] as String?,
-    model: json['model'] as String?,
-    usage: json['usage'] != null
-      ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage.fromJson(json['usage'] as Map<String, dynamic>)
-      : null,
-    error: json['error'] != null
-      ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemError.fromJson(json['error'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory AgentTasksGetTaskByRepoAndIdResponseSessionsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksGetTaskByRepoAndIdResponseSessionsItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: json['name'] as String?,
+            user: json['user'] != null
+                ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            owner: json['owner'] != null
+                ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner
+                    .fromJson(json['owner'] as Map<String, dynamic>)
+                : null,
+            repository: json['repository'] != null
+                ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemRepository
+                    .fromJson(json['repository'] as Map<String, dynamic>)
+                : null,
+            taskId: json['task_id'] as String?,
+            state: sdkRequired<
+                AgentTasksGetTaskByRepoAndIdResponseSessionsItemState>(
+              json['state'] != null
+                  ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemState
+                      .fromJson(json['state'] as String)
+                  : null,
+              'state',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: json['updated_at'] as String?,
+            completedAt: json['completed_at'] as String?,
+            prompt: json['prompt'] as String?,
+            headRef: json['head_ref'] as String?,
+            baseRef: json['base_ref'] as String?,
+            model: json['model'] as String?,
+            usage: json['usage'] != null
+                ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemUsage
+                    .fromJson(json['usage'] as Map<String, dynamic>)
+                : null,
+            error: json['error'] != null
+                ? AgentTasksGetTaskByRepoAndIdResponseSessionsItemError
+                    .fromJson(json['error'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (name case final value?) 'name': value,
-    if (user case final value?) 'user': value.toJson(),
-    if (owner case final value?) 'owner': value.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    if (taskId case final value?) 'task_id': value,
-    'state': state.toJson(),
-    'created_at': createdAt,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (prompt case final value?) 'prompt': value,
-    if (headRef case final value?) 'head_ref': value,
-    if (baseRef case final value?) 'base_ref': value,
-    if (model case final value?) 'model': value,
-    if (usage case final value?) 'usage': value.toJson(),
-    if (error case final value?) 'error': value.toJson(),
-  };
+        'id': id,
+        if (name case final value?) 'name': value,
+        if (user case final value?) 'user': value.toJson(),
+        if (owner case final value?) 'owner': value.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        if (taskId case final value?) 'task_id': value,
+        'state': state.toJson(),
+        'created_at': createdAt,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (prompt case final value?) 'prompt': value,
+        if (headRef case final value?) 'head_ref': value,
+        if (baseRef case final value?) 'base_ref': value,
+        if (model case final value?) 'model': value,
+        if (usage case final value?) 'usage': value.toJson(),
+        if (error case final value?) 'error': value.toJson(),
+      };
 }

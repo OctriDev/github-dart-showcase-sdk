@@ -6,298 +6,407 @@ part of 'inline.dart';
 // Inline operation models
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookCheckSuiteCompletedAction {
-
   final String value;
 
   const WebhookCheckSuiteCompletedAction._(this.value);
 
-  factory WebhookCheckSuiteCompletedAction.fromJson(String value) => WebhookCheckSuiteCompletedAction._(value);
+  factory WebhookCheckSuiteCompletedAction.fromJson(String value) =>
+      WebhookCheckSuiteCompletedAction._(value);
 
   static const completed = WebhookCheckSuiteCompletedAction._('completed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookCheckSuiteCompletedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookCheckSuiteCompletedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `events[]` wire field.
 final class WebhookCheckSuiteCompletedCheckSuiteAppEventsItem {
-
   final String value;
 
   const WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._(this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppEventsItem.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppEventsItem.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._(value);
 
-  static const branchProtectionRule = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('branch_protection_rule');
-  static const checkRun = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('check_run');
-  static const checkSuite = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('check_suite');
-  static const codeScanningAlert = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('code_scanning_alert');
-  static const commitComment = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('commit_comment');
-  static const contentReference = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('content_reference');
-  static const create = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('create');
-  static const delete = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('delete');
-  static const deployment = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('deployment');
-  static const deploymentReview = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('deployment_review');
-  static const deploymentStatus = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('deployment_status');
-  static const deployKey = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('deploy_key');
-  static const discussion = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('discussion');
-  static const discussionComment = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('discussion_comment');
-  static const fork = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('fork');
-  static const gollum = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('gollum');
-  static const issues = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('issues');
-  static const issueComment = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('issue_comment');
-  static const label = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('label');
-  static const member = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('member');
-  static const membership = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('membership');
-  static const milestone = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('milestone');
-  static const organization = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('organization');
-  static const orgBlock = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('org_block');
-  static const pageBuild = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('page_build');
-  static const project = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('project');
-  static const projectCard = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('project_card');
-  static const projectColumn = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('project_column');
-  static const public = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('public');
-  static const pullRequest = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('pull_request');
-  static const pullRequestReview = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('pull_request_review');
+  static const branchProtectionRule =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._(
+          'branch_protection_rule');
+  static const checkRun =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('check_run');
+  static const checkSuite =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('check_suite');
+  static const codeScanningAlert =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._(
+          'code_scanning_alert');
+  static const commitComment =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('commit_comment');
+  static const contentReference =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('content_reference');
+  static const create =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('create');
+  static const delete =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('delete');
+  static const deployment =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('deployment');
+  static const deploymentReview =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('deployment_review');
+  static const deploymentStatus =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('deployment_status');
+  static const deployKey =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('deploy_key');
+  static const discussion =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('discussion');
+  static const discussionComment =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('discussion_comment');
+  static const fork =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('fork');
+  static const gollum =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('gollum');
+  static const issues =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('issues');
+  static const issueComment =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('issue_comment');
+  static const label =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('label');
+  static const member =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('member');
+  static const membership =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('membership');
+  static const milestone =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('milestone');
+  static const organization =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('organization');
+  static const orgBlock =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('org_block');
+  static const pageBuild =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('page_build');
+  static const project =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('project');
+  static const projectCard =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('project_card');
+  static const projectColumn =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('project_column');
+  static const public =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('public');
+  static const pullRequest =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('pull_request');
+  static const pullRequestReview =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._(
+          'pull_request_review');
   static const pullRequestReviewComment =
-    WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('pull_request_review_comment');
-  static const push = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('push');
-  static const registryPackage = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('registry_package');
-  static const release = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('release');
-  static const repository = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('repository');
-  static const repositoryDispatch = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('repository_dispatch');
-  static const secretScanningAlert = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('secret_scanning_alert');
-  static const star = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('star');
-  static const status = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('status');
-  static const team = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('team');
-  static const teamAdd = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('team_add');
-  static const watch = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('watch');
-  static const workflowDispatch = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('workflow_dispatch');
-  static const workflowRun = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('workflow_run');
-  static const mergeGroup = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('merge_group');
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._(
+          'pull_request_review_comment');
+  static const push =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('push');
+  static const registryPackage =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('registry_package');
+  static const release =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('release');
+  static const repository =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('repository');
+  static const repositoryDispatch =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._(
+          'repository_dispatch');
+  static const secretScanningAlert =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._(
+          'secret_scanning_alert');
+  static const star =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('star');
+  static const status =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('status');
+  static const team =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('team');
+  static const teamAdd =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('team_add');
+  static const watch =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('watch');
+  static const workflowDispatch =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('workflow_dispatch');
+  static const workflowRun =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('workflow_run');
+  static const mergeGroup =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('merge_group');
   static const pullRequestReviewThread =
-    WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('pull_request_review_thread');
-  static const workflowJob = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('workflow_job');
-  static const mergeQueueEntry = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('merge_queue_entry');
-  static const securityAndAnalysis = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('security_and_analysis');
-  static const projectsV2Item = WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('projects_v2_item');
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._(
+          'pull_request_review_thread');
+  static const workflowJob =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('workflow_job');
+  static const mergeQueueEntry =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('merge_queue_entry');
+  static const securityAndAnalysis =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._(
+          'security_and_analysis');
+  static const projectsV2Item =
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('projects_v2_item');
   static const secretScanningAlertLocation =
-    WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._('secret_scanning_alert_location');
+      WebhookCheckSuiteCompletedCheckSuiteAppEventsItem._(
+          'secret_scanning_alert_location');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookCheckSuiteCompletedCheckSuiteAppEventsItem && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookCheckSuiteCompletedCheckSuiteAppEventsItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookCheckSuiteCompletedCheckSuiteAppOwnerType {
-
   final String value;
 
   const WebhookCheckSuiteCompletedCheckSuiteAppOwnerType._(this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppOwnerType.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppOwnerType._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppOwnerType.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppOwnerType._(value);
 
   static const bot = WebhookCheckSuiteCompletedCheckSuiteAppOwnerType._('Bot');
-  static const user = WebhookCheckSuiteCompletedCheckSuiteAppOwnerType._('User');
-  static const organization = WebhookCheckSuiteCompletedCheckSuiteAppOwnerType._('Organization');
+  static const user =
+      WebhookCheckSuiteCompletedCheckSuiteAppOwnerType._('User');
+  static const organization =
+      WebhookCheckSuiteCompletedCheckSuiteAppOwnerType._('Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookCheckSuiteCompletedCheckSuiteAppOwnerType && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookCheckSuiteCompletedCheckSuiteAppOwnerType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `actions` wire field.
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActions {
-
   final String value;
 
   const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActions._(this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActions.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActions._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActions.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActions._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActions._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActions._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActions._('read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActions._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActions && other.value == value;
+      other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActions &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `administration` wire field.
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration._(
+          'read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration && other.value == value;
+      other
+          is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministration &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `checks` wire field.
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecks {
-
   final String value;
 
   const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecks._(this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecks.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecks._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecks.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecks._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecks._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecks._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecks._('read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecks._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecks && other.value == value;
+      other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecks &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `content_references` wire field.
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences._(
+          value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences._(
+          'read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences && other.value == value;
+      other
+          is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferences &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `contents` wire field.
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents._('read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents && other.value == value;
+      other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContents &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `deployments` wire field.
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments._('read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments && other.value == value;
+      other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeployments &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `discussions` wire field.
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions._('read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions && other.value == value;
+      other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussions &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

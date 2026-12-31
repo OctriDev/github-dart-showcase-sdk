@@ -8,12 +8,16 @@ part of 'webhooks.dart';
 class WebhooksMarketplacePurchaseAccount implements SdkJsonModel {
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `login` wire field.
   final String login;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `string` value serialized in the `organization_billing_email` wire field.
   final String? organizationBillingEmail;
+
   /// Required `string` value serialized in the `type` wire field.
   final String type;
 
@@ -39,54 +43,70 @@ class WebhooksMarketplacePurchaseAccount implements SdkJsonModel {
     Object? nodeId = sdkOmittedValue,
     Object? organizationBillingEmail = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhooksMarketplacePurchaseAccount(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    organizationBillingEmail: identical(
-      organizationBillingEmail,
-      sdkOmittedValue,
-    ) ? this.organizationBillingEmail : organizationBillingEmail as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-  );
+  }) =>
+      WebhooksMarketplacePurchaseAccount(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        organizationBillingEmail: identical(
+          organizationBillingEmail,
+          sdkOmittedValue,
+        )
+            ? this.organizationBillingEmail
+            : organizationBillingEmail as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+      );
 
-  factory WebhooksMarketplacePurchaseAccount.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksMarketplacePurchaseAccount(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    organizationBillingEmail: json['organization_billing_email'] as String?,
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-  ), json);
+  factory WebhooksMarketplacePurchaseAccount.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksMarketplacePurchaseAccount(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            organizationBillingEmail:
+                json['organization_billing_email'] as String?,
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'login': login,
-    'node_id': nodeId,
-    'organization_billing_email': organizationBillingEmail,
-    'type': type,
-  };
+        'id': id,
+        'login': login,
+        'node_id': nodeId,
+        'organization_billing_email': organizationBillingEmail,
+        'type': type,
+      };
 }
 
 /// Required object value serialized in the `plan` wire field.
 class WebhooksMarketplacePurchasePlan implements SdkJsonModel {
   /// Required array value serialized in the `bullets` wire field.
   final List<String?> bullets;
+
   /// Required `string` value serialized in the `description` wire field.
   final String description;
+
   /// Required `boolean` value serialized in the `has_free_trial` wire field.
   final bool hasFreeTrial;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `integer` value serialized in the `monthly_price_in_cents` wire field.
   final int monthlyPriceInCents;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required enumerated value serialized in the `price_model` wire field.
   final WebhooksMarketplacePurchasePlanPriceModel priceModel;
+
   /// Required `string` value serialized in the `unit_name` wire field.
   final String? unitName;
+
   /// Required `integer` value serialized in the `yearly_price_in_cents` wire field.
   final int yearlyPriceInCents;
 
@@ -124,76 +144,108 @@ class WebhooksMarketplacePurchasePlan implements SdkJsonModel {
     Object? priceModel = sdkOmittedValue,
     Object? unitName = sdkOmittedValue,
     Object? yearlyPriceInCents = sdkOmittedValue,
-  }) => WebhooksMarketplacePurchasePlan(
-    bullets: identical(bullets, sdkOmittedValue) ? this.bullets : bullets as List<String?>,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    hasFreeTrial: identical(hasFreeTrial, sdkOmittedValue) ? this.hasFreeTrial : hasFreeTrial as bool,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    monthlyPriceInCents: identical(
-      monthlyPriceInCents,
-      sdkOmittedValue,
-    ) ? this.monthlyPriceInCents : monthlyPriceInCents as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    priceModel: identical(
-      priceModel,
-      sdkOmittedValue,
-    ) ? this.priceModel : priceModel as WebhooksMarketplacePurchasePlanPriceModel,
-    unitName: identical(unitName, sdkOmittedValue) ? this.unitName : unitName as String?,
-    yearlyPriceInCents: identical(
-      yearlyPriceInCents,
-      sdkOmittedValue,
-    ) ? this.yearlyPriceInCents : yearlyPriceInCents as int,
-  );
+  }) =>
+      WebhooksMarketplacePurchasePlan(
+        bullets: identical(bullets, sdkOmittedValue)
+            ? this.bullets
+            : bullets as List<String?>,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        hasFreeTrial: identical(hasFreeTrial, sdkOmittedValue)
+            ? this.hasFreeTrial
+            : hasFreeTrial as bool,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        monthlyPriceInCents: identical(
+          monthlyPriceInCents,
+          sdkOmittedValue,
+        )
+            ? this.monthlyPriceInCents
+            : monthlyPriceInCents as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        priceModel: identical(
+          priceModel,
+          sdkOmittedValue,
+        )
+            ? this.priceModel
+            : priceModel as WebhooksMarketplacePurchasePlanPriceModel,
+        unitName: identical(unitName, sdkOmittedValue)
+            ? this.unitName
+            : unitName as String?,
+        yearlyPriceInCents: identical(
+          yearlyPriceInCents,
+          sdkOmittedValue,
+        )
+            ? this.yearlyPriceInCents
+            : yearlyPriceInCents as int,
+      );
 
   factory WebhooksMarketplacePurchasePlan.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksMarketplacePurchasePlan(
-    bullets: sdkRequired<List<String?>>(
-      (json['bullets'] as List?)?.map((e) => e == null ? null : e as String).toList(),
-      'bullets',
-    ),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    hasFreeTrial: sdkRequired<bool>(json['has_free_trial'] as bool?, 'has_free_trial'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    monthlyPriceInCents: sdkRequired<int>((json['monthly_price_in_cents'] as num?)?.toInt(), 'monthly_price_in_cents'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    priceModel: sdkRequired<WebhooksMarketplacePurchasePlanPriceModel>(
-      json['price_model'] != null
-        ? WebhooksMarketplacePurchasePlanPriceModel.fromJson(json['price_model'] as String)
-        : null,
-      'price_model',
-    ),
-    unitName: json['unit_name'] as String?,
-    yearlyPriceInCents: sdkRequired<int>((json['yearly_price_in_cents'] as num?)?.toInt(), 'yearly_price_in_cents'),
-  ), json);
+      sdkKeepRawJson(
+          WebhooksMarketplacePurchasePlan(
+            bullets: sdkRequired<List<String?>>(
+              (json['bullets'] as List?)
+                  ?.map((e) => e == null ? null : e as String)
+                  .toList(),
+              'bullets',
+            ),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            hasFreeTrial: sdkRequired<bool>(
+                json['has_free_trial'] as bool?, 'has_free_trial'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            monthlyPriceInCents: sdkRequired<int>(
+                (json['monthly_price_in_cents'] as num?)?.toInt(),
+                'monthly_price_in_cents'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            priceModel: sdkRequired<WebhooksMarketplacePurchasePlanPriceModel>(
+              json['price_model'] != null
+                  ? WebhooksMarketplacePurchasePlanPriceModel.fromJson(
+                      json['price_model'] as String)
+                  : null,
+              'price_model',
+            ),
+            unitName: json['unit_name'] as String?,
+            yearlyPriceInCents: sdkRequired<int>(
+                (json['yearly_price_in_cents'] as num?)?.toInt(),
+                'yearly_price_in_cents'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'bullets': bullets,
-    'description': description,
-    'has_free_trial': hasFreeTrial,
-    'id': id,
-    'monthly_price_in_cents': monthlyPriceInCents,
-    'name': name,
-    'price_model': priceModel.toJson(),
-    'unit_name': unitName,
-    'yearly_price_in_cents': yearlyPriceInCents,
-  };
+        'bullets': bullets,
+        'description': description,
+        'has_free_trial': hasFreeTrial,
+        'id': id,
+        'monthly_price_in_cents': monthlyPriceInCents,
+        'name': name,
+        'price_model': priceModel.toJson(),
+        'unit_name': unitName,
+        'yearly_price_in_cents': yearlyPriceInCents,
+      };
 }
 
 /// Typed representation of the `WebhooksMarketplacePurchase` API schema.
 class WebhooksMarketplacePurchase implements SdkJsonModel {
   /// Required object value serialized in the `account` wire field.
   final WebhooksMarketplacePurchaseAccount account;
+
   /// Required `string` value serialized in the `billing_cycle` wire field.
   final String billingCycle;
+
   /// Required `string` value serialized in the `free_trial_ends_on` wire field.
   final String? freeTrialEndsOn;
+
   /// Required `string` value serialized in the `next_billing_date` wire field.
   final String? nextBillingDate;
+
   /// Required `boolean` value serialized in the `on_free_trial` wire field.
   final bool onFreeTrial;
+
   /// Required object value serialized in the `plan` wire field.
   final WebhooksMarketplacePurchasePlan plan;
+
   /// Required `integer` value serialized in the `unit_count` wire field.
   final int unitCount;
 
@@ -225,42 +277,67 @@ class WebhooksMarketplacePurchase implements SdkJsonModel {
     Object? onFreeTrial = sdkOmittedValue,
     Object? plan = sdkOmittedValue,
     Object? unitCount = sdkOmittedValue,
-  }) => WebhooksMarketplacePurchase(
-    account: identical(account, sdkOmittedValue) ? this.account : account as WebhooksMarketplacePurchaseAccount,
-    billingCycle: identical(billingCycle, sdkOmittedValue) ? this.billingCycle : billingCycle as String,
-    freeTrialEndsOn: identical(freeTrialEndsOn, sdkOmittedValue) ? this.freeTrialEndsOn : freeTrialEndsOn as String?,
-    nextBillingDate: identical(nextBillingDate, sdkOmittedValue) ? this.nextBillingDate : nextBillingDate as String?,
-    onFreeTrial: identical(onFreeTrial, sdkOmittedValue) ? this.onFreeTrial : onFreeTrial as bool,
-    plan: identical(plan, sdkOmittedValue) ? this.plan : plan as WebhooksMarketplacePurchasePlan,
-    unitCount: identical(unitCount, sdkOmittedValue) ? this.unitCount : unitCount as int,
-  );
+  }) =>
+      WebhooksMarketplacePurchase(
+        account: identical(account, sdkOmittedValue)
+            ? this.account
+            : account as WebhooksMarketplacePurchaseAccount,
+        billingCycle: identical(billingCycle, sdkOmittedValue)
+            ? this.billingCycle
+            : billingCycle as String,
+        freeTrialEndsOn: identical(freeTrialEndsOn, sdkOmittedValue)
+            ? this.freeTrialEndsOn
+            : freeTrialEndsOn as String?,
+        nextBillingDate: identical(nextBillingDate, sdkOmittedValue)
+            ? this.nextBillingDate
+            : nextBillingDate as String?,
+        onFreeTrial: identical(onFreeTrial, sdkOmittedValue)
+            ? this.onFreeTrial
+            : onFreeTrial as bool,
+        plan: identical(plan, sdkOmittedValue)
+            ? this.plan
+            : plan as WebhooksMarketplacePurchasePlan,
+        unitCount: identical(unitCount, sdkOmittedValue)
+            ? this.unitCount
+            : unitCount as int,
+      );
 
-  factory WebhooksMarketplacePurchase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksMarketplacePurchase(
-    account: sdkRequired<WebhooksMarketplacePurchaseAccount>(
-      json['account'] != null
-        ? WebhooksMarketplacePurchaseAccount.fromJson(json['account'] as Map<String, dynamic>)
-        : null,
-      'account',
-    ),
-    billingCycle: sdkRequired<String>(json['billing_cycle'] as String?, 'billing_cycle'),
-    freeTrialEndsOn: json['free_trial_ends_on'] as String?,
-    nextBillingDate: json['next_billing_date'] as String?,
-    onFreeTrial: sdkRequired<bool>(json['on_free_trial'] as bool?, 'on_free_trial'),
-    plan: sdkRequired<WebhooksMarketplacePurchasePlan>(
-      json['plan'] != null ? WebhooksMarketplacePurchasePlan.fromJson(json['plan'] as Map<String, dynamic>) : null,
-      'plan',
-    ),
-    unitCount: sdkRequired<int>((json['unit_count'] as num?)?.toInt(), 'unit_count'),
-  ), json);
+  factory WebhooksMarketplacePurchase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksMarketplacePurchase(
+            account: sdkRequired<WebhooksMarketplacePurchaseAccount>(
+              json['account'] != null
+                  ? WebhooksMarketplacePurchaseAccount.fromJson(
+                      json['account'] as Map<String, dynamic>)
+                  : null,
+              'account',
+            ),
+            billingCycle: sdkRequired<String>(
+                json['billing_cycle'] as String?, 'billing_cycle'),
+            freeTrialEndsOn: json['free_trial_ends_on'] as String?,
+            nextBillingDate: json['next_billing_date'] as String?,
+            onFreeTrial: sdkRequired<bool>(
+                json['on_free_trial'] as bool?, 'on_free_trial'),
+            plan: sdkRequired<WebhooksMarketplacePurchasePlan>(
+              json['plan'] != null
+                  ? WebhooksMarketplacePurchasePlan.fromJson(
+                      json['plan'] as Map<String, dynamic>)
+                  : null,
+              'plan',
+            ),
+            unitCount: sdkRequired<int>(
+                (json['unit_count'] as num?)?.toInt(), 'unit_count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'account': account.toJson(),
-    'billing_cycle': billingCycle,
-    'free_trial_ends_on': freeTrialEndsOn,
-    'next_billing_date': nextBillingDate,
-    'on_free_trial': onFreeTrial,
-    'plan': plan.toJson(),
-    'unit_count': unitCount,
-  };
+        'account': account.toJson(),
+        'billing_cycle': billingCycle,
+        'free_trial_ends_on': freeTrialEndsOn,
+        'next_billing_date': nextBillingDate,
+        'on_free_trial': onFreeTrial,
+        'plan': plan.toJson(),
+        'unit_count': unitCount,
+      };
 }

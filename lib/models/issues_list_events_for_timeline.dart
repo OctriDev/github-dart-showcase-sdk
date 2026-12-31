@@ -8,26 +8,36 @@ part of 'issues.dart';
 class StateChangeIssueEvent implements SdkJsonModel {
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `string` value serialized in the `url` wire field.
   final String url;
+
   /// A GitHub user.
   final SimpleUser actor;
+
   /// Required `string` value serialized in the `event` wire field.
   final String event;
+
   /// Required `string` value serialized in the `commit_id` wire field.
   final String? commitId;
+
   /// Required `string` value serialized in the `commit_url` wire field.
   final String? commitUrl;
+
   /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final NullableIntegration? performedViaGithubApp;
+
   /// Optional `string` value serialized in the `state_reason` wire field.
   final String? stateReason;
+
   /// The intent behind an agent's action on an issue, including the rationale and confidence. Present (and `null` when
   /// the event carried no agent intent) on supported event types while the issue suggestions feature is enabled for the
   /// repository; the property is omitted entirely when the feature is disabled or the event type does not support
@@ -74,54 +84,80 @@ class StateChangeIssueEvent implements SdkJsonModel {
     Object? performedViaGithubApp = sdkOmittedValue,
     Object? stateReason = sdkOmittedValue,
     Object? intent = sdkOmittedValue,
-  }) => StateChangeIssueEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-    stateReason: identical(stateReason, sdkOmittedValue) ? this.stateReason : stateReason as String?,
-    intent: identical(intent, sdkOmittedValue) ? this.intent : intent as NullableIssueEventIntent?,
-  );
+  }) =>
+      StateChangeIssueEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+        stateReason: identical(stateReason, sdkOmittedValue)
+            ? this.stateReason
+            : stateReason as String?,
+        intent: identical(intent, sdkOmittedValue)
+            ? this.intent
+            : intent as NullableIssueEventIntent?,
+      );
 
-  factory StateChangeIssueEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(StateChangeIssueEvent(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    actor: sdkRequired<SimpleUser>(
-      json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    commitId: json['commit_id'] as String?,
-    commitUrl: json['commit_url'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    stateReason: json['state_reason'] as String?,
-    intent: json['intent'] != null ? NullableIssueEventIntent.fromJson(json['intent'] as Map<String, dynamic>) : null,
-  ), json);
+  factory StateChangeIssueEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          StateChangeIssueEvent(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            actor: sdkRequired<SimpleUser>(
+              json['actor'] != null
+                  ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            commitId: json['commit_id'] as String?,
+            commitUrl: json['commit_url'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+            stateReason: json['state_reason'] as String?,
+            intent: json['intent'] != null
+                ? NullableIssueEventIntent.fromJson(
+                    json['intent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'actor': actor.toJson(),
-    'event': event,
-    'commit_id': commitId,
-    'commit_url': commitUrl,
-    'created_at': createdAt,
-    'performed_via_github_app': performedViaGithubApp?.toJson(),
-    if (stateReason case final value?) 'state_reason': value,
-    if (intent case final value?) 'intent': value.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'actor': actor.toJson(),
+        'event': event,
+        'commit_id': commitId,
+        'commit_url': commitUrl,
+        'created_at': createdAt,
+        'performed_via_github_app': performedViaGithubApp?.toJson(),
+        if (stateReason case final value?) 'state_reason': value,
+        if (intent case final value?) 'intent': value.toJson(),
+      };
 }

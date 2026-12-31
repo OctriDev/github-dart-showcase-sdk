@@ -7,10 +7,13 @@ part of 'issues_issues.dart';
 class IssuesAddAssigneesRequestAssigneesItemObject implements SdkJsonModel {
   /// The login of the user to assign.
   final String login;
+
   /// Optional reasoning for adding this assignee.
   final String? rationale;
+
   /// If `true`, the assignee is stored as a pending suggestion for human review rather than applied directly.
   final bool? suggest;
+
   /// The confidence level for this assignee choice.
   final IssuesAddAssigneesRequestAssigneesItemObjectConfidence? confidence;
 
@@ -33,56 +36,75 @@ class IssuesAddAssigneesRequestAssigneesItemObject implements SdkJsonModel {
     Object? rationale = sdkOmittedValue,
     Object? suggest = sdkOmittedValue,
     Object? confidence = sdkOmittedValue,
-  }) => IssuesAddAssigneesRequestAssigneesItemObject(
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    rationale: identical(rationale, sdkOmittedValue) ? this.rationale : rationale as String?,
-    suggest: identical(suggest, sdkOmittedValue) ? this.suggest : suggest as bool?,
-    confidence: identical(
-      confidence,
-      sdkOmittedValue,
-    ) ? this.confidence : confidence as IssuesAddAssigneesRequestAssigneesItemObjectConfidence?,
-  );
+  }) =>
+      IssuesAddAssigneesRequestAssigneesItemObject(
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        rationale: identical(rationale, sdkOmittedValue)
+            ? this.rationale
+            : rationale as String?,
+        suggest: identical(suggest, sdkOmittedValue)
+            ? this.suggest
+            : suggest as bool?,
+        confidence: identical(
+          confidence,
+          sdkOmittedValue,
+        )
+            ? this.confidence
+            : confidence
+                as IssuesAddAssigneesRequestAssigneesItemObjectConfidence?,
+      );
 
-  factory IssuesAddAssigneesRequestAssigneesItemObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesAddAssigneesRequestAssigneesItemObject(
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    rationale: json['rationale'] as String?,
-    suggest: json['suggest'] as bool?,
-    confidence: json['confidence'] != null
-      ? IssuesAddAssigneesRequestAssigneesItemObjectConfidence.fromJson(json['confidence'] as String)
-      : null,
-  ), json);
+  factory IssuesAddAssigneesRequestAssigneesItemObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesAddAssigneesRequestAssigneesItemObject(
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            rationale: json['rationale'] as String?,
+            suggest: json['suggest'] as bool?,
+            confidence: json['confidence'] != null
+                ? IssuesAddAssigneesRequestAssigneesItemObjectConfidence
+                    .fromJson(json['confidence'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'login': login,
-    if (rationale case final value?) 'rationale': value,
-    if (suggest case final value?) 'suggest': value,
-    if (confidence case final value?) 'confidence': value.toJson(),
-  };
+        'login': login,
+        if (rationale case final value?) 'rationale': value,
+        if (suggest case final value?) 'suggest': value,
+        if (confidence case final value?) 'confidence': value.toJson(),
+      };
 }
 
 sealed class IssuesAddAssigneesRequestAssigneesItem extends SdkUnion {
   const IssuesAddAssigneesRequestAssigneesItem();
   factory IssuesAddAssigneesRequestAssigneesItem.fromJson(Object? json) {
-    if (json is String) { return IssuesAddAssigneesRequestAssigneesItemString(json); }
+    if (json is String) {
+      return IssuesAddAssigneesRequestAssigneesItemString(json);
+    }
     try {
       return IssuesAddAssigneesRequestAssigneesItemObjectModel(
-        IssuesAddAssigneesRequestAssigneesItemObject.fromJson(json as Map<String, dynamic>)
-      );
+          IssuesAddAssigneesRequestAssigneesItemObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for IssuesAddAssigneesRequestAssigneesItem");
+    throw FormatException(
+        "No variant matched for IssuesAddAssigneesRequestAssigneesItem");
   }
 }
 
-final class IssuesAddAssigneesRequestAssigneesItemString extends IssuesAddAssigneesRequestAssigneesItem {
+final class IssuesAddAssigneesRequestAssigneesItemString
+    extends IssuesAddAssigneesRequestAssigneesItem {
   final String value;
   const IssuesAddAssigneesRequestAssigneesItemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class IssuesAddAssigneesRequestAssigneesItemObjectModel extends IssuesAddAssigneesRequestAssigneesItem {
+final class IssuesAddAssigneesRequestAssigneesItemObjectModel
+    extends IssuesAddAssigneesRequestAssigneesItem {
   final IssuesAddAssigneesRequestAssigneesItemObject value;
   const IssuesAddAssigneesRequestAssigneesItemObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

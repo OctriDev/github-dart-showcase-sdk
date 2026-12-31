@@ -8,100 +8,148 @@ part of 'teams.dart';
 class TeamOrganization implements SdkJsonModel {
   /// Required `string` value serialized in the `login` wire field.
   final String login;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
+
   /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
+
   /// Required `string` value serialized in the `hooks_url` wire field.
   final String hooksUrl;
+
   /// Required `string` value serialized in the `issues_url` wire field.
   final String issuesUrl;
+
   /// Required `string` value serialized in the `members_url` wire field.
   final String membersUrl;
+
   /// Required `string` value serialized in the `public_members_url` wire field.
   final String publicMembersUrl;
+
   /// Required `string` value serialized in the `avatar_url` wire field.
   final String avatarUrl;
+
   /// Required `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `string` value serialized in the `company` wire field.
   final String? company;
+
   /// Optional `uri`-formatted value serialized in the `blog` wire field.
   final String? blog;
+
   /// Optional `string` value serialized in the `location` wire field.
   final String? location;
+
   /// Optional `email`-formatted value serialized in the `email` wire field.
   final String? email;
+
   /// Optional `string` value serialized in the `twitter_username` wire field.
   final String? twitterUsername;
+
   /// Optional `boolean` value serialized in the `is_verified` wire field.
   final bool? isVerified;
+
   /// Required `boolean` value serialized in the `has_organization_projects` wire field.
   final bool hasOrganizationProjects;
+
   /// Required `boolean` value serialized in the `has_repository_projects` wire field.
   final bool hasRepositoryProjects;
+
   /// Required `integer` value serialized in the `public_repos` wire field.
   final int publicRepos;
+
   /// Required `integer` value serialized in the `public_gists` wire field.
   final int publicGists;
+
   /// Required `integer` value serialized in the `followers` wire field.
   final int followers;
+
   /// Required `integer` value serialized in the `following` wire field.
   final int following;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `string` value serialized in the `type` wire field.
   final String type;
+
   /// Optional `integer` value serialized in the `total_private_repos` wire field.
   final int? totalPrivateRepos;
+
   /// Optional `integer` value serialized in the `owned_private_repos` wire field.
   final int? ownedPrivateRepos;
+
   /// Optional `integer` value serialized in the `private_gists` wire field.
   final int? privateGists;
+
   /// Optional `integer` value serialized in the `disk_usage` wire field.
   final int? diskUsage;
+
   /// Optional `integer` value serialized in the `collaborators` wire field.
   final int? collaborators;
+
   /// Optional `email`-formatted value serialized in the `billing_email` wire field.
   final String? billingEmail;
+
   /// Optional object value serialized in the `plan` wire field.
   final TeamOrganizationPlan? plan;
+
   /// Optional `string` value serialized in the `default_repository_permission` wire field.
   final String? defaultRepositoryPermission;
+
   /// Optional `boolean` value serialized in the `members_can_create_repositories` wire field.
   final bool? membersCanCreateRepositories;
+
   /// Optional `boolean` value serialized in the `two_factor_requirement_enabled` wire field.
   final bool? twoFactorRequirementEnabled;
+
   /// Optional `string` value serialized in the `members_allowed_repository_creation_type` wire field.
   final String? membersAllowedRepositoryCreationType;
+
   /// Optional `boolean` value serialized in the `members_can_create_public_repositories` wire field.
   final bool? membersCanCreatePublicRepositories;
+
   /// Optional `boolean` value serialized in the `members_can_create_private_repositories` wire field.
   final bool? membersCanCreatePrivateRepositories;
+
   /// Optional `boolean` value serialized in the `members_can_create_internal_repositories` wire field.
   final bool? membersCanCreateInternalRepositories;
+
   /// Optional `boolean` value serialized in the `members_can_create_pages` wire field.
   final bool? membersCanCreatePages;
+
   /// Optional `boolean` value serialized in the `members_can_create_public_pages` wire field.
   final bool? membersCanCreatePublicPages;
+
   /// Optional `boolean` value serialized in the `members_can_create_private_pages` wire field.
   final bool? membersCanCreatePrivatePages;
+
   /// Optional `boolean` value serialized in the `members_can_fork_private_repositories` wire field.
   final bool? membersCanForkPrivateRepositories;
+
   /// Optional `boolean` value serialized in the `web_commit_signoff_required` wire field.
   final bool? webCommitSignoffRequired;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// Required `date-time`-formatted value serialized in the `archived_at` wire field.
   final String? archivedAt;
 
@@ -259,208 +307,340 @@ class TeamOrganization implements SdkJsonModel {
     Object? webCommitSignoffRequired = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? archivedAt = sdkOmittedValue,
-  }) => TeamOrganization(
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    hooksUrl: identical(hooksUrl, sdkOmittedValue) ? this.hooksUrl : hooksUrl as String,
-    issuesUrl: identical(issuesUrl, sdkOmittedValue) ? this.issuesUrl : issuesUrl as String,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String,
-    publicMembersUrl: identical(publicMembersUrl, sdkOmittedValue) ? this.publicMembersUrl : publicMembersUrl as String,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    company: identical(company, sdkOmittedValue) ? this.company : company as String?,
-    blog: identical(blog, sdkOmittedValue) ? this.blog : blog as String?,
-    location: identical(location, sdkOmittedValue) ? this.location : location as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    twitterUsername: identical(twitterUsername, sdkOmittedValue) ? this.twitterUsername : twitterUsername as String?,
-    isVerified: identical(isVerified, sdkOmittedValue) ? this.isVerified : isVerified as bool?,
-    hasOrganizationProjects: identical(
-      hasOrganizationProjects,
-      sdkOmittedValue,
-    ) ? this.hasOrganizationProjects : hasOrganizationProjects as bool,
-    hasRepositoryProjects: identical(
-      hasRepositoryProjects,
-      sdkOmittedValue,
-    ) ? this.hasRepositoryProjects : hasRepositoryProjects as bool,
-    publicRepos: identical(publicRepos, sdkOmittedValue) ? this.publicRepos : publicRepos as int,
-    publicGists: identical(publicGists, sdkOmittedValue) ? this.publicGists : publicGists as int,
-    followers: identical(followers, sdkOmittedValue) ? this.followers : followers as int,
-    following: identical(following, sdkOmittedValue) ? this.following : following as int,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    totalPrivateRepos: identical(
-      totalPrivateRepos,
-      sdkOmittedValue,
-    ) ? this.totalPrivateRepos : totalPrivateRepos as int?,
-    ownedPrivateRepos: identical(
-      ownedPrivateRepos,
-      sdkOmittedValue,
-    ) ? this.ownedPrivateRepos : ownedPrivateRepos as int?,
-    privateGists: identical(privateGists, sdkOmittedValue) ? this.privateGists : privateGists as int?,
-    diskUsage: identical(diskUsage, sdkOmittedValue) ? this.diskUsage : diskUsage as int?,
-    collaborators: identical(collaborators, sdkOmittedValue) ? this.collaborators : collaborators as int?,
-    billingEmail: identical(billingEmail, sdkOmittedValue) ? this.billingEmail : billingEmail as String?,
-    plan: identical(plan, sdkOmittedValue) ? this.plan : plan as TeamOrganizationPlan?,
-    defaultRepositoryPermission: identical(
-      defaultRepositoryPermission,
-      sdkOmittedValue,
-    ) ? this.defaultRepositoryPermission : defaultRepositoryPermission as String?,
-    membersCanCreateRepositories: identical(
-      membersCanCreateRepositories,
-      sdkOmittedValue,
-    ) ? this.membersCanCreateRepositories : membersCanCreateRepositories as bool?,
-    twoFactorRequirementEnabled: identical(
-      twoFactorRequirementEnabled,
-      sdkOmittedValue,
-    ) ? this.twoFactorRequirementEnabled : twoFactorRequirementEnabled as bool?,
-    membersAllowedRepositoryCreationType: identical(
-      membersAllowedRepositoryCreationType,
-      sdkOmittedValue,
-    ) ? this.membersAllowedRepositoryCreationType : membersAllowedRepositoryCreationType as String?,
-    membersCanCreatePublicRepositories: identical(
-      membersCanCreatePublicRepositories,
-      sdkOmittedValue,
-    ) ? this.membersCanCreatePublicRepositories : membersCanCreatePublicRepositories as bool?,
-    membersCanCreatePrivateRepositories: identical(
-      membersCanCreatePrivateRepositories,
-      sdkOmittedValue,
-    ) ? this.membersCanCreatePrivateRepositories : membersCanCreatePrivateRepositories as bool?,
-    membersCanCreateInternalRepositories: identical(
-      membersCanCreateInternalRepositories,
-      sdkOmittedValue,
-    ) ? this.membersCanCreateInternalRepositories : membersCanCreateInternalRepositories as bool?,
-    membersCanCreatePages: identical(
-      membersCanCreatePages,
-      sdkOmittedValue,
-    ) ? this.membersCanCreatePages : membersCanCreatePages as bool?,
-    membersCanCreatePublicPages: identical(
-      membersCanCreatePublicPages,
-      sdkOmittedValue,
-    ) ? this.membersCanCreatePublicPages : membersCanCreatePublicPages as bool?,
-    membersCanCreatePrivatePages: identical(
-      membersCanCreatePrivatePages,
-      sdkOmittedValue,
-    ) ? this.membersCanCreatePrivatePages : membersCanCreatePrivatePages as bool?,
-    membersCanForkPrivateRepositories: identical(
-      membersCanForkPrivateRepositories,
-      sdkOmittedValue,
-    ) ? this.membersCanForkPrivateRepositories : membersCanForkPrivateRepositories as bool?,
-    webCommitSignoffRequired: identical(
-      webCommitSignoffRequired,
-      sdkOmittedValue,
-    ) ? this.webCommitSignoffRequired : webCommitSignoffRequired as bool?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-  );
+  }) =>
+      TeamOrganization(
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        hooksUrl: identical(hooksUrl, sdkOmittedValue)
+            ? this.hooksUrl
+            : hooksUrl as String,
+        issuesUrl: identical(issuesUrl, sdkOmittedValue)
+            ? this.issuesUrl
+            : issuesUrl as String,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String,
+        publicMembersUrl: identical(publicMembersUrl, sdkOmittedValue)
+            ? this.publicMembersUrl
+            : publicMembersUrl as String,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        company: identical(company, sdkOmittedValue)
+            ? this.company
+            : company as String?,
+        blog: identical(blog, sdkOmittedValue) ? this.blog : blog as String?,
+        location: identical(location, sdkOmittedValue)
+            ? this.location
+            : location as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        twitterUsername: identical(twitterUsername, sdkOmittedValue)
+            ? this.twitterUsername
+            : twitterUsername as String?,
+        isVerified: identical(isVerified, sdkOmittedValue)
+            ? this.isVerified
+            : isVerified as bool?,
+        hasOrganizationProjects: identical(
+          hasOrganizationProjects,
+          sdkOmittedValue,
+        )
+            ? this.hasOrganizationProjects
+            : hasOrganizationProjects as bool,
+        hasRepositoryProjects: identical(
+          hasRepositoryProjects,
+          sdkOmittedValue,
+        )
+            ? this.hasRepositoryProjects
+            : hasRepositoryProjects as bool,
+        publicRepos: identical(publicRepos, sdkOmittedValue)
+            ? this.publicRepos
+            : publicRepos as int,
+        publicGists: identical(publicGists, sdkOmittedValue)
+            ? this.publicGists
+            : publicGists as int,
+        followers: identical(followers, sdkOmittedValue)
+            ? this.followers
+            : followers as int,
+        following: identical(following, sdkOmittedValue)
+            ? this.following
+            : following as int,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        totalPrivateRepos: identical(
+          totalPrivateRepos,
+          sdkOmittedValue,
+        )
+            ? this.totalPrivateRepos
+            : totalPrivateRepos as int?,
+        ownedPrivateRepos: identical(
+          ownedPrivateRepos,
+          sdkOmittedValue,
+        )
+            ? this.ownedPrivateRepos
+            : ownedPrivateRepos as int?,
+        privateGists: identical(privateGists, sdkOmittedValue)
+            ? this.privateGists
+            : privateGists as int?,
+        diskUsage: identical(diskUsage, sdkOmittedValue)
+            ? this.diskUsage
+            : diskUsage as int?,
+        collaborators: identical(collaborators, sdkOmittedValue)
+            ? this.collaborators
+            : collaborators as int?,
+        billingEmail: identical(billingEmail, sdkOmittedValue)
+            ? this.billingEmail
+            : billingEmail as String?,
+        plan: identical(plan, sdkOmittedValue)
+            ? this.plan
+            : plan as TeamOrganizationPlan?,
+        defaultRepositoryPermission: identical(
+          defaultRepositoryPermission,
+          sdkOmittedValue,
+        )
+            ? this.defaultRepositoryPermission
+            : defaultRepositoryPermission as String?,
+        membersCanCreateRepositories: identical(
+          membersCanCreateRepositories,
+          sdkOmittedValue,
+        )
+            ? this.membersCanCreateRepositories
+            : membersCanCreateRepositories as bool?,
+        twoFactorRequirementEnabled: identical(
+          twoFactorRequirementEnabled,
+          sdkOmittedValue,
+        )
+            ? this.twoFactorRequirementEnabled
+            : twoFactorRequirementEnabled as bool?,
+        membersAllowedRepositoryCreationType: identical(
+          membersAllowedRepositoryCreationType,
+          sdkOmittedValue,
+        )
+            ? this.membersAllowedRepositoryCreationType
+            : membersAllowedRepositoryCreationType as String?,
+        membersCanCreatePublicRepositories: identical(
+          membersCanCreatePublicRepositories,
+          sdkOmittedValue,
+        )
+            ? this.membersCanCreatePublicRepositories
+            : membersCanCreatePublicRepositories as bool?,
+        membersCanCreatePrivateRepositories: identical(
+          membersCanCreatePrivateRepositories,
+          sdkOmittedValue,
+        )
+            ? this.membersCanCreatePrivateRepositories
+            : membersCanCreatePrivateRepositories as bool?,
+        membersCanCreateInternalRepositories: identical(
+          membersCanCreateInternalRepositories,
+          sdkOmittedValue,
+        )
+            ? this.membersCanCreateInternalRepositories
+            : membersCanCreateInternalRepositories as bool?,
+        membersCanCreatePages: identical(
+          membersCanCreatePages,
+          sdkOmittedValue,
+        )
+            ? this.membersCanCreatePages
+            : membersCanCreatePages as bool?,
+        membersCanCreatePublicPages: identical(
+          membersCanCreatePublicPages,
+          sdkOmittedValue,
+        )
+            ? this.membersCanCreatePublicPages
+            : membersCanCreatePublicPages as bool?,
+        membersCanCreatePrivatePages: identical(
+          membersCanCreatePrivatePages,
+          sdkOmittedValue,
+        )
+            ? this.membersCanCreatePrivatePages
+            : membersCanCreatePrivatePages as bool?,
+        membersCanForkPrivateRepositories: identical(
+          membersCanForkPrivateRepositories,
+          sdkOmittedValue,
+        )
+            ? this.membersCanForkPrivateRepositories
+            : membersCanForkPrivateRepositories as bool?,
+        webCommitSignoffRequired: identical(
+          webCommitSignoffRequired,
+          sdkOmittedValue,
+        )
+            ? this.webCommitSignoffRequired
+            : webCommitSignoffRequired as bool?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+      );
 
-  factory TeamOrganization.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TeamOrganization(
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    reposUrl: sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    hooksUrl: sdkRequired<String>(json['hooks_url'] as String?, 'hooks_url'),
-    issuesUrl: sdkRequired<String>(json['issues_url'] as String?, 'issues_url'),
-    membersUrl: sdkRequired<String>(json['members_url'] as String?, 'members_url'),
-    publicMembersUrl: sdkRequired<String>(json['public_members_url'] as String?, 'public_members_url'),
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-    description: json['description'] as String?,
-    name: json['name'] as String?,
-    company: json['company'] as String?,
-    blog: json['blog'] as String?,
-    location: json['location'] as String?,
-    email: json['email'] as String?,
-    twitterUsername: json['twitter_username'] as String?,
-    isVerified: json['is_verified'] as bool?,
-    hasOrganizationProjects: sdkRequired<bool>(json['has_organization_projects'] as bool?, 'has_organization_projects'),
-    hasRepositoryProjects: sdkRequired<bool>(json['has_repository_projects'] as bool?, 'has_repository_projects'),
-    publicRepos: sdkRequired<int>((json['public_repos'] as num?)?.toInt(), 'public_repos'),
-    publicGists: sdkRequired<int>((json['public_gists'] as num?)?.toInt(), 'public_gists'),
-    followers: sdkRequired<int>((json['followers'] as num?)?.toInt(), 'followers'),
-    following: sdkRequired<int>((json['following'] as num?)?.toInt(), 'following'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    totalPrivateRepos: (json['total_private_repos'] as num?)?.toInt(),
-    ownedPrivateRepos: (json['owned_private_repos'] as num?)?.toInt(),
-    privateGists: (json['private_gists'] as num?)?.toInt(),
-    diskUsage: (json['disk_usage'] as num?)?.toInt(),
-    collaborators: (json['collaborators'] as num?)?.toInt(),
-    billingEmail: json['billing_email'] as String?,
-    plan: json['plan'] != null ? TeamOrganizationPlan.fromJson(json['plan'] as Map<String, dynamic>) : null,
-    defaultRepositoryPermission: json['default_repository_permission'] as String?,
-    membersCanCreateRepositories: json['members_can_create_repositories'] as bool?,
-    twoFactorRequirementEnabled: json['two_factor_requirement_enabled'] as bool?,
-    membersAllowedRepositoryCreationType: json['members_allowed_repository_creation_type'] as String?,
-    membersCanCreatePublicRepositories: json['members_can_create_public_repositories'] as bool?,
-    membersCanCreatePrivateRepositories: json['members_can_create_private_repositories'] as bool?,
-    membersCanCreateInternalRepositories: json['members_can_create_internal_repositories'] as bool?,
-    membersCanCreatePages: json['members_can_create_pages'] as bool?,
-    membersCanCreatePublicPages: json['members_can_create_public_pages'] as bool?,
-    membersCanCreatePrivatePages: json['members_can_create_private_pages'] as bool?,
-    membersCanForkPrivateRepositories: json['members_can_fork_private_repositories'] as bool?,
-    webCommitSignoffRequired: json['web_commit_signoff_required'] as bool?,
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    archivedAt: json['archived_at'] as String?,
-  ), json);
+  factory TeamOrganization.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TeamOrganization(
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            reposUrl:
+                sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
+            eventsUrl: sdkRequired<String>(
+                json['events_url'] as String?, 'events_url'),
+            hooksUrl:
+                sdkRequired<String>(json['hooks_url'] as String?, 'hooks_url'),
+            issuesUrl: sdkRequired<String>(
+                json['issues_url'] as String?, 'issues_url'),
+            membersUrl: sdkRequired<String>(
+                json['members_url'] as String?, 'members_url'),
+            publicMembersUrl: sdkRequired<String>(
+                json['public_members_url'] as String?, 'public_members_url'),
+            avatarUrl: sdkRequired<String>(
+                json['avatar_url'] as String?, 'avatar_url'),
+            description: json['description'] as String?,
+            name: json['name'] as String?,
+            company: json['company'] as String?,
+            blog: json['blog'] as String?,
+            location: json['location'] as String?,
+            email: json['email'] as String?,
+            twitterUsername: json['twitter_username'] as String?,
+            isVerified: json['is_verified'] as bool?,
+            hasOrganizationProjects: sdkRequired<bool>(
+                json['has_organization_projects'] as bool?,
+                'has_organization_projects'),
+            hasRepositoryProjects: sdkRequired<bool>(
+                json['has_repository_projects'] as bool?,
+                'has_repository_projects'),
+            publicRepos: sdkRequired<int>(
+                (json['public_repos'] as num?)?.toInt(), 'public_repos'),
+            publicGists: sdkRequired<int>(
+                (json['public_gists'] as num?)?.toInt(), 'public_gists'),
+            followers: sdkRequired<int>(
+                (json['followers'] as num?)?.toInt(), 'followers'),
+            following: sdkRequired<int>(
+                (json['following'] as num?)?.toInt(), 'following'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            totalPrivateRepos: (json['total_private_repos'] as num?)?.toInt(),
+            ownedPrivateRepos: (json['owned_private_repos'] as num?)?.toInt(),
+            privateGists: (json['private_gists'] as num?)?.toInt(),
+            diskUsage: (json['disk_usage'] as num?)?.toInt(),
+            collaborators: (json['collaborators'] as num?)?.toInt(),
+            billingEmail: json['billing_email'] as String?,
+            plan: json['plan'] != null
+                ? TeamOrganizationPlan.fromJson(
+                    json['plan'] as Map<String, dynamic>)
+                : null,
+            defaultRepositoryPermission:
+                json['default_repository_permission'] as String?,
+            membersCanCreateRepositories:
+                json['members_can_create_repositories'] as bool?,
+            twoFactorRequirementEnabled:
+                json['two_factor_requirement_enabled'] as bool?,
+            membersAllowedRepositoryCreationType:
+                json['members_allowed_repository_creation_type'] as String?,
+            membersCanCreatePublicRepositories:
+                json['members_can_create_public_repositories'] as bool?,
+            membersCanCreatePrivateRepositories:
+                json['members_can_create_private_repositories'] as bool?,
+            membersCanCreateInternalRepositories:
+                json['members_can_create_internal_repositories'] as bool?,
+            membersCanCreatePages: json['members_can_create_pages'] as bool?,
+            membersCanCreatePublicPages:
+                json['members_can_create_public_pages'] as bool?,
+            membersCanCreatePrivatePages:
+                json['members_can_create_private_pages'] as bool?,
+            membersCanForkPrivateRepositories:
+                json['members_can_fork_private_repositories'] as bool?,
+            webCommitSignoffRequired:
+                json['web_commit_signoff_required'] as bool?,
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            archivedAt: json['archived_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'login': login,
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'repos_url': reposUrl,
-    'events_url': eventsUrl,
-    'hooks_url': hooksUrl,
-    'issues_url': issuesUrl,
-    'members_url': membersUrl,
-    'public_members_url': publicMembersUrl,
-    'avatar_url': avatarUrl,
-    'description': description,
-    if (name case final value?) 'name': value,
-    if (company case final value?) 'company': value,
-    if (blog case final value?) 'blog': value,
-    if (location case final value?) 'location': value,
-    if (email case final value?) 'email': value,
-    if (twitterUsername case final value?) 'twitter_username': value,
-    if (isVerified case final value?) 'is_verified': value,
-    'has_organization_projects': hasOrganizationProjects,
-    'has_repository_projects': hasRepositoryProjects,
-    'public_repos': publicRepos,
-    'public_gists': publicGists,
-    'followers': followers,
-    'following': following,
-    'html_url': htmlUrl,
-    'created_at': createdAt,
-    'type': type,
-    if (totalPrivateRepos case final value?) 'total_private_repos': value,
-    if (ownedPrivateRepos case final value?) 'owned_private_repos': value,
-    if (privateGists case final value?) 'private_gists': value,
-    if (diskUsage case final value?) 'disk_usage': value,
-    if (collaborators case final value?) 'collaborators': value,
-    if (billingEmail case final value?) 'billing_email': value,
-    if (plan case final value?) 'plan': value.toJson(),
-    if (defaultRepositoryPermission case final value?) 'default_repository_permission': value,
-    if (membersCanCreateRepositories case final value?) 'members_can_create_repositories': value,
-    if (twoFactorRequirementEnabled case final value?) 'two_factor_requirement_enabled': value,
-    if (membersAllowedRepositoryCreationType case final value?) 'members_allowed_repository_creation_type': value,
-    if (membersCanCreatePublicRepositories case final value?) 'members_can_create_public_repositories': value,
-    if (membersCanCreatePrivateRepositories case final value?) 'members_can_create_private_repositories': value,
-    if (membersCanCreateInternalRepositories case final value?) 'members_can_create_internal_repositories': value,
-    if (membersCanCreatePages case final value?) 'members_can_create_pages': value,
-    if (membersCanCreatePublicPages case final value?) 'members_can_create_public_pages': value,
-    if (membersCanCreatePrivatePages case final value?) 'members_can_create_private_pages': value,
-    if (membersCanForkPrivateRepositories case final value?) 'members_can_fork_private_repositories': value,
-    if (webCommitSignoffRequired case final value?) 'web_commit_signoff_required': value,
-    'updated_at': updatedAt,
-    'archived_at': archivedAt,
-  };
+        'login': login,
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'repos_url': reposUrl,
+        'events_url': eventsUrl,
+        'hooks_url': hooksUrl,
+        'issues_url': issuesUrl,
+        'members_url': membersUrl,
+        'public_members_url': publicMembersUrl,
+        'avatar_url': avatarUrl,
+        'description': description,
+        if (name case final value?) 'name': value,
+        if (company case final value?) 'company': value,
+        if (blog case final value?) 'blog': value,
+        if (location case final value?) 'location': value,
+        if (email case final value?) 'email': value,
+        if (twitterUsername case final value?) 'twitter_username': value,
+        if (isVerified case final value?) 'is_verified': value,
+        'has_organization_projects': hasOrganizationProjects,
+        'has_repository_projects': hasRepositoryProjects,
+        'public_repos': publicRepos,
+        'public_gists': publicGists,
+        'followers': followers,
+        'following': following,
+        'html_url': htmlUrl,
+        'created_at': createdAt,
+        'type': type,
+        if (totalPrivateRepos case final value?) 'total_private_repos': value,
+        if (ownedPrivateRepos case final value?) 'owned_private_repos': value,
+        if (privateGists case final value?) 'private_gists': value,
+        if (diskUsage case final value?) 'disk_usage': value,
+        if (collaborators case final value?) 'collaborators': value,
+        if (billingEmail case final value?) 'billing_email': value,
+        if (plan case final value?) 'plan': value.toJson(),
+        if (defaultRepositoryPermission case final value?)
+          'default_repository_permission': value,
+        if (membersCanCreateRepositories case final value?)
+          'members_can_create_repositories': value,
+        if (twoFactorRequirementEnabled case final value?)
+          'two_factor_requirement_enabled': value,
+        if (membersAllowedRepositoryCreationType case final value?)
+          'members_allowed_repository_creation_type': value,
+        if (membersCanCreatePublicRepositories case final value?)
+          'members_can_create_public_repositories': value,
+        if (membersCanCreatePrivateRepositories case final value?)
+          'members_can_create_private_repositories': value,
+        if (membersCanCreateInternalRepositories case final value?)
+          'members_can_create_internal_repositories': value,
+        if (membersCanCreatePages case final value?)
+          'members_can_create_pages': value,
+        if (membersCanCreatePublicPages case final value?)
+          'members_can_create_public_pages': value,
+        if (membersCanCreatePrivatePages case final value?)
+          'members_can_create_private_pages': value,
+        if (membersCanForkPrivateRepositories case final value?)
+          'members_can_fork_private_repositories': value,
+        if (webCommitSignoffRequired case final value?)
+          'web_commit_signoff_required': value,
+        'updated_at': updatedAt,
+        'archived_at': archivedAt,
+      };
 }

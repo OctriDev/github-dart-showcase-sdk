@@ -7,34 +7,49 @@ part of 'issues_issue.dart';
 sealed class IssueSuggestionTargetValue extends SdkUnion {
   const IssueSuggestionTargetValue();
   factory IssueSuggestionTargetValue.fromJson(Object? json) {
-    if (json is String) { return IssueSuggestionTargetValueString(json); }
-    if (json is num) { return IssueSuggestionTargetValueDouble(json.toDouble()); }
-    if (json is bool) { return IssueSuggestionTargetValueBool(json); }
-    if (json is List) { return IssueSuggestionTargetValueList(json.map((item) => item as String).toList()); }
+    if (json is String) {
+      return IssueSuggestionTargetValueString(json);
+    }
+    if (json is num) {
+      return IssueSuggestionTargetValueDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return IssueSuggestionTargetValueBool(json);
+    }
+    if (json is List) {
+      return IssueSuggestionTargetValueList(
+          json.map((item) => item as String).toList());
+    }
     throw FormatException("No variant matched for IssueSuggestionTargetValue");
   }
 }
 
-final class IssueSuggestionTargetValueString extends IssueSuggestionTargetValue {
+final class IssueSuggestionTargetValueString
+    extends IssueSuggestionTargetValue {
   final String value;
   const IssueSuggestionTargetValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class IssueSuggestionTargetValueDouble extends IssueSuggestionTargetValue {
+final class IssueSuggestionTargetValueDouble
+    extends IssueSuggestionTargetValue {
   final double value;
   const IssueSuggestionTargetValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class IssueSuggestionTargetValueBool extends IssueSuggestionTargetValue {
   final bool value;
   const IssueSuggestionTargetValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class IssueSuggestionTargetValueList extends IssueSuggestionTargetValue {
   final List<String> value;
   const IssueSuggestionTargetValueList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

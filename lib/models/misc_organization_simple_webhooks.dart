@@ -9,26 +9,37 @@ part of 'misc.dart';
 class OrganizationSimpleWebhooks implements SdkJsonModel {
   /// Required `string` value serialized in the `login` wire field.
   final String login;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
+
   /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
+
   /// Required `string` value serialized in the `hooks_url` wire field.
   final String hooksUrl;
+
   /// Required `string` value serialized in the `issues_url` wire field.
   final String issuesUrl;
+
   /// Required `string` value serialized in the `members_url` wire field.
   final String membersUrl;
+
   /// Required `string` value serialized in the `public_members_url` wire field.
   final String publicMembersUrl;
+
   /// Required `string` value serialized in the `avatar_url` wire field.
   final String avatarUrl;
+
   /// Required `string` value serialized in the `description` wire field.
   final String? description;
 
@@ -75,49 +86,77 @@ class OrganizationSimpleWebhooks implements SdkJsonModel {
     Object? publicMembersUrl = sdkOmittedValue,
     Object? avatarUrl = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => OrganizationSimpleWebhooks(
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    hooksUrl: identical(hooksUrl, sdkOmittedValue) ? this.hooksUrl : hooksUrl as String,
-    issuesUrl: identical(issuesUrl, sdkOmittedValue) ? this.issuesUrl : issuesUrl as String,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String,
-    publicMembersUrl: identical(publicMembersUrl, sdkOmittedValue) ? this.publicMembersUrl : publicMembersUrl as String,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      OrganizationSimpleWebhooks(
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        hooksUrl: identical(hooksUrl, sdkOmittedValue)
+            ? this.hooksUrl
+            : hooksUrl as String,
+        issuesUrl: identical(issuesUrl, sdkOmittedValue)
+            ? this.issuesUrl
+            : issuesUrl as String,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String,
+        publicMembersUrl: identical(publicMembersUrl, sdkOmittedValue)
+            ? this.publicMembersUrl
+            : publicMembersUrl as String,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory OrganizationSimpleWebhooks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrganizationSimpleWebhooks(
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    reposUrl: sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    hooksUrl: sdkRequired<String>(json['hooks_url'] as String?, 'hooks_url'),
-    issuesUrl: sdkRequired<String>(json['issues_url'] as String?, 'issues_url'),
-    membersUrl: sdkRequired<String>(json['members_url'] as String?, 'members_url'),
-    publicMembersUrl: sdkRequired<String>(json['public_members_url'] as String?, 'public_members_url'),
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-    description: json['description'] as String?,
-  ), json);
+  factory OrganizationSimpleWebhooks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationSimpleWebhooks(
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            reposUrl:
+                sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
+            eventsUrl: sdkRequired<String>(
+                json['events_url'] as String?, 'events_url'),
+            hooksUrl:
+                sdkRequired<String>(json['hooks_url'] as String?, 'hooks_url'),
+            issuesUrl: sdkRequired<String>(
+                json['issues_url'] as String?, 'issues_url'),
+            membersUrl: sdkRequired<String>(
+                json['members_url'] as String?, 'members_url'),
+            publicMembersUrl: sdkRequired<String>(
+                json['public_members_url'] as String?, 'public_members_url'),
+            avatarUrl: sdkRequired<String>(
+                json['avatar_url'] as String?, 'avatar_url'),
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'login': login,
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'repos_url': reposUrl,
-    'events_url': eventsUrl,
-    'hooks_url': hooksUrl,
-    'issues_url': issuesUrl,
-    'members_url': membersUrl,
-    'public_members_url': publicMembersUrl,
-    'avatar_url': avatarUrl,
-    'description': description,
-  };
+        'login': login,
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'repos_url': reposUrl,
+        'events_url': eventsUrl,
+        'hooks_url': hooksUrl,
+        'issues_url': issuesUrl,
+        'members_url': membersUrl,
+        'public_members_url': publicMembersUrl,
+        'avatar_url': avatarUrl,
+        'description': description,
+      };
 }

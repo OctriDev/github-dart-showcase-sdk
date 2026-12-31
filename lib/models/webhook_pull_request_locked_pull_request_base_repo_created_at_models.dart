@@ -4,25 +4,35 @@
 part of 'webhook_pull_request_locked_pull_request_base_repo_created_at.dart';
 
 // webhook_pull_request_locked_pull_request_base_repo_created_at domain models
-sealed class WebhookPullRequestLockedPullRequestBaseRepoCreatedAt extends SdkUnion {
+sealed class WebhookPullRequestLockedPullRequestBaseRepoCreatedAt
+    extends SdkUnion {
   const WebhookPullRequestLockedPullRequestBaseRepoCreatedAt();
-  factory WebhookPullRequestLockedPullRequestBaseRepoCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestLockedPullRequestBaseRepoCreatedAtString(json); }
-    if (json is num) { return WebhookPullRequestLockedPullRequestBaseRepoCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestLockedPullRequestBaseRepoCreatedAt");
+  factory WebhookPullRequestLockedPullRequestBaseRepoCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestLockedPullRequestBaseRepoCreatedAtString(json);
+    }
+    if (json is num) {
+      return WebhookPullRequestLockedPullRequestBaseRepoCreatedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestLockedPullRequestBaseRepoCreatedAt");
   }
 }
 
 final class WebhookPullRequestLockedPullRequestBaseRepoCreatedAtInt
-  extends WebhookPullRequestLockedPullRequestBaseRepoCreatedAt {
+    extends WebhookPullRequestLockedPullRequestBaseRepoCreatedAt {
   final int value;
   const WebhookPullRequestLockedPullRequestBaseRepoCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestLockedPullRequestBaseRepoCreatedAtString
-  extends WebhookPullRequestLockedPullRequestBaseRepoCreatedAt {
+    extends WebhookPullRequestLockedPullRequestBaseRepoCreatedAt {
   final String value;
   const WebhookPullRequestLockedPullRequestBaseRepoCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

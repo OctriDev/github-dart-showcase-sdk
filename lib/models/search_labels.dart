@@ -8,24 +8,34 @@ part of 'search.dart';
 class LabelSearchResultItem implements SdkJsonModel {
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `string` value serialized in the `color` wire field.
   final String color;
+
   /// Required `boolean` value serialized in the `default` wire field.
   final bool default_;
+
   /// Required `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Timestamp indicating when the label was archived, or `null` if it has not been archived.
   final String? archivedAt;
+
   /// The user who archived the label, or `null` if it has not been archived.
   final SimpleUser? archivedBy;
+
   /// Required `number` value serialized in the `score` wire field.
   final double score;
+
   /// Optional array value serialized in the `text_matches` wire field.
   final List<SearchResultTextMatchesItem>? textMatches;
 
@@ -69,57 +79,77 @@ class LabelSearchResultItem implements SdkJsonModel {
     Object? archivedBy = sdkOmittedValue,
     Object? score = sdkOmittedValue,
     Object? textMatches = sdkOmittedValue,
-  }) => LabelSearchResultItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    archivedBy: identical(archivedBy, sdkOmittedValue) ? this.archivedBy : archivedBy as SimpleUser?,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double,
-    textMatches: identical(
-      textMatches,
-      sdkOmittedValue,
-    ) ? this.textMatches : textMatches as List<SearchResultTextMatchesItem>?,
-  );
+  }) =>
+      LabelSearchResultItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        color: identical(color, sdkOmittedValue) ? this.color : color as String,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        archivedBy: identical(archivedBy, sdkOmittedValue)
+            ? this.archivedBy
+            : archivedBy as SimpleUser?,
+        score: identical(score, sdkOmittedValue) ? this.score : score as double,
+        textMatches: identical(
+          textMatches,
+          sdkOmittedValue,
+        )
+            ? this.textMatches
+            : textMatches as List<SearchResultTextMatchesItem>?,
+      );
 
-  factory LabelSearchResultItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LabelSearchResultItem(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    color: sdkRequired<String>(json['color'] as String?, 'color'),
-    default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
-    description: json['description'] as String?,
-    archivedAt: json['archived_at'] as String?,
-    archivedBy: json['archived_by'] != null ? SimpleUser.fromJson(json['archived_by'] as Map<String, dynamic>) : null,
-    score: sdkRequired<double>((json['score'] as num?)?.toDouble(), 'score'),
-    textMatches: (json['text_matches'] as List?)?.map(
-      (e) => SearchResultTextMatchesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory LabelSearchResultItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LabelSearchResultItem(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            color: sdkRequired<String>(json['color'] as String?, 'color'),
+            default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
+            description: json['description'] as String?,
+            archivedAt: json['archived_at'] as String?,
+            archivedBy: json['archived_by'] != null
+                ? SimpleUser.fromJson(
+                    json['archived_by'] as Map<String, dynamic>)
+                : null,
+            score: sdkRequired<double>(
+                (json['score'] as num?)?.toDouble(), 'score'),
+            textMatches: (json['text_matches'] as List?)
+                ?.map((e) => SearchResultTextMatchesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'name': name,
-    'color': color,
-    'default': default_,
-    'description': description,
-    'archived_at': archivedAt,
-    'archived_by': archivedBy?.toJson(),
-    'score': score,
-    if (textMatches case final value?) 'text_matches': value.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'name': name,
+        'color': color,
+        'default': default_,
+        'description': description,
+        'archived_at': archivedAt,
+        'archived_by': archivedBy?.toJson(),
+        'score': score,
+        if (textMatches case final value?)
+          'text_matches': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 final class SearchLabelsSort {
-
   final String value;
 
   const SearchLabelsSort._(this.value);
@@ -131,10 +161,13 @@ final class SearchLabelsSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SearchLabelsSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SearchLabelsSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/octridev_github.dart';
-import 'package:octridev_github/methods/dependency_graph.dart' as dependency_graph_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_github/methods/dependency_graph.dart'
+    as dependency_graph_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,12 +13,16 @@ void main() {
   groupMethodTests('dependency_graph', (config) {
     test('dependencyGraphCreateRepositorySnapshot', () async {
       final example = MethodExample('dependencyGraphCreateRepositorySnapshot');
-      final actual = await dependency_graph_methods.dependencyGraphCreateRepositorySnapshot(
+      final actual = await dependency_graph_methods
+          .dependencyGraphCreateRepositorySnapshot(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
         version: 0,
-        job: SnapshotJob.fromJson({'correlator': 'yourworkflowname_youractionname', 'id': 'yourrunid'}),
+        job: SnapshotJob.fromJson({
+          'correlator': 'yourworkflowname_youractionname',
+          'id': 'yourrunid'
+        }),
         sha: 'ce587453ced02b1526dfb4cb910479d431683101',
         ref: 'refs/heads/main',
         detector: SnapshotDetector.fromJson({
@@ -26,14 +32,15 @@ void main() {
         }),
         scanned: '2022-06-14T20:25:00Z',
         metadata: null,
-        manifests: (example.argument('manifests') as Map).map(
-          (key, value) => MapEntry((key as String), Manifest.fromJson((value as Map).cast<String, dynamic>()))
-        ),
+        manifests: (example.argument('manifests') as Map).map((key, value) =>
+            MapEntry((key as String),
+                Manifest.fromJson((value as Map).cast<String, dynamic>()))),
       );
       example.expectAnswer(actual);
     });
 
-    test('dependencyGraphDiffRange refuses a body that breaks its schema', () async {
+    test('dependencyGraphDiffRange refuses a body that breaks its schema',
+        () async {
       await expectLater(
         dependency_graph_methods.dependencyGraphDiffRange(
           config,
@@ -46,7 +53,8 @@ void main() {
       );
     });
 
-    test('dependencyGraphDiffRange answers 400 with its declared error body', () async {
+    test('dependencyGraphDiffRange answers 400 with its declared error body',
+        () async {
       final example = MethodExample('dependencyGraphDiffRange', '400');
       await example.expectError(
         400,
@@ -70,11 +78,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dependencyGraphExportSbom answers 403 with its declared error body', () async {
+    test('dependencyGraphExportSbom answers 403 with its declared error body',
+        () async {
       final example = MethodExample('dependencyGraphExportSbom', '403');
       await example.expectError(
         403,
-        () => dependency_graph_methods.dependencyGraphExportSbom(config, owner: 'octocat', repo: 'Hello-World'),
+        () => dependency_graph_methods.dependencyGraphExportSbom(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
@@ -87,7 +97,9 @@ void main() {
       );
     });
 
-    test('dependencyGraphFetchSbomReport answers 403 with its declared error body', () async {
+    test(
+        'dependencyGraphFetchSbomReport answers 403 with its declared error body',
+        () async {
       final example = MethodExample('dependencyGraphFetchSbomReport', '403');
       await example.expectError(
         403,
@@ -102,7 +114,8 @@ void main() {
 
     test('dependencyGraphGenerateSbomReport', () async {
       final example = MethodExample('dependencyGraphGenerateSbomReport');
-      final actual = await dependency_graph_methods.dependencyGraphGenerateSbomReport(
+      final actual =
+          await dependency_graph_methods.dependencyGraphGenerateSbomReport(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -110,11 +123,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dependencyGraphGenerateSbomReport answers 403 with its declared error body', () async {
+    test(
+        'dependencyGraphGenerateSbomReport answers 403 with its declared error body',
+        () async {
       final example = MethodExample('dependencyGraphGenerateSbomReport', '403');
       await example.expectError(
         403,
-        () => dependency_graph_methods.dependencyGraphGenerateSbomReport(config, owner: 'octocat', repo: 'Hello-World'),
+        () => dependency_graph_methods.dependencyGraphGenerateSbomReport(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
   });

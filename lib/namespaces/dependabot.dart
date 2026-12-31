@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class DependabotNamespace {
   final ClientConfig _config;
   DependabotNamespace(ClientConfig config) : _config = config;
+
   /// Lists Dependabot alerts for repositories that are owned by the specified enterprise. The authenticated user must
   /// be a member of the enterprise to use this endpoint. Alerts are only returned for organizations in the enterprise
   /// for which you are an organization owner or a security manager. For more information about security managers, see
@@ -57,12 +58,11 @@ class DependabotNamespace {
   /// organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. &gt;
   /// [!NOTE] &gt; The "Enterprise administration" fine-grained permission is not available to callers. To use this API,
   /// you must use an OAuth app token or a personal access token (classic).
-  Future<DependabotRepositoryAccessDetails>
-      repositoryAccessForEnterprise(
-          {required String enterprise,
-          int? page,
-          int? perPage,
-          RequestOptions? requestOptions}) async {
+  Future<DependabotRepositoryAccessDetails> repositoryAccessForEnterprise(
+      {required String enterprise,
+      int? page,
+      int? perPage,
+      RequestOptions? requestOptions}) async {
     return dependabot_methods.dependabotRepositoryAccessForEnterprise(
       _config,
       enterprise: enterprise,
@@ -101,9 +101,11 @@ class DependabotNamespace {
   /// personal access token (classic).
   Future<void> setRepositoryAccessDefaultLevelForEnterprise(
       {required String enterprise,
-      required DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBodyDefaultLevel defaultLevel,
+      required DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBodyDefaultLevel
+          defaultLevel,
       RequestOptions? requestOptions}) async {
-    return dependabot_methods.dependabotSetRepositoryAccessDefaultLevelForEnterprise(
+    return dependabot_methods
+        .dependabotSetRepositoryAccessDefaultLevelForEnterprise(
       _config,
       enterprise: enterprise,
       defaultLevel: defaultLevel,
@@ -205,7 +207,8 @@ class DependabotNamespace {
   /// access tokens (classic) need the `write:org` scope to use this endpoint.
   Future<void> setRepositoryAccessDefaultLevel(
       {required String org,
-      required DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel defaultLevel,
+      required DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel
+          defaultLevel,
       RequestOptions? requestOptions}) async {
     return dependabot_methods.dependabotSetRepositoryAccessDefaultLevel(
       _config,
@@ -236,7 +239,8 @@ class DependabotNamespace {
   /// endpoint.
   Future<DependabotPublicKey> getOrgPublicKey(
       {required String org, RequestOptions? requestOptions}) async {
-    return dependabot_methods.dependabotGetOrgPublicKey(_config, org: org, requestOptions: requestOptions);
+    return dependabot_methods.dependabotGetOrgPublicKey(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Gets a single organization secret without revealing its encrypted value. OAuth app tokens and personal access
@@ -260,10 +264,12 @@ class DependabotNamespace {
   Future<Map<String, dynamic>> createOrUpdateOrgSecret(
       {required String org,
       required String secretName,
-      required DependabotCreateOrUpdateOrgSecretRequestBodyVisibility visibility,
+      required DependabotCreateOrUpdateOrgSecretRequestBodyVisibility
+          visibility,
       String? encryptedValue,
       String? keyId,
-      List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>? selectedRepositoryIds,
+      List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>?
+          selectedRepositoryIds,
       RequestOptions? requestOptions}) async {
     return dependabot_methods.dependabotCreateOrUpdateOrgSecret(
       _config,
@@ -559,5 +565,4 @@ class DependabotNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

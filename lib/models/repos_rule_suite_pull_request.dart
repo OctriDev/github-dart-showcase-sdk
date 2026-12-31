@@ -8,50 +8,62 @@ part of 'repos_rule.dart';
 class RuleSuitePullRequestPullRequestUser implements SdkJsonModel {
   /// The unique identifier of the user.
   final int? id;
+
   /// The handle for the GitHub user account.
   final String? login;
+
   /// The type of the user.
   final String? type;
 
   const RuleSuitePullRequestPullRequestUser({this.id, this.login, this.type});
 
-  RuleSuitePullRequestPullRequestUser Function({int? id, String? login, String? type}) get copyWith => _copyWith;
+  RuleSuitePullRequestPullRequestUser Function(
+      {int? id, String? login, String? type}) get copyWith => _copyWith;
 
   RuleSuitePullRequestPullRequestUser _copyWith({
     Object? id = sdkOmittedValue,
     Object? login = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RuleSuitePullRequestPullRequestUser(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-  );
+  }) =>
+      RuleSuitePullRequestPullRequestUser(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+      );
 
-  factory RuleSuitePullRequestPullRequestUser.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RuleSuitePullRequestPullRequestUser(
-    id: (json['id'] as num?)?.toInt(),
-    login: json['login'] as String?,
-    type: json['type'] as String?,
-  ), json);
+  factory RuleSuitePullRequestPullRequestUser.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RuleSuitePullRequestPullRequestUser(
+            id: (json['id'] as num?)?.toInt(),
+            login: json['login'] as String?,
+            type: json['type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (login case final value?) 'login': value,
-    if (type case final value?) 'type': value,
-  };
+        if (id case final value?) 'id': value,
+        if (login case final value?) 'login': value,
+        if (type case final value?) 'type': value,
+      };
 }
 
 /// The user who provided proof of presence. Null if no proof of presence was recorded.
-class RuleSuitePullRequestPullRequestProofOfPresenceVerifier implements SdkJsonModel {
+class RuleSuitePullRequestPullRequestProofOfPresenceVerifier
+    implements SdkJsonModel {
   /// The unique identifier of the user.
   final int? id;
+
   /// The handle for the GitHub user account.
   final String? login;
+
   /// The type of the user.
   final String? type;
 
-  const RuleSuitePullRequestPullRequestProofOfPresenceVerifier({this.id, this.login, this.type});
+  const RuleSuitePullRequestPullRequestProofOfPresenceVerifier(
+      {this.id, this.login, this.type});
 
   RuleSuitePullRequestPullRequestProofOfPresenceVerifier Function({
     int? id,
@@ -63,43 +75,55 @@ class RuleSuitePullRequestPullRequestProofOfPresenceVerifier implements SdkJsonM
     Object? id = sdkOmittedValue,
     Object? login = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RuleSuitePullRequestPullRequestProofOfPresenceVerifier(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-  );
+  }) =>
+      RuleSuitePullRequestPullRequestProofOfPresenceVerifier(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+      );
 
-  factory RuleSuitePullRequestPullRequestProofOfPresenceVerifier.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RuleSuitePullRequestPullRequestProofOfPresenceVerifier(
-    id: (json['id'] as num?)?.toInt(),
-    login: json['login'] as String?,
-    type: json['type'] as String?,
-  ), json);
+  factory RuleSuitePullRequestPullRequestProofOfPresenceVerifier.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RuleSuitePullRequestPullRequestProofOfPresenceVerifier(
+            id: (json['id'] as num?)?.toInt(),
+            login: json['login'] as String?,
+            type: json['type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (login case final value?) 'login': value,
-    if (type case final value?) 'type': value,
-  };
+        if (id case final value?) 'id': value,
+        if (login case final value?) 'login': value,
+        if (type case final value?) 'type': value,
+      };
 }
 
 /// The proof of presence evaluation for the pull request. Null if proof of presence was not evaluated.
 class RuleSuitePullRequestPullRequestProofOfPresence implements SdkJsonModel {
   /// The state of the proof of presence evaluation.
   final String? state;
+
   /// A code describing the reason for the proof of presence state.
   final String? code;
+
   /// The base commit SHA the proof of presence evaluation applies to. Empty if unavailable.
   final String? baseSha;
+
   /// The head commit SHA the proof of presence evaluation applies to. Empty if unavailable.
   final String? headSha;
+
   /// The authentication level required by the rule. Empty if unavailable.
   final String? requiredLevel;
+
   /// The authentication level that was verified. Empty if proof of presence has not been completed.
   final String? verifiedLevel;
+
   /// The time proof of presence was verified, in ISO 8601 format. Empty if proof of presence has not been completed.
   final String? verifiedAt;
+
   /// The user who provided proof of presence. Null if no proof of presence was recorded.
   final RuleSuitePullRequestPullRequestProofOfPresenceVerifier? verifier;
 
@@ -134,57 +158,79 @@ class RuleSuitePullRequestPullRequestProofOfPresence implements SdkJsonModel {
     Object? verifiedLevel = sdkOmittedValue,
     Object? verifiedAt = sdkOmittedValue,
     Object? verifier = sdkOmittedValue,
-  }) => RuleSuitePullRequestPullRequestProofOfPresence(
-    state: identical(state, sdkOmittedValue) ? this.state : state as String?,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    baseSha: identical(baseSha, sdkOmittedValue) ? this.baseSha : baseSha as String?,
-    headSha: identical(headSha, sdkOmittedValue) ? this.headSha : headSha as String?,
-    requiredLevel: identical(requiredLevel, sdkOmittedValue) ? this.requiredLevel : requiredLevel as String?,
-    verifiedLevel: identical(verifiedLevel, sdkOmittedValue) ? this.verifiedLevel : verifiedLevel as String?,
-    verifiedAt: identical(verifiedAt, sdkOmittedValue) ? this.verifiedAt : verifiedAt as String?,
-    verifier: identical(
-      verifier,
-      sdkOmittedValue,
-    ) ? this.verifier : verifier as RuleSuitePullRequestPullRequestProofOfPresenceVerifier?,
-  );
+  }) =>
+      RuleSuitePullRequestPullRequestProofOfPresence(
+        state:
+            identical(state, sdkOmittedValue) ? this.state : state as String?,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        baseSha: identical(baseSha, sdkOmittedValue)
+            ? this.baseSha
+            : baseSha as String?,
+        headSha: identical(headSha, sdkOmittedValue)
+            ? this.headSha
+            : headSha as String?,
+        requiredLevel: identical(requiredLevel, sdkOmittedValue)
+            ? this.requiredLevel
+            : requiredLevel as String?,
+        verifiedLevel: identical(verifiedLevel, sdkOmittedValue)
+            ? this.verifiedLevel
+            : verifiedLevel as String?,
+        verifiedAt: identical(verifiedAt, sdkOmittedValue)
+            ? this.verifiedAt
+            : verifiedAt as String?,
+        verifier: identical(
+          verifier,
+          sdkOmittedValue,
+        )
+            ? this.verifier
+            : verifier
+                as RuleSuitePullRequestPullRequestProofOfPresenceVerifier?,
+      );
 
-  factory RuleSuitePullRequestPullRequestProofOfPresence.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RuleSuitePullRequestPullRequestProofOfPresence(
-    state: json['state'] as String?,
-    code: json['code'] as String?,
-    baseSha: json['base_sha'] as String?,
-    headSha: json['head_sha'] as String?,
-    requiredLevel: json['required_level'] as String?,
-    verifiedLevel: json['verified_level'] as String?,
-    verifiedAt: json['verified_at'] as String?,
-    verifier: json['verifier'] != null ? RuleSuitePullRequestPullRequestProofOfPresenceVerifier.fromJson(
-      json['verifier'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RuleSuitePullRequestPullRequestProofOfPresence.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RuleSuitePullRequestPullRequestProofOfPresence(
+            state: json['state'] as String?,
+            code: json['code'] as String?,
+            baseSha: json['base_sha'] as String?,
+            headSha: json['head_sha'] as String?,
+            requiredLevel: json['required_level'] as String?,
+            verifiedLevel: json['verified_level'] as String?,
+            verifiedAt: json['verified_at'] as String?,
+            verifier: json['verifier'] != null
+                ? RuleSuitePullRequestPullRequestProofOfPresenceVerifier
+                    .fromJson(json['verifier'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (state case final value?) 'state': value,
-    if (code case final value?) 'code': value,
-    if (baseSha case final value?) 'base_sha': value,
-    if (headSha case final value?) 'head_sha': value,
-    if (requiredLevel case final value?) 'required_level': value,
-    if (verifiedLevel case final value?) 'verified_level': value,
-    if (verifiedAt case final value?) 'verified_at': value,
-    if (verifier case final value?) 'verifier': value.toJson(),
-  };
+        if (state case final value?) 'state': value,
+        if (code case final value?) 'code': value,
+        if (baseSha case final value?) 'base_sha': value,
+        if (headSha case final value?) 'head_sha': value,
+        if (requiredLevel case final value?) 'required_level': value,
+        if (verifiedLevel case final value?) 'verified_level': value,
+        if (verifiedAt case final value?) 'verified_at': value,
+        if (verifier case final value?) 'verifier': value.toJson(),
+      };
 }
 
 /// The user who submitted the review.
 class RuleSuitePullRequestPullRequestReviewsItemUser implements SdkJsonModel {
   /// The unique identifier of the user.
   final int? id;
+
   /// The handle for the GitHub user account.
   final String? login;
+
   /// The type of the user.
   final String? type;
 
-  const RuleSuitePullRequestPullRequestReviewsItemUser({this.id, this.login, this.type});
+  const RuleSuitePullRequestPullRequestReviewsItemUser(
+      {this.id, this.login, this.type});
 
   RuleSuitePullRequestPullRequestReviewsItemUser Function({
     int? id,
@@ -196,37 +242,45 @@ class RuleSuitePullRequestPullRequestReviewsItemUser implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? login = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RuleSuitePullRequestPullRequestReviewsItemUser(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-  );
+  }) =>
+      RuleSuitePullRequestPullRequestReviewsItemUser(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+      );
 
-  factory RuleSuitePullRequestPullRequestReviewsItemUser.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RuleSuitePullRequestPullRequestReviewsItemUser(
-    id: (json['id'] as num?)?.toInt(),
-    login: json['login'] as String?,
-    type: json['type'] as String?,
-  ), json);
+  factory RuleSuitePullRequestPullRequestReviewsItemUser.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RuleSuitePullRequestPullRequestReviewsItemUser(
+            id: (json['id'] as num?)?.toInt(),
+            login: json['login'] as String?,
+            type: json['type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (login case final value?) 'login': value,
-    if (type case final value?) 'type': value,
-  };
+        if (id case final value?) 'id': value,
+        if (login case final value?) 'login': value,
+        if (type case final value?) 'type': value,
+      };
 }
 
 /// Required object value serialized in the `reviews[]` wire field.
 class RuleSuitePullRequestPullRequestReviewsItem implements SdkJsonModel {
   /// The unique identifier of the review.
   final int? id;
+
   /// The user who submitted the review.
   final RuleSuitePullRequestPullRequestReviewsItemUser? user;
+
   /// The state of the review.
   final String? state;
 
-  const RuleSuitePullRequestPullRequestReviewsItem({this.id, this.user, this.state});
+  const RuleSuitePullRequestPullRequestReviewsItem(
+      {this.id, this.user, this.state});
 
   RuleSuitePullRequestPullRequestReviewsItem Function({
     int? id,
@@ -238,43 +292,56 @@ class RuleSuitePullRequestPullRequestReviewsItem implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? user = sdkOmittedValue,
     Object? state = sdkOmittedValue,
-  }) => RuleSuitePullRequestPullRequestReviewsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as RuleSuitePullRequestPullRequestReviewsItemUser?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String?,
-  );
+  }) =>
+      RuleSuitePullRequestPullRequestReviewsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as RuleSuitePullRequestPullRequestReviewsItemUser?,
+        state:
+            identical(state, sdkOmittedValue) ? this.state : state as String?,
+      );
 
-  factory RuleSuitePullRequestPullRequestReviewsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RuleSuitePullRequestPullRequestReviewsItem(
-    id: (json['id'] as num?)?.toInt(),
-    user: json['user'] != null
-      ? RuleSuitePullRequestPullRequestReviewsItemUser.fromJson(json['user'] as Map<String, dynamic>)
-      : null,
-    state: json['state'] as String?,
-  ), json);
+  factory RuleSuitePullRequestPullRequestReviewsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RuleSuitePullRequestPullRequestReviewsItem(
+            id: (json['id'] as num?)?.toInt(),
+            user: json['user'] != null
+                ? RuleSuitePullRequestPullRequestReviewsItemUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            state: json['state'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (user case final value?) 'user': value.toJson(),
-    if (state case final value?) 'state': value,
-  };
+        if (id case final value?) 'id': value,
+        if (user case final value?) 'user': value.toJson(),
+        if (state case final value?) 'state': value,
+      };
 }
 
 /// The pull request associated with the rule evaluation.
 class RuleSuitePullRequestPullRequest implements SdkJsonModel {
   /// The unique identifier of the pull request.
   final int? id;
+
   /// The number of the pull request.
   final int? number;
+
   /// The user who created the pull request.
   final RuleSuitePullRequestPullRequestUser? user;
+
   /// The reviews associated with the pull request.
   final List<RuleSuitePullRequestPullRequestReviewsItem>? reviews;
+
   /// The proof of presence evaluation for the pull request. Null if proof of presence was not evaluated.
   final RuleSuitePullRequestPullRequestProofOfPresence? proofOfPresence;
 
-  const RuleSuitePullRequestPullRequest({this.id, this.number, this.user, this.reviews, this.proofOfPresence});
+  const RuleSuitePullRequestPullRequest(
+      {this.id, this.number, this.user, this.reviews, this.proofOfPresence});
 
   RuleSuitePullRequestPullRequest Function({
     int? id,
@@ -290,49 +357,67 @@ class RuleSuitePullRequestPullRequest implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? reviews = sdkOmittedValue,
     Object? proofOfPresence = sdkOmittedValue,
-  }) => RuleSuitePullRequestPullRequest(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as RuleSuitePullRequestPullRequestUser?,
-    reviews: identical(
-      reviews,
-      sdkOmittedValue,
-    ) ? this.reviews : reviews as List<RuleSuitePullRequestPullRequestReviewsItem>?,
-    proofOfPresence: identical(
-      proofOfPresence,
-      sdkOmittedValue,
-    ) ? this.proofOfPresence : proofOfPresence as RuleSuitePullRequestPullRequestProofOfPresence?,
-  );
+  }) =>
+      RuleSuitePullRequestPullRequest(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int?,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as RuleSuitePullRequestPullRequestUser?,
+        reviews: identical(
+          reviews,
+          sdkOmittedValue,
+        )
+            ? this.reviews
+            : reviews as List<RuleSuitePullRequestPullRequestReviewsItem>?,
+        proofOfPresence: identical(
+          proofOfPresence,
+          sdkOmittedValue,
+        )
+            ? this.proofOfPresence
+            : proofOfPresence
+                as RuleSuitePullRequestPullRequestProofOfPresence?,
+      );
 
   factory RuleSuitePullRequestPullRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RuleSuitePullRequestPullRequest(
-    id: (json['id'] as num?)?.toInt(),
-    number: (json['number'] as num?)?.toInt(),
-    user: json['user'] != null
-      ? RuleSuitePullRequestPullRequestUser.fromJson(json['user'] as Map<String, dynamic>)
-      : null,
-    reviews: (json['reviews'] as List?)?.map(
-      (e) => RuleSuitePullRequestPullRequestReviewsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    proofOfPresence: json['proof_of_presence'] != null ? RuleSuitePullRequestPullRequestProofOfPresence.fromJson(
-      json['proof_of_presence'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          RuleSuitePullRequestPullRequest(
+            id: (json['id'] as num?)?.toInt(),
+            number: (json['number'] as num?)?.toInt(),
+            user: json['user'] != null
+                ? RuleSuitePullRequestPullRequestUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            reviews: (json['reviews'] as List?)
+                ?.map((e) =>
+                    RuleSuitePullRequestPullRequestReviewsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            proofOfPresence: json['proof_of_presence'] != null
+                ? RuleSuitePullRequestPullRequestProofOfPresence.fromJson(
+                    json['proof_of_presence'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (number case final value?) 'number': value,
-    if (user case final value?) 'user': value.toJson(),
-    if (reviews case final value?) 'reviews': value.map((item) => item.toJson()).toList(),
-    if (proofOfPresence case final value?) 'proof_of_presence': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (number case final value?) 'number': value,
+        if (user case final value?) 'user': value.toJson(),
+        if (reviews case final value?)
+          'reviews': value.map((item) => item.toJson()).toList(),
+        if (proofOfPresence case final value?)
+          'proof_of_presence': value.toJson(),
+      };
 }
 
 /// Metadata for a pull request rule evaluation result.
 class RuleSuitePullRequest implements SdkJsonModel {
   /// The pull request associated with the rule evaluation.
   final RuleSuitePullRequestPullRequest? pullRequest;
+
   /// Optional enumerated value serialized in the `rule_type` wire field.
   final RuleSuitePullRequestRuleType? ruleType;
 
@@ -346,24 +431,36 @@ class RuleSuitePullRequest implements SdkJsonModel {
   RuleSuitePullRequest _copyWith({
     Object? pullRequest = sdkOmittedValue,
     Object? ruleType = sdkOmittedValue,
-  }) => RuleSuitePullRequest(
-    pullRequest: identical(
-      pullRequest,
-      sdkOmittedValue,
-    ) ? this.pullRequest : pullRequest as RuleSuitePullRequestPullRequest?,
-    ruleType: identical(ruleType, sdkOmittedValue) ? this.ruleType : ruleType as RuleSuitePullRequestRuleType?,
-  );
+  }) =>
+      RuleSuitePullRequest(
+        pullRequest: identical(
+          pullRequest,
+          sdkOmittedValue,
+        )
+            ? this.pullRequest
+            : pullRequest as RuleSuitePullRequestPullRequest?,
+        ruleType: identical(ruleType, sdkOmittedValue)
+            ? this.ruleType
+            : ruleType as RuleSuitePullRequestRuleType?,
+      );
 
-  factory RuleSuitePullRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RuleSuitePullRequest(
-    pullRequest: json['pull_request'] != null ? RuleSuitePullRequestPullRequest.fromJson(
-      json['pull_request'] as Map<String, dynamic>
-    ) : null,
-    ruleType: json['rule_type'] != null ? RuleSuitePullRequestRuleType.fromJson(json['rule_type'] as String) : null,
-  ), json);
+  factory RuleSuitePullRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RuleSuitePullRequest(
+            pullRequest: json['pull_request'] != null
+                ? RuleSuitePullRequestPullRequest.fromJson(
+                    json['pull_request'] as Map<String, dynamic>)
+                : null,
+            ruleType: json['rule_type'] != null
+                ? RuleSuitePullRequestRuleType.fromJson(
+                    json['rule_type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (pullRequest case final value?) 'pull_request': value.toJson(),
-    if (ruleType case final value?) 'rule_type': value.toJson(),
-  };
+        if (pullRequest case final value?) 'pull_request': value.toJson(),
+        if (ruleType case final value?) 'rule_type': value.toJson(),
+      };
 }

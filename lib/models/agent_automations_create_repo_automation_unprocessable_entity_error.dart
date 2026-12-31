@@ -5,57 +5,80 @@ part of 'agent_automations.dart';
 
 // agent_automations domain models
 /// A single validation error
-class AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem
+    implements SdkJsonModel {
   /// Machine-readable error code
-  final AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItemCode code;
+  final AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItemCode
+      code;
+
   /// Human-readable message (populated when code is "custom")
   final String? message;
 
-  const AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem({required this.code, this.message});
+  const AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem(
+      {required this.code, this.message});
 
-  AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem Function({
-    AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItemCode code,
+  AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem
+      Function({
+    AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItemCode
+        code,
     String? message,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem _copyWith({
+  AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem
+      _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem(
-    code: identical(
-      code,
-      sdkOmittedValue,
-    ) ? this.code : code as AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItemCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem(
+            code: identical(
+              code,
+              sdkOmittedValue,
+            )
+                ? this.code
+                : code
+                    as AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItemCode,
+            message: identical(message, sdkOmittedValue)
+                ? this.message
+                : message as String?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem(
-    code: sdkRequired<AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItemCode>(
-      json['code'] != null
-        ? AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItemCode.fromJson(json['code'] as String)
-        : null,
-      'code',
-    ),
-    message: json['message'] as String?,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem(
+            code: sdkRequired<
+                AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItemCode>(
+              json['code'] != null
+                  ? AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItemCode
+                      .fromJson(json['code'] as String)
+                  : null,
+              'code',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'code': code.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Structured error response following GitHub REST API conventions.
 /// For 422 Unprocessable Entity the errors array contains validation
 /// details; for other error status codes only message and
 /// documentation_url are returned.
-class AgentAutomationsCreateRepoAutomationUnprocessableEntityError implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationUnprocessableEntityError
+    implements SdkJsonModel {
   /// Summary message (e.g. "Validation Failed", "Not Found")
   final String message;
+
   /// List of validation errors (present only for 422 responses)
-  final List<AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem>? errors;
+  final List<
+          AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem>?
+      errors;
+
   /// URL to relevant API documentation
   final String documentationUrl;
 
@@ -67,7 +90,8 @@ class AgentAutomationsCreateRepoAutomationUnprocessableEntityError implements Sd
 
   AgentAutomationsCreateRepoAutomationUnprocessableEntityError Function({
     String message,
-    List<AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem>? errors,
+    List<AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem>?
+        errors,
     String documentationUrl,
   }) get copyWith => _copyWith;
 
@@ -75,28 +99,43 @@ class AgentAutomationsCreateRepoAutomationUnprocessableEntityError implements Sd
     Object? message = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationUnprocessableEntityError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    errors: identical(
-      errors,
-      sdkOmittedValue,
-    ) ? this.errors : errors as List<AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem>?,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-  );
+  }) =>
+      AgentAutomationsCreateRepoAutomationUnprocessableEntityError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        errors: identical(
+          errors,
+          sdkOmittedValue,
+        )
+            ? this.errors
+            : errors as List<
+                AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem>?,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+      );
 
-  factory AgentAutomationsCreateRepoAutomationUnprocessableEntityError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationUnprocessableEntityError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationUnprocessableEntityError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationUnprocessableEntityError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            errors: (json['errors'] as List?)
+                ?.map((e) =>
+                    AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-    'documentation_url': documentationUrl,
-  };
+        'message': message,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+        'documentation_url': documentationUrl,
+      };
 }

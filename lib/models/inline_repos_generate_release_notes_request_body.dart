@@ -7,12 +7,15 @@ part of 'inline.dart';
 class ReposGenerateReleaseNotesRequestBody implements SdkJsonModel {
   /// The tag name for the release. This can be an existing tag or a new one.
   final String tagName;
+
   /// Specifies the commitish value that will be the target for the release's tag. Required if the supplied tag_name
   /// does not reference an existing tag. Ignored if the tag_name already exists.
   final String? targetCommitish;
+
   /// The name of the previous tag to use as the starting point for the release notes. Use to manually specify the range
   /// for the set of changes considered as part this release.
   final String? previousTagName;
+
   /// Specifies a path to a file in the repository containing configuration settings used for generating the release
   /// notes. If unspecified, the configuration file located in the repository at '.github/release.yml' or
   /// '.github/release.yaml' will be used. If that is not present, the default configuration will be used.
@@ -37,51 +40,72 @@ class ReposGenerateReleaseNotesRequestBody implements SdkJsonModel {
     Object? targetCommitish = sdkOmittedValue,
     Object? previousTagName = sdkOmittedValue,
     Object? configurationFilePath = sdkOmittedValue,
-  }) => ReposGenerateReleaseNotesRequestBody(
-    tagName: identical(tagName, sdkOmittedValue) ? this.tagName : tagName as String,
-    targetCommitish: identical(targetCommitish, sdkOmittedValue) ? this.targetCommitish : targetCommitish as String?,
-    previousTagName: identical(previousTagName, sdkOmittedValue) ? this.previousTagName : previousTagName as String?,
-    configurationFilePath: identical(
-      configurationFilePath,
-      sdkOmittedValue,
-    ) ? this.configurationFilePath : configurationFilePath as String?,
-  );
+  }) =>
+      ReposGenerateReleaseNotesRequestBody(
+        tagName: identical(tagName, sdkOmittedValue)
+            ? this.tagName
+            : tagName as String,
+        targetCommitish: identical(targetCommitish, sdkOmittedValue)
+            ? this.targetCommitish
+            : targetCommitish as String?,
+        previousTagName: identical(previousTagName, sdkOmittedValue)
+            ? this.previousTagName
+            : previousTagName as String?,
+        configurationFilePath: identical(
+          configurationFilePath,
+          sdkOmittedValue,
+        )
+            ? this.configurationFilePath
+            : configurationFilePath as String?,
+      );
 
-  factory ReposGenerateReleaseNotesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposGenerateReleaseNotesRequestBody(
-    tagName: sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
-    targetCommitish: json['target_commitish'] as String?,
-    previousTagName: json['previous_tag_name'] as String?,
-    configurationFilePath: json['configuration_file_path'] as String?,
-  ), json);
+  factory ReposGenerateReleaseNotesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposGenerateReleaseNotesRequestBody(
+            tagName:
+                sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
+            targetCommitish: json['target_commitish'] as String?,
+            previousTagName: json['previous_tag_name'] as String?,
+            configurationFilePath: json['configuration_file_path'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tag_name': tagName,
-    if (targetCommitish case final value?) 'target_commitish': value,
-    if (previousTagName case final value?) 'previous_tag_name': value,
-    if (configurationFilePath case final value?) 'configuration_file_path': value,
-  };
+        'tag_name': tagName,
+        if (targetCommitish case final value?) 'target_commitish': value,
+        if (previousTagName case final value?) 'previous_tag_name': value,
+        if (configurationFilePath case final value?)
+          'configuration_file_path': value,
+      };
 }
 
 class ReposUpdateReleaseRequestBody implements SdkJsonModel {
   /// The name of the tag.
   final String? tagName;
+
   /// Specifies the commitish value that determines where the Git tag is created from. Can be any branch or commit SHA.
   /// Unused if the Git tag already exists. Default: the repository's default branch.
   final String? targetCommitish;
+
   /// The name of the release.
   final String? name;
+
   /// Text describing the contents of the tag.
   final String? body;
+
   /// `true` makes the release a draft, and `false` publishes the release.
   final bool? draft;
+
   /// `true` to identify the release as a prerelease, `false` to identify the release as a full release.
   final bool? prerelease;
+
   /// Specifies whether this release should be set as the latest release for the repository. Drafts and prereleases
   /// cannot be set as latest. Defaults to `true` for newly published releases. `legacy` specifies that the latest
   /// release should be determined based on the release creation date and higher semantic version.
   final ReposUpdateReleaseRequestBodyMakeLatest? makeLatest;
+
   /// If specified, a discussion of the specified category is created and linked to the release. The value must be a
   /// category that already exists in the repository. If there is already a discussion linked to the release, this
   /// parameter is ignored. For more information, see "[Managing categories for discussions in your
@@ -119,62 +143,82 @@ class ReposUpdateReleaseRequestBody implements SdkJsonModel {
     Object? prerelease = sdkOmittedValue,
     Object? makeLatest = sdkOmittedValue,
     Object? discussionCategoryName = sdkOmittedValue,
-  }) => ReposUpdateReleaseRequestBody(
-    tagName: identical(tagName, sdkOmittedValue) ? this.tagName : tagName as String?,
-    targetCommitish: identical(targetCommitish, sdkOmittedValue) ? this.targetCommitish : targetCommitish as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
-    prerelease: identical(prerelease, sdkOmittedValue) ? this.prerelease : prerelease as bool?,
-    makeLatest: identical(
-      makeLatest,
-      sdkOmittedValue,
-    ) ? this.makeLatest : makeLatest as ReposUpdateReleaseRequestBodyMakeLatest?,
-    discussionCategoryName: identical(
-      discussionCategoryName,
-      sdkOmittedValue,
-    ) ? this.discussionCategoryName : discussionCategoryName as String?,
-  );
+  }) =>
+      ReposUpdateReleaseRequestBody(
+        tagName: identical(tagName, sdkOmittedValue)
+            ? this.tagName
+            : tagName as String?,
+        targetCommitish: identical(targetCommitish, sdkOmittedValue)
+            ? this.targetCommitish
+            : targetCommitish as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
+        prerelease: identical(prerelease, sdkOmittedValue)
+            ? this.prerelease
+            : prerelease as bool?,
+        makeLatest: identical(
+          makeLatest,
+          sdkOmittedValue,
+        )
+            ? this.makeLatest
+            : makeLatest as ReposUpdateReleaseRequestBodyMakeLatest?,
+        discussionCategoryName: identical(
+          discussionCategoryName,
+          sdkOmittedValue,
+        )
+            ? this.discussionCategoryName
+            : discussionCategoryName as String?,
+      );
 
   factory ReposUpdateReleaseRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateReleaseRequestBody(
-    tagName: json['tag_name'] as String?,
-    targetCommitish: json['target_commitish'] as String?,
-    name: json['name'] as String?,
-    body: json['body'] as String?,
-    draft: json['draft'] as bool?,
-    prerelease: json['prerelease'] as bool?,
-    makeLatest: json['make_latest'] != null
-      ? ReposUpdateReleaseRequestBodyMakeLatest.fromJson(json['make_latest'] as String)
-      : null,
-    discussionCategoryName: json['discussion_category_name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ReposUpdateReleaseRequestBody(
+            tagName: json['tag_name'] as String?,
+            targetCommitish: json['target_commitish'] as String?,
+            name: json['name'] as String?,
+            body: json['body'] as String?,
+            draft: json['draft'] as bool?,
+            prerelease: json['prerelease'] as bool?,
+            makeLatest: json['make_latest'] != null
+                ? ReposUpdateReleaseRequestBodyMakeLatest.fromJson(
+                    json['make_latest'] as String)
+                : null,
+            discussionCategoryName: json['discussion_category_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tagName case final value?) 'tag_name': value,
-    if (targetCommitish case final value?) 'target_commitish': value,
-    if (name case final value?) 'name': value,
-    if (body case final value?) 'body': value,
-    if (draft case final value?) 'draft': value,
-    if (prerelease case final value?) 'prerelease': value,
-    if (makeLatest case final value?) 'make_latest': value.toJson(),
-    if (discussionCategoryName case final value?) 'discussion_category_name': value,
-  };
+        if (tagName case final value?) 'tag_name': value,
+        if (targetCommitish case final value?) 'target_commitish': value,
+        if (name case final value?) 'name': value,
+        if (body case final value?) 'body': value,
+        if (draft case final value?) 'draft': value,
+        if (prerelease case final value?) 'prerelease': value,
+        if (makeLatest case final value?) 'make_latest': value.toJson(),
+        if (discussionCategoryName case final value?)
+          'discussion_category_name': value,
+      };
 }
 
 class ReposCreateRepoRulesetRequestBody implements SdkJsonModel {
   /// The name of the ruleset.
   final String name;
+
   /// The target of the ruleset
   final ReposCreateRepoRulesetRequestBodyTarget? target;
+
   /// The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can
   /// view insights on the Rule Insights page (`evaluate` is only available with GitHub Enterprise).
   final RepositoryRuleEnforcement enforcement;
+
   /// The actors that can bypass the rules in this ruleset
   final List<RepositoryRulesetBypassActor>? bypassActors;
+
   /// Parameters for a repository ruleset ref name condition
   final RepositoryRulesetConditions? conditions;
+
   /// An array of rules within the ruleset.
   final List<RepositoryRule>? rules;
 
@@ -203,58 +247,89 @@ class ReposCreateRepoRulesetRequestBody implements SdkJsonModel {
     Object? bypassActors = sdkOmittedValue,
     Object? conditions = sdkOmittedValue,
     Object? rules = sdkOmittedValue,
-  }) => ReposCreateRepoRulesetRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    target: identical(target, sdkOmittedValue) ? this.target : target as ReposCreateRepoRulesetRequestBodyTarget?,
-    enforcement: identical(enforcement, sdkOmittedValue) ? this.enforcement : enforcement as RepositoryRuleEnforcement,
-    bypassActors: identical(
-      bypassActors,
-      sdkOmittedValue,
-    ) ? this.bypassActors : bypassActors as List<RepositoryRulesetBypassActor>?,
-    conditions: identical(conditions, sdkOmittedValue) ? this.conditions : conditions as RepositoryRulesetConditions?,
-    rules: identical(rules, sdkOmittedValue) ? this.rules : rules as List<RepositoryRule>?,
-  );
+  }) =>
+      ReposCreateRepoRulesetRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        target: identical(target, sdkOmittedValue)
+            ? this.target
+            : target as ReposCreateRepoRulesetRequestBodyTarget?,
+        enforcement: identical(enforcement, sdkOmittedValue)
+            ? this.enforcement
+            : enforcement as RepositoryRuleEnforcement,
+        bypassActors: identical(
+          bypassActors,
+          sdkOmittedValue,
+        )
+            ? this.bypassActors
+            : bypassActors as List<RepositoryRulesetBypassActor>?,
+        conditions: identical(conditions, sdkOmittedValue)
+            ? this.conditions
+            : conditions as RepositoryRulesetConditions?,
+        rules: identical(rules, sdkOmittedValue)
+            ? this.rules
+            : rules as List<RepositoryRule>?,
+      );
 
-  factory ReposCreateRepoRulesetRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreateRepoRulesetRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    target: json['target'] != null ? ReposCreateRepoRulesetRequestBodyTarget.fromJson(json['target'] as String) : null,
-    enforcement: sdkRequired<RepositoryRuleEnforcement>(
-      json['enforcement'] != null ? RepositoryRuleEnforcement.fromJson(json['enforcement'] as String) : null,
-      'enforcement',
-    ),
-    bypassActors: (json['bypass_actors'] as List?)?.map(
-      (e) => RepositoryRulesetBypassActor.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    conditions: json['conditions'] != null ? RepositoryRulesetConditions.fromJson(
-      json['conditions'] as Map<String, dynamic>
-    ) : null,
-    rules: (json['rules'] as List?)?.map((e) => RepositoryRule.fromJson(e)).toList(),
-  ), json);
+  factory ReposCreateRepoRulesetRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCreateRepoRulesetRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            target: json['target'] != null
+                ? ReposCreateRepoRulesetRequestBodyTarget.fromJson(
+                    json['target'] as String)
+                : null,
+            enforcement: sdkRequired<RepositoryRuleEnforcement>(
+              json['enforcement'] != null
+                  ? RepositoryRuleEnforcement.fromJson(
+                      json['enforcement'] as String)
+                  : null,
+              'enforcement',
+            ),
+            bypassActors: (json['bypass_actors'] as List?)
+                ?.map((e) => RepositoryRulesetBypassActor.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            conditions: json['conditions'] != null
+                ? RepositoryRulesetConditions.fromJson(
+                    json['conditions'] as Map<String, dynamic>)
+                : null,
+            rules: (json['rules'] as List?)
+                ?.map((e) => RepositoryRule.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (target case final value?) 'target': value.toJson(),
-    'enforcement': enforcement.toJson(),
-    if (bypassActors case final value?) 'bypass_actors': value.map((item) => item.toJson()).toList(),
-    if (conditions case final value?) 'conditions': value.toJson(),
-    if (rules case final value?) 'rules': value.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        if (target case final value?) 'target': value.toJson(),
+        'enforcement': enforcement.toJson(),
+        if (bypassActors case final value?)
+          'bypass_actors': value.map((item) => item.toJson()).toList(),
+        if (conditions case final value?) 'conditions': value.toJson(),
+        if (rules case final value?)
+          'rules': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ReposUpdateRepoRulesetRequestBody implements SdkJsonModel {
   /// The name of the ruleset.
   final String? name;
+
   /// The target of the ruleset
   final ReposUpdateRepoRulesetRequestBodyTarget? target;
+
   /// The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can
   /// view insights on the Rule Insights page (`evaluate` is only available with GitHub Enterprise).
   final RepositoryRuleEnforcement? enforcement;
+
   /// The actors that can bypass the rules in this ruleset
   final List<RepositoryRulesetBypassActor>? bypassActors;
+
   /// Parameters for a repository ruleset ref name condition
   final RepositoryRulesetConditions? conditions;
+
   /// An array of rules within the ruleset.
   final List<RepositoryRule>? rules;
 
@@ -283,56 +358,86 @@ class ReposUpdateRepoRulesetRequestBody implements SdkJsonModel {
     Object? bypassActors = sdkOmittedValue,
     Object? conditions = sdkOmittedValue,
     Object? rules = sdkOmittedValue,
-  }) => ReposUpdateRepoRulesetRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    target: identical(target, sdkOmittedValue) ? this.target : target as ReposUpdateRepoRulesetRequestBodyTarget?,
-    enforcement: identical(enforcement, sdkOmittedValue) ? this.enforcement : enforcement as RepositoryRuleEnforcement?,
-    bypassActors: identical(
-      bypassActors,
-      sdkOmittedValue,
-    ) ? this.bypassActors : bypassActors as List<RepositoryRulesetBypassActor>?,
-    conditions: identical(conditions, sdkOmittedValue) ? this.conditions : conditions as RepositoryRulesetConditions?,
-    rules: identical(rules, sdkOmittedValue) ? this.rules : rules as List<RepositoryRule>?,
-  );
+  }) =>
+      ReposUpdateRepoRulesetRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        target: identical(target, sdkOmittedValue)
+            ? this.target
+            : target as ReposUpdateRepoRulesetRequestBodyTarget?,
+        enforcement: identical(enforcement, sdkOmittedValue)
+            ? this.enforcement
+            : enforcement as RepositoryRuleEnforcement?,
+        bypassActors: identical(
+          bypassActors,
+          sdkOmittedValue,
+        )
+            ? this.bypassActors
+            : bypassActors as List<RepositoryRulesetBypassActor>?,
+        conditions: identical(conditions, sdkOmittedValue)
+            ? this.conditions
+            : conditions as RepositoryRulesetConditions?,
+        rules: identical(rules, sdkOmittedValue)
+            ? this.rules
+            : rules as List<RepositoryRule>?,
+      );
 
-  factory ReposUpdateRepoRulesetRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateRepoRulesetRequestBody(
-    name: json['name'] as String?,
-    target: json['target'] != null ? ReposUpdateRepoRulesetRequestBodyTarget.fromJson(json['target'] as String) : null,
-    enforcement: json['enforcement'] != null ? RepositoryRuleEnforcement.fromJson(json['enforcement'] as String) : null,
-    bypassActors: (json['bypass_actors'] as List?)?.map(
-      (e) => RepositoryRulesetBypassActor.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    conditions: json['conditions'] != null ? RepositoryRulesetConditions.fromJson(
-      json['conditions'] as Map<String, dynamic>
-    ) : null,
-    rules: (json['rules'] as List?)?.map((e) => RepositoryRule.fromJson(e)).toList(),
-  ), json);
+  factory ReposUpdateRepoRulesetRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateRepoRulesetRequestBody(
+            name: json['name'] as String?,
+            target: json['target'] != null
+                ? ReposUpdateRepoRulesetRequestBodyTarget.fromJson(
+                    json['target'] as String)
+                : null,
+            enforcement: json['enforcement'] != null
+                ? RepositoryRuleEnforcement.fromJson(
+                    json['enforcement'] as String)
+                : null,
+            bypassActors: (json['bypass_actors'] as List?)
+                ?.map((e) => RepositoryRulesetBypassActor.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            conditions: json['conditions'] != null
+                ? RepositoryRulesetConditions.fromJson(
+                    json['conditions'] as Map<String, dynamic>)
+                : null,
+            rules: (json['rules'] as List?)
+                ?.map((e) => RepositoryRule.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (target case final value?) 'target': value.toJson(),
-    if (enforcement case final value?) 'enforcement': value.toJson(),
-    if (bypassActors case final value?) 'bypass_actors': value.map((item) => item.toJson()).toList(),
-    if (conditions case final value?) 'conditions': value.toJson(),
-    if (rules case final value?) 'rules': value.map((item) => item.toJson()).toList(),
-  };
+        if (name case final value?) 'name': value,
+        if (target case final value?) 'target': value.toJson(),
+        if (enforcement case final value?) 'enforcement': value.toJson(),
+        if (bypassActors case final value?)
+          'bypass_actors': value.map((item) => item.toJson()).toList(),
+        if (conditions case final value?) 'conditions': value.toJson(),
+        if (rules case final value?)
+          'rules': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ReposCreateCommitStatusRequestBody implements SdkJsonModel {
   /// The state of the status.
   final ReposCreateCommitStatusRequestBodyState state;
+
   /// The target URL to associate with this status. This URL will be linked from the GitHub UI to allow users to easily
   /// see the source of the status.
   /// For example, if your continuous integration system is posting build status, you would want to provide the deep
   /// link for the build output for this specific SHA:
   /// `http://ci.example.com/user/repo/build/sha`
   final String? targetUrl;
+
   /// A short description of the status.
   final String? description;
+
   /// A string label to differentiate this status from the status of other systems. This field is case-insensitive.
   final String? context;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -356,33 +461,48 @@ class ReposCreateCommitStatusRequestBody implements SdkJsonModel {
     Object? targetUrl = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? context = sdkOmittedValue,
-  }) => ReposCreateCommitStatusRequestBody(
-    state: identical(state, sdkOmittedValue) ? this.state : state as ReposCreateCommitStatusRequestBodyState,
-    targetUrl: identical(targetUrl, sdkOmittedValue) ? this.targetUrl : targetUrl as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    context: identical(context, sdkOmittedValue) ? this.context : context as String?,
-    clear: clear,
-  );
+  }) =>
+      ReposCreateCommitStatusRequestBody(
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as ReposCreateCommitStatusRequestBodyState,
+        targetUrl: identical(targetUrl, sdkOmittedValue)
+            ? this.targetUrl
+            : targetUrl as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        context: identical(context, sdkOmittedValue)
+            ? this.context
+            : context as String?,
+        clear: clear,
+      );
 
-  factory ReposCreateCommitStatusRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreateCommitStatusRequestBody(
-    state: sdkRequired<ReposCreateCommitStatusRequestBodyState>(
-      json['state'] != null ? ReposCreateCommitStatusRequestBodyState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    targetUrl: json['target_url'] as String?,
-    description: json['description'] as String?,
-    context: json['context'] as String?,
-  ), json);
+  factory ReposCreateCommitStatusRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCreateCommitStatusRequestBody(
+            state: sdkRequired<ReposCreateCommitStatusRequestBodyState>(
+              json['state'] != null
+                  ? ReposCreateCommitStatusRequestBodyState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            targetUrl: json['target_url'] as String?,
+            description: json['description'] as String?,
+            context: json['context'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'target_url', 'description'}),
-    'state': state.toJson(),
-    if (targetUrl case final value?) 'target_url': value,
-    if (description case final value?) 'description': value,
-    if (context case final value?) 'context': value,
-  };
+        ...sdkClearedFields(clear, const {'target_url', 'description'}),
+        'state': state.toJson(),
+        if (targetUrl case final value?) 'target_url': value,
+        if (description case final value?) 'description': value,
+        if (context case final value?) 'context': value,
+      };
 }
 
 class ReposReplaceAllTopicsRequestBody implements SdkJsonModel {
@@ -392,55 +512,84 @@ class ReposReplaceAllTopicsRequestBody implements SdkJsonModel {
 
   const ReposReplaceAllTopicsRequestBody({required this.names});
 
-  ReposReplaceAllTopicsRequestBody Function({List<String> names}) get copyWith => _copyWith;
+  ReposReplaceAllTopicsRequestBody Function({List<String> names})
+      get copyWith => _copyWith;
 
-  ReposReplaceAllTopicsRequestBody _copyWith({Object? names = sdkOmittedValue}) => ReposReplaceAllTopicsRequestBody(
-    names: identical(names, sdkOmittedValue) ? this.names : names as List<String>,
-  );
+  ReposReplaceAllTopicsRequestBody _copyWith(
+          {Object? names = sdkOmittedValue}) =>
+      ReposReplaceAllTopicsRequestBody(
+        names: identical(names, sdkOmittedValue)
+            ? this.names
+            : names as List<String>,
+      );
 
-  factory ReposReplaceAllTopicsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposReplaceAllTopicsRequestBody(
-    names: sdkRequired<List<String>>((json['names'] as List?)?.map((e) => e as String).toList(), 'names'),
-  ), json);
+  factory ReposReplaceAllTopicsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposReplaceAllTopicsRequestBody(
+            names: sdkRequired<List<String>>(
+                (json['names'] as List?)?.map((e) => e as String).toList(),
+                'names'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'names': names,
-  };
+        'names': names,
+      };
 }
 
 class ReposTransferRequestBody implements SdkJsonModel {
   /// The username or organization name the repository will be transferred to.
   final String newOwner;
+
   /// The new name to be given to the repository.
   final String? newName;
+
   /// ID of the team or teams to add to the repository. Teams can only be added to organization-owned repositories.
   final List<int>? teamIds;
 
-  const ReposTransferRequestBody({required this.newOwner, this.newName, this.teamIds});
+  const ReposTransferRequestBody(
+      {required this.newOwner, this.newName, this.teamIds});
 
-  ReposTransferRequestBody Function({String newOwner, String? newName, List<int>? teamIds}) get copyWith => _copyWith;
+  ReposTransferRequestBody Function(
+      {String newOwner,
+      String? newName,
+      List<int>? teamIds}) get copyWith => _copyWith;
 
   ReposTransferRequestBody _copyWith({
     Object? newOwner = sdkOmittedValue,
     Object? newName = sdkOmittedValue,
     Object? teamIds = sdkOmittedValue,
-  }) => ReposTransferRequestBody(
-    newOwner: identical(newOwner, sdkOmittedValue) ? this.newOwner : newOwner as String,
-    newName: identical(newName, sdkOmittedValue) ? this.newName : newName as String?,
-    teamIds: identical(teamIds, sdkOmittedValue) ? this.teamIds : teamIds as List<int>?,
-  );
+  }) =>
+      ReposTransferRequestBody(
+        newOwner: identical(newOwner, sdkOmittedValue)
+            ? this.newOwner
+            : newOwner as String,
+        newName: identical(newName, sdkOmittedValue)
+            ? this.newName
+            : newName as String?,
+        teamIds: identical(teamIds, sdkOmittedValue)
+            ? this.teamIds
+            : teamIds as List<int>?,
+      );
 
-  factory ReposTransferRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReposTransferRequestBody(
-    newOwner: sdkRequired<String>(json['new_owner'] as String?, 'new_owner'),
-    newName: json['new_name'] as String?,
-    teamIds: (json['team_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory ReposTransferRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposTransferRequestBody(
+            newOwner:
+                sdkRequired<String>(json['new_owner'] as String?, 'new_owner'),
+            newName: json['new_name'] as String?,
+            teamIds: (json['team_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'new_owner': newOwner,
-    if (newName case final value?) 'new_name': value,
-    if (teamIds case final value?) 'team_ids': value,
-  };
+        'new_owner': newOwner,
+        if (newName case final value?) 'new_name': value,
+        if (teamIds case final value?) 'team_ids': value,
+      };
 }

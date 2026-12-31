@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class AgentsNamespace {
   final ClientConfig _config;
   AgentsNamespace(ClientConfig config) : _config = config;
+
   /// Lists all secrets available in an organization without revealing their encrypted values. Authenticated users must
   /// have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
   /// tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
@@ -30,7 +31,8 @@ class AgentsNamespace {
   /// the repository is private, the `repo` scope is also required.
   Future<ActionsPublicKey> getOrgPublicKey(
       {required String org, RequestOptions? requestOptions}) async {
-    return agents_methods.agentsGetOrgPublicKey(_config, org: org, requestOptions: requestOptions);
+    return agents_methods.agentsGetOrgPublicKey(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Gets a single organization secret without revealing its encrypted value. The authenticated user must have
@@ -41,7 +43,8 @@ class AgentsNamespace {
       {required String org,
       required String secretName,
       RequestOptions? requestOptions}) async {
-    return agents_methods.agentsGetOrgSecret(_config, org: org, secretName: secretName, requestOptions: requestOptions);
+    return agents_methods.agentsGetOrgSecret(_config,
+        org: org, secretName: secretName, requestOptions: requestOptions);
   }
 
   /// Creates or updates an organization secret with an encrypted value. Encrypt your secret using
@@ -225,7 +228,8 @@ class AgentsNamespace {
       {required String org,
       required String name,
       RequestOptions? requestOptions}) async {
-    return agents_methods.agentsGetOrgVariable(_config, org: org, name: name, requestOptions: requestOptions);
+    return agents_methods.agentsGetOrgVariable(_config,
+        org: org, name: name, requestOptions: requestOptions);
   }
 
   /// Updates an organization agent variable that you can reference in a GitHub Actions workflow. Authenticated users
@@ -260,7 +264,8 @@ class AgentsNamespace {
       {required String org,
       required String name,
       RequestOptions? requestOptions}) async {
-    return agents_methods.agentsDeleteOrgVariable(_config, org: org, name: name, requestOptions: requestOptions);
+    return agents_methods.agentsDeleteOrgVariable(_config,
+        org: org, name: name, requestOptions: requestOptions);
   }
 
   /// Lists all repositories that can access an organization agent variable that is available to selected repositories.
@@ -354,13 +359,12 @@ class AgentsNamespace {
   /// Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
   /// users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
   /// personal access tokens (classic) need the `repo` scope to use this endpoint.
-  Future<AgentsListRepoOrganizationSecretsResponse>
-      listRepoOrganizationSecrets(
-          {required String owner,
-          required String repo,
-          int? perPage,
-          int? page,
-          RequestOptions? requestOptions}) async {
+  Future<AgentsListRepoOrganizationSecretsResponse> listRepoOrganizationSecrets(
+      {required String owner,
+      required String repo,
+      int? perPage,
+      int? page,
+      RequestOptions? requestOptions}) async {
     return agents_methods.agentsListRepoOrganizationSecrets(
       _config,
       owner: owner,
@@ -417,7 +421,8 @@ class AgentsNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return agents_methods.agentsGetRepoPublicKey(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return agents_methods.agentsGetRepoPublicKey(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Gets a single repository secret without revealing its encrypted value. The authenticated user must have
@@ -569,5 +574,4 @@ class AgentsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

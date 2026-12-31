@@ -9,34 +9,48 @@ class CodeScanningAnalysis implements SdkJsonModel {
   /// The Git reference, formatted as `refs/pull/&lt;number&gt;/merge`, `refs/pull/&lt;number&gt;/head`,
   /// `refs/heads/&lt;branch name&gt;` or simply `&lt;branch name&gt;`.
   final String ref;
+
   /// The SHA of the commit to which the analysis you are uploading relates.
   final String commitSha;
+
   /// Identifies the configuration under which the analysis was executed. For example, in GitHub Actions this includes
   /// the workflow filename and job name.
   final String analysisKey;
+
   /// Identifies the variable values associated with the environment in which this analysis was performed.
   final String environment;
+
   /// Identifies the configuration under which the analysis was executed. Used to distinguish between multiple analyses
   /// for the same tool and commit, but performed on different languages or different parts of the code.
   final String? category;
+
   /// Required `string` value serialized in the `error` wire field.
   final String error;
+
   /// The time that the analysis was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String createdAt;
+
   /// The total number of results in the analysis.
   final int resultsCount;
+
   /// The total number of rules used in the analysis.
   final int rulesCount;
+
   /// Unique identifier for this analysis.
   final int id;
+
   /// The REST API URL of the analysis resource.
   final String url;
+
   /// An identifier for the upload.
   final String sarifId;
+
   /// Required object value serialized in the `tool` wire field.
   final CodeScanningAnalysisTool tool;
+
   /// Required `boolean` value serialized in the `deletable` wire field.
   final bool deletable;
+
   /// Warning generated when processing the analysis
   final String warning;
 
@@ -92,63 +106,100 @@ class CodeScanningAnalysis implements SdkJsonModel {
     Object? tool = sdkOmittedValue,
     Object? deletable = sdkOmittedValue,
     Object? warning = sdkOmittedValue,
-  }) => CodeScanningAnalysis(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    commitSha: identical(commitSha, sdkOmittedValue) ? this.commitSha : commitSha as String,
-    analysisKey: identical(analysisKey, sdkOmittedValue) ? this.analysisKey : analysisKey as String,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as String,
-    category: identical(category, sdkOmittedValue) ? this.category : category as String?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    resultsCount: identical(resultsCount, sdkOmittedValue) ? this.resultsCount : resultsCount as int,
-    rulesCount: identical(rulesCount, sdkOmittedValue) ? this.rulesCount : rulesCount as int,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    sarifId: identical(sarifId, sdkOmittedValue) ? this.sarifId : sarifId as String,
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as CodeScanningAnalysisTool,
-    deletable: identical(deletable, sdkOmittedValue) ? this.deletable : deletable as bool,
-    warning: identical(warning, sdkOmittedValue) ? this.warning : warning as String,
-  );
+  }) =>
+      CodeScanningAnalysis(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        commitSha: identical(commitSha, sdkOmittedValue)
+            ? this.commitSha
+            : commitSha as String,
+        analysisKey: identical(analysisKey, sdkOmittedValue)
+            ? this.analysisKey
+            : analysisKey as String,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as String,
+        category: identical(category, sdkOmittedValue)
+            ? this.category
+            : category as String?,
+        error: identical(error, sdkOmittedValue) ? this.error : error as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        resultsCount: identical(resultsCount, sdkOmittedValue)
+            ? this.resultsCount
+            : resultsCount as int,
+        rulesCount: identical(rulesCount, sdkOmittedValue)
+            ? this.rulesCount
+            : rulesCount as int,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        sarifId: identical(sarifId, sdkOmittedValue)
+            ? this.sarifId
+            : sarifId as String,
+        tool: identical(tool, sdkOmittedValue)
+            ? this.tool
+            : tool as CodeScanningAnalysisTool,
+        deletable: identical(deletable, sdkOmittedValue)
+            ? this.deletable
+            : deletable as bool,
+        warning: identical(warning, sdkOmittedValue)
+            ? this.warning
+            : warning as String,
+      );
 
-  factory CodeScanningAnalysis.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeScanningAnalysis(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    commitSha: sdkRequired<String>(json['commit_sha'] as String?, 'commit_sha'),
-    analysisKey: sdkRequired<String>(json['analysis_key'] as String?, 'analysis_key'),
-    environment: sdkRequired<String>(json['environment'] as String?, 'environment'),
-    category: json['category'] as String?,
-    error: sdkRequired<String>(json['error'] as String?, 'error'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    resultsCount: sdkRequired<int>((json['results_count'] as num?)?.toInt(), 'results_count'),
-    rulesCount: sdkRequired<int>((json['rules_count'] as num?)?.toInt(), 'rules_count'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    sarifId: sdkRequired<String>(json['sarif_id'] as String?, 'sarif_id'),
-    tool: sdkRequired<CodeScanningAnalysisTool>(
-      json['tool'] != null ? CodeScanningAnalysisTool.fromJson(json['tool'] as Map<String, dynamic>) : null,
-      'tool',
-    ),
-    deletable: sdkRequired<bool>(json['deletable'] as bool?, 'deletable'),
-    warning: sdkRequired<String>(json['warning'] as String?, 'warning'),
-  ), json);
+  factory CodeScanningAnalysis.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningAnalysis(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            commitSha: sdkRequired<String>(
+                json['commit_sha'] as String?, 'commit_sha'),
+            analysisKey: sdkRequired<String>(
+                json['analysis_key'] as String?, 'analysis_key'),
+            environment: sdkRequired<String>(
+                json['environment'] as String?, 'environment'),
+            category: json['category'] as String?,
+            error: sdkRequired<String>(json['error'] as String?, 'error'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            resultsCount: sdkRequired<int>(
+                (json['results_count'] as num?)?.toInt(), 'results_count'),
+            rulesCount: sdkRequired<int>(
+                (json['rules_count'] as num?)?.toInt(), 'rules_count'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            sarifId:
+                sdkRequired<String>(json['sarif_id'] as String?, 'sarif_id'),
+            tool: sdkRequired<CodeScanningAnalysisTool>(
+              json['tool'] != null
+                  ? CodeScanningAnalysisTool.fromJson(
+                      json['tool'] as Map<String, dynamic>)
+                  : null,
+              'tool',
+            ),
+            deletable:
+                sdkRequired<bool>(json['deletable'] as bool?, 'deletable'),
+            warning: sdkRequired<String>(json['warning'] as String?, 'warning'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-    'commit_sha': commitSha,
-    'analysis_key': analysisKey,
-    'environment': environment,
-    if (category case final value?) 'category': value,
-    'error': error,
-    'created_at': createdAt,
-    'results_count': resultsCount,
-    'rules_count': rulesCount,
-    'id': id,
-    'url': url,
-    'sarif_id': sarifId,
-    'tool': tool.toJson(),
-    'deletable': deletable,
-    'warning': warning,
-  };
+        'ref': ref,
+        'commit_sha': commitSha,
+        'analysis_key': analysisKey,
+        'environment': environment,
+        if (category case final value?) 'category': value,
+        'error': error,
+        'created_at': createdAt,
+        'results_count': resultsCount,
+        'rules_count': rulesCount,
+        'id': id,
+        'url': url,
+        'sarif_id': sarifId,
+        'tool': tool.toJson(),
+        'deletable': deletable,
+        'warning': warning,
+      };
 }
 
 // CodeScanningAnalysisAnalysisKey = String
@@ -163,35 +214,46 @@ class CodeScanningAnalysis implements SdkJsonModel {
 class CodeScanningAnalysisDeletion implements SdkJsonModel {
   /// Next deletable analysis in chain, without last analysis deletion confirmation
   final String? nextAnalysisUrl;
+
   /// Next deletable analysis in chain, with last analysis deletion confirmation
   final String? confirmDeleteUrl;
 
-  const CodeScanningAnalysisDeletion({required this.nextAnalysisUrl, required this.confirmDeleteUrl});
+  const CodeScanningAnalysisDeletion(
+      {required this.nextAnalysisUrl, required this.confirmDeleteUrl});
 
-  CodeScanningAnalysisDeletion Function({String? nextAnalysisUrl, String? confirmDeleteUrl}) get copyWith => _copyWith;
+  CodeScanningAnalysisDeletion Function(
+      {String? nextAnalysisUrl,
+      String? confirmDeleteUrl}) get copyWith => _copyWith;
 
   CodeScanningAnalysisDeletion _copyWith({
     Object? nextAnalysisUrl = sdkOmittedValue,
     Object? confirmDeleteUrl = sdkOmittedValue,
-  }) => CodeScanningAnalysisDeletion(
-    nextAnalysisUrl: identical(nextAnalysisUrl, sdkOmittedValue) ? this.nextAnalysisUrl : nextAnalysisUrl as String?,
-    confirmDeleteUrl: identical(
-      confirmDeleteUrl,
-      sdkOmittedValue,
-    ) ? this.confirmDeleteUrl : confirmDeleteUrl as String?,
-  );
+  }) =>
+      CodeScanningAnalysisDeletion(
+        nextAnalysisUrl: identical(nextAnalysisUrl, sdkOmittedValue)
+            ? this.nextAnalysisUrl
+            : nextAnalysisUrl as String?,
+        confirmDeleteUrl: identical(
+          confirmDeleteUrl,
+          sdkOmittedValue,
+        )
+            ? this.confirmDeleteUrl
+            : confirmDeleteUrl as String?,
+      );
 
   factory CodeScanningAnalysisDeletion.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningAnalysisDeletion(
-    nextAnalysisUrl: json['next_analysis_url'] as String?,
-    confirmDeleteUrl: json['confirm_delete_url'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CodeScanningAnalysisDeletion(
+            nextAnalysisUrl: json['next_analysis_url'] as String?,
+            confirmDeleteUrl: json['confirm_delete_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'next_analysis_url': nextAnalysisUrl,
-    'confirm_delete_url': confirmDeleteUrl,
-  };
+        'next_analysis_url': nextAnalysisUrl,
+        'confirm_delete_url': confirmDeleteUrl,
+      };
 }
 
 // CodeScanningAnalysisEnvironment = String
@@ -204,37 +266,46 @@ class CodeScanningAnalysisDeletion implements SdkJsonModel {
 class CodeScanningAnalysisTool implements SdkJsonModel {
   /// The name of the tool used to generate the code scanning analysis.
   final String? name;
+
   /// The version of the tool used to generate the code scanning analysis.
   final String? version;
+
   /// The GUID of the tool used to generate the code scanning analysis, if provided in the uploaded SARIF data.
   final String? guid;
 
   const CodeScanningAnalysisTool({this.name, this.version, this.guid});
 
-  CodeScanningAnalysisTool Function({String? name, String? version, String? guid}) get copyWith => _copyWith;
+  CodeScanningAnalysisTool Function(
+      {String? name, String? version, String? guid}) get copyWith => _copyWith;
 
   CodeScanningAnalysisTool _copyWith({
     Object? name = sdkOmittedValue,
     Object? version = sdkOmittedValue,
     Object? guid = sdkOmittedValue,
-  }) => CodeScanningAnalysisTool(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    guid: identical(guid, sdkOmittedValue) ? this.guid : guid as String?,
-  );
+  }) =>
+      CodeScanningAnalysisTool(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        guid: identical(guid, sdkOmittedValue) ? this.guid : guid as String?,
+      );
 
-  factory CodeScanningAnalysisTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeScanningAnalysisTool(
-    name: json['name'] as String?,
-    version: json['version'] as String?,
-    guid: json['guid'] as String?,
-  ), json);
+  factory CodeScanningAnalysisTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningAnalysisTool(
+            name: json['name'] as String?,
+            version: json['version'] as String?,
+            guid: json['guid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (version case final value?) 'version': value,
-    if (guid case final value?) 'guid': value,
-  };
+        if (name case final value?) 'name': value,
+        if (version case final value?) 'version': value,
+        if (guid case final value?) 'guid': value,
+      };
 }
 
 // CodeScanningAnalysisToolGuid = String

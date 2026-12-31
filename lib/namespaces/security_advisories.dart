@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class SecurityAdvisoriesNamespace {
   final ClientConfig _config;
   SecurityAdvisoriesNamespace(ClientConfig config) : _config = config;
+
   /// Lists all global security advisories that match the specified parameters. If no other parameters are defined, the
   /// request will return only GitHub-reviewed advisories that are not malware. By default, all responses will exclude
   /// advisories for malware, because malware are not standard vulnerabilities. To list advisories for malware, you must
@@ -69,17 +70,17 @@ class SecurityAdvisoriesNamespace {
   /// Lists repository security advisories for an organization. The authenticated user must be an owner or security
   /// manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
   /// `repo` or `repository_advisories:write` scope to use this endpoint.
-  Future<List<RepositoryAdvisory>>
-      listOrgRepositoryAdvisories(
-          {required String org,
-          SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-          SecurityAdvisoriesListOrgRepositoryAdvisoriesSort? sort,
-          String? before,
-          String? after,
-          int? perPage,
-          SecurityAdvisoriesListOrgRepositoryAdvisoriesState? state,
-          RequestOptions? requestOptions}) async {
-    return security_advisories_methods.securityAdvisoriesListOrgRepositoryAdvisories(
+  Future<List<RepositoryAdvisory>> listOrgRepositoryAdvisories(
+      {required String org,
+      SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+      SecurityAdvisoriesListOrgRepositoryAdvisoriesSort? sort,
+      String? before,
+      String? after,
+      int? perPage,
+      SecurityAdvisoriesListOrgRepositoryAdvisoriesState? state,
+      RequestOptions? requestOptions}) async {
+    return security_advisories_methods
+        .securityAdvisoriesListOrgRepositoryAdvisories(
       _config,
       org: org,
       direction: direction,
@@ -107,7 +108,8 @@ class SecurityAdvisoriesNamespace {
       int? perPage,
       SecurityAdvisoriesListRepositoryAdvisoriesState? state,
       RequestOptions? requestOptions}) async {
-    return security_advisories_methods.securityAdvisoriesListRepositoryAdvisories(
+    return security_advisories_methods
+        .securityAdvisoriesListRepositoryAdvisories(
       _config,
       owner: owner,
       repo: repo,
@@ -129,7 +131,8 @@ class SecurityAdvisoriesNamespace {
       required String repo,
       required String summary,
       required String description,
-      required List<RepositoryAdvisoryCreateVulnerabilitiesItem> vulnerabilities,
+      required List<RepositoryAdvisoryCreateVulnerabilitiesItem>
+          vulnerabilities,
       String? cveId,
       List<String>? cweIds,
       List<RepositoryAdvisoryCreateCreditsItem>? credits,
@@ -137,7 +140,8 @@ class SecurityAdvisoriesNamespace {
       String? cvssVectorString,
       bool? startPrivateFork,
       RequestOptions? requestOptions}) async {
-    return security_advisories_methods.securityAdvisoriesCreateRepositoryAdvisory(
+    return security_advisories_methods
+        .securityAdvisoriesCreateRepositoryAdvisory(
       _config,
       owner: owner,
       repo: repo,
@@ -162,13 +166,15 @@ class SecurityAdvisoriesNamespace {
       required String repo,
       required String summary,
       required String description,
-      List<PrivateVulnerabilityReportCreateVulnerabilitiesItem>? vulnerabilities,
+      List<PrivateVulnerabilityReportCreateVulnerabilitiesItem>?
+          vulnerabilities,
       List<String>? cweIds,
       PrivateVulnerabilityReportCreateSeverity? severity,
       String? cvssVectorString,
       bool? startPrivateFork,
       RequestOptions? requestOptions}) async {
-    return security_advisories_methods.securityAdvisoriesCreatePrivateVulnerabilityReport(
+    return security_advisories_methods
+        .securityAdvisoriesCreatePrivateVulnerabilityReport(
       _config,
       owner: owner,
       repo: repo,
@@ -223,7 +229,8 @@ class SecurityAdvisoriesNamespace {
       List<String>? collaboratingUsers,
       List<String>? collaboratingTeams,
       RequestOptions? requestOptions}) async {
-    return security_advisories_methods.securityAdvisoriesUpdateRepositoryAdvisory(
+    return security_advisories_methods
+        .securityAdvisoriesUpdateRepositoryAdvisory(
       _config,
       owner: owner,
       repo: repo,
@@ -251,13 +258,13 @@ class SecurityAdvisoriesNamespace {
   /// CVE for a repository security advisory, the authenticated user must be a security manager or administrator of that
   /// repository. OAuth app tokens and personal access tokens (classic) need the `repo` or `repository_advisories:write`
   /// scope to use this endpoint.
-  Future<Map<String, dynamic>>
-      createRepositoryAdvisoryCveRequest(
-          {required String owner,
-          required String repo,
-          required String ghsaId,
-          RequestOptions? requestOptions}) async {
-    return security_advisories_methods.securityAdvisoriesCreateRepositoryAdvisoryCveRequest(
+  Future<Map<String, dynamic>> createRepositoryAdvisoryCveRequest(
+      {required String owner,
+      required String repo,
+      required String ghsaId,
+      RequestOptions? requestOptions}) async {
+    return security_advisories_methods
+        .securityAdvisoriesCreateRepositoryAdvisoryCveRequest(
       _config,
       owner: owner,
       repo: repo,
@@ -284,5 +291,4 @@ class SecurityAdvisoriesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

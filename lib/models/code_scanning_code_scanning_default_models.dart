@@ -8,20 +8,27 @@ part of 'code_scanning_code_scanning_default.dart';
 class CodeScanningDefaultSetup implements SdkJsonModel {
   /// Code scanning default setup has been configured or not.
   final CodeScanningDefaultSetupState? state;
+
   /// Languages to be analyzed.
   final List<CodeScanningDefaultSetupLanguagesItem>? languages;
+
   /// Runner type to be used.
   final CodeScanningDefaultSetupRunnerType? runnerType;
+
   /// Runner label to be used if the runner type is labeled.
   final String? runnerLabel;
+
   /// CodeQL query suite to be used.
   final CodeScanningDefaultSetupQuerySuite? querySuite;
+
   /// Threat model to be used for code scanning analysis. Use `remote` to analyze only network sources and
   /// `remote_and_local` to include local sources like filesystem access, command-line arguments, database reads,
   /// environment variable and standard input.
   final CodeScanningDefaultSetupThreatModel? threatModel;
+
   /// Timestamp of latest configuration update.
   final String? updatedAt;
+
   /// The frequency of the periodic analysis.
   final CodeScanningDefaultSetupSchedule? schedule;
 
@@ -56,77 +63,114 @@ class CodeScanningDefaultSetup implements SdkJsonModel {
     Object? threatModel = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? schedule = sdkOmittedValue,
-  }) => CodeScanningDefaultSetup(
-    state: identical(state, sdkOmittedValue) ? this.state : state as CodeScanningDefaultSetupState?,
-    languages: identical(
-      languages,
-      sdkOmittedValue,
-    ) ? this.languages : languages as List<CodeScanningDefaultSetupLanguagesItem>?,
-    runnerType: identical(
-      runnerType,
-      sdkOmittedValue,
-    ) ? this.runnerType : runnerType as CodeScanningDefaultSetupRunnerType?,
-    runnerLabel: identical(runnerLabel, sdkOmittedValue) ? this.runnerLabel : runnerLabel as String?,
-    querySuite: identical(
-      querySuite,
-      sdkOmittedValue,
-    ) ? this.querySuite : querySuite as CodeScanningDefaultSetupQuerySuite?,
-    threatModel: identical(
-      threatModel,
-      sdkOmittedValue,
-    ) ? this.threatModel : threatModel as CodeScanningDefaultSetupThreatModel?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    schedule: identical(schedule, sdkOmittedValue) ? this.schedule : schedule as CodeScanningDefaultSetupSchedule?,
-  );
+  }) =>
+      CodeScanningDefaultSetup(
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as CodeScanningDefaultSetupState?,
+        languages: identical(
+          languages,
+          sdkOmittedValue,
+        )
+            ? this.languages
+            : languages as List<CodeScanningDefaultSetupLanguagesItem>?,
+        runnerType: identical(
+          runnerType,
+          sdkOmittedValue,
+        )
+            ? this.runnerType
+            : runnerType as CodeScanningDefaultSetupRunnerType?,
+        runnerLabel: identical(runnerLabel, sdkOmittedValue)
+            ? this.runnerLabel
+            : runnerLabel as String?,
+        querySuite: identical(
+          querySuite,
+          sdkOmittedValue,
+        )
+            ? this.querySuite
+            : querySuite as CodeScanningDefaultSetupQuerySuite?,
+        threatModel: identical(
+          threatModel,
+          sdkOmittedValue,
+        )
+            ? this.threatModel
+            : threatModel as CodeScanningDefaultSetupThreatModel?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        schedule: identical(schedule, sdkOmittedValue)
+            ? this.schedule
+            : schedule as CodeScanningDefaultSetupSchedule?,
+      );
 
-  factory CodeScanningDefaultSetup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeScanningDefaultSetup(
-    state: json['state'] != null ? CodeScanningDefaultSetupState.fromJson(json['state'] as String) : null,
-    languages: (json['languages'] as List?)?.map(
-      (e) => CodeScanningDefaultSetupLanguagesItem.fromJson(e as String)
-    ).toList(),
-    runnerType: json['runner_type'] != null
-      ? CodeScanningDefaultSetupRunnerType.fromJson(json['runner_type'] as String)
-      : null,
-    runnerLabel: json['runner_label'] as String?,
-    querySuite: json['query_suite'] != null
-      ? CodeScanningDefaultSetupQuerySuite.fromJson(json['query_suite'] as String)
-      : null,
-    threatModel: json['threat_model'] != null
-      ? CodeScanningDefaultSetupThreatModel.fromJson(json['threat_model'] as String)
-      : null,
-    updatedAt: json['updated_at'] as String?,
-    schedule: json['schedule'] != null ? CodeScanningDefaultSetupSchedule.fromJson(json['schedule'] as String) : null,
-  ), json);
+  factory CodeScanningDefaultSetup.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningDefaultSetup(
+            state: json['state'] != null
+                ? CodeScanningDefaultSetupState.fromJson(
+                    json['state'] as String)
+                : null,
+            languages: (json['languages'] as List?)
+                ?.map((e) =>
+                    CodeScanningDefaultSetupLanguagesItem.fromJson(e as String))
+                .toList(),
+            runnerType: json['runner_type'] != null
+                ? CodeScanningDefaultSetupRunnerType.fromJson(
+                    json['runner_type'] as String)
+                : null,
+            runnerLabel: json['runner_label'] as String?,
+            querySuite: json['query_suite'] != null
+                ? CodeScanningDefaultSetupQuerySuite.fromJson(
+                    json['query_suite'] as String)
+                : null,
+            threatModel: json['threat_model'] != null
+                ? CodeScanningDefaultSetupThreatModel.fromJson(
+                    json['threat_model'] as String)
+                : null,
+            updatedAt: json['updated_at'] as String?,
+            schedule: json['schedule'] != null
+                ? CodeScanningDefaultSetupSchedule.fromJson(
+                    json['schedule'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (state case final value?) 'state': value.toJson(),
-    if (languages case final value?) 'languages': value.map((item) => item.toJson()).toList(),
-    if (runnerType case final value?) 'runner_type': value.toJson(),
-    if (runnerLabel case final value?) 'runner_label': value,
-    if (querySuite case final value?) 'query_suite': value.toJson(),
-    if (threatModel case final value?) 'threat_model': value.toJson(),
-    if (updatedAt case final value?) 'updated_at': value,
-    if (schedule case final value?) 'schedule': value.toJson(),
-  };
+        if (state case final value?) 'state': value.toJson(),
+        if (languages case final value?)
+          'languages': value.map((item) => item.toJson()).toList(),
+        if (runnerType case final value?) 'runner_type': value.toJson(),
+        if (runnerLabel case final value?) 'runner_label': value,
+        if (querySuite case final value?) 'query_suite': value.toJson(),
+        if (threatModel case final value?) 'threat_model': value.toJson(),
+        if (updatedAt case final value?) 'updated_at': value,
+        if (schedule case final value?) 'schedule': value.toJson(),
+      };
 }
 
 /// Configuration for code scanning default setup.
 class CodeScanningDefaultSetupUpdate implements SdkJsonModel {
   /// The desired state of code scanning default setup.
   final CodeScanningDefaultSetupUpdateState? state;
+
   /// Runner type to be used.
   final CodeScanningDefaultSetupUpdateRunnerType? runnerType;
+
   /// Runner label to be used if the runner type is labeled.
   final String? runnerLabel;
+
   /// CodeQL query suite to be used.
   final CodeScanningDefaultSetupUpdateQuerySuite? querySuite;
+
   /// Threat model to be used for code scanning analysis. Use `remote` to analyze only network sources and
   /// `remote_and_local` to include local sources like filesystem access, command-line arguments, database reads,
   /// environment variable and standard input.
   final CodeScanningDefaultSetupUpdateThreatModel? threatModel;
+
   /// CodeQL languages to be analyzed.
   final List<CodeScanningDefaultSetupUpdateLanguagesItem>? languages;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -156,56 +200,80 @@ class CodeScanningDefaultSetupUpdate implements SdkJsonModel {
     Object? querySuite = sdkOmittedValue,
     Object? threatModel = sdkOmittedValue,
     Object? languages = sdkOmittedValue,
-  }) => CodeScanningDefaultSetupUpdate(
-    state: identical(state, sdkOmittedValue) ? this.state : state as CodeScanningDefaultSetupUpdateState?,
-    runnerType: identical(
-      runnerType,
-      sdkOmittedValue,
-    ) ? this.runnerType : runnerType as CodeScanningDefaultSetupUpdateRunnerType?,
-    runnerLabel: identical(runnerLabel, sdkOmittedValue) ? this.runnerLabel : runnerLabel as String?,
-    querySuite: identical(
-      querySuite,
-      sdkOmittedValue,
-    ) ? this.querySuite : querySuite as CodeScanningDefaultSetupUpdateQuerySuite?,
-    threatModel: identical(
-      threatModel,
-      sdkOmittedValue,
-    ) ? this.threatModel : threatModel as CodeScanningDefaultSetupUpdateThreatModel?,
-    languages: identical(
-      languages,
-      sdkOmittedValue,
-    ) ? this.languages : languages as List<CodeScanningDefaultSetupUpdateLanguagesItem>?,
-    clear: clear,
-  );
+  }) =>
+      CodeScanningDefaultSetupUpdate(
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as CodeScanningDefaultSetupUpdateState?,
+        runnerType: identical(
+          runnerType,
+          sdkOmittedValue,
+        )
+            ? this.runnerType
+            : runnerType as CodeScanningDefaultSetupUpdateRunnerType?,
+        runnerLabel: identical(runnerLabel, sdkOmittedValue)
+            ? this.runnerLabel
+            : runnerLabel as String?,
+        querySuite: identical(
+          querySuite,
+          sdkOmittedValue,
+        )
+            ? this.querySuite
+            : querySuite as CodeScanningDefaultSetupUpdateQuerySuite?,
+        threatModel: identical(
+          threatModel,
+          sdkOmittedValue,
+        )
+            ? this.threatModel
+            : threatModel as CodeScanningDefaultSetupUpdateThreatModel?,
+        languages: identical(
+          languages,
+          sdkOmittedValue,
+        )
+            ? this.languages
+            : languages as List<CodeScanningDefaultSetupUpdateLanguagesItem>?,
+        clear: clear,
+      );
 
   factory CodeScanningDefaultSetupUpdate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningDefaultSetupUpdate(
-    state: json['state'] != null ? CodeScanningDefaultSetupUpdateState.fromJson(json['state'] as String) : null,
-    runnerType: json['runner_type'] != null
-      ? CodeScanningDefaultSetupUpdateRunnerType.fromJson(json['runner_type'] as String)
-      : null,
-    runnerLabel: json['runner_label'] as String?,
-    querySuite: json['query_suite'] != null
-      ? CodeScanningDefaultSetupUpdateQuerySuite.fromJson(json['query_suite'] as String)
-      : null,
-    threatModel: json['threat_model'] != null
-      ? CodeScanningDefaultSetupUpdateThreatModel.fromJson(json['threat_model'] as String)
-      : null,
-    languages: (json['languages'] as List?)?.map(
-      (e) => CodeScanningDefaultSetupUpdateLanguagesItem.fromJson(e as String)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          CodeScanningDefaultSetupUpdate(
+            state: json['state'] != null
+                ? CodeScanningDefaultSetupUpdateState.fromJson(
+                    json['state'] as String)
+                : null,
+            runnerType: json['runner_type'] != null
+                ? CodeScanningDefaultSetupUpdateRunnerType.fromJson(
+                    json['runner_type'] as String)
+                : null,
+            runnerLabel: json['runner_label'] as String?,
+            querySuite: json['query_suite'] != null
+                ? CodeScanningDefaultSetupUpdateQuerySuite.fromJson(
+                    json['query_suite'] as String)
+                : null,
+            threatModel: json['threat_model'] != null
+                ? CodeScanningDefaultSetupUpdateThreatModel.fromJson(
+                    json['threat_model'] as String)
+                : null,
+            languages: (json['languages'] as List?)
+                ?.map((e) =>
+                    CodeScanningDefaultSetupUpdateLanguagesItem.fromJson(
+                        e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'runner_label'}),
-    if (state case final value?) 'state': value.toJson(),
-    if (runnerType case final value?) 'runner_type': value.toJson(),
-    if (runnerLabel case final value?) 'runner_label': value,
-    if (querySuite case final value?) 'query_suite': value.toJson(),
-    if (threatModel case final value?) 'threat_model': value.toJson(),
-    if (languages case final value?) 'languages': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'runner_label'}),
+        if (state case final value?) 'state': value.toJson(),
+        if (runnerType case final value?) 'runner_type': value.toJson(),
+        if (runnerLabel case final value?) 'runner_label': value,
+        if (querySuite case final value?) 'query_suite': value.toJson(),
+        if (threatModel case final value?) 'threat_model': value.toJson(),
+        if (languages case final value?)
+          'languages': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// You can use `run_url` to track the status of the run. This includes a property status and conclusion.
@@ -213,30 +281,38 @@ class CodeScanningDefaultSetupUpdate implements SdkJsonModel {
 class CodeScanningDefaultSetupUpdateResponse implements SdkJsonModel {
   /// ID of the corresponding run.
   final int? runId;
+
   /// URL of the corresponding run.
   final String? runUrl;
 
   const CodeScanningDefaultSetupUpdateResponse({this.runId, this.runUrl});
 
-  CodeScanningDefaultSetupUpdateResponse Function({int? runId, String? runUrl}) get copyWith => _copyWith;
+  CodeScanningDefaultSetupUpdateResponse Function({int? runId, String? runUrl})
+      get copyWith => _copyWith;
 
   CodeScanningDefaultSetupUpdateResponse _copyWith({
     Object? runId = sdkOmittedValue,
     Object? runUrl = sdkOmittedValue,
-  }) => CodeScanningDefaultSetupUpdateResponse(
-    runId: identical(runId, sdkOmittedValue) ? this.runId : runId as int?,
-    runUrl: identical(runUrl, sdkOmittedValue) ? this.runUrl : runUrl as String?,
-  );
+  }) =>
+      CodeScanningDefaultSetupUpdateResponse(
+        runId: identical(runId, sdkOmittedValue) ? this.runId : runId as int?,
+        runUrl: identical(runUrl, sdkOmittedValue)
+            ? this.runUrl
+            : runUrl as String?,
+      );
 
-  factory CodeScanningDefaultSetupUpdateResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningDefaultSetupUpdateResponse(
-    runId: (json['run_id'] as num?)?.toInt(),
-    runUrl: json['run_url'] as String?,
-  ), json);
+  factory CodeScanningDefaultSetupUpdateResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningDefaultSetupUpdateResponse(
+            runId: (json['run_id'] as num?)?.toInt(),
+            runUrl: json['run_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (runId case final value?) 'run_id': value,
-    if (runUrl case final value?) 'run_url': value,
-  };
+        if (runId case final value?) 'run_id': value,
+        if (runUrl case final value?) 'run_url': value,
+      };
 }

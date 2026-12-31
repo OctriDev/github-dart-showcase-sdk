@@ -8,12 +8,16 @@ part of 'activity.dart';
 class PushEvent implements SdkJsonModel {
   /// Required `integer` value serialized in the `repository_id` wire field.
   final int repositoryId;
+
   /// Required `integer` value serialized in the `push_id` wire field.
   final int pushId;
+
   /// Required `string` value serialized in the `ref` wire field.
   final String ref;
+
   /// Required `string` value serialized in the `head` wire field.
   final String head;
+
   /// Required `string` value serialized in the `before` wire field.
   final String before;
 
@@ -25,7 +29,12 @@ class PushEvent implements SdkJsonModel {
     required this.before,
   });
 
-  PushEvent Function({int repositoryId, int pushId, String ref, String head, String before}) get copyWith => _copyWith;
+  PushEvent Function(
+      {int repositoryId,
+      int pushId,
+      String ref,
+      String head,
+      String before}) get copyWith => _copyWith;
 
   PushEvent _copyWith({
     Object? repositoryId = sdkOmittedValue,
@@ -33,28 +42,36 @@ class PushEvent implements SdkJsonModel {
     Object? ref = sdkOmittedValue,
     Object? head = sdkOmittedValue,
     Object? before = sdkOmittedValue,
-  }) => PushEvent(
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int,
-    pushId: identical(pushId, sdkOmittedValue) ? this.pushId : pushId as int,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    head: identical(head, sdkOmittedValue) ? this.head : head as String,
-    before: identical(before, sdkOmittedValue) ? this.before : before as String,
-  );
+  }) =>
+      PushEvent(
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int,
+        pushId:
+            identical(pushId, sdkOmittedValue) ? this.pushId : pushId as int,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        head: identical(head, sdkOmittedValue) ? this.head : head as String,
+        before:
+            identical(before, sdkOmittedValue) ? this.before : before as String,
+      );
 
-  factory PushEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PushEvent(
-    repositoryId: sdkRequired<int>((json['repository_id'] as num?)?.toInt(), 'repository_id'),
-    pushId: sdkRequired<int>((json['push_id'] as num?)?.toInt(), 'push_id'),
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    head: sdkRequired<String>(json['head'] as String?, 'head'),
-    before: sdkRequired<String>(json['before'] as String?, 'before'),
-  ), json);
+  factory PushEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PushEvent(
+        repositoryId: sdkRequired<int>(
+            (json['repository_id'] as num?)?.toInt(), 'repository_id'),
+        pushId: sdkRequired<int>((json['push_id'] as num?)?.toInt(), 'push_id'),
+        ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+        head: sdkRequired<String>(json['head'] as String?, 'head'),
+        before: sdkRequired<String>(json['before'] as String?, 'before'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_id': repositoryId,
-    'push_id': pushId,
-    'ref': ref,
-    'head': head,
-    'before': before,
-  };
+        'repository_id': repositoryId,
+        'push_id': pushId,
+        'ref': ref,
+        'head': head,
+        'before': before,
+      };
 }

@@ -4,25 +4,38 @@
 part of 'webhook_pull_request_review_thread_resolved_pull_request_head_repo_created_at.dart';
 
 // webhook_pull_request_review_thread_resolved_pull_request_head_repo_created_at domain models
-sealed class WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAt extends SdkUnion {
+sealed class WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAt
+    extends SdkUnion {
   const WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAt();
-  factory WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAtString(json); }
-    if (json is num) { return WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAt");
+  factory WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAtString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAt");
   }
 }
 
 final class WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAtInt
-  extends WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAt {
   final int value;
-  const WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAtInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAtString
-  extends WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAt {
   final String value;
-  const WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewThreadResolvedPullRequestHeadRepoCreatedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

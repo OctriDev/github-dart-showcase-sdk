@@ -7,36 +7,53 @@ part of 'inline.dart';
 class AgentTasksGetTaskByIdResponse implements SdkJsonModel {
   /// Unique task identifier
   final String id;
+
   /// API URL for this task
   final String? url;
+
   /// Web URL for this task
   final String? htmlUrl;
+
   /// Human-readable name derived from the task prompt
   final String? name;
+
   /// The entity who created this task
   final AgentTasksGetTaskByIdResponseCreator? creator;
+
   /// Type of the task creator
   final AgentTasksGetTaskByIdResponseCreatorType? creatorType;
+
   /// User objects of collaborators on this task
-  final List<AgentTasksGetTaskByIdResponseUserCollaboratorsItem>? userCollaborators;
+  final List<AgentTasksGetTaskByIdResponseUserCollaboratorsItem>?
+      userCollaborators;
+
   /// The owner of the repository
   final AgentTasksGetTaskByIdResponseOwner? owner;
+
   /// The repository this task belongs to
   final AgentTasksGetTaskByIdResponseRepository? repository;
+
   /// Current state of the task, derived from its most recent session
   final AgentTasksGetTaskByIdResponseState state;
+
   /// Number of sessions in this task
   final int? sessionCount;
+
   /// Resources created by this task (PRs, branches, etc.)
   final List<AgentTasksGetTaskByIdResponseArtifactsItem>? artifacts;
+
   /// Timestamp when the task was archived, null if not archived
   final String? archivedAt;
+
   /// Timestamp of the most recent update
   final String? updatedAt;
+
   /// Timestamp when the task was created
   final String createdAt;
+
   /// Custom agent metadata associated with this task
   final AgentTasksGetTaskByIdResponseCustomAgent? customAgent;
+
   /// Sessions associated with this task
   final List<AgentTasksGetTaskByIdResponseSessionsItem>? sessions;
 
@@ -98,133 +115,194 @@ class AgentTasksGetTaskByIdResponse implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? customAgent = sdkOmittedValue,
     Object? sessions = sdkOmittedValue,
-  }) => AgentTasksGetTaskByIdResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    creator: identical(creator, sdkOmittedValue) ? this.creator : creator as AgentTasksGetTaskByIdResponseCreator?,
-    creatorType: identical(
-      creatorType,
-      sdkOmittedValue,
-    ) ? this.creatorType : creatorType as AgentTasksGetTaskByIdResponseCreatorType?,
-    userCollaborators: identical(
-      userCollaborators,
-      sdkOmittedValue,
-    ) ? this.userCollaborators : userCollaborators as List<AgentTasksGetTaskByIdResponseUserCollaboratorsItem>?,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as AgentTasksGetTaskByIdResponseOwner?,
-    repository: identical(
-      repository,
-      sdkOmittedValue,
-    ) ? this.repository : repository as AgentTasksGetTaskByIdResponseRepository?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as AgentTasksGetTaskByIdResponseState,
-    sessionCount: identical(sessionCount, sdkOmittedValue) ? this.sessionCount : sessionCount as int?,
-    artifacts: identical(
-      artifacts,
-      sdkOmittedValue,
-    ) ? this.artifacts : artifacts as List<AgentTasksGetTaskByIdResponseArtifactsItem>?,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    customAgent: identical(
-      customAgent,
-      sdkOmittedValue,
-    ) ? this.customAgent : customAgent as AgentTasksGetTaskByIdResponseCustomAgent?,
-    sessions: identical(
-      sessions,
-      sdkOmittedValue,
-    ) ? this.sessions : sessions as List<AgentTasksGetTaskByIdResponseSessionsItem>?,
-  );
+  }) =>
+      AgentTasksGetTaskByIdResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        creator: identical(creator, sdkOmittedValue)
+            ? this.creator
+            : creator as AgentTasksGetTaskByIdResponseCreator?,
+        creatorType: identical(
+          creatorType,
+          sdkOmittedValue,
+        )
+            ? this.creatorType
+            : creatorType as AgentTasksGetTaskByIdResponseCreatorType?,
+        userCollaborators: identical(
+          userCollaborators,
+          sdkOmittedValue,
+        )
+            ? this.userCollaborators
+            : userCollaborators
+                as List<AgentTasksGetTaskByIdResponseUserCollaboratorsItem>?,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as AgentTasksGetTaskByIdResponseOwner?,
+        repository: identical(
+          repository,
+          sdkOmittedValue,
+        )
+            ? this.repository
+            : repository as AgentTasksGetTaskByIdResponseRepository?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as AgentTasksGetTaskByIdResponseState,
+        sessionCount: identical(sessionCount, sdkOmittedValue)
+            ? this.sessionCount
+            : sessionCount as int?,
+        artifacts: identical(
+          artifacts,
+          sdkOmittedValue,
+        )
+            ? this.artifacts
+            : artifacts as List<AgentTasksGetTaskByIdResponseArtifactsItem>?,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        customAgent: identical(
+          customAgent,
+          sdkOmittedValue,
+        )
+            ? this.customAgent
+            : customAgent as AgentTasksGetTaskByIdResponseCustomAgent?,
+        sessions: identical(
+          sessions,
+          sdkOmittedValue,
+        )
+            ? this.sessions
+            : sessions as List<AgentTasksGetTaskByIdResponseSessionsItem>?,
+      );
 
   factory AgentTasksGetTaskByIdResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksGetTaskByIdResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    name: json['name'] as String?,
-    creator: json['creator'] != null
-      ? AgentTasksGetTaskByIdResponseCreator.fromJson(json['creator'] as Map<String, dynamic>)
-      : null,
-    creatorType: json['creator_type'] != null
-      ? AgentTasksGetTaskByIdResponseCreatorType.fromJson(json['creator_type'] as String)
-      : null,
-    userCollaborators: (json['user_collaborators'] as List?)?.map(
-      (e) => AgentTasksGetTaskByIdResponseUserCollaboratorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    owner: json['owner'] != null
-      ? AgentTasksGetTaskByIdResponseOwner.fromJson(json['owner'] as Map<String, dynamic>)
-      : null,
-    repository: json['repository'] != null ? AgentTasksGetTaskByIdResponseRepository.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    state: sdkRequired<AgentTasksGetTaskByIdResponseState>(
-      json['state'] != null ? AgentTasksGetTaskByIdResponseState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    sessionCount: (json['session_count'] as num?)?.toInt(),
-    artifacts: (json['artifacts'] as List?)?.map(
-      (e) => AgentTasksGetTaskByIdResponseArtifactsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    archivedAt: json['archived_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    customAgent: json['custom_agent'] != null ? AgentTasksGetTaskByIdResponseCustomAgent.fromJson(
-      json['custom_agent'] as Map<String, dynamic>
-    ) : null,
-    sessions: (json['sessions'] as List?)?.map(
-      (e) => AgentTasksGetTaskByIdResponseSessionsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          AgentTasksGetTaskByIdResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            url: json['url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            name: json['name'] as String?,
+            creator: json['creator'] != null
+                ? AgentTasksGetTaskByIdResponseCreator.fromJson(
+                    json['creator'] as Map<String, dynamic>)
+                : null,
+            creatorType: json['creator_type'] != null
+                ? AgentTasksGetTaskByIdResponseCreatorType.fromJson(
+                    json['creator_type'] as String)
+                : null,
+            userCollaborators: (json['user_collaborators'] as List?)
+                ?.map((e) =>
+                    AgentTasksGetTaskByIdResponseUserCollaboratorsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            owner: json['owner'] != null
+                ? AgentTasksGetTaskByIdResponseOwner.fromJson(
+                    json['owner'] as Map<String, dynamic>)
+                : null,
+            repository: json['repository'] != null
+                ? AgentTasksGetTaskByIdResponseRepository.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            state: sdkRequired<AgentTasksGetTaskByIdResponseState>(
+              json['state'] != null
+                  ? AgentTasksGetTaskByIdResponseState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            sessionCount: (json['session_count'] as num?)?.toInt(),
+            artifacts: (json['artifacts'] as List?)
+                ?.map((e) =>
+                    AgentTasksGetTaskByIdResponseArtifactsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            archivedAt: json['archived_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            customAgent: json['custom_agent'] != null
+                ? AgentTasksGetTaskByIdResponseCustomAgent.fromJson(
+                    json['custom_agent'] as Map<String, dynamic>)
+                : null,
+            sessions: (json['sessions'] as List?)
+                ?.map((e) => AgentTasksGetTaskByIdResponseSessionsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (name case final value?) 'name': value,
-    if (creator case final value?) 'creator': value.toJson(),
-    if (creatorType case final value?) 'creator_type': value.toJson(),
-    if (userCollaborators case final value?) 'user_collaborators': value.map((item) => item.toJson()).toList(),
-    if (owner case final value?) 'owner': value.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    'state': state.toJson(),
-    if (sessionCount case final value?) 'session_count': value,
-    if (artifacts case final value?) 'artifacts': value.map((item) => item.toJson()).toList(),
-    if (archivedAt case final value?) 'archived_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    'created_at': createdAt,
-    if (customAgent case final value?) 'custom_agent': value.toJson(),
-    if (sessions case final value?) 'sessions': value.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (name case final value?) 'name': value,
+        if (creator case final value?) 'creator': value.toJson(),
+        if (creatorType case final value?) 'creator_type': value.toJson(),
+        if (userCollaborators case final value?)
+          'user_collaborators': value.map((item) => item.toJson()).toList(),
+        if (owner case final value?) 'owner': value.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        'state': state.toJson(),
+        if (sessionCount case final value?) 'session_count': value,
+        if (artifacts case final value?)
+          'artifacts': value.map((item) => item.toJson()).toList(),
+        if (archivedAt case final value?) 'archived_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        'created_at': createdAt,
+        if (customAgent case final value?) 'custom_agent': value.toJson(),
+        if (sessions case final value?)
+          'sessions': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class AppsCreateFromManifestResponse implements SdkJsonModel {
   /// Unique identifier of the GitHub app
   final int id;
+
   /// The slug name of the GitHub app
   final String? slug;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   final String clientId;
+
   /// Required API value serialized in the `owner` wire field.
   final IntegrationOwner owner;
+
   /// The name of the GitHub app
   final String name;
+
   /// Required `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Required `uri`-formatted value serialized in the `external_url` wire field.
   final String externalUrl;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// The set of permissions for the GitHub app
   final IntegrationPermissions permissions;
+
   /// The list of events for the GitHub app. Note that the `installation_target`, `security_advisory`, and `meta` events
   /// are not included because they are global events and not specific to an installation.
   final List<String> events;
+
   /// The number of installations associated with the GitHub app. Only returned when the integration is requesting
   /// details about itself.
   final int? installationsCount;
@@ -251,8 +329,7 @@ class AppsCreateFromManifestResponse implements SdkJsonModel {
     required this.clientSecret,
     required this.webhookSecret,
     required this.pem,
-    this.additionalProperties = const <String,
-    dynamic>{},
+    this.additionalProperties = const <String, dynamic>{},
   });
 
   AppsCreateFromManifestResponse Function({
@@ -293,112 +370,155 @@ class AppsCreateFromManifestResponse implements SdkJsonModel {
     Object? clientSecret = sdkOmittedValue,
     Object? webhookSecret = sdkOmittedValue,
     Object? pem = sdkOmittedValue,
-  }) => AppsCreateFromManifestResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    clientId: identical(clientId, sdkOmittedValue) ? this.clientId : clientId as String,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as IntegrationOwner,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    externalUrl: identical(externalUrl, sdkOmittedValue) ? this.externalUrl : externalUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as IntegrationPermissions,
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<String>,
-    installationsCount: identical(
-      installationsCount,
-      sdkOmittedValue,
-    ) ? this.installationsCount : installationsCount as int?,
-    clientSecret: identical(clientSecret, sdkOmittedValue) ? this.clientSecret : clientSecret as String,
-    webhookSecret: identical(webhookSecret, sdkOmittedValue) ? this.webhookSecret : webhookSecret as String?,
-    pem: identical(pem, sdkOmittedValue) ? this.pem : pem as String,
-    additionalProperties: additionalProperties,
-  );
+  }) =>
+      AppsCreateFromManifestResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        clientId: identical(clientId, sdkOmittedValue)
+            ? this.clientId
+            : clientId as String,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as IntegrationOwner,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        externalUrl: identical(externalUrl, sdkOmittedValue)
+            ? this.externalUrl
+            : externalUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as IntegrationPermissions,
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<String>,
+        installationsCount: identical(
+          installationsCount,
+          sdkOmittedValue,
+        )
+            ? this.installationsCount
+            : installationsCount as int?,
+        clientSecret: identical(clientSecret, sdkOmittedValue)
+            ? this.clientSecret
+            : clientSecret as String,
+        webhookSecret: identical(webhookSecret, sdkOmittedValue)
+            ? this.webhookSecret
+            : webhookSecret as String?,
+        pem: identical(pem, sdkOmittedValue) ? this.pem : pem as String,
+        additionalProperties: additionalProperties,
+      );
 
   factory AppsCreateFromManifestResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsCreateFromManifestResponse(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    slug: json['slug'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    clientId: sdkRequired<String>(json['client_id'] as String?, 'client_id'),
-    owner: sdkRequired<IntegrationOwner>(
-      json['owner'] != null ? IntegrationOwner.fromJson(json['owner']) : null,
-      'owner',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    externalUrl: sdkRequired<String>(json['external_url'] as String?, 'external_url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    permissions: sdkRequired<IntegrationPermissions>(
-      json['permissions'] != null ? IntegrationPermissions.fromJson(json['permissions'] as Map<String, dynamic>) : null,
-      'permissions',
-    ),
-    events: sdkRequired<List<String>>((json['events'] as List?)?.map((e) => e as String).toList(), 'events'),
-    installationsCount: (json['installations_count'] as num?)?.toInt(),
-    clientSecret: sdkRequired<String>(json['client_secret'] as String?, 'client_secret'),
-    webhookSecret: json['webhook_secret'] as String?,
-    pem: sdkRequired<String>(json['pem'] as String?, 'pem'),
-    additionalProperties: Map.of(json)..removeWhere(
-      (key, _) => const <String>{
-        'id',
-        'slug',
-        'node_id',
-        'client_id',
-        'owner',
-        'name',
-        'description',
-        'external_url',
-        'html_url',
-        'created_at',
-        'updated_at',
-        'permissions',
-        'events',
-        'installations_count',
-        'client_secret',
-        'webhook_secret',
-        'pem',
-      }.contains(key)
-    ),
-  ), json);
+      sdkKeepRawJson(
+          AppsCreateFromManifestResponse(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            slug: json['slug'] as String?,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            clientId:
+                sdkRequired<String>(json['client_id'] as String?, 'client_id'),
+            owner: sdkRequired<IntegrationOwner>(
+              json['owner'] != null
+                  ? IntegrationOwner.fromJson(json['owner'])
+                  : null,
+              'owner',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            externalUrl: sdkRequired<String>(
+                json['external_url'] as String?, 'external_url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            permissions: sdkRequired<IntegrationPermissions>(
+              json['permissions'] != null
+                  ? IntegrationPermissions.fromJson(
+                      json['permissions'] as Map<String, dynamic>)
+                  : null,
+              'permissions',
+            ),
+            events: sdkRequired<List<String>>(
+                (json['events'] as List?)?.map((e) => e as String).toList(),
+                'events'),
+            installationsCount: (json['installations_count'] as num?)?.toInt(),
+            clientSecret: sdkRequired<String>(
+                json['client_secret'] as String?, 'client_secret'),
+            webhookSecret: json['webhook_secret'] as String?,
+            pem: sdkRequired<String>(json['pem'] as String?, 'pem'),
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{
+                    'id',
+                    'slug',
+                    'node_id',
+                    'client_id',
+                    'owner',
+                    'name',
+                    'description',
+                    'external_url',
+                    'html_url',
+                    'created_at',
+                    'updated_at',
+                    'permissions',
+                    'events',
+                    'installations_count',
+                    'client_secret',
+                    'webhook_secret',
+                    'pem',
+                  }.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    'id': id,
-    if (slug case final value?) 'slug': value,
-    'node_id': nodeId,
-    'client_id': clientId,
-    'owner': owner.toJson(),
-    'name': name,
-    'description': description,
-    'external_url': externalUrl,
-    'html_url': htmlUrl,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'permissions': permissions.toJson(),
-    'events': events,
-    if (installationsCount case final value?) 'installations_count': value,
-    'client_secret': clientSecret,
-    'webhook_secret': webhookSecret,
-    'pem': pem,
-  };
+        ...additionalProperties,
+        'id': id,
+        if (slug case final value?) 'slug': value,
+        'node_id': nodeId,
+        'client_id': clientId,
+        'owner': owner.toJson(),
+        'name': name,
+        'description': description,
+        'external_url': externalUrl,
+        'html_url': htmlUrl,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'permissions': permissions.toJson(),
+        'events': events,
+        if (installationsCount case final value?) 'installations_count': value,
+        'client_secret': clientSecret,
+        'webhook_secret': webhookSecret,
+        'pem': pem,
+      };
 }
 
 class AppsUpdateWebhookConfigForAppRequestBody implements SdkJsonModel {
   /// The URL to which the payloads will be delivered.
   final String? url;
+
   /// The media type used to serialize the payloads. Supported values include `json` and `form`. The default is `form`.
   final String? contentType;
+
   /// If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for [delivery signature
   /// headers](https://docs.github.com/webhooks/event-payloads/#delivery-headers).
   final String? secret;
   final WebhookConfigInsecureSsl? insecureSsl;
 
-  const AppsUpdateWebhookConfigForAppRequestBody({this.url, this.contentType, this.secret, this.insecureSsl});
+  const AppsUpdateWebhookConfigForAppRequestBody(
+      {this.url, this.contentType, this.secret, this.insecureSsl});
 
   AppsUpdateWebhookConfigForAppRequestBody Function({
     String? url,
@@ -412,39 +532,54 @@ class AppsUpdateWebhookConfigForAppRequestBody implements SdkJsonModel {
     Object? contentType = sdkOmittedValue,
     Object? secret = sdkOmittedValue,
     Object? insecureSsl = sdkOmittedValue,
-  }) => AppsUpdateWebhookConfigForAppRequestBody(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    secret: identical(secret, sdkOmittedValue) ? this.secret : secret as String?,
-    insecureSsl: identical(insecureSsl, sdkOmittedValue) ? this.insecureSsl : insecureSsl as WebhookConfigInsecureSsl?,
-  );
+  }) =>
+      AppsUpdateWebhookConfigForAppRequestBody(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        secret: identical(secret, sdkOmittedValue)
+            ? this.secret
+            : secret as String?,
+        insecureSsl: identical(insecureSsl, sdkOmittedValue)
+            ? this.insecureSsl
+            : insecureSsl as WebhookConfigInsecureSsl?,
+      );
 
-  factory AppsUpdateWebhookConfigForAppRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsUpdateWebhookConfigForAppRequestBody(
-    url: json['url'] as String?,
-    contentType: json['content_type'] as String?,
-    secret: json['secret'] as String?,
-    insecureSsl: json['insecure_ssl'] != null ? WebhookConfigInsecureSsl.fromJson(json['insecure_ssl']) : null,
-  ), json);
+  factory AppsUpdateWebhookConfigForAppRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsUpdateWebhookConfigForAppRequestBody(
+            url: json['url'] as String?,
+            contentType: json['content_type'] as String?,
+            secret: json['secret'] as String?,
+            insecureSsl: json['insecure_ssl'] != null
+                ? WebhookConfigInsecureSsl.fromJson(json['insecure_ssl'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-    if (contentType case final value?) 'content_type': value,
-    if (secret case final value?) 'secret': value,
-    if (insecureSsl case final value?) 'insecure_ssl': value.toJson(),
-  };
+        if (url case final value?) 'url': value,
+        if (contentType case final value?) 'content_type': value,
+        if (secret case final value?) 'secret': value,
+        if (insecureSsl case final value?) 'insecure_ssl': value.toJson(),
+      };
 }
 
 class AppsCreateInstallationAccessTokenRequestBody implements SdkJsonModel {
   /// List of repository names that the token should have access to
   final List<String>? repositories;
+
   /// List of repository IDs that the token should have access to
   final List<int>? repositoryIds;
+
   /// The permissions granted to the fine-grained access token.
   final AppPermissions? permissions;
 
-  const AppsCreateInstallationAccessTokenRequestBody({this.repositories, this.repositoryIds, this.permissions});
+  const AppsCreateInstallationAccessTokenRequestBody(
+      {this.repositories, this.repositoryIds, this.permissions});
 
   AppsCreateInstallationAccessTokenRequestBody Function({
     List<String>? repositories,
@@ -456,27 +591,42 @@ class AppsCreateInstallationAccessTokenRequestBody implements SdkJsonModel {
     Object? repositories = sdkOmittedValue,
     Object? repositoryIds = sdkOmittedValue,
     Object? permissions = sdkOmittedValue,
-  }) => AppsCreateInstallationAccessTokenRequestBody(
-    repositories: identical(repositories, sdkOmittedValue) ? this.repositories : repositories as List<String>?,
-    repositoryIds: identical(repositoryIds, sdkOmittedValue) ? this.repositoryIds : repositoryIds as List<int>?,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as AppPermissions?,
-  );
+  }) =>
+      AppsCreateInstallationAccessTokenRequestBody(
+        repositories: identical(repositories, sdkOmittedValue)
+            ? this.repositories
+            : repositories as List<String>?,
+        repositoryIds: identical(repositoryIds, sdkOmittedValue)
+            ? this.repositoryIds
+            : repositoryIds as List<int>?,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as AppPermissions?,
+      );
 
-  factory AppsCreateInstallationAccessTokenRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsCreateInstallationAccessTokenRequestBody(
-    repositories: (json['repositories'] as List?)?.map((e) => e as String).toList(),
-    repositoryIds: (json['repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    permissions: json['permissions'] != null ? AppPermissions.fromJson(
-      json['permissions'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AppsCreateInstallationAccessTokenRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsCreateInstallationAccessTokenRequestBody(
+            repositories: (json['repositories'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            repositoryIds: (json['repository_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            permissions: json['permissions'] != null
+                ? AppPermissions.fromJson(
+                    json['permissions'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (repositories case final value?) 'repositories': value,
-    if (repositoryIds case final value?) 'repository_ids': value,
-    if (permissions case final value?) 'permissions': value.toJson(),
-  };
+        if (repositories case final value?) 'repositories': value,
+        if (repositoryIds case final value?) 'repository_ids': value,
+        if (permissions case final value?) 'permissions': value.toJson(),
+      };
 }
 
 class AppsDeleteAuthorizationRequestBody implements SdkJsonModel {
@@ -485,21 +635,28 @@ class AppsDeleteAuthorizationRequestBody implements SdkJsonModel {
 
   const AppsDeleteAuthorizationRequestBody({required this.accessToken});
 
-  AppsDeleteAuthorizationRequestBody Function({String accessToken}) get copyWith => _copyWith;
+  AppsDeleteAuthorizationRequestBody Function({String accessToken})
+      get copyWith => _copyWith;
 
   AppsDeleteAuthorizationRequestBody _copyWith(
-    {Object? accessToken = sdkOmittedValue}
-  ) => AppsDeleteAuthorizationRequestBody(
-    accessToken: identical(accessToken, sdkOmittedValue) ? this.accessToken : accessToken as String,
-  );
+          {Object? accessToken = sdkOmittedValue}) =>
+      AppsDeleteAuthorizationRequestBody(
+        accessToken: identical(accessToken, sdkOmittedValue)
+            ? this.accessToken
+            : accessToken as String,
+      );
 
-  factory AppsDeleteAuthorizationRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsDeleteAuthorizationRequestBody(
-    accessToken: sdkRequired<String>(json['access_token'] as String?, 'access_token'),
-  ), json);
+  factory AppsDeleteAuthorizationRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDeleteAuthorizationRequestBody(
+            accessToken: sdkRequired<String>(
+                json['access_token'] as String?, 'access_token'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'access_token': accessToken,
-  };
+        'access_token': accessToken,
+      };
 }

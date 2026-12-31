@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class CodeQualityNamespace {
   final ClientConfig _config;
   CodeQualityNamespace(ClientConfig config) : _config = config;
+
   /// Lists code quality findings for a repository. OAuth app tokens and personal access tokens (classic) need the
   /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
   /// endpoint with only public repositories.
@@ -55,7 +56,8 @@ class CodeQualityNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return code_quality_methods.codeQualityGetSetup(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return code_quality_methods.codeQualityGetSetup(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Updates a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo`
@@ -82,5 +84,4 @@ class CodeQualityNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

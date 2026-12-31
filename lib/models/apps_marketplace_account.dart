@@ -8,16 +8,22 @@ part of 'apps.dart';
 class MarketplaceAccount implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `type` wire field.
   final String type;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// Required `string` value serialized in the `login` wire field.
   final String login;
+
   /// Optional `email`-formatted value serialized in the `email` wire field.
   final String? email;
+
   /// Optional `email`-formatted value serialized in the `organization_billing_email` wire field.
   final String? organizationBillingEmail;
 
@@ -49,37 +55,48 @@ class MarketplaceAccount implements SdkJsonModel {
     Object? login = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? organizationBillingEmail = sdkOmittedValue,
-  }) => MarketplaceAccount(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    organizationBillingEmail: identical(
-      organizationBillingEmail,
-      sdkOmittedValue,
-    ) ? this.organizationBillingEmail : organizationBillingEmail as String?,
-  );
+  }) =>
+      MarketplaceAccount(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        organizationBillingEmail: identical(
+          organizationBillingEmail,
+          sdkOmittedValue,
+        )
+            ? this.organizationBillingEmail
+            : organizationBillingEmail as String?,
+      );
 
-  factory MarketplaceAccount.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MarketplaceAccount(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    nodeId: json['node_id'] as String?,
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    email: json['email'] as String?,
-    organizationBillingEmail: json['organization_billing_email'] as String?,
-  ), json);
+  factory MarketplaceAccount.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MarketplaceAccount(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            nodeId: json['node_id'] as String?,
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            email: json['email'] as String?,
+            organizationBillingEmail:
+                json['organization_billing_email'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'id': id,
-    'type': type,
-    if (nodeId case final value?) 'node_id': value,
-    'login': login,
-    if (email case final value?) 'email': value,
-    if (organizationBillingEmail case final value?) 'organization_billing_email': value,
-  };
+        'url': url,
+        'id': id,
+        'type': type,
+        if (nodeId case final value?) 'node_id': value,
+        'login': login,
+        if (email case final value?) 'email': value,
+        if (organizationBillingEmail case final value?)
+          'organization_billing_email': value,
+      };
 }

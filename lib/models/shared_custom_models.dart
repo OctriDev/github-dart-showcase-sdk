@@ -8,38 +8,57 @@ part of 'shared_custom.dart';
 class CustomPropertyValue implements SdkJsonModel {
   /// The name of the property
   final String propertyName;
+
   /// The value assigned to the property
   final CustomPropertyValueValue? value;
 
   const CustomPropertyValue({required this.propertyName, required this.value});
 
-  CustomPropertyValue Function({String propertyName, CustomPropertyValueValue? value}) get copyWith => _copyWith;
+  CustomPropertyValue Function(
+      {String propertyName,
+      CustomPropertyValueValue? value}) get copyWith => _copyWith;
 
   CustomPropertyValue _copyWith({
     Object? propertyName = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => CustomPropertyValue(
-    propertyName: identical(propertyName, sdkOmittedValue) ? this.propertyName : propertyName as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as CustomPropertyValueValue?,
-  );
+  }) =>
+      CustomPropertyValue(
+        propertyName: identical(propertyName, sdkOmittedValue)
+            ? this.propertyName
+            : propertyName as String,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as CustomPropertyValueValue?,
+      );
 
-  factory CustomPropertyValue.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomPropertyValue(
-    propertyName: sdkRequired<String>(json['property_name'] as String?, 'property_name'),
-    value: json['value'] != null ? CustomPropertyValueValue.fromJson(json['value']) : null,
-  ), json);
+  factory CustomPropertyValue.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomPropertyValue(
+            propertyName: sdkRequired<String>(
+                json['property_name'] as String?, 'property_name'),
+            value: json['value'] != null
+                ? CustomPropertyValueValue.fromJson(json['value'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'property_name': propertyName,
-    'value': value?.toJson(),
-  };
+        'property_name': propertyName,
+        'value': value?.toJson(),
+      };
 }
 
 sealed class CustomPropertyValueValue extends SdkUnion {
   const CustomPropertyValueValue();
   factory CustomPropertyValueValue.fromJson(Object? json) {
-    if (json is String) { return CustomPropertyValueValueString(json); }
-    if (json is List) { return CustomPropertyValueValueList(json.map((item) => item as String).toList()); }
+    if (json is String) {
+      return CustomPropertyValueValueString(json);
+    }
+    if (json is List) {
+      return CustomPropertyValueValueList(
+          json.map((item) => item as String).toList());
+    }
     throw FormatException("No variant matched for CustomPropertyValueValue");
   }
 }
@@ -47,11 +66,13 @@ sealed class CustomPropertyValueValue extends SdkUnion {
 final class CustomPropertyValueValueString extends CustomPropertyValueValue {
   final String value;
   const CustomPropertyValueValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class CustomPropertyValueValueList extends CustomPropertyValueValue {
   final List<String> value;
   const CustomPropertyValueValueList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

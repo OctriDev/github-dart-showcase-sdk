@@ -8,32 +8,44 @@ part of 'actions_actions_hosted.dart';
 class ActionsHostedRunnerLimitsPublicIps implements SdkJsonModel {
   /// The maximum number of static public IP addresses that can be used for Hosted Runners.
   final int maximum;
+
   /// The current number of static public IP addresses in use by Hosted Runners.
   final int currentUsage;
 
-  const ActionsHostedRunnerLimitsPublicIps({required this.maximum, required this.currentUsage});
+  const ActionsHostedRunnerLimitsPublicIps(
+      {required this.maximum, required this.currentUsage});
 
-  ActionsHostedRunnerLimitsPublicIps Function({int maximum, int currentUsage}) get copyWith => _copyWith;
+  ActionsHostedRunnerLimitsPublicIps Function({int maximum, int currentUsage})
+      get copyWith => _copyWith;
 
   ActionsHostedRunnerLimitsPublicIps _copyWith({
     Object? maximum = sdkOmittedValue,
     Object? currentUsage = sdkOmittedValue,
-  }) => ActionsHostedRunnerLimitsPublicIps(
-    maximum: identical(maximum, sdkOmittedValue) ? this.maximum : maximum as int,
-    currentUsage: identical(currentUsage, sdkOmittedValue) ? this.currentUsage : currentUsage as int,
-  );
+  }) =>
+      ActionsHostedRunnerLimitsPublicIps(
+        maximum:
+            identical(maximum, sdkOmittedValue) ? this.maximum : maximum as int,
+        currentUsage: identical(currentUsage, sdkOmittedValue)
+            ? this.currentUsage
+            : currentUsage as int,
+      );
 
-  factory ActionsHostedRunnerLimitsPublicIps.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsHostedRunnerLimitsPublicIps(
-    maximum: sdkRequired<int>((json['maximum'] as num?)?.toInt(), 'maximum'),
-    currentUsage: sdkRequired<int>((json['current_usage'] as num?)?.toInt(), 'current_usage'),
-  ), json);
+  factory ActionsHostedRunnerLimitsPublicIps.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsHostedRunnerLimitsPublicIps(
+            maximum:
+                sdkRequired<int>((json['maximum'] as num?)?.toInt(), 'maximum'),
+            currentUsage: sdkRequired<int>(
+                (json['current_usage'] as num?)?.toInt(), 'current_usage'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'maximum': maximum,
-    'current_usage': currentUsage,
-  };
+        'maximum': maximum,
+        'current_usage': currentUsage,
+      };
 }
 
 /// Typed representation of the `ActionsHostedRunnerLimits` API schema.
@@ -43,23 +55,31 @@ class ActionsHostedRunnerLimits implements SdkJsonModel {
 
   const ActionsHostedRunnerLimits({required this.publicIps});
 
-  ActionsHostedRunnerLimits Function({ActionsHostedRunnerLimitsPublicIps publicIps}) get copyWith => _copyWith;
+  ActionsHostedRunnerLimits Function(
+      {ActionsHostedRunnerLimitsPublicIps publicIps}) get copyWith => _copyWith;
 
-  ActionsHostedRunnerLimits _copyWith({Object? publicIps = sdkOmittedValue}) => ActionsHostedRunnerLimits(
-    publicIps: identical(publicIps, sdkOmittedValue) ? this.publicIps : publicIps as ActionsHostedRunnerLimitsPublicIps,
-  );
+  ActionsHostedRunnerLimits _copyWith({Object? publicIps = sdkOmittedValue}) =>
+      ActionsHostedRunnerLimits(
+        publicIps: identical(publicIps, sdkOmittedValue)
+            ? this.publicIps
+            : publicIps as ActionsHostedRunnerLimitsPublicIps,
+      );
 
-  factory ActionsHostedRunnerLimits.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsHostedRunnerLimits(
-    publicIps: sdkRequired<ActionsHostedRunnerLimitsPublicIps>(
-      json['public_ips'] != null ? ActionsHostedRunnerLimitsPublicIps.fromJson(
-        json['public_ips'] as Map<String, dynamic>
-      ) : null,
-      'public_ips',
-    ),
-  ), json);
+  factory ActionsHostedRunnerLimits.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsHostedRunnerLimits(
+            publicIps: sdkRequired<ActionsHostedRunnerLimitsPublicIps>(
+              json['public_ips'] != null
+                  ? ActionsHostedRunnerLimitsPublicIps.fromJson(
+                      json['public_ips'] as Map<String, dynamic>)
+                  : null,
+              'public_ips',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'public_ips': publicIps.toJson(),
-  };
+        'public_ips': publicIps.toJson(),
+      };
 }

@@ -5,183 +5,273 @@ part of 'webhook_pull_request_review_edited.dart';
 
 // webhook_pull_request_review_edited domain models
 /// A git repository
-class WebhookPullRequestReviewEditedPullRequestHeadRepo implements SdkJsonModel {
+class WebhookPullRequestReviewEditedPullRequestHeadRepo
+    implements SdkJsonModel {
   /// Whether to allow auto-merge for pull requests.
   final bool? allowAutoMerge;
+
   /// Whether to allow private forks
   final bool? allowForking;
+
   /// Whether to allow merge commits for pull requests.
   final bool? allowMergeCommit;
+
   /// Whether to allow rebase merges for pull requests.
   final bool? allowRebaseMerge;
+
   /// Whether to allow squash merges for pull requests.
   final bool? allowSquashMerge;
+
   /// Optional `boolean` value serialized in the `allow_update_branch` wire field.
   final bool? allowUpdateBranch;
+
   /// Required `uri-template`-formatted value serialized in the `archive_url` wire field.
   final String archiveUrl;
+
   /// Whether the repository is archived.
   final bool archived;
+
   /// Required `uri-template`-formatted value serialized in the `assignees_url` wire field.
   final String assigneesUrl;
+
   /// Required `uri-template`-formatted value serialized in the `blobs_url` wire field.
   final String blobsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `branches_url` wire field.
   final String branchesUrl;
+
   /// Required `uri`-formatted value serialized in the `clone_url` wire field.
   final String cloneUrl;
+
   /// Required `uri-template`-formatted value serialized in the `collaborators_url` wire field.
   final String collaboratorsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `commits_url` wire field.
   final String commitsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `compare_url` wire field.
   final String compareUrl;
+
   /// Required `uri-template`-formatted value serialized in the `contents_url` wire field.
   final String contentsUrl;
+
   /// Required `uri`-formatted value serialized in the `contributors_url` wire field.
   final String contributorsUrl;
+
   /// Required API value serialized in the `created_at` wire field.
   final WebhookPullRequestReviewEditedPullRequestHeadRepoCreatedAt createdAt;
+
   /// The default branch of the repository.
   final String defaultBranch;
+
   /// Whether to delete head branches when pull requests are merged
   final bool? deleteBranchOnMerge;
+
   /// Required `uri`-formatted value serialized in the `deployments_url` wire field.
   final String deploymentsUrl;
+
   /// Required `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Returns whether or not this repository is disabled.
   final bool? disabled;
+
   /// Required `uri`-formatted value serialized in the `downloads_url` wire field.
   final String downloadsUrl;
+
   /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
+
   /// Required `boolean` value serialized in the `fork` wire field.
   final bool fork;
+
   /// Required `integer` value serialized in the `forks` wire field.
   final int forks;
+
   /// Required `integer` value serialized in the `forks_count` wire field.
   final int forksCount;
+
   /// Required `uri`-formatted value serialized in the `forks_url` wire field.
   final String forksUrl;
+
   /// Required `string` value serialized in the `full_name` wire field.
   final String fullName;
+
   /// Required `uri-template`-formatted value serialized in the `git_commits_url` wire field.
   final String gitCommitsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `git_refs_url` wire field.
   final String gitRefsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `git_tags_url` wire field.
   final String gitTagsUrl;
+
   /// Required `uri`-formatted value serialized in the `git_url` wire field.
   final String gitUrl;
+
   /// Whether downloads are enabled.
   final bool hasDownloads;
+
   /// Whether issues are enabled.
   final bool hasIssues;
+
   /// Required `boolean` value serialized in the `has_pages` wire field.
   final bool hasPages;
+
   /// Whether projects are enabled.
   final bool hasProjects;
+
   /// Whether the wiki is enabled.
   final bool hasWiki;
+
   /// Required `string` value serialized in the `homepage` wire field.
   final String? homepage;
+
   /// Required `uri`-formatted value serialized in the `hooks_url` wire field.
   final String hooksUrl;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Unique identifier of the repository
   final int id;
+
   /// Optional `boolean` value serialized in the `is_template` wire field.
   final bool? isTemplate;
+
   /// Required `uri-template`-formatted value serialized in the `issue_comment_url` wire field.
   final String issueCommentUrl;
+
   /// Required `uri-template`-formatted value serialized in the `issue_events_url` wire field.
   final String issueEventsUrl;
+
   /// Required `uri-template`-formatted value serialized in the `issues_url` wire field.
   final String issuesUrl;
+
   /// Required `uri-template`-formatted value serialized in the `keys_url` wire field.
   final String keysUrl;
+
   /// Required `uri-template`-formatted value serialized in the `labels_url` wire field.
   final String labelsUrl;
+
   /// Required `string` value serialized in the `language` wire field.
   final String? language;
+
   /// Required `uri`-formatted value serialized in the `languages_url` wire field.
   final String languagesUrl;
+
   /// Required object value serialized in the `license` wire field.
   final WebhookPullRequestReviewEditedPullRequestHeadRepoLicense? license;
+
   /// Optional `string` value serialized in the `master_branch` wire field.
   final String? masterBranch;
+
   /// Required `uri`-formatted value serialized in the `merges_url` wire field.
   final String mergesUrl;
+
   /// Required `uri-template`-formatted value serialized in the `milestones_url` wire field.
   final String milestonesUrl;
+
   /// Required `uri`-formatted value serialized in the `mirror_url` wire field.
   final String? mirrorUrl;
+
   /// The name of the repository.
   final String name;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `uri-template`-formatted value serialized in the `notifications_url` wire field.
   final String notificationsUrl;
+
   /// Required `integer` value serialized in the `open_issues` wire field.
   final int openIssues;
+
   /// Required `integer` value serialized in the `open_issues_count` wire field.
   final int openIssuesCount;
+
   /// Optional `string` value serialized in the `organization` wire field.
   final String? organization;
+
   /// Required object value serialized in the `owner` wire field.
   final WebhookPullRequestReviewEditedPullRequestHeadRepoOwner? owner;
+
   /// Optional object value serialized in the `permissions` wire field.
-  final WebhookPullRequestReviewEditedPullRequestHeadRepoPermissions? permissions;
+  final WebhookPullRequestReviewEditedPullRequestHeadRepoPermissions?
+      permissions;
+
   /// Whether the repository is private or public.
   final bool private;
+
   /// Optional `boolean` value serialized in the `public` wire field.
   final bool? public;
+
   /// Required `uri-template`-formatted value serialized in the `pulls_url` wire field.
   final String pullsUrl;
+
   /// Required API value serialized in the `pushed_at` wire field.
   final WebhookPullRequestReviewEditedPullRequestHeadRepoPushedAt? pushedAt;
+
   /// Required `uri-template`-formatted value serialized in the `releases_url` wire field.
   final String releasesUrl;
+
   /// Optional `string` value serialized in the `role_name` wire field.
   final String? roleName;
+
   /// Required `integer` value serialized in the `size` wire field.
   final int size;
+
   /// Required `string` value serialized in the `ssh_url` wire field.
   final String sshUrl;
+
   /// Optional `integer` value serialized in the `stargazers` wire field.
   final int? stargazers;
+
   /// Required `integer` value serialized in the `stargazers_count` wire field.
   final int stargazersCount;
+
   /// Required `uri`-formatted value serialized in the `stargazers_url` wire field.
   final String stargazersUrl;
+
   /// Required `uri-template`-formatted value serialized in the `statuses_url` wire field.
   final String statusesUrl;
+
   /// Required `uri`-formatted value serialized in the `subscribers_url` wire field.
   final String subscribersUrl;
+
   /// Required `uri`-formatted value serialized in the `subscription_url` wire field.
   final String subscriptionUrl;
+
   /// Required `uri`-formatted value serialized in the `svn_url` wire field.
   final String svnUrl;
+
   /// Required `uri`-formatted value serialized in the `tags_url` wire field.
   final String tagsUrl;
+
   /// Required `uri`-formatted value serialized in the `teams_url` wire field.
   final String teamsUrl;
+
   /// Required array value serialized in the `topics` wire field.
   final List<String> topics;
+
   /// Required `uri-template`-formatted value serialized in the `trees_url` wire field.
   final String treesUrl;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required enumerated value serialized in the `visibility` wire field.
   final WebhookPullRequestReviewEditedPullRequestHeadRepoVisibility visibility;
+
   /// Required `integer` value serialized in the `watchers` wire field.
   final int watchers;
+
   /// Required `integer` value serialized in the `watchers_count` wire field.
   final int watchersCount;
 
@@ -459,323 +549,557 @@ class WebhookPullRequestReviewEditedPullRequestHeadRepo implements SdkJsonModel 
     Object? visibility = sdkOmittedValue,
     Object? watchers = sdkOmittedValue,
     Object? watchersCount = sdkOmittedValue,
-  }) => WebhookPullRequestReviewEditedPullRequestHeadRepo(
-    allowAutoMerge: identical(allowAutoMerge, sdkOmittedValue) ? this.allowAutoMerge : allowAutoMerge as bool?,
-    allowForking: identical(allowForking, sdkOmittedValue) ? this.allowForking : allowForking as bool?,
-    allowMergeCommit: identical(allowMergeCommit, sdkOmittedValue) ? this.allowMergeCommit : allowMergeCommit as bool?,
-    allowRebaseMerge: identical(allowRebaseMerge, sdkOmittedValue) ? this.allowRebaseMerge : allowRebaseMerge as bool?,
-    allowSquashMerge: identical(allowSquashMerge, sdkOmittedValue) ? this.allowSquashMerge : allowSquashMerge as bool?,
-    allowUpdateBranch: identical(
-      allowUpdateBranch,
-      sdkOmittedValue,
-    ) ? this.allowUpdateBranch : allowUpdateBranch as bool?,
-    archiveUrl: identical(archiveUrl, sdkOmittedValue) ? this.archiveUrl : archiveUrl as String,
-    archived: identical(archived, sdkOmittedValue) ? this.archived : archived as bool,
-    assigneesUrl: identical(assigneesUrl, sdkOmittedValue) ? this.assigneesUrl : assigneesUrl as String,
-    blobsUrl: identical(blobsUrl, sdkOmittedValue) ? this.blobsUrl : blobsUrl as String,
-    branchesUrl: identical(branchesUrl, sdkOmittedValue) ? this.branchesUrl : branchesUrl as String,
-    cloneUrl: identical(cloneUrl, sdkOmittedValue) ? this.cloneUrl : cloneUrl as String,
-    collaboratorsUrl: identical(collaboratorsUrl, sdkOmittedValue) ? this.collaboratorsUrl : collaboratorsUrl as String,
-    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String,
-    commitsUrl: identical(commitsUrl, sdkOmittedValue) ? this.commitsUrl : commitsUrl as String,
-    compareUrl: identical(compareUrl, sdkOmittedValue) ? this.compareUrl : compareUrl as String,
-    contentsUrl: identical(contentsUrl, sdkOmittedValue) ? this.contentsUrl : contentsUrl as String,
-    contributorsUrl: identical(contributorsUrl, sdkOmittedValue) ? this.contributorsUrl : contributorsUrl as String,
-    createdAt: identical(
-      createdAt,
-      sdkOmittedValue,
-    ) ? this.createdAt : createdAt as WebhookPullRequestReviewEditedPullRequestHeadRepoCreatedAt,
-    defaultBranch: identical(defaultBranch, sdkOmittedValue) ? this.defaultBranch : defaultBranch as String,
-    deleteBranchOnMerge: identical(
-      deleteBranchOnMerge,
-      sdkOmittedValue,
-    ) ? this.deleteBranchOnMerge : deleteBranchOnMerge as bool?,
-    deploymentsUrl: identical(deploymentsUrl, sdkOmittedValue) ? this.deploymentsUrl : deploymentsUrl as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    disabled: identical(disabled, sdkOmittedValue) ? this.disabled : disabled as bool?,
-    downloadsUrl: identical(downloadsUrl, sdkOmittedValue) ? this.downloadsUrl : downloadsUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    fork: identical(fork, sdkOmittedValue) ? this.fork : fork as bool,
-    forks: identical(forks, sdkOmittedValue) ? this.forks : forks as int,
-    forksCount: identical(forksCount, sdkOmittedValue) ? this.forksCount : forksCount as int,
-    forksUrl: identical(forksUrl, sdkOmittedValue) ? this.forksUrl : forksUrl as String,
-    fullName: identical(fullName, sdkOmittedValue) ? this.fullName : fullName as String,
-    gitCommitsUrl: identical(gitCommitsUrl, sdkOmittedValue) ? this.gitCommitsUrl : gitCommitsUrl as String,
-    gitRefsUrl: identical(gitRefsUrl, sdkOmittedValue) ? this.gitRefsUrl : gitRefsUrl as String,
-    gitTagsUrl: identical(gitTagsUrl, sdkOmittedValue) ? this.gitTagsUrl : gitTagsUrl as String,
-    gitUrl: identical(gitUrl, sdkOmittedValue) ? this.gitUrl : gitUrl as String,
-    hasDownloads: identical(hasDownloads, sdkOmittedValue) ? this.hasDownloads : hasDownloads as bool,
-    hasIssues: identical(hasIssues, sdkOmittedValue) ? this.hasIssues : hasIssues as bool,
-    hasPages: identical(hasPages, sdkOmittedValue) ? this.hasPages : hasPages as bool,
-    hasProjects: identical(hasProjects, sdkOmittedValue) ? this.hasProjects : hasProjects as bool,
-    hasWiki: identical(hasWiki, sdkOmittedValue) ? this.hasWiki : hasWiki as bool,
-    homepage: identical(homepage, sdkOmittedValue) ? this.homepage : homepage as String?,
-    hooksUrl: identical(hooksUrl, sdkOmittedValue) ? this.hooksUrl : hooksUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    isTemplate: identical(isTemplate, sdkOmittedValue) ? this.isTemplate : isTemplate as bool?,
-    issueCommentUrl: identical(issueCommentUrl, sdkOmittedValue) ? this.issueCommentUrl : issueCommentUrl as String,
-    issueEventsUrl: identical(issueEventsUrl, sdkOmittedValue) ? this.issueEventsUrl : issueEventsUrl as String,
-    issuesUrl: identical(issuesUrl, sdkOmittedValue) ? this.issuesUrl : issuesUrl as String,
-    keysUrl: identical(keysUrl, sdkOmittedValue) ? this.keysUrl : keysUrl as String,
-    labelsUrl: identical(labelsUrl, sdkOmittedValue) ? this.labelsUrl : labelsUrl as String,
-    language: identical(language, sdkOmittedValue) ? this.language : language as String?,
-    languagesUrl: identical(languagesUrl, sdkOmittedValue) ? this.languagesUrl : languagesUrl as String,
-    license: identical(
-      license,
-      sdkOmittedValue,
-    ) ? this.license : license as WebhookPullRequestReviewEditedPullRequestHeadRepoLicense?,
-    masterBranch: identical(masterBranch, sdkOmittedValue) ? this.masterBranch : masterBranch as String?,
-    mergesUrl: identical(mergesUrl, sdkOmittedValue) ? this.mergesUrl : mergesUrl as String,
-    milestonesUrl: identical(milestonesUrl, sdkOmittedValue) ? this.milestonesUrl : milestonesUrl as String,
-    mirrorUrl: identical(mirrorUrl, sdkOmittedValue) ? this.mirrorUrl : mirrorUrl as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    notificationsUrl: identical(notificationsUrl, sdkOmittedValue) ? this.notificationsUrl : notificationsUrl as String,
-    openIssues: identical(openIssues, sdkOmittedValue) ? this.openIssues : openIssues as int,
-    openIssuesCount: identical(openIssuesCount, sdkOmittedValue) ? this.openIssuesCount : openIssuesCount as int,
-    organization: identical(organization, sdkOmittedValue) ? this.organization : organization as String?,
-    owner: identical(
-      owner,
-      sdkOmittedValue,
-    ) ? this.owner : owner as WebhookPullRequestReviewEditedPullRequestHeadRepoOwner?,
-    permissions: identical(
-      permissions,
-      sdkOmittedValue,
-    ) ? this.permissions : permissions as WebhookPullRequestReviewEditedPullRequestHeadRepoPermissions?,
-    private: identical(private, sdkOmittedValue) ? this.private : private as bool,
-    public: identical(public, sdkOmittedValue) ? this.public : public as bool?,
-    pullsUrl: identical(pullsUrl, sdkOmittedValue) ? this.pullsUrl : pullsUrl as String,
-    pushedAt: identical(
-      pushedAt,
-      sdkOmittedValue,
-    ) ? this.pushedAt : pushedAt as WebhookPullRequestReviewEditedPullRequestHeadRepoPushedAt?,
-    releasesUrl: identical(releasesUrl, sdkOmittedValue) ? this.releasesUrl : releasesUrl as String,
-    roleName: identical(roleName, sdkOmittedValue) ? this.roleName : roleName as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int,
-    sshUrl: identical(sshUrl, sdkOmittedValue) ? this.sshUrl : sshUrl as String,
-    stargazers: identical(stargazers, sdkOmittedValue) ? this.stargazers : stargazers as int?,
-    stargazersCount: identical(stargazersCount, sdkOmittedValue) ? this.stargazersCount : stargazersCount as int,
-    stargazersUrl: identical(stargazersUrl, sdkOmittedValue) ? this.stargazersUrl : stargazersUrl as String,
-    statusesUrl: identical(statusesUrl, sdkOmittedValue) ? this.statusesUrl : statusesUrl as String,
-    subscribersUrl: identical(subscribersUrl, sdkOmittedValue) ? this.subscribersUrl : subscribersUrl as String,
-    subscriptionUrl: identical(subscriptionUrl, sdkOmittedValue) ? this.subscriptionUrl : subscriptionUrl as String,
-    svnUrl: identical(svnUrl, sdkOmittedValue) ? this.svnUrl : svnUrl as String,
-    tagsUrl: identical(tagsUrl, sdkOmittedValue) ? this.tagsUrl : tagsUrl as String,
-    teamsUrl: identical(teamsUrl, sdkOmittedValue) ? this.teamsUrl : teamsUrl as String,
-    topics: identical(topics, sdkOmittedValue) ? this.topics : topics as List<String>,
-    treesUrl: identical(treesUrl, sdkOmittedValue) ? this.treesUrl : treesUrl as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as WebhookPullRequestReviewEditedPullRequestHeadRepoVisibility,
-    watchers: identical(watchers, sdkOmittedValue) ? this.watchers : watchers as int,
-    watchersCount: identical(watchersCount, sdkOmittedValue) ? this.watchersCount : watchersCount as int,
-  );
+  }) =>
+      WebhookPullRequestReviewEditedPullRequestHeadRepo(
+        allowAutoMerge: identical(allowAutoMerge, sdkOmittedValue)
+            ? this.allowAutoMerge
+            : allowAutoMerge as bool?,
+        allowForking: identical(allowForking, sdkOmittedValue)
+            ? this.allowForking
+            : allowForking as bool?,
+        allowMergeCommit: identical(allowMergeCommit, sdkOmittedValue)
+            ? this.allowMergeCommit
+            : allowMergeCommit as bool?,
+        allowRebaseMerge: identical(allowRebaseMerge, sdkOmittedValue)
+            ? this.allowRebaseMerge
+            : allowRebaseMerge as bool?,
+        allowSquashMerge: identical(allowSquashMerge, sdkOmittedValue)
+            ? this.allowSquashMerge
+            : allowSquashMerge as bool?,
+        allowUpdateBranch: identical(
+          allowUpdateBranch,
+          sdkOmittedValue,
+        )
+            ? this.allowUpdateBranch
+            : allowUpdateBranch as bool?,
+        archiveUrl: identical(archiveUrl, sdkOmittedValue)
+            ? this.archiveUrl
+            : archiveUrl as String,
+        archived: identical(archived, sdkOmittedValue)
+            ? this.archived
+            : archived as bool,
+        assigneesUrl: identical(assigneesUrl, sdkOmittedValue)
+            ? this.assigneesUrl
+            : assigneesUrl as String,
+        blobsUrl: identical(blobsUrl, sdkOmittedValue)
+            ? this.blobsUrl
+            : blobsUrl as String,
+        branchesUrl: identical(branchesUrl, sdkOmittedValue)
+            ? this.branchesUrl
+            : branchesUrl as String,
+        cloneUrl: identical(cloneUrl, sdkOmittedValue)
+            ? this.cloneUrl
+            : cloneUrl as String,
+        collaboratorsUrl: identical(collaboratorsUrl, sdkOmittedValue)
+            ? this.collaboratorsUrl
+            : collaboratorsUrl as String,
+        commentsUrl: identical(commentsUrl, sdkOmittedValue)
+            ? this.commentsUrl
+            : commentsUrl as String,
+        commitsUrl: identical(commitsUrl, sdkOmittedValue)
+            ? this.commitsUrl
+            : commitsUrl as String,
+        compareUrl: identical(compareUrl, sdkOmittedValue)
+            ? this.compareUrl
+            : compareUrl as String,
+        contentsUrl: identical(contentsUrl, sdkOmittedValue)
+            ? this.contentsUrl
+            : contentsUrl as String,
+        contributorsUrl: identical(contributorsUrl, sdkOmittedValue)
+            ? this.contributorsUrl
+            : contributorsUrl as String,
+        createdAt: identical(
+          createdAt,
+          sdkOmittedValue,
+        )
+            ? this.createdAt
+            : createdAt
+                as WebhookPullRequestReviewEditedPullRequestHeadRepoCreatedAt,
+        defaultBranch: identical(defaultBranch, sdkOmittedValue)
+            ? this.defaultBranch
+            : defaultBranch as String,
+        deleteBranchOnMerge: identical(
+          deleteBranchOnMerge,
+          sdkOmittedValue,
+        )
+            ? this.deleteBranchOnMerge
+            : deleteBranchOnMerge as bool?,
+        deploymentsUrl: identical(deploymentsUrl, sdkOmittedValue)
+            ? this.deploymentsUrl
+            : deploymentsUrl as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        disabled: identical(disabled, sdkOmittedValue)
+            ? this.disabled
+            : disabled as bool?,
+        downloadsUrl: identical(downloadsUrl, sdkOmittedValue)
+            ? this.downloadsUrl
+            : downloadsUrl as String,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        fork: identical(fork, sdkOmittedValue) ? this.fork : fork as bool,
+        forks: identical(forks, sdkOmittedValue) ? this.forks : forks as int,
+        forksCount: identical(forksCount, sdkOmittedValue)
+            ? this.forksCount
+            : forksCount as int,
+        forksUrl: identical(forksUrl, sdkOmittedValue)
+            ? this.forksUrl
+            : forksUrl as String,
+        fullName: identical(fullName, sdkOmittedValue)
+            ? this.fullName
+            : fullName as String,
+        gitCommitsUrl: identical(gitCommitsUrl, sdkOmittedValue)
+            ? this.gitCommitsUrl
+            : gitCommitsUrl as String,
+        gitRefsUrl: identical(gitRefsUrl, sdkOmittedValue)
+            ? this.gitRefsUrl
+            : gitRefsUrl as String,
+        gitTagsUrl: identical(gitTagsUrl, sdkOmittedValue)
+            ? this.gitTagsUrl
+            : gitTagsUrl as String,
+        gitUrl:
+            identical(gitUrl, sdkOmittedValue) ? this.gitUrl : gitUrl as String,
+        hasDownloads: identical(hasDownloads, sdkOmittedValue)
+            ? this.hasDownloads
+            : hasDownloads as bool,
+        hasIssues: identical(hasIssues, sdkOmittedValue)
+            ? this.hasIssues
+            : hasIssues as bool,
+        hasPages: identical(hasPages, sdkOmittedValue)
+            ? this.hasPages
+            : hasPages as bool,
+        hasProjects: identical(hasProjects, sdkOmittedValue)
+            ? this.hasProjects
+            : hasProjects as bool,
+        hasWiki: identical(hasWiki, sdkOmittedValue)
+            ? this.hasWiki
+            : hasWiki as bool,
+        homepage: identical(homepage, sdkOmittedValue)
+            ? this.homepage
+            : homepage as String?,
+        hooksUrl: identical(hooksUrl, sdkOmittedValue)
+            ? this.hooksUrl
+            : hooksUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        isTemplate: identical(isTemplate, sdkOmittedValue)
+            ? this.isTemplate
+            : isTemplate as bool?,
+        issueCommentUrl: identical(issueCommentUrl, sdkOmittedValue)
+            ? this.issueCommentUrl
+            : issueCommentUrl as String,
+        issueEventsUrl: identical(issueEventsUrl, sdkOmittedValue)
+            ? this.issueEventsUrl
+            : issueEventsUrl as String,
+        issuesUrl: identical(issuesUrl, sdkOmittedValue)
+            ? this.issuesUrl
+            : issuesUrl as String,
+        keysUrl: identical(keysUrl, sdkOmittedValue)
+            ? this.keysUrl
+            : keysUrl as String,
+        labelsUrl: identical(labelsUrl, sdkOmittedValue)
+            ? this.labelsUrl
+            : labelsUrl as String,
+        language: identical(language, sdkOmittedValue)
+            ? this.language
+            : language as String?,
+        languagesUrl: identical(languagesUrl, sdkOmittedValue)
+            ? this.languagesUrl
+            : languagesUrl as String,
+        license: identical(
+          license,
+          sdkOmittedValue,
+        )
+            ? this.license
+            : license
+                as WebhookPullRequestReviewEditedPullRequestHeadRepoLicense?,
+        masterBranch: identical(masterBranch, sdkOmittedValue)
+            ? this.masterBranch
+            : masterBranch as String?,
+        mergesUrl: identical(mergesUrl, sdkOmittedValue)
+            ? this.mergesUrl
+            : mergesUrl as String,
+        milestonesUrl: identical(milestonesUrl, sdkOmittedValue)
+            ? this.milestonesUrl
+            : milestonesUrl as String,
+        mirrorUrl: identical(mirrorUrl, sdkOmittedValue)
+            ? this.mirrorUrl
+            : mirrorUrl as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        notificationsUrl: identical(notificationsUrl, sdkOmittedValue)
+            ? this.notificationsUrl
+            : notificationsUrl as String,
+        openIssues: identical(openIssues, sdkOmittedValue)
+            ? this.openIssues
+            : openIssues as int,
+        openIssuesCount: identical(openIssuesCount, sdkOmittedValue)
+            ? this.openIssuesCount
+            : openIssuesCount as int,
+        organization: identical(organization, sdkOmittedValue)
+            ? this.organization
+            : organization as String?,
+        owner: identical(
+          owner,
+          sdkOmittedValue,
+        )
+            ? this.owner
+            : owner as WebhookPullRequestReviewEditedPullRequestHeadRepoOwner?,
+        permissions: identical(
+          permissions,
+          sdkOmittedValue,
+        )
+            ? this.permissions
+            : permissions
+                as WebhookPullRequestReviewEditedPullRequestHeadRepoPermissions?,
+        private: identical(private, sdkOmittedValue)
+            ? this.private
+            : private as bool,
+        public:
+            identical(public, sdkOmittedValue) ? this.public : public as bool?,
+        pullsUrl: identical(pullsUrl, sdkOmittedValue)
+            ? this.pullsUrl
+            : pullsUrl as String,
+        pushedAt: identical(
+          pushedAt,
+          sdkOmittedValue,
+        )
+            ? this.pushedAt
+            : pushedAt
+                as WebhookPullRequestReviewEditedPullRequestHeadRepoPushedAt?,
+        releasesUrl: identical(releasesUrl, sdkOmittedValue)
+            ? this.releasesUrl
+            : releasesUrl as String,
+        roleName: identical(roleName, sdkOmittedValue)
+            ? this.roleName
+            : roleName as String?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int,
+        sshUrl:
+            identical(sshUrl, sdkOmittedValue) ? this.sshUrl : sshUrl as String,
+        stargazers: identical(stargazers, sdkOmittedValue)
+            ? this.stargazers
+            : stargazers as int?,
+        stargazersCount: identical(stargazersCount, sdkOmittedValue)
+            ? this.stargazersCount
+            : stargazersCount as int,
+        stargazersUrl: identical(stargazersUrl, sdkOmittedValue)
+            ? this.stargazersUrl
+            : stargazersUrl as String,
+        statusesUrl: identical(statusesUrl, sdkOmittedValue)
+            ? this.statusesUrl
+            : statusesUrl as String,
+        subscribersUrl: identical(subscribersUrl, sdkOmittedValue)
+            ? this.subscribersUrl
+            : subscribersUrl as String,
+        subscriptionUrl: identical(subscriptionUrl, sdkOmittedValue)
+            ? this.subscriptionUrl
+            : subscriptionUrl as String,
+        svnUrl:
+            identical(svnUrl, sdkOmittedValue) ? this.svnUrl : svnUrl as String,
+        tagsUrl: identical(tagsUrl, sdkOmittedValue)
+            ? this.tagsUrl
+            : tagsUrl as String,
+        teamsUrl: identical(teamsUrl, sdkOmittedValue)
+            ? this.teamsUrl
+            : teamsUrl as String,
+        topics: identical(topics, sdkOmittedValue)
+            ? this.topics
+            : topics as List<String>,
+        treesUrl: identical(treesUrl, sdkOmittedValue)
+            ? this.treesUrl
+            : treesUrl as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility
+                as WebhookPullRequestReviewEditedPullRequestHeadRepoVisibility,
+        watchers: identical(watchers, sdkOmittedValue)
+            ? this.watchers
+            : watchers as int,
+        watchersCount: identical(watchersCount, sdkOmittedValue)
+            ? this.watchersCount
+            : watchersCount as int,
+      );
 
-  factory WebhookPullRequestReviewEditedPullRequestHeadRepo.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewEditedPullRequestHeadRepo(
-    allowAutoMerge: json['allow_auto_merge'] as bool?,
-    allowForking: json['allow_forking'] as bool?,
-    allowMergeCommit: json['allow_merge_commit'] as bool?,
-    allowRebaseMerge: json['allow_rebase_merge'] as bool?,
-    allowSquashMerge: json['allow_squash_merge'] as bool?,
-    allowUpdateBranch: json['allow_update_branch'] as bool?,
-    archiveUrl: sdkRequired<String>(json['archive_url'] as String?, 'archive_url'),
-    archived: sdkRequired<bool>(json['archived'] as bool?, 'archived'),
-    assigneesUrl: sdkRequired<String>(json['assignees_url'] as String?, 'assignees_url'),
-    blobsUrl: sdkRequired<String>(json['blobs_url'] as String?, 'blobs_url'),
-    branchesUrl: sdkRequired<String>(json['branches_url'] as String?, 'branches_url'),
-    cloneUrl: sdkRequired<String>(json['clone_url'] as String?, 'clone_url'),
-    collaboratorsUrl: sdkRequired<String>(json['collaborators_url'] as String?, 'collaborators_url'),
-    commentsUrl: sdkRequired<String>(json['comments_url'] as String?, 'comments_url'),
-    commitsUrl: sdkRequired<String>(json['commits_url'] as String?, 'commits_url'),
-    compareUrl: sdkRequired<String>(json['compare_url'] as String?, 'compare_url'),
-    contentsUrl: sdkRequired<String>(json['contents_url'] as String?, 'contents_url'),
-    contributorsUrl: sdkRequired<String>(json['contributors_url'] as String?, 'contributors_url'),
-    createdAt: sdkRequired<WebhookPullRequestReviewEditedPullRequestHeadRepoCreatedAt>(
-      json['created_at'] != null
-        ? WebhookPullRequestReviewEditedPullRequestHeadRepoCreatedAt.fromJson(json['created_at'])
-        : null,
-      'created_at',
-    ),
-    defaultBranch: sdkRequired<String>(json['default_branch'] as String?, 'default_branch'),
-    deleteBranchOnMerge: json['delete_branch_on_merge'] as bool?,
-    deploymentsUrl: sdkRequired<String>(json['deployments_url'] as String?, 'deployments_url'),
-    description: json['description'] as String?,
-    disabled: json['disabled'] as bool?,
-    downloadsUrl: sdkRequired<String>(json['downloads_url'] as String?, 'downloads_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    fork: sdkRequired<bool>(json['fork'] as bool?, 'fork'),
-    forks: sdkRequired<int>((json['forks'] as num?)?.toInt(), 'forks'),
-    forksCount: sdkRequired<int>((json['forks_count'] as num?)?.toInt(), 'forks_count'),
-    forksUrl: sdkRequired<String>(json['forks_url'] as String?, 'forks_url'),
-    fullName: sdkRequired<String>(json['full_name'] as String?, 'full_name'),
-    gitCommitsUrl: sdkRequired<String>(json['git_commits_url'] as String?, 'git_commits_url'),
-    gitRefsUrl: sdkRequired<String>(json['git_refs_url'] as String?, 'git_refs_url'),
-    gitTagsUrl: sdkRequired<String>(json['git_tags_url'] as String?, 'git_tags_url'),
-    gitUrl: sdkRequired<String>(json['git_url'] as String?, 'git_url'),
-    hasDownloads: sdkRequired<bool>(json['has_downloads'] as bool?, 'has_downloads'),
-    hasIssues: sdkRequired<bool>(json['has_issues'] as bool?, 'has_issues'),
-    hasPages: sdkRequired<bool>(json['has_pages'] as bool?, 'has_pages'),
-    hasProjects: sdkRequired<bool>(json['has_projects'] as bool?, 'has_projects'),
-    hasWiki: sdkRequired<bool>(json['has_wiki'] as bool?, 'has_wiki'),
-    homepage: json['homepage'] as String?,
-    hooksUrl: sdkRequired<String>(json['hooks_url'] as String?, 'hooks_url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    isTemplate: json['is_template'] as bool?,
-    issueCommentUrl: sdkRequired<String>(json['issue_comment_url'] as String?, 'issue_comment_url'),
-    issueEventsUrl: sdkRequired<String>(json['issue_events_url'] as String?, 'issue_events_url'),
-    issuesUrl: sdkRequired<String>(json['issues_url'] as String?, 'issues_url'),
-    keysUrl: sdkRequired<String>(json['keys_url'] as String?, 'keys_url'),
-    labelsUrl: sdkRequired<String>(json['labels_url'] as String?, 'labels_url'),
-    language: json['language'] as String?,
-    languagesUrl: sdkRequired<String>(json['languages_url'] as String?, 'languages_url'),
-    license: json['license'] != null
-      ? WebhookPullRequestReviewEditedPullRequestHeadRepoLicense.fromJson(json['license'] as Map<String, dynamic>)
-      : null,
-    masterBranch: json['master_branch'] as String?,
-    mergesUrl: sdkRequired<String>(json['merges_url'] as String?, 'merges_url'),
-    milestonesUrl: sdkRequired<String>(json['milestones_url'] as String?, 'milestones_url'),
-    mirrorUrl: json['mirror_url'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    notificationsUrl: sdkRequired<String>(json['notifications_url'] as String?, 'notifications_url'),
-    openIssues: sdkRequired<int>((json['open_issues'] as num?)?.toInt(), 'open_issues'),
-    openIssuesCount: sdkRequired<int>((json['open_issues_count'] as num?)?.toInt(), 'open_issues_count'),
-    organization: json['organization'] as String?,
-    owner: json['owner'] != null
-      ? WebhookPullRequestReviewEditedPullRequestHeadRepoOwner.fromJson(json['owner'] as Map<String, dynamic>)
-      : null,
-    permissions: json['permissions'] != null ? WebhookPullRequestReviewEditedPullRequestHeadRepoPermissions.fromJson(
-      json['permissions'] as Map<String, dynamic>
-    ) : null,
-    private: sdkRequired<bool>(json['private'] as bool?, 'private'),
-    public: json['public'] as bool?,
-    pullsUrl: sdkRequired<String>(json['pulls_url'] as String?, 'pulls_url'),
-    pushedAt: json['pushed_at'] != null
-      ? WebhookPullRequestReviewEditedPullRequestHeadRepoPushedAt.fromJson(json['pushed_at'])
-      : null,
-    releasesUrl: sdkRequired<String>(json['releases_url'] as String?, 'releases_url'),
-    roleName: json['role_name'] as String?,
-    size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
-    sshUrl: sdkRequired<String>(json['ssh_url'] as String?, 'ssh_url'),
-    stargazers: (json['stargazers'] as num?)?.toInt(),
-    stargazersCount: sdkRequired<int>((json['stargazers_count'] as num?)?.toInt(), 'stargazers_count'),
-    stargazersUrl: sdkRequired<String>(json['stargazers_url'] as String?, 'stargazers_url'),
-    statusesUrl: sdkRequired<String>(json['statuses_url'] as String?, 'statuses_url'),
-    subscribersUrl: sdkRequired<String>(json['subscribers_url'] as String?, 'subscribers_url'),
-    subscriptionUrl: sdkRequired<String>(json['subscription_url'] as String?, 'subscription_url'),
-    svnUrl: sdkRequired<String>(json['svn_url'] as String?, 'svn_url'),
-    tagsUrl: sdkRequired<String>(json['tags_url'] as String?, 'tags_url'),
-    teamsUrl: sdkRequired<String>(json['teams_url'] as String?, 'teams_url'),
-    topics: sdkRequired<List<String>>((json['topics'] as List?)?.map((e) => e as String).toList(), 'topics'),
-    treesUrl: sdkRequired<String>(json['trees_url'] as String?, 'trees_url'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    visibility: sdkRequired<WebhookPullRequestReviewEditedPullRequestHeadRepoVisibility>(
-      json['visibility'] != null
-        ? WebhookPullRequestReviewEditedPullRequestHeadRepoVisibility.fromJson(json['visibility'] as String)
-        : null,
-      'visibility',
-    ),
-    watchers: sdkRequired<int>((json['watchers'] as num?)?.toInt(), 'watchers'),
-    watchersCount: sdkRequired<int>((json['watchers_count'] as num?)?.toInt(), 'watchers_count'),
-  ), json);
+  factory WebhookPullRequestReviewEditedPullRequestHeadRepo.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewEditedPullRequestHeadRepo(
+            allowAutoMerge: json['allow_auto_merge'] as bool?,
+            allowForking: json['allow_forking'] as bool?,
+            allowMergeCommit: json['allow_merge_commit'] as bool?,
+            allowRebaseMerge: json['allow_rebase_merge'] as bool?,
+            allowSquashMerge: json['allow_squash_merge'] as bool?,
+            allowUpdateBranch: json['allow_update_branch'] as bool?,
+            archiveUrl: sdkRequired<String>(
+                json['archive_url'] as String?, 'archive_url'),
+            archived: sdkRequired<bool>(json['archived'] as bool?, 'archived'),
+            assigneesUrl: sdkRequired<String>(
+                json['assignees_url'] as String?, 'assignees_url'),
+            blobsUrl:
+                sdkRequired<String>(json['blobs_url'] as String?, 'blobs_url'),
+            branchesUrl: sdkRequired<String>(
+                json['branches_url'] as String?, 'branches_url'),
+            cloneUrl:
+                sdkRequired<String>(json['clone_url'] as String?, 'clone_url'),
+            collaboratorsUrl: sdkRequired<String>(
+                json['collaborators_url'] as String?, 'collaborators_url'),
+            commentsUrl: sdkRequired<String>(
+                json['comments_url'] as String?, 'comments_url'),
+            commitsUrl: sdkRequired<String>(
+                json['commits_url'] as String?, 'commits_url'),
+            compareUrl: sdkRequired<String>(
+                json['compare_url'] as String?, 'compare_url'),
+            contentsUrl: sdkRequired<String>(
+                json['contents_url'] as String?, 'contents_url'),
+            contributorsUrl: sdkRequired<String>(
+                json['contributors_url'] as String?, 'contributors_url'),
+            createdAt: sdkRequired<
+                WebhookPullRequestReviewEditedPullRequestHeadRepoCreatedAt>(
+              json['created_at'] != null
+                  ? WebhookPullRequestReviewEditedPullRequestHeadRepoCreatedAt
+                      .fromJson(json['created_at'])
+                  : null,
+              'created_at',
+            ),
+            defaultBranch: sdkRequired<String>(
+                json['default_branch'] as String?, 'default_branch'),
+            deleteBranchOnMerge: json['delete_branch_on_merge'] as bool?,
+            deploymentsUrl: sdkRequired<String>(
+                json['deployments_url'] as String?, 'deployments_url'),
+            description: json['description'] as String?,
+            disabled: json['disabled'] as bool?,
+            downloadsUrl: sdkRequired<String>(
+                json['downloads_url'] as String?, 'downloads_url'),
+            eventsUrl: sdkRequired<String>(
+                json['events_url'] as String?, 'events_url'),
+            fork: sdkRequired<bool>(json['fork'] as bool?, 'fork'),
+            forks: sdkRequired<int>((json['forks'] as num?)?.toInt(), 'forks'),
+            forksCount: sdkRequired<int>(
+                (json['forks_count'] as num?)?.toInt(), 'forks_count'),
+            forksUrl:
+                sdkRequired<String>(json['forks_url'] as String?, 'forks_url'),
+            fullName:
+                sdkRequired<String>(json['full_name'] as String?, 'full_name'),
+            gitCommitsUrl: sdkRequired<String>(
+                json['git_commits_url'] as String?, 'git_commits_url'),
+            gitRefsUrl: sdkRequired<String>(
+                json['git_refs_url'] as String?, 'git_refs_url'),
+            gitTagsUrl: sdkRequired<String>(
+                json['git_tags_url'] as String?, 'git_tags_url'),
+            gitUrl: sdkRequired<String>(json['git_url'] as String?, 'git_url'),
+            hasDownloads: sdkRequired<bool>(
+                json['has_downloads'] as bool?, 'has_downloads'),
+            hasIssues:
+                sdkRequired<bool>(json['has_issues'] as bool?, 'has_issues'),
+            hasPages:
+                sdkRequired<bool>(json['has_pages'] as bool?, 'has_pages'),
+            hasProjects: sdkRequired<bool>(
+                json['has_projects'] as bool?, 'has_projects'),
+            hasWiki: sdkRequired<bool>(json['has_wiki'] as bool?, 'has_wiki'),
+            homepage: json['homepage'] as String?,
+            hooksUrl:
+                sdkRequired<String>(json['hooks_url'] as String?, 'hooks_url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            isTemplate: json['is_template'] as bool?,
+            issueCommentUrl: sdkRequired<String>(
+                json['issue_comment_url'] as String?, 'issue_comment_url'),
+            issueEventsUrl: sdkRequired<String>(
+                json['issue_events_url'] as String?, 'issue_events_url'),
+            issuesUrl: sdkRequired<String>(
+                json['issues_url'] as String?, 'issues_url'),
+            keysUrl:
+                sdkRequired<String>(json['keys_url'] as String?, 'keys_url'),
+            labelsUrl: sdkRequired<String>(
+                json['labels_url'] as String?, 'labels_url'),
+            language: json['language'] as String?,
+            languagesUrl: sdkRequired<String>(
+                json['languages_url'] as String?, 'languages_url'),
+            license: json['license'] != null
+                ? WebhookPullRequestReviewEditedPullRequestHeadRepoLicense
+                    .fromJson(json['license'] as Map<String, dynamic>)
+                : null,
+            masterBranch: json['master_branch'] as String?,
+            mergesUrl: sdkRequired<String>(
+                json['merges_url'] as String?, 'merges_url'),
+            milestonesUrl: sdkRequired<String>(
+                json['milestones_url'] as String?, 'milestones_url'),
+            mirrorUrl: json['mirror_url'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            notificationsUrl: sdkRequired<String>(
+                json['notifications_url'] as String?, 'notifications_url'),
+            openIssues: sdkRequired<int>(
+                (json['open_issues'] as num?)?.toInt(), 'open_issues'),
+            openIssuesCount: sdkRequired<int>(
+                (json['open_issues_count'] as num?)?.toInt(),
+                'open_issues_count'),
+            organization: json['organization'] as String?,
+            owner: json['owner'] != null
+                ? WebhookPullRequestReviewEditedPullRequestHeadRepoOwner
+                    .fromJson(json['owner'] as Map<String, dynamic>)
+                : null,
+            permissions: json['permissions'] != null
+                ? WebhookPullRequestReviewEditedPullRequestHeadRepoPermissions
+                    .fromJson(json['permissions'] as Map<String, dynamic>)
+                : null,
+            private: sdkRequired<bool>(json['private'] as bool?, 'private'),
+            public: json['public'] as bool?,
+            pullsUrl:
+                sdkRequired<String>(json['pulls_url'] as String?, 'pulls_url'),
+            pushedAt: json['pushed_at'] != null
+                ? WebhookPullRequestReviewEditedPullRequestHeadRepoPushedAt
+                    .fromJson(json['pushed_at'])
+                : null,
+            releasesUrl: sdkRequired<String>(
+                json['releases_url'] as String?, 'releases_url'),
+            roleName: json['role_name'] as String?,
+            size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
+            sshUrl: sdkRequired<String>(json['ssh_url'] as String?, 'ssh_url'),
+            stargazers: (json['stargazers'] as num?)?.toInt(),
+            stargazersCount: sdkRequired<int>(
+                (json['stargazers_count'] as num?)?.toInt(),
+                'stargazers_count'),
+            stargazersUrl: sdkRequired<String>(
+                json['stargazers_url'] as String?, 'stargazers_url'),
+            statusesUrl: sdkRequired<String>(
+                json['statuses_url'] as String?, 'statuses_url'),
+            subscribersUrl: sdkRequired<String>(
+                json['subscribers_url'] as String?, 'subscribers_url'),
+            subscriptionUrl: sdkRequired<String>(
+                json['subscription_url'] as String?, 'subscription_url'),
+            svnUrl: sdkRequired<String>(json['svn_url'] as String?, 'svn_url'),
+            tagsUrl:
+                sdkRequired<String>(json['tags_url'] as String?, 'tags_url'),
+            teamsUrl:
+                sdkRequired<String>(json['teams_url'] as String?, 'teams_url'),
+            topics: sdkRequired<List<String>>(
+                (json['topics'] as List?)?.map((e) => e as String).toList(),
+                'topics'),
+            treesUrl:
+                sdkRequired<String>(json['trees_url'] as String?, 'trees_url'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            visibility: sdkRequired<
+                WebhookPullRequestReviewEditedPullRequestHeadRepoVisibility>(
+              json['visibility'] != null
+                  ? WebhookPullRequestReviewEditedPullRequestHeadRepoVisibility
+                      .fromJson(json['visibility'] as String)
+                  : null,
+              'visibility',
+            ),
+            watchers: sdkRequired<int>(
+                (json['watchers'] as num?)?.toInt(), 'watchers'),
+            watchersCount: sdkRequired<int>(
+                (json['watchers_count'] as num?)?.toInt(), 'watchers_count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowAutoMerge case final value?) 'allow_auto_merge': value,
-    if (allowForking case final value?) 'allow_forking': value,
-    if (allowMergeCommit case final value?) 'allow_merge_commit': value,
-    if (allowRebaseMerge case final value?) 'allow_rebase_merge': value,
-    if (allowSquashMerge case final value?) 'allow_squash_merge': value,
-    if (allowUpdateBranch case final value?) 'allow_update_branch': value,
-    'archive_url': archiveUrl,
-    'archived': archived,
-    'assignees_url': assigneesUrl,
-    'blobs_url': blobsUrl,
-    'branches_url': branchesUrl,
-    'clone_url': cloneUrl,
-    'collaborators_url': collaboratorsUrl,
-    'comments_url': commentsUrl,
-    'commits_url': commitsUrl,
-    'compare_url': compareUrl,
-    'contents_url': contentsUrl,
-    'contributors_url': contributorsUrl,
-    'created_at': createdAt.toJson(),
-    'default_branch': defaultBranch,
-    if (deleteBranchOnMerge case final value?) 'delete_branch_on_merge': value,
-    'deployments_url': deploymentsUrl,
-    'description': description,
-    if (disabled case final value?) 'disabled': value,
-    'downloads_url': downloadsUrl,
-    'events_url': eventsUrl,
-    'fork': fork,
-    'forks': forks,
-    'forks_count': forksCount,
-    'forks_url': forksUrl,
-    'full_name': fullName,
-    'git_commits_url': gitCommitsUrl,
-    'git_refs_url': gitRefsUrl,
-    'git_tags_url': gitTagsUrl,
-    'git_url': gitUrl,
-    'has_downloads': hasDownloads,
-    'has_issues': hasIssues,
-    'has_pages': hasPages,
-    'has_projects': hasProjects,
-    'has_wiki': hasWiki,
-    'homepage': homepage,
-    'hooks_url': hooksUrl,
-    'html_url': htmlUrl,
-    'id': id,
-    if (isTemplate case final value?) 'is_template': value,
-    'issue_comment_url': issueCommentUrl,
-    'issue_events_url': issueEventsUrl,
-    'issues_url': issuesUrl,
-    'keys_url': keysUrl,
-    'labels_url': labelsUrl,
-    'language': language,
-    'languages_url': languagesUrl,
-    'license': license?.toJson(),
-    if (masterBranch case final value?) 'master_branch': value,
-    'merges_url': mergesUrl,
-    'milestones_url': milestonesUrl,
-    'mirror_url': mirrorUrl,
-    'name': name,
-    'node_id': nodeId,
-    'notifications_url': notificationsUrl,
-    'open_issues': openIssues,
-    'open_issues_count': openIssuesCount,
-    if (organization case final value?) 'organization': value,
-    'owner': owner?.toJson(),
-    if (permissions case final value?) 'permissions': value.toJson(),
-    'private': private,
-    if (public case final value?) 'public': value,
-    'pulls_url': pullsUrl,
-    'pushed_at': pushedAt?.toJson(),
-    'releases_url': releasesUrl,
-    if (roleName case final value?) 'role_name': value,
-    'size': size,
-    'ssh_url': sshUrl,
-    if (stargazers case final value?) 'stargazers': value,
-    'stargazers_count': stargazersCount,
-    'stargazers_url': stargazersUrl,
-    'statuses_url': statusesUrl,
-    'subscribers_url': subscribersUrl,
-    'subscription_url': subscriptionUrl,
-    'svn_url': svnUrl,
-    'tags_url': tagsUrl,
-    'teams_url': teamsUrl,
-    'topics': topics,
-    'trees_url': treesUrl,
-    'updated_at': updatedAt,
-    'url': url,
-    'visibility': visibility.toJson(),
-    'watchers': watchers,
-    'watchers_count': watchersCount,
-  };
+        if (allowAutoMerge case final value?) 'allow_auto_merge': value,
+        if (allowForking case final value?) 'allow_forking': value,
+        if (allowMergeCommit case final value?) 'allow_merge_commit': value,
+        if (allowRebaseMerge case final value?) 'allow_rebase_merge': value,
+        if (allowSquashMerge case final value?) 'allow_squash_merge': value,
+        if (allowUpdateBranch case final value?) 'allow_update_branch': value,
+        'archive_url': archiveUrl,
+        'archived': archived,
+        'assignees_url': assigneesUrl,
+        'blobs_url': blobsUrl,
+        'branches_url': branchesUrl,
+        'clone_url': cloneUrl,
+        'collaborators_url': collaboratorsUrl,
+        'comments_url': commentsUrl,
+        'commits_url': commitsUrl,
+        'compare_url': compareUrl,
+        'contents_url': contentsUrl,
+        'contributors_url': contributorsUrl,
+        'created_at': createdAt.toJson(),
+        'default_branch': defaultBranch,
+        if (deleteBranchOnMerge case final value?)
+          'delete_branch_on_merge': value,
+        'deployments_url': deploymentsUrl,
+        'description': description,
+        if (disabled case final value?) 'disabled': value,
+        'downloads_url': downloadsUrl,
+        'events_url': eventsUrl,
+        'fork': fork,
+        'forks': forks,
+        'forks_count': forksCount,
+        'forks_url': forksUrl,
+        'full_name': fullName,
+        'git_commits_url': gitCommitsUrl,
+        'git_refs_url': gitRefsUrl,
+        'git_tags_url': gitTagsUrl,
+        'git_url': gitUrl,
+        'has_downloads': hasDownloads,
+        'has_issues': hasIssues,
+        'has_pages': hasPages,
+        'has_projects': hasProjects,
+        'has_wiki': hasWiki,
+        'homepage': homepage,
+        'hooks_url': hooksUrl,
+        'html_url': htmlUrl,
+        'id': id,
+        if (isTemplate case final value?) 'is_template': value,
+        'issue_comment_url': issueCommentUrl,
+        'issue_events_url': issueEventsUrl,
+        'issues_url': issuesUrl,
+        'keys_url': keysUrl,
+        'labels_url': labelsUrl,
+        'language': language,
+        'languages_url': languagesUrl,
+        'license': license?.toJson(),
+        if (masterBranch case final value?) 'master_branch': value,
+        'merges_url': mergesUrl,
+        'milestones_url': milestonesUrl,
+        'mirror_url': mirrorUrl,
+        'name': name,
+        'node_id': nodeId,
+        'notifications_url': notificationsUrl,
+        'open_issues': openIssues,
+        'open_issues_count': openIssuesCount,
+        if (organization case final value?) 'organization': value,
+        'owner': owner?.toJson(),
+        if (permissions case final value?) 'permissions': value.toJson(),
+        'private': private,
+        if (public case final value?) 'public': value,
+        'pulls_url': pullsUrl,
+        'pushed_at': pushedAt?.toJson(),
+        'releases_url': releasesUrl,
+        if (roleName case final value?) 'role_name': value,
+        'size': size,
+        'ssh_url': sshUrl,
+        if (stargazers case final value?) 'stargazers': value,
+        'stargazers_count': stargazersCount,
+        'stargazers_url': stargazersUrl,
+        'statuses_url': statusesUrl,
+        'subscribers_url': subscribersUrl,
+        'subscription_url': subscriptionUrl,
+        'svn_url': svnUrl,
+        'tags_url': tagsUrl,
+        'teams_url': teamsUrl,
+        'topics': topics,
+        'trees_url': treesUrl,
+        'updated_at': updatedAt,
+        'url': url,
+        'visibility': visibility.toJson(),
+        'watchers': watchers,
+        'watchers_count': watchersCount,
+      };
 }

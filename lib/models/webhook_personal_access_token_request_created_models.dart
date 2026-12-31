@@ -8,17 +8,22 @@ part of 'webhook_personal_access_token_request_created.dart';
 class WebhookPersonalAccessTokenRequestCreated implements SdkJsonModel {
   /// Required enumerated value serialized in the `action` wire field.
   final WebhookPersonalAccessTokenRequestCreatedAction action;
+
   /// Details of a Personal Access Token Request.
   final PersonalAccessTokenRequest personalAccessTokenRequest;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks organization;
+
   /// A GitHub user.
   final SimpleUser sender;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
@@ -50,58 +55,84 @@ class WebhookPersonalAccessTokenRequestCreated implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
     Object? installation = sdkOmittedValue,
-  }) => WebhookPersonalAccessTokenRequestCreated(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookPersonalAccessTokenRequestCreatedAction,
-    personalAccessTokenRequest: identical(
-      personalAccessTokenRequest,
-      sdkOmittedValue,
-    ) ? this.personalAccessTokenRequest : personalAccessTokenRequest as PersonalAccessTokenRequest,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-  );
+  }) =>
+      WebhookPersonalAccessTokenRequestCreated(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookPersonalAccessTokenRequestCreatedAction,
+        personalAccessTokenRequest: identical(
+          personalAccessTokenRequest,
+          sdkOmittedValue,
+        )
+            ? this.personalAccessTokenRequest
+            : personalAccessTokenRequest as PersonalAccessTokenRequest,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+      );
 
-  factory WebhookPersonalAccessTokenRequestCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPersonalAccessTokenRequestCreated(
-    action: sdkRequired<WebhookPersonalAccessTokenRequestCreatedAction>(
-      json['action'] != null ? WebhookPersonalAccessTokenRequestCreatedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    personalAccessTokenRequest: sdkRequired<PersonalAccessTokenRequest>(
-      json['personal_access_token_request'] != null ? PersonalAccessTokenRequest.fromJson(
-        json['personal_access_token_request'] as Map<String, dynamic>
-      ) : null,
-      'personal_access_token_request',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    organization: sdkRequired<OrganizationSimpleWebhooks>(
-      json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-        json['organization'] as Map<String, dynamic>
-      ) : null,
-      'organization',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhookPersonalAccessTokenRequestCreated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPersonalAccessTokenRequestCreated(
+            action: sdkRequired<WebhookPersonalAccessTokenRequestCreatedAction>(
+              json['action'] != null
+                  ? WebhookPersonalAccessTokenRequestCreatedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            personalAccessTokenRequest: sdkRequired<PersonalAccessTokenRequest>(
+              json['personal_access_token_request'] != null
+                  ? PersonalAccessTokenRequest.fromJson(
+                      json['personal_access_token_request']
+                          as Map<String, dynamic>)
+                  : null,
+              'personal_access_token_request',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            organization: sdkRequired<OrganizationSimpleWebhooks>(
+              json['organization'] != null
+                  ? OrganizationSimpleWebhooks.fromJson(
+                      json['organization'] as Map<String, dynamic>)
+                  : null,
+              'organization',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'personal_access_token_request': personalAccessTokenRequest.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    'organization': organization.toJson(),
-    'sender': sender.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-  };
+        'action': action.toJson(),
+        'personal_access_token_request': personalAccessTokenRequest.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        'organization': organization.toJson(),
+        'sender': sender.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+      };
 }

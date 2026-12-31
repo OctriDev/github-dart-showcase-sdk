@@ -10,27 +10,33 @@ sealed class ActionsRule extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ActionsRuleRestrictActionsActors.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ActionsRuleRestrictActors(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ActionsRuleRestrictActors(value);
+        }
       } catch (_) {}
       try {
         final value = ActionsRuleRestrictActionEvents.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ActionsRuleRestrictActionEventsModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ActionsRuleRestrictActionEventsModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return ActionsRuleRestrictActors(ActionsRuleRestrictActionsActors.fromJson(json as Map<String, dynamic>));
+      return ActionsRuleRestrictActors(
+          ActionsRuleRestrictActionsActors.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ActionsRuleRestrictActionEventsModel(
-        ActionsRuleRestrictActionEvents.fromJson(json as Map<String, dynamic>)
-      );
+          ActionsRuleRestrictActionEvents.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "restrict_actions_actors",
-        "restrict_action_events",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "restrict_actions_actors",
+          "restrict_action_events",
+        }.contains(json["type"])) {
       return UnknownActionsRule(json);
     }
     throw FormatException("No variant matched for ActionsRule");
@@ -40,97 +46,124 @@ sealed class ActionsRule extends SdkUnion {
 final class ActionsRuleRestrictActors extends ActionsRule {
   final ActionsRuleRestrictActionsActors value;
   const ActionsRuleRestrictActors(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ActionsRuleRestrictActionEventsModel extends ActionsRule {
   final ActionsRuleRestrictActionEvents value;
   const ActionsRuleRestrictActionEventsModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ActionsRule] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownActionsRule extends ActionsRule {
   final Map<String, dynamic> raw;
   const UnknownActionsRule(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// An actor authorized to trigger Actions workflows
 class ActionsRuleParamsActor implements SdkJsonModel {
   /// ID of the actor authorized to trigger Actions workflows.
   final int id;
+
   /// The type of the actor
   final ActionsRuleParamsActorType type;
 
   const ActionsRuleParamsActor({required this.id, required this.type});
 
-  ActionsRuleParamsActor Function({int id, ActionsRuleParamsActorType type}) get copyWith => _copyWith;
+  ActionsRuleParamsActor Function({int id, ActionsRuleParamsActorType type})
+      get copyWith => _copyWith;
 
   ActionsRuleParamsActor _copyWith({
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ActionsRuleParamsActor(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ActionsRuleParamsActorType,
-  );
+  }) =>
+      ActionsRuleParamsActor(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ActionsRuleParamsActorType,
+      );
 
-  factory ActionsRuleParamsActor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsRuleParamsActor(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    type: sdkRequired<ActionsRuleParamsActorType>(
-      json['type'] != null ? ActionsRuleParamsActorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ActionsRuleParamsActor.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsRuleParamsActor(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            type: sdkRequired<ActionsRuleParamsActorType>(
+              json['type'] != null
+                  ? ActionsRuleParamsActorType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `parameters` wire field.
 class ActionsRuleRestrictActionEventsParameters implements SdkJsonModel {
   /// Select the events that can trigger Actions workflows.
-  final List<ActionsRuleRestrictActionEventsParametersAllowedEventsItem> allowedEvents;
+  final List<ActionsRuleRestrictActionEventsParametersAllowedEventsItem>
+      allowedEvents;
 
-  const ActionsRuleRestrictActionEventsParameters({required this.allowedEvents});
+  const ActionsRuleRestrictActionEventsParameters(
+      {required this.allowedEvents});
 
-  ActionsRuleRestrictActionEventsParameters Function({
-    List<ActionsRuleRestrictActionEventsParametersAllowedEventsItem> allowedEvents
-  }) get copyWith => _copyWith;
+  ActionsRuleRestrictActionEventsParameters Function(
+      {List<ActionsRuleRestrictActionEventsParametersAllowedEventsItem>
+          allowedEvents}) get copyWith => _copyWith;
 
   ActionsRuleRestrictActionEventsParameters _copyWith(
-    {Object? allowedEvents = sdkOmittedValue}
-  ) => ActionsRuleRestrictActionEventsParameters(
-    allowedEvents: identical(
-      allowedEvents,
-      sdkOmittedValue,
-    ) ? this.allowedEvents : allowedEvents as List<ActionsRuleRestrictActionEventsParametersAllowedEventsItem>,
-  );
+          {Object? allowedEvents = sdkOmittedValue}) =>
+      ActionsRuleRestrictActionEventsParameters(
+        allowedEvents: identical(
+          allowedEvents,
+          sdkOmittedValue,
+        )
+            ? this.allowedEvents
+            : allowedEvents as List<
+                ActionsRuleRestrictActionEventsParametersAllowedEventsItem>,
+      );
 
-  factory ActionsRuleRestrictActionEventsParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsRuleRestrictActionEventsParameters(
-    allowedEvents: sdkRequired<List<ActionsRuleRestrictActionEventsParametersAllowedEventsItem>>(
-      (json['allowed_events'] as List?)?.map(
-        (e) => ActionsRuleRestrictActionEventsParametersAllowedEventsItem.fromJson(e as String)
-      ).toList(),
-      'allowed_events',
-    ),
-  ), json);
+  factory ActionsRuleRestrictActionEventsParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsRuleRestrictActionEventsParameters(
+            allowedEvents: sdkRequired<
+                List<
+                    ActionsRuleRestrictActionEventsParametersAllowedEventsItem>>(
+              (json['allowed_events'] as List?)
+                  ?.map((e) =>
+                      ActionsRuleRestrictActionEventsParametersAllowedEventsItem
+                          .fromJson(e as String))
+                  .toList(),
+              'allowed_events',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'allowed_events': allowedEvents.map((item) => item.toJson()).toList(),
-  };
+        'allowed_events': allowedEvents.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Choose specific GitHub events that will trigger Actions workflows.
 class ActionsRuleRestrictActionEvents implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final ActionsRuleRestrictActionEventsType type;
+
   /// Optional object value serialized in the `parameters` wire field.
   final ActionsRuleRestrictActionEventsParameters? parameters;
 
@@ -144,30 +177,41 @@ class ActionsRuleRestrictActionEvents implements SdkJsonModel {
   ActionsRuleRestrictActionEvents _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => ActionsRuleRestrictActionEvents(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ActionsRuleRestrictActionEventsType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as ActionsRuleRestrictActionEventsParameters?,
-  );
+  }) =>
+      ActionsRuleRestrictActionEvents(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ActionsRuleRestrictActionEventsType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as ActionsRuleRestrictActionEventsParameters?,
+      );
 
   factory ActionsRuleRestrictActionEvents.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsRuleRestrictActionEvents(
-    type: sdkRequired<ActionsRuleRestrictActionEventsType>(
-      json['type'] != null ? ActionsRuleRestrictActionEventsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? ActionsRuleRestrictActionEventsParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ActionsRuleRestrictActionEvents(
+            type: sdkRequired<ActionsRuleRestrictActionEventsType>(
+              json['type'] != null
+                  ? ActionsRuleRestrictActionEventsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? ActionsRuleRestrictActionEventsParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `parameters` wire field.
@@ -175,41 +219,48 @@ class ActionsRuleRestrictActionsActorsParameters implements SdkJsonModel {
   /// Select the actors who can run Actions workflows.
   final List<ActionsRuleParamsActor> allowedActors;
 
-  const ActionsRuleRestrictActionsActorsParameters({required this.allowedActors});
+  const ActionsRuleRestrictActionsActorsParameters(
+      {required this.allowedActors});
 
-  ActionsRuleRestrictActionsActorsParameters Function({
-    List<ActionsRuleParamsActor> allowedActors
-  }) get copyWith => _copyWith;
+  ActionsRuleRestrictActionsActorsParameters Function(
+      {List<ActionsRuleParamsActor> allowedActors}) get copyWith => _copyWith;
 
   ActionsRuleRestrictActionsActorsParameters _copyWith(
-    {Object? allowedActors = sdkOmittedValue}
-  ) => ActionsRuleRestrictActionsActorsParameters(
-    allowedActors: identical(
-      allowedActors,
-      sdkOmittedValue,
-    ) ? this.allowedActors : allowedActors as List<ActionsRuleParamsActor>,
-  );
+          {Object? allowedActors = sdkOmittedValue}) =>
+      ActionsRuleRestrictActionsActorsParameters(
+        allowedActors: identical(
+          allowedActors,
+          sdkOmittedValue,
+        )
+            ? this.allowedActors
+            : allowedActors as List<ActionsRuleParamsActor>,
+      );
 
-  factory ActionsRuleRestrictActionsActorsParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsRuleRestrictActionsActorsParameters(
-    allowedActors: sdkRequired<List<ActionsRuleParamsActor>>(
-      (json['allowed_actors'] as List?)?.map(
-        (e) => ActionsRuleParamsActor.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'allowed_actors',
-    ),
-  ), json);
+  factory ActionsRuleRestrictActionsActorsParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsRuleRestrictActionsActorsParameters(
+            allowedActors: sdkRequired<List<ActionsRuleParamsActor>>(
+              (json['allowed_actors'] as List?)
+                  ?.map((e) => ActionsRuleParamsActor.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'allowed_actors',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'allowed_actors': allowedActors.map((item) => item.toJson()).toList(),
-  };
+        'allowed_actors': allowedActors.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Choose specific actors that are authorized to trigger Actions workflows.
 class ActionsRuleRestrictActionsActors implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final ActionsRuleRestrictActionsActorsType type;
+
   /// Optional object value serialized in the `parameters` wire field.
   final ActionsRuleRestrictActionsActorsParameters? parameters;
 
@@ -223,28 +274,40 @@ class ActionsRuleRestrictActionsActors implements SdkJsonModel {
   ActionsRuleRestrictActionsActors _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => ActionsRuleRestrictActionsActors(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ActionsRuleRestrictActionsActorsType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as ActionsRuleRestrictActionsActorsParameters?,
-  );
+  }) =>
+      ActionsRuleRestrictActionsActors(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ActionsRuleRestrictActionsActorsType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as ActionsRuleRestrictActionsActorsParameters?,
+      );
 
-  factory ActionsRuleRestrictActionsActors.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsRuleRestrictActionsActors(
-    type: sdkRequired<ActionsRuleRestrictActionsActorsType>(
-      json['type'] != null ? ActionsRuleRestrictActionsActorsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? ActionsRuleRestrictActionsActorsParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ActionsRuleRestrictActionsActors.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsRuleRestrictActionsActors(
+            type: sdkRequired<ActionsRuleRestrictActionsActorsType>(
+              json['type'] != null
+                  ? ActionsRuleRestrictActionsActorsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? ActionsRuleRestrictActionsActorsParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

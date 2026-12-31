@@ -8,32 +8,43 @@ part of 'repos_repository_rule.dart';
 class RepositoryRuleParamsActor implements SdkJsonModel {
   /// ID of the actor that can dismiss reviews.
   final int id;
+
   /// The type of the actor
   final RepositoryRuleParamsActorType type;
 
   const RepositoryRuleParamsActor({required this.id, required this.type});
 
-  RepositoryRuleParamsActor Function({int id, RepositoryRuleParamsActorType type}) get copyWith => _copyWith;
+  RepositoryRuleParamsActor Function(
+      {int id, RepositoryRuleParamsActorType type}) get copyWith => _copyWith;
 
   RepositoryRuleParamsActor _copyWith({
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RepositoryRuleParamsActor(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleParamsActorType,
-  );
+  }) =>
+      RepositoryRuleParamsActor(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleParamsActorType,
+      );
 
-  factory RepositoryRuleParamsActor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRuleParamsActor(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    type: sdkRequired<RepositoryRuleParamsActorType>(
-      json['type'] != null ? RepositoryRuleParamsActorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RepositoryRuleParamsActor.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleParamsActor(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            type: sdkRequired<RepositoryRuleParamsActorType>(
+              json['type'] != null
+                  ? RepositoryRuleParamsActorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+      };
 }

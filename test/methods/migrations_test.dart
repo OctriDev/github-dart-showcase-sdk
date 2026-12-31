@@ -3,37 +3,49 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/migrations.dart' as migrations_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('migrations', (config) {
     test('migrationsCancelImport', () async {
-      await migrations_methods.migrationsCancelImport(config, owner: 'octocat', repo: 'Hello-World');
+      await migrations_methods.migrationsCancelImport(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
     test('migrationsDeleteArchiveForAuthenticatedUser', () async {
-      await migrations_methods.migrationsDeleteArchiveForAuthenticatedUser(config, migrationId: 1);
+      await migrations_methods
+          .migrationsDeleteArchiveForAuthenticatedUser(config, migrationId: 1);
     });
 
-    test('migrationsDeleteArchiveForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('migrationsDeleteArchiveForAuthenticatedUser', '401');
+    test(
+        'migrationsDeleteArchiveForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('migrationsDeleteArchiveForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => migrations_methods.migrationsDeleteArchiveForAuthenticatedUser(config, migrationId: 1),
+        () => migrations_methods.migrationsDeleteArchiveForAuthenticatedUser(
+            config,
+            migrationId: 1),
       );
     });
 
     test('migrationsDeleteArchiveForOrg', () async {
-      await migrations_methods.migrationsDeleteArchiveForOrg(config, org: 'org', migrationId: 1);
+      await migrations_methods.migrationsDeleteArchiveForOrg(config,
+          org: 'org', migrationId: 1);
     });
 
-    test('migrationsDeleteArchiveForOrg answers 404 with its declared error body', () async {
+    test(
+        'migrationsDeleteArchiveForOrg answers 404 with its declared error body',
+        () async {
       final example = MethodExample('migrationsDeleteArchiveForOrg', '404');
       await example.expectError(
         404,
-        () => migrations_methods.migrationsDeleteArchiveForOrg(config, org: 'org', migrationId: 1),
+        () => migrations_methods.migrationsDeleteArchiveForOrg(config,
+            org: 'org', migrationId: 1),
       );
     });
 
@@ -48,50 +60,64 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('migrationsGetCommitAuthors answers 404 with its declared error body', () async {
+    test('migrationsGetCommitAuthors answers 404 with its declared error body',
+        () async {
       final example = MethodExample('migrationsGetCommitAuthors', '404');
       await example.expectError(
         404,
-        () => migrations_methods.migrationsGetCommitAuthors(config, owner: 'octocat', repo: 'Hello-World', since: 1),
+        () => migrations_methods.migrationsGetCommitAuthors(config,
+            owner: 'octocat', repo: 'Hello-World', since: 1),
       );
     });
 
     test('migrationsGetImportStatus', () async {
       final example = MethodExample('migrationsGetImportStatus');
-      final actual = await migrations_methods.migrationsGetImportStatus(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await migrations_methods.migrationsGetImportStatus(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
-    test('migrationsGetImportStatus answers 404 with its declared error body', () async {
+    test('migrationsGetImportStatus answers 404 with its declared error body',
+        () async {
       final example = MethodExample('migrationsGetImportStatus', '404');
       await example.expectError(
         404,
-        () => migrations_methods.migrationsGetImportStatus(config, owner: 'octocat', repo: 'Hello-World'),
+        () => migrations_methods.migrationsGetImportStatus(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('migrationsGetLargeFiles', () async {
       final example = MethodExample('migrationsGetLargeFiles');
-      final actual = await migrations_methods.migrationsGetLargeFiles(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await migrations_methods.migrationsGetLargeFiles(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
-    test('migrationsGetStatusForAuthenticatedUser refuses a body that breaks its schema', () async {
+    test(
+        'migrationsGetStatusForAuthenticatedUser refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        migrations_methods.migrationsGetStatusForAuthenticatedUser(config, migrationId: 1, exclude: ['exclude']),
+        migrations_methods.migrationsGetStatusForAuthenticatedUser(config,
+            migrationId: 1, exclude: ['exclude']),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('migrationsGetStatusForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('migrationsGetStatusForAuthenticatedUser', '401');
+    test(
+        'migrationsGetStatusForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('migrationsGetStatusForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => migrations_methods.migrationsGetStatusForAuthenticatedUser(config, migrationId: 1, exclude: ['exclude']),
+        () => migrations_methods.migrationsGetStatusForAuthenticatedUser(config,
+            migrationId: 1, exclude: ['exclude']),
       );
     });
 
-    test('migrationsGetStatusForOrg refuses a body that breaks its schema', () async {
+    test('migrationsGetStatusForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
         migrations_methods.migrationsGetStatusForOrg(
           config,
@@ -103,7 +129,8 @@ void main() {
       );
     });
 
-    test('migrationsGetStatusForOrg answers 404 with its declared error body', () async {
+    test('migrationsGetStatusForOrg answers 404 with its declared error body',
+        () async {
       final example = MethodExample('migrationsGetStatusForOrg', '404');
       await example.expectError(
         404,
@@ -116,22 +143,30 @@ void main() {
       );
     });
 
-    test('migrationsListForAuthenticatedUser refuses a body that breaks its schema', () async {
+    test(
+        'migrationsListForAuthenticatedUser refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        migrations_methods.migrationsListForAuthenticatedUser(config, perPage: 30, page: 1),
+        migrations_methods.migrationsListForAuthenticatedUser(config,
+            perPage: 30, page: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('migrationsListForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('migrationsListForAuthenticatedUser', '401');
+    test(
+        'migrationsListForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('migrationsListForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => migrations_methods.migrationsListForAuthenticatedUser(config, perPage: 30, page: 1),
+        () => migrations_methods.migrationsListForAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
-    test('migrationsListForOrg refuses a body that breaks its schema', () async {
+    test('migrationsListForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
         migrations_methods.migrationsListForOrg(
           config,
@@ -146,7 +181,8 @@ void main() {
 
     test('migrationsListReposForAuthenticatedUser', () async {
       final example = MethodExample('migrationsListReposForAuthenticatedUser');
-      final actual = await migrations_methods.migrationsListReposForAuthenticatedUser(
+      final actual =
+          await migrations_methods.migrationsListReposForAuthenticatedUser(
         config,
         migrationId: 1,
         perPage: 30,
@@ -155,11 +191,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('migrationsListReposForAuthenticatedUser answers 404 with its declared error body', () async {
-      final example = MethodExample('migrationsListReposForAuthenticatedUser', '404');
+    test(
+        'migrationsListReposForAuthenticatedUser answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('migrationsListReposForAuthenticatedUser', '404');
       await example.expectError(
         404,
-        () => migrations_methods.migrationsListReposForAuthenticatedUser(config, migrationId: 1, perPage: 30, page: 1),
+        () => migrations_methods.migrationsListReposForAuthenticatedUser(config,
+            migrationId: 1, perPage: 30, page: 1),
       );
     });
 
@@ -175,11 +215,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('migrationsListReposForOrg answers 404 with its declared error body', () async {
+    test('migrationsListReposForOrg answers 404 with its declared error body',
+        () async {
       final example = MethodExample('migrationsListReposForOrg', '404');
       await example.expectError(
         404,
-        () => migrations_methods.migrationsListReposForOrg(config, org: 'org', migrationId: 1, perPage: 30, page: 1),
+        () => migrations_methods.migrationsListReposForOrg(config,
+            org: 'org', migrationId: 1, perPage: 30, page: 1),
       );
     });
 
@@ -196,7 +238,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('migrationsMapCommitAuthor answers 404 with its declared error body', () async {
+    test('migrationsMapCommitAuthor answers 404 with its declared error body',
+        () async {
       final example = MethodExample('migrationsMapCommitAuthor', '404');
       await example.expectError(
         404,
@@ -222,7 +265,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('migrationsSetLfsPreference answers 422 with its declared error body', () async {
+    test('migrationsSetLfsPreference answers 422 with its declared error body',
+        () async {
       final example = MethodExample('migrationsSetLfsPreference', '422');
       await example.expectError(
         422,
@@ -230,12 +274,15 @@ void main() {
           config,
           owner: 'octocat',
           repo: 'Hello-World',
-          useLfs: MigrationsSetLfsPreferenceRequestBodyUseLfs.fromJson('opt_in'),
+          useLfs:
+              MigrationsSetLfsPreferenceRequestBodyUseLfs.fromJson('opt_in'),
         ),
       );
     });
 
-    test('migrationsStartForAuthenticatedUser refuses a body that breaks its schema', () async {
+    test(
+        'migrationsStartForAuthenticatedUser refuses a body that breaks its schema',
+        () async {
       await expectLater(
         migrations_methods.migrationsStartForAuthenticatedUser(
           config,
@@ -253,8 +300,11 @@ void main() {
       );
     });
 
-    test('migrationsStartForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('migrationsStartForAuthenticatedUser', '401');
+    test(
+        'migrationsStartForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('migrationsStartForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => migrations_methods.migrationsStartForAuthenticatedUser(
@@ -272,7 +322,8 @@ void main() {
       );
     });
 
-    test('migrationsStartForOrg refuses a body that breaks its schema', () async {
+    test('migrationsStartForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
         migrations_methods.migrationsStartForOrg(
           config,
@@ -291,7 +342,8 @@ void main() {
       );
     });
 
-    test('migrationsStartForOrg answers 404 with its declared error body', () async {
+    test('migrationsStartForOrg answers 404 with its declared error body',
+        () async {
       final example = MethodExample('migrationsStartForOrg', '404');
       await example.expectError(
         404,
@@ -326,7 +378,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('migrationsStartImport answers 404 with its declared error body', () async {
+    test('migrationsStartImport answers 404 with its declared error body',
+        () async {
       final example = MethodExample('migrationsStartImport', '404');
       await example.expectError(
         404,
@@ -351,8 +404,11 @@ void main() {
       );
     });
 
-    test('migrationsUnlockRepoForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('migrationsUnlockRepoForAuthenticatedUser', '401');
+    test(
+        'migrationsUnlockRepoForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('migrationsUnlockRepoForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => migrations_methods.migrationsUnlockRepoForAuthenticatedUser(
@@ -364,10 +420,12 @@ void main() {
     });
 
     test('migrationsUnlockRepoForOrg', () async {
-      await migrations_methods.migrationsUnlockRepoForOrg(config, org: 'org', migrationId: 1, repoName: 'Example Name');
+      await migrations_methods.migrationsUnlockRepoForOrg(config,
+          org: 'org', migrationId: 1, repoName: 'Example Name');
     });
 
-    test('migrationsUnlockRepoForOrg answers 404 with its declared error body', () async {
+    test('migrationsUnlockRepoForOrg answers 404 with its declared error body',
+        () async {
       final example = MethodExample('migrationsUnlockRepoForOrg', '404');
       await example.expectError(
         404,

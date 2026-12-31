@@ -4,14 +4,18 @@
 part of 'webhooks_pull_request5.dart';
 
 // webhooks_pull_request5 domain models
-final class WebhooksPullRequest5RequestedReviewersItemUserModel extends WebhooksPullRequest5RequestedReviewersItem {
+final class WebhooksPullRequest5RequestedReviewersItemUserModel
+    extends WebhooksPullRequest5RequestedReviewersItem {
   final WebhooksPullRequest5RequestedReviewersItemUser value;
   const WebhooksPullRequest5RequestedReviewersItemUserModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class WebhooksPullRequest5RequestedReviewersItemTeamModel extends WebhooksPullRequest5RequestedReviewersItem {
+final class WebhooksPullRequest5RequestedReviewersItemTeamModel
+    extends WebhooksPullRequest5RequestedReviewersItem {
   final WebhooksPullRequest5RequestedReviewersItemTeam value;
   const WebhooksPullRequest5RequestedReviewersItemTeamModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

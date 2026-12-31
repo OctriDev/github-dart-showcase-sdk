@@ -8,47 +8,58 @@ part of 'shared_pull.dart';
 class PullRequestStackBase implements SdkJsonModel {
   /// The base ref of the stack this pull request belongs to.
   final String ref;
+
   /// The base SHA of the stack this pull request belongs to.
   final String sha;
 
   const PullRequestStackBase({required this.ref, required this.sha});
 
-  PullRequestStackBase Function({String ref, String sha}) get copyWith => _copyWith;
+  PullRequestStackBase Function({String ref, String sha}) get copyWith =>
+      _copyWith;
 
   PullRequestStackBase _copyWith({
     Object? ref = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => PullRequestStackBase(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-  );
+  }) =>
+      PullRequestStackBase(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+      );
 
-  factory PullRequestStackBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestStackBase(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-  ), json);
+  factory PullRequestStackBase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStackBase(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-    'sha': sha,
-  };
+        'ref': ref,
+        'sha': sha,
+      };
 }
 
 /// The stack information associated with a pull request.
 class PullRequestStack implements SdkJsonModel {
   /// Required object value serialized in the `base` wire field.
   final PullRequestStackBase base;
+
   /// The total number of pull requests in the stack.
   final int? size;
+
   /// The one-based position of this pull request within the stack, where 1 is the bottom of the stack.
   final int? position;
+
   /// The ID of the stack that this pull request belongs to.
   final int? id;
+
   /// The number of the stack that this pull request belongs to.
   final int? number;
 
-  const PullRequestStack({required this.base, this.size, this.position, this.id, this.number});
+  const PullRequestStack(
+      {required this.base, this.size, this.position, this.id, this.number});
 
   PullRequestStack Function({
     PullRequestStackBase base,
@@ -64,31 +75,43 @@ class PullRequestStack implements SdkJsonModel {
     Object? position = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? number = sdkOmittedValue,
-  }) => PullRequestStack(
-    base: identical(base, sdkOmittedValue) ? this.base : base as PullRequestStackBase,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-    position: identical(position, sdkOmittedValue) ? this.position : position as int?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int?,
-  );
+  }) =>
+      PullRequestStack(
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as PullRequestStackBase,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+        position: identical(position, sdkOmittedValue)
+            ? this.position
+            : position as int?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int?,
+      );
 
-  factory PullRequestStack.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestStack(
-    base: sdkRequired<PullRequestStackBase>(
-      json['base'] != null ? PullRequestStackBase.fromJson(json['base'] as Map<String, dynamic>) : null,
-      'base',
-    ),
-    size: (json['size'] as num?)?.toInt(),
-    position: (json['position'] as num?)?.toInt(),
-    id: (json['id'] as num?)?.toInt(),
-    number: (json['number'] as num?)?.toInt(),
-  ), json);
+  factory PullRequestStack.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStack(
+            base: sdkRequired<PullRequestStackBase>(
+              json['base'] != null
+                  ? PullRequestStackBase.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            size: (json['size'] as num?)?.toInt(),
+            position: (json['position'] as num?)?.toInt(),
+            id: (json['id'] as num?)?.toInt(),
+            number: (json['number'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'base': base.toJson(),
-    if (size case final value?) 'size': value,
-    if (position case final value?) 'position': value,
-    if (id case final value?) 'id': value,
-    if (number case final value?) 'number': value,
-  };
+        'base': base.toJson(),
+        if (size case final value?) 'size': value,
+        if (position case final value?) 'position': value,
+        if (id case final value?) 'id': value,
+        if (number case final value?) 'number': value,
+      };
 }

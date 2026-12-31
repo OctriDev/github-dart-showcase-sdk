@@ -12,24 +12,31 @@ class SecretScanningLocationDiscussionBody implements SdkJsonModel {
 
   const SecretScanningLocationDiscussionBody({required this.discussionBodyUrl});
 
-  SecretScanningLocationDiscussionBody Function({String discussionBodyUrl}) get copyWith => _copyWith;
+  SecretScanningLocationDiscussionBody Function({String discussionBodyUrl})
+      get copyWith => _copyWith;
 
-  SecretScanningLocationDiscussionBody _copyWith({
-    Object? discussionBodyUrl = sdkOmittedValue
-  }) => SecretScanningLocationDiscussionBody(
-    discussionBodyUrl: identical(
-      discussionBodyUrl,
-      sdkOmittedValue,
-    ) ? this.discussionBodyUrl : discussionBodyUrl as String,
-  );
+  SecretScanningLocationDiscussionBody _copyWith(
+          {Object? discussionBodyUrl = sdkOmittedValue}) =>
+      SecretScanningLocationDiscussionBody(
+        discussionBodyUrl: identical(
+          discussionBodyUrl,
+          sdkOmittedValue,
+        )
+            ? this.discussionBodyUrl
+            : discussionBodyUrl as String,
+      );
 
-  factory SecretScanningLocationDiscussionBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningLocationDiscussionBody(
-    discussionBodyUrl: sdkRequired<String>(json['discussion_body_url'] as String?, 'discussion_body_url'),
-  ), json);
+  factory SecretScanningLocationDiscussionBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningLocationDiscussionBody(
+            discussionBodyUrl: sdkRequired<String>(
+                json['discussion_body_url'] as String?, 'discussion_body_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'discussion_body_url': discussionBodyUrl,
-  };
+        'discussion_body_url': discussionBodyUrl,
+      };
 }

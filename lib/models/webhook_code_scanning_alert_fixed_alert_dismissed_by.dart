@@ -8,46 +8,67 @@ part of 'webhook_code_scanning_alert_fixed.dart';
 class WebhookCodeScanningAlertFixedAlertDismissedBy implements SdkJsonModel {
   /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
+
   /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
+
   /// Optional `string` value serialized in the `email` wire field.
   final String? email;
+
   /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
+
   /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
+
   /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
+
   /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
+
   /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
+
   /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `login` wire field.
   final String login;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
+
   /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
+
   /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
+
   /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
+
   /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
+
   /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
+
   /// Optional enumerated value serialized in the `type` wire field.
   final WebhookCodeScanningAlertFixedAlertDismissedByType? type;
+
   /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
+
   /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
@@ -124,105 +145,150 @@ class WebhookCodeScanningAlertFixedAlertDismissedBy implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookCodeScanningAlertFixedAlertDismissedBy(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookCodeScanningAlertFixedAlertDismissedByType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      WebhookCodeScanningAlertFixedAlertDismissedBy(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookCodeScanningAlertFixedAlertDismissedByType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory WebhookCodeScanningAlertFixedAlertDismissedBy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCodeScanningAlertFixedAlertDismissedBy(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null
-      ? WebhookCodeScanningAlertFixedAlertDismissedByType.fromJson(json['type'] as String)
-      : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookCodeScanningAlertFixedAlertDismissedBy.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCodeScanningAlertFixedAlertDismissedBy(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhookCodeScanningAlertFixedAlertDismissedByType.fromJson(
+                    json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 /// Optional object value serialized in the `location` wire field.
-class WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation implements SdkJsonModel {
+class WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation
+    implements SdkJsonModel {
   /// Optional `integer` value serialized in the `end_column` wire field.
   final int? endColumn;
+
   /// Optional `integer` value serialized in the `end_line` wire field.
   final int? endLine;
+
   /// Optional `string` value serialized in the `path` wire field.
   final String? path;
+
   /// Optional `integer` value serialized in the `start_column` wire field.
   final int? startColumn;
+
   /// Optional `integer` value serialized in the `start_line` wire field.
   final int? startLine;
 
@@ -248,79 +314,106 @@ class WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation implements Sd
     Object? path = sdkOmittedValue,
     Object? startColumn = sdkOmittedValue,
     Object? startLine = sdkOmittedValue,
-  }) => WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation(
-    endColumn: identical(endColumn, sdkOmittedValue) ? this.endColumn : endColumn as int?,
-    endLine: identical(endLine, sdkOmittedValue) ? this.endLine : endLine as int?,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    startColumn: identical(startColumn, sdkOmittedValue) ? this.startColumn : startColumn as int?,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int?,
-  );
+  }) =>
+      WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation(
+        endColumn: identical(endColumn, sdkOmittedValue)
+            ? this.endColumn
+            : endColumn as int?,
+        endLine: identical(endLine, sdkOmittedValue)
+            ? this.endLine
+            : endLine as int?,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        startColumn: identical(startColumn, sdkOmittedValue)
+            ? this.startColumn
+            : startColumn as int?,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int?,
+      );
 
-  factory WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation(
-    endColumn: (json['end_column'] as num?)?.toInt(),
-    endLine: (json['end_line'] as num?)?.toInt(),
-    path: json['path'] as String?,
-    startColumn: (json['start_column'] as num?)?.toInt(),
-    startLine: (json['start_line'] as num?)?.toInt(),
-  ), json);
+  factory WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation(
+            endColumn: (json['end_column'] as num?)?.toInt(),
+            endLine: (json['end_line'] as num?)?.toInt(),
+            path: json['path'] as String?,
+            startColumn: (json['start_column'] as num?)?.toInt(),
+            startLine: (json['start_line'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (endColumn case final value?) 'end_column': value,
-    if (endLine case final value?) 'end_line': value,
-    if (path case final value?) 'path': value,
-    if (startColumn case final value?) 'start_column': value,
-    if (startLine case final value?) 'start_line': value,
-  };
+        if (endColumn case final value?) 'end_column': value,
+        if (endLine case final value?) 'end_line': value,
+        if (path case final value?) 'path': value,
+        if (startColumn case final value?) 'start_column': value,
+        if (startLine case final value?) 'start_line': value,
+      };
 }
 
 /// Optional object value serialized in the `message` wire field.
-class WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage implements SdkJsonModel {
+class WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage
+    implements SdkJsonModel {
   /// Optional `string` value serialized in the `text` wire field.
   final String? text;
 
-  const WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage({this.text});
+  const WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage(
+      {this.text});
 
-  WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage Function({String? text}) get copyWith => _copyWith;
+  WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage Function(
+      {String? text}) get copyWith => _copyWith;
 
   WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage _copyWith(
-    {Object? text = sdkOmittedValue}
-  ) => WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage(
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-  );
+          {Object? text = sdkOmittedValue}) =>
+      WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage(
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+      );
 
-  factory WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage(
-    text: json['text'] as String?,
-  ), json);
+  factory WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage(
+            text: json['text'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (text case final value?) 'text': value,
-  };
+        if (text case final value?) 'text': value,
+      };
 }
 
 /// Optional object value serialized in the `most_recent_instance` wire field.
-class WebhookCodeScanningAlertFixedAlertMostRecentInstance implements SdkJsonModel {
+class WebhookCodeScanningAlertFixedAlertMostRecentInstance
+    implements SdkJsonModel {
   /// Identifies the configuration under which the analysis was executed. For example, in GitHub Actions this includes
   /// the workflow filename and job name.
   final String analysisKey;
+
   /// Identifies the configuration under which the analysis was executed.
   final String? category;
+
   /// Optional array value serialized in the `classifications` wire field.
   final List<String>? classifications;
+
   /// Optional `string` value serialized in the `commit_sha` wire field.
   final String? commitSha;
+
   /// Identifies the variable values associated with the environment in which the analysis that generated this alert
   /// instance was performed, such as the language that was analyzed.
   final String environment;
+
   /// Optional object value serialized in the `location` wire field.
   final WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation? location;
+
   /// Optional object value serialized in the `message` wire field.
   final WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage? message;
+
   /// The full Git reference, formatted as `refs/heads/&lt;branch name&gt;`.
   final String ref;
+
   /// State of a code scanning alert.
   final WebhookCodeScanningAlertFixedAlertMostRecentInstanceState state;
 
@@ -358,62 +451,93 @@ class WebhookCodeScanningAlertFixedAlertMostRecentInstance implements SdkJsonMod
     Object? message = sdkOmittedValue,
     Object? ref = sdkOmittedValue,
     Object? state = sdkOmittedValue,
-  }) => WebhookCodeScanningAlertFixedAlertMostRecentInstance(
-    analysisKey: identical(analysisKey, sdkOmittedValue) ? this.analysisKey : analysisKey as String,
-    category: identical(category, sdkOmittedValue) ? this.category : category as String?,
-    classifications: identical(
-      classifications,
-      sdkOmittedValue,
-    ) ? this.classifications : classifications as List<String>?,
-    commitSha: identical(commitSha, sdkOmittedValue) ? this.commitSha : commitSha as String?,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as String,
-    location: identical(
-      location,
-      sdkOmittedValue,
-    ) ? this.location : location as WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation?,
-    message: identical(
-      message,
-      sdkOmittedValue,
-    ) ? this.message : message as WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage?,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    state: identical(
-      state,
-      sdkOmittedValue,
-    ) ? this.state : state as WebhookCodeScanningAlertFixedAlertMostRecentInstanceState,
-  );
+  }) =>
+      WebhookCodeScanningAlertFixedAlertMostRecentInstance(
+        analysisKey: identical(analysisKey, sdkOmittedValue)
+            ? this.analysisKey
+            : analysisKey as String,
+        category: identical(category, sdkOmittedValue)
+            ? this.category
+            : category as String?,
+        classifications: identical(
+          classifications,
+          sdkOmittedValue,
+        )
+            ? this.classifications
+            : classifications as List<String>?,
+        commitSha: identical(commitSha, sdkOmittedValue)
+            ? this.commitSha
+            : commitSha as String?,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as String,
+        location: identical(
+          location,
+          sdkOmittedValue,
+        )
+            ? this.location
+            : location
+                as WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation?,
+        message: identical(
+          message,
+          sdkOmittedValue,
+        )
+            ? this.message
+            : message
+                as WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage?,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        state: identical(
+          state,
+          sdkOmittedValue,
+        )
+            ? this.state
+            : state
+                as WebhookCodeScanningAlertFixedAlertMostRecentInstanceState,
+      );
 
-  factory WebhookCodeScanningAlertFixedAlertMostRecentInstance.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCodeScanningAlertFixedAlertMostRecentInstance(
-    analysisKey: sdkRequired<String>(json['analysis_key'] as String?, 'analysis_key'),
-    category: json['category'] as String?,
-    classifications: (json['classifications'] as List?)?.map((e) => e as String).toList(),
-    commitSha: json['commit_sha'] as String?,
-    environment: sdkRequired<String>(json['environment'] as String?, 'environment'),
-    location: json['location'] != null ? WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation.fromJson(
-      json['location'] as Map<String, dynamic>
-    ) : null,
-    message: json['message'] != null
-      ? WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage.fromJson(json['message'] as Map<String, dynamic>)
-      : null,
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    state: sdkRequired<WebhookCodeScanningAlertFixedAlertMostRecentInstanceState>(
-      json['state'] != null
-        ? WebhookCodeScanningAlertFixedAlertMostRecentInstanceState.fromJson(json['state'] as String)
-        : null,
-      'state',
-    ),
-  ), json);
+  factory WebhookCodeScanningAlertFixedAlertMostRecentInstance.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCodeScanningAlertFixedAlertMostRecentInstance(
+            analysisKey: sdkRequired<String>(
+                json['analysis_key'] as String?, 'analysis_key'),
+            category: json['category'] as String?,
+            classifications: (json['classifications'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            commitSha: json['commit_sha'] as String?,
+            environment: sdkRequired<String>(
+                json['environment'] as String?, 'environment'),
+            location: json['location'] != null
+                ? WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation
+                    .fromJson(json['location'] as Map<String, dynamic>)
+                : null,
+            message: json['message'] != null
+                ? WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage
+                    .fromJson(json['message'] as Map<String, dynamic>)
+                : null,
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            state: sdkRequired<
+                WebhookCodeScanningAlertFixedAlertMostRecentInstanceState>(
+              json['state'] != null
+                  ? WebhookCodeScanningAlertFixedAlertMostRecentInstanceState
+                      .fromJson(json['state'] as String)
+                  : null,
+              'state',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'analysis_key': analysisKey,
-    if (category case final value?) 'category': value,
-    if (classifications case final value?) 'classifications': value,
-    if (commitSha case final value?) 'commit_sha': value,
-    'environment': environment,
-    if (location case final value?) 'location': value.toJson(),
-    if (message case final value?) 'message': value.toJson(),
-    'ref': ref,
-    'state': state.toJson(),
-  };
+        'analysis_key': analysisKey,
+        if (category case final value?) 'category': value,
+        if (classifications case final value?) 'classifications': value,
+        if (commitSha case final value?) 'commit_sha': value,
+        'environment': environment,
+        if (location case final value?) 'location': value.toJson(),
+        if (message case final value?) 'message': value.toJson(),
+        'ref': ref,
+        'state': state.toJson(),
+      };
 }

@@ -12,7 +12,9 @@ sealed class NullableSecretScanningFirstDetectedLocation extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = SecretScanningLocationCommit.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NullableSecretScanningFirstDetectedLocationCommit(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return NullableSecretScanningFirstDetectedLocationCommit(value);
+        }
       } catch (_) {}
       try {
         final value = SecretScanningLocationWikiCommit.fromJson(json);
@@ -41,204 +43,234 @@ sealed class NullableSecretScanningFirstDetectedLocation extends SdkUnion {
       try {
         final value = SecretScanningLocationDiscussionTitle.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationDiscussionTitle(value);
+          return NullableSecretScanningFirstDetectedLocationDiscussionTitle(
+              value);
         }
       } catch (_) {}
       try {
         final value = SecretScanningLocationDiscussionBody.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationDiscussionBody(value);
+          return NullableSecretScanningFirstDetectedLocationDiscussionBody(
+              value);
         }
       } catch (_) {}
       try {
         final value = SecretScanningLocationDiscussionComment.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationDiscussionComment(value);
+          return NullableSecretScanningFirstDetectedLocationDiscussionComment(
+              value);
         }
       } catch (_) {}
       try {
         final value = SecretScanningLocationPullRequestTitle.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationPullRequestTitle(value);
+          return NullableSecretScanningFirstDetectedLocationPullRequestTitle(
+              value);
         }
       } catch (_) {}
       try {
         final value = SecretScanningLocationPullRequestBody.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationPullRequestBody(value);
+          return NullableSecretScanningFirstDetectedLocationPullRequestBody(
+              value);
         }
       } catch (_) {}
       try {
         final value = SecretScanningLocationPullRequestComment.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationPullRequestComment(value);
+          return NullableSecretScanningFirstDetectedLocationPullRequestComment(
+              value);
         }
       } catch (_) {}
       try {
         final value = SecretScanningLocationPullRequestReview.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationPullRequestReview(value);
+          return NullableSecretScanningFirstDetectedLocationPullRequestReview(
+              value);
         }
       } catch (_) {}
       try {
-        final value = SecretScanningLocationPullRequestReviewComment.fromJson(json);
+        final value =
+            SecretScanningLocationPullRequestReviewComment.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationPullRequestReviewComment(value);
+          return NullableSecretScanningFirstDetectedLocationPullRequestReviewComment(
+              value);
         }
       } catch (_) {}
     }
     try {
       return NullableSecretScanningFirstDetectedLocationCommit(
-        SecretScanningLocationCommit.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationCommit.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return NullableSecretScanningFirstDetectedLocationWikiCommit(
-        SecretScanningLocationWikiCommit.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationWikiCommit.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return NullableSecretScanningFirstDetectedLocationIssueTitle(
-        SecretScanningLocationIssueTitle.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationIssueTitle.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return NullableSecretScanningFirstDetectedLocationIssueBody(
-        SecretScanningLocationIssueBody.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationIssueBody.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return NullableSecretScanningFirstDetectedLocationIssueComment(
-        SecretScanningLocationIssueComment.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationIssueComment.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return NullableSecretScanningFirstDetectedLocationDiscussionTitle(
-        SecretScanningLocationDiscussionTitle.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationDiscussionTitle.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return NullableSecretScanningFirstDetectedLocationDiscussionBody(
-        SecretScanningLocationDiscussionBody.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationDiscussionBody.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return NullableSecretScanningFirstDetectedLocationDiscussionComment(
-        SecretScanningLocationDiscussionComment.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationDiscussionComment.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return NullableSecretScanningFirstDetectedLocationPullRequestTitle(
-        SecretScanningLocationPullRequestTitle.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationPullRequestTitle.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return NullableSecretScanningFirstDetectedLocationPullRequestBody(
-        SecretScanningLocationPullRequestBody.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationPullRequestBody.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return NullableSecretScanningFirstDetectedLocationPullRequestComment(
-        SecretScanningLocationPullRequestComment.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationPullRequestComment.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return NullableSecretScanningFirstDetectedLocationPullRequestReview(
-        SecretScanningLocationPullRequestReview.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationPullRequestReview.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return NullableSecretScanningFirstDetectedLocationPullRequestReviewComment(
-        SecretScanningLocationPullRequestReviewComment.fromJson(json as Map<String, dynamic>)
-      );
+          SecretScanningLocationPullRequestReviewComment.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for NullableSecretScanningFirstDetectedLocation");
+    throw FormatException(
+        "No variant matched for NullableSecretScanningFirstDetectedLocation");
   }
 }
 
-final class NullableSecretScanningFirstDetectedLocationCommit extends NullableSecretScanningFirstDetectedLocation {
+final class NullableSecretScanningFirstDetectedLocationCommit
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationCommit value;
   const NullableSecretScanningFirstDetectedLocationCommit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class NullableSecretScanningFirstDetectedLocationWikiCommit extends NullableSecretScanningFirstDetectedLocation {
+final class NullableSecretScanningFirstDetectedLocationWikiCommit
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationWikiCommit value;
   const NullableSecretScanningFirstDetectedLocationWikiCommit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class NullableSecretScanningFirstDetectedLocationIssueTitle extends NullableSecretScanningFirstDetectedLocation {
+final class NullableSecretScanningFirstDetectedLocationIssueTitle
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationIssueTitle value;
   const NullableSecretScanningFirstDetectedLocationIssueTitle(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class NullableSecretScanningFirstDetectedLocationIssueBody extends NullableSecretScanningFirstDetectedLocation {
+final class NullableSecretScanningFirstDetectedLocationIssueBody
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationIssueBody value;
   const NullableSecretScanningFirstDetectedLocationIssueBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NullableSecretScanningFirstDetectedLocationIssueComment
-  extends NullableSecretScanningFirstDetectedLocation {
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationIssueComment value;
   const NullableSecretScanningFirstDetectedLocationIssueComment(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NullableSecretScanningFirstDetectedLocationDiscussionTitle
-  extends NullableSecretScanningFirstDetectedLocation {
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationDiscussionTitle value;
   const NullableSecretScanningFirstDetectedLocationDiscussionTitle(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NullableSecretScanningFirstDetectedLocationDiscussionBody
-  extends NullableSecretScanningFirstDetectedLocation {
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationDiscussionBody value;
   const NullableSecretScanningFirstDetectedLocationDiscussionBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NullableSecretScanningFirstDetectedLocationDiscussionComment
-  extends NullableSecretScanningFirstDetectedLocation {
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationDiscussionComment value;
-  const NullableSecretScanningFirstDetectedLocationDiscussionComment(this.value);
-  @override Object? toJson() => value.toJson();
+  const NullableSecretScanningFirstDetectedLocationDiscussionComment(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NullableSecretScanningFirstDetectedLocationPullRequestTitle
-  extends NullableSecretScanningFirstDetectedLocation {
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationPullRequestTitle value;
   const NullableSecretScanningFirstDetectedLocationPullRequestTitle(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NullableSecretScanningFirstDetectedLocationPullRequestBody
-  extends NullableSecretScanningFirstDetectedLocation {
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationPullRequestBody value;
   const NullableSecretScanningFirstDetectedLocationPullRequestBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NullableSecretScanningFirstDetectedLocationPullRequestComment
-  extends NullableSecretScanningFirstDetectedLocation {
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationPullRequestComment value;
-  const NullableSecretScanningFirstDetectedLocationPullRequestComment(this.value);
-  @override Object? toJson() => value.toJson();
+  const NullableSecretScanningFirstDetectedLocationPullRequestComment(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NullableSecretScanningFirstDetectedLocationPullRequestReview
-  extends NullableSecretScanningFirstDetectedLocation {
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationPullRequestReview value;
-  const NullableSecretScanningFirstDetectedLocationPullRequestReview(this.value);
-  @override Object? toJson() => value.toJson();
+  const NullableSecretScanningFirstDetectedLocationPullRequestReview(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NullableSecretScanningFirstDetectedLocationPullRequestReviewComment
-  extends NullableSecretScanningFirstDetectedLocation {
+    extends NullableSecretScanningFirstDetectedLocation {
   final SecretScanningLocationPullRequestReviewComment value;
-  const NullableSecretScanningFirstDetectedLocationPullRequestReviewComment(this.value);
-  @override Object? toJson() => value.toJson();
+  const NullableSecretScanningFirstDetectedLocationPullRequestReviewComment(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

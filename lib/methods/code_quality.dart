@@ -32,19 +32,20 @@ import '../types.dart';
 ///   -rest-api)."
 /// [state] If specified, only code quality findings with this state will be
 ///   returned.
-Future<List<CodeQualityFinding>>
-    codeQualityListFindingsForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        String? before,
-        String? after,
-        CodeQualityListFindingsForRepoState? state,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CodeQualityFinding>>('GET',
+Future<List<CodeQualityFinding>> codeQualityListFindingsForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    String? before,
+    String? after,
+    CodeQualityListFindingsForRepoState? state,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<CodeQualityFinding>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-quality/findings',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-quality/findings',
           config: config,
           query: {
             'per_page': perPage,
@@ -54,18 +55,21 @@ Future<List<CodeQualityFinding>>
             'state': state
           },
           operationId: 'codeQualityListFindingsForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CodeQualityFinding.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  CodeQualityFinding.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets a single code quality finding. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
 /// use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
@@ -80,22 +84,24 @@ Future<CodeQualityFinding> codeQualityGetFinding(ClientConfig config,
     required String repo,
     required int findingNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeQualityFinding>('GET',
+  return (await sdkRequest<CodeQualityFinding>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-quality/findings'
-'/${SdkUtils.pathSegment('finding_number', findingNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-quality/findings'
+              '/${SdkUtils.pathSegment('finding_number', findingNumber)}',
           config: config,
           operationId: 'codeQualityGetFinding',
-          fromJsonRaw: (value) => CodeQualityFinding.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeQualityFinding.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Gets a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo` scope
 /// to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
@@ -108,21 +114,23 @@ Future<CodeQualitySetup> codeQualityGetSetup(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeQualitySetup>('GET',
+  return (await sdkRequest<CodeQualitySetup>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-quality/setup',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-quality/setup',
           config: config,
           operationId: 'codeQualityGetSetup',
-          fromJsonRaw: (value) => CodeQualitySetup.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeQualitySetup.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo`
 /// scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
@@ -146,9 +154,10 @@ Future<Map<String, dynamic>> codeQualityUpdateSetup(ClientConfig config,
     List<CodeQualitySetupUpdateLanguagesItem>? languages,
     CodeQualitySetupUpdateAiFindingsOption? aiFindingsOption,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('PATCH',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-quality/setup',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-quality/setup',
           config: config,
           body: {
             'state': SdkUtils.optional(state),
@@ -161,11 +170,16 @@ Future<Map<String, dynamic>> codeQualityUpdateSetup(ClientConfig config,
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

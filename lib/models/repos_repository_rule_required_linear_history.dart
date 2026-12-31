@@ -11,26 +11,33 @@ class RepositoryRuleRequiredLinearHistory implements SdkJsonModel {
 
   const RepositoryRuleRequiredLinearHistory({required this.type});
 
-  RepositoryRuleRequiredLinearHistory Function({
-    RepositoryRuleRequiredLinearHistoryType type
-  }) get copyWith => _copyWith;
+  RepositoryRuleRequiredLinearHistory Function(
+      {RepositoryRuleRequiredLinearHistoryType type}) get copyWith => _copyWith;
 
   RepositoryRuleRequiredLinearHistory _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => RepositoryRuleRequiredLinearHistory(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleRequiredLinearHistoryType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      RepositoryRuleRequiredLinearHistory(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleRequiredLinearHistoryType,
+      );
 
-  factory RepositoryRuleRequiredLinearHistory.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleRequiredLinearHistory(
-    type: sdkRequired<RepositoryRuleRequiredLinearHistoryType>(
-      json['type'] != null ? RepositoryRuleRequiredLinearHistoryType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RepositoryRuleRequiredLinearHistory.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleRequiredLinearHistory(
+            type: sdkRequired<RepositoryRuleRequiredLinearHistoryType>(
+              json['type'] != null
+                  ? RepositoryRuleRequiredLinearHistoryType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

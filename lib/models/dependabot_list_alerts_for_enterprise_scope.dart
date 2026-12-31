@@ -5,23 +5,26 @@ part of 'dependabot.dart';
 
 // dependabot domain models
 final class DependabotListAlertsForEnterpriseScope {
-
   final String value;
 
   const DependabotListAlertsForEnterpriseScope._(this.value);
 
   factory DependabotListAlertsForEnterpriseScope.fromJson(String value) =>
-    DependabotListAlertsForEnterpriseScope._(value);
+      DependabotListAlertsForEnterpriseScope._(value);
 
-  static const development = DependabotListAlertsForEnterpriseScope._('development');
+  static const development =
+      DependabotListAlertsForEnterpriseScope._('development');
   static const runtime = DependabotListAlertsForEnterpriseScope._('runtime');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DependabotListAlertsForEnterpriseScope && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DependabotListAlertsForEnterpriseScope && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

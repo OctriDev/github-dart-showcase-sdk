@@ -10,42 +10,59 @@ sealed class ProjectsV2ItemSimpleContent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = Issue.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsV2ItemSimpleContentIssue(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ProjectsV2ItemSimpleContentIssue(value);
+        }
       } catch (_) {}
       try {
         final value = PullRequestSimple.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsV2ItemSimpleContentPullRequest(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ProjectsV2ItemSimpleContentPullRequest(value);
+        }
       } catch (_) {}
       try {
         final value = ProjectsV2DraftIssue.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsV2ItemSimpleContentDraftIssue(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ProjectsV2ItemSimpleContentDraftIssue(value);
+        }
       } catch (_) {}
     }
-    try { return ProjectsV2ItemSimpleContentIssue(Issue.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return ProjectsV2ItemSimpleContentPullRequest(PullRequestSimple.fromJson(json as Map<String, dynamic>));
+      return ProjectsV2ItemSimpleContentIssue(
+          Issue.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ProjectsV2ItemSimpleContentDraftIssue(ProjectsV2DraftIssue.fromJson(json as Map<String, dynamic>));
+      return ProjectsV2ItemSimpleContentPullRequest(
+          PullRequestSimple.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ProjectsV2ItemSimpleContentDraftIssue(
+          ProjectsV2DraftIssue.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for ProjectsV2ItemSimpleContent");
   }
 }
 
-final class ProjectsV2ItemSimpleContentIssue extends ProjectsV2ItemSimpleContent {
+final class ProjectsV2ItemSimpleContentIssue
+    extends ProjectsV2ItemSimpleContent {
   final Issue value;
   const ProjectsV2ItemSimpleContentIssue(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ProjectsV2ItemSimpleContentPullRequest extends ProjectsV2ItemSimpleContent {
+final class ProjectsV2ItemSimpleContentPullRequest
+    extends ProjectsV2ItemSimpleContent {
   final PullRequestSimple value;
   const ProjectsV2ItemSimpleContentPullRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ProjectsV2ItemSimpleContentDraftIssue extends ProjectsV2ItemSimpleContent {
+final class ProjectsV2ItemSimpleContentDraftIssue
+    extends ProjectsV2ItemSimpleContent {
   final ProjectsV2DraftIssue value;
   const ProjectsV2ItemSimpleContentDraftIssue(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

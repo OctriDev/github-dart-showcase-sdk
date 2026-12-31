@@ -11,23 +11,30 @@ class ReposAddAppAccessRestrictionsRequestBody implements SdkJsonModel {
 
   const ReposAddAppAccessRestrictionsRequestBody({required this.apps});
 
-  ReposAddAppAccessRestrictionsRequestBody Function({List<String> apps}) get copyWith => _copyWith;
+  ReposAddAppAccessRestrictionsRequestBody Function({List<String> apps})
+      get copyWith => _copyWith;
 
   ReposAddAppAccessRestrictionsRequestBody _copyWith(
-    {Object? apps = sdkOmittedValue}
-  ) => ReposAddAppAccessRestrictionsRequestBody(
-    apps: identical(apps, sdkOmittedValue) ? this.apps : apps as List<String>,
-  );
+          {Object? apps = sdkOmittedValue}) =>
+      ReposAddAppAccessRestrictionsRequestBody(
+        apps:
+            identical(apps, sdkOmittedValue) ? this.apps : apps as List<String>,
+      );
 
-  factory ReposAddAppAccessRestrictionsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposAddAppAccessRestrictionsRequestBody(
-    apps: sdkRequired<List<String>>((json['apps'] as List?)?.map((e) => e as String).toList(), 'apps'),
-  ), json);
+  factory ReposAddAppAccessRestrictionsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposAddAppAccessRestrictionsRequestBody(
+            apps: sdkRequired<List<String>>(
+                (json['apps'] as List?)?.map((e) => e as String).toList(),
+                'apps'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'apps': apps,
-  };
+        'apps': apps,
+      };
 }
 
 class ReposSetAppAccessRestrictionsRequestBody implements SdkJsonModel {
@@ -37,23 +44,30 @@ class ReposSetAppAccessRestrictionsRequestBody implements SdkJsonModel {
 
   const ReposSetAppAccessRestrictionsRequestBody({required this.apps});
 
-  ReposSetAppAccessRestrictionsRequestBody Function({List<String> apps}) get copyWith => _copyWith;
+  ReposSetAppAccessRestrictionsRequestBody Function({List<String> apps})
+      get copyWith => _copyWith;
 
   ReposSetAppAccessRestrictionsRequestBody _copyWith(
-    {Object? apps = sdkOmittedValue}
-  ) => ReposSetAppAccessRestrictionsRequestBody(
-    apps: identical(apps, sdkOmittedValue) ? this.apps : apps as List<String>,
-  );
+          {Object? apps = sdkOmittedValue}) =>
+      ReposSetAppAccessRestrictionsRequestBody(
+        apps:
+            identical(apps, sdkOmittedValue) ? this.apps : apps as List<String>,
+      );
 
-  factory ReposSetAppAccessRestrictionsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposSetAppAccessRestrictionsRequestBody(
-    apps: sdkRequired<List<String>>((json['apps'] as List?)?.map((e) => e as String).toList(), 'apps'),
-  ), json);
+  factory ReposSetAppAccessRestrictionsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposSetAppAccessRestrictionsRequestBody(
+            apps: sdkRequired<List<String>>(
+                (json['apps'] as List?)?.map((e) => e as String).toList(),
+                'apps'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'apps': apps,
-  };
+        'apps': apps,
+      };
 }
 
 class ReposRemoveAppAccessRestrictionsRequestBody implements SdkJsonModel {
@@ -63,23 +77,30 @@ class ReposRemoveAppAccessRestrictionsRequestBody implements SdkJsonModel {
 
   const ReposRemoveAppAccessRestrictionsRequestBody({required this.apps});
 
-  ReposRemoveAppAccessRestrictionsRequestBody Function({List<String> apps}) get copyWith => _copyWith;
+  ReposRemoveAppAccessRestrictionsRequestBody Function({List<String> apps})
+      get copyWith => _copyWith;
 
   ReposRemoveAppAccessRestrictionsRequestBody _copyWith(
-    {Object? apps = sdkOmittedValue}
-  ) => ReposRemoveAppAccessRestrictionsRequestBody(
-    apps: identical(apps, sdkOmittedValue) ? this.apps : apps as List<String>,
-  );
+          {Object? apps = sdkOmittedValue}) =>
+      ReposRemoveAppAccessRestrictionsRequestBody(
+        apps:
+            identical(apps, sdkOmittedValue) ? this.apps : apps as List<String>,
+      );
 
-  factory ReposRemoveAppAccessRestrictionsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposRemoveAppAccessRestrictionsRequestBody(
-    apps: sdkRequired<List<String>>((json['apps'] as List?)?.map((e) => e as String).toList(), 'apps'),
-  ), json);
+  factory ReposRemoveAppAccessRestrictionsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposRemoveAppAccessRestrictionsRequestBody(
+            apps: sdkRequired<List<String>>(
+                (json['apps'] as List?)?.map((e) => e as String).toList(),
+                'apps'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'apps': apps,
-  };
+        'apps': apps,
+      };
 }
 
 class ReposAddUserAccessRestrictionsRequestBody implements SdkJsonModel {
@@ -88,23 +109,31 @@ class ReposAddUserAccessRestrictionsRequestBody implements SdkJsonModel {
 
   const ReposAddUserAccessRestrictionsRequestBody({required this.users});
 
-  ReposAddUserAccessRestrictionsRequestBody Function({List<String> users}) get copyWith => _copyWith;
+  ReposAddUserAccessRestrictionsRequestBody Function({List<String> users})
+      get copyWith => _copyWith;
 
   ReposAddUserAccessRestrictionsRequestBody _copyWith(
-    {Object? users = sdkOmittedValue}
-  ) => ReposAddUserAccessRestrictionsRequestBody(
-    users: identical(users, sdkOmittedValue) ? this.users : users as List<String>,
-  );
+          {Object? users = sdkOmittedValue}) =>
+      ReposAddUserAccessRestrictionsRequestBody(
+        users: identical(users, sdkOmittedValue)
+            ? this.users
+            : users as List<String>,
+      );
 
-  factory ReposAddUserAccessRestrictionsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposAddUserAccessRestrictionsRequestBody(
-    users: sdkRequired<List<String>>((json['users'] as List?)?.map((e) => e as String).toList(), 'users'),
-  ), json);
+  factory ReposAddUserAccessRestrictionsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposAddUserAccessRestrictionsRequestBody(
+            users: sdkRequired<List<String>>(
+                (json['users'] as List?)?.map((e) => e as String).toList(),
+                'users'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'users': users,
-  };
+        'users': users,
+      };
 }
 
 class ReposSetUserAccessRestrictionsRequestBody implements SdkJsonModel {
@@ -113,23 +142,31 @@ class ReposSetUserAccessRestrictionsRequestBody implements SdkJsonModel {
 
   const ReposSetUserAccessRestrictionsRequestBody({required this.users});
 
-  ReposSetUserAccessRestrictionsRequestBody Function({List<String> users}) get copyWith => _copyWith;
+  ReposSetUserAccessRestrictionsRequestBody Function({List<String> users})
+      get copyWith => _copyWith;
 
   ReposSetUserAccessRestrictionsRequestBody _copyWith(
-    {Object? users = sdkOmittedValue}
-  ) => ReposSetUserAccessRestrictionsRequestBody(
-    users: identical(users, sdkOmittedValue) ? this.users : users as List<String>,
-  );
+          {Object? users = sdkOmittedValue}) =>
+      ReposSetUserAccessRestrictionsRequestBody(
+        users: identical(users, sdkOmittedValue)
+            ? this.users
+            : users as List<String>,
+      );
 
-  factory ReposSetUserAccessRestrictionsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposSetUserAccessRestrictionsRequestBody(
-    users: sdkRequired<List<String>>((json['users'] as List?)?.map((e) => e as String).toList(), 'users'),
-  ), json);
+  factory ReposSetUserAccessRestrictionsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposSetUserAccessRestrictionsRequestBody(
+            users: sdkRequired<List<String>>(
+                (json['users'] as List?)?.map((e) => e as String).toList(),
+                'users'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'users': users,
-  };
+        'users': users,
+      };
 }
 
 class ReposRemoveUserAccessRestrictionsRequestBody implements SdkJsonModel {
@@ -138,23 +175,31 @@ class ReposRemoveUserAccessRestrictionsRequestBody implements SdkJsonModel {
 
   const ReposRemoveUserAccessRestrictionsRequestBody({required this.users});
 
-  ReposRemoveUserAccessRestrictionsRequestBody Function({List<String> users}) get copyWith => _copyWith;
+  ReposRemoveUserAccessRestrictionsRequestBody Function({List<String> users})
+      get copyWith => _copyWith;
 
   ReposRemoveUserAccessRestrictionsRequestBody _copyWith(
-    {Object? users = sdkOmittedValue}
-  ) => ReposRemoveUserAccessRestrictionsRequestBody(
-    users: identical(users, sdkOmittedValue) ? this.users : users as List<String>,
-  );
+          {Object? users = sdkOmittedValue}) =>
+      ReposRemoveUserAccessRestrictionsRequestBody(
+        users: identical(users, sdkOmittedValue)
+            ? this.users
+            : users as List<String>,
+      );
 
-  factory ReposRemoveUserAccessRestrictionsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposRemoveUserAccessRestrictionsRequestBody(
-    users: sdkRequired<List<String>>((json['users'] as List?)?.map((e) => e as String).toList(), 'users'),
-  ), json);
+  factory ReposRemoveUserAccessRestrictionsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposRemoveUserAccessRestrictionsRequestBody(
+            users: sdkRequired<List<String>>(
+                (json['users'] as List?)?.map((e) => e as String).toList(),
+                'users'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'users': users,
-  };
+        'users': users,
+      };
 }
 
 class ReposRenameBranchRequestBody implements SdkJsonModel {
@@ -163,21 +208,28 @@ class ReposRenameBranchRequestBody implements SdkJsonModel {
 
   const ReposRenameBranchRequestBody({required this.newName});
 
-  ReposRenameBranchRequestBody Function({String newName}) get copyWith => _copyWith;
+  ReposRenameBranchRequestBody Function({String newName}) get copyWith =>
+      _copyWith;
 
-  ReposRenameBranchRequestBody _copyWith({Object? newName = sdkOmittedValue}) => ReposRenameBranchRequestBody(
-    newName: identical(newName, sdkOmittedValue) ? this.newName : newName as String,
-  );
+  ReposRenameBranchRequestBody _copyWith({Object? newName = sdkOmittedValue}) =>
+      ReposRenameBranchRequestBody(
+        newName: identical(newName, sdkOmittedValue)
+            ? this.newName
+            : newName as String,
+      );
 
   factory ReposRenameBranchRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposRenameBranchRequestBody(
-    newName: sdkRequired<String>(json['new_name'] as String?, 'new_name'),
-  ), json);
+      sdkKeepRawJson(
+          ReposRenameBranchRequestBody(
+            newName:
+                sdkRequired<String>(json['new_name'] as String?, 'new_name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'new_name': newName,
-  };
+        'new_name': newName,
+      };
 }
 
 class ReposAddCollaboratorRequestBody implements SdkJsonModel {
@@ -188,21 +240,28 @@ class ReposAddCollaboratorRequestBody implements SdkJsonModel {
 
   const ReposAddCollaboratorRequestBody({this.permission});
 
-  ReposAddCollaboratorRequestBody Function({String? permission}) get copyWith => _copyWith;
+  ReposAddCollaboratorRequestBody Function({String? permission}) get copyWith =>
+      _copyWith;
 
-  ReposAddCollaboratorRequestBody _copyWith({Object? permission = sdkOmittedValue}) => ReposAddCollaboratorRequestBody(
-    permission: identical(permission, sdkOmittedValue) ? this.permission : permission as String?,
-  );
+  ReposAddCollaboratorRequestBody _copyWith(
+          {Object? permission = sdkOmittedValue}) =>
+      ReposAddCollaboratorRequestBody(
+        permission: identical(permission, sdkOmittedValue)
+            ? this.permission
+            : permission as String?,
+      );
 
   factory ReposAddCollaboratorRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposAddCollaboratorRequestBody(
-    permission: json['permission'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ReposAddCollaboratorRequestBody(
+            permission: json['permission'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (permission case final value?) 'permission': value,
-  };
+        if (permission case final value?) 'permission': value,
+      };
 }
 
 class ReposUpdateCommitCommentRequestBody implements SdkJsonModel {
@@ -211,36 +270,44 @@ class ReposUpdateCommitCommentRequestBody implements SdkJsonModel {
 
   const ReposUpdateCommitCommentRequestBody({required this.body});
 
-  ReposUpdateCommitCommentRequestBody Function({String body}) get copyWith => _copyWith;
+  ReposUpdateCommitCommentRequestBody Function({String body}) get copyWith =>
+      _copyWith;
 
   ReposUpdateCommitCommentRequestBody _copyWith(
-    {Object? body = sdkOmittedValue}
-  ) => ReposUpdateCommitCommentRequestBody(
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-  );
+          {Object? body = sdkOmittedValue}) =>
+      ReposUpdateCommitCommentRequestBody(
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+      );
 
-  factory ReposUpdateCommitCommentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateCommitCommentRequestBody(
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-  ), json);
+  factory ReposUpdateCommitCommentRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateCommitCommentRequestBody(
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'body': body,
-  };
+        'body': body,
+      };
 }
 
 class ReposCreateCommitCommentRequestBody implements SdkJsonModel {
   /// The contents of the comment.
   final String body;
+
   /// Relative path of the file to comment on.
   final String? path;
+
   /// Line index in the diff to comment on.
   final int? position;
+
   /// **Closing down notice**. Use **position** parameter instead. Line number in the file to comment on.
   final int? line;
 
-  const ReposCreateCommitCommentRequestBody({required this.body, this.path, this.position, this.line});
+  const ReposCreateCommitCommentRequestBody(
+      {required this.body, this.path, this.position, this.line});
 
   ReposCreateCommitCommentRequestBody Function({
     String body,
@@ -254,39 +321,48 @@ class ReposCreateCommitCommentRequestBody implements SdkJsonModel {
     Object? path = sdkOmittedValue,
     Object? position = sdkOmittedValue,
     Object? line = sdkOmittedValue,
-  }) => ReposCreateCommitCommentRequestBody(
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    position: identical(position, sdkOmittedValue) ? this.position : position as int?,
-    line: identical(line, sdkOmittedValue) ? this.line : line as int?,
-  );
+  }) =>
+      ReposCreateCommitCommentRequestBody(
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        position: identical(position, sdkOmittedValue)
+            ? this.position
+            : position as int?,
+        line: identical(line, sdkOmittedValue) ? this.line : line as int?,
+      );
 
-  factory ReposCreateCommitCommentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreateCommitCommentRequestBody(
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    path: json['path'] as String?,
-    position: (json['position'] as num?)?.toInt(),
-    line: (json['line'] as num?)?.toInt(),
-  ), json);
+  factory ReposCreateCommitCommentRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCreateCommitCommentRequestBody(
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+            path: json['path'] as String?,
+            position: (json['position'] as num?)?.toInt(),
+            line: (json['line'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'body': body,
-    if (path case final value?) 'path': value,
-    if (position case final value?) 'position': value,
-    if (line case final value?) 'line': value,
-  };
+        'body': body,
+        if (path case final value?) 'path': value,
+        if (position case final value?) 'position': value,
+        if (line case final value?) 'line': value,
+      };
 }
 
 /// The person that committed the file. Default: the authenticated user.
-class ReposCreateOrUpdateFileContentsRequestBodyCommitter implements SdkJsonModel {
+class ReposCreateOrUpdateFileContentsRequestBodyCommitter
+    implements SdkJsonModel {
   /// The name of the author or committer of the commit. You'll receive a `422` status code if `name` is omitted.
   final String name;
+
   /// The email of the author or committer of the commit. You'll receive a `422` status code if `email` is omitted.
   final String email;
   final String? date;
 
-  const ReposCreateOrUpdateFileContentsRequestBodyCommitter({required this.name, required this.email, this.date});
+  const ReposCreateOrUpdateFileContentsRequestBodyCommitter(
+      {required this.name, required this.email, this.date});
 
   ReposCreateOrUpdateFileContentsRequestBodyCommitter Function({
     String name,
@@ -298,23 +374,27 @@ class ReposCreateOrUpdateFileContentsRequestBodyCommitter implements SdkJsonMode
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? date = sdkOmittedValue,
-  }) => ReposCreateOrUpdateFileContentsRequestBodyCommitter(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-  );
+  }) =>
+      ReposCreateOrUpdateFileContentsRequestBodyCommitter(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+      );
 
-  factory ReposCreateOrUpdateFileContentsRequestBodyCommitter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreateOrUpdateFileContentsRequestBodyCommitter(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    date: json['date'] as String?,
-  ), json);
+  factory ReposCreateOrUpdateFileContentsRequestBodyCommitter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCreateOrUpdateFileContentsRequestBodyCommitter(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            date: json['date'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'email': email,
-    if (date case final value?) 'date': value,
-  };
+        'name': name,
+        'email': email,
+        if (date case final value?) 'date': value,
+      };
 }

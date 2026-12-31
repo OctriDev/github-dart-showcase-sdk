@@ -6,304 +6,401 @@ part of 'inline.dart';
 // Inline operation models
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestMergedByType {
-
   final String value;
 
   const WebhookPullRequestAutoMergeEnabledPullRequestMergedByType._(this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestMergedByType.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestMergedByType._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestMergedByType.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestMergedByType._(value);
 
-  static const bot = WebhookPullRequestAutoMergeEnabledPullRequestMergedByType._('Bot');
-  static const user = WebhookPullRequestAutoMergeEnabledPullRequestMergedByType._('User');
-  static const organization = WebhookPullRequestAutoMergeEnabledPullRequestMergedByType._('Organization');
+  static const bot =
+      WebhookPullRequestAutoMergeEnabledPullRequestMergedByType._('Bot');
+  static const user =
+      WebhookPullRequestAutoMergeEnabledPullRequestMergedByType._('User');
+  static const organization =
+      WebhookPullRequestAutoMergeEnabledPullRequestMergedByType._(
+          'Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestMergedByType && other.value == value;
+      other is WebhookPullRequestAutoMergeEnabledPullRequestMergedByType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType._(
+          value);
 
-  static const bot = WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType._('Bot');
-  static const user = WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType._('User');
-  static const organization = WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType._('Organization');
-  static const mannequin = WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType._('Mannequin');
+  static const bot =
+      WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType._(
+          'Bot');
+  static const user =
+      WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType._(
+          'User');
+  static const organization =
+      WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType._(
+          'Organization');
+  static const mannequin =
+      WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType._(
+          'Mannequin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The state of the milestone.
 final class WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState._(value);
 
-  static const open = WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState._('open');
-  static const closed = WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState._('closed');
+  static const open =
+      WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState._('open');
+  static const closed =
+      WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState._('closed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState && other.value == value;
+      other is WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy
+          ._(value);
 
-  static const open = WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy._('open');
-  static const closed = WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy._('closed');
-  static const secret = WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy._('secret');
+  static const open =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy
+          ._('open');
+  static const closed =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy
+          ._('closed');
+  static const secret =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy
+          ._('secret');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy._(
+          value);
 
-  static const open = WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy._('open');
-  static const closed = WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy._('closed');
-  static const secret = WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy._('secret');
+  static const open =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy._(
+          'open');
+  static const closed =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy._(
+          'closed');
+  static const secret =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy._(
+          'secret');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// State of this Pull Request. Either `open` or `closed`.
 final class WebhookPullRequestAutoMergeEnabledPullRequestState {
-
   final String value;
 
   const WebhookPullRequestAutoMergeEnabledPullRequestState._(this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestState.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestState._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestState.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestState._(value);
 
-  static const open = WebhookPullRequestAutoMergeEnabledPullRequestState._('open');
-  static const closed = WebhookPullRequestAutoMergeEnabledPullRequestState._('closed');
+  static const open =
+      WebhookPullRequestAutoMergeEnabledPullRequestState._('open');
+  static const closed =
+      WebhookPullRequestAutoMergeEnabledPullRequestState._('closed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookPullRequestAutoMergeEnabledPullRequestState && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookPullRequestAutoMergeEnabledPullRequestState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestUserType {
-
   final String value;
 
   const WebhookPullRequestAutoMergeEnabledPullRequestUserType._(this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestUserType.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestUserType._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestUserType.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestUserType._(value);
 
-  static const bot = WebhookPullRequestAutoMergeEnabledPullRequestUserType._('Bot');
-  static const user = WebhookPullRequestAutoMergeEnabledPullRequestUserType._('User');
-  static const organization = WebhookPullRequestAutoMergeEnabledPullRequestUserType._('Organization');
-  static const mannequin = WebhookPullRequestAutoMergeEnabledPullRequestUserType._('Mannequin');
+  static const bot =
+      WebhookPullRequestAutoMergeEnabledPullRequestUserType._('Bot');
+  static const user =
+      WebhookPullRequestAutoMergeEnabledPullRequestUserType._('User');
+  static const organization =
+      WebhookPullRequestAutoMergeEnabledPullRequestUserType._('Organization');
+  static const mannequin =
+      WebhookPullRequestAutoMergeEnabledPullRequestUserType._('Mannequin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestUserType && other.value == value;
+      other is WebhookPullRequestAutoMergeEnabledPullRequestUserType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType
+          ._(value);
 
-  static const bot = WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType._('Bot');
-  static const user = WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType._('User');
-  static const organization = WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType._('Organization');
-  static const mannequin = WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType._('Mannequin');
+  static const bot =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType
+          ._('Bot');
+  static const user =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType
+          ._('User');
+  static const organization =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType
+          ._('Organization');
+  static const mannequin =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType
+          ._('Mannequin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy
+          ._(value);
 
-  static const open = WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy._('open');
-  static const closed = WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy._('closed');
-  static const secret = WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy._('secret');
+  static const open =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy
+          ._('open');
+  static const closed =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy
+          ._('closed');
+  static const secret =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy
+          ._('secret');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy
-      && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy
+          ._(value);
 
-  static const open = WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy._('open');
-  static const closed = WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy._('closed');
-  static const secret = WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy._('secret');
+  static const open =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy
+          ._('open');
+  static const closed =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy
+          ._('closed');
+  static const secret =
+      WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy
+          ._('secret');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookPullRequestClosedAction {
-
   final String value;
 
   const WebhookPullRequestClosedAction._(this.value);
 
-  factory WebhookPullRequestClosedAction.fromJson(String value) => WebhookPullRequestClosedAction._(value);
+  factory WebhookPullRequestClosedAction.fromJson(String value) =>
+      WebhookPullRequestClosedAction._(value);
 
   static const closed = WebhookPullRequestClosedAction._('closed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookPullRequestClosedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookPullRequestClosedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookPullRequestConvertedToDraftAction {
-
   final String value;
 
   const WebhookPullRequestConvertedToDraftAction._(this.value);
 
   factory WebhookPullRequestConvertedToDraftAction.fromJson(String value) =>
-    WebhookPullRequestConvertedToDraftAction._(value);
+      WebhookPullRequestConvertedToDraftAction._(value);
 
-  static const convertedToDraft = WebhookPullRequestConvertedToDraftAction._('converted_to_draft');
+  static const convertedToDraft =
+      WebhookPullRequestConvertedToDraftAction._('converted_to_draft');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookPullRequestConvertedToDraftAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookPullRequestConvertedToDraftAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

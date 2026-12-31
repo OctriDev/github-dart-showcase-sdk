@@ -5,9 +5,11 @@ part of 'code_scanning_code_scanning_variant.dart';
 
 // code_scanning_code_scanning_variant domain models
 /// Required object value serialized in the `not_found_repos` wire field.
-class CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos implements SdkJsonModel {
+class CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos
+    implements SdkJsonModel {
   /// The total number of repositories that were skipped for this reason.
   final int repositoryCount;
+
   /// A list of full repository names that were skipped. This list may not include all repositories that were skipped.
   final List<String> repositoryFullNames;
 
@@ -24,28 +26,40 @@ class CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos implements Sdk
   CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos _copyWith({
     Object? repositoryCount = sdkOmittedValue,
     Object? repositoryFullNames = sdkOmittedValue,
-  }) => CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos(
-    repositoryCount: identical(repositoryCount, sdkOmittedValue) ? this.repositoryCount : repositoryCount as int,
-    repositoryFullNames: identical(
-      repositoryFullNames,
-      sdkOmittedValue,
-    ) ? this.repositoryFullNames : repositoryFullNames as List<String>,
-  );
+  }) =>
+      CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos(
+        repositoryCount: identical(repositoryCount, sdkOmittedValue)
+            ? this.repositoryCount
+            : repositoryCount as int,
+        repositoryFullNames: identical(
+          repositoryFullNames,
+          sdkOmittedValue,
+        )
+            ? this.repositoryFullNames
+            : repositoryFullNames as List<String>,
+      );
 
-  factory CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos(
-    repositoryCount: sdkRequired<int>((json['repository_count'] as num?)?.toInt(), 'repository_count'),
-    repositoryFullNames: sdkRequired<List<String>>(
-      (json['repository_full_names'] as List?)?.map((e) => e as String).toList(),
-      'repository_full_names',
-    ),
-  ), json);
+  factory CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos(
+            repositoryCount: sdkRequired<int>(
+                (json['repository_count'] as num?)?.toInt(),
+                'repository_count'),
+            repositoryFullNames: sdkRequired<List<String>>(
+              (json['repository_full_names'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'repository_full_names',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_count': repositoryCount,
-    'repository_full_names': repositoryFullNames,
-  };
+        'repository_count': repositoryCount,
+        'repository_full_names': repositoryFullNames,
+      };
 }
 
 /// Information about repositories that were skipped from processing. This information is only available to the user
@@ -53,10 +67,14 @@ class CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos implements Sdk
 class CodeScanningVariantAnalysisSkippedRepositories implements SdkJsonModel {
   /// Required object value serialized in the `access_mismatch_repos` wire field.
   final CodeScanningVariantAnalysisSkippedRepoGroup accessMismatchRepos;
+
   /// Required object value serialized in the `not_found_repos` wire field.
-  final CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos notFoundRepos;
+  final CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos
+      notFoundRepos;
+
   /// Required object value serialized in the `no_codeql_db_repos` wire field.
   final CodeScanningVariantAnalysisSkippedRepoGroup noCodeqlDbRepos;
+
   /// Required object value serialized in the `over_limit_repos` wire field.
   final CodeScanningVariantAnalysisSkippedRepoGroup overLimitRepos;
 
@@ -79,72 +97,99 @@ class CodeScanningVariantAnalysisSkippedRepositories implements SdkJsonModel {
     Object? notFoundRepos = sdkOmittedValue,
     Object? noCodeqlDbRepos = sdkOmittedValue,
     Object? overLimitRepos = sdkOmittedValue,
-  }) => CodeScanningVariantAnalysisSkippedRepositories(
-    accessMismatchRepos: identical(
-      accessMismatchRepos,
-      sdkOmittedValue,
-    ) ? this.accessMismatchRepos : accessMismatchRepos as CodeScanningVariantAnalysisSkippedRepoGroup,
-    notFoundRepos: identical(
-      notFoundRepos,
-      sdkOmittedValue,
-    ) ? this.notFoundRepos : notFoundRepos as CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos,
-    noCodeqlDbRepos: identical(
-      noCodeqlDbRepos,
-      sdkOmittedValue,
-    ) ? this.noCodeqlDbRepos : noCodeqlDbRepos as CodeScanningVariantAnalysisSkippedRepoGroup,
-    overLimitRepos: identical(
-      overLimitRepos,
-      sdkOmittedValue,
-    ) ? this.overLimitRepos : overLimitRepos as CodeScanningVariantAnalysisSkippedRepoGroup,
-  );
+  }) =>
+      CodeScanningVariantAnalysisSkippedRepositories(
+        accessMismatchRepos: identical(
+          accessMismatchRepos,
+          sdkOmittedValue,
+        )
+            ? this.accessMismatchRepos
+            : accessMismatchRepos
+                as CodeScanningVariantAnalysisSkippedRepoGroup,
+        notFoundRepos: identical(
+          notFoundRepos,
+          sdkOmittedValue,
+        )
+            ? this.notFoundRepos
+            : notFoundRepos
+                as CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos,
+        noCodeqlDbRepos: identical(
+          noCodeqlDbRepos,
+          sdkOmittedValue,
+        )
+            ? this.noCodeqlDbRepos
+            : noCodeqlDbRepos as CodeScanningVariantAnalysisSkippedRepoGroup,
+        overLimitRepos: identical(
+          overLimitRepos,
+          sdkOmittedValue,
+        )
+            ? this.overLimitRepos
+            : overLimitRepos as CodeScanningVariantAnalysisSkippedRepoGroup,
+      );
 
-  factory CodeScanningVariantAnalysisSkippedRepositories.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningVariantAnalysisSkippedRepositories(
-    accessMismatchRepos: sdkRequired<CodeScanningVariantAnalysisSkippedRepoGroup>(
-      json['access_mismatch_repos'] != null ? CodeScanningVariantAnalysisSkippedRepoGroup.fromJson(
-        json['access_mismatch_repos'] as Map<String, dynamic>
-      ) : null,
-      'access_mismatch_repos',
-    ),
-    notFoundRepos: sdkRequired<CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos>(
-      json['not_found_repos'] != null ? CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos.fromJson(
-        json['not_found_repos'] as Map<String, dynamic>
-      ) : null,
-      'not_found_repos',
-    ),
-    noCodeqlDbRepos: sdkRequired<CodeScanningVariantAnalysisSkippedRepoGroup>(
-      json['no_codeql_db_repos'] != null ? CodeScanningVariantAnalysisSkippedRepoGroup.fromJson(
-        json['no_codeql_db_repos'] as Map<String, dynamic>
-      ) : null,
-      'no_codeql_db_repos',
-    ),
-    overLimitRepos: sdkRequired<CodeScanningVariantAnalysisSkippedRepoGroup>(
-      json['over_limit_repos'] != null ? CodeScanningVariantAnalysisSkippedRepoGroup.fromJson(
-        json['over_limit_repos'] as Map<String, dynamic>
-      ) : null,
-      'over_limit_repos',
-    ),
-  ), json);
+  factory CodeScanningVariantAnalysisSkippedRepositories.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningVariantAnalysisSkippedRepositories(
+            accessMismatchRepos:
+                sdkRequired<CodeScanningVariantAnalysisSkippedRepoGroup>(
+              json['access_mismatch_repos'] != null
+                  ? CodeScanningVariantAnalysisSkippedRepoGroup.fromJson(
+                      json['access_mismatch_repos'] as Map<String, dynamic>)
+                  : null,
+              'access_mismatch_repos',
+            ),
+            notFoundRepos: sdkRequired<
+                CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos>(
+              json['not_found_repos'] != null
+                  ? CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos
+                      .fromJson(json['not_found_repos'] as Map<String, dynamic>)
+                  : null,
+              'not_found_repos',
+            ),
+            noCodeqlDbRepos:
+                sdkRequired<CodeScanningVariantAnalysisSkippedRepoGroup>(
+              json['no_codeql_db_repos'] != null
+                  ? CodeScanningVariantAnalysisSkippedRepoGroup.fromJson(
+                      json['no_codeql_db_repos'] as Map<String, dynamic>)
+                  : null,
+              'no_codeql_db_repos',
+            ),
+            overLimitRepos:
+                sdkRequired<CodeScanningVariantAnalysisSkippedRepoGroup>(
+              json['over_limit_repos'] != null
+                  ? CodeScanningVariantAnalysisSkippedRepoGroup.fromJson(
+                      json['over_limit_repos'] as Map<String, dynamic>)
+                  : null,
+              'over_limit_repos',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'access_mismatch_repos': accessMismatchRepos.toJson(),
-    'not_found_repos': notFoundRepos.toJson(),
-    'no_codeql_db_repos': noCodeqlDbRepos.toJson(),
-    'over_limit_repos': overLimitRepos.toJson(),
-  };
+        'access_mismatch_repos': accessMismatchRepos.toJson(),
+        'not_found_repos': notFoundRepos.toJson(),
+        'no_codeql_db_repos': noCodeqlDbRepos.toJson(),
+        'over_limit_repos': overLimitRepos.toJson(),
+      };
 }
 
 /// Required object value serialized in the `scanned_repositories[]` wire field.
-class CodeScanningVariantAnalysisScannedRepositoriesItem implements SdkJsonModel {
+class CodeScanningVariantAnalysisScannedRepositoriesItem
+    implements SdkJsonModel {
   /// Repository Identifier
   final CodeScanningVariantAnalysisRepository repository;
+
   /// The new status of the CodeQL variant analysis repository task.
   final CodeScanningVariantAnalysisStatus analysisStatus;
+
   /// The number of results in the case of a successful analysis. This is only available for successful analyses.
   final int? resultCount;
+
   /// The size of the artifact. This is only available for successful analyses.
   final int? artifactSizeInBytes;
+
   /// The reason of the failure of this repo task. This is only available if the repository task has failed.
   final String? failureMessage;
 
@@ -170,80 +215,111 @@ class CodeScanningVariantAnalysisScannedRepositoriesItem implements SdkJsonModel
     Object? resultCount = sdkOmittedValue,
     Object? artifactSizeInBytes = sdkOmittedValue,
     Object? failureMessage = sdkOmittedValue,
-  }) => CodeScanningVariantAnalysisScannedRepositoriesItem(
-    repository: identical(
-      repository,
-      sdkOmittedValue,
-    ) ? this.repository : repository as CodeScanningVariantAnalysisRepository,
-    analysisStatus: identical(
-      analysisStatus,
-      sdkOmittedValue,
-    ) ? this.analysisStatus : analysisStatus as CodeScanningVariantAnalysisStatus,
-    resultCount: identical(resultCount, sdkOmittedValue) ? this.resultCount : resultCount as int?,
-    artifactSizeInBytes: identical(
-      artifactSizeInBytes,
-      sdkOmittedValue,
-    ) ? this.artifactSizeInBytes : artifactSizeInBytes as int?,
-    failureMessage: identical(failureMessage, sdkOmittedValue) ? this.failureMessage : failureMessage as String?,
-  );
+  }) =>
+      CodeScanningVariantAnalysisScannedRepositoriesItem(
+        repository: identical(
+          repository,
+          sdkOmittedValue,
+        )
+            ? this.repository
+            : repository as CodeScanningVariantAnalysisRepository,
+        analysisStatus: identical(
+          analysisStatus,
+          sdkOmittedValue,
+        )
+            ? this.analysisStatus
+            : analysisStatus as CodeScanningVariantAnalysisStatus,
+        resultCount: identical(resultCount, sdkOmittedValue)
+            ? this.resultCount
+            : resultCount as int?,
+        artifactSizeInBytes: identical(
+          artifactSizeInBytes,
+          sdkOmittedValue,
+        )
+            ? this.artifactSizeInBytes
+            : artifactSizeInBytes as int?,
+        failureMessage: identical(failureMessage, sdkOmittedValue)
+            ? this.failureMessage
+            : failureMessage as String?,
+      );
 
-  factory CodeScanningVariantAnalysisScannedRepositoriesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningVariantAnalysisScannedRepositoriesItem(
-    repository: sdkRequired<CodeScanningVariantAnalysisRepository>(
-      json['repository'] != null ? CodeScanningVariantAnalysisRepository.fromJson(
-        json['repository'] as Map<String, dynamic>
-      ) : null,
-      'repository',
-    ),
-    analysisStatus: sdkRequired<CodeScanningVariantAnalysisStatus>(
-      json['analysis_status'] != null
-        ? CodeScanningVariantAnalysisStatus.fromJson(json['analysis_status'] as String)
-        : null,
-      'analysis_status',
-    ),
-    resultCount: (json['result_count'] as num?)?.toInt(),
-    artifactSizeInBytes: (json['artifact_size_in_bytes'] as num?)?.toInt(),
-    failureMessage: json['failure_message'] as String?,
-  ), json);
+  factory CodeScanningVariantAnalysisScannedRepositoriesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningVariantAnalysisScannedRepositoriesItem(
+            repository: sdkRequired<CodeScanningVariantAnalysisRepository>(
+              json['repository'] != null
+                  ? CodeScanningVariantAnalysisRepository.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            analysisStatus: sdkRequired<CodeScanningVariantAnalysisStatus>(
+              json['analysis_status'] != null
+                  ? CodeScanningVariantAnalysisStatus.fromJson(
+                      json['analysis_status'] as String)
+                  : null,
+              'analysis_status',
+            ),
+            resultCount: (json['result_count'] as num?)?.toInt(),
+            artifactSizeInBytes:
+                (json['artifact_size_in_bytes'] as num?)?.toInt(),
+            failureMessage: json['failure_message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository': repository.toJson(),
-    'analysis_status': analysisStatus.toJson(),
-    if (resultCount case final value?) 'result_count': value,
-    if (artifactSizeInBytes case final value?) 'artifact_size_in_bytes': value,
-    if (failureMessage case final value?) 'failure_message': value,
-  };
+        'repository': repository.toJson(),
+        'analysis_status': analysisStatus.toJson(),
+        if (resultCount case final value?) 'result_count': value,
+        if (artifactSizeInBytes case final value?)
+          'artifact_size_in_bytes': value,
+        if (failureMessage case final value?) 'failure_message': value,
+      };
 }
 
 /// A run of a CodeQL query against one or more repositories.
 class CodeScanningVariantAnalysis implements SdkJsonModel {
   /// The ID of the variant analysis.
   final int id;
+
   /// A GitHub repository.
   final SimpleRepository controllerRepo;
+
   /// A GitHub user.
   final SimpleUser actor;
+
   /// The language targeted by the CodeQL query
   final CodeScanningVariantAnalysisLanguage queryLanguage;
+
   /// The download url for the query pack.
   final String queryPackUrl;
+
   /// The date and time at which the variant analysis was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
   final String? createdAt;
+
   /// The date and time at which the variant analysis was last updated, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
   final String? updatedAt;
+
   /// The date and time at which the variant analysis was completed, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. Will be
   /// null if the variant analysis has not yet completed or this information is not available.
   final String? completedAt;
+
   /// Required enumerated value serialized in the `status` wire field.
   final CodeScanningVariantAnalysisStatusType status;
+
   /// The GitHub Actions workflow run used to execute this variant analysis. This is only available if the workflow run
   /// has started.
   final int? actionsWorkflowRunId;
+
   /// The reason for a failure of the variant analysis. This is only available if the variant analysis has failed.
   final CodeScanningVariantAnalysisFailureReason? failureReason;
+
   /// Optional array value serialized in the `scanned_repositories` wire field.
-  final List<CodeScanningVariantAnalysisScannedRepositoriesItem>? scannedRepositories;
+  final List<CodeScanningVariantAnalysisScannedRepositoriesItem>?
+      scannedRepositories;
+
   /// Information about repositories that were skipped from processing. This information is only available to the user
   /// that initiated the variant analysis.
   final CodeScanningVariantAnalysisSkippedRepositories? skippedRepositories;
@@ -276,7 +352,8 @@ class CodeScanningVariantAnalysis implements SdkJsonModel {
     CodeScanningVariantAnalysisStatusType status,
     int? actionsWorkflowRunId,
     CodeScanningVariantAnalysisFailureReason? failureReason,
-    List<CodeScanningVariantAnalysisScannedRepositoriesItem>? scannedRepositories,
+    List<CodeScanningVariantAnalysisScannedRepositoriesItem>?
+        scannedRepositories,
     CodeScanningVariantAnalysisSkippedRepositories? skippedRepositories,
   }) get copyWith => _copyWith;
 
@@ -294,92 +371,138 @@ class CodeScanningVariantAnalysis implements SdkJsonModel {
     Object? failureReason = sdkOmittedValue,
     Object? scannedRepositories = sdkOmittedValue,
     Object? skippedRepositories = sdkOmittedValue,
-  }) => CodeScanningVariantAnalysis(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    controllerRepo: identical(
-      controllerRepo,
-      sdkOmittedValue,
-    ) ? this.controllerRepo : controllerRepo as SimpleRepository,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser,
-    queryLanguage: identical(
-      queryLanguage,
-      sdkOmittedValue,
-    ) ? this.queryLanguage : queryLanguage as CodeScanningVariantAnalysisLanguage,
-    queryPackUrl: identical(queryPackUrl, sdkOmittedValue) ? this.queryPackUrl : queryPackUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as CodeScanningVariantAnalysisStatusType,
-    actionsWorkflowRunId: identical(
-      actionsWorkflowRunId,
-      sdkOmittedValue,
-    ) ? this.actionsWorkflowRunId : actionsWorkflowRunId as int?,
-    failureReason: identical(
-      failureReason,
-      sdkOmittedValue,
-    ) ? this.failureReason : failureReason as CodeScanningVariantAnalysisFailureReason?,
-    scannedRepositories: identical(
-      scannedRepositories,
-      sdkOmittedValue,
-    ) ? this.scannedRepositories : scannedRepositories as List<CodeScanningVariantAnalysisScannedRepositoriesItem>?,
-    skippedRepositories: identical(
-      skippedRepositories,
-      sdkOmittedValue,
-    ) ? this.skippedRepositories : skippedRepositories as CodeScanningVariantAnalysisSkippedRepositories?,
-  );
+  }) =>
+      CodeScanningVariantAnalysis(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        controllerRepo: identical(
+          controllerRepo,
+          sdkOmittedValue,
+        )
+            ? this.controllerRepo
+            : controllerRepo as SimpleRepository,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser,
+        queryLanguage: identical(
+          queryLanguage,
+          sdkOmittedValue,
+        )
+            ? this.queryLanguage
+            : queryLanguage as CodeScanningVariantAnalysisLanguage,
+        queryPackUrl: identical(queryPackUrl, sdkOmittedValue)
+            ? this.queryPackUrl
+            : queryPackUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as CodeScanningVariantAnalysisStatusType,
+        actionsWorkflowRunId: identical(
+          actionsWorkflowRunId,
+          sdkOmittedValue,
+        )
+            ? this.actionsWorkflowRunId
+            : actionsWorkflowRunId as int?,
+        failureReason: identical(
+          failureReason,
+          sdkOmittedValue,
+        )
+            ? this.failureReason
+            : failureReason as CodeScanningVariantAnalysisFailureReason?,
+        scannedRepositories: identical(
+          scannedRepositories,
+          sdkOmittedValue,
+        )
+            ? this.scannedRepositories
+            : scannedRepositories
+                as List<CodeScanningVariantAnalysisScannedRepositoriesItem>?,
+        skippedRepositories: identical(
+          skippedRepositories,
+          sdkOmittedValue,
+        )
+            ? this.skippedRepositories
+            : skippedRepositories
+                as CodeScanningVariantAnalysisSkippedRepositories?,
+      );
 
-  factory CodeScanningVariantAnalysis.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeScanningVariantAnalysis(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    controllerRepo: sdkRequired<SimpleRepository>(
-      json['controller_repo'] != null ? SimpleRepository.fromJson(
-        json['controller_repo'] as Map<String, dynamic>
-      ) : null,
-      'controller_repo',
-    ),
-    actor: sdkRequired<SimpleUser>(
-      json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    queryLanguage: sdkRequired<CodeScanningVariantAnalysisLanguage>(
-      json['query_language'] != null
-        ? CodeScanningVariantAnalysisLanguage.fromJson(json['query_language'] as String)
-        : null,
-      'query_language',
-    ),
-    queryPackUrl: sdkRequired<String>(json['query_pack_url'] as String?, 'query_pack_url'),
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    completedAt: json['completed_at'] as String?,
-    status: sdkRequired<CodeScanningVariantAnalysisStatusType>(
-      json['status'] != null ? CodeScanningVariantAnalysisStatusType.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    actionsWorkflowRunId: (json['actions_workflow_run_id'] as num?)?.toInt(),
-    failureReason: json['failure_reason'] != null
-      ? CodeScanningVariantAnalysisFailureReason.fromJson(json['failure_reason'] as String)
-      : null,
-    scannedRepositories: (json['scanned_repositories'] as List?)?.map(
-      (e) => CodeScanningVariantAnalysisScannedRepositoriesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    skippedRepositories: json['skipped_repositories'] != null ? CodeScanningVariantAnalysisSkippedRepositories.fromJson(
-      json['skipped_repositories'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CodeScanningVariantAnalysis.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningVariantAnalysis(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            controllerRepo: sdkRequired<SimpleRepository>(
+              json['controller_repo'] != null
+                  ? SimpleRepository.fromJson(
+                      json['controller_repo'] as Map<String, dynamic>)
+                  : null,
+              'controller_repo',
+            ),
+            actor: sdkRequired<SimpleUser>(
+              json['actor'] != null
+                  ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            queryLanguage: sdkRequired<CodeScanningVariantAnalysisLanguage>(
+              json['query_language'] != null
+                  ? CodeScanningVariantAnalysisLanguage.fromJson(
+                      json['query_language'] as String)
+                  : null,
+              'query_language',
+            ),
+            queryPackUrl: sdkRequired<String>(
+                json['query_pack_url'] as String?, 'query_pack_url'),
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            completedAt: json['completed_at'] as String?,
+            status: sdkRequired<CodeScanningVariantAnalysisStatusType>(
+              json['status'] != null
+                  ? CodeScanningVariantAnalysisStatusType.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            actionsWorkflowRunId:
+                (json['actions_workflow_run_id'] as num?)?.toInt(),
+            failureReason: json['failure_reason'] != null
+                ? CodeScanningVariantAnalysisFailureReason.fromJson(
+                    json['failure_reason'] as String)
+                : null,
+            scannedRepositories: (json['scanned_repositories'] as List?)
+                ?.map((e) =>
+                    CodeScanningVariantAnalysisScannedRepositoriesItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            skippedRepositories: json['skipped_repositories'] != null
+                ? CodeScanningVariantAnalysisSkippedRepositories.fromJson(
+                    json['skipped_repositories'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'controller_repo': controllerRepo.toJson(),
-    'actor': actor.toJson(),
-    'query_language': queryLanguage.toJson(),
-    'query_pack_url': queryPackUrl,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-    'status': status.toJson(),
-    if (actionsWorkflowRunId case final value?) 'actions_workflow_run_id': value,
-    if (failureReason case final value?) 'failure_reason': value.toJson(),
-    if (scannedRepositories case final value?) 'scanned_repositories': value.map((item) => item.toJson()).toList(),
-    if (skippedRepositories case final value?) 'skipped_repositories': value.toJson(),
-  };
+        'id': id,
+        'controller_repo': controllerRepo.toJson(),
+        'actor': actor.toJson(),
+        'query_language': queryLanguage.toJson(),
+        'query_pack_url': queryPackUrl,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+        'status': status.toJson(),
+        if (actionsWorkflowRunId case final value?)
+          'actions_workflow_run_id': value,
+        if (failureReason case final value?) 'failure_reason': value.toJson(),
+        if (scannedRepositories case final value?)
+          'scanned_repositories': value.map((item) => item.toJson()).toList(),
+        if (skippedRepositories case final value?)
+          'skipped_repositories': value.toJson(),
+      };
 }

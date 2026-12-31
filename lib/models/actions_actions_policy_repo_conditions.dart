@@ -10,11 +10,13 @@ class ActionsPolicyRepoConditionsObjectWorkflowPath implements SdkJsonModel {
   /// workflows not matched by an excluded pattern. Use `~ALL` by itself to include all workflows.
   /// `~ALL` cannot be combined with other included patterns.
   final List<String> include;
+
   /// Array of workflow file paths or glob patterns to exclude. The condition will not pass
   /// if any of these patterns match. `~ALL` is not allowed in this array.
   final List<String> exclude;
 
-  const ActionsPolicyRepoConditionsObjectWorkflowPath({required this.include, required this.exclude});
+  const ActionsPolicyRepoConditionsObjectWorkflowPath(
+      {required this.include, required this.exclude});
 
   ActionsPolicyRepoConditionsObjectWorkflowPath Function({
     List<String> include,
@@ -24,22 +26,34 @@ class ActionsPolicyRepoConditionsObjectWorkflowPath implements SdkJsonModel {
   ActionsPolicyRepoConditionsObjectWorkflowPath _copyWith({
     Object? include = sdkOmittedValue,
     Object? exclude = sdkOmittedValue,
-  }) => ActionsPolicyRepoConditionsObjectWorkflowPath(
-    include: identical(include, sdkOmittedValue) ? this.include : include as List<String>,
-    exclude: identical(exclude, sdkOmittedValue) ? this.exclude : exclude as List<String>,
-  );
+  }) =>
+      ActionsPolicyRepoConditionsObjectWorkflowPath(
+        include: identical(include, sdkOmittedValue)
+            ? this.include
+            : include as List<String>,
+        exclude: identical(exclude, sdkOmittedValue)
+            ? this.exclude
+            : exclude as List<String>,
+      );
 
-  factory ActionsPolicyRepoConditionsObjectWorkflowPath.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsPolicyRepoConditionsObjectWorkflowPath(
-    include: sdkRequired<List<String>>((json['include'] as List?)?.map((e) => e as String).toList(), 'include'),
-    exclude: sdkRequired<List<String>>((json['exclude'] as List?)?.map((e) => e as String).toList(), 'exclude'),
-  ), json);
+  factory ActionsPolicyRepoConditionsObjectWorkflowPath.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsPolicyRepoConditionsObjectWorkflowPath(
+            include: sdkRequired<List<String>>(
+                (json['include'] as List?)?.map((e) => e as String).toList(),
+                'include'),
+            exclude: sdkRequired<List<String>>(
+                (json['exclude'] as List?)?.map((e) => e as String).toList(),
+                'exclude'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'include': include,
-    'exclude': exclude,
-  };
+        'include': include,
+        'exclude': exclude,
+      };
 }
 
 /// Optional object value serialized in the `conditions` wire field.
@@ -49,33 +63,40 @@ class ActionsPolicyRepoConditionsObject implements SdkJsonModel {
 
   const ActionsPolicyRepoConditionsObject({required this.workflowPath});
 
-  ActionsPolicyRepoConditionsObject Function({
-    ActionsPolicyRepoConditionsObjectWorkflowPath workflowPath
-  }) get copyWith => _copyWith;
+  ActionsPolicyRepoConditionsObject Function(
+          {ActionsPolicyRepoConditionsObjectWorkflowPath workflowPath})
+      get copyWith => _copyWith;
 
   ActionsPolicyRepoConditionsObject _copyWith(
-    {Object? workflowPath = sdkOmittedValue}
-  ) => ActionsPolicyRepoConditionsObject(
-    workflowPath: identical(
-      workflowPath,
-      sdkOmittedValue,
-    ) ? this.workflowPath : workflowPath as ActionsPolicyRepoConditionsObjectWorkflowPath,
-  );
+          {Object? workflowPath = sdkOmittedValue}) =>
+      ActionsPolicyRepoConditionsObject(
+        workflowPath: identical(
+          workflowPath,
+          sdkOmittedValue,
+        )
+            ? this.workflowPath
+            : workflowPath as ActionsPolicyRepoConditionsObjectWorkflowPath,
+      );
 
-  factory ActionsPolicyRepoConditionsObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsPolicyRepoConditionsObject(
-    workflowPath: sdkRequired<ActionsPolicyRepoConditionsObjectWorkflowPath>(
-      json['workflow_path'] != null ? ActionsPolicyRepoConditionsObjectWorkflowPath.fromJson(
-        json['workflow_path'] as Map<String, dynamic>
-      ) : null,
-      'workflow_path',
-    ),
-  ), json);
+  factory ActionsPolicyRepoConditionsObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsPolicyRepoConditionsObject(
+            workflowPath:
+                sdkRequired<ActionsPolicyRepoConditionsObjectWorkflowPath>(
+              json['workflow_path'] != null
+                  ? ActionsPolicyRepoConditionsObjectWorkflowPath.fromJson(
+                      json['workflow_path'] as Map<String, dynamic>)
+                  : null,
+              'workflow_path',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'workflow_path': workflowPath.toJson(),
-  };
+        'workflow_path': workflowPath.toJson(),
+      };
 }
 
 sealed class ActionsPolicyRepoConditions extends SdkUnion {
@@ -84,14 +105,18 @@ sealed class ActionsPolicyRepoConditions extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ActionsPolicyRepoConditionsObject.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ActionsPolicyRepoConditionsObjectModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ActionsPolicyRepoConditionsObjectModel(value);
+        }
       } catch (_) {}
     }
-    if (json is Map) { return ActionsPolicyRepoConditionsMap(Map<String, Object?>.from(json)); }
+    if (json is Map) {
+      return ActionsPolicyRepoConditionsMap(Map<String, Object?>.from(json));
+    }
     try {
       return ActionsPolicyRepoConditionsObjectModel(
-        ActionsPolicyRepoConditionsObject.fromJson(json as Map<String, dynamic>)
-      );
+          ActionsPolicyRepoConditionsObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for ActionsPolicyRepoConditions");
   }
@@ -100,11 +125,14 @@ sealed class ActionsPolicyRepoConditions extends SdkUnion {
 final class ActionsPolicyRepoConditionsMap extends ActionsPolicyRepoConditions {
   final Map<String, Object?> value;
   const ActionsPolicyRepoConditionsMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ActionsPolicyRepoConditionsObjectModel extends ActionsPolicyRepoConditions {
+final class ActionsPolicyRepoConditionsObjectModel
+    extends ActionsPolicyRepoConditions {
   final ActionsPolicyRepoConditionsObject value;
   const ActionsPolicyRepoConditionsObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

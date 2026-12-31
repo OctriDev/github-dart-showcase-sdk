@@ -5,24 +5,28 @@ part of 'code_security.dart';
 
 // code_security domain models
 final class CodeSecurityGetConfigurationsForOrgTargetType {
-
   final String value;
 
   const CodeSecurityGetConfigurationsForOrgTargetType._(this.value);
 
-  factory CodeSecurityGetConfigurationsForOrgTargetType.fromJson(String value) =>
-    CodeSecurityGetConfigurationsForOrgTargetType._(value);
+  factory CodeSecurityGetConfigurationsForOrgTargetType.fromJson(
+          String value) =>
+      CodeSecurityGetConfigurationsForOrgTargetType._(value);
 
-  static const global = CodeSecurityGetConfigurationsForOrgTargetType._('global');
+  static const global =
+      CodeSecurityGetConfigurationsForOrgTargetType._('global');
   static const all = CodeSecurityGetConfigurationsForOrgTargetType._('all');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CodeSecurityGetConfigurationsForOrgTargetType && other.value == value;
+  bool operator ==(Object other) =>
+      other is CodeSecurityGetConfigurationsForOrgTargetType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

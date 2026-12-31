@@ -10,46 +10,62 @@ class ReposSetTeamAccessRestrictionsBodyObject implements SdkJsonModel {
 
   const ReposSetTeamAccessRestrictionsBodyObject({required this.teams});
 
-  ReposSetTeamAccessRestrictionsBodyObject Function({List<String> teams}) get copyWith => _copyWith;
+  ReposSetTeamAccessRestrictionsBodyObject Function({List<String> teams})
+      get copyWith => _copyWith;
 
   ReposSetTeamAccessRestrictionsBodyObject _copyWith(
-    {Object? teams = sdkOmittedValue}
-  ) => ReposSetTeamAccessRestrictionsBodyObject(
-    teams: identical(teams, sdkOmittedValue) ? this.teams : teams as List<String>,
-  );
+          {Object? teams = sdkOmittedValue}) =>
+      ReposSetTeamAccessRestrictionsBodyObject(
+        teams: identical(teams, sdkOmittedValue)
+            ? this.teams
+            : teams as List<String>,
+      );
 
-  factory ReposSetTeamAccessRestrictionsBodyObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposSetTeamAccessRestrictionsBodyObject(
-    teams: sdkRequired<List<String>>((json['teams'] as List?)?.map((e) => e as String).toList(), 'teams'),
-  ), json);
+  factory ReposSetTeamAccessRestrictionsBodyObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposSetTeamAccessRestrictionsBodyObject(
+            teams: sdkRequired<List<String>>(
+                (json['teams'] as List?)?.map((e) => e as String).toList(),
+                'teams'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'teams': teams,
-  };
+        'teams': teams,
+      };
 }
 
 sealed class ReposSetTeamAccessRestrictionsBody extends SdkUnion {
   const ReposSetTeamAccessRestrictionsBody();
   factory ReposSetTeamAccessRestrictionsBody.fromJson(Object? json) {
-    if (json is List) { return ReposSetTeamAccessRestrictionsBodyList(json.map((item) => item as String).toList()); }
+    if (json is List) {
+      return ReposSetTeamAccessRestrictionsBodyList(
+          json.map((item) => item as String).toList());
+    }
     try {
       return ReposSetTeamAccessRestrictionsBodyObjectModel(
-        ReposSetTeamAccessRestrictionsBodyObject.fromJson(json as Map<String, dynamic>)
-      );
+          ReposSetTeamAccessRestrictionsBodyObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for ReposSetTeamAccessRestrictionsBody");
+    throw FormatException(
+        "No variant matched for ReposSetTeamAccessRestrictionsBody");
   }
 }
 
-final class ReposSetTeamAccessRestrictionsBodyObjectModel extends ReposSetTeamAccessRestrictionsBody {
+final class ReposSetTeamAccessRestrictionsBodyObjectModel
+    extends ReposSetTeamAccessRestrictionsBody {
   final ReposSetTeamAccessRestrictionsBodyObject value;
   const ReposSetTeamAccessRestrictionsBodyObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ReposSetTeamAccessRestrictionsBodyList extends ReposSetTeamAccessRestrictionsBody {
+final class ReposSetTeamAccessRestrictionsBodyList
+    extends ReposSetTeamAccessRestrictionsBody {
   final List<String> value;
   const ReposSetTeamAccessRestrictionsBodyList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

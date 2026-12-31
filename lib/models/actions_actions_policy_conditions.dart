@@ -7,9 +7,18 @@ part of 'actions_actions_policy.dart';
 sealed class ActionsPolicyConditions extends SdkUnion {
   const ActionsPolicyConditions();
   factory ActionsPolicyConditions.fromJson(Object? json) {
-    try { return ActionsPolicyConditionsRepo(ActionsPolicyRepoConditions.fromJson(json)); } catch (_) {}
-    try { return ActionsPolicyConditionsOrg(ActionsPolicyOrgConditions.fromJson(json)); } catch (_) {}
-    try { return ActionsPolicyConditionsEnterprise(ActionsPolicyEnterpriseConditions.fromJson(json)); } catch (_) {}
+    try {
+      return ActionsPolicyConditionsRepo(
+          ActionsPolicyRepoConditions.fromJson(json));
+    } catch (_) {}
+    try {
+      return ActionsPolicyConditionsOrg(
+          ActionsPolicyOrgConditions.fromJson(json));
+    } catch (_) {}
+    try {
+      return ActionsPolicyConditionsEnterprise(
+          ActionsPolicyEnterpriseConditions.fromJson(json));
+    } catch (_) {}
     throw FormatException("No variant matched for ActionsPolicyConditions");
   }
 }
@@ -17,17 +26,20 @@ sealed class ActionsPolicyConditions extends SdkUnion {
 final class ActionsPolicyConditionsRepo extends ActionsPolicyConditions {
   final ActionsPolicyRepoConditions value;
   const ActionsPolicyConditionsRepo(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ActionsPolicyConditionsOrg extends ActionsPolicyConditions {
   final ActionsPolicyOrgConditions value;
   const ActionsPolicyConditionsOrg(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ActionsPolicyConditionsEnterprise extends ActionsPolicyConditions {
   final ActionsPolicyEnterpriseConditions value;
   const ActionsPolicyConditionsEnterprise(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

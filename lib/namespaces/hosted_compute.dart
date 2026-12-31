@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class HostedComputeNamespace {
   final ClientConfig _config;
   HostedComputeNamespace(ClientConfig config) : _config = config;
+
   /// Lists all hosted compute network configurations configured in an organization. OAuth app tokens and personal
   /// access tokens (classic) need the `read:network_configurations` scope to use this endpoint.
   Future<HostedComputeListNetworkConfigurationsForOrgResponse>
@@ -29,7 +30,8 @@ class HostedComputeNamespace {
       {required String org,
       required String name,
       required List<String> networkSettingsIds,
-      HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService? computeService,
+      HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService?
+          computeService,
       List<String>? failoverNetworkSettingsIds,
       bool? failoverNetworkEnabled,
       RequestOptions? requestOptions}) async {
@@ -65,7 +67,8 @@ class HostedComputeNamespace {
       {required String org,
       required String networkConfigurationId,
       String? name,
-      HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService? computeService,
+      HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService?
+          computeService,
       List<String>? networkSettingsIds,
       List<String>? failoverNetworkSettingsIds,
       bool? failoverNetworkEnabled,
@@ -89,7 +92,8 @@ class HostedComputeNamespace {
       {required String org,
       required String networkConfigurationId,
       RequestOptions? requestOptions}) async {
-    return hosted_compute_methods.hostedComputeDeleteNetworkConfigurationFromOrg(
+    return hosted_compute_methods
+        .hostedComputeDeleteNetworkConfigurationFromOrg(
       _config,
       org: org,
       networkConfigurationId: networkConfigurationId,
@@ -110,5 +114,4 @@ class HostedComputeNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

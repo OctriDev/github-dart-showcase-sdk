@@ -10,36 +10,44 @@ sealed class ReposCreateOrUpdateFileContentsConflictError extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BasicError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReposCreateOrUpdateFileContentsConflictErrorBasic(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ReposCreateOrUpdateFileContentsConflictErrorBasic(value);
+        }
       } catch (_) {}
       try {
         final value = RepositoryRuleViolationError.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation(value);
+          return ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation(
+              value);
         }
       } catch (_) {}
     }
     try {
-      return ReposCreateOrUpdateFileContentsConflictErrorBasic(BasicError.fromJson(json as Map<String, dynamic>));
+      return ReposCreateOrUpdateFileContentsConflictErrorBasic(
+          BasicError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation(
-        RepositoryRuleViolationError.fromJson(json as Map<String, dynamic>)
-      );
+          RepositoryRuleViolationError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for ReposCreateOrUpdateFileContentsConflictError");
+    throw FormatException(
+        "No variant matched for ReposCreateOrUpdateFileContentsConflictError");
   }
 }
 
-final class ReposCreateOrUpdateFileContentsConflictErrorBasic extends ReposCreateOrUpdateFileContentsConflictError {
+final class ReposCreateOrUpdateFileContentsConflictErrorBasic
+    extends ReposCreateOrUpdateFileContentsConflictError {
   final BasicError value;
   const ReposCreateOrUpdateFileContentsConflictErrorBasic(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation
-  extends ReposCreateOrUpdateFileContentsConflictError {
+    extends ReposCreateOrUpdateFileContentsConflictError {
   final RepositoryRuleViolationError value;
-  const ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation(this.value);
-  @override Object? toJson() => value.toJson();
+  const ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

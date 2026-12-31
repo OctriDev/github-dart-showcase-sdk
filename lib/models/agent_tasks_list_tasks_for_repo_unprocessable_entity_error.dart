@@ -5,13 +5,16 @@ part of 'agent_tasks.dart';
 
 // agent_tasks domain models
 /// A single validation error
-class AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem implements SdkJsonModel {
+class AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem
+    implements SdkJsonModel {
   /// Machine-readable error code
   final AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItemCode code;
+
   /// Human-readable message (populated when code is "custom")
   final String? message;
 
-  const AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem({required this.code, this.message});
+  const AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem(
+      {required this.code, this.message});
 
   AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem Function({
     AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItemCode code,
@@ -21,41 +24,56 @@ class AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem implements Sd
   AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem(
-    code: identical(
-      code,
-      sdkOmittedValue,
-    ) ? this.code : code as AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItemCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem(
+        code: identical(
+          code,
+          sdkOmittedValue,
+        )
+            ? this.code
+            : code
+                as AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItemCode,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem(
-    code: sdkRequired<AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItemCode>(
-      json['code'] != null
-        ? AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItemCode.fromJson(json['code'] as String)
-        : null,
-      'code',
-    ),
-    message: json['message'] as String?,
-  ), json);
+  factory AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem(
+            code: sdkRequired<
+                AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItemCode>(
+              json['code'] != null
+                  ? AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItemCode
+                      .fromJson(json['code'] as String)
+                  : null,
+              'code',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'code': code.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Structured error response following GitHub REST API conventions.
 /// For 422 Unprocessable Entity the errors array contains validation
 /// details; for other error status codes only message and
 /// documentation_url are returned.
-class AgentTasksListTasksForRepoUnprocessableEntityError implements SdkJsonModel {
+class AgentTasksListTasksForRepoUnprocessableEntityError
+    implements SdkJsonModel {
   /// Summary message (e.g. "Validation Failed", "Not Found")
   final String message;
+
   /// List of validation errors (present only for 422 responses)
-  final List<AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem>? errors;
+  final List<AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem>?
+      errors;
+
   /// URL to relevant API documentation
   final String documentationUrl;
 
@@ -75,28 +93,43 @@ class AgentTasksListTasksForRepoUnprocessableEntityError implements SdkJsonModel
     Object? message = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => AgentTasksListTasksForRepoUnprocessableEntityError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    errors: identical(
-      errors,
-      sdkOmittedValue,
-    ) ? this.errors : errors as List<AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem>?,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-  );
+  }) =>
+      AgentTasksListTasksForRepoUnprocessableEntityError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        errors: identical(
+          errors,
+          sdkOmittedValue,
+        )
+            ? this.errors
+            : errors as List<
+                AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem>?,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+      );
 
-  factory AgentTasksListTasksForRepoUnprocessableEntityError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksListTasksForRepoUnprocessableEntityError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-  ), json);
+  factory AgentTasksListTasksForRepoUnprocessableEntityError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksListTasksForRepoUnprocessableEntityError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            errors: (json['errors'] as List?)
+                ?.map((e) =>
+                    AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-    'documentation_url': documentationUrl,
-  };
+        'message': message,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+        'documentation_url': documentationUrl,
+      };
 }

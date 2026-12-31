@@ -6,320 +6,444 @@ part of 'inline.dart';
 // Inline operation models
 /// The enablement status of Dependabot security updates
 final class CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates {
-
   final String value;
 
-  const CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates._(this.value);
+  const CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates._(
+      this.value);
 
-  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates.fromJson(String value) =>
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates._(value);
+  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates.fromJson(
+          String value) =>
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates
+          ._(value);
 
-  static const enabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates._('enabled');
-  static const disabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates._('disabled');
-  static const notSet = CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates._('not_set');
+  static const enabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates
+          ._('enabled');
+  static const disabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates
+          ._('disabled');
+  static const notSet =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates
+          ._('not_set');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates && other.value == value;
+      other
+          is CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enablement status of Dependency Graph
 final class CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph {
-
   final String value;
 
-  const CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph._(this.value);
+  const CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph._(
+      this.value);
 
-  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph.fromJson(String value) =>
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph._(value);
+  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph.fromJson(
+          String value) =>
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph._(
+          value);
 
-  static const enabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph._('enabled');
-  static const disabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph._('disabled');
-  static const notSet = CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph._('not_set');
+  static const enabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph._(
+          'enabled');
+  static const disabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph._(
+          'disabled');
+  static const notSet =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph._(
+          'not_set');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph && other.value == value;
+      other
+          is CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enablement status of Automatic dependency submission
 final class CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction {
-
   final String value;
 
-  const CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction._(this.value);
+  const CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction._(
+      this.value);
 
-  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction.fromJson(String value) =>
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction._(value);
+  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction.fromJson(
+          String value) =>
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction
+          ._(value);
 
-  static const enabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction._('enabled');
-  static const disabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction._('disabled');
-  static const notSet = CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction._('not_set');
+  static const enabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction
+          ._('enabled');
+  static const disabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction
+          ._('disabled');
+  static const notSet =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction
+          ._('not_set');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction
-      && other.value == value;
+      other
+          is CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enforcement status for a security configuration
 final class CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement {
-
   final String value;
 
-  const CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement._(this.value);
+  const CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement._(
+      this.value);
 
-  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement.fromJson(String value) =>
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement._(value);
+  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement.fromJson(
+          String value) =>
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement._(
+          value);
 
-  static const enforced = CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement._('enforced');
-  static const unenforced = CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement._('unenforced');
+  static const enforced =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement._(
+          'enforced');
+  static const unenforced =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement._(
+          'unenforced');
   static const enterpriseEnforced =
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement._('enterprise_enforced');
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement._(
+          'enterprise_enforced');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement && other.value == value;
+      other
+          is CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enablement status of private vulnerability reporting
 final class CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting {
-
   final String value;
 
-  const CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting._(this.value);
+  const CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting._(
+      this.value);
 
-  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting.fromJson(String value) =>
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting._(value);
+  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting.fromJson(
+          String value) =>
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting
+          ._(value);
 
-  static const enabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting._('enabled');
-  static const disabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting._('disabled');
-  static const notSet = CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting._('not_set');
+  static const enabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting
+          ._('enabled');
+  static const disabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting
+          ._('disabled');
+  static const notSet =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting
+          ._('not_set');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting
-      && other.value == value;
+      other
+          is CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enablement status of GitHub Secret Protection features.
 final class CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection {
-
   final String value;
 
-  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection._(this.value);
+  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection._(
+      this.value);
 
-  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection.fromJson(String value) =>
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection._(value);
+  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection.fromJson(
+          String value) =>
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection._(
+          value);
 
-  static const enabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection._('enabled');
-  static const disabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection._('disabled');
-  static const notSet = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection._('not_set');
+  static const enabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection._(
+          'enabled');
+  static const disabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection._(
+          'disabled');
+  static const notSet =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection._(
+          'not_set');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection && other.value == value;
+      other
+          is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enablement status of secret scanning
 final class CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning {
-
   final String value;
 
-  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning._(this.value);
+  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning._(
+      this.value);
 
-  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning.fromJson(String value) =>
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning._(value);
+  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning.fromJson(
+          String value) =>
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning._(
+          value);
 
-  static const enabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning._('enabled');
-  static const disabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning._('disabled');
-  static const notSet = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning._('not_set');
+  static const enabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning._(
+          'enabled');
+  static const disabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning._(
+          'disabled');
+  static const notSet =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning._(
+          'not_set');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning && other.value == value;
+      other
+          is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enablement status of secret scanning delegated alert dismissal
 final class CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal {
-
   final String value;
 
-  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal._(this.value);
+  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal._(
+      this.value);
 
-  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal.fromJson(String value) =>
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal._(value);
+  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal.fromJson(
+          String value) =>
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal
+          ._(value);
 
-  static const enabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal._('enabled');
-  static const disabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal._('disabled');
-  static const notSet = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal._('not_set');
+  static const enabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal
+          ._('enabled');
+  static const disabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal
+          ._('disabled');
+  static const notSet =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal
+          ._('not_set');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal
-      && other.value == value;
+      other
+          is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enablement status of secret scanning extended metadata
 final class CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata {
-
   final String value;
 
-  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata._(this.value);
+  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata._(
+      this.value);
 
-  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata.fromJson(String value) =>
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata._(value);
+  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata.fromJson(
+          String value) =>
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata
+          ._(value);
 
-  static const enabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata._('enabled');
-  static const disabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata._('disabled');
-  static const notSet = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata._('not_set');
+  static const enabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata
+          ._('enabled');
+  static const disabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata
+          ._('disabled');
+  static const notSet =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata
+          ._('not_set');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata
-      && other.value == value;
+      other
+          is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enablement status of Copilot secret scanning
 final class CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets {
-
   final String value;
 
-  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets._(this.value);
+  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets._(
+      this.value);
 
-  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets.fromJson(String value) =>
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets._(value);
+  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets.fromJson(
+          String value) =>
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets
+          ._(value);
 
-  static const enabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets._('enabled');
-  static const disabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets._('disabled');
-  static const notSet = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets._('not_set');
+  static const enabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets
+          ._('enabled');
+  static const disabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets
+          ._('disabled');
+  static const notSet =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets
+          ._('not_set');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets
-      && other.value == value;
+      other
+          is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enablement status of secret scanning non provider patterns
 final class CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns {
-
   final String value;
 
-  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns._(this.value);
+  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns._(
+      this.value);
 
-  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns.fromJson(String value) =>
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns._(value);
+  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns.fromJson(
+          String value) =>
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns
+          ._(value);
 
-  static const enabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns._('enabled');
-  static const disabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns._('disabled');
-  static const notSet = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns._('not_set');
+  static const enabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns
+          ._('enabled');
+  static const disabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns
+          ._('disabled');
+  static const notSet =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns
+          ._('not_set');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns
-      && other.value == value;
+      other
+          is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enablement status of secret scanning push protection
 final class CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection {
-
   final String value;
 
-  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection._(this.value);
+  const CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection._(
+      this.value);
 
-  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection.fromJson(String value) =>
-    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection._(value);
+  factory CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection.fromJson(
+          String value) =>
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection
+          ._(value);
 
-  static const enabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection._('enabled');
-  static const disabled = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection._('disabled');
-  static const notSet = CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection._('not_set');
+  static const enabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection
+          ._('enabled');
+  static const disabled =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection
+          ._('disabled');
+  static const notSet =
+      CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection
+          ._('not_set');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection
-      && other.value == value;
+      other
+          is CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

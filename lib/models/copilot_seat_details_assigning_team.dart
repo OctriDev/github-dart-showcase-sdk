@@ -10,29 +10,42 @@ sealed class CopilotSeatDetailsAssigningTeam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = Team.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CopilotSeatDetailsAssigningTeamTeam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CopilotSeatDetailsAssigningTeamTeam(value);
+        }
       } catch (_) {}
       try {
         final value = EnterpriseTeam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CopilotSeatDetailsAssigningTeamEnterprise(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CopilotSeatDetailsAssigningTeamEnterprise(value);
+        }
       } catch (_) {}
     }
-    try { return CopilotSeatDetailsAssigningTeamTeam(Team.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return CopilotSeatDetailsAssigningTeamEnterprise(EnterpriseTeam.fromJson(json as Map<String, dynamic>));
+      return CopilotSeatDetailsAssigningTeamTeam(
+          Team.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for CopilotSeatDetailsAssigningTeam");
+    try {
+      return CopilotSeatDetailsAssigningTeamEnterprise(
+          EnterpriseTeam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    throw FormatException(
+        "No variant matched for CopilotSeatDetailsAssigningTeam");
   }
 }
 
-final class CopilotSeatDetailsAssigningTeamTeam extends CopilotSeatDetailsAssigningTeam {
+final class CopilotSeatDetailsAssigningTeamTeam
+    extends CopilotSeatDetailsAssigningTeam {
   final Team value;
   const CopilotSeatDetailsAssigningTeamTeam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CopilotSeatDetailsAssigningTeamEnterprise extends CopilotSeatDetailsAssigningTeam {
+final class CopilotSeatDetailsAssigningTeamEnterprise
+    extends CopilotSeatDetailsAssigningTeam {
   final EnterpriseTeam value;
   const CopilotSeatDetailsAssigningTeamEnterprise(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -8,35 +8,48 @@ part of 'webhook_secret_scanning_scan_completed.dart';
 class WebhookSecretScanningScanCompleted implements SdkJsonModel {
   /// Required enumerated value serialized in the `action` wire field.
   final WebhookSecretScanningScanCompletedAction action;
+
   /// What type of scan was completed
   final WebhookSecretScanningScanCompletedType type;
+
   /// What type of content was scanned
   final WebhookSecretScanningScanCompletedSource source;
+
   /// The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String startedAt;
+
   /// The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String completedAt;
+
   /// List of patterns that were updated. This will be empty for normal backfill scans or custom pattern updates
   final List<String>? secretTypes;
+
   /// If the scan was triggered by a custom pattern update, this will be the name of the pattern that was updated
   final String? customPatternName;
+
   /// If the scan was triggered by a custom pattern update, this will be the scope of the pattern that was updated
-  final WebhookSecretScanningScanCompletedCustomPatternScope? customPatternScope;
+  final WebhookSecretScanningScanCompletedCustomPatternScope?
+      customPatternScope;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks? repository;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// A GitHub user.
   final SimpleUser? sender;
 
@@ -86,81 +99,133 @@ class WebhookSecretScanningScanCompleted implements SdkJsonModel {
     Object? installation = sdkOmittedValue,
     Object? organization = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookSecretScanningScanCompleted(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookSecretScanningScanCompletedAction,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookSecretScanningScanCompletedType,
-    source: identical(source, sdkOmittedValue) ? this.source : source as WebhookSecretScanningScanCompletedSource,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String,
-    secretTypes: identical(secretTypes, sdkOmittedValue) ? this.secretTypes : secretTypes as List<String>?,
-    customPatternName: identical(
-      customPatternName,
-      sdkOmittedValue,
-    ) ? this.customPatternName : customPatternName as String?,
-    customPatternScope: identical(
-      customPatternScope,
-      sdkOmittedValue,
-    ) ? this.customPatternScope : customPatternScope as WebhookSecretScanningScanCompletedCustomPatternScope?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks?,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser?,
-  );
+  }) =>
+      WebhookSecretScanningScanCompleted(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookSecretScanningScanCompletedAction,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookSecretScanningScanCompletedType,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as WebhookSecretScanningScanCompletedSource,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String,
+        secretTypes: identical(secretTypes, sdkOmittedValue)
+            ? this.secretTypes
+            : secretTypes as List<String>?,
+        customPatternName: identical(
+          customPatternName,
+          sdkOmittedValue,
+        )
+            ? this.customPatternName
+            : customPatternName as String?,
+        customPatternScope: identical(
+          customPatternScope,
+          sdkOmittedValue,
+        )
+            ? this.customPatternScope
+            : customPatternScope
+                as WebhookSecretScanningScanCompletedCustomPatternScope?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks?,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser?,
+      );
 
-  factory WebhookSecretScanningScanCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookSecretScanningScanCompleted(
-    action: sdkRequired<WebhookSecretScanningScanCompletedAction>(
-      json['action'] != null ? WebhookSecretScanningScanCompletedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    type: sdkRequired<WebhookSecretScanningScanCompletedType>(
-      json['type'] != null ? WebhookSecretScanningScanCompletedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    source: sdkRequired<WebhookSecretScanningScanCompletedSource>(
-      json['source'] != null ? WebhookSecretScanningScanCompletedSource.fromJson(json['source'] as String) : null,
-      'source',
-    ),
-    startedAt: sdkRequired<String>(json['started_at'] as String?, 'started_at'),
-    completedAt: sdkRequired<String>(json['completed_at'] as String?, 'completed_at'),
-    secretTypes: (json['secret_types'] as List?)?.map((e) => e as String).toList(),
-    customPatternName: json['custom_pattern_name'] as String?,
-    customPatternScope: json['custom_pattern_scope'] != null
-      ? WebhookSecretScanningScanCompletedCustomPatternScope.fromJson(json['custom_pattern_scope'] as String)
-      : null,
-    repository: json['repository'] != null ? RepositoryWebhooks.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    sender: json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WebhookSecretScanningScanCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookSecretScanningScanCompleted(
+            action: sdkRequired<WebhookSecretScanningScanCompletedAction>(
+              json['action'] != null
+                  ? WebhookSecretScanningScanCompletedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            type: sdkRequired<WebhookSecretScanningScanCompletedType>(
+              json['type'] != null
+                  ? WebhookSecretScanningScanCompletedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            source: sdkRequired<WebhookSecretScanningScanCompletedSource>(
+              json['source'] != null
+                  ? WebhookSecretScanningScanCompletedSource.fromJson(
+                      json['source'] as String)
+                  : null,
+              'source',
+            ),
+            startedAt: sdkRequired<String>(
+                json['started_at'] as String?, 'started_at'),
+            completedAt: sdkRequired<String>(
+                json['completed_at'] as String?, 'completed_at'),
+            secretTypes: (json['secret_types'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            customPatternName: json['custom_pattern_name'] as String?,
+            customPatternScope: json['custom_pattern_scope'] != null
+                ? WebhookSecretScanningScanCompletedCustomPatternScope.fromJson(
+                    json['custom_pattern_scope'] as String)
+                : null,
+            repository: json['repository'] != null
+                ? RepositoryWebhooks.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            sender: json['sender'] != null
+                ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'type': type.toJson(),
-    'source': source.toJson(),
-    'started_at': startedAt,
-    'completed_at': completedAt,
-    if (secretTypes case final value?) 'secret_types': value,
-    if (customPatternName case final value?) 'custom_pattern_name': value,
-    if (customPatternScope case final value?) 'custom_pattern_scope': value.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    if (sender case final value?) 'sender': value.toJson(),
-  };
+        'action': action.toJson(),
+        'type': type.toJson(),
+        'source': source.toJson(),
+        'started_at': startedAt,
+        'completed_at': completedAt,
+        if (secretTypes case final value?) 'secret_types': value,
+        if (customPatternName case final value?) 'custom_pattern_name': value,
+        if (customPatternScope case final value?)
+          'custom_pattern_scope': value.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        if (sender case final value?) 'sender': value.toJson(),
+      };
 }

@@ -8,74 +8,108 @@ part of 'webhooks.dart';
 class WebhooksIssue2 implements SdkJsonModel {
   /// Required enumerated value serialized in the `active_lock_reason` wire field.
   final WebhooksIssue2ActiveLockReason? activeLockReason;
+
   /// Optional object value serialized in the `assignee` wire field.
   final WebhooksIssue2Assignee? assignee;
+
   /// Required array value serialized in the `assignees` wire field.
   final List<WebhooksIssue2AssigneesItem?> assignees;
+
   /// How the author is associated with the repository.
   final WebhooksIssue2AuthorAssociation authorAssociation;
+
   /// Contents of the issue
   final String? body;
+
   /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
   final String? closedAt;
+
   /// Required `integer` value serialized in the `comments` wire field.
   final int comments;
+
   /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Optional `boolean` value serialized in the `draft` wire field.
   final bool? draft;
+
   /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
+
   /// Optional array value serialized in the `labels` wire field.
   final List<WebhooksIssue2LabelsItem>? labels;
+
   /// Required `uri-template`-formatted value serialized in the `labels_url` wire field.
   final String labelsUrl;
+
   /// Optional `boolean` value serialized in the `locked` wire field.
   final bool? locked;
+
   /// A collection of related issues and pull requests.
   final WebhooksIssue2Milestone? milestone;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `integer` value serialized in the `number` wire field.
   final int number;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final WebhooksIssue2PerformedViaGithubApp? performedViaGithubApp;
+
   /// Optional object value serialized in the `pull_request` wire field.
   final WebhooksIssue2PullRequest? pullRequest;
+
   /// Required object value serialized in the `reactions` wire field.
   final WebhooksIssue2Reactions reactions;
+
   /// Required `uri`-formatted value serialized in the `repository_url` wire field.
   final String repositoryUrl;
+
   /// Comments provide a way for people to collaborate on an issue.
   final NullableIssueComment? pinnedComment;
+
   /// Optional object value serialized in the `sub_issues_summary` wire field.
   final SubIssuesSummary? subIssuesSummary;
+
   /// Optional object value serialized in the `issue_dependencies_summary` wire field.
   final IssueDependenciesSummary? issueDependenciesSummary;
+
   /// Optional array value serialized in the `issue_field_values` wire field.
   final List<IssueFieldValue>? issueFieldValues;
+
   /// State of the issue; either 'open' or 'closed'
   final WebhooksIssue2State? state;
+
   /// Optional `string` value serialized in the `state_reason` wire field.
   final String? stateReason;
+
   /// Optional `uri`-formatted value serialized in the `timeline_url` wire field.
   final String? timelineUrl;
+
   /// Title of the issue
   final String title;
+
   /// The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
   final IssueType? type;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// URL for the issue
   final String url;
+
   /// Required object value serialized in the `user` wire field.
   final WebhooksIssue2User? user;
 
@@ -191,172 +225,264 @@ class WebhooksIssue2 implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => WebhooksIssue2(
-    activeLockReason: identical(
-      activeLockReason,
-      sdkOmittedValue,
-    ) ? this.activeLockReason : activeLockReason as WebhooksIssue2ActiveLockReason?,
-    assignee: identical(assignee, sdkOmittedValue) ? this.assignee : assignee as WebhooksIssue2Assignee?,
-    assignees: identical(assignees, sdkOmittedValue) ? this.assignees : assignees as List<WebhooksIssue2AssigneesItem?>,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as WebhooksIssue2AuthorAssociation,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    closedAt: identical(closedAt, sdkOmittedValue) ? this.closedAt : closedAt as String?,
-    comments: identical(comments, sdkOmittedValue) ? this.comments : comments as int,
-    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<WebhooksIssue2LabelsItem>?,
-    labelsUrl: identical(labelsUrl, sdkOmittedValue) ? this.labelsUrl : labelsUrl as String,
-    locked: identical(locked, sdkOmittedValue) ? this.locked : locked as bool?,
-    milestone: identical(milestone, sdkOmittedValue) ? this.milestone : milestone as WebhooksIssue2Milestone?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as WebhooksIssue2PerformedViaGithubApp?,
-    pullRequest: identical(pullRequest, sdkOmittedValue) ? this.pullRequest : pullRequest as WebhooksIssue2PullRequest?,
-    reactions: identical(reactions, sdkOmittedValue) ? this.reactions : reactions as WebhooksIssue2Reactions,
-    repositoryUrl: identical(repositoryUrl, sdkOmittedValue) ? this.repositoryUrl : repositoryUrl as String,
-    pinnedComment: identical(
-      pinnedComment,
-      sdkOmittedValue,
-    ) ? this.pinnedComment : pinnedComment as NullableIssueComment?,
-    subIssuesSummary: identical(
-      subIssuesSummary,
-      sdkOmittedValue,
-    ) ? this.subIssuesSummary : subIssuesSummary as SubIssuesSummary?,
-    issueDependenciesSummary: identical(
-      issueDependenciesSummary,
-      sdkOmittedValue,
-    ) ? this.issueDependenciesSummary : issueDependenciesSummary as IssueDependenciesSummary?,
-    issueFieldValues: identical(
-      issueFieldValues,
-      sdkOmittedValue,
-    ) ? this.issueFieldValues : issueFieldValues as List<IssueFieldValue>?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as WebhooksIssue2State?,
-    stateReason: identical(stateReason, sdkOmittedValue) ? this.stateReason : stateReason as String?,
-    timelineUrl: identical(timelineUrl, sdkOmittedValue) ? this.timelineUrl : timelineUrl as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as IssueType?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as WebhooksIssue2User?,
-  );
+  }) =>
+      WebhooksIssue2(
+        activeLockReason: identical(
+          activeLockReason,
+          sdkOmittedValue,
+        )
+            ? this.activeLockReason
+            : activeLockReason as WebhooksIssue2ActiveLockReason?,
+        assignee: identical(assignee, sdkOmittedValue)
+            ? this.assignee
+            : assignee as WebhooksIssue2Assignee?,
+        assignees: identical(assignees, sdkOmittedValue)
+            ? this.assignees
+            : assignees as List<WebhooksIssue2AssigneesItem?>,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation as WebhooksIssue2AuthorAssociation,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        closedAt: identical(closedAt, sdkOmittedValue)
+            ? this.closedAt
+            : closedAt as String?,
+        comments: identical(comments, sdkOmittedValue)
+            ? this.comments
+            : comments as int,
+        commentsUrl: identical(commentsUrl, sdkOmittedValue)
+            ? this.commentsUrl
+            : commentsUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<WebhooksIssue2LabelsItem>?,
+        labelsUrl: identical(labelsUrl, sdkOmittedValue)
+            ? this.labelsUrl
+            : labelsUrl as String,
+        locked:
+            identical(locked, sdkOmittedValue) ? this.locked : locked as bool?,
+        milestone: identical(milestone, sdkOmittedValue)
+            ? this.milestone
+            : milestone as WebhooksIssue2Milestone?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as WebhooksIssue2PerformedViaGithubApp?,
+        pullRequest: identical(pullRequest, sdkOmittedValue)
+            ? this.pullRequest
+            : pullRequest as WebhooksIssue2PullRequest?,
+        reactions: identical(reactions, sdkOmittedValue)
+            ? this.reactions
+            : reactions as WebhooksIssue2Reactions,
+        repositoryUrl: identical(repositoryUrl, sdkOmittedValue)
+            ? this.repositoryUrl
+            : repositoryUrl as String,
+        pinnedComment: identical(
+          pinnedComment,
+          sdkOmittedValue,
+        )
+            ? this.pinnedComment
+            : pinnedComment as NullableIssueComment?,
+        subIssuesSummary: identical(
+          subIssuesSummary,
+          sdkOmittedValue,
+        )
+            ? this.subIssuesSummary
+            : subIssuesSummary as SubIssuesSummary?,
+        issueDependenciesSummary: identical(
+          issueDependenciesSummary,
+          sdkOmittedValue,
+        )
+            ? this.issueDependenciesSummary
+            : issueDependenciesSummary as IssueDependenciesSummary?,
+        issueFieldValues: identical(
+          issueFieldValues,
+          sdkOmittedValue,
+        )
+            ? this.issueFieldValues
+            : issueFieldValues as List<IssueFieldValue>?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as WebhooksIssue2State?,
+        stateReason: identical(stateReason, sdkOmittedValue)
+            ? this.stateReason
+            : stateReason as String?,
+        timelineUrl: identical(timelineUrl, sdkOmittedValue)
+            ? this.timelineUrl
+            : timelineUrl as String?,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as IssueType?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as WebhooksIssue2User?,
+      );
 
-  factory WebhooksIssue2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksIssue2(
-    activeLockReason: json['active_lock_reason'] != null
-      ? WebhooksIssue2ActiveLockReason.fromJson(json['active_lock_reason'] as String)
-      : null,
-    assignee: json['assignee'] != null ? WebhooksIssue2Assignee.fromJson(
-      json['assignee'] as Map<String, dynamic>
-    ) : null,
-    assignees: sdkRequired<List<WebhooksIssue2AssigneesItem?>>(
-      (json['assignees'] as List?)?.map(
-        (e) => e == null ? null : WebhooksIssue2AssigneesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'assignees',
-    ),
-    authorAssociation: sdkRequired<WebhooksIssue2AuthorAssociation>(
-      json['author_association'] != null
-        ? WebhooksIssue2AuthorAssociation.fromJson(json['author_association'] as String)
-        : null,
-      'author_association',
-    ),
-    body: json['body'] as String?,
-    closedAt: json['closed_at'] as String?,
-    comments: sdkRequired<int>((json['comments'] as num?)?.toInt(), 'comments'),
-    commentsUrl: sdkRequired<String>(json['comments_url'] as String?, 'comments_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    draft: json['draft'] as bool?,
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    labels: (json['labels'] as List?)?.map(
-      (e) => WebhooksIssue2LabelsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    labelsUrl: sdkRequired<String>(json['labels_url'] as String?, 'labels_url'),
-    locked: json['locked'] as bool?,
-    milestone: json['milestone'] != null ? WebhooksIssue2Milestone.fromJson(
-      json['milestone'] as Map<String, dynamic>
-    ) : null,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    performedViaGithubApp: json['performed_via_github_app'] != null ? WebhooksIssue2PerformedViaGithubApp.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    pullRequest: json['pull_request'] != null ? WebhooksIssue2PullRequest.fromJson(
-      json['pull_request'] as Map<String, dynamic>
-    ) : null,
-    reactions: sdkRequired<WebhooksIssue2Reactions>(
-      json['reactions'] != null ? WebhooksIssue2Reactions.fromJson(json['reactions'] as Map<String, dynamic>) : null,
-      'reactions',
-    ),
-    repositoryUrl: sdkRequired<String>(json['repository_url'] as String?, 'repository_url'),
-    pinnedComment: json['pinned_comment'] != null ? NullableIssueComment.fromJson(
-      json['pinned_comment'] as Map<String, dynamic>
-    ) : null,
-    subIssuesSummary: json['sub_issues_summary'] != null ? SubIssuesSummary.fromJson(
-      json['sub_issues_summary'] as Map<String, dynamic>
-    ) : null,
-    issueDependenciesSummary: json['issue_dependencies_summary'] != null ? IssueDependenciesSummary.fromJson(
-      json['issue_dependencies_summary'] as Map<String, dynamic>
-    ) : null,
-    issueFieldValues: (json['issue_field_values'] as List?)?.map(
-      (e) => IssueFieldValue.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    state: json['state'] != null ? WebhooksIssue2State.fromJson(json['state'] as String) : null,
-    stateReason: json['state_reason'] as String?,
-    timelineUrl: json['timeline_url'] as String?,
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    type: json['type'] != null ? IssueType.fromJson(json['type'] as Map<String, dynamic>) : null,
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    user: json['user'] != null ? WebhooksIssue2User.fromJson(json['user'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WebhooksIssue2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebhooksIssue2(
+        activeLockReason: json['active_lock_reason'] != null
+            ? WebhooksIssue2ActiveLockReason.fromJson(
+                json['active_lock_reason'] as String)
+            : null,
+        assignee: json['assignee'] != null
+            ? WebhooksIssue2Assignee.fromJson(
+                json['assignee'] as Map<String, dynamic>)
+            : null,
+        assignees: sdkRequired<List<WebhooksIssue2AssigneesItem?>>(
+          (json['assignees'] as List?)
+              ?.map((e) => e == null
+                  ? null
+                  : WebhooksIssue2AssigneesItem.fromJson(
+                      e as Map<String, dynamic>))
+              .toList(),
+          'assignees',
+        ),
+        authorAssociation: sdkRequired<WebhooksIssue2AuthorAssociation>(
+          json['author_association'] != null
+              ? WebhooksIssue2AuthorAssociation.fromJson(
+                  json['author_association'] as String)
+              : null,
+          'author_association',
+        ),
+        body: json['body'] as String?,
+        closedAt: json['closed_at'] as String?,
+        comments:
+            sdkRequired<int>((json['comments'] as num?)?.toInt(), 'comments'),
+        commentsUrl: sdkRequired<String>(
+            json['comments_url'] as String?, 'comments_url'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        draft: json['draft'] as bool?,
+        eventsUrl:
+            sdkRequired<String>(json['events_url'] as String?, 'events_url'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        labels: (json['labels'] as List?)
+            ?.map((e) =>
+                WebhooksIssue2LabelsItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        labelsUrl:
+            sdkRequired<String>(json['labels_url'] as String?, 'labels_url'),
+        locked: json['locked'] as bool?,
+        milestone: json['milestone'] != null
+            ? WebhooksIssue2Milestone.fromJson(
+                json['milestone'] as Map<String, dynamic>)
+            : null,
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+        performedViaGithubApp: json['performed_via_github_app'] != null
+            ? WebhooksIssue2PerformedViaGithubApp.fromJson(
+                json['performed_via_github_app'] as Map<String, dynamic>)
+            : null,
+        pullRequest: json['pull_request'] != null
+            ? WebhooksIssue2PullRequest.fromJson(
+                json['pull_request'] as Map<String, dynamic>)
+            : null,
+        reactions: sdkRequired<WebhooksIssue2Reactions>(
+          json['reactions'] != null
+              ? WebhooksIssue2Reactions.fromJson(
+                  json['reactions'] as Map<String, dynamic>)
+              : null,
+          'reactions',
+        ),
+        repositoryUrl: sdkRequired<String>(
+            json['repository_url'] as String?, 'repository_url'),
+        pinnedComment: json['pinned_comment'] != null
+            ? NullableIssueComment.fromJson(
+                json['pinned_comment'] as Map<String, dynamic>)
+            : null,
+        subIssuesSummary: json['sub_issues_summary'] != null
+            ? SubIssuesSummary.fromJson(
+                json['sub_issues_summary'] as Map<String, dynamic>)
+            : null,
+        issueDependenciesSummary: json['issue_dependencies_summary'] != null
+            ? IssueDependenciesSummary.fromJson(
+                json['issue_dependencies_summary'] as Map<String, dynamic>)
+            : null,
+        issueFieldValues: (json['issue_field_values'] as List?)
+            ?.map((e) => IssueFieldValue.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        state: json['state'] != null
+            ? WebhooksIssue2State.fromJson(json['state'] as String)
+            : null,
+        stateReason: json['state_reason'] as String?,
+        timelineUrl: json['timeline_url'] as String?,
+        title: sdkRequired<String>(json['title'] as String?, 'title'),
+        type: json['type'] != null
+            ? IssueType.fromJson(json['type'] as Map<String, dynamic>)
+            : null,
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        user: json['user'] != null
+            ? WebhooksIssue2User.fromJson(json['user'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'active_lock_reason': activeLockReason?.toJson(),
-    if (assignee case final value?) 'assignee': value.toJson(),
-    'assignees': assignees.map((item) => item?.toJson()).toList(),
-    'author_association': authorAssociation.toJson(),
-    'body': body,
-    'closed_at': closedAt,
-    'comments': comments,
-    'comments_url': commentsUrl,
-    'created_at': createdAt,
-    if (draft case final value?) 'draft': value,
-    'events_url': eventsUrl,
-    'html_url': htmlUrl,
-    'id': id,
-    if (labels case final value?) 'labels': value.map((item) => item.toJson()).toList(),
-    'labels_url': labelsUrl,
-    if (locked case final value?) 'locked': value,
-    'milestone': milestone?.toJson(),
-    'node_id': nodeId,
-    'number': number,
-    if (performedViaGithubApp case final value?) 'performed_via_github_app': value.toJson(),
-    if (pullRequest case final value?) 'pull_request': value.toJson(),
-    'reactions': reactions.toJson(),
-    'repository_url': repositoryUrl,
-    if (pinnedComment case final value?) 'pinned_comment': value.toJson(),
-    if (subIssuesSummary case final value?) 'sub_issues_summary': value.toJson(),
-    if (issueDependenciesSummary case final value?) 'issue_dependencies_summary': value.toJson(),
-    if (issueFieldValues case final value?) 'issue_field_values': value.map((item) => item.toJson()).toList(),
-    if (state case final value?) 'state': value.toJson(),
-    if (stateReason case final value?) 'state_reason': value,
-    if (timelineUrl case final value?) 'timeline_url': value,
-    'title': title,
-    if (type case final value?) 'type': value.toJson(),
-    'updated_at': updatedAt,
-    'url': url,
-    'user': user?.toJson(),
-  };
+        'active_lock_reason': activeLockReason?.toJson(),
+        if (assignee case final value?) 'assignee': value.toJson(),
+        'assignees': assignees.map((item) => item?.toJson()).toList(),
+        'author_association': authorAssociation.toJson(),
+        'body': body,
+        'closed_at': closedAt,
+        'comments': comments,
+        'comments_url': commentsUrl,
+        'created_at': createdAt,
+        if (draft case final value?) 'draft': value,
+        'events_url': eventsUrl,
+        'html_url': htmlUrl,
+        'id': id,
+        if (labels case final value?)
+          'labels': value.map((item) => item.toJson()).toList(),
+        'labels_url': labelsUrl,
+        if (locked case final value?) 'locked': value,
+        'milestone': milestone?.toJson(),
+        'node_id': nodeId,
+        'number': number,
+        if (performedViaGithubApp case final value?)
+          'performed_via_github_app': value.toJson(),
+        if (pullRequest case final value?) 'pull_request': value.toJson(),
+        'reactions': reactions.toJson(),
+        'repository_url': repositoryUrl,
+        if (pinnedComment case final value?) 'pinned_comment': value.toJson(),
+        if (subIssuesSummary case final value?)
+          'sub_issues_summary': value.toJson(),
+        if (issueDependenciesSummary case final value?)
+          'issue_dependencies_summary': value.toJson(),
+        if (issueFieldValues case final value?)
+          'issue_field_values': value.map((item) => item.toJson()).toList(),
+        if (state case final value?) 'state': value.toJson(),
+        if (stateReason case final value?) 'state_reason': value,
+        if (timelineUrl case final value?) 'timeline_url': value,
+        'title': title,
+        if (type case final value?) 'type': value.toJson(),
+        'updated_at': updatedAt,
+        'url': url,
+        'user': user?.toJson(),
+      };
 }

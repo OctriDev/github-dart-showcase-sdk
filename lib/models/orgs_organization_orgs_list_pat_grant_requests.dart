@@ -5,15 +5,19 @@ part of 'orgs_organization.dart';
 
 // orgs_organization domain models
 /// Permissions requested, categorized by type of permission.
-class OrganizationProgrammaticAccessGrantRequestPermissions implements SdkJsonModel {
+class OrganizationProgrammaticAccessGrantRequestPermissions
+    implements SdkJsonModel {
   /// Optional object value serialized in the `organization` wire field.
   final Map<String, String>? organization;
+
   /// Optional object value serialized in the `repository` wire field.
   final Map<String, String>? repository;
+
   /// Optional object value serialized in the `other` wire field.
   final Map<String, String>? other;
 
-  const OrganizationProgrammaticAccessGrantRequestPermissions({this.organization, this.repository, this.other});
+  const OrganizationProgrammaticAccessGrantRequestPermissions(
+      {this.organization, this.repository, this.other});
 
   OrganizationProgrammaticAccessGrantRequestPermissions Function({
     Map<String, String>? organization,
@@ -25,31 +29,44 @@ class OrganizationProgrammaticAccessGrantRequestPermissions implements SdkJsonMo
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? other = sdkOmittedValue,
-  }) => OrganizationProgrammaticAccessGrantRequestPermissions(
-    organization: identical(organization, sdkOmittedValue) ? this.organization : organization as Map<String, String>?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as Map<String, String>?,
-    other: identical(other, sdkOmittedValue) ? this.other : other as Map<String, String>?,
-  );
+  }) =>
+      OrganizationProgrammaticAccessGrantRequestPermissions(
+        organization: identical(organization, sdkOmittedValue)
+            ? this.organization
+            : organization as Map<String, String>?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as Map<String, String>?,
+        other: identical(other, sdkOmittedValue)
+            ? this.other
+            : other as Map<String, String>?,
+      );
 
-  factory OrganizationProgrammaticAccessGrantRequestPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationProgrammaticAccessGrantRequestPermissions(
-    organization: json['organization'] == null ? null : Map<String, dynamic>.from(json['organization'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    repository: json['repository'] == null ? null : Map<String, dynamic>.from(json['repository'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    other: json['other'] == null ? null : Map<String, dynamic>.from(json['other'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory OrganizationProgrammaticAccessGrantRequestPermissions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationProgrammaticAccessGrantRequestPermissions(
+            organization: json['organization'] == null
+                ? null
+                : Map<String, dynamic>.from(json['organization'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            repository: json['repository'] == null
+                ? null
+                : Map<String, dynamic>.from(json['repository'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            other: json['other'] == null
+                ? null
+                : Map<String, dynamic>.from(json['other'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (organization case final value?) 'organization': value,
-    if (repository case final value?) 'repository': value,
-    if (other case final value?) 'other': value,
-  };
+        if (organization case final value?) 'organization': value,
+        if (repository case final value?) 'repository': value,
+        if (other case final value?) 'other': value,
+      };
 }
 
 /// Minimal representation of an organization programmatic access grant request for enumerations
@@ -57,29 +74,41 @@ class OrganizationProgrammaticAccessGrantRequest implements SdkJsonModel {
   /// Unique identifier of the request for access via fine-grained personal access token. The `pat_request_id` used to
   /// review PAT requests.
   final int id;
+
   /// Reason for requesting access.
   final String? reason;
+
   /// A GitHub user.
   final SimpleUser owner;
+
   /// Type of repository selection requested.
-  final OrganizationProgrammaticAccessGrantRequestRepositorySelection repositorySelection;
+  final OrganizationProgrammaticAccessGrantRequestRepositorySelection
+      repositorySelection;
+
   /// URL to the list of repositories requested to be accessed via fine-grained personal access token. Should only be
   /// followed when `repository_selection` is `subset`.
   final String repositoriesUrl;
+
   /// Permissions requested, categorized by type of permission.
   final OrganizationProgrammaticAccessGrantRequestPermissions permissions;
+
   /// Date and time when the request for access was created.
   final String createdAt;
+
   /// Unique identifier of the user's token. This field can also be found in audit log events and the organization's
   /// settings for their PAT grants.
   final int tokenId;
+
   /// The name given to the user's token. This field can also be found in an organization's settings page for Active
   /// Tokens.
   final String tokenName;
+
   /// Whether the associated fine-grained personal access token has expired.
   final bool tokenExpired;
+
   /// Date and time when the associated fine-grained personal access token expires.
   final String? tokenExpiresAt;
+
   /// Date and time when the associated fine-grained personal access token was last used for authentication.
   final String? tokenLastUsedAt;
 
@@ -102,7 +131,8 @@ class OrganizationProgrammaticAccessGrantRequest implements SdkJsonModel {
     int id,
     String? reason,
     SimpleUser owner,
-    OrganizationProgrammaticAccessGrantRequestRepositorySelection repositorySelection,
+    OrganizationProgrammaticAccessGrantRequestRepositorySelection
+        repositorySelection,
     String repositoriesUrl,
     OrganizationProgrammaticAccessGrantRequestPermissions permissions,
     String createdAt,
@@ -126,69 +156,107 @@ class OrganizationProgrammaticAccessGrantRequest implements SdkJsonModel {
     Object? tokenExpired = sdkOmittedValue,
     Object? tokenExpiresAt = sdkOmittedValue,
     Object? tokenLastUsedAt = sdkOmittedValue,
-  }) => OrganizationProgrammaticAccessGrantRequest(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as SimpleUser,
-    repositorySelection: identical(
-      repositorySelection,
-      sdkOmittedValue,
-    ) ? this.repositorySelection : repositorySelection as OrganizationProgrammaticAccessGrantRequestRepositorySelection,
-    repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue) ? this.repositoriesUrl : repositoriesUrl as String,
-    permissions: identical(
-      permissions,
-      sdkOmittedValue,
-    ) ? this.permissions : permissions as OrganizationProgrammaticAccessGrantRequestPermissions,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    tokenId: identical(tokenId, sdkOmittedValue) ? this.tokenId : tokenId as int,
-    tokenName: identical(tokenName, sdkOmittedValue) ? this.tokenName : tokenName as String,
-    tokenExpired: identical(tokenExpired, sdkOmittedValue) ? this.tokenExpired : tokenExpired as bool,
-    tokenExpiresAt: identical(tokenExpiresAt, sdkOmittedValue) ? this.tokenExpiresAt : tokenExpiresAt as String?,
-    tokenLastUsedAt: identical(tokenLastUsedAt, sdkOmittedValue) ? this.tokenLastUsedAt : tokenLastUsedAt as String?,
-  );
+  }) =>
+      OrganizationProgrammaticAccessGrantRequest(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as SimpleUser,
+        repositorySelection: identical(
+          repositorySelection,
+          sdkOmittedValue,
+        )
+            ? this.repositorySelection
+            : repositorySelection
+                as OrganizationProgrammaticAccessGrantRequestRepositorySelection,
+        repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue)
+            ? this.repositoriesUrl
+            : repositoriesUrl as String,
+        permissions: identical(
+          permissions,
+          sdkOmittedValue,
+        )
+            ? this.permissions
+            : permissions
+                as OrganizationProgrammaticAccessGrantRequestPermissions,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        tokenId:
+            identical(tokenId, sdkOmittedValue) ? this.tokenId : tokenId as int,
+        tokenName: identical(tokenName, sdkOmittedValue)
+            ? this.tokenName
+            : tokenName as String,
+        tokenExpired: identical(tokenExpired, sdkOmittedValue)
+            ? this.tokenExpired
+            : tokenExpired as bool,
+        tokenExpiresAt: identical(tokenExpiresAt, sdkOmittedValue)
+            ? this.tokenExpiresAt
+            : tokenExpiresAt as String?,
+        tokenLastUsedAt: identical(tokenLastUsedAt, sdkOmittedValue)
+            ? this.tokenLastUsedAt
+            : tokenLastUsedAt as String?,
+      );
 
-  factory OrganizationProgrammaticAccessGrantRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationProgrammaticAccessGrantRequest(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    reason: json['reason'] as String?,
-    owner: sdkRequired<SimpleUser>(
-      json['owner'] != null ? SimpleUser.fromJson(json['owner'] as Map<String, dynamic>) : null,
-      'owner',
-    ),
-    repositorySelection: sdkRequired<OrganizationProgrammaticAccessGrantRequestRepositorySelection>(
-      json['repository_selection'] != null
-        ? OrganizationProgrammaticAccessGrantRequestRepositorySelection.fromJson(json['repository_selection'] as String)
-        : null,
-      'repository_selection',
-    ),
-    repositoriesUrl: sdkRequired<String>(json['repositories_url'] as String?, 'repositories_url'),
-    permissions: sdkRequired<OrganizationProgrammaticAccessGrantRequestPermissions>(
-      json['permissions'] != null ? OrganizationProgrammaticAccessGrantRequestPermissions.fromJson(
-        json['permissions'] as Map<String, dynamic>
-      ) : null,
-      'permissions',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    tokenId: sdkRequired<int>((json['token_id'] as num?)?.toInt(), 'token_id'),
-    tokenName: sdkRequired<String>(json['token_name'] as String?, 'token_name'),
-    tokenExpired: sdkRequired<bool>(json['token_expired'] as bool?, 'token_expired'),
-    tokenExpiresAt: json['token_expires_at'] as String?,
-    tokenLastUsedAt: json['token_last_used_at'] as String?,
-  ), json);
+  factory OrganizationProgrammaticAccessGrantRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationProgrammaticAccessGrantRequest(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            reason: json['reason'] as String?,
+            owner: sdkRequired<SimpleUser>(
+              json['owner'] != null
+                  ? SimpleUser.fromJson(json['owner'] as Map<String, dynamic>)
+                  : null,
+              'owner',
+            ),
+            repositorySelection: sdkRequired<
+                OrganizationProgrammaticAccessGrantRequestRepositorySelection>(
+              json['repository_selection'] != null
+                  ? OrganizationProgrammaticAccessGrantRequestRepositorySelection
+                      .fromJson(json['repository_selection'] as String)
+                  : null,
+              'repository_selection',
+            ),
+            repositoriesUrl: sdkRequired<String>(
+                json['repositories_url'] as String?, 'repositories_url'),
+            permissions: sdkRequired<
+                OrganizationProgrammaticAccessGrantRequestPermissions>(
+              json['permissions'] != null
+                  ? OrganizationProgrammaticAccessGrantRequestPermissions
+                      .fromJson(json['permissions'] as Map<String, dynamic>)
+                  : null,
+              'permissions',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            tokenId: sdkRequired<int>(
+                (json['token_id'] as num?)?.toInt(), 'token_id'),
+            tokenName: sdkRequired<String>(
+                json['token_name'] as String?, 'token_name'),
+            tokenExpired: sdkRequired<bool>(
+                json['token_expired'] as bool?, 'token_expired'),
+            tokenExpiresAt: json['token_expires_at'] as String?,
+            tokenLastUsedAt: json['token_last_used_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'reason': reason,
-    'owner': owner.toJson(),
-    'repository_selection': repositorySelection.toJson(),
-    'repositories_url': repositoriesUrl,
-    'permissions': permissions.toJson(),
-    'created_at': createdAt,
-    'token_id': tokenId,
-    'token_name': tokenName,
-    'token_expired': tokenExpired,
-    'token_expires_at': tokenExpiresAt,
-    'token_last_used_at': tokenLastUsedAt,
-  };
+        'id': id,
+        'reason': reason,
+        'owner': owner.toJson(),
+        'repository_selection': repositorySelection.toJson(),
+        'repositories_url': repositoriesUrl,
+        'permissions': permissions.toJson(),
+        'created_at': createdAt,
+        'token_id': tokenId,
+        'token_name': tokenName,
+        'token_expired': tokenExpired,
+        'token_expires_at': tokenExpiresAt,
+        'token_last_used_at': tokenLastUsedAt,
+      };
 }

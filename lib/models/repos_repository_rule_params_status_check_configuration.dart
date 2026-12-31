@@ -8,30 +8,41 @@ part of 'repos_repository_rule.dart';
 class RepositoryRuleParamsStatusCheckConfiguration implements SdkJsonModel {
   /// The status check context name that must be present on the commit.
   final String context;
+
   /// The optional integration ID that this status check must originate from.
   final int? integrationId;
 
-  const RepositoryRuleParamsStatusCheckConfiguration({required this.context, this.integrationId});
+  const RepositoryRuleParamsStatusCheckConfiguration(
+      {required this.context, this.integrationId});
 
-  RepositoryRuleParamsStatusCheckConfiguration Function({String context, int? integrationId}) get copyWith => _copyWith;
+  RepositoryRuleParamsStatusCheckConfiguration Function(
+      {String context, int? integrationId}) get copyWith => _copyWith;
 
   RepositoryRuleParamsStatusCheckConfiguration _copyWith({
     Object? context = sdkOmittedValue,
     Object? integrationId = sdkOmittedValue,
-  }) => RepositoryRuleParamsStatusCheckConfiguration(
-    context: identical(context, sdkOmittedValue) ? this.context : context as String,
-    integrationId: identical(integrationId, sdkOmittedValue) ? this.integrationId : integrationId as int?,
-  );
+  }) =>
+      RepositoryRuleParamsStatusCheckConfiguration(
+        context: identical(context, sdkOmittedValue)
+            ? this.context
+            : context as String,
+        integrationId: identical(integrationId, sdkOmittedValue)
+            ? this.integrationId
+            : integrationId as int?,
+      );
 
-  factory RepositoryRuleParamsStatusCheckConfiguration.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleParamsStatusCheckConfiguration(
-    context: sdkRequired<String>(json['context'] as String?, 'context'),
-    integrationId: (json['integration_id'] as num?)?.toInt(),
-  ), json);
+  factory RepositoryRuleParamsStatusCheckConfiguration.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleParamsStatusCheckConfiguration(
+            context: sdkRequired<String>(json['context'] as String?, 'context'),
+            integrationId: (json['integration_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'context': context,
-    if (integrationId case final value?) 'integration_id': value,
-  };
+        'context': context,
+        if (integrationId case final value?) 'integration_id': value,
+      };
 }

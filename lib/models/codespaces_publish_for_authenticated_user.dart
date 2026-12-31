@@ -8,12 +8,16 @@ part of 'codespaces.dart';
 class CodespaceWithFullRepositoryGitStatus implements SdkJsonModel {
   /// The number of commits the local repository is ahead of the remote.
   final int? ahead;
+
   /// The number of commits the local repository is behind the remote.
   final int? behind;
+
   /// Whether the local repository has unpushed changes.
   final bool? hasUnpushedChanges;
+
   /// Whether the local repository has uncommitted changes.
   final bool? hasUncommittedChanges;
+
   /// The current branch (or SHA if in detached HEAD state) of the local repository.
   final String? ref;
 
@@ -39,37 +43,47 @@ class CodespaceWithFullRepositoryGitStatus implements SdkJsonModel {
     Object? hasUnpushedChanges = sdkOmittedValue,
     Object? hasUncommittedChanges = sdkOmittedValue,
     Object? ref = sdkOmittedValue,
-  }) => CodespaceWithFullRepositoryGitStatus(
-    ahead: identical(ahead, sdkOmittedValue) ? this.ahead : ahead as int?,
-    behind: identical(behind, sdkOmittedValue) ? this.behind : behind as int?,
-    hasUnpushedChanges: identical(
-      hasUnpushedChanges,
-      sdkOmittedValue,
-    ) ? this.hasUnpushedChanges : hasUnpushedChanges as bool?,
-    hasUncommittedChanges: identical(
-      hasUncommittedChanges,
-      sdkOmittedValue,
-    ) ? this.hasUncommittedChanges : hasUncommittedChanges as bool?,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
-  );
+  }) =>
+      CodespaceWithFullRepositoryGitStatus(
+        ahead: identical(ahead, sdkOmittedValue) ? this.ahead : ahead as int?,
+        behind:
+            identical(behind, sdkOmittedValue) ? this.behind : behind as int?,
+        hasUnpushedChanges: identical(
+          hasUnpushedChanges,
+          sdkOmittedValue,
+        )
+            ? this.hasUnpushedChanges
+            : hasUnpushedChanges as bool?,
+        hasUncommittedChanges: identical(
+          hasUncommittedChanges,
+          sdkOmittedValue,
+        )
+            ? this.hasUncommittedChanges
+            : hasUncommittedChanges as bool?,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
+      );
 
-  factory CodespaceWithFullRepositoryGitStatus.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespaceWithFullRepositoryGitStatus(
-    ahead: (json['ahead'] as num?)?.toInt(),
-    behind: (json['behind'] as num?)?.toInt(),
-    hasUnpushedChanges: json['has_unpushed_changes'] as bool?,
-    hasUncommittedChanges: json['has_uncommitted_changes'] as bool?,
-    ref: json['ref'] as String?,
-  ), json);
+  factory CodespaceWithFullRepositoryGitStatus.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespaceWithFullRepositoryGitStatus(
+            ahead: (json['ahead'] as num?)?.toInt(),
+            behind: (json['behind'] as num?)?.toInt(),
+            hasUnpushedChanges: json['has_unpushed_changes'] as bool?,
+            hasUncommittedChanges: json['has_uncommitted_changes'] as bool?,
+            ref: json['ref'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ahead case final value?) 'ahead': value,
-    if (behind case final value?) 'behind': value,
-    if (hasUnpushedChanges case final value?) 'has_unpushed_changes': value,
-    if (hasUncommittedChanges case final value?) 'has_uncommitted_changes': value,
-    if (ref case final value?) 'ref': value,
-  };
+        if (ahead case final value?) 'ahead': value,
+        if (behind case final value?) 'behind': value,
+        if (hasUnpushedChanges case final value?) 'has_unpushed_changes': value,
+        if (hasUncommittedChanges case final value?)
+          'has_uncommitted_changes': value,
+        if (ref case final value?) 'ref': value,
+      };
 }
 
 /// Optional object value serialized in the `runtime_constraints` wire field.
@@ -77,96 +91,135 @@ class CodespaceWithFullRepositoryRuntimeConstraints implements SdkJsonModel {
   /// The privacy settings a user can select from when forwarding a port.
   final List<String>? allowedPortPrivacySettings;
 
-  const CodespaceWithFullRepositoryRuntimeConstraints({this.allowedPortPrivacySettings});
+  const CodespaceWithFullRepositoryRuntimeConstraints(
+      {this.allowedPortPrivacySettings});
 
-  CodespaceWithFullRepositoryRuntimeConstraints Function({
-    List<String>? allowedPortPrivacySettings
-  }) get copyWith => _copyWith;
+  CodespaceWithFullRepositoryRuntimeConstraints Function(
+      {List<String>? allowedPortPrivacySettings}) get copyWith => _copyWith;
 
-  CodespaceWithFullRepositoryRuntimeConstraints _copyWith({
-    Object? allowedPortPrivacySettings = sdkOmittedValue
-  }) => CodespaceWithFullRepositoryRuntimeConstraints(
-    allowedPortPrivacySettings: identical(
-      allowedPortPrivacySettings,
-      sdkOmittedValue,
-    ) ? this.allowedPortPrivacySettings : allowedPortPrivacySettings as List<String>?,
-  );
+  CodespaceWithFullRepositoryRuntimeConstraints _copyWith(
+          {Object? allowedPortPrivacySettings = sdkOmittedValue}) =>
+      CodespaceWithFullRepositoryRuntimeConstraints(
+        allowedPortPrivacySettings: identical(
+          allowedPortPrivacySettings,
+          sdkOmittedValue,
+        )
+            ? this.allowedPortPrivacySettings
+            : allowedPortPrivacySettings as List<String>?,
+      );
 
-  factory CodespaceWithFullRepositoryRuntimeConstraints.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespaceWithFullRepositoryRuntimeConstraints(
-    allowedPortPrivacySettings: (json['allowed_port_privacy_settings'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory CodespaceWithFullRepositoryRuntimeConstraints.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespaceWithFullRepositoryRuntimeConstraints(
+            allowedPortPrivacySettings:
+                (json['allowed_port_privacy_settings'] as List?)
+                    ?.map((e) => e as String)
+                    .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowedPortPrivacySettings case final value?) 'allowed_port_privacy_settings': value,
-  };
+        if (allowedPortPrivacySettings case final value?)
+          'allowed_port_privacy_settings': value,
+      };
 }
 
 /// A codespace.
 class CodespaceWithFullRepository implements SdkJsonModel {
   /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
+
   /// Automatically generated name of this codespace.
   final String name;
+
   /// Display name for this codespace.
   final String? displayName;
+
   /// UUID identifying this codespace's environment.
   final String? environmentId;
+
   /// A GitHub user.
   final SimpleUser owner;
+
   /// A GitHub user.
   final SimpleUser billableOwner;
+
   /// Full Repository
   final FullRepository repository;
+
   /// A description of the machine powering a codespace.
   final NullableCodespaceMachine? machine;
+
   /// Path to devcontainer.json from repo root used to create Codespace.
   final String? devcontainerPath;
+
   /// Whether the codespace was created from a prebuild.
   final bool? prebuild;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// Last known time this codespace was started.
   final String lastUsedAt;
+
   /// State of this codespace.
   final CodespaceWithFullRepositoryState state;
+
   /// API URL for this codespace.
   final String url;
+
   /// Details about the codespace's git repository.
   final CodespaceWithFullRepositoryGitStatus gitStatus;
+
   /// The initally assigned location of a new codespace.
   final CodespaceWithFullRepositoryLocation location;
+
   /// The number of minutes of inactivity after which this codespace will be automatically stopped.
   final int? idleTimeoutMinutes;
+
   /// URL to access this codespace on the web.
   final String webUrl;
+
   /// API URL to access available alternate machine types for this codespace.
   final String machinesUrl;
+
   /// API URL to start this codespace.
   final String startUrl;
+
   /// API URL to stop this codespace.
   final String stopUrl;
+
   /// API URL to publish this codespace to a new repository.
   final String? publishUrl;
+
   /// API URL for the Pull Request associated with this codespace, if any.
   final String? pullsUrl;
+
   /// Required array value serialized in the `recent_folders` wire field.
   final List<String> recentFolders;
+
   /// Optional object value serialized in the `runtime_constraints` wire field.
   final CodespaceWithFullRepositoryRuntimeConstraints? runtimeConstraints;
+
   /// Whether or not a codespace has a pending async operation. This would mean that the codespace is temporarily
   /// unavailable. The only thing that you can do with a codespace in this state is delete it.
   final bool? pendingOperation;
+
   /// Text to show user when codespace is disabled by a pending operation
   final String? pendingOperationDisabledReason;
+
   /// Text to show user when codespace idle timeout minutes has been overriden by an organization policy
   final String? idleTimeoutNotice;
+
   /// Duration in minutes after codespace has gone idle in which it will be deleted. Must be integer minutes between 0
   /// and 43200 (30 days).
   final int? retentionPeriodMinutes;
+
   /// When a codespace will be auto-deleted based on the "retention_period_minutes" and "last_used_at"
   final String? retentionExpiresAt;
 
@@ -270,157 +323,247 @@ class CodespaceWithFullRepository implements SdkJsonModel {
     Object? idleTimeoutNotice = sdkOmittedValue,
     Object? retentionPeriodMinutes = sdkOmittedValue,
     Object? retentionExpiresAt = sdkOmittedValue,
-  }) => CodespaceWithFullRepository(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    environmentId: identical(environmentId, sdkOmittedValue) ? this.environmentId : environmentId as String?,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as SimpleUser,
-    billableOwner: identical(billableOwner, sdkOmittedValue) ? this.billableOwner : billableOwner as SimpleUser,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as FullRepository,
-    machine: identical(machine, sdkOmittedValue) ? this.machine : machine as NullableCodespaceMachine?,
-    devcontainerPath: identical(
-      devcontainerPath,
-      sdkOmittedValue,
-    ) ? this.devcontainerPath : devcontainerPath as String?,
-    prebuild: identical(prebuild, sdkOmittedValue) ? this.prebuild : prebuild as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    lastUsedAt: identical(lastUsedAt, sdkOmittedValue) ? this.lastUsedAt : lastUsedAt as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as CodespaceWithFullRepositoryState,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    gitStatus: identical(
-      gitStatus,
-      sdkOmittedValue,
-    ) ? this.gitStatus : gitStatus as CodespaceWithFullRepositoryGitStatus,
-    location: identical(location, sdkOmittedValue) ? this.location : location as CodespaceWithFullRepositoryLocation,
-    idleTimeoutMinutes: identical(
-      idleTimeoutMinutes,
-      sdkOmittedValue,
-    ) ? this.idleTimeoutMinutes : idleTimeoutMinutes as int?,
-    webUrl: identical(webUrl, sdkOmittedValue) ? this.webUrl : webUrl as String,
-    machinesUrl: identical(machinesUrl, sdkOmittedValue) ? this.machinesUrl : machinesUrl as String,
-    startUrl: identical(startUrl, sdkOmittedValue) ? this.startUrl : startUrl as String,
-    stopUrl: identical(stopUrl, sdkOmittedValue) ? this.stopUrl : stopUrl as String,
-    publishUrl: identical(publishUrl, sdkOmittedValue) ? this.publishUrl : publishUrl as String?,
-    pullsUrl: identical(pullsUrl, sdkOmittedValue) ? this.pullsUrl : pullsUrl as String?,
-    recentFolders: identical(recentFolders, sdkOmittedValue) ? this.recentFolders : recentFolders as List<String>,
-    runtimeConstraints: identical(
-      runtimeConstraints,
-      sdkOmittedValue,
-    ) ? this.runtimeConstraints : runtimeConstraints as CodespaceWithFullRepositoryRuntimeConstraints?,
-    pendingOperation: identical(pendingOperation, sdkOmittedValue) ? this.pendingOperation : pendingOperation as bool?,
-    pendingOperationDisabledReason: identical(
-      pendingOperationDisabledReason,
-      sdkOmittedValue,
-    ) ? this.pendingOperationDisabledReason : pendingOperationDisabledReason as String?,
-    idleTimeoutNotice: identical(
-      idleTimeoutNotice,
-      sdkOmittedValue,
-    ) ? this.idleTimeoutNotice : idleTimeoutNotice as String?,
-    retentionPeriodMinutes: identical(
-      retentionPeriodMinutes,
-      sdkOmittedValue,
-    ) ? this.retentionPeriodMinutes : retentionPeriodMinutes as int?,
-    retentionExpiresAt: identical(
-      retentionExpiresAt,
-      sdkOmittedValue,
-    ) ? this.retentionExpiresAt : retentionExpiresAt as String?,
-  );
+  }) =>
+      CodespaceWithFullRepository(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        environmentId: identical(environmentId, sdkOmittedValue)
+            ? this.environmentId
+            : environmentId as String?,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as SimpleUser,
+        billableOwner: identical(billableOwner, sdkOmittedValue)
+            ? this.billableOwner
+            : billableOwner as SimpleUser,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as FullRepository,
+        machine: identical(machine, sdkOmittedValue)
+            ? this.machine
+            : machine as NullableCodespaceMachine?,
+        devcontainerPath: identical(
+          devcontainerPath,
+          sdkOmittedValue,
+        )
+            ? this.devcontainerPath
+            : devcontainerPath as String?,
+        prebuild: identical(prebuild, sdkOmittedValue)
+            ? this.prebuild
+            : prebuild as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        lastUsedAt: identical(lastUsedAt, sdkOmittedValue)
+            ? this.lastUsedAt
+            : lastUsedAt as String,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as CodespaceWithFullRepositoryState,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        gitStatus: identical(
+          gitStatus,
+          sdkOmittedValue,
+        )
+            ? this.gitStatus
+            : gitStatus as CodespaceWithFullRepositoryGitStatus,
+        location: identical(location, sdkOmittedValue)
+            ? this.location
+            : location as CodespaceWithFullRepositoryLocation,
+        idleTimeoutMinutes: identical(
+          idleTimeoutMinutes,
+          sdkOmittedValue,
+        )
+            ? this.idleTimeoutMinutes
+            : idleTimeoutMinutes as int?,
+        webUrl:
+            identical(webUrl, sdkOmittedValue) ? this.webUrl : webUrl as String,
+        machinesUrl: identical(machinesUrl, sdkOmittedValue)
+            ? this.machinesUrl
+            : machinesUrl as String,
+        startUrl: identical(startUrl, sdkOmittedValue)
+            ? this.startUrl
+            : startUrl as String,
+        stopUrl: identical(stopUrl, sdkOmittedValue)
+            ? this.stopUrl
+            : stopUrl as String,
+        publishUrl: identical(publishUrl, sdkOmittedValue)
+            ? this.publishUrl
+            : publishUrl as String?,
+        pullsUrl: identical(pullsUrl, sdkOmittedValue)
+            ? this.pullsUrl
+            : pullsUrl as String?,
+        recentFolders: identical(recentFolders, sdkOmittedValue)
+            ? this.recentFolders
+            : recentFolders as List<String>,
+        runtimeConstraints: identical(
+          runtimeConstraints,
+          sdkOmittedValue,
+        )
+            ? this.runtimeConstraints
+            : runtimeConstraints
+                as CodespaceWithFullRepositoryRuntimeConstraints?,
+        pendingOperation: identical(pendingOperation, sdkOmittedValue)
+            ? this.pendingOperation
+            : pendingOperation as bool?,
+        pendingOperationDisabledReason: identical(
+          pendingOperationDisabledReason,
+          sdkOmittedValue,
+        )
+            ? this.pendingOperationDisabledReason
+            : pendingOperationDisabledReason as String?,
+        idleTimeoutNotice: identical(
+          idleTimeoutNotice,
+          sdkOmittedValue,
+        )
+            ? this.idleTimeoutNotice
+            : idleTimeoutNotice as String?,
+        retentionPeriodMinutes: identical(
+          retentionPeriodMinutes,
+          sdkOmittedValue,
+        )
+            ? this.retentionPeriodMinutes
+            : retentionPeriodMinutes as int?,
+        retentionExpiresAt: identical(
+          retentionExpiresAt,
+          sdkOmittedValue,
+        )
+            ? this.retentionExpiresAt
+            : retentionExpiresAt as String?,
+      );
 
-  factory CodespaceWithFullRepository.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodespaceWithFullRepository(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    displayName: json['display_name'] as String?,
-    environmentId: json['environment_id'] as String?,
-    owner: sdkRequired<SimpleUser>(
-      json['owner'] != null ? SimpleUser.fromJson(json['owner'] as Map<String, dynamic>) : null,
-      'owner',
-    ),
-    billableOwner: sdkRequired<SimpleUser>(
-      json['billable_owner'] != null ? SimpleUser.fromJson(json['billable_owner'] as Map<String, dynamic>) : null,
-      'billable_owner',
-    ),
-    repository: sdkRequired<FullRepository>(
-      json['repository'] != null ? FullRepository.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    machine: json['machine'] != null
-      ? NullableCodespaceMachine.fromJson(json['machine'] as Map<String, dynamic>)
-      : null,
-    devcontainerPath: json['devcontainer_path'] as String?,
-    prebuild: json['prebuild'] as bool?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    lastUsedAt: sdkRequired<String>(json['last_used_at'] as String?, 'last_used_at'),
-    state: sdkRequired<CodespaceWithFullRepositoryState>(
-      json['state'] != null ? CodespaceWithFullRepositoryState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    gitStatus: sdkRequired<CodespaceWithFullRepositoryGitStatus>(
-      json['git_status'] != null ? CodespaceWithFullRepositoryGitStatus.fromJson(
-        json['git_status'] as Map<String, dynamic>
-      ) : null,
-      'git_status',
-    ),
-    location: sdkRequired<CodespaceWithFullRepositoryLocation>(
-      json['location'] != null ? CodespaceWithFullRepositoryLocation.fromJson(json['location'] as String) : null,
-      'location',
-    ),
-    idleTimeoutMinutes: (json['idle_timeout_minutes'] as num?)?.toInt(),
-    webUrl: sdkRequired<String>(json['web_url'] as String?, 'web_url'),
-    machinesUrl: sdkRequired<String>(json['machines_url'] as String?, 'machines_url'),
-    startUrl: sdkRequired<String>(json['start_url'] as String?, 'start_url'),
-    stopUrl: sdkRequired<String>(json['stop_url'] as String?, 'stop_url'),
-    publishUrl: json['publish_url'] as String?,
-    pullsUrl: json['pulls_url'] as String?,
-    recentFolders: sdkRequired<List<String>>(
-      (json['recent_folders'] as List?)?.map((e) => e as String).toList(),
-      'recent_folders',
-    ),
-    runtimeConstraints: json['runtime_constraints'] != null ? CodespaceWithFullRepositoryRuntimeConstraints.fromJson(
-      json['runtime_constraints'] as Map<String, dynamic>
-    ) : null,
-    pendingOperation: json['pending_operation'] as bool?,
-    pendingOperationDisabledReason: json['pending_operation_disabled_reason'] as String?,
-    idleTimeoutNotice: json['idle_timeout_notice'] as String?,
-    retentionPeriodMinutes: (json['retention_period_minutes'] as num?)?.toInt(),
-    retentionExpiresAt: json['retention_expires_at'] as String?,
-  ), json);
+  factory CodespaceWithFullRepository.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespaceWithFullRepository(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            displayName: json['display_name'] as String?,
+            environmentId: json['environment_id'] as String?,
+            owner: sdkRequired<SimpleUser>(
+              json['owner'] != null
+                  ? SimpleUser.fromJson(json['owner'] as Map<String, dynamic>)
+                  : null,
+              'owner',
+            ),
+            billableOwner: sdkRequired<SimpleUser>(
+              json['billable_owner'] != null
+                  ? SimpleUser.fromJson(
+                      json['billable_owner'] as Map<String, dynamic>)
+                  : null,
+              'billable_owner',
+            ),
+            repository: sdkRequired<FullRepository>(
+              json['repository'] != null
+                  ? FullRepository.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            machine: json['machine'] != null
+                ? NullableCodespaceMachine.fromJson(
+                    json['machine'] as Map<String, dynamic>)
+                : null,
+            devcontainerPath: json['devcontainer_path'] as String?,
+            prebuild: json['prebuild'] as bool?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            lastUsedAt: sdkRequired<String>(
+                json['last_used_at'] as String?, 'last_used_at'),
+            state: sdkRequired<CodespaceWithFullRepositoryState>(
+              json['state'] != null
+                  ? CodespaceWithFullRepositoryState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            gitStatus: sdkRequired<CodespaceWithFullRepositoryGitStatus>(
+              json['git_status'] != null
+                  ? CodespaceWithFullRepositoryGitStatus.fromJson(
+                      json['git_status'] as Map<String, dynamic>)
+                  : null,
+              'git_status',
+            ),
+            location: sdkRequired<CodespaceWithFullRepositoryLocation>(
+              json['location'] != null
+                  ? CodespaceWithFullRepositoryLocation.fromJson(
+                      json['location'] as String)
+                  : null,
+              'location',
+            ),
+            idleTimeoutMinutes: (json['idle_timeout_minutes'] as num?)?.toInt(),
+            webUrl: sdkRequired<String>(json['web_url'] as String?, 'web_url'),
+            machinesUrl: sdkRequired<String>(
+                json['machines_url'] as String?, 'machines_url'),
+            startUrl:
+                sdkRequired<String>(json['start_url'] as String?, 'start_url'),
+            stopUrl:
+                sdkRequired<String>(json['stop_url'] as String?, 'stop_url'),
+            publishUrl: json['publish_url'] as String?,
+            pullsUrl: json['pulls_url'] as String?,
+            recentFolders: sdkRequired<List<String>>(
+              (json['recent_folders'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'recent_folders',
+            ),
+            runtimeConstraints: json['runtime_constraints'] != null
+                ? CodespaceWithFullRepositoryRuntimeConstraints.fromJson(
+                    json['runtime_constraints'] as Map<String, dynamic>)
+                : null,
+            pendingOperation: json['pending_operation'] as bool?,
+            pendingOperationDisabledReason:
+                json['pending_operation_disabled_reason'] as String?,
+            idleTimeoutNotice: json['idle_timeout_notice'] as String?,
+            retentionPeriodMinutes:
+                (json['retention_period_minutes'] as num?)?.toInt(),
+            retentionExpiresAt: json['retention_expires_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    if (displayName case final value?) 'display_name': value,
-    'environment_id': environmentId,
-    'owner': owner.toJson(),
-    'billable_owner': billableOwner.toJson(),
-    'repository': repository.toJson(),
-    'machine': machine?.toJson(),
-    if (devcontainerPath case final value?) 'devcontainer_path': value,
-    'prebuild': prebuild,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'last_used_at': lastUsedAt,
-    'state': state.toJson(),
-    'url': url,
-    'git_status': gitStatus.toJson(),
-    'location': location.toJson(),
-    'idle_timeout_minutes': idleTimeoutMinutes,
-    'web_url': webUrl,
-    'machines_url': machinesUrl,
-    'start_url': startUrl,
-    'stop_url': stopUrl,
-    if (publishUrl case final value?) 'publish_url': value,
-    'pulls_url': pullsUrl,
-    'recent_folders': recentFolders,
-    if (runtimeConstraints case final value?) 'runtime_constraints': value.toJson(),
-    if (pendingOperation case final value?) 'pending_operation': value,
-    if (pendingOperationDisabledReason case final value?) 'pending_operation_disabled_reason': value,
-    if (idleTimeoutNotice case final value?) 'idle_timeout_notice': value,
-    if (retentionPeriodMinutes case final value?) 'retention_period_minutes': value,
-    if (retentionExpiresAt case final value?) 'retention_expires_at': value,
-  };
+        'id': id,
+        'name': name,
+        if (displayName case final value?) 'display_name': value,
+        'environment_id': environmentId,
+        'owner': owner.toJson(),
+        'billable_owner': billableOwner.toJson(),
+        'repository': repository.toJson(),
+        'machine': machine?.toJson(),
+        if (devcontainerPath case final value?) 'devcontainer_path': value,
+        'prebuild': prebuild,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'last_used_at': lastUsedAt,
+        'state': state.toJson(),
+        'url': url,
+        'git_status': gitStatus.toJson(),
+        'location': location.toJson(),
+        'idle_timeout_minutes': idleTimeoutMinutes,
+        'web_url': webUrl,
+        'machines_url': machinesUrl,
+        'start_url': startUrl,
+        'stop_url': stopUrl,
+        if (publishUrl case final value?) 'publish_url': value,
+        'pulls_url': pullsUrl,
+        'recent_folders': recentFolders,
+        if (runtimeConstraints case final value?)
+          'runtime_constraints': value.toJson(),
+        if (pendingOperation case final value?) 'pending_operation': value,
+        if (pendingOperationDisabledReason case final value?)
+          'pending_operation_disabled_reason': value,
+        if (idleTimeoutNotice case final value?) 'idle_timeout_notice': value,
+        if (retentionPeriodMinutes case final value?)
+          'retention_period_minutes': value,
+        if (retentionExpiresAt case final value?) 'retention_expires_at': value,
+      };
 }

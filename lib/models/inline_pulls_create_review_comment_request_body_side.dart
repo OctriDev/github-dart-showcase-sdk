@@ -11,25 +11,27 @@ part of 'inline.dart';
 /// options](https://docs.github.com/articles/about-comparing-branches-in-pull-requests#diff-view-options)" in the
 /// GitHub Help documentation.
 final class PullsCreateReviewCommentRequestBodySide {
-
   final String value;
 
   const PullsCreateReviewCommentRequestBodySide._(this.value);
 
   factory PullsCreateReviewCommentRequestBodySide.fromJson(String value) =>
-    PullsCreateReviewCommentRequestBodySide._(value);
+      PullsCreateReviewCommentRequestBodySide._(value);
 
   static const left = PullsCreateReviewCommentRequestBodySide._('LEFT');
   static const right = PullsCreateReviewCommentRequestBodySide._('RIGHT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsCreateReviewCommentRequestBodySide && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsCreateReviewCommentRequestBodySide && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// **Required when using multi-line comments unless using `in_reply_to`**. The `start_side` is the starting side of the
@@ -38,13 +40,12 @@ final class PullsCreateReviewCommentRequestBodySide {
 /// request](https://docs.github.com/articles/commenting-on-a-pull-request#adding-line-comments-to-a-pull-request)" in
 /// the GitHub Help documentation. See `side` in this table for additional context.
 final class PullsCreateReviewCommentRequestBodyStartSide {
-
   final String value;
 
   const PullsCreateReviewCommentRequestBodyStartSide._(this.value);
 
   factory PullsCreateReviewCommentRequestBodyStartSide.fromJson(String value) =>
-    PullsCreateReviewCommentRequestBodyStartSide._(value);
+      PullsCreateReviewCommentRequestBodyStartSide._(value);
 
   static const left = PullsCreateReviewCommentRequestBodyStartSide._('LEFT');
   static const right = PullsCreateReviewCommentRequestBodyStartSide._('RIGHT');
@@ -52,74 +53,83 @@ final class PullsCreateReviewCommentRequestBodyStartSide {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PullsCreateReviewCommentRequestBodyStartSide && other.value == value;
+  bool operator ==(Object other) =>
+      other is PullsCreateReviewCommentRequestBodyStartSide &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level at which the comment is targeted.
 final class PullsCreateReviewCommentRequestBodySubjectType {
-
   final String value;
 
   const PullsCreateReviewCommentRequestBodySubjectType._(this.value);
 
-  factory PullsCreateReviewCommentRequestBodySubjectType.fromJson(String value) =>
-    PullsCreateReviewCommentRequestBodySubjectType._(value);
+  factory PullsCreateReviewCommentRequestBodySubjectType.fromJson(
+          String value) =>
+      PullsCreateReviewCommentRequestBodySubjectType._(value);
 
   static const line = PullsCreateReviewCommentRequestBodySubjectType._('line');
   static const file = PullsCreateReviewCommentRequestBodySubjectType._('file');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PullsCreateReviewCommentRequestBodySubjectType && other.value == value;
+  bool operator ==(Object other) =>
+      other is PullsCreateReviewCommentRequestBodySubjectType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The action that will be taken to merge the pull request. `direct_merge` merges the pull request directly without
 /// using a merge queue; `merge_queue` adds the pull request to a merge queue; `default` uses a merge queue if one is
 /// configured for the target branch, or merges directly otherwise. If omitted, defaults to `default`.
 final class PullsMergeAsyncRequestBodyMergeAction {
-
   final String value;
 
   const PullsMergeAsyncRequestBodyMergeAction._(this.value);
 
   factory PullsMergeAsyncRequestBodyMergeAction.fromJson(String value) =>
-    PullsMergeAsyncRequestBodyMergeAction._(value);
+      PullsMergeAsyncRequestBodyMergeAction._(value);
 
   static const default_ = PullsMergeAsyncRequestBodyMergeAction._('default');
-  static const directMerge = PullsMergeAsyncRequestBodyMergeAction._('direct_merge');
-  static const mergeQueue = PullsMergeAsyncRequestBodyMergeAction._('merge_queue');
+  static const directMerge =
+      PullsMergeAsyncRequestBodyMergeAction._('direct_merge');
+  static const mergeQueue =
+      PullsMergeAsyncRequestBodyMergeAction._('merge_queue');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsMergeAsyncRequestBodyMergeAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsMergeAsyncRequestBodyMergeAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The merge method to use for a direct merge. Only supported for direct merges.
 final class PullsMergeAsyncRequestBodyMergeMethod {
-
   final String value;
 
   const PullsMergeAsyncRequestBodyMergeMethod._(this.value);
 
   factory PullsMergeAsyncRequestBodyMergeMethod.fromJson(String value) =>
-    PullsMergeAsyncRequestBodyMergeMethod._(value);
+      PullsMergeAsyncRequestBodyMergeMethod._(value);
 
   static const merge = PullsMergeAsyncRequestBodyMergeMethod._('merge');
   static const squash = PullsMergeAsyncRequestBodyMergeMethod._('squash');
@@ -127,22 +137,25 @@ final class PullsMergeAsyncRequestBodyMergeMethod {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsMergeAsyncRequestBodyMergeMethod && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsMergeAsyncRequestBodyMergeMethod && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The merge method to use.
 final class PullsMergeRequestBodyMergeMethod {
-
   final String value;
 
   const PullsMergeRequestBodyMergeMethod._(this.value);
 
-  factory PullsMergeRequestBodyMergeMethod.fromJson(String value) => PullsMergeRequestBodyMergeMethod._(value);
+  factory PullsMergeRequestBodyMergeMethod.fromJson(String value) =>
+      PullsMergeRequestBodyMergeMethod._(value);
 
   static const merge = PullsMergeRequestBodyMergeMethod._('merge');
   static const squash = PullsMergeRequestBodyMergeMethod._('squash');
@@ -150,127 +163,152 @@ final class PullsMergeRequestBodyMergeMethod {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsMergeRequestBodyMergeMethod && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsMergeRequestBodyMergeMethod && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The review action you want to perform. The review actions include: `APPROVE`, `REQUEST_CHANGES`, or `COMMENT`. By
 /// leaving this blank, you set the review action state to `PENDING`, which means you will need to [submit the pull
 /// request review](https://docs.github.com/rest/pulls/reviews#submit-a-review-for-a-pull-request) when you are ready.
 final class PullsCreateReviewRequestBodyEvent {
-
   final String value;
 
   const PullsCreateReviewRequestBodyEvent._(this.value);
 
-  factory PullsCreateReviewRequestBodyEvent.fromJson(String value) => PullsCreateReviewRequestBodyEvent._(value);
+  factory PullsCreateReviewRequestBodyEvent.fromJson(String value) =>
+      PullsCreateReviewRequestBodyEvent._(value);
 
   static const approve = PullsCreateReviewRequestBodyEvent._('APPROVE');
-  static const requestChanges = PullsCreateReviewRequestBodyEvent._('REQUEST_CHANGES');
+  static const requestChanges =
+      PullsCreateReviewRequestBodyEvent._('REQUEST_CHANGES');
   static const comment = PullsCreateReviewRequestBodyEvent._('COMMENT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsCreateReviewRequestBodyEvent && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsCreateReviewRequestBodyEvent && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PullsDismissReviewRequestBodyEvent {
-
   final String value;
 
   const PullsDismissReviewRequestBodyEvent._(this.value);
 
-  factory PullsDismissReviewRequestBodyEvent.fromJson(String value) => PullsDismissReviewRequestBodyEvent._(value);
+  factory PullsDismissReviewRequestBodyEvent.fromJson(String value) =>
+      PullsDismissReviewRequestBodyEvent._(value);
 
   static const dismiss = PullsDismissReviewRequestBodyEvent._('DISMISS');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsDismissReviewRequestBodyEvent && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsDismissReviewRequestBodyEvent && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The review action you want to perform. The review actions include: `APPROVE`, `REQUEST_CHANGES`, or `COMMENT`. When
 /// you leave this blank, the API returns _HTTP 422 (Unrecognizable entity)_ and sets the review action state to
 /// `PENDING`, which means you will need to re-submit the pull request review using a review action.
 final class PullsSubmitReviewRequestBodyEvent {
-
   final String value;
 
   const PullsSubmitReviewRequestBodyEvent._(this.value);
 
-  factory PullsSubmitReviewRequestBodyEvent.fromJson(String value) => PullsSubmitReviewRequestBodyEvent._(value);
+  factory PullsSubmitReviewRequestBodyEvent.fromJson(String value) =>
+      PullsSubmitReviewRequestBodyEvent._(value);
 
   static const approve = PullsSubmitReviewRequestBodyEvent._('APPROVE');
-  static const requestChanges = PullsSubmitReviewRequestBodyEvent._('REQUEST_CHANGES');
+  static const requestChanges =
+      PullsSubmitReviewRequestBodyEvent._('REQUEST_CHANGES');
   static const comment = PullsSubmitReviewRequestBodyEvent._('COMMENT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsSubmitReviewRequestBodyEvent && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsSubmitReviewRequestBodyEvent && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The [reaction type](https://docs.github.com/rest/reactions/reactions#about-reactions) to add to the pull request
 /// review comment.
 final class ReactionsCreateForPullRequestReviewCommentRequestBodyContent {
-
   final String value;
 
-  const ReactionsCreateForPullRequestReviewCommentRequestBodyContent._(this.value);
+  const ReactionsCreateForPullRequestReviewCommentRequestBodyContent._(
+      this.value);
 
-  factory ReactionsCreateForPullRequestReviewCommentRequestBodyContent.fromJson(String value) =>
-    ReactionsCreateForPullRequestReviewCommentRequestBodyContent._(value);
+  factory ReactionsCreateForPullRequestReviewCommentRequestBodyContent.fromJson(
+          String value) =>
+      ReactionsCreateForPullRequestReviewCommentRequestBodyContent._(value);
 
-  static const plus1 = ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('+1');
-  static const minus1 = ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('-1');
-  static const laugh = ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('laugh');
-  static const confused = ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('confused');
-  static const heart = ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('heart');
-  static const hooray = ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('hooray');
-  static const rocket = ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('rocket');
-  static const eyes = ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('eyes');
+  static const plus1 =
+      ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('+1');
+  static const minus1 =
+      ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('-1');
+  static const laugh =
+      ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('laugh');
+  static const confused =
+      ReactionsCreateForPullRequestReviewCommentRequestBodyContent._(
+          'confused');
+  static const heart =
+      ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('heart');
+  static const hooray =
+      ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('hooray');
+  static const rocket =
+      ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('rocket');
+  static const eyes =
+      ReactionsCreateForPullRequestReviewCommentRequestBodyContent._('eyes');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ReactionsCreateForPullRequestReviewCommentRequestBodyContent && other.value == value;
+      other is ReactionsCreateForPullRequestReviewCommentRequestBodyContent &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Specifies whether this release should be set as the latest release for the repository. Drafts and prereleases cannot
 /// be set as latest. Defaults to `true` for newly published releases. `legacy` specifies that the latest release should
 /// be determined based on the release creation date and higher semantic version.
 final class ReposCreateReleaseRequestBodyMakeLatest {
-
   final String value;
 
   const ReposCreateReleaseRequestBodyMakeLatest._(this.value);
 
   factory ReposCreateReleaseRequestBodyMakeLatest.fromJson(String value) =>
-    ReposCreateReleaseRequestBodyMakeLatest._(value);
+      ReposCreateReleaseRequestBodyMakeLatest._(value);
 
   static const true_ = ReposCreateReleaseRequestBodyMakeLatest._('true');
   static const false_ = ReposCreateReleaseRequestBodyMakeLatest._('false');
@@ -278,25 +316,27 @@ final class ReposCreateReleaseRequestBodyMakeLatest {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposCreateReleaseRequestBodyMakeLatest && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposCreateReleaseRequestBodyMakeLatest && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Specifies whether this release should be set as the latest release for the repository. Drafts and prereleases cannot
 /// be set as latest. Defaults to `true` for newly published releases. `legacy` specifies that the latest release should
 /// be determined based on the release creation date and higher semantic version.
 final class ReposUpdateReleaseRequestBodyMakeLatest {
-
   final String value;
 
   const ReposUpdateReleaseRequestBodyMakeLatest._(this.value);
 
   factory ReposUpdateReleaseRequestBodyMakeLatest.fromJson(String value) =>
-    ReposUpdateReleaseRequestBodyMakeLatest._(value);
+      ReposUpdateReleaseRequestBodyMakeLatest._(value);
 
   static const true_ = ReposUpdateReleaseRequestBodyMakeLatest._('true');
   static const false_ = ReposUpdateReleaseRequestBodyMakeLatest._('false');
@@ -304,10 +344,13 @@ final class ReposUpdateReleaseRequestBodyMakeLatest {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposUpdateReleaseRequestBodyMakeLatest && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposUpdateReleaseRequestBodyMakeLatest && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

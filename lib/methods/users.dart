@@ -23,12 +23,11 @@ Future<UsersGetAuthenticatedResponse> usersGetAuthenticated(ClientConfig config,
           fromJsonRaw: (value) => UsersGetAuthenticatedResponse.fromJson(value),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// **Note:** If your email is set to private and you send an `email` parameter as part of this request to update your
 /// profile, your privacy settings are still enforced: the email address will not be displayed on your public profile or
@@ -65,17 +64,21 @@ Future<PrivateUser> usersUpdateAuthenticated(ClientConfig config,
             'bio': SdkUtils.optional(bio)
           },
           operationId: 'usersUpdateAuthenticated',
-          fromJsonRaw: (value) => PrivateUser.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PrivateUser.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List the users you've blocked on your personal account.
 ///
@@ -87,24 +90,29 @@ Future<PrivateUser> usersUpdateAuthenticated(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<SimpleUser>> usersListBlockedByAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<SimpleUser>> usersListBlockedByAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SimpleUser>>('GET', '/user/blocks',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListBlockedByAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns a 204 if the given user is blocked by the authenticated user. Returns a 404 if the given user is not blocked
 /// by the authenticated user, or if the given user account has been identified as spam by GitHub.
@@ -119,13 +127,12 @@ Future<void> usersCheckBlocked(ClientConfig config,
           operationId: 'usersCheckBlocked',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Blocks the given user and returns a 204. If the authenticated user cannot block the given user a 422 is returned.
 ///
@@ -139,14 +146,14 @@ Future<void> usersBlock(ClientConfig config,
           operationId: 'usersBlock',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Removes a user from the authenticated user's block list. Use `username` to identify the account to unblock; the
 /// request returns no content when the removal succeeds.
@@ -163,36 +170,41 @@ Future<void> usersUnblock(ClientConfig config,
           operationId: 'usersUnblock',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Sets the visibility for your primary email addresses.
 ///
 /// [visibility] Denotes whether an email is publicly visible.
-Future<List<Email>>
-    usersSetPrimaryEmailVisibilityForAuthenticatedUser(ClientConfig config,
-        {required UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility visibility,
-        RequestOptions? requestOptions}) async {
+Future<List<Email>> usersSetPrimaryEmailVisibilityForAuthenticatedUser(
+    ClientConfig config,
+    {required UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility
+        visibility,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Email>>('PATCH', '/user/email/visibility',
           config: config,
           body: {'visibility': visibility},
           operationId: 'usersSetPrimaryEmailVisibilityForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Email.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Email.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists all of your email addresses, and specifies which one is visible to the public. OAuth app tokens and personal
 /// access tokens (classic) need the `user:email` scope to use this endpoint.
@@ -211,16 +223,20 @@ Future<List<Email>> usersListEmailsForAuthenticatedUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListEmailsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Email.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Email.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Adds one or more email addresses to the authenticated user's account. Supply at least one address in `emails`; the
 /// request can also be a direct email string or array instead of an object. OAuth app tokens and personal access tokens
@@ -234,17 +250,19 @@ Future<List<Email>> usersAddEmailForAuthenticatedUser(ClientConfig config,
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'usersAddEmailForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Email.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Email.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Removes one or more email addresses from the authenticated user's account. Supply at least one address in `emails`;
 /// the request can also be a direct email string or array instead of an object. OAuth app tokens and personal access
@@ -261,14 +279,14 @@ Future<void> usersDeleteEmailForAuthenticatedUser(ClientConfig config,
           operationId: 'usersDeleteEmailForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists the people following the authenticated user.
 ///
@@ -280,23 +298,27 @@ Future<void> usersDeleteEmailForAuthenticatedUser(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<SimpleUser>> usersListFollowersForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<SimpleUser>> usersListFollowersForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SimpleUser>>('GET', '/user/followers',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListFollowersForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the people who the authenticated user follows.
 ///
@@ -308,23 +330,27 @@ Future<List<SimpleUser>> usersListFollowersForAuthenticatedUser(ClientConfig con
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<SimpleUser>> usersListFollowedByAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<SimpleUser>> usersListFollowedByAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SimpleUser>>('GET', '/user/following',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListFollowedByAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Verifies whether the authenticated user follows a specified GitHub user account. Use `username` to identify the
 /// account whose follow status you want to check; the response distinguishes followed from not followed.
@@ -339,13 +365,12 @@ Future<void> usersCheckPersonIsFollowedByAuthenticated(ClientConfig config,
           operationId: 'usersCheckPersonIsFollowedByAuthenticated',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see
 /// "[HTTP verbs](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)." OAuth app tokens
@@ -361,14 +386,14 @@ Future<void> usersFollow(ClientConfig config,
           operationId: 'usersFollow',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this endpoint.
 ///
@@ -382,13 +407,12 @@ Future<void> usersUnfollow(ClientConfig config,
           operationId: 'usersUnfollow',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need the `read:gpg_key`
 /// scope to use this endpoint.
@@ -407,16 +431,20 @@ Future<List<GpgKey>> usersListGpgKeysForAuthenticatedUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListGpgKeysForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => GpgKey.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => GpgKey.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Adds a GPG key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens (classic)
 /// need the `write:gpg_key` scope to use this endpoint.
@@ -434,17 +462,21 @@ Future<GpgKey> usersCreateGpgKeyForAuthenticatedUser(ClientConfig config,
             'name': SdkUtils.optional(name)
           },
           operationId: 'usersCreateGpgKeyForAuthenticatedUser',
-          fromJsonRaw: (value) => GpgKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GpgKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// View extended details for a single GPG key. OAuth app tokens and personal access tokens (classic) need the
 /// `read:gpg_key` scope to use this endpoint.
@@ -456,16 +488,16 @@ Future<GpgKey> usersGetGpgKeyForAuthenticatedUser(ClientConfig config,
           '/user/gpg_keys/${SdkUtils.pathSegment('gpg_key_id', gpgKeyId)}',
           config: config,
           operationId: 'usersGetGpgKeyForAuthenticatedUser',
-          fromJsonRaw: (value) => GpgKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GpgKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Removes a GPG key from the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `admin:gpg_key` scope to use this endpoint.
@@ -480,14 +512,14 @@ Future<void> usersDeleteGpgKeyForAuthenticatedUser(ClientConfig config,
           operationId: 'usersDeleteGpgKeyForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists the public SSH keys for the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `read:public_key` scope to use this endpoint.
@@ -500,22 +532,29 @@ Future<void> usersDeleteGpgKeyForAuthenticatedUser(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<Key>> usersListPublicSshKeysForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<Key>> usersListPublicSshKeysForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Key>>('GET', '/user/keys',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListPublicSshKeysForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Key.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Key.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Adds a public SSH key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `write:public_key` scope to use this endpoint.
@@ -526,7 +565,8 @@ Future<Key> usersCreatePublicSshKeyForAuthenticatedUser(ClientConfig config,
     {required String key,
     String? title,
     RequestOptions? requestOptions}) async {
-  sdkValidatePattern('key', key, '^ssh-(rsa|dss|ed25519) |^ecdsa-sha2-nistp(256|384|521) ');
+  sdkValidatePattern(
+      'key', key, '^ssh-(rsa|dss|ed25519) |^ecdsa-sha2-nistp(256|384|521) ');
 
   return (await sdkRequest<Key>('POST', '/user/keys',
           config: config,
@@ -535,14 +575,17 @@ Future<Key> usersCreatePublicSshKeyForAuthenticatedUser(ClientConfig config,
           fromJsonRaw: (value) => Key.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// View extended details for a single public SSH key. OAuth app tokens and personal access tokens (classic) need the
 /// `read:public_key` scope to use this endpoint.
@@ -557,13 +600,12 @@ Future<Key> usersGetPublicSshKeyForAuthenticatedUser(ClientConfig config,
           fromJsonRaw: (value) => Key.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Removes a public SSH key from the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `admin:public_key` scope to use this endpoint.
@@ -578,13 +620,12 @@ Future<void> usersDeletePublicSshKeyForAuthenticatedUser(ClientConfig config,
           operationId: 'usersDeletePublicSshKeyForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists your publicly visible email address, which you can set with the [Set primary email visibility for the
 /// authenticated
@@ -599,22 +640,29 @@ Future<void> usersDeletePublicSshKeyForAuthenticatedUser(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<Email>> usersListPublicEmailsForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<Email>> usersListPublicEmailsForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Email>>('GET', '/user/public_emails',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListPublicEmailsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Email.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Email.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to paginate the results.
 ///
@@ -628,48 +676,60 @@ Future<List<Email>> usersListPublicEmailsForAuthenticatedUser(ClientConfig confi
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<SocialAccount>> usersListSocialAccountsForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<SocialAccount>> usersListSocialAccountsForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SocialAccount>>('GET', '/user/social_accounts',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListSocialAccountsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SocialAccount.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  SocialAccount.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Add one or more social accounts to the authenticated user's profile. OAuth app tokens and personal access tokens
 /// (classic) need the `user` scope to use this endpoint.
 ///
 /// [accountUrls] Full URLs for the social media profiles to add.
-Future<List<SocialAccount>> usersAddSocialAccountForAuthenticatedUser(ClientConfig config,
-    {required List<String> accountUrls, RequestOptions? requestOptions}) async {
+Future<List<SocialAccount>> usersAddSocialAccountForAuthenticatedUser(
+    ClientConfig config,
+    {required List<String> accountUrls,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SocialAccount>>('POST', '/user/social_accounts',
           config: config,
           body: {'account_urls': accountUrls},
           operationId: 'usersAddSocialAccountForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SocialAccount.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  SocialAccount.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes one or more social accounts from the authenticated user's profile. OAuth app tokens and personal access
 /// tokens (classic) need the `user` scope to use this endpoint.
@@ -684,14 +744,17 @@ Future<void> usersDeleteSocialAccountForAuthenticatedUser(ClientConfig config,
           operationId: 'usersDeleteSocialAccountForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `read:ssh_signing_key` scope to use this endpoint.
@@ -704,24 +767,30 @@ Future<void> usersDeleteSocialAccountForAuthenticatedUser(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<SshSigningKey>> usersListSshSigningKeysForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<SshSigningKey>> usersListSshSigningKeysForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SshSigningKey>>('GET', '/user/ssh_signing_keys',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListSshSigningKeysForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SshSigningKey.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  SshSigningKey.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates an SSH signing key for the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `write:ssh_signing_key` scope to use this endpoint.
@@ -731,11 +800,11 @@ Future<List<SshSigningKey>> usersListSshSigningKeysForAuthenticatedUser(ClientCo
 ///   keys](https://docs.github.com/authentication/connecting-to-github-with-ssh/c
 ///   hecking-for-existing-ssh-keys)."
 /// [title] A descriptive name for the new key.
-Future<SshSigningKey>
-    usersCreateSshSigningKeyForAuthenticatedUser(ClientConfig config,
-        {required String key,
-        String? title,
-        RequestOptions? requestOptions}) async {
+Future<SshSigningKey> usersCreateSshSigningKeyForAuthenticatedUser(
+    ClientConfig config,
+    {required String key,
+    String? title,
+    RequestOptions? requestOptions}) async {
   sdkValidatePattern(
     'key',
     key,
@@ -746,39 +815,46 @@ Future<SshSigningKey>
           config: config,
           body: {'key': key, 'title': SdkUtils.optional(title)},
           operationId: 'usersCreateSshSigningKeyForAuthenticatedUser',
-          fromJsonRaw: (value) => SshSigningKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SshSigningKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets extended details for an SSH signing key. OAuth app tokens and personal access tokens (classic) need the
 /// `read:ssh_signing_key` scope to use this endpoint.
 ///
 /// [sshSigningKeyId] The unique identifier of the SSH signing key.
-Future<SshSigningKey> usersGetSshSigningKeyForAuthenticatedUser(ClientConfig config,
-    {required int sshSigningKeyId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SshSigningKey>('GET',
+Future<SshSigningKey> usersGetSshSigningKeyForAuthenticatedUser(
+    ClientConfig config,
+    {required int sshSigningKeyId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SshSigningKey>(
+          'GET',
           '/user/ssh_signing_keys'
-'/${SdkUtils.pathSegment('ssh_signing_key_id', sshSigningKeyId)}',
+              '/${SdkUtils.pathSegment('ssh_signing_key_id', sshSigningKeyId)}',
           config: config,
           operationId: 'usersGetSshSigningKeyForAuthenticatedUser',
-          fromJsonRaw: (value) => SshSigningKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SshSigningKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Deletes an SSH signing key from the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `admin:ssh_signing_key` scope to use this endpoint.
@@ -786,21 +862,21 @@ Future<SshSigningKey> usersGetSshSigningKeyForAuthenticatedUser(ClientConfig con
 /// [sshSigningKeyId] The unique identifier of the SSH signing key.
 Future<void> usersDeleteSshSigningKeyForAuthenticatedUser(ClientConfig config,
     {required int sshSigningKeyId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/ssh_signing_keys'
-'/${SdkUtils.pathSegment('ssh_signing_key_id', sshSigningKeyId)}',
+              '/${SdkUtils.pathSegment('ssh_signing_key_id', sshSigningKeyId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'usersDeleteSshSigningKeyForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Provides publicly available information about someone with a GitHub account. This method takes their durable user
 /// `ID` instead of their `login`, which can change over time. If you are requesting information about an [Enterprise
@@ -826,10 +902,11 @@ Future<UsersGetByIdResponse> usersGetById(ClientConfig config,
           operationId: 'usersGetById',
           fromJsonRaw: (value) => UsersGetByIdResponse.fromJson(value),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Lists all users, in the order that they signed up on GitHub. This list includes personal user accounts and
 /// organization accounts. Note: Pagination is powered exclusively by the `since` parameter. Use the [Link
@@ -847,13 +924,12 @@ Future<List<SimpleUser>> usersList(ClientConfig config,
           config: config,
           query: {'since': since, 'per_page': perPage},
           operationId: 'usersList',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Provides publicly available information about someone with a GitHub account. If the specified user has a [private
 /// profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), the `followers`
@@ -884,10 +960,11 @@ Future<UsersGetByUsernameResponse> usersGetByUsername(ClientConfig config,
           operationId: 'usersGetByUsername',
           fromJsonRaw: (value) => UsersGetByUsernameResponse.fromJson(value),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// List a collection of artifact attestations associated with any entry in a list of subject digests owned by a user.
 /// The collection of attestations returned by this endpoint is filtered according to the authenticated user's
@@ -921,20 +998,21 @@ Future<UsersGetByUsernameResponse> usersGetByUsername(ClientConfig config,
 /// [predicateType] Optional filter for fetching attestations with a given
 ///   predicate type. This option accepts `provenance`, `sbom`, `release`, or
 ///   freeform text for custom predicate types.
-Future<UsersListAttestationsBulkResponse>
-    usersListAttestationsBulk(ClientConfig config,
-        {required String username,
-        required List<String> subjectDigests,
-        int? perPage,
-        String? before,
-        String? after,
-        String? predicateType,
-        RequestOptions? requestOptions}) async {
+Future<UsersListAttestationsBulkResponse> usersListAttestationsBulk(
+    ClientConfig config,
+    {required String username,
+    required List<String> subjectDigests,
+    int? perPage,
+    String? before,
+    String? after,
+    String? predicateType,
+    RequestOptions? requestOptions}) async {
   validateItems('subject_digests', subjectDigests, min: 1, max: 1024);
 
-  return (await sdkRequest<UsersListAttestationsBulkResponse>('POST',
+  return (await sdkRequest<UsersListAttestationsBulkResponse>(
+          'POST',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
-'/bulk-list',
+              '/bulk-list',
           config: config,
           query: {'per_page': perPage, 'before': before, 'after': after},
           body: {
@@ -942,11 +1020,11 @@ Future<UsersListAttestationsBulkResponse>
             'predicate_type': SdkUtils.optional(predicateType)
           },
           operationId: 'usersListAttestationsBulk',
-          fromJsonRaw: (value) => UsersListAttestationsBulkResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UsersListAttestationsBulkResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes artifact attestations for a user in bulk, identifying them by subject digest or unique attestation ID.
 /// Provide either `subject_digests` or `attestation_ids`, but not both; the selected list must contain between 1 and
@@ -959,18 +1037,20 @@ Future<void> usersDeleteAttestationsBulk(ClientConfig config,
     {required String username,
     required UsersDeleteAttestationsBulkBody body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
-'/delete-request',
+              '/delete-request',
           config: config,
           body: body,
           decoder: SdkResponseDecoder.empty,
           operationId: 'usersDeleteAttestationsBulk',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Deletes artifact attestations associated with a subject digest for a GitHub user account. Use `username` and
 /// `subject_digest` to identify the account and the attestation subject; a successful response confirms the deletion.
@@ -983,17 +1063,19 @@ Future<void> usersDeleteAttestationsBySubjectDigest(ClientConfig config,
     {required String username,
     required String subjectDigest,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
-'/digest/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
+              '/digest/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'usersDeleteAttestationsBySubjectDigest',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Delete an artifact attestation by unique ID that is associated with a repository owned by a user.
 ///
@@ -1003,20 +1085,20 @@ Future<void> usersDeleteAttestationsById(ClientConfig config,
     {required String username,
     required int attestationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
-'/${SdkUtils.pathSegment('attestation_id', attestationId)}',
+              '/${SdkUtils.pathSegment('attestation_id', attestationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'usersDeleteAttestationsById',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List a collection of artifact attestations with a given subject digest that are associated with repositories owned
 /// by a user. The collection of attestations returned by this endpoint is filtered according to the authenticated
@@ -1058,9 +1140,10 @@ Future<UsersListAttestationsResponse> usersListAttestations(ClientConfig config,
     String? after,
     String? predicateType,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<UsersListAttestationsResponse>('GET',
+  return (await sdkRequest<UsersListAttestationsResponse>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
-'/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
+              '/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
           config: config,
           query: {
             'per_page': perPage,
@@ -1069,12 +1152,14 @@ Future<UsersListAttestationsResponse> usersListAttestations(ClientConfig config,
             'predicate_type': predicateType
           },
           operationId: 'usersListAttestations',
-          fromJsonRaw: (value) => UsersListAttestationsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UsersListAttestationsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Lists the people following the specified user. If the specified user has a [private
 /// profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), this endpoint
@@ -1100,13 +1185,12 @@ Future<List<SimpleUser>> usersListFollowersForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListFollowersForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the people who the specified user follows. If the specified user has a [private
 /// profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), this endpoint
@@ -1132,13 +1216,12 @@ Future<List<SimpleUser>> usersListFollowingForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListFollowingForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Checks whether one GitHub user follows another user. Use `username` and `target_user` to identify the follower and
 /// the account being checked.
@@ -1148,16 +1231,16 @@ Future<void> usersCheckFollowingForUser(ClientConfig config,
     {required String username,
     required String targetUser,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/following'
-'/${SdkUtils.pathSegment('target_user', targetUser)}',
+              '/${SdkUtils.pathSegment('target_user', targetUser)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'usersCheckFollowingForUser',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the GPG keys for a user. This information is accessible by anyone.
 ///
@@ -1180,11 +1263,12 @@ Future<List<GpgKey>> usersListGpgKeysForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListGpgKeysForUser',
-          fromJsonRaw: (value) => (value as List).map((item) => GpgKey.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => GpgKey.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Provides hovercard information. You can find out more about someone in relation to their pull requests, issues,
 /// repositories, and organizations. The `subject_type` and `subject_id` parameters provide context for the person's
@@ -1209,15 +1293,17 @@ Future<Hovercard> usersGetContextForUser(ClientConfig config,
           config: config,
           query: {'subject_type': subjectType, 'subject_id': subjectId},
           operationId: 'usersGetContextForUser',
-          fromJsonRaw: (value) => Hovercard.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Hovercard.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the _verified_ public SSH keys for a user. This is accessible by anyone.
 ///
@@ -1240,13 +1326,12 @@ Future<List<KeySimple>> usersListPublicKeysForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListPublicKeysForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => KeySimple.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => KeySimple.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists social media accounts for a user. This endpoint is accessible by anyone.
 ///
@@ -1269,13 +1354,13 @@ Future<List<SocialAccount>> usersListSocialAccountsForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListSocialAccountsForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SocialAccount.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  SocialAccount.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the SSH signing keys for a user. This operation is accessible by anyone.
 ///
@@ -1293,15 +1378,17 @@ Future<List<SshSigningKey>> usersListSshSigningKeysForUser(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SshSigningKey>>('GET',
+  return (await sdkRequest<List<SshSigningKey>>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}'
-'/ssh_signing_keys',
+              '/ssh_signing_keys',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListSshSigningKeysForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SshSigningKey.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  SshSigningKey.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }

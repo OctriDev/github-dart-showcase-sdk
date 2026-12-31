@@ -7,24 +7,32 @@ part of 'dependabot.dart';
 sealed class DependabotListAlertsForOrgHas extends SdkUnion {
   const DependabotListAlertsForOrgHas();
   factory DependabotListAlertsForOrgHas.fromJson(Object? json) {
-    if (json is String) { return DependabotListAlertsForOrgHasString(json); }
-    if (json is List) {
-      return DependabotListAlertsForOrgHasList(
-        json.map((item) => DependabotListAlertsForOrgHasItem.fromJson(item as String)).toList()
-      );
+    if (json is String) {
+      return DependabotListAlertsForOrgHasString(json);
     }
-    throw FormatException("No variant matched for DependabotListAlertsForOrgHas");
+    if (json is List) {
+      return DependabotListAlertsForOrgHasList(json
+          .map((item) =>
+              DependabotListAlertsForOrgHasItem.fromJson(item as String))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for DependabotListAlertsForOrgHas");
   }
 }
 
-final class DependabotListAlertsForOrgHasString extends DependabotListAlertsForOrgHas {
+final class DependabotListAlertsForOrgHasString
+    extends DependabotListAlertsForOrgHas {
   final String value;
   const DependabotListAlertsForOrgHasString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class DependabotListAlertsForOrgHasList extends DependabotListAlertsForOrgHas {
+final class DependabotListAlertsForOrgHasList
+    extends DependabotListAlertsForOrgHas {
   final List<DependabotListAlertsForOrgHasItem> value;
   const DependabotListAlertsForOrgHasList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

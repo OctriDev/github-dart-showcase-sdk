@@ -8,18 +8,29 @@ part of 'shared_actions.dart';
 class ActionsPublicKey implements SdkJsonModel {
   /// The identifier for the key.
   final String keyId;
+
   /// The Base64 encoded public key.
   final String key;
+
   /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
+
   /// Optional `string` value serialized in the `url` wire field.
   final String? url;
+
   /// Optional `string` value serialized in the `title` wire field.
   final String? title;
+
   /// Optional `string` value serialized in the `created_at` wire field.
   final String? createdAt;
 
-  const ActionsPublicKey({required this.keyId, required this.key, this.id, this.url, this.title, this.createdAt});
+  const ActionsPublicKey(
+      {required this.keyId,
+      required this.key,
+      this.id,
+      this.url,
+      this.title,
+      this.createdAt});
 
   ActionsPublicKey Function({
     String keyId,
@@ -37,111 +48,151 @@ class ActionsPublicKey implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => ActionsPublicKey(
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      ActionsPublicKey(
+        keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory ActionsPublicKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsPublicKey(
-    keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    id: (json['id'] as num?)?.toInt(),
-    url: json['url'] as String?,
-    title: json['title'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory ActionsPublicKey.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsPublicKey(
+            keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            id: (json['id'] as num?)?.toInt(),
+            url: json['url'] as String?,
+            title: json['title'] as String?,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key_id': keyId,
-    'key': key,
-    if (id case final value?) 'id': value,
-    if (url case final value?) 'url': value,
-    if (title case final value?) 'title': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        'key_id': keyId,
+        'key': key,
+        if (id case final value?) 'id': value,
+        if (url case final value?) 'url': value,
+        if (title case final value?) 'title': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 /// Set secrets for GitHub Actions.
 class ActionsSecret implements SdkJsonModel {
   /// The name of the secret.
   final String name;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
-  const ActionsSecret({required this.name, required this.createdAt, required this.updatedAt});
+  const ActionsSecret(
+      {required this.name, required this.createdAt, required this.updatedAt});
 
-  ActionsSecret Function({String name, String createdAt, String updatedAt}) get copyWith => _copyWith;
+  ActionsSecret Function({String name, String createdAt, String updatedAt})
+      get copyWith => _copyWith;
 
   ActionsSecret _copyWith({
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => ActionsSecret(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      ActionsSecret(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory ActionsSecret.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsSecret(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory ActionsSecret.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ActionsSecret(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'name': name,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }
 
 /// Typed representation of the `ActionsVariable` API schema.
 class ActionsVariable implements SdkJsonModel {
   /// The name of the variable.
   final String name;
+
   /// The value of the variable.
   final String value;
+
   /// The date and time at which the variable was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
   final String createdAt;
+
   /// The date and time at which the variable was last updated, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
   final String updatedAt;
 
-  const ActionsVariable({required this.name, required this.value, required this.createdAt, required this.updatedAt});
+  const ActionsVariable(
+      {required this.name,
+      required this.value,
+      required this.createdAt,
+      required this.updatedAt});
 
-  ActionsVariable Function({String name, String value, String createdAt, String updatedAt}) get copyWith => _copyWith;
+  ActionsVariable Function(
+      {String name,
+      String value,
+      String createdAt,
+      String updatedAt}) get copyWith => _copyWith;
 
   ActionsVariable _copyWith({
     Object? name = sdkOmittedValue,
     Object? value = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => ActionsVariable(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      ActionsVariable(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory ActionsVariable.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsVariable(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory ActionsVariable.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ActionsVariable(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        value: sdkRequired<String>(json['value'] as String?, 'value'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'value': value,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'name': name,
+        'value': value,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

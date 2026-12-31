@@ -5,17 +5,23 @@ part of 'pulls.dart';
 
 // pulls domain models
 /// Required object value serialized in the `errors[]` wire field.
-class PullRequestStacksAddUnprocessableEntityErrorErrorsItem implements SdkJsonModel {
+class PullRequestStacksAddUnprocessableEntityErrorErrorsItem
+    implements SdkJsonModel {
   /// Optional `string` value serialized in the `resource` wire field.
   final String? resource;
+
   /// Optional `string` value serialized in the `field` wire field.
   final String? field;
+
   /// Optional `string` value serialized in the `message` wire field.
   final String? message;
+
   /// Required `string` value serialized in the `code` wire field.
   final String code;
+
   /// Optional `integer` value serialized in the `index` wire field.
   final int? index;
+
   /// Optional API value serialized in the `value` wire field.
   final PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue? value;
 
@@ -44,47 +50,62 @@ class PullRequestStacksAddUnprocessableEntityErrorErrorsItem implements SdkJsonM
     Object? code = sdkOmittedValue,
     Object? index = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => PullRequestStacksAddUnprocessableEntityErrorErrorsItem(
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as String?,
-    field: identical(field, sdkOmittedValue) ? this.field : field as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int?,
-    value: identical(
-      value,
-      sdkOmittedValue,
-    ) ? this.value : value as PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue?,
-  );
+  }) =>
+      PullRequestStacksAddUnprocessableEntityErrorErrorsItem(
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as String?,
+        field:
+            identical(field, sdkOmittedValue) ? this.field : field as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int?,
+        value: identical(
+          value,
+          sdkOmittedValue,
+        )
+            ? this.value
+            : value
+                as PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue?,
+      );
 
-  factory PullRequestStacksAddUnprocessableEntityErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStacksAddUnprocessableEntityErrorErrorsItem(
-    resource: json['resource'] as String?,
-    field: json['field'] as String?,
-    message: json['message'] as String?,
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    index: (json['index'] as num?)?.toInt(),
-    value: json['value'] != null
-      ? PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue.fromJson(json['value'])
-      : null,
-  ), json);
+  factory PullRequestStacksAddUnprocessableEntityErrorErrorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStacksAddUnprocessableEntityErrorErrorsItem(
+            resource: json['resource'] as String?,
+            field: json['field'] as String?,
+            message: json['message'] as String?,
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+            index: (json['index'] as num?)?.toInt(),
+            value: json['value'] != null
+                ? PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue
+                    .fromJson(json['value'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resource case final value?) 'resource': value,
-    if (field case final value?) 'field': value,
-    if (message case final value?) 'message': value,
-    'code': code,
-    if (index case final value?) 'index': value,
-    if (value case final value?) 'value': value.toJson(),
-  };
+        if (resource case final value?) 'resource': value,
+        if (field case final value?) 'field': value,
+        if (message case final value?) 'message': value,
+        'code': code,
+        if (index case final value?) 'index': value,
+        if (value case final value?) 'value': value.toJson(),
+      };
 }
 
 /// Validation Error
 class PullRequestStacksAddUnprocessableEntityError implements SdkJsonModel {
   /// Required `string` value serialized in the `message` wire field.
   final String message;
+
   /// Required `string` value serialized in the `documentation_url` wire field.
   final String documentationUrl;
+
   /// Optional array value serialized in the `errors` wire field.
   final List<PullRequestStacksAddUnprocessableEntityErrorErrorsItem>? errors;
 
@@ -104,86 +125,132 @@ class PullRequestStacksAddUnprocessableEntityError implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
-  }) => PullRequestStacksAddUnprocessableEntityError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-    errors: identical(
-      errors,
-      sdkOmittedValue,
-    ) ? this.errors : errors as List<PullRequestStacksAddUnprocessableEntityErrorErrorsItem>?,
-  );
+  }) =>
+      PullRequestStacksAddUnprocessableEntityError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+        errors: identical(
+          errors,
+          sdkOmittedValue,
+        )
+            ? this.errors
+            : errors as List<
+                PullRequestStacksAddUnprocessableEntityErrorErrorsItem>?,
+      );
 
-  factory PullRequestStacksAddUnprocessableEntityError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStacksAddUnprocessableEntityError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => PullRequestStacksAddUnprocessableEntityErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory PullRequestStacksAddUnprocessableEntityError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStacksAddUnprocessableEntityError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+            errors: (json['errors'] as List?)
+                ?.map((e) =>
+                    PullRequestStacksAddUnprocessableEntityErrorErrorsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'documentation_url': documentationUrl,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-  };
+        'message': message,
+        'documentation_url': documentationUrl,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+      };
 }
 
-sealed class PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue extends SdkUnion {
+sealed class PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue
+    extends SdkUnion {
   const PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue();
-  factory PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue.fromJson(Object? json) {
-    if (json is String) { return PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueString(json); }
-    if (json is num) { return PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueInt(json.toInt()); }
-    if (json is List) {
-      return PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueList(
-        json.map((item) => PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem.fromJson(item)).toList()
-      );
+  factory PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue.fromJson(
+      Object? json) {
+    if (json is String) {
+      return PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueString(
+          json);
     }
-    throw FormatException("No variant matched for PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue");
+    if (json is num) {
+      return PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueInt(
+          json.toInt());
+    }
+    if (json is List) {
+      return PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueList(json
+          .map((item) =>
+              PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem
+                  .fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue");
   }
 }
 
 final class PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueString
-  extends PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue {
+    extends PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue {
   final String value;
-  const PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueString(this.value);
-  @override Object? toJson() => value;
+  const PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueInt
-  extends PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue {
+    extends PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue {
   final int value;
-  const PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueInt(this.value);
-  @override Object? toJson() => value;
+  const PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueList
-  extends PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue {
-  final List<PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem> value;
-  const PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+    extends PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue {
+  final List<PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem>
+      value;
+  const PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueList(
+      this.value);
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
-sealed class PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem extends SdkUnion {
+sealed class PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem
+    extends SdkUnion {
   const PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem();
-  factory PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem.fromJson(Object? json) {
-    if (json is String) { return PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemString(json); }
-    if (json is num) { return PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemInt(json.toInt()); }
-    throw FormatException("No variant matched for PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem");
+  factory PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem.fromJson(
+      Object? json) {
+    if (json is String) {
+      return PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemString(
+          json);
+    }
+    if (json is num) {
+      return PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem");
   }
 }
 
 final class PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemString
-  extends PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem {
+    extends PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem {
   final String value;
-  const PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemString(this.value);
-  @override Object? toJson() => value;
+  const PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemInt
-  extends PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem {
+    extends PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem {
   final int value;
-  const PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemInt(this.value);
-  @override Object? toJson() => value;
+  const PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

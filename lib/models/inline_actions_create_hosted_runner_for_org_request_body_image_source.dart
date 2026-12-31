@@ -6,316 +6,393 @@ part of 'inline.dart';
 // Inline operation models
 /// The source of the runner image.
 final class ActionsCreateHostedRunnerForOrgRequestBodyImageSource {
-
   final String value;
 
   const ActionsCreateHostedRunnerForOrgRequestBodyImageSource._(this.value);
 
-  factory ActionsCreateHostedRunnerForOrgRequestBodyImageSource.fromJson(String value) =>
-    ActionsCreateHostedRunnerForOrgRequestBodyImageSource._(value);
+  factory ActionsCreateHostedRunnerForOrgRequestBodyImageSource.fromJson(
+          String value) =>
+      ActionsCreateHostedRunnerForOrgRequestBodyImageSource._(value);
 
-  static const github = ActionsCreateHostedRunnerForOrgRequestBodyImageSource._('github');
-  static const partner = ActionsCreateHostedRunnerForOrgRequestBodyImageSource._('partner');
-  static const custom = ActionsCreateHostedRunnerForOrgRequestBodyImageSource._('custom');
+  static const github =
+      ActionsCreateHostedRunnerForOrgRequestBodyImageSource._('github');
+  static const partner =
+      ActionsCreateHostedRunnerForOrgRequestBodyImageSource._('partner');
+  static const custom =
+      ActionsCreateHostedRunnerForOrgRequestBodyImageSource._('custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsCreateHostedRunnerForOrgRequestBodyImageSource && other.value == value;
+      other is ActionsCreateHostedRunnerForOrgRequestBodyImageSource &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The source type of the runner image to use. Must match the source of the image specified by `image_id`. Can be one
 /// of `github`, `partner`, or `custom`.
 final class ActionsUpdateHostedRunnerForOrgRequestBodyImageSource {
-
   final String value;
 
   const ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._(this.value);
 
-  factory ActionsUpdateHostedRunnerForOrgRequestBodyImageSource.fromJson(String value) =>
-    ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._(value);
+  factory ActionsUpdateHostedRunnerForOrgRequestBodyImageSource.fromJson(
+          String value) =>
+      ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._(value);
 
-  static const github = ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._('github');
-  static const partner = ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._('partner');
-  static const custom = ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._('custom');
+  static const github =
+      ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._('github');
+  static const partner =
+      ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._('partner');
+  static const custom =
+      ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._('custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsUpdateHostedRunnerForOrgRequestBodyImageSource && other.value == value;
+      other is ActionsUpdateHostedRunnerForOrgRequestBodyImageSource &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The policy that controls whether self-hosted runners can be used in the organization
 final class ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories {
-
   final String value;
 
-  const ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories._(this.value);
+  const ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories._(
+      this.value);
 
-  factory ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories.fromJson(String value) =>
-    ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories._(value);
+  factory ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories.fromJson(
+          String value) =>
+      ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+          ._(value);
 
-  static const all = ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories._('all');
-  static const selected = ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories._('selected');
-  static const none = ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories._('none');
+  static const all =
+      ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+          ._('all');
+  static const selected =
+      ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+          ._('selected');
+  static const none =
+      ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+          ._('none');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories && other.value == value;
+      other
+          is ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Visibility of a runner group. You can select all repositories, select individual repositories, or limit access to
 /// private repositories.
 final class ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility {
-
   final String value;
 
-  const ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(this.value);
+  const ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(
+      this.value);
 
-  factory ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility.fromJson(String value) =>
-    ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(value);
+  factory ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility.fromJson(
+          String value) =>
+      ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(value);
 
-  static const selected = ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('selected');
-  static const all = ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('all');
-  static const private = ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('private');
+  static const selected =
+      ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(
+          'selected');
+  static const all =
+      ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('all');
+  static const private =
+      ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(
+          'private');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility && other.value == value;
+      other is ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Visibility of a runner group. You can select all repositories, select individual repositories, or all private
 /// repositories.
 final class ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility {
-
   final String value;
 
-  const ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(this.value);
+  const ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(
+      this.value);
 
-  factory ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility.fromJson(String value) =>
-    ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(value);
+  factory ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility.fromJson(
+          String value) =>
+      ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(value);
 
-  static const selected = ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('selected');
-  static const all = ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('all');
-  static const private = ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('private');
+  static const selected =
+      ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(
+          'selected');
+  static const all =
+      ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('all');
+  static const private =
+      ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(
+          'private');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility && other.value == value;
+      other is ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Which type of organization repositories have access to the organization secret. `selected` means only the
 /// repositories specified by `selected_repository_ids` can access the secret.
 final class ActionsCreateOrUpdateOrgSecretRequestBodyVisibility {
-
   final String value;
 
   const ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._(this.value);
 
-  factory ActionsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(String value) =>
-    ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._(value);
+  factory ActionsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(
+          String value) =>
+      ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._(value);
 
-  static const all = ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._('all');
-  static const private = ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._('private');
-  static const selected = ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._('selected');
+  static const all =
+      ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._('all');
+  static const private =
+      ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._('private');
+  static const selected =
+      ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._('selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsCreateOrUpdateOrgSecretRequestBodyVisibility && other.value == value;
+      other is ActionsCreateOrUpdateOrgSecretRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of repositories in the organization that can access the variable. `selected` means only the repositories
 /// specified by `selected_repository_ids` can access the variable.
 final class ActionsCreateOrgVariableRequestBodyVisibility {
-
   final String value;
 
   const ActionsCreateOrgVariableRequestBodyVisibility._(this.value);
 
-  factory ActionsCreateOrgVariableRequestBodyVisibility.fromJson(String value) =>
-    ActionsCreateOrgVariableRequestBodyVisibility._(value);
+  factory ActionsCreateOrgVariableRequestBodyVisibility.fromJson(
+          String value) =>
+      ActionsCreateOrgVariableRequestBodyVisibility._(value);
 
   static const all = ActionsCreateOrgVariableRequestBodyVisibility._('all');
-  static const private = ActionsCreateOrgVariableRequestBodyVisibility._('private');
-  static const selected = ActionsCreateOrgVariableRequestBodyVisibility._('selected');
+  static const private =
+      ActionsCreateOrgVariableRequestBodyVisibility._('private');
+  static const selected =
+      ActionsCreateOrgVariableRequestBodyVisibility._('selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ActionsCreateOrgVariableRequestBodyVisibility && other.value == value;
+  bool operator ==(Object other) =>
+      other is ActionsCreateOrgVariableRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of repositories in the organization that can access the variable. `selected` means only the repositories
 /// specified by `selected_repository_ids` can access the variable.
 final class ActionsUpdateOrgVariableRequestBodyVisibility {
-
   final String value;
 
   const ActionsUpdateOrgVariableRequestBodyVisibility._(this.value);
 
-  factory ActionsUpdateOrgVariableRequestBodyVisibility.fromJson(String value) =>
-    ActionsUpdateOrgVariableRequestBodyVisibility._(value);
+  factory ActionsUpdateOrgVariableRequestBodyVisibility.fromJson(
+          String value) =>
+      ActionsUpdateOrgVariableRequestBodyVisibility._(value);
 
   static const all = ActionsUpdateOrgVariableRequestBodyVisibility._('all');
-  static const private = ActionsUpdateOrgVariableRequestBodyVisibility._('private');
-  static const selected = ActionsUpdateOrgVariableRequestBodyVisibility._('selected');
+  static const private =
+      ActionsUpdateOrgVariableRequestBodyVisibility._('private');
+  static const selected =
+      ActionsUpdateOrgVariableRequestBodyVisibility._('selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ActionsUpdateOrgVariableRequestBodyVisibility && other.value == value;
+  bool operator ==(Object other) =>
+      other is ActionsUpdateOrgVariableRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Which type of organization repositories have access to the organization secret. `selected` means only the
 /// repositories specified by `selected_repository_ids` can access the secret.
 final class AgentsCreateOrUpdateOrgSecretRequestBodyVisibility {
-
   final String value;
 
   const AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._(this.value);
 
-  factory AgentsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(String value) =>
-    AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._(value);
+  factory AgentsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(
+          String value) =>
+      AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._(value);
 
-  static const all = AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._('all');
-  static const private = AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._('private');
-  static const selected = AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._('selected');
+  static const all =
+      AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._('all');
+  static const private =
+      AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._('private');
+  static const selected =
+      AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._('selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is AgentsCreateOrUpdateOrgSecretRequestBodyVisibility && other.value == value;
+  bool operator ==(Object other) =>
+      other is AgentsCreateOrUpdateOrgSecretRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of repositories in the organization that can access the variable. `selected` means only the repositories
 /// specified by `selected_repository_ids` can access the variable.
 final class AgentsCreateOrgVariableRequestBodyVisibility {
-
   final String value;
 
   const AgentsCreateOrgVariableRequestBodyVisibility._(this.value);
 
   factory AgentsCreateOrgVariableRequestBodyVisibility.fromJson(String value) =>
-    AgentsCreateOrgVariableRequestBodyVisibility._(value);
+      AgentsCreateOrgVariableRequestBodyVisibility._(value);
 
   static const all = AgentsCreateOrgVariableRequestBodyVisibility._('all');
-  static const private = AgentsCreateOrgVariableRequestBodyVisibility._('private');
-  static const selected = AgentsCreateOrgVariableRequestBodyVisibility._('selected');
+  static const private =
+      AgentsCreateOrgVariableRequestBodyVisibility._('private');
+  static const selected =
+      AgentsCreateOrgVariableRequestBodyVisibility._('selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is AgentsCreateOrgVariableRequestBodyVisibility && other.value == value;
+  bool operator ==(Object other) =>
+      other is AgentsCreateOrgVariableRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of repositories in the organization that can access the variable. `selected` means only the repositories
 /// specified by `selected_repository_ids` can access the variable.
 final class AgentsUpdateOrgVariableRequestBodyVisibility {
-
   final String value;
 
   const AgentsUpdateOrgVariableRequestBodyVisibility._(this.value);
 
   factory AgentsUpdateOrgVariableRequestBodyVisibility.fromJson(String value) =>
-    AgentsUpdateOrgVariableRequestBodyVisibility._(value);
+      AgentsUpdateOrgVariableRequestBodyVisibility._(value);
 
   static const all = AgentsUpdateOrgVariableRequestBodyVisibility._('all');
-  static const private = AgentsUpdateOrgVariableRequestBodyVisibility._('private');
-  static const selected = AgentsUpdateOrgVariableRequestBodyVisibility._('selected');
+  static const private =
+      AgentsUpdateOrgVariableRequestBodyVisibility._('private');
+  static const selected =
+      AgentsUpdateOrgVariableRequestBodyVisibility._('selected');
 
   String toJson() => value;
-
-  @override String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is AgentsUpdateOrgVariableRequestBodyVisibility && other.value == value;
-
-  @override int get hashCode => value.hashCode;
-
-}
-
-final class OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem {
-
-  final String value;
-
-  const OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(this.value);
-
-  factory OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem.fromJson(String value) =>
-    OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(value);
-
-  static const criticalResource = OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._('critical-resource');
-  static const internetExposed = OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._('internet-exposed');
-  static const lateralMovement = OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._('lateral-movement');
-  static const sensitiveData = OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._('sensitive-data');
-
-  String toJson() => value;
-
-  @override String toString() => value.toString();
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem && other.value == value;
+      other is AgentsUpdateOrgVariableRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
+  @override
+  int get hashCode => value.hashCode;
+}
 
+final class OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem {
+  final String value;
+
+  const OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(
+      this.value);
+
+  factory OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem.fromJson(
+          String value) =>
+      OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(value);
+
+  static const criticalResource =
+      OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(
+          'critical-resource');
+  static const internetExposed =
+      OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(
+          'internet-exposed');
+  static const lateralMovement =
+      OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(
+          'lateral-movement');
+  static const sensitiveData =
+      OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(
+          'sensitive-data');
+
+  String toJson() => value;
+
+  @override
+  String toString() => value.toString();
+
+  @override
+  bool operator ==(Object other) =>
+      other is OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem &&
+      other.value == value;
+
+  @override
+  int get hashCode => value.hashCode;
 }

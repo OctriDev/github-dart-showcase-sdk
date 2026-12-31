@@ -9,10 +9,12 @@ part of 'secret_scanning_secret_scanning_location.dart';
 class SecretScanningLocationPullRequestBody implements SdkJsonModel {
   /// The API URL to get the pull request where the secret was detected.
   final String pullRequestBodyUrl;
+
   /// The GitHub URL for the pull request where the secret was detected.
   final String? htmlUrl;
 
-  const SecretScanningLocationPullRequestBody({required this.pullRequestBodyUrl, this.htmlUrl});
+  const SecretScanningLocationPullRequestBody(
+      {required this.pullRequestBodyUrl, this.htmlUrl});
 
   SecretScanningLocationPullRequestBody Function({
     String pullRequestBodyUrl,
@@ -22,23 +24,33 @@ class SecretScanningLocationPullRequestBody implements SdkJsonModel {
   SecretScanningLocationPullRequestBody _copyWith({
     Object? pullRequestBodyUrl = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => SecretScanningLocationPullRequestBody(
-    pullRequestBodyUrl: identical(
-      pullRequestBodyUrl,
-      sdkOmittedValue,
-    ) ? this.pullRequestBodyUrl : pullRequestBodyUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      SecretScanningLocationPullRequestBody(
+        pullRequestBodyUrl: identical(
+          pullRequestBodyUrl,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestBodyUrl
+            : pullRequestBodyUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory SecretScanningLocationPullRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningLocationPullRequestBody(
-    pullRequestBodyUrl: sdkRequired<String>(json['pull_request_body_url'] as String?, 'pull_request_body_url'),
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory SecretScanningLocationPullRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningLocationPullRequestBody(
+            pullRequestBodyUrl: sdkRequired<String>(
+                json['pull_request_body_url'] as String?,
+                'pull_request_body_url'),
+            htmlUrl: json['html_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pull_request_body_url': pullRequestBodyUrl,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        'pull_request_body_url': pullRequestBodyUrl,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }

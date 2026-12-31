@@ -5,24 +5,27 @@ part of 'shared_security.dart';
 
 // shared_security domain models
 final class SecurityAdvisoriesListGlobalAdvisoriesDirection {
-
   final String value;
 
   const SecurityAdvisoriesListGlobalAdvisoriesDirection._(this.value);
 
-  factory SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson(String value) =>
-    SecurityAdvisoriesListGlobalAdvisoriesDirection._(value);
+  factory SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson(
+          String value) =>
+      SecurityAdvisoriesListGlobalAdvisoriesDirection._(value);
 
   static const asc = SecurityAdvisoriesListGlobalAdvisoriesDirection._('asc');
   static const desc = SecurityAdvisoriesListGlobalAdvisoriesDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is SecurityAdvisoriesListGlobalAdvisoriesDirection && other.value == value;
+  bool operator ==(Object other) =>
+      other is SecurityAdvisoriesListGlobalAdvisoriesDirection &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

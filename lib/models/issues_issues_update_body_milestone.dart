@@ -7,8 +7,12 @@ part of 'issues_issues.dart';
 sealed class IssuesUpdateBodyMilestone extends SdkUnion {
   const IssuesUpdateBodyMilestone();
   factory IssuesUpdateBodyMilestone.fromJson(Object? json) {
-    if (json is String) { return IssuesUpdateBodyMilestoneString(json); }
-    if (json is num) { return IssuesUpdateBodyMilestoneInt(json.toInt()); }
+    if (json is String) {
+      return IssuesUpdateBodyMilestoneString(json);
+    }
+    if (json is num) {
+      return IssuesUpdateBodyMilestoneInt(json.toInt());
+    }
     throw FormatException("No variant matched for IssuesUpdateBodyMilestone");
   }
 }
@@ -16,11 +20,13 @@ sealed class IssuesUpdateBodyMilestone extends SdkUnion {
 final class IssuesUpdateBodyMilestoneString extends IssuesUpdateBodyMilestone {
   final String value;
   const IssuesUpdateBodyMilestoneString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class IssuesUpdateBodyMilestoneInt extends IssuesUpdateBodyMilestone {
   final int value;
   const IssuesUpdateBodyMilestoneInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/users.dart' as users_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,40 +14,53 @@ void main() {
       final example = MethodExample('usersAddEmailForAuthenticatedUser');
       final actual = await users_methods.usersAddEmailForAuthenticatedUser(
         config,
-        body: UsersAddEmailForAuthenticatedUserBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: UsersAddEmailForAuthenticatedUserBody.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('usersAddEmailForAuthenticatedUser answers 401 with its declared error body', () async {
+    test(
+        'usersAddEmailForAuthenticatedUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('usersAddEmailForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => users_methods.usersAddEmailForAuthenticatedUser(
           config,
           body: UsersAddEmailForAuthenticatedUserBody.fromJson(
-            (example.argument('body') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
 
     test('usersAddSocialAccountForAuthenticatedUser', () async {
-      final example = MethodExample('usersAddSocialAccountForAuthenticatedUser');
-      final actual = await users_methods.usersAddSocialAccountForAuthenticatedUser(
+      final example =
+          MethodExample('usersAddSocialAccountForAuthenticatedUser');
+      final actual =
+          await users_methods.usersAddSocialAccountForAuthenticatedUser(
         config,
-        accountUrls: ['https://facebook.com/GitHub', 'https://www.youtube.com/@GitHub'],
+        accountUrls: [
+          'https://facebook.com/GitHub',
+          'https://www.youtube.com/@GitHub'
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('usersAddSocialAccountForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersAddSocialAccountForAuthenticatedUser', '401');
+    test(
+        'usersAddSocialAccountForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersAddSocialAccountForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => users_methods.usersAddSocialAccountForAuthenticatedUser(
           config,
-          accountUrls: ['https://facebook.com/GitHub', 'https://www.youtube.com/@GitHub'],
+          accountUrls: [
+            'https://facebook.com/GitHub',
+            'https://www.youtube.com/@GitHub'
+          ],
         ),
       );
     });
@@ -57,31 +71,42 @@ void main() {
 
     test('usersBlock answers 401 with its declared error body', () async {
       final example = MethodExample('usersBlock', '401');
-      await example.expectError(401, () => users_methods.usersBlock(config, username: 'Example Name'));
+      await example.expectError(401,
+          () => users_methods.usersBlock(config, username: 'Example Name'));
     });
 
     test('usersCheckBlocked', () async {
       await users_methods.usersCheckBlocked(config, username: 'Example Name');
     });
 
-    test('usersCheckBlocked answers 401 with its declared error body', () async {
+    test('usersCheckBlocked answers 401 with its declared error body',
+        () async {
       final example = MethodExample('usersCheckBlocked', '401');
-      await example.expectError(401, () => users_methods.usersCheckBlocked(config, username: 'Example Name'));
+      await example.expectError(
+          401,
+          () => users_methods.usersCheckBlocked(config,
+              username: 'Example Name'));
     });
 
     test('usersCheckFollowingForUser', () async {
-      await users_methods.usersCheckFollowingForUser(config, username: 'Example Name', targetUser: 'target_user');
+      await users_methods.usersCheckFollowingForUser(config,
+          username: 'Example Name', targetUser: 'target_user');
     });
 
     test('usersCheckPersonIsFollowedByAuthenticated', () async {
-      await users_methods.usersCheckPersonIsFollowedByAuthenticated(config, username: 'Example Name');
+      await users_methods.usersCheckPersonIsFollowedByAuthenticated(config,
+          username: 'Example Name');
     });
 
-    test('usersCheckPersonIsFollowedByAuthenticated answers 401 with its declared error body', () async {
-      final example = MethodExample('usersCheckPersonIsFollowedByAuthenticated', '401');
+    test(
+        'usersCheckPersonIsFollowedByAuthenticated answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersCheckPersonIsFollowedByAuthenticated', '401');
       await example.expectError(
         401,
-        () => users_methods.usersCheckPersonIsFollowedByAuthenticated(config, username: 'Example Name'),
+        () => users_methods.usersCheckPersonIsFollowedByAuthenticated(config,
+            username: 'Example Name'),
       );
     });
 
@@ -89,27 +114,34 @@ void main() {
       final example = MethodExample('usersCreateGpgKeyForAuthenticatedUser');
       final actual = await users_methods.usersCreateGpgKeyForAuthenticatedUser(
         config,
-        armoredPublicKey: '-----BEGIN PGP PUBLIC KEY BLOCK-----\nVersion: GnuPG v1\n\nmQINBFnZ2ZIBEADQ2Z7Z7\n-----END PGP PUBLIC KEY BLOCK-----',
+        armoredPublicKey:
+            '-----BEGIN PGP PUBLIC KEY BLOCK-----\nVersion: GnuPG v1\n\nmQINBFnZ2ZIBEADQ2Z7Z7\n-----END PGP PUBLIC KEY BLOCK-----',
         name: 'Octocat\'s GPG Key',
       );
       example.expectAnswer(actual);
     });
 
-    test('usersCreateGpgKeyForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersCreateGpgKeyForAuthenticatedUser', '401');
+    test(
+        'usersCreateGpgKeyForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersCreateGpgKeyForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => users_methods.usersCreateGpgKeyForAuthenticatedUser(
           config,
-          armoredPublicKey: '-----BEGIN PGP PUBLIC KEY BLOCK-----\nVersion: GnuPG v1\n\nmQINBFnZ2ZIBEADQ2Z7Z7\n-----END PGP PUBLIC KEY BLOCK-----',
+          armoredPublicKey:
+              '-----BEGIN PGP PUBLIC KEY BLOCK-----\nVersion: GnuPG v1\n\nmQINBFnZ2ZIBEADQ2Z7Z7\n-----END PGP PUBLIC KEY BLOCK-----',
           name: 'Octocat\'s GPG Key',
         ),
       );
     });
 
     test('usersCreatePublicSshKeyForAuthenticatedUser', () async {
-      final example = MethodExample('usersCreatePublicSshKeyForAuthenticatedUser');
-      final actual = await users_methods.usersCreatePublicSshKeyForAuthenticatedUser(
+      final example =
+          MethodExample('usersCreatePublicSshKeyForAuthenticatedUser');
+      final actual =
+          await users_methods.usersCreatePublicSshKeyForAuthenticatedUser(
         config,
         key: 'ssh-rsa ',
         title: 'ssh-rsa AAAAB3NzaC1yc2EAAA',
@@ -117,8 +149,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('usersCreatePublicSshKeyForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersCreatePublicSshKeyForAuthenticatedUser', '401');
+    test(
+        'usersCreatePublicSshKeyForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersCreatePublicSshKeyForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => users_methods.usersCreatePublicSshKeyForAuthenticatedUser(
@@ -130,8 +165,10 @@ void main() {
     });
 
     test('usersCreateSshSigningKeyForAuthenticatedUser', () async {
-      final example = MethodExample('usersCreateSshSigningKeyForAuthenticatedUser');
-      final actual = await users_methods.usersCreateSshSigningKeyForAuthenticatedUser(
+      final example =
+          MethodExample('usersCreateSshSigningKeyForAuthenticatedUser');
+      final actual =
+          await users_methods.usersCreateSshSigningKeyForAuthenticatedUser(
         config,
         key: 'ssh-rsa ',
         title: 'ssh-rsa AAAAB3NzaC1yc2EAAA',
@@ -139,8 +176,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('usersCreateSshSigningKeyForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersCreateSshSigningKeyForAuthenticatedUser', '401');
+    test(
+        'usersCreateSshSigningKeyForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersCreateSshSigningKeyForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => users_methods.usersCreateSshSigningKeyForAuthenticatedUser(
@@ -155,31 +195,39 @@ void main() {
       await users_methods.usersDeleteAttestationsBulk(
         config,
         username: 'Example Name',
-        body: UsersDeleteAttestationsBulkBody.fromJson({'subject_digests': ['sha256:abc123', 'sha512:def456']}),
+        body: UsersDeleteAttestationsBulkBody.fromJson({
+          'subject_digests': ['sha256:abc123', 'sha512:def456']
+        }),
       );
     });
 
-    test('usersDeleteAttestationsBulk answers 404 with its declared error body', () async {
+    test('usersDeleteAttestationsBulk answers 404 with its declared error body',
+        () async {
       final example = MethodExample('usersDeleteAttestationsBulk', '404');
       await example.expectError(
         404,
         () => users_methods.usersDeleteAttestationsBulk(
           config,
           username: 'Example Name',
-          body: UsersDeleteAttestationsBulkBody.fromJson({'subject_digests': ['sha256:abc123', 'sha512:def456']}),
+          body: UsersDeleteAttestationsBulkBody.fromJson({
+            'subject_digests': ['sha256:abc123', 'sha512:def456']
+          }),
         ),
       );
     });
 
     test('usersDeleteAttestationsById', () async {
-      await users_methods.usersDeleteAttestationsById(config, username: 'Example Name', attestationId: 1);
+      await users_methods.usersDeleteAttestationsById(config,
+          username: 'Example Name', attestationId: 1);
     });
 
-    test('usersDeleteAttestationsById answers 403 with its declared error body', () async {
+    test('usersDeleteAttestationsById answers 403 with its declared error body',
+        () async {
       final example = MethodExample('usersDeleteAttestationsById', '403');
       await example.expectError(
         403,
-        () => users_methods.usersDeleteAttestationsById(config, username: 'Example Name', attestationId: 1),
+        () => users_methods.usersDeleteAttestationsById(config,
+            username: 'Example Name', attestationId: 1),
       );
     });
 
@@ -191,8 +239,11 @@ void main() {
       );
     });
 
-    test('usersDeleteAttestationsBySubjectDigest answers 404 with its declared error body', () async {
-      final example = MethodExample('usersDeleteAttestationsBySubjectDigest', '404');
+    test(
+        'usersDeleteAttestationsBySubjectDigest answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersDeleteAttestationsBySubjectDigest', '404');
       await example.expectError(
         404,
         () => users_methods.usersDeleteAttestationsBySubjectDigest(
@@ -206,12 +257,17 @@ void main() {
     test('usersDeleteEmailForAuthenticatedUser', () async {
       await users_methods.usersDeleteEmailForAuthenticatedUser(
         config,
-        body: UsersDeleteEmailForAuthenticatedUserBody.fromJson({'emails': ['octocat@github.com', 'mona@github.com']}),
+        body: UsersDeleteEmailForAuthenticatedUserBody.fromJson({
+          'emails': ['octocat@github.com', 'mona@github.com']
+        }),
       );
     });
 
-    test('usersDeleteEmailForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersDeleteEmailForAuthenticatedUser', '401');
+    test(
+        'usersDeleteEmailForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersDeleteEmailForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => users_methods.usersDeleteEmailForAuthenticatedUser(
@@ -224,50 +280,78 @@ void main() {
     });
 
     test('usersDeleteGpgKeyForAuthenticatedUser', () async {
-      await users_methods.usersDeleteGpgKeyForAuthenticatedUser(config, gpgKeyId: 1);
+      await users_methods.usersDeleteGpgKeyForAuthenticatedUser(config,
+          gpgKeyId: 1);
     });
 
-    test('usersDeleteGpgKeyForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersDeleteGpgKeyForAuthenticatedUser', '401');
-      await example.expectError(401, () => users_methods.usersDeleteGpgKeyForAuthenticatedUser(config, gpgKeyId: 1));
+    test(
+        'usersDeleteGpgKeyForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersDeleteGpgKeyForAuthenticatedUser', '401');
+      await example.expectError(
+          401,
+          () => users_methods.usersDeleteGpgKeyForAuthenticatedUser(config,
+              gpgKeyId: 1));
     });
 
     test('usersDeletePublicSshKeyForAuthenticatedUser', () async {
-      await users_methods.usersDeletePublicSshKeyForAuthenticatedUser(config, keyId: 1);
+      await users_methods.usersDeletePublicSshKeyForAuthenticatedUser(config,
+          keyId: 1);
     });
 
-    test('usersDeletePublicSshKeyForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersDeletePublicSshKeyForAuthenticatedUser', '401');
-      await example.expectError(401, () => users_methods.usersDeletePublicSshKeyForAuthenticatedUser(config, keyId: 1));
+    test(
+        'usersDeletePublicSshKeyForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersDeletePublicSshKeyForAuthenticatedUser', '401');
+      await example.expectError(
+          401,
+          () => users_methods
+              .usersDeletePublicSshKeyForAuthenticatedUser(config, keyId: 1));
     });
 
     test('usersDeleteSocialAccountForAuthenticatedUser', () async {
       await users_methods.usersDeleteSocialAccountForAuthenticatedUser(
         config,
-        accountUrls: ['https://facebook.com/GitHub', 'https://www.youtube.com/@GitHub'],
+        accountUrls: [
+          'https://facebook.com/GitHub',
+          'https://www.youtube.com/@GitHub'
+        ],
       );
     });
 
-    test('usersDeleteSocialAccountForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersDeleteSocialAccountForAuthenticatedUser', '401');
+    test(
+        'usersDeleteSocialAccountForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersDeleteSocialAccountForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => users_methods.usersDeleteSocialAccountForAuthenticatedUser(
           config,
-          accountUrls: ['https://facebook.com/GitHub', 'https://www.youtube.com/@GitHub'],
+          accountUrls: [
+            'https://facebook.com/GitHub',
+            'https://www.youtube.com/@GitHub'
+          ],
         ),
       );
     });
 
     test('usersDeleteSshSigningKeyForAuthenticatedUser', () async {
-      await users_methods.usersDeleteSshSigningKeyForAuthenticatedUser(config, sshSigningKeyId: 1);
+      await users_methods.usersDeleteSshSigningKeyForAuthenticatedUser(config,
+          sshSigningKeyId: 1);
     });
 
-    test('usersDeleteSshSigningKeyForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersDeleteSshSigningKeyForAuthenticatedUser', '401');
+    test(
+        'usersDeleteSshSigningKeyForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersDeleteSshSigningKeyForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => users_methods.usersDeleteSshSigningKeyForAuthenticatedUser(config, sshSigningKeyId: 1),
+        () => users_methods.usersDeleteSshSigningKeyForAuthenticatedUser(config,
+            sshSigningKeyId: 1),
       );
     });
 
@@ -277,7 +361,8 @@ void main() {
 
     test('usersFollow answers 401 with its declared error body', () async {
       final example = MethodExample('usersFollow', '401');
-      await example.expectError(401, () => users_methods.usersFollow(config, username: 'Example Name'));
+      await example.expectError(401,
+          () => users_methods.usersFollow(config, username: 'Example Name'));
     });
 
     test('usersGetAuthenticated', () async {
@@ -286,9 +371,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('usersGetAuthenticated answers 401 with its declared error body', () async {
+    test('usersGetAuthenticated answers 401 with its declared error body',
+        () async {
       final example = MethodExample('usersGetAuthenticated', '401');
-      await example.expectError(401, () => users_methods.usersGetAuthenticated(config));
+      await example.expectError(
+          401, () => users_methods.usersGetAuthenticated(config));
     });
 
     test('usersGetById', () async {
@@ -299,18 +386,24 @@ void main() {
 
     test('usersGetById answers 404 with its declared error body', () async {
       final example = MethodExample('usersGetById', '404');
-      await example.expectError(404, () => users_methods.usersGetById(config, accountId: 1));
+      await example.expectError(
+          404, () => users_methods.usersGetById(config, accountId: 1));
     });
 
     test('usersGetByUsername', () async {
       final example = MethodExample('usersGetByUsername');
-      final actual = await users_methods.usersGetByUsername(config, username: 'Example Name');
+      final actual = await users_methods.usersGetByUsername(config,
+          username: 'Example Name');
       example.expectAnswer(actual);
     });
 
-    test('usersGetByUsername answers 404 with its declared error body', () async {
+    test('usersGetByUsername answers 404 with its declared error body',
+        () async {
       final example = MethodExample('usersGetByUsername', '404');
-      await example.expectError(404, () => users_methods.usersGetByUsername(config, username: 'Example Name'));
+      await example.expectError(
+          404,
+          () => users_methods.usersGetByUsername(config,
+              username: 'Example Name'));
     });
 
     test('usersGetContextForUser', () async {
@@ -324,14 +417,16 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('usersGetContextForUser answers 404 with its declared error body', () async {
+    test('usersGetContextForUser answers 404 with its declared error body',
+        () async {
       final example = MethodExample('usersGetContextForUser', '404');
       await example.expectError(
         404,
         () => users_methods.usersGetContextForUser(
           config,
           username: 'Example Name',
-          subjectType: UsersGetContextForUserSubjectType.fromJson('organization'),
+          subjectType:
+              UsersGetContextForUserSubjectType.fromJson('organization'),
           subjectId: 'subject-1',
         ),
       );
@@ -339,43 +434,65 @@ void main() {
 
     test('usersGetGpgKeyForAuthenticatedUser', () async {
       final example = MethodExample('usersGetGpgKeyForAuthenticatedUser');
-      final actual = await users_methods.usersGetGpgKeyForAuthenticatedUser(config, gpgKeyId: 1);
+      final actual = await users_methods
+          .usersGetGpgKeyForAuthenticatedUser(config, gpgKeyId: 1);
       example.expectAnswer(actual);
     });
 
-    test('usersGetGpgKeyForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersGetGpgKeyForAuthenticatedUser', '401');
-      await example.expectError(401, () => users_methods.usersGetGpgKeyForAuthenticatedUser(config, gpgKeyId: 1));
+    test(
+        'usersGetGpgKeyForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersGetGpgKeyForAuthenticatedUser', '401');
+      await example.expectError(
+          401,
+          () => users_methods.usersGetGpgKeyForAuthenticatedUser(config,
+              gpgKeyId: 1));
     });
 
     test('usersGetPublicSshKeyForAuthenticatedUser', () async {
       final example = MethodExample('usersGetPublicSshKeyForAuthenticatedUser');
-      final actual = await users_methods.usersGetPublicSshKeyForAuthenticatedUser(config, keyId: 1);
+      final actual = await users_methods
+          .usersGetPublicSshKeyForAuthenticatedUser(config, keyId: 1);
       example.expectAnswer(actual);
     });
 
-    test('usersGetPublicSshKeyForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersGetPublicSshKeyForAuthenticatedUser', '401');
-      await example.expectError(401, () => users_methods.usersGetPublicSshKeyForAuthenticatedUser(config, keyId: 1));
+    test(
+        'usersGetPublicSshKeyForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersGetPublicSshKeyForAuthenticatedUser', '401');
+      await example.expectError(
+          401,
+          () => users_methods.usersGetPublicSshKeyForAuthenticatedUser(config,
+              keyId: 1));
     });
 
     test('usersGetSshSigningKeyForAuthenticatedUser', () async {
-      final example = MethodExample('usersGetSshSigningKeyForAuthenticatedUser');
-      final actual = await users_methods.usersGetSshSigningKeyForAuthenticatedUser(config, sshSigningKeyId: 1);
+      final example =
+          MethodExample('usersGetSshSigningKeyForAuthenticatedUser');
+      final actual =
+          await users_methods.usersGetSshSigningKeyForAuthenticatedUser(config,
+              sshSigningKeyId: 1);
       example.expectAnswer(actual);
     });
 
-    test('usersGetSshSigningKeyForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersGetSshSigningKeyForAuthenticatedUser', '401');
+    test(
+        'usersGetSshSigningKeyForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersGetSshSigningKeyForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => users_methods.usersGetSshSigningKeyForAuthenticatedUser(config, sshSigningKeyId: 1),
+        () => users_methods.usersGetSshSigningKeyForAuthenticatedUser(config,
+            sshSigningKeyId: 1),
       );
     });
 
     test('usersList', () async {
       final example = MethodExample('usersList');
-      final actual = await users_methods.usersList(config, since: 1, perPage: 30);
+      final actual =
+          await users_methods.usersList(config, since: 1, perPage: 30);
       example.expectAnswer(actual);
     });
 
@@ -393,7 +510,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('usersListAttestations answers 404 with its declared error body', () async {
+    test('usersListAttestations answers 404 with its declared error body',
+        () async {
       final example = MethodExample('usersListAttestations', '404');
       await example.expectError(
         404,
@@ -425,57 +543,77 @@ void main() {
 
     test('usersListBlockedByAuthenticatedUser', () async {
       final example = MethodExample('usersListBlockedByAuthenticatedUser');
-      final actual = await users_methods.usersListBlockedByAuthenticatedUser(config, perPage: 30, page: 1);
+      final actual = await users_methods
+          .usersListBlockedByAuthenticatedUser(config, perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('usersListBlockedByAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersListBlockedByAuthenticatedUser', '401');
+    test(
+        'usersListBlockedByAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersListBlockedByAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => users_methods.usersListBlockedByAuthenticatedUser(config, perPage: 30, page: 1),
+        () => users_methods.usersListBlockedByAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
     test('usersListEmailsForAuthenticatedUser', () async {
       final example = MethodExample('usersListEmailsForAuthenticatedUser');
-      final actual = await users_methods.usersListEmailsForAuthenticatedUser(config, perPage: 30, page: 1);
+      final actual = await users_methods
+          .usersListEmailsForAuthenticatedUser(config, perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('usersListEmailsForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersListEmailsForAuthenticatedUser', '401');
+    test(
+        'usersListEmailsForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersListEmailsForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => users_methods.usersListEmailsForAuthenticatedUser(config, perPage: 30, page: 1),
+        () => users_methods.usersListEmailsForAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
     test('usersListFollowedByAuthenticatedUser', () async {
       final example = MethodExample('usersListFollowedByAuthenticatedUser');
-      final actual = await users_methods.usersListFollowedByAuthenticatedUser(config, perPage: 30, page: 1);
+      final actual = await users_methods
+          .usersListFollowedByAuthenticatedUser(config, perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('usersListFollowedByAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersListFollowedByAuthenticatedUser', '401');
+    test(
+        'usersListFollowedByAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersListFollowedByAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => users_methods.usersListFollowedByAuthenticatedUser(config, perPage: 30, page: 1),
+        () => users_methods.usersListFollowedByAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
     test('usersListFollowersForAuthenticatedUser', () async {
       final example = MethodExample('usersListFollowersForAuthenticatedUser');
-      final actual = await users_methods.usersListFollowersForAuthenticatedUser(config, perPage: 30, page: 1);
+      final actual = await users_methods
+          .usersListFollowersForAuthenticatedUser(config, perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('usersListFollowersForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersListFollowersForAuthenticatedUser', '401');
+    test(
+        'usersListFollowersForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersListFollowersForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => users_methods.usersListFollowersForAuthenticatedUser(config, perPage: 30, page: 1),
+        () => users_methods.usersListFollowersForAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
@@ -503,15 +641,20 @@ void main() {
 
     test('usersListGpgKeysForAuthenticatedUser', () async {
       final example = MethodExample('usersListGpgKeysForAuthenticatedUser');
-      final actual = await users_methods.usersListGpgKeysForAuthenticatedUser(config, perPage: 30, page: 1);
+      final actual = await users_methods
+          .usersListGpgKeysForAuthenticatedUser(config, perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('usersListGpgKeysForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersListGpgKeysForAuthenticatedUser', '401');
+    test(
+        'usersListGpgKeysForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersListGpgKeysForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => users_methods.usersListGpgKeysForAuthenticatedUser(config, perPage: 30, page: 1),
+        () => users_methods.usersListGpgKeysForAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
@@ -527,16 +670,23 @@ void main() {
     });
 
     test('usersListPublicEmailsForAuthenticatedUser', () async {
-      final example = MethodExample('usersListPublicEmailsForAuthenticatedUser');
-      final actual = await users_methods.usersListPublicEmailsForAuthenticatedUser(config, perPage: 30, page: 1);
+      final example =
+          MethodExample('usersListPublicEmailsForAuthenticatedUser');
+      final actual =
+          await users_methods.usersListPublicEmailsForAuthenticatedUser(config,
+              perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('usersListPublicEmailsForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersListPublicEmailsForAuthenticatedUser', '401');
+    test(
+        'usersListPublicEmailsForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersListPublicEmailsForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => users_methods.usersListPublicEmailsForAuthenticatedUser(config, perPage: 30, page: 1),
+        () => users_methods.usersListPublicEmailsForAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
@@ -552,30 +702,44 @@ void main() {
     });
 
     test('usersListPublicSshKeysForAuthenticatedUser', () async {
-      final example = MethodExample('usersListPublicSshKeysForAuthenticatedUser');
-      final actual = await users_methods.usersListPublicSshKeysForAuthenticatedUser(config, perPage: 30, page: 1);
+      final example =
+          MethodExample('usersListPublicSshKeysForAuthenticatedUser');
+      final actual =
+          await users_methods.usersListPublicSshKeysForAuthenticatedUser(config,
+              perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('usersListPublicSshKeysForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersListPublicSshKeysForAuthenticatedUser', '401');
+    test(
+        'usersListPublicSshKeysForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersListPublicSshKeysForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => users_methods.usersListPublicSshKeysForAuthenticatedUser(config, perPage: 30, page: 1),
+        () => users_methods.usersListPublicSshKeysForAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
     test('usersListSocialAccountsForAuthenticatedUser', () async {
-      final example = MethodExample('usersListSocialAccountsForAuthenticatedUser');
-      final actual = await users_methods.usersListSocialAccountsForAuthenticatedUser(config, perPage: 30, page: 1);
+      final example =
+          MethodExample('usersListSocialAccountsForAuthenticatedUser');
+      final actual = await users_methods
+          .usersListSocialAccountsForAuthenticatedUser(config,
+              perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('usersListSocialAccountsForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersListSocialAccountsForAuthenticatedUser', '401');
+    test(
+        'usersListSocialAccountsForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersListSocialAccountsForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => users_methods.usersListSocialAccountsForAuthenticatedUser(config, perPage: 30, page: 1),
+        () => users_methods.usersListSocialAccountsForAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
@@ -591,16 +755,23 @@ void main() {
     });
 
     test('usersListSshSigningKeysForAuthenticatedUser', () async {
-      final example = MethodExample('usersListSshSigningKeysForAuthenticatedUser');
-      final actual = await users_methods.usersListSshSigningKeysForAuthenticatedUser(config, perPage: 30, page: 1);
+      final example =
+          MethodExample('usersListSshSigningKeysForAuthenticatedUser');
+      final actual = await users_methods
+          .usersListSshSigningKeysForAuthenticatedUser(config,
+              perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('usersListSshSigningKeysForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersListSshSigningKeysForAuthenticatedUser', '401');
+    test(
+        'usersListSshSigningKeysForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('usersListSshSigningKeysForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => users_methods.usersListSshSigningKeysForAuthenticatedUser(config, perPage: 30, page: 1),
+        () => users_methods.usersListSshSigningKeysForAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
@@ -616,21 +787,30 @@ void main() {
     });
 
     test('usersSetPrimaryEmailVisibilityForAuthenticatedUser', () async {
-      final example = MethodExample('usersSetPrimaryEmailVisibilityForAuthenticatedUser');
-      final actual = await users_methods.usersSetPrimaryEmailVisibilityForAuthenticatedUser(
+      final example =
+          MethodExample('usersSetPrimaryEmailVisibilityForAuthenticatedUser');
+      final actual = await users_methods
+          .usersSetPrimaryEmailVisibilityForAuthenticatedUser(
         config,
-        visibility: UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility.fromJson('private'),
+        visibility:
+            UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility
+                .fromJson('private'),
       );
       example.expectAnswer(actual);
     });
 
-    test('usersSetPrimaryEmailVisibilityForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('usersSetPrimaryEmailVisibilityForAuthenticatedUser', '401');
+    test(
+        'usersSetPrimaryEmailVisibilityForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'usersSetPrimaryEmailVisibilityForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => users_methods.usersSetPrimaryEmailVisibilityForAuthenticatedUser(
           config,
-          visibility: UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility.fromJson('private'),
+          visibility:
+              UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility
+                  .fromJson('private'),
         ),
       );
     });
@@ -641,7 +821,8 @@ void main() {
 
     test('usersUnblock answers 401 with its declared error body', () async {
       final example = MethodExample('usersUnblock', '401');
-      await example.expectError(401, () => users_methods.usersUnblock(config, username: 'Example Name'));
+      await example.expectError(401,
+          () => users_methods.usersUnblock(config, username: 'Example Name'));
     });
 
     test('usersUnfollow', () async {
@@ -650,7 +831,8 @@ void main() {
 
     test('usersUnfollow answers 401 with its declared error body', () async {
       final example = MethodExample('usersUnfollow', '401');
-      await example.expectError(401, () => users_methods.usersUnfollow(config, username: 'Example Name'));
+      await example.expectError(401,
+          () => users_methods.usersUnfollow(config, username: 'Example Name'));
     });
 
     test('usersUpdateAuthenticated', () async {
@@ -669,7 +851,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('usersUpdateAuthenticated answers 401 with its declared error body', () async {
+    test('usersUpdateAuthenticated answers 401 with its declared error body',
+        () async {
       final example = MethodExample('usersUpdateAuthenticated', '401');
       await example.expectError(
         401,

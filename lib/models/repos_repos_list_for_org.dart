@@ -5,33 +5,36 @@ part of 'repos_repos.dart';
 
 // repos_repos domain models
 final class ReposListForOrgDirection {
-
   final String value;
 
   const ReposListForOrgDirection._(this.value);
 
-  factory ReposListForOrgDirection.fromJson(String value) => ReposListForOrgDirection._(value);
+  factory ReposListForOrgDirection.fromJson(String value) =>
+      ReposListForOrgDirection._(value);
 
   static const asc = ReposListForOrgDirection._('asc');
   static const desc = ReposListForOrgDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposListForOrgDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposListForOrgDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReposListForOrgSort {
-
   final String value;
 
   const ReposListForOrgSort._(this.value);
 
-  factory ReposListForOrgSort.fromJson(String value) => ReposListForOrgSort._(value);
+  factory ReposListForOrgSort.fromJson(String value) =>
+      ReposListForOrgSort._(value);
 
   static const created = ReposListForOrgSort._('created');
   static const updated = ReposListForOrgSort._('updated');
@@ -40,21 +43,24 @@ final class ReposListForOrgSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposListForOrgSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposListForOrgSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReposListForOrgType {
-
   final String value;
 
   const ReposListForOrgType._(this.value);
 
-  factory ReposListForOrgType.fromJson(String value) => ReposListForOrgType._(value);
+  factory ReposListForOrgType.fromJson(String value) =>
+      ReposListForOrgType._(value);
 
   static const all = ReposListForOrgType._('all');
   static const public = ReposListForOrgType._('public');
@@ -65,10 +71,13 @@ final class ReposListForOrgType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposListForOrgType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposListForOrgType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -5,23 +5,28 @@ part of 'orgs_orgs.dart';
 
 // orgs_orgs domain models
 final class OrgsListOutsideCollaboratorsFilter {
-
   final String value;
 
   const OrgsListOutsideCollaboratorsFilter._(this.value);
 
-  factory OrgsListOutsideCollaboratorsFilter.fromJson(String value) => OrgsListOutsideCollaboratorsFilter._(value);
+  factory OrgsListOutsideCollaboratorsFilter.fromJson(String value) =>
+      OrgsListOutsideCollaboratorsFilter._(value);
 
-  static const v2faDisabled = OrgsListOutsideCollaboratorsFilter._('2fa_disabled');
-  static const v2faInsecure = OrgsListOutsideCollaboratorsFilter._('2fa_insecure');
+  static const v2faDisabled =
+      OrgsListOutsideCollaboratorsFilter._('2fa_disabled');
+  static const v2faInsecure =
+      OrgsListOutsideCollaboratorsFilter._('2fa_insecure');
   static const all = OrgsListOutsideCollaboratorsFilter._('all');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OrgsListOutsideCollaboratorsFilter && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OrgsListOutsideCollaboratorsFilter && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

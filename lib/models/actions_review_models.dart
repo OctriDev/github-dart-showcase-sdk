@@ -8,44 +8,59 @@ part of 'actions_review.dart';
 class ReviewCustomGatesCommentRequired implements SdkJsonModel {
   /// The name of the environment to approve or reject.
   final String environmentName;
+
   /// Comment associated with the pending deployment protection rule. **Required when state is not provided.**
   final String comment;
 
-  const ReviewCustomGatesCommentRequired({required this.environmentName, required this.comment});
+  const ReviewCustomGatesCommentRequired(
+      {required this.environmentName, required this.comment});
 
-  ReviewCustomGatesCommentRequired Function({String environmentName, String comment}) get copyWith => _copyWith;
+  ReviewCustomGatesCommentRequired Function(
+      {String environmentName, String comment}) get copyWith => _copyWith;
 
   ReviewCustomGatesCommentRequired _copyWith({
     Object? environmentName = sdkOmittedValue,
     Object? comment = sdkOmittedValue,
-  }) => ReviewCustomGatesCommentRequired(
-    environmentName: identical(environmentName, sdkOmittedValue) ? this.environmentName : environmentName as String,
-    comment: identical(comment, sdkOmittedValue) ? this.comment : comment as String,
-  );
+  }) =>
+      ReviewCustomGatesCommentRequired(
+        environmentName: identical(environmentName, sdkOmittedValue)
+            ? this.environmentName
+            : environmentName as String,
+        comment: identical(comment, sdkOmittedValue)
+            ? this.comment
+            : comment as String,
+      );
 
-  factory ReviewCustomGatesCommentRequired.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReviewCustomGatesCommentRequired(
-    environmentName: sdkRequired<String>(json['environment_name'] as String?, 'environment_name'),
-    comment: sdkRequired<String>(json['comment'] as String?, 'comment'),
-  ), json);
+  factory ReviewCustomGatesCommentRequired.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReviewCustomGatesCommentRequired(
+            environmentName: sdkRequired<String>(
+                json['environment_name'] as String?, 'environment_name'),
+            comment: sdkRequired<String>(json['comment'] as String?, 'comment'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'environment_name': environmentName,
-    'comment': comment,
-  };
+        'environment_name': environmentName,
+        'comment': comment,
+      };
 }
 
 /// Typed representation of the `ReviewCustomGatesStateRequired` API schema.
 class ReviewCustomGatesStateRequired implements SdkJsonModel {
   /// The name of the environment to approve or reject.
   final String environmentName;
+
   /// Whether to approve or reject deployment to the specified environments.
   final ReviewCustomGatesStateRequiredState state;
+
   /// Optional comment to include with the review.
   final String? comment;
 
-  const ReviewCustomGatesStateRequired({required this.environmentName, required this.state, this.comment});
+  const ReviewCustomGatesStateRequired(
+      {required this.environmentName, required this.state, this.comment});
 
   ReviewCustomGatesStateRequired Function({
     String environmentName,
@@ -57,26 +72,39 @@ class ReviewCustomGatesStateRequired implements SdkJsonModel {
     Object? environmentName = sdkOmittedValue,
     Object? state = sdkOmittedValue,
     Object? comment = sdkOmittedValue,
-  }) => ReviewCustomGatesStateRequired(
-    environmentName: identical(environmentName, sdkOmittedValue) ? this.environmentName : environmentName as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as ReviewCustomGatesStateRequiredState,
-    comment: identical(comment, sdkOmittedValue) ? this.comment : comment as String?,
-  );
+  }) =>
+      ReviewCustomGatesStateRequired(
+        environmentName: identical(environmentName, sdkOmittedValue)
+            ? this.environmentName
+            : environmentName as String,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as ReviewCustomGatesStateRequiredState,
+        comment: identical(comment, sdkOmittedValue)
+            ? this.comment
+            : comment as String?,
+      );
 
   factory ReviewCustomGatesStateRequired.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReviewCustomGatesStateRequired(
-    environmentName: sdkRequired<String>(json['environment_name'] as String?, 'environment_name'),
-    state: sdkRequired<ReviewCustomGatesStateRequiredState>(
-      json['state'] != null ? ReviewCustomGatesStateRequiredState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    comment: json['comment'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ReviewCustomGatesStateRequired(
+            environmentName: sdkRequired<String>(
+                json['environment_name'] as String?, 'environment_name'),
+            state: sdkRequired<ReviewCustomGatesStateRequiredState>(
+              json['state'] != null
+                  ? ReviewCustomGatesStateRequiredState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            comment: json['comment'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'environment_name': environmentName,
-    'state': state.toJson(),
-    if (comment case final value?) 'comment': value,
-  };
+        'environment_name': environmentName,
+        'state': state.toJson(),
+        if (comment case final value?) 'comment': value,
+      };
 }

@@ -5,22 +5,25 @@ part of 'checks.dart';
 
 // checks domain models
 final class ChecksListForSuiteFilter {
-
   final String value;
 
   const ChecksListForSuiteFilter._(this.value);
 
-  factory ChecksListForSuiteFilter.fromJson(String value) => ChecksListForSuiteFilter._(value);
+  factory ChecksListForSuiteFilter.fromJson(String value) =>
+      ChecksListForSuiteFilter._(value);
 
   static const latest = ChecksListForSuiteFilter._('latest');
   static const all = ChecksListForSuiteFilter._('all');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChecksListForSuiteFilter && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChecksListForSuiteFilter && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

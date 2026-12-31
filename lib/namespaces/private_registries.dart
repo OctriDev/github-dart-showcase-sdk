@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class PrivateRegistriesNamespace {
   final ClientConfig _config;
   PrivateRegistriesNamespace(ClientConfig config) : _config = config;
+
   /// Lists all private registry configurations available at the organization-level without revealing their encrypted
   /// values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
   Future<PrivateRegistriesListOrgPrivateRegistriesResponse>
@@ -33,15 +34,18 @@ class PrivateRegistriesNamespace {
   Future<OrgPrivateRegistryConfigurationWithSelectedRepositories>
       createOrgPrivateRegistry(
           {required String org,
-          required PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType registryType,
+          required PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType
+              registryType,
           required String url,
-          required PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility visibility,
+          required PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility
+              visibility,
           String? username,
           bool? replacesBase,
           String? encryptedValue,
           String? keyId,
           List<int>? selectedRepositoryIds,
-          PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType? authType,
+          PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType?
+              authType,
           String? tenantId,
           String? clientId,
           String? awsRegion,
@@ -103,11 +107,10 @@ class PrivateRegistriesNamespace {
 
   /// Get the configuration of a single private registry defined for an organization, omitting its encrypted value.
   /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-  Future<OrgPrivateRegistryConfiguration>
-      getOrgPrivateRegistry(
-          {required String org,
-          required String secretName,
-          RequestOptions? requestOptions}) async {
+  Future<OrgPrivateRegistryConfiguration> getOrgPrivateRegistry(
+      {required String org,
+      required String secretName,
+      RequestOptions? requestOptions}) async {
     return private_registries_methods.privateRegistriesGetOrgPrivateRegistry(
       _config,
       org: org,
@@ -126,13 +129,15 @@ class PrivateRegistriesNamespace {
   Future<void> updateOrgPrivateRegistry(
       {required String org,
       required String secretName,
-      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType? registryType,
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType?
+          registryType,
       String? url,
       String? username,
       bool? replacesBase,
       String? encryptedValue,
       String? keyId,
-      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility? visibility,
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility?
+          visibility,
       List<int>? selectedRepositoryIds,
       PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType? authType,
       String? tenantId,
@@ -196,5 +201,4 @@ class PrivateRegistriesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

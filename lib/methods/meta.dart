@@ -16,7 +16,6 @@ Future<Root> metaRoot(ClientConfig config,
       .data;
 }
 
-
 /// Returns meta information about GitHub, including a list of GitHub's IP addresses. For more information, see "[About
 /// GitHub's IP addresses](https://docs.github.com/articles/about-github-s-ip-addresses/)." The API's response also
 /// includes a list of GitHub's domain names, and the public keys used by GitHub to sign commits made through the web
@@ -29,11 +28,11 @@ Future<ApiOverview> metaGet(ClientConfig config,
   return (await sdkRequest<ApiOverview>('GET', '/meta',
           config: config,
           operationId: 'metaGet',
-          fromJsonRaw: (value) => ApiOverview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiOverview.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Returns Octocat as ASCII art. Supply the optional `s` query parameter to set the words in Octocat's speech bubble.
 ///
@@ -51,7 +50,6 @@ Future<String> metaGetOctocat(ClientConfig config,
       .data;
 }
 
-
 /// Lists the API versions supported by the service. Use this endpoint to discover the version strings available for API
 /// requests; each value is formatted as a date.
 ///
@@ -61,12 +59,14 @@ Future<List<String>> metaGetAllVersions(ClientConfig config,
   return (await sdkRequest<List<String>>('GET', '/versions',
           config: config,
           operationId: 'metaGetAllVersions',
-          fromJsonRaw: (value) => (value as List).map((item) => item as String).toList(),
+          fromJsonRaw: (value) =>
+              (value as List).map((item) => item as String).toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Returns a random sentence from the Zen of GitHub. Use it when you want a brief, randomly selected phrase; the
 /// response is plain text.

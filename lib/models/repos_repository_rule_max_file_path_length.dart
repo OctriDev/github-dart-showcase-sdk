@@ -9,28 +9,37 @@ class RepositoryRuleMaxFilePathLengthParameters implements SdkJsonModel {
   /// The maximum amount of characters allowed in file paths.
   final int maxFilePathLength;
 
-  const RepositoryRuleMaxFilePathLengthParameters({required this.maxFilePathLength});
+  const RepositoryRuleMaxFilePathLengthParameters(
+      {required this.maxFilePathLength});
 
-  RepositoryRuleMaxFilePathLengthParameters Function({int maxFilePathLength}) get copyWith => _copyWith;
+  RepositoryRuleMaxFilePathLengthParameters Function({int maxFilePathLength})
+      get copyWith => _copyWith;
 
-  RepositoryRuleMaxFilePathLengthParameters _copyWith({
-    Object? maxFilePathLength = sdkOmittedValue
-  }) => RepositoryRuleMaxFilePathLengthParameters(
-    maxFilePathLength: identical(
-      maxFilePathLength,
-      sdkOmittedValue,
-    ) ? this.maxFilePathLength : maxFilePathLength as int,
-  );
+  RepositoryRuleMaxFilePathLengthParameters _copyWith(
+          {Object? maxFilePathLength = sdkOmittedValue}) =>
+      RepositoryRuleMaxFilePathLengthParameters(
+        maxFilePathLength: identical(
+          maxFilePathLength,
+          sdkOmittedValue,
+        )
+            ? this.maxFilePathLength
+            : maxFilePathLength as int,
+      );
 
-  factory RepositoryRuleMaxFilePathLengthParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleMaxFilePathLengthParameters(
-    maxFilePathLength: sdkRequired<int>((json['max_file_path_length'] as num?)?.toInt(), 'max_file_path_length'),
-  ), json);
+  factory RepositoryRuleMaxFilePathLengthParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleMaxFilePathLengthParameters(
+            maxFilePathLength: sdkRequired<int>(
+                (json['max_file_path_length'] as num?)?.toInt(),
+                'max_file_path_length'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'max_file_path_length': maxFilePathLength,
-  };
+        'max_file_path_length': maxFilePathLength,
+      };
 }
 
 /// Prevent commits that include file paths that exceed the specified character limit from being pushed to the commit
@@ -38,6 +47,7 @@ class RepositoryRuleMaxFilePathLengthParameters implements SdkJsonModel {
 class RepositoryRuleMaxFilePathLength implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleMaxFilePathLengthType type;
+
   /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleMaxFilePathLengthParameters? parameters;
 
@@ -51,28 +61,39 @@ class RepositoryRuleMaxFilePathLength implements SdkJsonModel {
   RepositoryRuleMaxFilePathLength _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleMaxFilePathLength(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleMaxFilePathLengthType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleMaxFilePathLengthParameters?,
-  );
+  }) =>
+      RepositoryRuleMaxFilePathLength(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleMaxFilePathLengthType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleMaxFilePathLengthParameters?,
+      );
 
   factory RepositoryRuleMaxFilePathLength.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleMaxFilePathLength(
-    type: sdkRequired<RepositoryRuleMaxFilePathLengthType>(
-      json['type'] != null ? RepositoryRuleMaxFilePathLengthType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleMaxFilePathLengthParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          RepositoryRuleMaxFilePathLength(
+            type: sdkRequired<RepositoryRuleMaxFilePathLengthType>(
+              json['type'] != null
+                  ? RepositoryRuleMaxFilePathLengthType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleMaxFilePathLengthParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

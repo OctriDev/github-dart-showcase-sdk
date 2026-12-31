@@ -5,37 +5,41 @@ part of 'issues_issues.dart';
 
 // issues_issues domain models
 final class IssuesListForAuthenticatedUserFilter {
-
   final String value;
 
   const IssuesListForAuthenticatedUserFilter._(this.value);
 
-  factory IssuesListForAuthenticatedUserFilter.fromJson(String value) => IssuesListForAuthenticatedUserFilter._(value);
+  factory IssuesListForAuthenticatedUserFilter.fromJson(String value) =>
+      IssuesListForAuthenticatedUserFilter._(value);
 
   static const assigned = IssuesListForAuthenticatedUserFilter._('assigned');
   static const created = IssuesListForAuthenticatedUserFilter._('created');
   static const mentioned = IssuesListForAuthenticatedUserFilter._('mentioned');
-  static const subscribed = IssuesListForAuthenticatedUserFilter._('subscribed');
+  static const subscribed =
+      IssuesListForAuthenticatedUserFilter._('subscribed');
   static const repos = IssuesListForAuthenticatedUserFilter._('repos');
   static const all = IssuesListForAuthenticatedUserFilter._('all');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListForAuthenticatedUserFilter && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListForAuthenticatedUserFilter && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class IssuesListForAuthenticatedUserSort {
-
   final String value;
 
   const IssuesListForAuthenticatedUserSort._(this.value);
 
-  factory IssuesListForAuthenticatedUserSort.fromJson(String value) => IssuesListForAuthenticatedUserSort._(value);
+  factory IssuesListForAuthenticatedUserSort.fromJson(String value) =>
+      IssuesListForAuthenticatedUserSort._(value);
 
   static const created = IssuesListForAuthenticatedUserSort._('created');
   static const updated = IssuesListForAuthenticatedUserSort._('updated');
@@ -43,21 +47,24 @@ final class IssuesListForAuthenticatedUserSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListForAuthenticatedUserSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListForAuthenticatedUserSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class IssuesListForAuthenticatedUserState {
-
   final String value;
 
   const IssuesListForAuthenticatedUserState._(this.value);
 
-  factory IssuesListForAuthenticatedUserState.fromJson(String value) => IssuesListForAuthenticatedUserState._(value);
+  factory IssuesListForAuthenticatedUserState.fromJson(String value) =>
+      IssuesListForAuthenticatedUserState._(value);
 
   static const open = IssuesListForAuthenticatedUserState._('open');
   static const closed = IssuesListForAuthenticatedUserState._('closed');
@@ -65,10 +72,13 @@ final class IssuesListForAuthenticatedUserState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListForAuthenticatedUserState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListForAuthenticatedUserState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

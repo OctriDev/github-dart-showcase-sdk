@@ -6,210 +6,253 @@ part of 'inline.dart';
 // Inline operation models
 /// Optional enumerated value serialized in the `status` wire field.
 final class SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus {
-
   final String value;
 
-  const SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus._(this.value);
+  const SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus._(
+      this.value);
 
-  factory SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus.fromJson(String value) =>
-    SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus._(value);
+  factory SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus.fromJson(
+          String value) =>
+      SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus._(value);
 
-  static const enabled = SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus._('enabled');
-  static const disabled = SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus._('disabled');
+  static const enabled =
+      SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus._(
+          'enabled');
+  static const disabled =
+      SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus._(
+          'disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus && other.value == value;
+      other is SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The bypass mode for the reviewer
 final class SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode {
-
   final String value;
 
-  const SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode._(this.value);
+  const SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode._(
+      this.value);
 
-  factory SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode.fromJson(String value) =>
-    SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode._(value);
+  factory SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode.fromJson(
+          String value) =>
+      SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode
+          ._(value);
 
-  static const always = SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode._('ALWAYS');
-  static const exempt = SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode._('EXEMPT');
+  static const always =
+      SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode
+          ._('ALWAYS');
+  static const exempt =
+      SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode
+          ._('EXEMPT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode && other.value == value;
+      other
+          is SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the bypass reviewer
 final class SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType {
-
   final String value;
 
-  const SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType._(this.value);
+  const SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType._(
+      this.value);
 
-  factory SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType.fromJson(String value) =>
-    SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType._(value);
+  factory SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType.fromJson(
+          String value) =>
+      SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+          ._(value);
 
-  static const team = SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType._('TEAM');
-  static const role = SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType._('ROLE');
+  static const team =
+      SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+          ._('TEAM');
+  static const role =
+      SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+          ._('ROLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType && other.value == value;
+      other
+          is SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `status` wire field.
 final class SecurityAndAnalysisSecretScanningDelegatedBypassStatus {
-
   final String value;
 
   const SecurityAndAnalysisSecretScanningDelegatedBypassStatus._(this.value);
 
-  factory SecurityAndAnalysisSecretScanningDelegatedBypassStatus.fromJson(String value) =>
-    SecurityAndAnalysisSecretScanningDelegatedBypassStatus._(value);
+  factory SecurityAndAnalysisSecretScanningDelegatedBypassStatus.fromJson(
+          String value) =>
+      SecurityAndAnalysisSecretScanningDelegatedBypassStatus._(value);
 
-  static const enabled = SecurityAndAnalysisSecretScanningDelegatedBypassStatus._('enabled');
-  static const disabled = SecurityAndAnalysisSecretScanningDelegatedBypassStatus._('disabled');
+  static const enabled =
+      SecurityAndAnalysisSecretScanningDelegatedBypassStatus._('enabled');
+  static const disabled =
+      SecurityAndAnalysisSecretScanningDelegatedBypassStatus._('disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is SecurityAndAnalysisSecretScanningDelegatedBypassStatus && other.value == value;
+      other is SecurityAndAnalysisSecretScanningDelegatedBypassStatus &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `status` wire field.
 final class SecurityAndAnalysisSecretScanningNonProviderPatternsStatus {
-
   final String value;
 
-  const SecurityAndAnalysisSecretScanningNonProviderPatternsStatus._(this.value);
+  const SecurityAndAnalysisSecretScanningNonProviderPatternsStatus._(
+      this.value);
 
-  factory SecurityAndAnalysisSecretScanningNonProviderPatternsStatus.fromJson(String value) =>
-    SecurityAndAnalysisSecretScanningNonProviderPatternsStatus._(value);
+  factory SecurityAndAnalysisSecretScanningNonProviderPatternsStatus.fromJson(
+          String value) =>
+      SecurityAndAnalysisSecretScanningNonProviderPatternsStatus._(value);
 
-  static const enabled = SecurityAndAnalysisSecretScanningNonProviderPatternsStatus._('enabled');
-  static const disabled = SecurityAndAnalysisSecretScanningNonProviderPatternsStatus._('disabled');
+  static const enabled =
+      SecurityAndAnalysisSecretScanningNonProviderPatternsStatus._('enabled');
+  static const disabled =
+      SecurityAndAnalysisSecretScanningNonProviderPatternsStatus._('disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is SecurityAndAnalysisSecretScanningNonProviderPatternsStatus && other.value == value;
+      other is SecurityAndAnalysisSecretScanningNonProviderPatternsStatus &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `status` wire field.
 final class SecurityAndAnalysisSecretScanningPushProtectionStatus {
-
   final String value;
 
   const SecurityAndAnalysisSecretScanningPushProtectionStatus._(this.value);
 
-  factory SecurityAndAnalysisSecretScanningPushProtectionStatus.fromJson(String value) =>
-    SecurityAndAnalysisSecretScanningPushProtectionStatus._(value);
+  factory SecurityAndAnalysisSecretScanningPushProtectionStatus.fromJson(
+          String value) =>
+      SecurityAndAnalysisSecretScanningPushProtectionStatus._(value);
 
-  static const enabled = SecurityAndAnalysisSecretScanningPushProtectionStatus._('enabled');
-  static const disabled = SecurityAndAnalysisSecretScanningPushProtectionStatus._('disabled');
+  static const enabled =
+      SecurityAndAnalysisSecretScanningPushProtectionStatus._('enabled');
+  static const disabled =
+      SecurityAndAnalysisSecretScanningPushProtectionStatus._('disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is SecurityAndAnalysisSecretScanningPushProtectionStatus && other.value == value;
+      other is SecurityAndAnalysisSecretScanningPushProtectionStatus &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `status` wire field.
 final class SecurityAndAnalysisSecretScanningStatus {
-
   final String value;
 
   const SecurityAndAnalysisSecretScanningStatus._(this.value);
 
   factory SecurityAndAnalysisSecretScanningStatus.fromJson(String value) =>
-    SecurityAndAnalysisSecretScanningStatus._(value);
+      SecurityAndAnalysisSecretScanningStatus._(value);
 
   static const enabled = SecurityAndAnalysisSecretScanningStatus._('enabled');
   static const disabled = SecurityAndAnalysisSecretScanningStatus._('disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SecurityAndAnalysisSecretScanningStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SecurityAndAnalysisSecretScanningStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The policy that controls whether self-hosted runners can be used by repositories in the organization
 final class SelfHostedRunnersSettingsEnabledRepositories {
-
   final String value;
 
   const SelfHostedRunnersSettingsEnabledRepositories._(this.value);
 
   factory SelfHostedRunnersSettingsEnabledRepositories.fromJson(String value) =>
-    SelfHostedRunnersSettingsEnabledRepositories._(value);
+      SelfHostedRunnersSettingsEnabledRepositories._(value);
 
   static const all = SelfHostedRunnersSettingsEnabledRepositories._('all');
-  static const selected = SelfHostedRunnersSettingsEnabledRepositories._('selected');
+  static const selected =
+      SelfHostedRunnersSettingsEnabledRepositories._('selected');
   static const none = SelfHostedRunnersSettingsEnabledRepositories._('none');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is SelfHostedRunnersSettingsEnabledRepositories && other.value == value;
+  bool operator ==(Object other) =>
+      other is SelfHostedRunnersSettingsEnabledRepositories &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `conclusion` wire field.
 final class SimpleCheckSuiteConclusion {
-
   final String value;
 
   const SimpleCheckSuiteConclusion._(this.value);
 
-  factory SimpleCheckSuiteConclusion.fromJson(String value) => SimpleCheckSuiteConclusion._(value);
+  factory SimpleCheckSuiteConclusion.fromJson(String value) =>
+      SimpleCheckSuiteConclusion._(value);
 
   static const success = SimpleCheckSuiteConclusion._('success');
   static const failure = SimpleCheckSuiteConclusion._('failure');
@@ -223,22 +266,25 @@ final class SimpleCheckSuiteConclusion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SimpleCheckSuiteConclusion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SimpleCheckSuiteConclusion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `status` wire field.
 final class SimpleCheckSuiteStatus {
-
   final String value;
 
   const SimpleCheckSuiteStatus._(this.value);
 
-  factory SimpleCheckSuiteStatus.fromJson(String value) => SimpleCheckSuiteStatus._(value);
+  factory SimpleCheckSuiteStatus.fromJson(String value) =>
+      SimpleCheckSuiteStatus._(value);
 
   static const queued = SimpleCheckSuiteStatus._('queued');
   static const inProgress = SimpleCheckSuiteStatus._('in_progress');
@@ -248,19 +294,21 @@ final class SimpleCheckSuiteStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SimpleCheckSuiteStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SimpleCheckSuiteStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// How the team's access to the repository was granted. This property is only
 /// present when the team is returned in a repository context, such as
 /// `GET /repos/{owner}/{repo}/teams`.
 final class TeamAccessSource {
-
   final String value;
 
   const TeamAccessSource._(this.value);
@@ -273,17 +321,19 @@ final class TeamAccessSource {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamAccessSource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeamAccessSource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The ownership type of the team
 final class TeamType {
-
   final String value;
 
   const TeamType._(this.value);
@@ -295,10 +345,12 @@ final class TeamType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamType && other.value == value;
+  @override
+  bool operator ==(Object other) => other is TeamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

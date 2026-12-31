@@ -5,15 +5,20 @@ part of 'webhook_installation_repositories_added.dart';
 
 // webhook_installation_repositories_added domain models
 /// Required object value serialized in the `repositories_removed[]` wire field.
-class WebhookInstallationRepositoriesAddedRepositoriesRemovedItem implements SdkJsonModel {
+class WebhookInstallationRepositoriesAddedRepositoriesRemovedItem
+    implements SdkJsonModel {
   /// Optional `string` value serialized in the `full_name` wire field.
   final String? fullName;
+
   /// Unique identifier of the repository
   final int? id;
+
   /// The name of the repository.
   final String? name;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// Whether the repository is private or public.
   final bool? private;
 
@@ -39,58 +44,78 @@ class WebhookInstallationRepositoriesAddedRepositoriesRemovedItem implements Sdk
     Object? name = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? private = sdkOmittedValue,
-  }) => WebhookInstallationRepositoriesAddedRepositoriesRemovedItem(
-    fullName: identical(fullName, sdkOmittedValue) ? this.fullName : fullName as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    private: identical(private, sdkOmittedValue) ? this.private : private as bool?,
-  );
+  }) =>
+      WebhookInstallationRepositoriesAddedRepositoriesRemovedItem(
+        fullName: identical(fullName, sdkOmittedValue)
+            ? this.fullName
+            : fullName as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        private: identical(private, sdkOmittedValue)
+            ? this.private
+            : private as bool?,
+      );
 
-  factory WebhookInstallationRepositoriesAddedRepositoriesRemovedItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookInstallationRepositoriesAddedRepositoriesRemovedItem(
-    fullName: json['full_name'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    private: json['private'] as bool?,
-  ), json);
+  factory WebhookInstallationRepositoriesAddedRepositoriesRemovedItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookInstallationRepositoriesAddedRepositoriesRemovedItem(
+            fullName: json['full_name'] as String?,
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            private: json['private'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fullName case final value?) 'full_name': value,
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (private case final value?) 'private': value,
-  };
+        if (fullName case final value?) 'full_name': value,
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (private case final value?) 'private': value,
+      };
 }
 
 /// Typed representation of the `WebhookInstallationRepositoriesAdded` API schema.
 class WebhookInstallationRepositoriesAdded implements SdkJsonModel {
   /// Required enumerated value serialized in the `action` wire field.
   final WebhookInstallationRepositoriesAddedAction action;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// Installation
   final Installation installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// An array of repository objects, which were added to the installation.
   final List<WebhooksRepositoriesAddedItem> repositoriesAdded;
+
   /// An array of repository objects, which were removed from the installation. When `repository_selection` changes from
   /// `all` to `selected`, this array is empty.
-  final List<WebhookInstallationRepositoriesAddedRepositoriesRemovedItem> repositoriesRemoved;
+  final List<WebhookInstallationRepositoriesAddedRepositoriesRemovedItem>
+      repositoriesRemoved;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks? repository;
+
   /// Describe whether all repositories have been selected or there's a selection involved
   final WebhooksRepositorySelection repositorySelection;
+
   /// Required object value serialized in the `requester` wire field.
   final WebhooksUser? requester;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -113,7 +138,8 @@ class WebhookInstallationRepositoriesAdded implements SdkJsonModel {
     Installation installation,
     OrganizationSimpleWebhooks? organization,
     List<WebhooksRepositoriesAddedItem> repositoriesAdded,
-    List<WebhookInstallationRepositoriesAddedRepositoriesRemovedItem> repositoriesRemoved,
+    List<WebhookInstallationRepositoriesAddedRepositoriesRemovedItem>
+        repositoriesRemoved,
     RepositoryWebhooks? repository,
     WebhooksRepositorySelection repositorySelection,
     WebhooksUser? requester,
@@ -131,88 +157,133 @@ class WebhookInstallationRepositoriesAdded implements SdkJsonModel {
     Object? repositorySelection = sdkOmittedValue,
     Object? requester = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookInstallationRepositoriesAdded(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookInstallationRepositoriesAddedAction,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as Installation,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repositoriesAdded: identical(
-      repositoriesAdded,
-      sdkOmittedValue,
-    ) ? this.repositoriesAdded : repositoriesAdded as List<WebhooksRepositoriesAddedItem>,
-    repositoriesRemoved: identical(
-      repositoriesRemoved,
-      sdkOmittedValue,
-    )
-      ? this.repositoriesRemoved
-      : repositoriesRemoved as List<WebhookInstallationRepositoriesAddedRepositoriesRemovedItem>,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks?,
-    repositorySelection: identical(
-      repositorySelection,
-      sdkOmittedValue,
-    ) ? this.repositorySelection : repositorySelection as WebhooksRepositorySelection,
-    requester: identical(requester, sdkOmittedValue) ? this.requester : requester as WebhooksUser?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookInstallationRepositoriesAdded(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookInstallationRepositoriesAddedAction,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as Installation,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repositoriesAdded: identical(
+          repositoriesAdded,
+          sdkOmittedValue,
+        )
+            ? this.repositoriesAdded
+            : repositoriesAdded as List<WebhooksRepositoriesAddedItem>,
+        repositoriesRemoved: identical(
+          repositoriesRemoved,
+          sdkOmittedValue,
+        )
+            ? this.repositoriesRemoved
+            : repositoriesRemoved as List<
+                WebhookInstallationRepositoriesAddedRepositoriesRemovedItem>,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks?,
+        repositorySelection: identical(
+          repositorySelection,
+          sdkOmittedValue,
+        )
+            ? this.repositorySelection
+            : repositorySelection as WebhooksRepositorySelection,
+        requester: identical(requester, sdkOmittedValue)
+            ? this.requester
+            : requester as WebhooksUser?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookInstallationRepositoriesAdded.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookInstallationRepositoriesAdded(
-    action: sdkRequired<WebhookInstallationRepositoriesAddedAction>(
-      json['action'] != null ? WebhookInstallationRepositoriesAddedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: sdkRequired<Installation>(
-      json['installation'] != null ? Installation.fromJson(json['installation'] as Map<String, dynamic>) : null,
-      'installation',
-    ),
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repositoriesAdded: sdkRequired<List<WebhooksRepositoriesAddedItem>>(
-      (json['repositories_added'] as List?)?.map(
-        (e) => WebhooksRepositoriesAddedItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'repositories_added',
-    ),
-    repositoriesRemoved: sdkRequired<List<WebhookInstallationRepositoriesAddedRepositoriesRemovedItem>>(
-      (json['repositories_removed'] as List?)?.map(
-        (e) => WebhookInstallationRepositoriesAddedRepositoriesRemovedItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'repositories_removed',
-    ),
-    repository: json['repository'] != null ? RepositoryWebhooks.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    repositorySelection: sdkRequired<WebhooksRepositorySelection>(
-      json['repository_selection'] != null
-        ? WebhooksRepositorySelection.fromJson(json['repository_selection'] as String)
-        : null,
-      'repository_selection',
-    ),
-    requester: json['requester'] != null ? WebhooksUser.fromJson(json['requester'] as Map<String, dynamic>) : null,
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookInstallationRepositoriesAdded.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookInstallationRepositoriesAdded(
+            action: sdkRequired<WebhookInstallationRepositoriesAddedAction>(
+              json['action'] != null
+                  ? WebhookInstallationRepositoriesAddedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: sdkRequired<Installation>(
+              json['installation'] != null
+                  ? Installation.fromJson(
+                      json['installation'] as Map<String, dynamic>)
+                  : null,
+              'installation',
+            ),
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repositoriesAdded: sdkRequired<List<WebhooksRepositoriesAddedItem>>(
+              (json['repositories_added'] as List?)
+                  ?.map((e) => WebhooksRepositoriesAddedItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'repositories_added',
+            ),
+            repositoriesRemoved: sdkRequired<
+                List<
+                    WebhookInstallationRepositoriesAddedRepositoriesRemovedItem>>(
+              (json['repositories_removed'] as List?)
+                  ?.map((e) =>
+                      WebhookInstallationRepositoriesAddedRepositoriesRemovedItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'repositories_removed',
+            ),
+            repository: json['repository'] != null
+                ? RepositoryWebhooks.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            repositorySelection: sdkRequired<WebhooksRepositorySelection>(
+              json['repository_selection'] != null
+                  ? WebhooksRepositorySelection.fromJson(
+                      json['repository_selection'] as String)
+                  : null,
+              'repository_selection',
+            ),
+            requester: json['requester'] != null
+                ? WebhooksUser.fromJson(
+                    json['requester'] as Map<String, dynamic>)
+                : null,
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    'installation': installation.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'repositories_added': repositoriesAdded.map((item) => item.toJson()).toList(),
-    'repositories_removed': repositoriesRemoved.map((item) => item.toJson()).toList(),
-    if (repository case final value?) 'repository': value.toJson(),
-    'repository_selection': repositorySelection.toJson(),
-    'requester': requester?.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        'installation': installation.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'repositories_added':
+            repositoriesAdded.map((item) => item.toJson()).toList(),
+        'repositories_removed':
+            repositoriesRemoved.map((item) => item.toJson()).toList(),
+        if (repository case final value?) 'repository': value.toJson(),
+        'repository_selection': repositorySelection.toJson(),
+        'requester': requester?.toJson(),
+        'sender': sender.toJson(),
+      };
 }

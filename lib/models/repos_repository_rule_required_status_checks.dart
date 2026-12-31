@@ -8,8 +8,10 @@ part of 'repos_repository_rule.dart';
 class RepositoryRuleRequiredStatusChecksParameters implements SdkJsonModel {
   /// Allow repositories and branches to be created if a check would otherwise prohibit it.
   final bool? doNotEnforceOnCreate;
+
   /// Status checks that are required.
   final List<RepositoryRuleParamsStatusCheckConfiguration> requiredStatusChecks;
+
   /// Whether pull requests targeting a matching branch must be tested with the latest code. This setting will not take
   /// effect unless at least one status check is enabled.
   final bool strictRequiredStatusChecksPolicy;
@@ -30,42 +32,59 @@ class RepositoryRuleRequiredStatusChecksParameters implements SdkJsonModel {
     Object? doNotEnforceOnCreate = sdkOmittedValue,
     Object? requiredStatusChecks = sdkOmittedValue,
     Object? strictRequiredStatusChecksPolicy = sdkOmittedValue,
-  }) => RepositoryRuleRequiredStatusChecksParameters(
-    doNotEnforceOnCreate: identical(
-      doNotEnforceOnCreate,
-      sdkOmittedValue,
-    ) ? this.doNotEnforceOnCreate : doNotEnforceOnCreate as bool?,
-    requiredStatusChecks: identical(
-      requiredStatusChecks,
-      sdkOmittedValue,
-    ) ? this.requiredStatusChecks : requiredStatusChecks as List<RepositoryRuleParamsStatusCheckConfiguration>,
-    strictRequiredStatusChecksPolicy: identical(
-      strictRequiredStatusChecksPolicy,
-      sdkOmittedValue,
-    ) ? this.strictRequiredStatusChecksPolicy : strictRequiredStatusChecksPolicy as bool,
-  );
+  }) =>
+      RepositoryRuleRequiredStatusChecksParameters(
+        doNotEnforceOnCreate: identical(
+          doNotEnforceOnCreate,
+          sdkOmittedValue,
+        )
+            ? this.doNotEnforceOnCreate
+            : doNotEnforceOnCreate as bool?,
+        requiredStatusChecks: identical(
+          requiredStatusChecks,
+          sdkOmittedValue,
+        )
+            ? this.requiredStatusChecks
+            : requiredStatusChecks
+                as List<RepositoryRuleParamsStatusCheckConfiguration>,
+        strictRequiredStatusChecksPolicy: identical(
+          strictRequiredStatusChecksPolicy,
+          sdkOmittedValue,
+        )
+            ? this.strictRequiredStatusChecksPolicy
+            : strictRequiredStatusChecksPolicy as bool,
+      );
 
-  factory RepositoryRuleRequiredStatusChecksParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleRequiredStatusChecksParameters(
-    doNotEnforceOnCreate: json['do_not_enforce_on_create'] as bool?,
-    requiredStatusChecks: sdkRequired<List<RepositoryRuleParamsStatusCheckConfiguration>>(
-      (json['required_status_checks'] as List?)?.map(
-        (e) => RepositoryRuleParamsStatusCheckConfiguration.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'required_status_checks',
-    ),
-    strictRequiredStatusChecksPolicy: sdkRequired<bool>(
-      json['strict_required_status_checks_policy'] as bool?,
-      'strict_required_status_checks_policy',
-    ),
-  ), json);
+  factory RepositoryRuleRequiredStatusChecksParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleRequiredStatusChecksParameters(
+            doNotEnforceOnCreate: json['do_not_enforce_on_create'] as bool?,
+            requiredStatusChecks:
+                sdkRequired<List<RepositoryRuleParamsStatusCheckConfiguration>>(
+              (json['required_status_checks'] as List?)
+                  ?.map((e) =>
+                      RepositoryRuleParamsStatusCheckConfiguration.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'required_status_checks',
+            ),
+            strictRequiredStatusChecksPolicy: sdkRequired<bool>(
+              json['strict_required_status_checks_policy'] as bool?,
+              'strict_required_status_checks_policy',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (doNotEnforceOnCreate case final value?) 'do_not_enforce_on_create': value,
-    'required_status_checks': requiredStatusChecks.map((item) => item.toJson()).toList(),
-    'strict_required_status_checks_policy': strictRequiredStatusChecksPolicy,
-  };
+        if (doNotEnforceOnCreate case final value?)
+          'do_not_enforce_on_create': value,
+        'required_status_checks':
+            requiredStatusChecks.map((item) => item.toJson()).toList(),
+        'strict_required_status_checks_policy':
+            strictRequiredStatusChecksPolicy,
+      };
 }
 
 /// Choose which status checks must pass before the ref is updated. When enabled, commits must first be pushed to
@@ -73,10 +92,12 @@ class RepositoryRuleRequiredStatusChecksParameters implements SdkJsonModel {
 class RepositoryRuleRequiredStatusChecks implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleRequiredStatusChecksType type;
+
   /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleRequiredStatusChecksParameters? parameters;
 
-  const RepositoryRuleRequiredStatusChecks({required this.type, this.parameters});
+  const RepositoryRuleRequiredStatusChecks(
+      {required this.type, this.parameters});
 
   RepositoryRuleRequiredStatusChecks Function({
     RepositoryRuleRequiredStatusChecksType type,
@@ -86,28 +107,40 @@ class RepositoryRuleRequiredStatusChecks implements SdkJsonModel {
   RepositoryRuleRequiredStatusChecks _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleRequiredStatusChecks(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleRequiredStatusChecksType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleRequiredStatusChecksParameters?,
-  );
+  }) =>
+      RepositoryRuleRequiredStatusChecks(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleRequiredStatusChecksType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleRequiredStatusChecksParameters?,
+      );
 
-  factory RepositoryRuleRequiredStatusChecks.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleRequiredStatusChecks(
-    type: sdkRequired<RepositoryRuleRequiredStatusChecksType>(
-      json['type'] != null ? RepositoryRuleRequiredStatusChecksType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleRequiredStatusChecksParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRuleRequiredStatusChecks.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleRequiredStatusChecks(
+            type: sdkRequired<RepositoryRuleRequiredStatusChecksType>(
+              json['type'] != null
+                  ? RepositoryRuleRequiredStatusChecksType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleRequiredStatusChecksParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

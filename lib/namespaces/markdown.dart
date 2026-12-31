@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class MarkdownNamespace {
   final ClientConfig _config;
   MarkdownNamespace(ClientConfig config) : _config = config;
+
   /// Depending on what is rendered in the Markdown, you may need to provide additional token scopes for labels, such as
   /// `issues:read` or `pull_requests:read`.
   Future<String> render(
@@ -41,5 +42,4 @@ class MarkdownNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

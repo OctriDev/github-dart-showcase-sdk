@@ -8,12 +8,15 @@ part of 'actions.dart';
 class OidcCustomSubRepo implements SdkJsonModel {
   /// Whether to use the default template or not. If `true`, the `include_claim_keys` field is ignored.
   final bool useDefault;
+
   /// Array of unique strings. Each claim key can only contain alphanumeric characters and underscores.
   final List<String>? includeClaimKeys;
+
   /// Whether the repository has opted in to the immutable OIDC subject claim format. When `true`, OIDC tokens will use
   /// a stable, repository-ID-based `sub` claim. If not set at the repository level, falls back to the
   /// organization-level setting.
   final bool? useImmutableSubject;
+
   /// The current `sub` claim prefix for this repository.
   final String? subClaimPrefix;
 
@@ -36,31 +39,47 @@ class OidcCustomSubRepo implements SdkJsonModel {
     Object? includeClaimKeys = sdkOmittedValue,
     Object? useImmutableSubject = sdkOmittedValue,
     Object? subClaimPrefix = sdkOmittedValue,
-  }) => OidcCustomSubRepo(
-    useDefault: identical(useDefault, sdkOmittedValue) ? this.useDefault : useDefault as bool,
-    includeClaimKeys: identical(
-      includeClaimKeys,
-      sdkOmittedValue,
-    ) ? this.includeClaimKeys : includeClaimKeys as List<String>?,
-    useImmutableSubject: identical(
-      useImmutableSubject,
-      sdkOmittedValue,
-    ) ? this.useImmutableSubject : useImmutableSubject as bool?,
-    subClaimPrefix: identical(subClaimPrefix, sdkOmittedValue) ? this.subClaimPrefix : subClaimPrefix as String?,
-  );
+  }) =>
+      OidcCustomSubRepo(
+        useDefault: identical(useDefault, sdkOmittedValue)
+            ? this.useDefault
+            : useDefault as bool,
+        includeClaimKeys: identical(
+          includeClaimKeys,
+          sdkOmittedValue,
+        )
+            ? this.includeClaimKeys
+            : includeClaimKeys as List<String>?,
+        useImmutableSubject: identical(
+          useImmutableSubject,
+          sdkOmittedValue,
+        )
+            ? this.useImmutableSubject
+            : useImmutableSubject as bool?,
+        subClaimPrefix: identical(subClaimPrefix, sdkOmittedValue)
+            ? this.subClaimPrefix
+            : subClaimPrefix as String?,
+      );
 
-  factory OidcCustomSubRepo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OidcCustomSubRepo(
-    useDefault: sdkRequired<bool>(json['use_default'] as bool?, 'use_default'),
-    includeClaimKeys: (json['include_claim_keys'] as List?)?.map((e) => e as String).toList(),
-    useImmutableSubject: json['use_immutable_subject'] as bool?,
-    subClaimPrefix: json['sub_claim_prefix'] as String?,
-  ), json);
+  factory OidcCustomSubRepo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OidcCustomSubRepo(
+            useDefault:
+                sdkRequired<bool>(json['use_default'] as bool?, 'use_default'),
+            includeClaimKeys: (json['include_claim_keys'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            useImmutableSubject: json['use_immutable_subject'] as bool?,
+            subClaimPrefix: json['sub_claim_prefix'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'use_default': useDefault,
-    if (includeClaimKeys case final value?) 'include_claim_keys': value,
-    if (useImmutableSubject case final value?) 'use_immutable_subject': value,
-    if (subClaimPrefix case final value?) 'sub_claim_prefix': value,
-  };
+        'use_default': useDefault,
+        if (includeClaimKeys case final value?) 'include_claim_keys': value,
+        if (useImmutableSubject case final value?)
+          'use_immutable_subject': value,
+        if (subClaimPrefix case final value?) 'sub_claim_prefix': value,
+      };
 }

@@ -8,24 +8,34 @@ part of 'actions_workflow.dart';
 class Workflow implements SdkJsonModel {
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `string` value serialized in the `path` wire field.
   final String path;
+
   /// Required enumerated value serialized in the `state` wire field.
   final WorkflowState state;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// Required `string` value serialized in the `url` wire field.
   final String url;
+
   /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `string` value serialized in the `badge_url` wire field.
   final String badgeUrl;
+
   /// Optional `date-time`-formatted value serialized in the `deleted_at` wire field.
   final String? deletedAt;
 
@@ -69,126 +79,182 @@ class Workflow implements SdkJsonModel {
     Object? htmlUrl = sdkOmittedValue,
     Object? badgeUrl = sdkOmittedValue,
     Object? deletedAt = sdkOmittedValue,
-  }) => Workflow(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as WorkflowState,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    badgeUrl: identical(badgeUrl, sdkOmittedValue) ? this.badgeUrl : badgeUrl as String,
-    deletedAt: identical(deletedAt, sdkOmittedValue) ? this.deletedAt : deletedAt as String?,
-  );
+  }) =>
+      Workflow(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as WorkflowState,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        badgeUrl: identical(badgeUrl, sdkOmittedValue)
+            ? this.badgeUrl
+            : badgeUrl as String,
+        deletedAt: identical(deletedAt, sdkOmittedValue)
+            ? this.deletedAt
+            : deletedAt as String?,
+      );
 
-  factory Workflow.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Workflow(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    state: sdkRequired<WorkflowState>(
-      json['state'] != null ? WorkflowState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    badgeUrl: sdkRequired<String>(json['badge_url'] as String?, 'badge_url'),
-    deletedAt: json['deleted_at'] as String?,
-  ), json);
+  factory Workflow.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Workflow(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        path: sdkRequired<String>(json['path'] as String?, 'path'),
+        state: sdkRequired<WorkflowState>(
+          json['state'] != null
+              ? WorkflowState.fromJson(json['state'] as String)
+              : null,
+          'state',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        badgeUrl:
+            sdkRequired<String>(json['badge_url'] as String?, 'badge_url'),
+        deletedAt: json['deleted_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'name': name,
-    'path': path,
-    'state': state.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'url': url,
-    'html_url': htmlUrl,
-    'badge_url': badgeUrl,
-    if (deletedAt case final value?) 'deleted_at': value,
-  };
+        'id': id,
+        'node_id': nodeId,
+        'name': name,
+        'path': path,
+        'state': state.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'url': url,
+        'html_url': htmlUrl,
+        'badge_url': badgeUrl,
+        if (deletedAt case final value?) 'deleted_at': value,
+      };
 }
 
 /// An invocation of a workflow
 class WorkflowRun implements SdkJsonModel {
   /// The ID of the workflow run.
   final int id;
+
   /// The name of the workflow run.
   final String? name;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// The ID of the associated check suite.
   final int? checkSuiteId;
+
   /// The node ID of the associated check suite.
   final String? checkSuiteNodeId;
+
   /// Required `string` value serialized in the `head_branch` wire field.
   final String? headBranch;
+
   /// The SHA of the head commit that points to the version of the workflow being run.
   final String headSha;
+
   /// The full path of the workflow
   final String path;
+
   /// The auto incrementing run number for the workflow run.
   final int runNumber;
+
   /// Attempt number of the run, 1 for first attempt and higher if the workflow was re-run.
   final int? runAttempt;
+
   /// Optional array value serialized in the `referenced_workflows` wire field.
   final List<ReferencedWorkflow>? referencedWorkflows;
+
   /// Required `string` value serialized in the `event` wire field.
   final String event;
+
   /// Required `string` value serialized in the `status` wire field.
   final String? status;
+
   /// Required `string` value serialized in the `conclusion` wire field.
   final String? conclusion;
+
   /// The ID of the parent workflow.
   final int workflowId;
+
   /// The URL to the workflow run.
   final String url;
+
   /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Pull requests that are open with a `head_sha` or `head_branch` that matches the workflow run. The returned pull
   /// requests do not necessarily indicate pull requests that triggered the run.
   final List<PullRequestMinimal>? pullRequests;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
+
   /// A GitHub user.
   final SimpleUser? actor;
+
   /// A GitHub user.
   final SimpleUser? triggeringActor;
+
   /// The start time of the latest run. Resets on re-run.
   final String? runStartedAt;
+
   /// The URL to the jobs for the workflow run.
   final String jobsUrl;
+
   /// The URL to download the logs for the workflow run.
   final String logsUrl;
+
   /// The URL to the associated check suite.
   final String checkSuiteUrl;
+
   /// The URL to the artifacts for the workflow run.
   final String artifactsUrl;
+
   /// The URL to cancel the workflow run.
   final String cancelUrl;
+
   /// The URL to rerun the workflow run.
   final String rerunUrl;
+
   /// The URL to the previous attempted run of this workflow, if one exists.
   final String? previousAttemptUrl;
+
   /// The URL to the workflow.
   final String workflowUrl;
+
   /// A commit.
   final NullableSimpleCommit? headCommit;
+
   /// Minimal Repository
   final MinimalRepository repository;
+
   /// Minimal Repository
   final MinimalRepository headRepository;
+
   /// Optional `integer` value serialized in the `head_repository_id` wire field.
   final int? headRepositoryId;
+
   /// The event-specific title associated with the run or the run-name if set, or the value of `run-name` if it is set
   /// in the workflow.
   final String displayTitle;
@@ -308,155 +374,239 @@ class WorkflowRun implements SdkJsonModel {
     Object? headRepository = sdkOmittedValue,
     Object? headRepositoryId = sdkOmittedValue,
     Object? displayTitle = sdkOmittedValue,
-  }) => WorkflowRun(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    checkSuiteId: identical(checkSuiteId, sdkOmittedValue) ? this.checkSuiteId : checkSuiteId as int?,
-    checkSuiteNodeId: identical(
-      checkSuiteNodeId,
-      sdkOmittedValue,
-    ) ? this.checkSuiteNodeId : checkSuiteNodeId as String?,
-    headBranch: identical(headBranch, sdkOmittedValue) ? this.headBranch : headBranch as String?,
-    headSha: identical(headSha, sdkOmittedValue) ? this.headSha : headSha as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    runNumber: identical(runNumber, sdkOmittedValue) ? this.runNumber : runNumber as int,
-    runAttempt: identical(runAttempt, sdkOmittedValue) ? this.runAttempt : runAttempt as int?,
-    referencedWorkflows: identical(
-      referencedWorkflows,
-      sdkOmittedValue,
-    ) ? this.referencedWorkflows : referencedWorkflows as List<ReferencedWorkflow>?,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-    conclusion: identical(conclusion, sdkOmittedValue) ? this.conclusion : conclusion as String?,
-    workflowId: identical(workflowId, sdkOmittedValue) ? this.workflowId : workflowId as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    pullRequests: identical(
-      pullRequests,
-      sdkOmittedValue,
-    ) ? this.pullRequests : pullRequests as List<PullRequestMinimal>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser?,
-    triggeringActor: identical(
-      triggeringActor,
-      sdkOmittedValue,
-    ) ? this.triggeringActor : triggeringActor as SimpleUser?,
-    runStartedAt: identical(runStartedAt, sdkOmittedValue) ? this.runStartedAt : runStartedAt as String?,
-    jobsUrl: identical(jobsUrl, sdkOmittedValue) ? this.jobsUrl : jobsUrl as String,
-    logsUrl: identical(logsUrl, sdkOmittedValue) ? this.logsUrl : logsUrl as String,
-    checkSuiteUrl: identical(checkSuiteUrl, sdkOmittedValue) ? this.checkSuiteUrl : checkSuiteUrl as String,
-    artifactsUrl: identical(artifactsUrl, sdkOmittedValue) ? this.artifactsUrl : artifactsUrl as String,
-    cancelUrl: identical(cancelUrl, sdkOmittedValue) ? this.cancelUrl : cancelUrl as String,
-    rerunUrl: identical(rerunUrl, sdkOmittedValue) ? this.rerunUrl : rerunUrl as String,
-    previousAttemptUrl: identical(
-      previousAttemptUrl,
-      sdkOmittedValue,
-    ) ? this.previousAttemptUrl : previousAttemptUrl as String?,
-    workflowUrl: identical(workflowUrl, sdkOmittedValue) ? this.workflowUrl : workflowUrl as String,
-    headCommit: identical(headCommit, sdkOmittedValue) ? this.headCommit : headCommit as NullableSimpleCommit?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as MinimalRepository,
-    headRepository: identical(
-      headRepository,
-      sdkOmittedValue,
-    ) ? this.headRepository : headRepository as MinimalRepository,
-    headRepositoryId: identical(headRepositoryId, sdkOmittedValue) ? this.headRepositoryId : headRepositoryId as int?,
-    displayTitle: identical(displayTitle, sdkOmittedValue) ? this.displayTitle : displayTitle as String,
-  );
+  }) =>
+      WorkflowRun(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        checkSuiteId: identical(checkSuiteId, sdkOmittedValue)
+            ? this.checkSuiteId
+            : checkSuiteId as int?,
+        checkSuiteNodeId: identical(
+          checkSuiteNodeId,
+          sdkOmittedValue,
+        )
+            ? this.checkSuiteNodeId
+            : checkSuiteNodeId as String?,
+        headBranch: identical(headBranch, sdkOmittedValue)
+            ? this.headBranch
+            : headBranch as String?,
+        headSha: identical(headSha, sdkOmittedValue)
+            ? this.headSha
+            : headSha as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        runNumber: identical(runNumber, sdkOmittedValue)
+            ? this.runNumber
+            : runNumber as int,
+        runAttempt: identical(runAttempt, sdkOmittedValue)
+            ? this.runAttempt
+            : runAttempt as int?,
+        referencedWorkflows: identical(
+          referencedWorkflows,
+          sdkOmittedValue,
+        )
+            ? this.referencedWorkflows
+            : referencedWorkflows as List<ReferencedWorkflow>?,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+        conclusion: identical(conclusion, sdkOmittedValue)
+            ? this.conclusion
+            : conclusion as String?,
+        workflowId: identical(workflowId, sdkOmittedValue)
+            ? this.workflowId
+            : workflowId as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        pullRequests: identical(
+          pullRequests,
+          sdkOmittedValue,
+        )
+            ? this.pullRequests
+            : pullRequests as List<PullRequestMinimal>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser?,
+        triggeringActor: identical(
+          triggeringActor,
+          sdkOmittedValue,
+        )
+            ? this.triggeringActor
+            : triggeringActor as SimpleUser?,
+        runStartedAt: identical(runStartedAt, sdkOmittedValue)
+            ? this.runStartedAt
+            : runStartedAt as String?,
+        jobsUrl: identical(jobsUrl, sdkOmittedValue)
+            ? this.jobsUrl
+            : jobsUrl as String,
+        logsUrl: identical(logsUrl, sdkOmittedValue)
+            ? this.logsUrl
+            : logsUrl as String,
+        checkSuiteUrl: identical(checkSuiteUrl, sdkOmittedValue)
+            ? this.checkSuiteUrl
+            : checkSuiteUrl as String,
+        artifactsUrl: identical(artifactsUrl, sdkOmittedValue)
+            ? this.artifactsUrl
+            : artifactsUrl as String,
+        cancelUrl: identical(cancelUrl, sdkOmittedValue)
+            ? this.cancelUrl
+            : cancelUrl as String,
+        rerunUrl: identical(rerunUrl, sdkOmittedValue)
+            ? this.rerunUrl
+            : rerunUrl as String,
+        previousAttemptUrl: identical(
+          previousAttemptUrl,
+          sdkOmittedValue,
+        )
+            ? this.previousAttemptUrl
+            : previousAttemptUrl as String?,
+        workflowUrl: identical(workflowUrl, sdkOmittedValue)
+            ? this.workflowUrl
+            : workflowUrl as String,
+        headCommit: identical(headCommit, sdkOmittedValue)
+            ? this.headCommit
+            : headCommit as NullableSimpleCommit?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as MinimalRepository,
+        headRepository: identical(
+          headRepository,
+          sdkOmittedValue,
+        )
+            ? this.headRepository
+            : headRepository as MinimalRepository,
+        headRepositoryId: identical(headRepositoryId, sdkOmittedValue)
+            ? this.headRepositoryId
+            : headRepositoryId as int?,
+        displayTitle: identical(displayTitle, sdkOmittedValue)
+            ? this.displayTitle
+            : displayTitle as String,
+      );
 
-  factory WorkflowRun.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkflowRun(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: json['name'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    checkSuiteId: (json['check_suite_id'] as num?)?.toInt(),
-    checkSuiteNodeId: json['check_suite_node_id'] as String?,
-    headBranch: json['head_branch'] as String?,
-    headSha: sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    runNumber: sdkRequired<int>((json['run_number'] as num?)?.toInt(), 'run_number'),
-    runAttempt: (json['run_attempt'] as num?)?.toInt(),
-    referencedWorkflows: (json['referenced_workflows'] as List?)?.map(
-      (e) => ReferencedWorkflow.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    status: json['status'] as String?,
-    conclusion: json['conclusion'] as String?,
-    workflowId: sdkRequired<int>((json['workflow_id'] as num?)?.toInt(), 'workflow_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    pullRequests: (json['pull_requests'] as List?)?.map(
-      (e) => PullRequestMinimal.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    actor: json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-    triggeringActor: json['triggering_actor'] != null ? SimpleUser.fromJson(
-      json['triggering_actor'] as Map<String, dynamic>
-    ) : null,
-    runStartedAt: json['run_started_at'] as String?,
-    jobsUrl: sdkRequired<String>(json['jobs_url'] as String?, 'jobs_url'),
-    logsUrl: sdkRequired<String>(json['logs_url'] as String?, 'logs_url'),
-    checkSuiteUrl: sdkRequired<String>(json['check_suite_url'] as String?, 'check_suite_url'),
-    artifactsUrl: sdkRequired<String>(json['artifacts_url'] as String?, 'artifacts_url'),
-    cancelUrl: sdkRequired<String>(json['cancel_url'] as String?, 'cancel_url'),
-    rerunUrl: sdkRequired<String>(json['rerun_url'] as String?, 'rerun_url'),
-    previousAttemptUrl: json['previous_attempt_url'] as String?,
-    workflowUrl: sdkRequired<String>(json['workflow_url'] as String?, 'workflow_url'),
-    headCommit: json['head_commit'] != null ? NullableSimpleCommit.fromJson(
-      json['head_commit'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<MinimalRepository>(
-      json['repository'] != null ? MinimalRepository.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    headRepository: sdkRequired<MinimalRepository>(
-      json['head_repository'] != null ? MinimalRepository.fromJson(
-        json['head_repository'] as Map<String, dynamic>
-      ) : null,
-      'head_repository',
-    ),
-    headRepositoryId: (json['head_repository_id'] as num?)?.toInt(),
-    displayTitle: sdkRequired<String>(json['display_title'] as String?, 'display_title'),
-  ), json);
+  factory WorkflowRun.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WorkflowRun(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        name: json['name'] as String?,
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        checkSuiteId: (json['check_suite_id'] as num?)?.toInt(),
+        checkSuiteNodeId: json['check_suite_node_id'] as String?,
+        headBranch: json['head_branch'] as String?,
+        headSha: sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
+        path: sdkRequired<String>(json['path'] as String?, 'path'),
+        runNumber: sdkRequired<int>(
+            (json['run_number'] as num?)?.toInt(), 'run_number'),
+        runAttempt: (json['run_attempt'] as num?)?.toInt(),
+        referencedWorkflows: (json['referenced_workflows'] as List?)
+            ?.map((e) => ReferencedWorkflow.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        event: sdkRequired<String>(json['event'] as String?, 'event'),
+        status: json['status'] as String?,
+        conclusion: json['conclusion'] as String?,
+        workflowId: sdkRequired<int>(
+            (json['workflow_id'] as num?)?.toInt(), 'workflow_id'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        pullRequests: (json['pull_requests'] as List?)
+            ?.map((e) => PullRequestMinimal.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        actor: json['actor'] != null
+            ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+            : null,
+        triggeringActor: json['triggering_actor'] != null
+            ? SimpleUser.fromJson(
+                json['triggering_actor'] as Map<String, dynamic>)
+            : null,
+        runStartedAt: json['run_started_at'] as String?,
+        jobsUrl: sdkRequired<String>(json['jobs_url'] as String?, 'jobs_url'),
+        logsUrl: sdkRequired<String>(json['logs_url'] as String?, 'logs_url'),
+        checkSuiteUrl: sdkRequired<String>(
+            json['check_suite_url'] as String?, 'check_suite_url'),
+        artifactsUrl: sdkRequired<String>(
+            json['artifacts_url'] as String?, 'artifacts_url'),
+        cancelUrl:
+            sdkRequired<String>(json['cancel_url'] as String?, 'cancel_url'),
+        rerunUrl:
+            sdkRequired<String>(json['rerun_url'] as String?, 'rerun_url'),
+        previousAttemptUrl: json['previous_attempt_url'] as String?,
+        workflowUrl: sdkRequired<String>(
+            json['workflow_url'] as String?, 'workflow_url'),
+        headCommit: json['head_commit'] != null
+            ? NullableSimpleCommit.fromJson(
+                json['head_commit'] as Map<String, dynamic>)
+            : null,
+        repository: sdkRequired<MinimalRepository>(
+          json['repository'] != null
+              ? MinimalRepository.fromJson(
+                  json['repository'] as Map<String, dynamic>)
+              : null,
+          'repository',
+        ),
+        headRepository: sdkRequired<MinimalRepository>(
+          json['head_repository'] != null
+              ? MinimalRepository.fromJson(
+                  json['head_repository'] as Map<String, dynamic>)
+              : null,
+          'head_repository',
+        ),
+        headRepositoryId: (json['head_repository_id'] as num?)?.toInt(),
+        displayTitle: sdkRequired<String>(
+            json['display_title'] as String?, 'display_title'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (name case final value?) 'name': value,
-    'node_id': nodeId,
-    if (checkSuiteId case final value?) 'check_suite_id': value,
-    if (checkSuiteNodeId case final value?) 'check_suite_node_id': value,
-    'head_branch': headBranch,
-    'head_sha': headSha,
-    'path': path,
-    'run_number': runNumber,
-    if (runAttempt case final value?) 'run_attempt': value,
-    if (referencedWorkflows case final value?) 'referenced_workflows': value.map((item) => item.toJson()).toList(),
-    'event': event,
-    'status': status,
-    'conclusion': conclusion,
-    'workflow_id': workflowId,
-    'url': url,
-    'html_url': htmlUrl,
-    'pull_requests': pullRequests?.map((item) => item.toJson()).toList(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    if (actor case final value?) 'actor': value.toJson(),
-    if (triggeringActor case final value?) 'triggering_actor': value.toJson(),
-    if (runStartedAt case final value?) 'run_started_at': value,
-    'jobs_url': jobsUrl,
-    'logs_url': logsUrl,
-    'check_suite_url': checkSuiteUrl,
-    'artifacts_url': artifactsUrl,
-    'cancel_url': cancelUrl,
-    'rerun_url': rerunUrl,
-    if (previousAttemptUrl case final value?) 'previous_attempt_url': value,
-    'workflow_url': workflowUrl,
-    'head_commit': headCommit?.toJson(),
-    'repository': repository.toJson(),
-    'head_repository': headRepository.toJson(),
-    if (headRepositoryId case final value?) 'head_repository_id': value,
-    'display_title': displayTitle,
-  };
+        'id': id,
+        if (name case final value?) 'name': value,
+        'node_id': nodeId,
+        if (checkSuiteId case final value?) 'check_suite_id': value,
+        if (checkSuiteNodeId case final value?) 'check_suite_node_id': value,
+        'head_branch': headBranch,
+        'head_sha': headSha,
+        'path': path,
+        'run_number': runNumber,
+        if (runAttempt case final value?) 'run_attempt': value,
+        if (referencedWorkflows case final value?)
+          'referenced_workflows': value.map((item) => item.toJson()).toList(),
+        'event': event,
+        'status': status,
+        'conclusion': conclusion,
+        'workflow_id': workflowId,
+        'url': url,
+        'html_url': htmlUrl,
+        'pull_requests': pullRequests?.map((item) => item.toJson()).toList(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        if (actor case final value?) 'actor': value.toJson(),
+        if (triggeringActor case final value?)
+          'triggering_actor': value.toJson(),
+        if (runStartedAt case final value?) 'run_started_at': value,
+        'jobs_url': jobsUrl,
+        'logs_url': logsUrl,
+        'check_suite_url': checkSuiteUrl,
+        'artifacts_url': artifactsUrl,
+        'cancel_url': cancelUrl,
+        'rerun_url': rerunUrl,
+        if (previousAttemptUrl case final value?) 'previous_attempt_url': value,
+        'workflow_url': workflowUrl,
+        'head_commit': headCommit?.toJson(),
+        'repository': repository.toJson(),
+        'head_repository': headRepository.toJson(),
+        if (headRepositoryId case final value?) 'head_repository_id': value,
+        'display_title': displayTitle,
+      };
 }

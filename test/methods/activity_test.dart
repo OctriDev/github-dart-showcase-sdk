@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/activity.dart' as activity_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -17,8 +18,11 @@ void main() {
       );
     });
 
-    test('activityCheckRepoIsStarredByAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('activityCheckRepoIsStarredByAuthenticatedUser', '401');
+    test(
+        'activityCheckRepoIsStarredByAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('activityCheckRepoIsStarredByAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => activity_methods.activityCheckRepoIsStarredByAuthenticatedUser(
@@ -30,16 +34,23 @@ void main() {
     });
 
     test('activityDeleteRepoSubscription', () async {
-      await activity_methods.activityDeleteRepoSubscription(config, owner: 'octocat', repo: 'Hello-World');
+      await activity_methods.activityDeleteRepoSubscription(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
     test('activityDeleteThreadSubscription', () async {
-      await activity_methods.activityDeleteThreadSubscription(config, threadId: 1);
+      await activity_methods.activityDeleteThreadSubscription(config,
+          threadId: 1);
     });
 
-    test('activityDeleteThreadSubscription answers 401 with its declared error body', () async {
+    test(
+        'activityDeleteThreadSubscription answers 401 with its declared error body',
+        () async {
       final example = MethodExample('activityDeleteThreadSubscription', '401');
-      await example.expectError(401, () => activity_methods.activityDeleteThreadSubscription(config, threadId: 1));
+      await example.expectError(
+          401,
+          () => activity_methods.activityDeleteThreadSubscription(config,
+              threadId: 1));
     });
 
     test('activityGetFeeds', () async {
@@ -50,15 +61,18 @@ void main() {
 
     test('activityGetRepoSubscription', () async {
       final example = MethodExample('activityGetRepoSubscription');
-      final actual = await activity_methods.activityGetRepoSubscription(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await activity_methods.activityGetRepoSubscription(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
-    test('activityGetRepoSubscription answers 403 with its declared error body', () async {
+    test('activityGetRepoSubscription answers 403 with its declared error body',
+        () async {
       final example = MethodExample('activityGetRepoSubscription', '403');
       await example.expectError(
         403,
-        () => activity_methods.activityGetRepoSubscription(config, owner: 'octocat', repo: 'Hello-World'),
+        () => activity_methods.activityGetRepoSubscription(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
@@ -72,11 +86,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('activityGetStargazerCountForRepo answers 404 with its declared error body', () async {
+    test(
+        'activityGetStargazerCountForRepo answers 404 with its declared error body',
+        () async {
       final example = MethodExample('activityGetStargazerCountForRepo', '404');
       await example.expectError(
         404,
-        () => activity_methods.activityGetStargazerCountForRepo(config, owner: 'octocat', repo: 'Hello-World'),
+        () => activity_methods.activityGetStargazerCountForRepo(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
@@ -92,8 +109,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('activityGetStargazerHistoryForRepo answers 422 with its declared error body', () async {
-      final example = MethodExample('activityGetStargazerHistoryForRepo', '422');
+    test(
+        'activityGetStargazerHistoryForRepo answers 422 with its declared error body',
+        () async {
+      final example =
+          MethodExample('activityGetStargazerHistoryForRepo', '422');
       await example.expectError(
         422,
         () => activity_methods.activityGetStargazerHistoryForRepo(
@@ -108,32 +128,44 @@ void main() {
 
     test('activityGetThread', () async {
       final example = MethodExample('activityGetThread');
-      final actual = await activity_methods.activityGetThread(config, threadId: 1);
+      final actual =
+          await activity_methods.activityGetThread(config, threadId: 1);
       example.expectAnswer(actual);
     });
 
-    test('activityGetThread answers 401 with its declared error body', () async {
+    test('activityGetThread answers 401 with its declared error body',
+        () async {
       final example = MethodExample('activityGetThread', '401');
-      await example.expectError(401, () => activity_methods.activityGetThread(config, threadId: 1));
+      await example.expectError(
+          401, () => activity_methods.activityGetThread(config, threadId: 1));
     });
 
     test('activityGetThreadSubscriptionForAuthenticatedUser', () async {
-      final example = MethodExample('activityGetThreadSubscriptionForAuthenticatedUser');
-      final actual = await activity_methods.activityGetThreadSubscriptionForAuthenticatedUser(config, threadId: 1);
+      final example =
+          MethodExample('activityGetThreadSubscriptionForAuthenticatedUser');
+      final actual = await activity_methods
+          .activityGetThreadSubscriptionForAuthenticatedUser(config,
+              threadId: 1);
       example.expectAnswer(actual);
     });
 
-    test('activityGetThreadSubscriptionForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('activityGetThreadSubscriptionForAuthenticatedUser', '401');
+    test(
+        'activityGetThreadSubscriptionForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'activityGetThreadSubscriptionForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => activity_methods.activityGetThreadSubscriptionForAuthenticatedUser(config, threadId: 1),
+        () => activity_methods
+            .activityGetThreadSubscriptionForAuthenticatedUser(config,
+                threadId: 1),
       );
     });
 
     test('activityListEventsForAuthenticatedUser', () async {
       final example = MethodExample('activityListEventsForAuthenticatedUser');
-      final actual = await activity_methods.activityListEventsForAuthenticatedUser(
+      final actual =
+          await activity_methods.activityListEventsForAuthenticatedUser(
         config,
         username: 'Example Name',
         perPage: 30,
@@ -143,8 +175,10 @@ void main() {
     });
 
     test('activityListNotificationsForAuthenticatedUser', () async {
-      final example = MethodExample('activityListNotificationsForAuthenticatedUser');
-      final actual = await activity_methods.activityListNotificationsForAuthenticatedUser(
+      final example =
+          MethodExample('activityListNotificationsForAuthenticatedUser');
+      final actual =
+          await activity_methods.activityListNotificationsForAuthenticatedUser(
         config,
         all: false,
         participating: false,
@@ -156,8 +190,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('activityListNotificationsForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('activityListNotificationsForAuthenticatedUser', '401');
+    test(
+        'activityListNotificationsForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('activityListNotificationsForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => activity_methods.activityListNotificationsForAuthenticatedUser(
@@ -173,8 +210,10 @@ void main() {
     });
 
     test('activityListOrgEventsForAuthenticatedUser', () async {
-      final example = MethodExample('activityListOrgEventsForAuthenticatedUser');
-      final actual = await activity_methods.activityListOrgEventsForAuthenticatedUser(
+      final example =
+          MethodExample('activityListOrgEventsForAuthenticatedUser');
+      final actual =
+          await activity_methods.activityListOrgEventsForAuthenticatedUser(
         config,
         username: 'Example Name',
         org: 'org',
@@ -186,18 +225,24 @@ void main() {
 
     test('activityListPublicEvents', () async {
       final example = MethodExample('activityListPublicEvents');
-      final actual = await activity_methods.activityListPublicEvents(config, perPage: 15, page: 1);
+      final actual = await activity_methods.activityListPublicEvents(config,
+          perPage: 15, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('activityListPublicEvents answers 403 with its declared error body', () async {
+    test('activityListPublicEvents answers 403 with its declared error body',
+        () async {
       final example = MethodExample('activityListPublicEvents', '403');
-      await example.expectError(403, () => activity_methods.activityListPublicEvents(config, perPage: 15, page: 1));
+      await example.expectError(
+          403,
+          () => activity_methods.activityListPublicEvents(config,
+              perPage: 15, page: 1));
     });
 
     test('activityListPublicEventsForRepoNetwork', () async {
       final example = MethodExample('activityListPublicEventsForRepoNetwork');
-      final actual = await activity_methods.activityListPublicEventsForRepoNetwork(
+      final actual =
+          await activity_methods.activityListPublicEventsForRepoNetwork(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -207,8 +252,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('activityListPublicEventsForRepoNetwork answers 301 with its declared error body', () async {
-      final example = MethodExample('activityListPublicEventsForRepoNetwork', '301');
+    test(
+        'activityListPublicEventsForRepoNetwork answers 301 with its declared error body',
+        () async {
+      final example =
+          MethodExample('activityListPublicEventsForRepoNetwork', '301');
       await example.expectError(
         301,
         () => activity_methods.activityListPublicEventsForRepoNetwork(
@@ -234,7 +282,8 @@ void main() {
 
     test('activityListPublicOrgEvents', () async {
       final example = MethodExample('activityListPublicOrgEvents');
-      final actual = await activity_methods.activityListPublicOrgEvents(config, org: 'org', perPage: 30, page: 1);
+      final actual = await activity_methods.activityListPublicOrgEvents(config,
+          org: 'org', perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
@@ -251,7 +300,8 @@ void main() {
 
     test('activityListReceivedPublicEventsForUser', () async {
       final example = MethodExample('activityListReceivedPublicEventsForUser');
-      final actual = await activity_methods.activityListReceivedPublicEventsForUser(
+      final actual =
+          await activity_methods.activityListReceivedPublicEventsForUser(
         config,
         username: 'Example Name',
         perPage: 30,
@@ -273,8 +323,10 @@ void main() {
     });
 
     test('activityListRepoNotificationsForAuthenticatedUser', () async {
-      final example = MethodExample('activityListRepoNotificationsForAuthenticatedUser');
-      final actual = await activity_methods.activityListRepoNotificationsForAuthenticatedUser(
+      final example =
+          MethodExample('activityListRepoNotificationsForAuthenticatedUser');
+      final actual = await activity_methods
+          .activityListRepoNotificationsForAuthenticatedUser(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -289,25 +341,34 @@ void main() {
     });
 
     test('activityListReposStarredByAuthenticatedUser', () async {
-      final example = MethodExample('activityListReposStarredByAuthenticatedUser');
-      final actual = await activity_methods.activityListReposStarredByAuthenticatedUser(
+      final example =
+          MethodExample('activityListReposStarredByAuthenticatedUser');
+      final actual =
+          await activity_methods.activityListReposStarredByAuthenticatedUser(
         config,
-        sort: ActivityListReposStarredByAuthenticatedUserSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        sort:
+            ActivityListReposStarredByAuthenticatedUserSort.fromJson('created'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         perPage: 30,
         page: 1,
       );
       example.expectAnswer(actual);
     });
 
-    test('activityListReposStarredByAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('activityListReposStarredByAuthenticatedUser', '401');
+    test(
+        'activityListReposStarredByAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('activityListReposStarredByAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => activity_methods.activityListReposStarredByAuthenticatedUser(
           config,
-          sort: ActivityListReposStarredByAuthenticatedUserSort.fromJson('created'),
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          sort: ActivityListReposStarredByAuthenticatedUserSort.fromJson(
+              'created'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           perPage: 30,
           page: 1,
         ),
@@ -319,8 +380,10 @@ void main() {
       final actual = await activity_methods.activityListReposStarredByUser(
         config,
         username: 'Example Name',
-        sort: ActivityListReposStarredByAuthenticatedUserSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        sort:
+            ActivityListReposStarredByAuthenticatedUserSort.fromJson('created'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         perPage: 30,
         page: 1,
       );
@@ -350,7 +413,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('activityListStargazersForRepo answers 422 with its declared error body', () async {
+    test(
+        'activityListStargazersForRepo answers 422 with its declared error body',
+        () async {
       final example = MethodExample('activityListStargazersForRepo', '422');
       await example.expectError(
         422,
@@ -365,16 +430,25 @@ void main() {
     });
 
     test('activityListWatchedReposForAuthenticatedUser', () async {
-      final example = MethodExample('activityListWatchedReposForAuthenticatedUser');
-      final actual = await activity_methods.activityListWatchedReposForAuthenticatedUser(config, perPage: 30, page: 1);
+      final example =
+          MethodExample('activityListWatchedReposForAuthenticatedUser');
+      final actual = await activity_methods
+          .activityListWatchedReposForAuthenticatedUser(config,
+              perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('activityListWatchedReposForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('activityListWatchedReposForAuthenticatedUser', '401');
+    test(
+        'activityListWatchedReposForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('activityListWatchedReposForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => activity_methods.activityListWatchedReposForAuthenticatedUser(config, perPage: 30, page: 1),
+        () => activity_methods.activityListWatchedReposForAuthenticatedUser(
+            config,
+            perPage: 30,
+            page: 1),
       );
     });
 
@@ -400,11 +474,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('activityMarkNotificationsAsRead answers 401 with its declared error body', () async {
+    test(
+        'activityMarkNotificationsAsRead answers 401 with its declared error body',
+        () async {
       final example = MethodExample('activityMarkNotificationsAsRead', '401');
       await example.expectError(
         401,
-        () => activity_methods.activityMarkNotificationsAsRead(config, lastReadAt: '2022-06-10T00:00:00Z', read: true),
+        () => activity_methods.activityMarkNotificationsAsRead(config,
+            lastReadAt: '2022-06-10T00:00:00Z', read: true),
       );
     });
 
@@ -427,9 +504,11 @@ void main() {
       await activity_methods.activityMarkThreadAsRead(config, threadId: 1);
     });
 
-    test('activityMarkThreadAsRead answers 403 with its declared error body', () async {
+    test('activityMarkThreadAsRead answers 403 with its declared error body',
+        () async {
       final example = MethodExample('activityMarkThreadAsRead', '403');
-      await example.expectError(403, () => activity_methods.activityMarkThreadAsRead(config, threadId: 1));
+      await example.expectError(403,
+          () => activity_methods.activityMarkThreadAsRead(config, threadId: 1));
     });
 
     test('activitySetRepoSubscription', () async {
@@ -446,39 +525,53 @@ void main() {
 
     test('activitySetThreadSubscription', () async {
       final example = MethodExample('activitySetThreadSubscription');
-      final actual = await activity_methods.activitySetThreadSubscription(config, threadId: 1, ignored: false);
+      final actual = await activity_methods
+          .activitySetThreadSubscription(config, threadId: 1, ignored: false);
       example.expectAnswer(actual);
     });
 
-    test('activitySetThreadSubscription answers 401 with its declared error body', () async {
+    test(
+        'activitySetThreadSubscription answers 401 with its declared error body',
+        () async {
       final example = MethodExample('activitySetThreadSubscription', '401');
       await example.expectError(
         401,
-        () => activity_methods.activitySetThreadSubscription(config, threadId: 1, ignored: false),
+        () => activity_methods.activitySetThreadSubscription(config,
+            threadId: 1, ignored: false),
       );
     });
 
     test('activityStarRepoForAuthenticatedUser', () async {
-      await activity_methods.activityStarRepoForAuthenticatedUser(config, owner: 'octocat', repo: 'Hello-World');
+      await activity_methods.activityStarRepoForAuthenticatedUser(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
-    test('activityStarRepoForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('activityStarRepoForAuthenticatedUser', '401');
+    test(
+        'activityStarRepoForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('activityStarRepoForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => activity_methods.activityStarRepoForAuthenticatedUser(config, owner: 'octocat', repo: 'Hello-World'),
+        () => activity_methods.activityStarRepoForAuthenticatedUser(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('activityUnstarRepoForAuthenticatedUser', () async {
-      await activity_methods.activityUnstarRepoForAuthenticatedUser(config, owner: 'octocat', repo: 'Hello-World');
+      await activity_methods.activityUnstarRepoForAuthenticatedUser(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
-    test('activityUnstarRepoForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('activityUnstarRepoForAuthenticatedUser', '401');
+    test(
+        'activityUnstarRepoForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('activityUnstarRepoForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => activity_methods.activityUnstarRepoForAuthenticatedUser(config, owner: 'octocat', repo: 'Hello-World'),
+        () => activity_methods.activityUnstarRepoForAuthenticatedUser(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
   });

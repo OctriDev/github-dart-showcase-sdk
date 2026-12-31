@@ -83,15 +83,18 @@ Future<List<Issue>> issuesList(ClientConfig config,
             'page': page
           },
           operationId: 'issuesList',
-          fromJsonRaw: (value) => (value as List).map((item) => Issue.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Issue.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List issues in an organization assigned to the authenticated user. &gt; [!NOTE] &gt; GitHub's REST API considers
 /// every pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return
@@ -160,12 +163,15 @@ Future<List<Issue>> issuesListForOrg(ClientConfig config,
             'page': page
           },
           operationId: 'issuesListForOrg',
-          fromJsonRaw: (value) => (value as List).map((item) => Issue.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Issue.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Lists the [available
 /// assignees](https://docs.github.com/articles/assigning-issues-and-pull-requests-to-other-github-users/) for issues in
@@ -188,20 +194,22 @@ Future<List<SimpleUser>> issuesListAssignees(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SimpleUser>>('GET',
+  return (await sdkRequest<List<SimpleUser>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/assignees',
+              '/${SdkUtils.pathSegment('repo', repo)}/assignees',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'issuesListAssignees',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Checks whether a user can be assigned to issues in a repository. Use `owner` and `repo` to identify the repository
 /// and `assignee` to identify the user; a 204 response has no body when assignment is allowed.
@@ -217,18 +225,20 @@ Future<void> issuesCheckUserCanBeAssigned(ClientConfig config,
     required String repo,
     required String assignee,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/assignees'
-'/${SdkUtils.pathSegment('assignee', assignee)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/assignees'
+              '/${SdkUtils.pathSegment('assignee', assignee)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'issuesCheckUserCanBeAssigned',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// List issues in a repository. Only open issues will be listed. &gt; [!NOTE] &gt; GitHub's REST API considers every
 /// pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both
@@ -302,9 +312,10 @@ Future<List<Issue>> issuesListForRepo(ClientConfig config,
     sdkValidateDateTime('since', since);
   }
 
-  return (await sdkRequest<List<Issue>>('GET',
+  return (await sdkRequest<List<Issue>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues',
           config: config,
           query: {
             'milestone': milestone,
@@ -322,16 +333,20 @@ Future<List<Issue>> issuesListForRepo(ClientConfig config,
             'page': page
           },
           operationId: 'issuesListForRepo',
-          fromJsonRaw: (value) => (value as List).map((item) => Issue.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Issue.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '301': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates an issue in a repository. Provide a `title`; you can also include a body, labels, assignees, milestone,
 /// issue type, parent issue, or issue field values. Creating an issue triggers notifications, and creating content too
@@ -392,9 +407,10 @@ Future<Issue> issuesCreate(ClientConfig config,
     String? type,
     int? parentIssueId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Issue>('POST',
+  return (await sdkRequest<Issue>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues',
           config: config,
           body: {
             'title': title,
@@ -411,16 +427,21 @@ Future<Issue> issuesCreate(ClientConfig config,
           fromJsonRaw: (value) => Issue.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// You can use the REST API to list comments on issues and pull requests for a repository. Every pull request is an
 /// issue, but not every issue is a pull request. By default, issue comments are ordered by ascending ID. This endpoint
@@ -462,9 +483,10 @@ Future<List<IssueComment>> issuesListCommentsForRepo(ClientConfig config,
     sdkValidateDateTime('since', since);
   }
 
-  return (await sdkRequest<List<IssueComment>>('GET',
+  return (await sdkRequest<List<IssueComment>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues/comments',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues/comments',
           config: config,
           query: {
             'sort': sort,
@@ -474,17 +496,19 @@ Future<List<IssueComment>> issuesListCommentsForRepo(ClientConfig config,
             'page': page
           },
           operationId: 'issuesListCommentsForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => IssueComment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map(
+                  (item) => IssueComment.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// You can use the REST API to get comments on issues and pull requests. Every pull request is an issue, but not every
 /// issue is a pull request. This endpoint supports the following custom media types. For more information, see "[Media
@@ -505,18 +529,21 @@ Future<IssueComment> issuesGetComment(ClientConfig config,
     required String repo,
     required int commentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<IssueComment>('GET',
+  return (await sdkRequest<IssueComment>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           operationId: 'issuesGetComment',
-          fromJsonRaw: (value) => IssueComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IssueComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// You can use the REST API to update comments on issues and pull requests. Every pull request is an issue, but not
 /// every issue is a pull request. This endpoint supports the following custom media types. For more information, see
@@ -539,19 +566,23 @@ Future<IssueComment> issuesUpdateComment(ClientConfig config,
     required int commentId,
     required String body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<IssueComment>('PATCH',
+  return (await sdkRequest<IssueComment>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           body: {'body': body},
           operationId: 'issuesUpdateComment',
-          fromJsonRaw: (value) => IssueComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IssueComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// You can use the REST API to delete comments on issues and pull requests. Every pull request is an issue, but not
 /// every issue is a pull request.
@@ -565,17 +596,17 @@ Future<void> issuesDeleteComment(ClientConfig config,
     required String repo,
     required int commentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'issuesDeleteComment',
           options: requestOptions))
       .data;
 }
-
 
 /// Pins an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to identify the comment to
 /// pin. The response includes the comment and details about who pinned it and when.
@@ -599,24 +630,26 @@ Future<IssueComment> issuesPinComment(ClientConfig config,
     required String repo,
     required int commentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<IssueComment>('PUT',
+  return (await sdkRequest<IssueComment>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/pin',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/pin',
           config: config,
           operationId: 'issuesPinComment',
-          fromJsonRaw: (value) => IssueComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IssueComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Removes the pin from an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to identify
 /// the comment whose pin you want to remove.
@@ -632,24 +665,25 @@ Future<void> issuesUnpinComment(ClientConfig config,
     required String repo,
     required int commentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/pin',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/pin',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'issuesUnpinComment',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists issue events for a repository, including event details and associated issue information. Use `page` and
 /// `per_page` to paginate the results.
@@ -673,20 +707,23 @@ Future<List<IssueEvent>> issuesListEventsForRepo(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<IssueEvent>>('GET',
+  return (await sdkRequest<List<IssueEvent>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues/events',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues/events',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'issuesListEventsForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => IssueEvent.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => IssueEvent.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Retrieves a single issue event from a repository by its event identifier. Use `event_id` to select the event and
 /// `owner` and `repo` to identify the repository.
@@ -701,22 +738,23 @@ Future<IssueEvent> issuesGetEvent(ClientConfig config,
     required String repo,
     required int eventId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<IssueEvent>('GET',
+  return (await sdkRequest<IssueEvent>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues/events'
-'/${SdkUtils.pathSegment('event_id', eventId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues/events'
+              '/${SdkUtils.pathSegment('event_id', eventId)}',
           config: config,
           operationId: 'issuesGetEvent',
-          fromJsonRaw: (value) => IssueEvent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IssueEvent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieves an issue from a repository by its issue number. Use `owner`, `repo`, and `issue_number` to identify the
 /// repository and issue; the response may also represent a pull request. Transferred issues return a 301 redirect,
@@ -752,22 +790,22 @@ Future<Issue> issuesGet(ClientConfig config,
     required String repo,
     required int issueNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Issue>('GET',
+  return (await sdkRequest<Issue>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}',
           config: config,
           operationId: 'issuesGet',
           fromJsonRaw: (value) => Issue.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the title, body, state, assignees, labels, milestone, type, or field values of an issue. Supply only the
 /// properties you want to change; `state_reason` applies only when you change `state`, and `duplicate_issue_id` applies
@@ -829,10 +867,11 @@ Future<IssuesUpdateResponse> issuesUpdate(ClientConfig config,
     List<IssuesUpdateRequestBodyIssueFieldValuesItem>? issueFieldValues,
     IssuesUpdateRequestType? type,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<IssuesUpdateResponse>('PATCH',
+  return (await sdkRequest<IssuesUpdateResponse>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}',
           config: config,
           body: {
             'title': SdkUtils.optional(title),
@@ -848,19 +887,25 @@ Future<IssuesUpdateResponse> issuesUpdate(ClientConfig config,
             'type': SdkUtils.optional(type)
           },
           operationId: 'issuesUpdate',
-          fromJsonRaw: (value) => IssuesUpdateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IssuesUpdateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '301': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Adds up to 10 assignees to an issue. Users already assigned to an issue are not replaced.
 ///
@@ -877,10 +922,11 @@ Future<Issue> issuesAddAssignees(ClientConfig config,
     required int issueNumber,
     List<IssuesAddAssigneesRequestAssigneesItem>? assignees,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Issue>('POST',
+  return (await sdkRequest<Issue>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/assignees',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/assignees',
           config: config,
           body: {'assignees': SdkUtils.optional(assignees)},
           operationId: 'issuesAddAssignees',
@@ -888,7 +934,6 @@ Future<Issue> issuesAddAssignees(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Removes specified assignees from an issue in a repository. Use `assignees` to identify the usernames to remove;
 /// users without push access cannot remove assignees, and those changes are silently ignored.
@@ -908,10 +953,11 @@ Future<Issue> issuesRemoveAssignees(ClientConfig config,
     required int issueNumber,
     List<String>? assignees,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Issue>('DELETE',
+  return (await sdkRequest<Issue>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/assignees',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/assignees',
           config: config,
           body: {'assignees': SdkUtils.optional(assignees)},
           operationId: 'issuesRemoveAssignees',
@@ -919,7 +965,6 @@ Future<Issue> issuesRemoveAssignees(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Checks whether a user can be assigned to a specific issue in a repository. Use `assignee` to identify the user and
 /// the repository and issue parameters to specify where you want to assign them.
@@ -937,19 +982,21 @@ Future<void> issuesCheckUserCanBeAssignedToIssue(ClientConfig config,
     required int issueNumber,
     required String assignee,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/assignees'
-'/${SdkUtils.pathSegment('assignee', assignee)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/assignees'
+              '/${SdkUtils.pathSegment('assignee', assignee)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'issuesCheckUserCanBeAssignedToIssue',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Lists comments on an issue or pull request in a repository, ordered by ascending comment ID. Use `since` to filter
 /// by update time and `page` with `per_page` to paginate results; the response can include raw Markdown, plain text, or
@@ -993,24 +1040,27 @@ Future<List<IssueComment>> issuesListComments(ClientConfig config,
     sdkValidateDateTime('since', since);
   }
 
-  return (await sdkRequest<List<IssueComment>>('GET',
+  return (await sdkRequest<List<IssueComment>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/comments',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/comments',
           config: config,
           query: {'since': since, 'per_page': perPage, 'page': page},
           operationId: 'issuesListComments',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => IssueComment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map(
+                  (item) => IssueComment.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a comment on an issue or pull request in a repository. Provide the comment contents in `body`; creating a
 /// comment triggers notifications, and creating content too quickly may result in secondary rate limiting. The response
@@ -1044,24 +1094,29 @@ Future<IssueComment> issuesCreateComment(ClientConfig config,
     required int issueNumber,
     required String body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<IssueComment>('POST',
+  return (await sdkRequest<IssueComment>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/comments',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/comments',
           config: config,
           body: {'body': body},
           operationId: 'issuesCreateComment',
-          fromJsonRaw: (value) => IssueComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IssueComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the issues that block a specified issue in a repository. Use `page` and `per_page` to paginate the results;
 /// returned issues include their issue details.
@@ -1095,24 +1150,29 @@ Future<List<Issue>> issuesListDependenciesBlockedBy(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Issue>>('GET',
+  return (await sdkRequest<List<Issue>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/dependencies'
-'/blocked_by',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/dependencies'
+              '/blocked_by',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'issuesListDependenciesBlockedBy',
-          fromJsonRaw: (value) => (value as List).map((item) => Issue.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Issue.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '301': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Adds a “blocked by” dependency between an issue and another issue in a repository. Provide the blocking issue's ID
 /// in `issue_id`; creating content too quickly may result in secondary rate limiting.
@@ -1141,26 +1201,31 @@ Future<Issue> issuesAddBlockedByDependency(ClientConfig config,
     required int issueNumber,
     required int issueId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Issue>('POST',
+  return (await sdkRequest<Issue>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/dependencies'
-'/blocked_by',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/dependencies'
+              '/blocked_by',
           config: config,
           body: {'issue_id': issueId},
           operationId: 'issuesAddBlockedByDependency',
           fromJsonRaw: (value) => Issue.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '301': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Removes a blocking dependency from an issue in a repository. Specify the issue being blocked with `issue_number` and
 /// the blocking issue with `issue_id`; removing content too quickly may result in secondary rate limiting.
@@ -1189,26 +1254,26 @@ Future<Issue> issuesRemoveDependencyBlockedBy(ClientConfig config,
     required int issueNumber,
     required int issueId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Issue>('DELETE',
+  return (await sdkRequest<Issue>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/dependencies'
-'/blocked_by/${SdkUtils.pathSegment('issue_id', issueId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/dependencies'
+              '/blocked_by/${SdkUtils.pathSegment('issue_id', issueId)}',
           config: config,
           operationId: 'issuesRemoveDependencyBlockedBy',
           fromJsonRaw: (value) => Issue.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists the issues that a specified issue blocks in a repository. Use `page` and `per_page` to paginate the results;
 /// returned issues include their issue details.
@@ -1242,24 +1307,29 @@ Future<List<Issue>> issuesListDependenciesBlocking(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Issue>>('GET',
+  return (await sdkRequest<List<Issue>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/dependencies'
-'/blocking',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/dependencies'
+              '/blocking',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'issuesListDependenciesBlocking',
-          fromJsonRaw: (value) => (value as List).map((item) => Issue.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Issue.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '301': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue,
 /// and paginate the results with `page` and `per_page`.
@@ -1285,19 +1355,23 @@ Future<List<IssueEventForIssue>> issuesListEvents(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<IssueEventForIssue>>('GET',
+  return (await sdkRequest<List<IssueEventForIssue>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/events',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/events',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'issuesListEvents',
-          fromJsonRaw: (value) => (value as List).map((item) => IssueEventForIssue.fromJson(item)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => IssueEventForIssue.fromJson(item))
+              .toList(),
           options: requestOptions,
-          errors: {'410': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
 /// issue, and paginate the results with `page` and `per_page`.
@@ -1316,34 +1390,38 @@ Future<List<IssueEventForIssue>> issuesListEvents(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<IssueFieldValue>>
-    issuesListIssueFieldValuesForIssue(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int issueNumber,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<IssueFieldValue>>('GET',
+Future<List<IssueFieldValue>> issuesListIssueFieldValuesForIssue(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int issueNumber,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<IssueFieldValue>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}'
-'/issue-field-values',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}'
+              '/issue-field-values',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'issuesListIssueFieldValuesForIssue',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => IssueFieldValue.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  IssueFieldValue.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '301': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Add custom field values to an issue. You can set values for organization-level issue fields that have been defined
 /// for the repository's organization. Adding an empty array will clear all existing field values for the issue. This
@@ -1369,34 +1447,41 @@ Future<List<IssueFieldValue>> issuesAddIssueFieldValues(ClientConfig config,
     {required String owner,
     required String repo,
     required int issueNumber,
-    List<IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem>? issueFieldValues,
+    List<IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem>?
+        issueFieldValues,
     RequestOptions? requestOptions}) async {
   if (issueFieldValues != null) {
     validateItems('issue_field_values', issueFieldValues, max: 25);
   }
 
-  return (await sdkRequest<List<IssueFieldValue>>('POST',
+  return (await sdkRequest<List<IssueFieldValue>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}'
-'/issue-field-values',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}'
+              '/issue-field-values',
           config: config,
           body: {'issue_field_values': SdkUtils.optional(issueFieldValues)},
           operationId: 'issuesAddIssueFieldValues',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => IssueFieldValue.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  IssueFieldValue.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Set custom field values for an issue, replacing any existing values. You can set values for organization-level issue
 /// fields that have been defined for the repository's organization. This endpoint supports the following field data
@@ -1424,34 +1509,41 @@ Future<List<IssueFieldValue>> issuesSetIssueFieldValues(ClientConfig config,
     {required String owner,
     required String repo,
     required int issueNumber,
-    List<IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem>? issueFieldValues,
+    List<IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem>?
+        issueFieldValues,
     RequestOptions? requestOptions}) async {
   if (issueFieldValues != null) {
     validateItems('issue_field_values', issueFieldValues, max: 25);
   }
 
-  return (await sdkRequest<List<IssueFieldValue>>('PUT',
+  return (await sdkRequest<List<IssueFieldValue>>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}'
-'/issue-field-values',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}'
+              '/issue-field-values',
           config: config,
           body: {'issue_field_values': SdkUtils.optional(issueFieldValues)},
           operationId: 'issuesSetIssueFieldValues',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => IssueFieldValue.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  IssueFieldValue.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Remove a specific custom field value from an issue. Only users with push access to the repository can delete issue
 /// field values. If you don't have the proper permissions, you'll receive a `403 Forbidden` response. If the specified
@@ -1474,25 +1566,27 @@ Future<void> issuesDeleteIssueFieldValue(ClientConfig config,
     required int issueNumber,
     required int issueFieldId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}'
-'/issue-field-values'
-'/${SdkUtils.pathSegment('issue_field_id', issueFieldId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}'
+              '/issue-field-values'
+              '/${SdkUtils.pathSegment('issue_field_id', issueFieldId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'issuesDeleteIssueFieldValue',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue,
 /// and paginate the results with `page` and `per_page`.
@@ -1518,23 +1612,28 @@ Future<List<Label>> issuesListLabelsOnIssue(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Label>>('GET',
+  return (await sdkRequest<List<Label>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/labels',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/labels',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'issuesListLabelsOnIssue',
-          fromJsonRaw: (value) => (value as List).map((item) => Label.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Label.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '301': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Adds labels to an issue without removing its existing labels. Supply label names directly or use an object payload
 /// with a `labels` array; label objects can include `rationale`, `suggest`, and `confidence`. A suggested label is
@@ -1552,24 +1651,27 @@ Future<List<Label>> issuesAddLabels(ClientConfig config,
     required int issueNumber,
     IssuesAddLabelsBody? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Label>>('POST',
+  return (await sdkRequest<List<Label>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/labels',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/labels',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'issuesAddLabels',
-          fromJsonRaw: (value) => (value as List).map((item) => Label.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Label.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Replaces all labels on an issue with the labels in your request. Supply the label names in a `labels` array or as a
 /// direct array; unlike adding labels, this operation removes labels that are not included in the request.
@@ -1586,24 +1688,27 @@ Future<List<Label>> issuesSetLabels(ClientConfig config,
     required int issueNumber,
     IssuesSetLabelsBody? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Label>>('PUT',
+  return (await sdkRequest<List<Label>>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/labels',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/labels',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'issuesSetLabels',
-          fromJsonRaw: (value) => (value as List).map((item) => Label.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Label.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Removes all labels from an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue
 /// whose labels you want to clear.
@@ -1619,22 +1724,22 @@ Future<void> issuesRemoveAllLabels(ClientConfig config,
     required String repo,
     required int issueNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/labels',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/labels',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'issuesRemoveAllLabels',
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Removes a specified label from an issue and returns the labels that remain. Use `owner`, `repo`, and `issue_number`
 /// to identify the issue, and `name` to select the label to remove.
@@ -1652,23 +1757,25 @@ Future<List<Label>> issuesRemoveLabel(ClientConfig config,
     required int issueNumber,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Label>>('DELETE',
+  return (await sdkRequest<List<Label>>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/labels'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/labels'
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'issuesRemoveLabel',
-          fromJsonRaw: (value) => (value as List).map((item) => Label.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Label.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Locks the conversation on an issue or pull request in a repository. Use `owner`, `repo`, and `issue_number` to
 /// identify the conversation, and set `lock_reason` to explain the lock. Users with push access can lock conversations;
@@ -1691,24 +1798,28 @@ Future<void> issuesLock(ClientConfig config,
     required int issueNumber,
     IssuesLockRequestBodyLockReason? lockReason,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/lock',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/lock',
           config: config,
           body: {'lock_reason': SdkUtils.optional(lockReason)},
           decoder: SdkResponseDecoder.empty,
           operationId: 'issuesLock',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Users with push access can unlock an issue's conversation.
 ///
@@ -1721,21 +1832,21 @@ Future<void> issuesUnlock(ClientConfig config,
     required String repo,
     required int issueNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/lock',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/lock',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'issuesUnlock',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieves the parent issue of a sub-issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
 /// sub-issue; the selected media type controls which representation of the parent's Markdown body is included.
@@ -1759,22 +1870,22 @@ Future<Issue> issuesGetParent(ClientConfig config,
     required String repo,
     required int issueNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Issue>('GET',
+  return (await sdkRequest<Issue>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/parent',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/parent',
           config: config,
           operationId: 'issuesGetParent',
           fromJsonRaw: (value) => Issue.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue,
 /// then use `page` and `per_page` to paginate the results.
@@ -1808,23 +1919,28 @@ Future<List<Issue>> issuesListRelatesTo(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Issue>>('GET',
+  return (await sdkRequest<List<Issue>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/relates_to',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/relates_to',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'issuesListRelatesTo',
-          fromJsonRaw: (value) => (value as List).map((item) => Issue.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Issue.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '301': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Adds a relationship marking one issue as related to another issue in a repository. Identify the issue with `owner`,
 /// `repo`, and `issue_number`, and provide the related issue's `issue_id` in the request body. Creating content too
@@ -1854,25 +1970,30 @@ Future<Issue> issuesAddRelatesTo(ClientConfig config,
     required int issueNumber,
     required int issueId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Issue>('POST',
+  return (await sdkRequest<Issue>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/relates_to',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/relates_to',
           config: config,
           body: {'issue_id': issueId},
           operationId: 'issuesAddRelatesTo',
           fromJsonRaw: (value) => Issue.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '301': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Removes the related-issue relationship between two issues in a repository. Use `owner`, `repo`, `issue_number`, and
 /// `issue_id` to identify the issue pair whose relationship you want to remove.
@@ -1901,25 +2022,25 @@ Future<Issue> issuesRemoveRelatesTo(ClientConfig config,
     required int issueNumber,
     required int issueId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Issue>('DELETE',
+  return (await sdkRequest<Issue>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/relates_to'
-'/${SdkUtils.pathSegment('issue_id', issueId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/relates_to'
+              '/${SdkUtils.pathSegment('issue_id', issueId)}',
           config: config,
           operationId: 'issuesRemoveRelatesTo',
           fromJsonRaw: (value) => Issue.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// You can use the REST API to remove a sub-issue from an issue. Removing content too quickly using this endpoint may
 /// result in secondary rate limiting. For more information, see "[Rate limits for the
@@ -1946,23 +2067,26 @@ Future<Issue> issuesRemoveSubIssue(ClientConfig config,
     required int issueNumber,
     required int subIssueId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Issue>('DELETE',
+  return (await sdkRequest<Issue>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/sub_issue',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/sub_issue',
           config: config,
           body: {'sub_issue_id': subIssueId},
           operationId: 'issuesRemoveSubIssue',
           fromJsonRaw: (value) => Issue.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and `issue_number` to select the
 /// parent issue, and `page` and `per_page` to paginate the results.
@@ -1996,22 +2120,26 @@ Future<List<Issue>> issuesListSubIssues(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Issue>>('GET',
+  return (await sdkRequest<List<Issue>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/sub_issues',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/sub_issues',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'issuesListSubIssues',
-          fromJsonRaw: (value) => (value as List).map((item) => Issue.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Issue.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Adds an existing issue as a sub-issue of a parent issue in a repository. Provide the sub-issue's `sub_issue_id`; it
 /// must belong to the same repository owner as the parent, and `replace_parent` transfers it from its current parent
@@ -2046,10 +2174,11 @@ Future<Issue> issuesAddSubIssue(ClientConfig config,
     required int subIssueId,
     bool? replaceParent,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Issue>('POST',
+  return (await sdkRequest<Issue>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/sub_issues',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/sub_issues',
           config: config,
           body: {
             'sub_issue_id': subIssueId,
@@ -2059,14 +2188,17 @@ Future<Issue> issuesAddSubIssue(ClientConfig config,
           fromJsonRaw: (value) => Issue.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// You can use the REST API to reprioritize a sub-issue to a different position in the parent list.
 ///
@@ -2087,11 +2219,12 @@ Future<Issue> issuesReprioritizeSubIssue(ClientConfig config,
     int? afterId,
     int? beforeId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Issue>('PATCH',
+  return (await sdkRequest<Issue>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/sub_issues'
-'/priority',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/sub_issues'
+              '/priority',
           config: config,
           body: {
             'sub_issue_id': subIssueId,
@@ -2102,14 +2235,17 @@ Future<Issue> issuesReprioritizeSubIssue(ClientConfig config,
           fromJsonRaw: (value) => Issue.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields,
 /// assignees, or closed state that a maintainer can approve or dismiss. By default only pending suggestions are
@@ -2141,10 +2277,11 @@ Future<List<IssueSuggestion>> issuesListSuggestions(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<IssueSuggestion>>('GET',
+  return (await sdkRequest<List<IssueSuggestion>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/suggestions',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/suggestions',
           config: config,
           query: {
             'state': state,
@@ -2153,17 +2290,19 @@ Future<List<IssueSuggestion>> issuesListSuggestions(ClientConfig config,
             'page': page
           },
           operationId: 'issuesListSuggestions',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => IssueSuggestion.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  IssueSuggestion.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Approves a pending suggestion on an issue. Applies the proposed change (creating the corresponding timeline event),
 /// transitions the suggestion to `approved`, and dismisses any competing pending suggestions for the same change.
@@ -2183,23 +2322,25 @@ Future<IssueSuggestion> issuesApproveSuggestion(ClientConfig config,
     required int issueNumber,
     required int suggestionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<IssueSuggestion>('POST',
+  return (await sdkRequest<IssueSuggestion>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/suggestions'
-'/${SdkUtils.pathSegment('suggestion_id', suggestionId)}/approve',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/suggestions'
+              '/${SdkUtils.pathSegment('suggestion_id', suggestionId)}/approve',
           config: config,
           operationId: 'issuesApproveSuggestion',
-          fromJsonRaw: (value) => IssueSuggestion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IssueSuggestion.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Dismisses a pending suggestion on an issue. Transitions the suggestion to `dismissed` without applying any change or
 /// creating a timeline event. Requires triage access to the repository. This endpoint only supports issues, not pull
@@ -2216,23 +2357,25 @@ Future<IssueSuggestion> issuesDismissSuggestion(ClientConfig config,
     required int issueNumber,
     required int suggestionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<IssueSuggestion>('POST',
+  return (await sdkRequest<IssueSuggestion>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/suggestions'
-'/${SdkUtils.pathSegment('suggestion_id', suggestionId)}/dismiss',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/suggestions'
+              '/${SdkUtils.pathSegment('suggestion_id', suggestionId)}/dismiss',
           config: config,
           operationId: 'issuesDismissSuggestion',
-          fromJsonRaw: (value) => IssueSuggestion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IssueSuggestion.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page` and
 /// `per_page` to paginate the results.
@@ -2253,32 +2396,37 @@ Future<IssueSuggestion> issuesDismissSuggestion(ClientConfig config,
 ///   -rest-api)."
 /// [exclude] A comma-separated list of timeline event names to exclude from the
 ///   response.
-Future<List<TimelineIssueEvents>>
-    issuesListEventsForTimeline(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int issueNumber,
-        int? perPage,
-        int? page,
-        String? exclude,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<TimelineIssueEvents>>('GET',
+Future<List<TimelineIssueEvents>> issuesListEventsForTimeline(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int issueNumber,
+    int? perPage,
+    int? page,
+    String? exclude,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<TimelineIssueEvents>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/issues'
-'/${SdkUtils.pathSegment('issue_number', issueNumber)}/timeline',
+              '/${SdkUtils.pathSegment('repo', repo)}/issues'
+              '/${SdkUtils.pathSegment('issue_number', issueNumber)}/timeline',
           config: config,
           query: {'per_page': perPage, 'page': page, 'exclude': exclude},
           operationId: 'issuesListEventsForTimeline',
-          fromJsonRaw: (value) => (value as List).map((item) => TimelineIssueEvents.fromJson(item)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => TimelineIssueEvents.fromJson(item))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '410': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use `page` and `per_page` to
 /// paginate the results.
@@ -2302,18 +2450,22 @@ Future<List<Label>> issuesListLabelsForRepo(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Label>>('GET',
+  return (await sdkRequest<List<Label>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/labels',
+              '/${SdkUtils.pathSegment('repo', repo)}/labels',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'issuesListLabelsForRepo',
-          fromJsonRaw: (value) => (value as List).map((item) => Label.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Label.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Creates a label for the specified repository with the given name and color. The name and color parameters are
 /// required. The color must be a valid [hexadecimal color code](http://www.color-hex.com/).
@@ -2338,9 +2490,10 @@ Future<Label> issuesCreateLabel(ClientConfig config,
     String? color,
     String? description,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Label>('POST',
+  return (await sdkRequest<Label>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/labels',
+              '/${SdkUtils.pathSegment('repo', repo)}/labels',
           config: config,
           body: {
             'name': name,
@@ -2351,12 +2504,13 @@ Future<Label> issuesCreateLabel(ClientConfig config,
           fromJsonRaw: (value) => Label.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a label from a repository by its name. Use `owner` and `repo` to identify the repository and `name` to
 /// specify the label.
@@ -2371,18 +2525,20 @@ Future<Label> issuesGetLabel(ClientConfig config,
     required String repo,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Label>('GET',
+  return (await sdkRequest<Label>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/labels'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/labels'
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'issuesGetLabel',
           fromJsonRaw: (value) => Label.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Updates a label in a repository using its current name. Supply any fields you want to change; all body fields are
 /// optional, and `description` can contain at most 100 characters. Set `archived` to archive or unarchive the label.
@@ -2415,10 +2571,11 @@ Future<Label> issuesUpdateLabel(ClientConfig config,
     String? description,
     bool? archived,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Label>('PATCH',
+  return (await sdkRequest<Label>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/labels'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/labels'
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           body: {
             'new_name': SdkUtils.optional(newName),
@@ -2431,7 +2588,6 @@ Future<Label> issuesUpdateLabel(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a label from a repository using its name. Identify the repository with `owner` and `repo`, and specify the
 /// label to remove with `name`.
@@ -2446,17 +2602,17 @@ Future<void> issuesDeleteLabel(ClientConfig config,
     required String repo,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/labels'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/labels'
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'issuesDeleteLabel',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists milestones for a repository. Filter by `state` and control ordering with `sort` and `direction`; use `page`
 /// and `per_page` to paginate the results.
@@ -2486,9 +2642,10 @@ Future<List<Milestone>> issuesListMilestones(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Milestone>>('GET',
+  return (await sdkRequest<List<Milestone>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/milestones',
+              '/${SdkUtils.pathSegment('repo', repo)}/milestones',
           config: config,
           query: {
             'state': state,
@@ -2498,14 +2655,15 @@ Future<List<Milestone>> issuesListMilestones(ClientConfig config,
             'page': page
           },
           operationId: 'issuesListMilestones',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Milestone.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Milestone.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Creates a milestone in a repository. Provide a `title` and optionally set its `state`, `description`, and `due_on`
 /// date. A 201 response returns the created milestone with its generated identifier and milestone details.
@@ -2533,9 +2691,10 @@ Future<Milestone> issuesCreateMilestone(ClientConfig config,
     sdkValidateDateTime('due_on', dueOn);
   }
 
-  return (await sdkRequest<Milestone>('POST',
+  return (await sdkRequest<Milestone>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/milestones',
+              '/${SdkUtils.pathSegment('repo', repo)}/milestones',
           config: config,
           body: {
             'title': title,
@@ -2544,15 +2703,17 @@ Future<Milestone> issuesCreateMilestone(ClientConfig config,
             'due_on': SdkUtils.optional(dueOn)
           },
           operationId: 'issuesCreateMilestone',
-          fromJsonRaw: (value) => Milestone.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Milestone.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets a milestone using the given milestone number.
 ///
@@ -2565,18 +2726,21 @@ Future<Milestone> issuesGetMilestone(ClientConfig config,
     required String repo,
     required int milestoneNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Milestone>('GET',
+  return (await sdkRequest<Milestone>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/milestones'
-'/${SdkUtils.pathSegment('milestone_number', milestoneNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/milestones'
+              '/${SdkUtils.pathSegment('milestone_number', milestoneNumber)}',
           config: config,
           operationId: 'issuesGetMilestone',
-          fromJsonRaw: (value) => Milestone.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Milestone.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Updates an existing milestone in a repository. Identify it with `milestone_number` and provide only the milestone
 /// properties you want to change; `state` can be `open` or `closed`.
@@ -2604,10 +2768,11 @@ Future<Milestone> issuesUpdateMilestone(ClientConfig config,
     sdkValidateDateTime('due_on', dueOn);
   }
 
-  return (await sdkRequest<Milestone>('PATCH',
+  return (await sdkRequest<Milestone>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/milestones'
-'/${SdkUtils.pathSegment('milestone_number', milestoneNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/milestones'
+              '/${SdkUtils.pathSegment('milestone_number', milestoneNumber)}',
           config: config,
           body: {
             'title': SdkUtils.optional(title),
@@ -2616,11 +2781,11 @@ Future<Milestone> issuesUpdateMilestone(ClientConfig config,
             'due_on': SdkUtils.optional(dueOn)
           },
           operationId: 'issuesUpdateMilestone',
-          fromJsonRaw: (value) => Milestone.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Milestone.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a milestone using the given milestone number.
 ///
@@ -2633,18 +2798,20 @@ Future<void> issuesDeleteMilestone(ClientConfig config,
     required String repo,
     required int milestoneNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/milestones'
-'/${SdkUtils.pathSegment('milestone_number', milestoneNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/milestones'
+              '/${SdkUtils.pathSegment('milestone_number', milestoneNumber)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'issuesDeleteMilestone',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Lists labels for issues in a milestone.
 ///
@@ -2667,18 +2834,20 @@ Future<List<Label>> issuesListLabelsForMilestone(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Label>>('GET',
+  return (await sdkRequest<List<Label>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/milestones'
-'/${SdkUtils.pathSegment('milestone_number', milestoneNumber)}/labels',
+              '/${SdkUtils.pathSegment('repo', repo)}/milestones'
+              '/${SdkUtils.pathSegment('milestone_number', milestoneNumber)}/labels',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'issuesListLabelsForMilestone',
-          fromJsonRaw: (value) => (value as List).map((item) => Label.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Label.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// List issues across owned and member repositories assigned to the authenticated user. &gt; [!NOTE] &gt; GitHub's REST
 /// API considers every pull request an issue, but not every issue is a pull request. For this reason, "Issues"
@@ -2742,8 +2911,12 @@ Future<List<Issue>> issuesListForAuthenticatedUser(ClientConfig config,
             'page': page
           },
           operationId: 'issuesListForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Issue.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Issue.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

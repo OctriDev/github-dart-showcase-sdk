@@ -14,38 +14,48 @@ class ActionsSetSelectedReposForOrgSecretRequestBody implements SdkJsonModel {
   /// endpoints.
   final List<int> selectedRepositoryIds;
 
-  const ActionsSetSelectedReposForOrgSecretRequestBody({required this.selectedRepositoryIds});
+  const ActionsSetSelectedReposForOrgSecretRequestBody(
+      {required this.selectedRepositoryIds});
 
-  ActionsSetSelectedReposForOrgSecretRequestBody Function({List<int> selectedRepositoryIds}) get copyWith => _copyWith;
+  ActionsSetSelectedReposForOrgSecretRequestBody Function(
+      {List<int> selectedRepositoryIds}) get copyWith => _copyWith;
 
-  ActionsSetSelectedReposForOrgSecretRequestBody _copyWith({
-    Object? selectedRepositoryIds = sdkOmittedValue
-  }) => ActionsSetSelectedReposForOrgSecretRequestBody(
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>,
-  );
+  ActionsSetSelectedReposForOrgSecretRequestBody _copyWith(
+          {Object? selectedRepositoryIds = sdkOmittedValue}) =>
+      ActionsSetSelectedReposForOrgSecretRequestBody(
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<int>,
+      );
 
-  factory ActionsSetSelectedReposForOrgSecretRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsSetSelectedReposForOrgSecretRequestBody(
-    selectedRepositoryIds: sdkRequired<List<int>>(
-      (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'selected_repository_ids',
-    ),
-  ), json);
+  factory ActionsSetSelectedReposForOrgSecretRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsSetSelectedReposForOrgSecretRequestBody(
+            selectedRepositoryIds: sdkRequired<List<int>>(
+              (json['selected_repository_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'selected_repository_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'selected_repository_ids': selectedRepositoryIds,
-  };
+        'selected_repository_ids': selectedRepositoryIds,
+      };
 }
 
 class ActionsListOrgVariablesResponse implements SdkJsonModel {
   final int totalCount;
   final List<OrganizationActionsVariable> variables;
 
-  const ActionsListOrgVariablesResponse({required this.totalCount, required this.variables});
+  const ActionsListOrgVariablesResponse(
+      {required this.totalCount, required this.variables});
 
   ActionsListOrgVariablesResponse Function({
     int totalCount,
@@ -55,37 +65,49 @@ class ActionsListOrgVariablesResponse implements SdkJsonModel {
   ActionsListOrgVariablesResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? variables = sdkOmittedValue,
-  }) => ActionsListOrgVariablesResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    variables: identical(variables, sdkOmittedValue) ? this.variables : variables as List<OrganizationActionsVariable>,
-  );
+  }) =>
+      ActionsListOrgVariablesResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        variables: identical(variables, sdkOmittedValue)
+            ? this.variables
+            : variables as List<OrganizationActionsVariable>,
+      );
 
   factory ActionsListOrgVariablesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsListOrgVariablesResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    variables: sdkRequired<List<OrganizationActionsVariable>>(
-      (json['variables'] as List?)?.map(
-        (e) => OrganizationActionsVariable.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'variables',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          ActionsListOrgVariablesResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            variables: sdkRequired<List<OrganizationActionsVariable>>(
+              (json['variables'] as List?)
+                  ?.map((e) => OrganizationActionsVariable.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'variables',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'variables': variables.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'variables': variables.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ActionsCreateOrgVariableRequestBody implements SdkJsonModel {
   /// The name of the variable.
   final String name;
+
   /// The value of the variable.
   final String value;
+
   /// The type of repositories in the organization that can access the variable. `selected` means only the repositories
   /// specified by `selected_repository_ids` can access the variable.
   final ActionsCreateOrgVariableRequestBodyVisibility visibility;
+
   /// An array of repository ids that can access the organization variable. You can only provide a list of repository
   /// ids when the `visibility` is set to `selected`.
   final List<int>? selectedRepositoryIds;
@@ -109,54 +131,71 @@ class ActionsCreateOrgVariableRequestBody implements SdkJsonModel {
     Object? value = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? selectedRepositoryIds = sdkOmittedValue,
-  }) => ActionsCreateOrgVariableRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as ActionsCreateOrgVariableRequestBodyVisibility,
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>?,
-  );
+  }) =>
+      ActionsCreateOrgVariableRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as ActionsCreateOrgVariableRequestBodyVisibility,
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<int>?,
+      );
 
-  factory ActionsCreateOrgVariableRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsCreateOrgVariableRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-    visibility: sdkRequired<ActionsCreateOrgVariableRequestBodyVisibility>(
-      json['visibility'] != null
-        ? ActionsCreateOrgVariableRequestBodyVisibility.fromJson(json['visibility'] as String)
-        : null,
-      'visibility',
-    ),
-    selectedRepositoryIds: (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory ActionsCreateOrgVariableRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsCreateOrgVariableRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+            visibility:
+                sdkRequired<ActionsCreateOrgVariableRequestBodyVisibility>(
+              json['visibility'] != null
+                  ? ActionsCreateOrgVariableRequestBodyVisibility.fromJson(
+                      json['visibility'] as String)
+                  : null,
+              'visibility',
+            ),
+            selectedRepositoryIds: (json['selected_repository_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'value': value,
-    'visibility': visibility.toJson(),
-    if (selectedRepositoryIds case final value?) 'selected_repository_ids': value,
-  };
+        'name': name,
+        'value': value,
+        'visibility': visibility.toJson(),
+        if (selectedRepositoryIds case final value?)
+          'selected_repository_ids': value,
+      };
 }
 
 class ActionsUpdateOrgVariableRequestBody implements SdkJsonModel {
   /// The name of the variable.
   final String? name;
+
   /// The value of the variable.
   final String? value;
+
   /// The type of repositories in the organization that can access the variable. `selected` means only the repositories
   /// specified by `selected_repository_ids` can access the variable.
   final ActionsUpdateOrgVariableRequestBodyVisibility? visibility;
+
   /// An array of repository ids that can access the organization variable. You can only provide a list of repository
   /// ids when the `visibility` is set to `selected`.
   final List<int>? selectedRepositoryIds;
 
-  const ActionsUpdateOrgVariableRequestBody({this.name, this.value, this.visibility, this.selectedRepositoryIds});
+  const ActionsUpdateOrgVariableRequestBody(
+      {this.name, this.value, this.visibility, this.selectedRepositoryIds});
 
   ActionsUpdateOrgVariableRequestBody Function({
     String? name,
@@ -170,43 +209,57 @@ class ActionsUpdateOrgVariableRequestBody implements SdkJsonModel {
     Object? value = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? selectedRepositoryIds = sdkOmittedValue,
-  }) => ActionsUpdateOrgVariableRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as ActionsUpdateOrgVariableRequestBodyVisibility?,
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>?,
-  );
+  }) =>
+      ActionsUpdateOrgVariableRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as ActionsUpdateOrgVariableRequestBodyVisibility?,
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<int>?,
+      );
 
-  factory ActionsUpdateOrgVariableRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsUpdateOrgVariableRequestBody(
-    name: json['name'] as String?,
-    value: json['value'] as String?,
-    visibility: json['visibility'] != null
-      ? ActionsUpdateOrgVariableRequestBodyVisibility.fromJson(json['visibility'] as String)
-      : null,
-    selectedRepositoryIds: (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory ActionsUpdateOrgVariableRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsUpdateOrgVariableRequestBody(
+            name: json['name'] as String?,
+            value: json['value'] as String?,
+            visibility: json['visibility'] != null
+                ? ActionsUpdateOrgVariableRequestBodyVisibility.fromJson(
+                    json['visibility'] as String)
+                : null,
+            selectedRepositoryIds: (json['selected_repository_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (value case final value?) 'value': value,
-    if (visibility case final value?) 'visibility': value.toJson(),
-    if (selectedRepositoryIds case final value?) 'selected_repository_ids': value,
-  };
+        if (name case final value?) 'name': value,
+        if (value case final value?) 'value': value,
+        if (visibility case final value?) 'visibility': value.toJson(),
+        if (selectedRepositoryIds case final value?)
+          'selected_repository_ids': value,
+      };
 }
 
 class ActionsListSelectedReposForOrgVariableResponse implements SdkJsonModel {
   final int totalCount;
   final List<MinimalRepository> repositories;
 
-  const ActionsListSelectedReposForOrgVariableResponse({required this.totalCount, required this.repositories});
+  const ActionsListSelectedReposForOrgVariableResponse(
+      {required this.totalCount, required this.repositories});
 
   ActionsListSelectedReposForOrgVariableResponse Function({
     int totalCount,
@@ -216,102 +269,136 @@ class ActionsListSelectedReposForOrgVariableResponse implements SdkJsonModel {
   ActionsListSelectedReposForOrgVariableResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? repositories = sdkOmittedValue,
-  }) => ActionsListSelectedReposForOrgVariableResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    repositories: identical(
-      repositories,
-      sdkOmittedValue,
-    ) ? this.repositories : repositories as List<MinimalRepository>,
-  );
+  }) =>
+      ActionsListSelectedReposForOrgVariableResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        repositories: identical(
+          repositories,
+          sdkOmittedValue,
+        )
+            ? this.repositories
+            : repositories as List<MinimalRepository>,
+      );
 
-  factory ActionsListSelectedReposForOrgVariableResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsListSelectedReposForOrgVariableResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    repositories: sdkRequired<List<MinimalRepository>>(
-      (json['repositories'] as List?)?.map((e) => MinimalRepository.fromJson(e as Map<String, dynamic>)).toList(),
-      'repositories',
-    ),
-  ), json);
+  factory ActionsListSelectedReposForOrgVariableResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsListSelectedReposForOrgVariableResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            repositories: sdkRequired<List<MinimalRepository>>(
+              (json['repositories'] as List?)
+                  ?.map((e) =>
+                      MinimalRepository.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'repositories',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'repositories': repositories.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'repositories': repositories.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ActionsSetSelectedReposForOrgVariableRequestBody implements SdkJsonModel {
   /// The IDs of the repositories that can access the organization variable.
   final List<int> selectedRepositoryIds;
 
-  const ActionsSetSelectedReposForOrgVariableRequestBody({required this.selectedRepositoryIds});
+  const ActionsSetSelectedReposForOrgVariableRequestBody(
+      {required this.selectedRepositoryIds});
 
   ActionsSetSelectedReposForOrgVariableRequestBody Function(
-    {List<int> selectedRepositoryIds}
-  ) get copyWith => _copyWith;
+      {List<int> selectedRepositoryIds}) get copyWith => _copyWith;
 
-  ActionsSetSelectedReposForOrgVariableRequestBody _copyWith({
-    Object? selectedRepositoryIds = sdkOmittedValue
-  }) => ActionsSetSelectedReposForOrgVariableRequestBody(
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>,
-  );
+  ActionsSetSelectedReposForOrgVariableRequestBody _copyWith(
+          {Object? selectedRepositoryIds = sdkOmittedValue}) =>
+      ActionsSetSelectedReposForOrgVariableRequestBody(
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<int>,
+      );
 
-  factory ActionsSetSelectedReposForOrgVariableRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsSetSelectedReposForOrgVariableRequestBody(
-    selectedRepositoryIds: sdkRequired<List<int>>(
-      (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'selected_repository_ids',
-    ),
-  ), json);
+  factory ActionsSetSelectedReposForOrgVariableRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsSetSelectedReposForOrgVariableRequestBody(
+            selectedRepositoryIds: sdkRequired<List<int>>(
+              (json['selected_repository_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'selected_repository_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'selected_repository_ids': selectedRepositoryIds,
-  };
+        'selected_repository_ids': selectedRepositoryIds,
+      };
 }
 
 class ActionsListArtifactsForRepoResponse implements SdkJsonModel {
   final int totalCount;
   final List<Artifact> artifacts;
 
-  const ActionsListArtifactsForRepoResponse({required this.totalCount, required this.artifacts});
+  const ActionsListArtifactsForRepoResponse(
+      {required this.totalCount, required this.artifacts});
 
-  ActionsListArtifactsForRepoResponse Function({int totalCount, List<Artifact> artifacts}) get copyWith => _copyWith;
+  ActionsListArtifactsForRepoResponse Function(
+      {int totalCount, List<Artifact> artifacts}) get copyWith => _copyWith;
 
   ActionsListArtifactsForRepoResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? artifacts = sdkOmittedValue,
-  }) => ActionsListArtifactsForRepoResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    artifacts: identical(artifacts, sdkOmittedValue) ? this.artifacts : artifacts as List<Artifact>,
-  );
+  }) =>
+      ActionsListArtifactsForRepoResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        artifacts: identical(artifacts, sdkOmittedValue)
+            ? this.artifacts
+            : artifacts as List<Artifact>,
+      );
 
-  factory ActionsListArtifactsForRepoResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsListArtifactsForRepoResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    artifacts: sdkRequired<List<Artifact>>(
-      (json['artifacts'] as List?)?.map((e) => Artifact.fromJson(e as Map<String, dynamic>)).toList(),
-      'artifacts',
-    ),
-  ), json);
+  factory ActionsListArtifactsForRepoResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsListArtifactsForRepoResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            artifacts: sdkRequired<List<Artifact>>(
+              (json['artifacts'] as List?)
+                  ?.map((e) => Artifact.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'artifacts',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'artifacts': artifacts.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'artifacts': artifacts.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ActionsReRunJobForWorkflowRunRequestBody implements SdkJsonModel {
   /// Whether to enable debug logging for the re-run.
   final bool? enableDebugLogging;
+
   /// Whether to enable the debugger for the re-run of this job.
   final bool? enableDebugger;
 
-  const ActionsReRunJobForWorkflowRunRequestBody({this.enableDebugLogging, this.enableDebugger});
+  const ActionsReRunJobForWorkflowRunRequestBody(
+      {this.enableDebugLogging, this.enableDebugger});
 
   ActionsReRunJobForWorkflowRunRequestBody Function({
     bool? enableDebugLogging,
@@ -321,33 +408,43 @@ class ActionsReRunJobForWorkflowRunRequestBody implements SdkJsonModel {
   ActionsReRunJobForWorkflowRunRequestBody _copyWith({
     Object? enableDebugLogging = sdkOmittedValue,
     Object? enableDebugger = sdkOmittedValue,
-  }) => ActionsReRunJobForWorkflowRunRequestBody(
-    enableDebugLogging: identical(
-      enableDebugLogging,
-      sdkOmittedValue,
-    ) ? this.enableDebugLogging : enableDebugLogging as bool?,
-    enableDebugger: identical(enableDebugger, sdkOmittedValue) ? this.enableDebugger : enableDebugger as bool?,
-  );
+  }) =>
+      ActionsReRunJobForWorkflowRunRequestBody(
+        enableDebugLogging: identical(
+          enableDebugLogging,
+          sdkOmittedValue,
+        )
+            ? this.enableDebugLogging
+            : enableDebugLogging as bool?,
+        enableDebugger: identical(enableDebugger, sdkOmittedValue)
+            ? this.enableDebugger
+            : enableDebugger as bool?,
+      );
 
-  factory ActionsReRunJobForWorkflowRunRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsReRunJobForWorkflowRunRequestBody(
-    enableDebugLogging: json['enable_debug_logging'] as bool?,
-    enableDebugger: json['enable_debugger'] as bool?,
-  ), json);
+  factory ActionsReRunJobForWorkflowRunRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsReRunJobForWorkflowRunRequestBody(
+            enableDebugLogging: json['enable_debug_logging'] as bool?,
+            enableDebugger: json['enable_debugger'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enableDebugLogging case final value?) 'enable_debug_logging': value,
-    if (enableDebugger case final value?) 'enable_debugger': value,
-  };
+        if (enableDebugLogging case final value?) 'enable_debug_logging': value,
+        if (enableDebugger case final value?) 'enable_debugger': value,
+      };
 }
 
 /// Actions OIDC subject customization for a repository
 class ActionsSetCustomOidcSubClaimForRepoRequestBody implements SdkJsonModel {
   /// Whether to use the default template or not. If `true`, the `include_claim_keys` field is ignored.
   final bool useDefault;
+
   /// Array of unique strings. Each claim key can only contain alphanumeric characters and underscores.
   final List<String>? includeClaimKeys;
+
   /// Whether to opt in to the immutable OIDC subject claim format for this repository. When `true`, OIDC tokens will
   /// use a stable, repository-ID-based `sub` claim.
   final bool? useImmutableSubject;
@@ -368,38 +465,53 @@ class ActionsSetCustomOidcSubClaimForRepoRequestBody implements SdkJsonModel {
     Object? useDefault = sdkOmittedValue,
     Object? includeClaimKeys = sdkOmittedValue,
     Object? useImmutableSubject = sdkOmittedValue,
-  }) => ActionsSetCustomOidcSubClaimForRepoRequestBody(
-    useDefault: identical(useDefault, sdkOmittedValue) ? this.useDefault : useDefault as bool,
-    includeClaimKeys: identical(
-      includeClaimKeys,
-      sdkOmittedValue,
-    ) ? this.includeClaimKeys : includeClaimKeys as List<String>?,
-    useImmutableSubject: identical(
-      useImmutableSubject,
-      sdkOmittedValue,
-    ) ? this.useImmutableSubject : useImmutableSubject as bool?,
-  );
+  }) =>
+      ActionsSetCustomOidcSubClaimForRepoRequestBody(
+        useDefault: identical(useDefault, sdkOmittedValue)
+            ? this.useDefault
+            : useDefault as bool,
+        includeClaimKeys: identical(
+          includeClaimKeys,
+          sdkOmittedValue,
+        )
+            ? this.includeClaimKeys
+            : includeClaimKeys as List<String>?,
+        useImmutableSubject: identical(
+          useImmutableSubject,
+          sdkOmittedValue,
+        )
+            ? this.useImmutableSubject
+            : useImmutableSubject as bool?,
+      );
 
-  factory ActionsSetCustomOidcSubClaimForRepoRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsSetCustomOidcSubClaimForRepoRequestBody(
-    useDefault: sdkRequired<bool>(json['use_default'] as bool?, 'use_default'),
-    includeClaimKeys: (json['include_claim_keys'] as List?)?.map((e) => e as String).toList(),
-    useImmutableSubject: json['use_immutable_subject'] as bool?,
-  ), json);
+  factory ActionsSetCustomOidcSubClaimForRepoRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsSetCustomOidcSubClaimForRepoRequestBody(
+            useDefault:
+                sdkRequired<bool>(json['use_default'] as bool?, 'use_default'),
+            includeClaimKeys: (json['include_claim_keys'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            useImmutableSubject: json['use_immutable_subject'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'use_default': useDefault,
-    if (includeClaimKeys case final value?) 'include_claim_keys': value,
-    if (useImmutableSubject case final value?) 'use_immutable_subject': value,
-  };
+        'use_default': useDefault,
+        if (includeClaimKeys case final value?) 'include_claim_keys': value,
+        if (useImmutableSubject case final value?)
+          'use_immutable_subject': value,
+      };
 }
 
 class ActionsListRepoOrganizationSecretsResponse implements SdkJsonModel {
   final int totalCount;
   final List<ActionsSecret> secrets;
 
-  const ActionsListRepoOrganizationSecretsResponse({required this.totalCount, required this.secrets});
+  const ActionsListRepoOrganizationSecretsResponse(
+      {required this.totalCount, required this.secrets});
 
   ActionsListRepoOrganizationSecretsResponse Function({
     int totalCount,
@@ -409,23 +521,35 @@ class ActionsListRepoOrganizationSecretsResponse implements SdkJsonModel {
   ActionsListRepoOrganizationSecretsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? secrets = sdkOmittedValue,
-  }) => ActionsListRepoOrganizationSecretsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    secrets: identical(secrets, sdkOmittedValue) ? this.secrets : secrets as List<ActionsSecret>,
-  );
+  }) =>
+      ActionsListRepoOrganizationSecretsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        secrets: identical(secrets, sdkOmittedValue)
+            ? this.secrets
+            : secrets as List<ActionsSecret>,
+      );
 
-  factory ActionsListRepoOrganizationSecretsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsListRepoOrganizationSecretsResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    secrets: sdkRequired<List<ActionsSecret>>(
-      (json['secrets'] as List?)?.map((e) => ActionsSecret.fromJson(e as Map<String, dynamic>)).toList(),
-      'secrets',
-    ),
-  ), json);
+  factory ActionsListRepoOrganizationSecretsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsListRepoOrganizationSecretsResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            secrets: sdkRequired<List<ActionsSecret>>(
+              (json['secrets'] as List?)
+                  ?.map(
+                      (e) => ActionsSecret.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'secrets',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'secrets': secrets.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'secrets': secrets.map((item) => item.toJson()).toList(),
+      };
 }

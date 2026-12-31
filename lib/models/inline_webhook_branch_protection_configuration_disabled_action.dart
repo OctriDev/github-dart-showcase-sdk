@@ -6,301 +6,371 @@ part of 'inline.dart';
 // Inline operation models
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookBranchProtectionConfigurationDisabledAction {
-
   final String value;
 
   const WebhookBranchProtectionConfigurationDisabledAction._(this.value);
 
-  factory WebhookBranchProtectionConfigurationDisabledAction.fromJson(String value) =>
-    WebhookBranchProtectionConfigurationDisabledAction._(value);
+  factory WebhookBranchProtectionConfigurationDisabledAction.fromJson(
+          String value) =>
+      WebhookBranchProtectionConfigurationDisabledAction._(value);
 
-  static const disabled = WebhookBranchProtectionConfigurationDisabledAction._('disabled');
+  static const disabled =
+      WebhookBranchProtectionConfigurationDisabledAction._('disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookBranchProtectionConfigurationDisabledAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookBranchProtectionConfigurationDisabledAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookBranchProtectionConfigurationEnabledAction {
-
   final String value;
 
   const WebhookBranchProtectionConfigurationEnabledAction._(this.value);
 
-  factory WebhookBranchProtectionConfigurationEnabledAction.fromJson(String value) =>
-    WebhookBranchProtectionConfigurationEnabledAction._(value);
+  factory WebhookBranchProtectionConfigurationEnabledAction.fromJson(
+          String value) =>
+      WebhookBranchProtectionConfigurationEnabledAction._(value);
 
-  static const enabled = WebhookBranchProtectionConfigurationEnabledAction._('enabled');
+  static const enabled =
+      WebhookBranchProtectionConfigurationEnabledAction._('enabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookBranchProtectionConfigurationEnabledAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookBranchProtectionConfigurationEnabledAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookBranchProtectionRuleCreatedAction {
-
   final String value;
 
   const WebhookBranchProtectionRuleCreatedAction._(this.value);
 
   factory WebhookBranchProtectionRuleCreatedAction.fromJson(String value) =>
-    WebhookBranchProtectionRuleCreatedAction._(value);
+      WebhookBranchProtectionRuleCreatedAction._(value);
 
   static const created = WebhookBranchProtectionRuleCreatedAction._('created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookBranchProtectionRuleCreatedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookBranchProtectionRuleCreatedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookBranchProtectionRuleDeletedAction {
-
   final String value;
 
   const WebhookBranchProtectionRuleDeletedAction._(this.value);
 
   factory WebhookBranchProtectionRuleDeletedAction.fromJson(String value) =>
-    WebhookBranchProtectionRuleDeletedAction._(value);
+      WebhookBranchProtectionRuleDeletedAction._(value);
 
   static const deleted = WebhookBranchProtectionRuleDeletedAction._('deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookBranchProtectionRuleDeletedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookBranchProtectionRuleDeletedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookBranchProtectionRuleEditedAction {
-
   final String value;
 
   const WebhookBranchProtectionRuleEditedAction._(this.value);
 
   factory WebhookBranchProtectionRuleEditedAction.fromJson(String value) =>
-    WebhookBranchProtectionRuleEditedAction._(value);
+      WebhookBranchProtectionRuleEditedAction._(value);
 
   static const edited = WebhookBranchProtectionRuleEditedAction._('edited');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookBranchProtectionRuleEditedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookBranchProtectionRuleEditedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `from` wire field.
 final class WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom {
-
   final String value;
 
-  const WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom._(this.value);
+  const WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom._(
+      this.value);
 
-  factory WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom.fromJson(String value) =>
-    WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom._(value);
+  factory WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom.fromJson(
+          String value) =>
+      WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom
+          ._(value);
 
-  static const off = WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom._('off');
-  static const nonAdmins = WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom._('non_admins');
-  static const everyone = WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom._('everyone');
+  static const off =
+      WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom
+          ._('off');
+  static const nonAdmins =
+      WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom
+          ._('non_admins');
+  static const everyone =
+      WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom
+          ._('everyone');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom
-      && other.value == value;
+      other
+          is WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `from` wire field.
 final class WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom {
-
   final String value;
 
-  const WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom._(this.value);
+  const WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom._(
+      this.value);
 
-  factory WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom.fromJson(String value) =>
-    WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom._(value);
+  factory WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom.fromJson(
+          String value) =>
+      WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom._(
+          value);
 
-  static const off = WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom._('off');
-  static const nonAdmins = WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom._('non_admins');
-  static const everyone = WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom._('everyone');
+  static const off =
+      WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom._(
+          'off');
+  static const nonAdmins =
+      WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom._(
+          'non_admins');
+  static const everyone =
+      WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom._(
+          'everyone');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom && other.value == value;
+      other
+          is WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `from` wire field.
 final class WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom {
-
   final String value;
 
-  const WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom._(this.value);
+  const WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom._(
+      this.value);
 
-  factory WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom.fromJson(String value) =>
-    WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom._(value);
+  factory WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom.fromJson(
+          String value) =>
+      WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom
+          ._(value);
 
-  static const off = WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom._('off');
-  static const nonAdmins = WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom._('non_admins');
-  static const everyone = WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom._('everyone');
+  static const off =
+      WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom
+          ._('off');
+  static const nonAdmins =
+      WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom
+          ._('non_admins');
+  static const everyone =
+      WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom
+          ._('everyone');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom && other.value == value;
+      other
+          is WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `from` wire field.
 final class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom {
-
   final String value;
 
-  const WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom._(this.value);
+  const WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom._(
+      this.value);
 
-  factory WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom.fromJson(String value) =>
-    WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom._(value);
+  factory WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom.fromJson(
+          String value) =>
+      WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom
+          ._(value);
 
-  static const off = WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom._('off');
-  static const nonAdmins = WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom._('non_admins');
-  static const everyone = WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom._('everyone');
+  static const off =
+      WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom
+          ._('off');
+  static const nonAdmins =
+      WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom
+          ._('non_admins');
+  static const everyone =
+      WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom
+          ._('everyone');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom && other.value == value;
+      other
+          is WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `action` wire field.
 final class WebhookCheckRunCompletedAction {
-
   final String value;
 
   const WebhookCheckRunCompletedAction._(this.value);
 
-  factory WebhookCheckRunCompletedAction.fromJson(String value) => WebhookCheckRunCompletedAction._(value);
+  factory WebhookCheckRunCompletedAction.fromJson(String value) =>
+      WebhookCheckRunCompletedAction._(value);
 
   static const completed = WebhookCheckRunCompletedAction._('completed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookCheckRunCompletedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookCheckRunCompletedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `action` wire field.
 final class WebhookCheckRunCreatedAction {
-
   final String value;
 
   const WebhookCheckRunCreatedAction._(this.value);
 
-  factory WebhookCheckRunCreatedAction.fromJson(String value) => WebhookCheckRunCreatedAction._(value);
+  factory WebhookCheckRunCreatedAction.fromJson(String value) =>
+      WebhookCheckRunCreatedAction._(value);
 
   static const created = WebhookCheckRunCreatedAction._('created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookCheckRunCreatedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookCheckRunCreatedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `action` wire field.
 final class WebhookCheckRunRequestedActionAction {
-
   final String value;
 
   const WebhookCheckRunRequestedActionAction._(this.value);
 
-  factory WebhookCheckRunRequestedActionAction.fromJson(String value) => WebhookCheckRunRequestedActionAction._(value);
+  factory WebhookCheckRunRequestedActionAction.fromJson(String value) =>
+      WebhookCheckRunRequestedActionAction._(value);
 
-  static const requestedAction = WebhookCheckRunRequestedActionAction._('requested_action');
+  static const requestedAction =
+      WebhookCheckRunRequestedActionAction._('requested_action');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookCheckRunRequestedActionAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookCheckRunRequestedActionAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `action` wire field.
 final class WebhookCheckRunRerequestedAction {
-
   final String value;
 
   const WebhookCheckRunRerequestedAction._(this.value);
 
-  factory WebhookCheckRunRerequestedAction.fromJson(String value) => WebhookCheckRunRerequestedAction._(value);
+  factory WebhookCheckRunRerequestedAction.fromJson(String value) =>
+      WebhookCheckRunRerequestedAction._(value);
 
   static const rerequested = WebhookCheckRunRerequestedAction._('rerequested');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookCheckRunRerequestedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookCheckRunRerequestedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

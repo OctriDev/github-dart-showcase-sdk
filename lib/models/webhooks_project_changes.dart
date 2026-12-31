@@ -8,32 +8,38 @@ part of 'webhooks_project.dart';
 class WebhooksProjectChangesArchivedAt implements SdkJsonModel {
   /// Optional `date-time`-formatted value serialized in the `from` wire field.
   final String? from;
+
   /// Optional `date-time`-formatted value serialized in the `to` wire field.
   final String? to;
 
   const WebhooksProjectChangesArchivedAt({this.from, this.to});
 
-  WebhooksProjectChangesArchivedAt Function({String? from, String? to}) get copyWith => _copyWith;
+  WebhooksProjectChangesArchivedAt Function({String? from, String? to})
+      get copyWith => _copyWith;
 
   WebhooksProjectChangesArchivedAt _copyWith({
     Object? from = sdkOmittedValue,
     Object? to = sdkOmittedValue,
-  }) => WebhooksProjectChangesArchivedAt(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-    to: identical(to, sdkOmittedValue) ? this.to : to as String?,
-  );
+  }) =>
+      WebhooksProjectChangesArchivedAt(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+        to: identical(to, sdkOmittedValue) ? this.to : to as String?,
+      );
 
-  factory WebhooksProjectChangesArchivedAt.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksProjectChangesArchivedAt(
-    from: json['from'] as String?,
-    to: json['to'] as String?,
-  ), json);
+  factory WebhooksProjectChangesArchivedAt.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksProjectChangesArchivedAt(
+            from: json['from'] as String?,
+            to: json['to'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-    if (to case final value?) 'to': value,
-  };
+        if (from case final value?) 'from': value,
+        if (to case final value?) 'to': value,
+      };
 }
 
 /// Typed representation of the `WebhooksProjectChanges` API schema.
@@ -43,23 +49,31 @@ class WebhooksProjectChanges implements SdkJsonModel {
 
   const WebhooksProjectChanges({this.archivedAt});
 
-  WebhooksProjectChanges Function({WebhooksProjectChangesArchivedAt? archivedAt}) get copyWith => _copyWith;
+  WebhooksProjectChanges Function(
+      {WebhooksProjectChangesArchivedAt? archivedAt}) get copyWith => _copyWith;
 
-  WebhooksProjectChanges _copyWith({Object? archivedAt = sdkOmittedValue}) => WebhooksProjectChanges(
-    archivedAt: identical(
-      archivedAt,
-      sdkOmittedValue,
-    ) ? this.archivedAt : archivedAt as WebhooksProjectChangesArchivedAt?,
-  );
+  WebhooksProjectChanges _copyWith({Object? archivedAt = sdkOmittedValue}) =>
+      WebhooksProjectChanges(
+        archivedAt: identical(
+          archivedAt,
+          sdkOmittedValue,
+        )
+            ? this.archivedAt
+            : archivedAt as WebhooksProjectChangesArchivedAt?,
+      );
 
-  factory WebhooksProjectChanges.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksProjectChanges(
-    archivedAt: json['archived_at'] != null ? WebhooksProjectChangesArchivedAt.fromJson(
-      json['archived_at'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhooksProjectChanges.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksProjectChanges(
+            archivedAt: json['archived_at'] != null
+                ? WebhooksProjectChangesArchivedAt.fromJson(
+                    json['archived_at'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (archivedAt case final value?) 'archived_at': value.toJson(),
-  };
+        if (archivedAt case final value?) 'archived_at': value.toJson(),
+      };
 }

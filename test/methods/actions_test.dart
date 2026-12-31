@@ -3,15 +3,18 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/actions.dart' as actions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('actions', (config) {
     test('actionsAddCustomLabelsToSelfHostedRunnerForOrg', () async {
-      final example = MethodExample('actionsAddCustomLabelsToSelfHostedRunnerForOrg');
-      final actual = await actions_methods.actionsAddCustomLabelsToSelfHostedRunnerForOrg(
+      final example =
+          MethodExample('actionsAddCustomLabelsToSelfHostedRunnerForOrg');
+      final actual =
+          await actions_methods.actionsAddCustomLabelsToSelfHostedRunnerForOrg(
         config,
         org: 'org',
         runnerId: 1,
@@ -20,8 +23,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsAddCustomLabelsToSelfHostedRunnerForOrg answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsAddCustomLabelsToSelfHostedRunnerForOrg', '404');
+    test(
+        'actionsAddCustomLabelsToSelfHostedRunnerForOrg answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsAddCustomLabelsToSelfHostedRunnerForOrg', '404');
       await example.expectError(
         404,
         () => actions_methods.actionsAddCustomLabelsToSelfHostedRunnerForOrg(
@@ -34,8 +40,10 @@ void main() {
     });
 
     test('actionsAddCustomLabelsToSelfHostedRunnerForRepo', () async {
-      final example = MethodExample('actionsAddCustomLabelsToSelfHostedRunnerForRepo');
-      final actual = await actions_methods.actionsAddCustomLabelsToSelfHostedRunnerForRepo(
+      final example =
+          MethodExample('actionsAddCustomLabelsToSelfHostedRunnerForRepo');
+      final actual =
+          await actions_methods.actionsAddCustomLabelsToSelfHostedRunnerForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -45,8 +53,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsAddCustomLabelsToSelfHostedRunnerForRepo answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsAddCustomLabelsToSelfHostedRunnerForRepo', '404');
+    test(
+        'actionsAddCustomLabelsToSelfHostedRunnerForRepo answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsAddCustomLabelsToSelfHostedRunnerForRepo', '404');
       await example.expectError(
         404,
         () => actions_methods.actionsAddCustomLabelsToSelfHostedRunnerForRepo(
@@ -87,7 +98,8 @@ void main() {
     });
 
     test('actionsAddSelfHostedRunnerToGroupForOrg', () async {
-      await actions_methods.actionsAddSelfHostedRunnerToGroupForOrg(config, org: 'org', runnerGroupId: 1, runnerId: 1);
+      await actions_methods.actionsAddSelfHostedRunnerToGroupForOrg(config,
+          org: 'org', runnerGroupId: 1, runnerId: 1);
     });
 
     test('actionsApproveWorkflowRun', () async {
@@ -101,11 +113,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsApproveWorkflowRun answers 403 with its declared error body', () async {
+    test('actionsApproveWorkflowRun answers 403 with its declared error body',
+        () async {
       final example = MethodExample('actionsApproveWorkflowRun', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsApproveWorkflowRun(config, owner: 'octocat', repo: 'Hello-World', runId: 1),
+        () => actions_methods.actionsApproveWorkflowRun(config,
+            owner: 'octocat', repo: 'Hello-World', runId: 1),
       );
     });
 
@@ -120,11 +134,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsCancelWorkflowRun answers 409 with its declared error body', () async {
+    test('actionsCancelWorkflowRun answers 409 with its declared error body',
+        () async {
       final example = MethodExample('actionsCancelWorkflowRun', '409');
       await example.expectError(
         409,
-        () => actions_methods.actionsCancelWorkflowRun(config, owner: 'octocat', repo: 'Hello-World', runId: 1),
+        () => actions_methods.actionsCancelWorkflowRun(config,
+            owner: 'octocat', repo: 'Hello-World', runId: 1),
       );
     });
 
@@ -147,7 +163,8 @@ void main() {
         config,
         org: 'org',
         name: 'My Hosted runner',
-        image: ActionsCreateHostedRunnerForOrgRequestBodyImage.fromJson({'id': 'ubuntu-latest', 'source': 'github'}),
+        image: ActionsCreateHostedRunnerForOrgRequestBodyImage.fromJson(
+            {'id': 'ubuntu-latest', 'source': 'github'}),
         size: '4-core',
         runnerGroupId: 1,
         maximumRunners: 50,
@@ -165,14 +182,17 @@ void main() {
         name: 'Require approved actors',
         enforcement: RepositoryRuleEnforcement.fromJson('active'),
         conditions: null,
-        rules: (example.argument('rules') as List).map(
-          (element) => ActionsRule.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        rules: (example.argument('rules') as List)
+            .map((element) =>
+                ActionsRule.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('actionsCreateOrgActionsPolicy answers 404 with its declared error body', () async {
+    test(
+        'actionsCreateOrgActionsPolicy answers 404 with its declared error body',
+        () async {
       final example = MethodExample('actionsCreateOrgActionsPolicy', '404');
       await example.expectError(
         404,
@@ -182,9 +202,10 @@ void main() {
           name: 'Require approved actors',
           enforcement: RepositoryRuleEnforcement.fromJson('active'),
           conditions: null,
-          rules: (example.argument('rules') as List).map(
-            (element) => ActionsRule.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          rules: (example.argument('rules') as List)
+              .map((element) => ActionsRule.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -196,17 +217,20 @@ void main() {
         org: 'org',
         name: 'USERNAME',
         value_: 'octocat',
-        visibility: ActionsCreateOrgVariableRequestBodyVisibility.fromJson('selected'),
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        visibility:
+            ActionsCreateOrgVariableRequestBodyVisibility.fromJson('selected'),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
       example.expectAnswer(actual);
     });
 
     test('actionsCreateOrUpdateEnvironmentSecret', () async {
       final example = MethodExample('actionsCreateOrUpdateEnvironmentSecret');
-      final actual = await actions_methods.actionsCreateOrUpdateEnvironmentSecret(
+      final actual =
+          await actions_methods.actionsCreateOrUpdateEnvironmentSecret(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -226,10 +250,13 @@ void main() {
         secretName: 'Example Name',
         encryptedValue: 'c2VjcmV0',
         keyId: '012345678912345678',
-        visibility: ActionsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson('selected'),
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        visibility:
+            ActionsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(
+                'selected'),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
       example.expectAnswer(actual);
     });
@@ -249,13 +276,15 @@ void main() {
 
     test('actionsCreateRegistrationTokenForOrg', () async {
       final example = MethodExample('actionsCreateRegistrationTokenForOrg');
-      final actual = await actions_methods.actionsCreateRegistrationTokenForOrg(config, org: 'org');
+      final actual = await actions_methods
+          .actionsCreateRegistrationTokenForOrg(config, org: 'org');
       example.expectAnswer(actual);
     });
 
     test('actionsCreateRegistrationTokenForRepo', () async {
       final example = MethodExample('actionsCreateRegistrationTokenForRepo');
-      final actual = await actions_methods.actionsCreateRegistrationTokenForRepo(
+      final actual =
+          await actions_methods.actionsCreateRegistrationTokenForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -265,7 +294,8 @@ void main() {
 
     test('actionsCreateRemoveTokenForOrg', () async {
       final example = MethodExample('actionsCreateRemoveTokenForOrg');
-      final actual = await actions_methods.actionsCreateRemoveTokenForOrg(config, org: 'org');
+      final actual = await actions_methods
+          .actionsCreateRemoveTokenForOrg(config, org: 'org');
       example.expectAnswer(actual);
     });
 
@@ -288,14 +318,17 @@ void main() {
         name: 'Require approved actors',
         enforcement: RepositoryRuleEnforcement.fromJson('active'),
         conditions: null,
-        rules: (example.argument('rules') as List).map(
-          (element) => ActionsRule.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        rules: (example.argument('rules') as List)
+            .map((element) =>
+                ActionsRule.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('actionsCreateRepoActionsPolicy answers 404 with its declared error body', () async {
+    test(
+        'actionsCreateRepoActionsPolicy answers 404 with its declared error body',
+        () async {
       final example = MethodExample('actionsCreateRepoActionsPolicy', '404');
       await example.expectError(
         404,
@@ -306,9 +339,10 @@ void main() {
           name: 'Require approved actors',
           enforcement: RepositoryRuleEnforcement.fromJson('active'),
           conditions: null,
-          rules: (example.argument('rules') as List).map(
-            (element) => ActionsRule.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          rules: (example.argument('rules') as List)
+              .map((element) => ActionsRule.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -327,15 +361,21 @@ void main() {
 
     test('actionsCreateSelfHostedRunnerGroupForOrg', () async {
       final example = MethodExample('actionsCreateSelfHostedRunnerGroupForOrg');
-      final actual = await actions_methods.actionsCreateSelfHostedRunnerGroupForOrg(
+      final actual =
+          await actions_methods.actionsCreateSelfHostedRunnerGroupForOrg(
         config,
         org: 'org',
         name: 'Expensive hardware runners',
-        visibility: ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility.fromJson('selected'),
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
-        runners: (example.argument('runners') as List).map((element) => (element as num).toInt()).toList(),
+        visibility:
+            ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility
+                .fromJson('selected'),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
+        runners: (example.argument('runners') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
         allowsPublicRepositories: null,
         restrictedToWorkflows: null,
         selectedWorkflows: null,
@@ -352,14 +392,16 @@ void main() {
         repo: 'Hello-World',
         workflowId: ActionsGetWorkflowWorkflowId.fromJson(1),
         ref: 'topic-branch',
-        inputs: (example.argument('inputs') as Map).map((key, value) => MapEntry((key as String), value)),
+        inputs: (example.argument('inputs') as Map)
+            .map((key, value) => MapEntry((key as String), value)),
         returnRunDetails: null,
       );
       example.expectAnswer(actual);
     });
 
     test('actionsDeleteActionsCacheById', () async {
-      await actions_methods.actionsDeleteActionsCacheById(config, owner: 'octocat', repo: 'Hello-World', cacheId: 1);
+      await actions_methods.actionsDeleteActionsCacheById(config,
+          owner: 'octocat', repo: 'Hello-World', cacheId: 1);
     });
 
     test('actionsDeleteActionsCacheByKey', () async {
@@ -375,11 +417,13 @@ void main() {
     });
 
     test('actionsDeleteArtifact', () async {
-      await actions_methods.actionsDeleteArtifact(config, owner: 'octocat', repo: 'Hello-World', artifactId: 1);
+      await actions_methods.actionsDeleteArtifact(config,
+          owner: 'octocat', repo: 'Hello-World', artifactId: 1);
     });
 
     test('actionsDeleteCustomImageFromOrg', () async {
-      await actions_methods.actionsDeleteCustomImageFromOrg(config, org: 'org', imageDefinitionId: 30);
+      await actions_methods.actionsDeleteCustomImageFromOrg(config,
+          org: 'org', imageDefinitionId: 30);
     });
 
     test('actionsDeleteCustomImageVersionFromOrg', () async {
@@ -413,35 +457,47 @@ void main() {
 
     test('actionsDeleteHostedRunnerForOrg', () async {
       final example = MethodExample('actionsDeleteHostedRunnerForOrg');
-      final actual = await actions_methods.actionsDeleteHostedRunnerForOrg(config, org: 'org', hostedRunnerId: 1);
+      final actual = await actions_methods.actionsDeleteHostedRunnerForOrg(
+          config,
+          org: 'org',
+          hostedRunnerId: 1);
       example.expectAnswer(actual);
     });
 
     test('actionsDeleteOrgActionsPolicy', () async {
-      await actions_methods.actionsDeleteOrgActionsPolicy(config, org: 'org', policyId: 1);
+      await actions_methods.actionsDeleteOrgActionsPolicy(config,
+          org: 'org', policyId: 1);
     });
 
-    test('actionsDeleteOrgActionsPolicy answers 404 with its declared error body', () async {
+    test(
+        'actionsDeleteOrgActionsPolicy answers 404 with its declared error body',
+        () async {
       final example = MethodExample('actionsDeleteOrgActionsPolicy', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsDeleteOrgActionsPolicy(config, org: 'org', policyId: 1),
+        () => actions_methods.actionsDeleteOrgActionsPolicy(config,
+            org: 'org', policyId: 1),
       );
     });
 
     test('actionsDeleteOrgSecret', () async {
-      await actions_methods.actionsDeleteOrgSecret(config, org: 'org', secretName: 'Example Name');
+      await actions_methods.actionsDeleteOrgSecret(config,
+          org: 'org', secretName: 'Example Name');
     });
 
     test('actionsDeleteOrgVariable', () async {
-      await actions_methods.actionsDeleteOrgVariable(config, org: 'org', name: 'Example Name');
+      await actions_methods.actionsDeleteOrgVariable(config,
+          org: 'org', name: 'Example Name');
     });
 
     test('actionsDeleteRepoActionsPolicy', () async {
-      await actions_methods.actionsDeleteRepoActionsPolicy(config, owner: 'octocat', repo: 'Hello-World', policyId: 1);
+      await actions_methods.actionsDeleteRepoActionsPolicy(config,
+          owner: 'octocat', repo: 'Hello-World', policyId: 1);
     });
 
-    test('actionsDeleteRepoActionsPolicy answers 404 with its declared error body', () async {
+    test(
+        'actionsDeleteRepoActionsPolicy answers 404 with its declared error body',
+        () async {
       final example = MethodExample('actionsDeleteRepoActionsPolicy', '404');
       await example.expectError(
         404,
@@ -473,14 +529,19 @@ void main() {
     });
 
     test('actionsDeleteSelfHostedRunnerFromOrg', () async {
-      await actions_methods.actionsDeleteSelfHostedRunnerFromOrg(config, org: 'org', runnerId: 1);
+      await actions_methods.actionsDeleteSelfHostedRunnerFromOrg(config,
+          org: 'org', runnerId: 1);
     });
 
-    test('actionsDeleteSelfHostedRunnerFromOrg answers 422 with its declared error body', () async {
-      final example = MethodExample('actionsDeleteSelfHostedRunnerFromOrg', '422');
+    test(
+        'actionsDeleteSelfHostedRunnerFromOrg answers 422 with its declared error body',
+        () async {
+      final example =
+          MethodExample('actionsDeleteSelfHostedRunnerFromOrg', '422');
       await example.expectError(
         422,
-        () => actions_methods.actionsDeleteSelfHostedRunnerFromOrg(config, org: 'org', runnerId: 1),
+        () => actions_methods.actionsDeleteSelfHostedRunnerFromOrg(config,
+            org: 'org', runnerId: 1),
       );
     });
 
@@ -493,8 +554,11 @@ void main() {
       );
     });
 
-    test('actionsDeleteSelfHostedRunnerFromRepo answers 422 with its declared error body', () async {
-      final example = MethodExample('actionsDeleteSelfHostedRunnerFromRepo', '422');
+    test(
+        'actionsDeleteSelfHostedRunnerFromRepo answers 422 with its declared error body',
+        () async {
+      final example =
+          MethodExample('actionsDeleteSelfHostedRunnerFromRepo', '422');
       await example.expectError(
         422,
         () => actions_methods.actionsDeleteSelfHostedRunnerFromRepo(
@@ -507,35 +571,44 @@ void main() {
     });
 
     test('actionsDeleteSelfHostedRunnerGroupFromOrg', () async {
-      await actions_methods.actionsDeleteSelfHostedRunnerGroupFromOrg(config, org: 'org', runnerGroupId: 1);
+      await actions_methods.actionsDeleteSelfHostedRunnerGroupFromOrg(config,
+          org: 'org', runnerGroupId: 1);
     });
 
     test('actionsDeleteWorkflowRun', () async {
-      await actions_methods.actionsDeleteWorkflowRun(config, owner: 'octocat', repo: 'Hello-World', runId: 1);
+      await actions_methods.actionsDeleteWorkflowRun(config,
+          owner: 'octocat', repo: 'Hello-World', runId: 1);
     });
 
     test('actionsDeleteWorkflowRunLogs', () async {
-      await actions_methods.actionsDeleteWorkflowRunLogs(config, owner: 'octocat', repo: 'Hello-World', runId: 1);
+      await actions_methods.actionsDeleteWorkflowRunLogs(config,
+          owner: 'octocat', repo: 'Hello-World', runId: 1);
     });
 
-    test('actionsDeleteWorkflowRunLogs answers 403 with its declared error body', () async {
+    test(
+        'actionsDeleteWorkflowRunLogs answers 403 with its declared error body',
+        () async {
       final example = MethodExample('actionsDeleteWorkflowRunLogs', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsDeleteWorkflowRunLogs(config, owner: 'octocat', repo: 'Hello-World', runId: 1),
+        () => actions_methods.actionsDeleteWorkflowRunLogs(config,
+            owner: 'octocat', repo: 'Hello-World', runId: 1),
       );
     });
 
     test('actionsDisableSelectedRepositoryGithubActionsOrganization', () async {
-      await actions_methods.actionsDisableSelectedRepositoryGithubActionsOrganization(
+      await actions_methods
+          .actionsDisableSelectedRepositoryGithubActionsOrganization(
         config,
         org: 'org',
         repositoryId: 1,
       );
     });
 
-    test('actionsDisableSelectedRepositorySelfHostedRunnersOrganization', () async {
-      await actions_methods.actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
+    test('actionsDisableSelectedRepositorySelfHostedRunnersOrganization',
+        () async {
+      await actions_methods
+          .actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
         config,
         org: 'org',
         repositoryId: 1,
@@ -543,18 +616,21 @@ void main() {
     });
 
     test(
-      'actionsDisableSelectedRepositorySelfHostedRunnersOrganization answers 403 with its declared error body',
-      () async {
-        final example = MethodExample('actionsDisableSelectedRepositorySelfHostedRunnersOrganization', '403');
-        await example.expectError(
-          403,
-          () => actions_methods.actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
-            config,
-            org: 'org',
-            repositoryId: 1,
-          ),
-        );
-      });
+        'actionsDisableSelectedRepositorySelfHostedRunnersOrganization answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsDisableSelectedRepositorySelfHostedRunnersOrganization',
+          '403');
+      await example.expectError(
+        403,
+        () => actions_methods
+            .actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
+          config,
+          org: 'org',
+          repositoryId: 1,
+        ),
+      );
+    });
 
     test('actionsDisableWorkflow', () async {
       await actions_methods.actionsDisableWorkflow(
@@ -566,15 +642,18 @@ void main() {
     });
 
     test('actionsEnableSelectedRepositoryGithubActionsOrganization', () async {
-      await actions_methods.actionsEnableSelectedRepositoryGithubActionsOrganization(
+      await actions_methods
+          .actionsEnableSelectedRepositoryGithubActionsOrganization(
         config,
         org: 'org',
         repositoryId: 1,
       );
     });
 
-    test('actionsEnableSelectedRepositorySelfHostedRunnersOrganization', () async {
-      await actions_methods.actionsEnableSelectedRepositorySelfHostedRunnersOrganization(
+    test('actionsEnableSelectedRepositorySelfHostedRunnersOrganization',
+        () async {
+      await actions_methods
+          .actionsEnableSelectedRepositorySelfHostedRunnersOrganization(
         config,
         org: 'org',
         repositoryId: 1,
@@ -582,18 +661,21 @@ void main() {
     });
 
     test(
-      'actionsEnableSelectedRepositorySelfHostedRunnersOrganization answers 403 with its declared error body',
-      () async {
-        final example = MethodExample('actionsEnableSelectedRepositorySelfHostedRunnersOrganization', '403');
-        await example.expectError(
-          403,
-          () => actions_methods.actionsEnableSelectedRepositorySelfHostedRunnersOrganization(
-            config,
-            org: 'org',
-            repositoryId: 1,
-          ),
-        );
-      });
+        'actionsEnableSelectedRepositorySelfHostedRunnersOrganization answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsEnableSelectedRepositorySelfHostedRunnersOrganization',
+          '403');
+      await example.expectError(
+        403,
+        () => actions_methods
+            .actionsEnableSelectedRepositorySelfHostedRunnersOrganization(
+          config,
+          org: 'org',
+          repositoryId: 1,
+        ),
+      );
+    });
 
     test('actionsEnableWorkflow', () async {
       await actions_methods.actionsEnableWorkflow(
@@ -615,11 +697,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsForceCancelWorkflowRun answers 409 with its declared error body', () async {
+    test(
+        'actionsForceCancelWorkflowRun answers 409 with its declared error body',
+        () async {
       final example = MethodExample('actionsForceCancelWorkflowRun', '409');
       await example.expectError(
         409,
-        () => actions_methods.actionsForceCancelWorkflowRun(config, owner: 'octocat', repo: 'Hello-World', runId: 1),
+        () => actions_methods.actionsForceCancelWorkflowRun(config,
+            owner: 'octocat', repo: 'Hello-World', runId: 1),
       );
     });
 
@@ -636,8 +721,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGenerateRunnerJitconfigForOrg answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsGenerateRunnerJitconfigForOrg', '404');
+    test(
+        'actionsGenerateRunnerJitconfigForOrg answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('actionsGenerateRunnerJitconfigForOrg', '404');
       await example.expectError(
         404,
         () => actions_methods.actionsGenerateRunnerJitconfigForOrg(
@@ -653,7 +741,8 @@ void main() {
 
     test('actionsGenerateRunnerJitconfigForRepo', () async {
       final example = MethodExample('actionsGenerateRunnerJitconfigForRepo');
-      final actual = await actions_methods.actionsGenerateRunnerJitconfigForRepo(
+      final actual =
+          await actions_methods.actionsGenerateRunnerJitconfigForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -665,8 +754,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGenerateRunnerJitconfigForRepo answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsGenerateRunnerJitconfigForRepo', '404');
+    test(
+        'actionsGenerateRunnerJitconfigForRepo answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('actionsGenerateRunnerJitconfigForRepo', '404');
       await example.expectError(
         404,
         () => actions_methods.actionsGenerateRunnerJitconfigForRepo(
@@ -692,45 +784,63 @@ void main() {
         ref: 'ref',
         key: 'key',
         sort: ActionsGetActionsCacheListSort.fromJson('last_accessed_at'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
       );
       example.expectAnswer(actual);
     });
 
     test('actionsGetActionsCacheRetentionLimitForEnterprise', () async {
-      final example = MethodExample('actionsGetActionsCacheRetentionLimitForEnterprise');
-      final actual = await actions_methods.actionsGetActionsCacheRetentionLimitForEnterprise(
+      final example =
+          MethodExample('actionsGetActionsCacheRetentionLimitForEnterprise');
+      final actual = await actions_methods
+          .actionsGetActionsCacheRetentionLimitForEnterprise(
         config,
         enterprise: 'enterprise',
       );
       example.expectAnswer(actual);
     });
 
-    test('actionsGetActionsCacheRetentionLimitForEnterprise answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsGetActionsCacheRetentionLimitForEnterprise', '403');
+    test(
+        'actionsGetActionsCacheRetentionLimitForEnterprise answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetActionsCacheRetentionLimitForEnterprise', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsGetActionsCacheRetentionLimitForEnterprise(config, enterprise: 'enterprise'),
+        () => actions_methods.actionsGetActionsCacheRetentionLimitForEnterprise(
+            config,
+            enterprise: 'enterprise'),
       );
     });
 
     test('actionsGetActionsCacheRetentionLimitForOrganization', () async {
-      final example = MethodExample('actionsGetActionsCacheRetentionLimitForOrganization');
-      final actual = await actions_methods.actionsGetActionsCacheRetentionLimitForOrganization(config, org: 'org');
+      final example =
+          MethodExample('actionsGetActionsCacheRetentionLimitForOrganization');
+      final actual = await actions_methods
+          .actionsGetActionsCacheRetentionLimitForOrganization(config,
+              org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('actionsGetActionsCacheRetentionLimitForOrganization answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsGetActionsCacheRetentionLimitForOrganization', '403');
+    test(
+        'actionsGetActionsCacheRetentionLimitForOrganization answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetActionsCacheRetentionLimitForOrganization', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsGetActionsCacheRetentionLimitForOrganization(config, org: 'org'),
+        () => actions_methods
+            .actionsGetActionsCacheRetentionLimitForOrganization(config,
+                org: 'org'),
       );
     });
 
     test('actionsGetActionsCacheRetentionLimitForRepository', () async {
-      final example = MethodExample('actionsGetActionsCacheRetentionLimitForRepository');
-      final actual = await actions_methods.actionsGetActionsCacheRetentionLimitForRepository(
+      final example =
+          MethodExample('actionsGetActionsCacheRetentionLimitForRepository');
+      final actual = await actions_methods
+          .actionsGetActionsCacheRetentionLimitForRepository(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -738,8 +848,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGetActionsCacheRetentionLimitForRepository answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsGetActionsCacheRetentionLimitForRepository', '403');
+    test(
+        'actionsGetActionsCacheRetentionLimitForRepository answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetActionsCacheRetentionLimitForRepository', '403');
       await example.expectError(
         403,
         () => actions_methods.actionsGetActionsCacheRetentionLimitForRepository(
@@ -751,39 +864,56 @@ void main() {
     });
 
     test('actionsGetActionsCacheStorageLimitForEnterprise', () async {
-      final example = MethodExample('actionsGetActionsCacheStorageLimitForEnterprise');
-      final actual = await actions_methods.actionsGetActionsCacheStorageLimitForEnterprise(
+      final example =
+          MethodExample('actionsGetActionsCacheStorageLimitForEnterprise');
+      final actual =
+          await actions_methods.actionsGetActionsCacheStorageLimitForEnterprise(
         config,
         enterprise: 'enterprise',
       );
       example.expectAnswer(actual);
     });
 
-    test('actionsGetActionsCacheStorageLimitForEnterprise answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsGetActionsCacheStorageLimitForEnterprise', '403');
+    test(
+        'actionsGetActionsCacheStorageLimitForEnterprise answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetActionsCacheStorageLimitForEnterprise', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsGetActionsCacheStorageLimitForEnterprise(config, enterprise: 'enterprise'),
+        () => actions_methods.actionsGetActionsCacheStorageLimitForEnterprise(
+            config,
+            enterprise: 'enterprise'),
       );
     });
 
     test('actionsGetActionsCacheStorageLimitForOrganization', () async {
-      final example = MethodExample('actionsGetActionsCacheStorageLimitForOrganization');
-      final actual = await actions_methods.actionsGetActionsCacheStorageLimitForOrganization(config, org: 'org');
+      final example =
+          MethodExample('actionsGetActionsCacheStorageLimitForOrganization');
+      final actual = await actions_methods
+          .actionsGetActionsCacheStorageLimitForOrganization(config,
+              org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('actionsGetActionsCacheStorageLimitForOrganization answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsGetActionsCacheStorageLimitForOrganization', '403');
+    test(
+        'actionsGetActionsCacheStorageLimitForOrganization answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetActionsCacheStorageLimitForOrganization', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsGetActionsCacheStorageLimitForOrganization(config, org: 'org'),
+        () => actions_methods.actionsGetActionsCacheStorageLimitForOrganization(
+            config,
+            org: 'org'),
       );
     });
 
     test('actionsGetActionsCacheStorageLimitForRepository', () async {
-      final example = MethodExample('actionsGetActionsCacheStorageLimitForRepository');
-      final actual = await actions_methods.actionsGetActionsCacheStorageLimitForRepository(
+      final example =
+          MethodExample('actionsGetActionsCacheStorageLimitForRepository');
+      final actual =
+          await actions_methods.actionsGetActionsCacheStorageLimitForRepository(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -791,8 +921,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGetActionsCacheStorageLimitForRepository answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsGetActionsCacheStorageLimitForRepository', '403');
+    test(
+        'actionsGetActionsCacheStorageLimitForRepository answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetActionsCacheStorageLimitForRepository', '403');
       await example.expectError(
         403,
         () => actions_methods.actionsGetActionsCacheStorageLimitForRepository(
@@ -805,13 +938,15 @@ void main() {
 
     test('actionsGetActionsCacheUsage', () async {
       final example = MethodExample('actionsGetActionsCacheUsage');
-      final actual = await actions_methods.actionsGetActionsCacheUsage(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await actions_methods.actionsGetActionsCacheUsage(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
     test('actionsGetActionsCacheUsageByRepoForOrg', () async {
       final example = MethodExample('actionsGetActionsCacheUsageByRepoForOrg');
-      final actual = await actions_methods.actionsGetActionsCacheUsageByRepoForOrg(
+      final actual =
+          await actions_methods.actionsGetActionsCacheUsageByRepoForOrg(
         config,
         org: 'org',
         perPage: 30,
@@ -822,13 +957,15 @@ void main() {
 
     test('actionsGetActionsCacheUsageForOrg', () async {
       final example = MethodExample('actionsGetActionsCacheUsageForOrg');
-      final actual = await actions_methods.actionsGetActionsCacheUsageForOrg(config, org: 'org');
+      final actual = await actions_methods
+          .actionsGetActionsCacheUsageForOrg(config, org: 'org');
       example.expectAnswer(actual);
     });
 
     test('actionsGetAllowedActionsOrganization', () async {
       final example = MethodExample('actionsGetAllowedActionsOrganization');
-      final actual = await actions_methods.actionsGetAllowedActionsOrganization(config, org: 'org');
+      final actual = await actions_methods
+          .actionsGetAllowedActionsOrganization(config, org: 'org');
       example.expectAnswer(actual);
     });
 
@@ -854,22 +991,32 @@ void main() {
     });
 
     test('actionsGetArtifactAndLogRetentionSettingsOrganization', () async {
-      final example = MethodExample('actionsGetArtifactAndLogRetentionSettingsOrganization');
-      final actual = await actions_methods.actionsGetArtifactAndLogRetentionSettingsOrganization(config, org: 'org');
+      final example = MethodExample(
+          'actionsGetArtifactAndLogRetentionSettingsOrganization');
+      final actual = await actions_methods
+          .actionsGetArtifactAndLogRetentionSettingsOrganization(config,
+              org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('actionsGetArtifactAndLogRetentionSettingsOrganization answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsGetArtifactAndLogRetentionSettingsOrganization', '403');
+    test(
+        'actionsGetArtifactAndLogRetentionSettingsOrganization answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetArtifactAndLogRetentionSettingsOrganization', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsGetArtifactAndLogRetentionSettingsOrganization(config, org: 'org'),
+        () => actions_methods
+            .actionsGetArtifactAndLogRetentionSettingsOrganization(config,
+                org: 'org'),
       );
     });
 
     test('actionsGetArtifactAndLogRetentionSettingsRepository', () async {
-      final example = MethodExample('actionsGetArtifactAndLogRetentionSettingsRepository');
-      final actual = await actions_methods.actionsGetArtifactAndLogRetentionSettingsRepository(
+      final example =
+          MethodExample('actionsGetArtifactAndLogRetentionSettingsRepository');
+      final actual = await actions_methods
+          .actionsGetArtifactAndLogRetentionSettingsRepository(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -877,11 +1024,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGetArtifactAndLogRetentionSettingsRepository answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsGetArtifactAndLogRetentionSettingsRepository', '404');
+    test(
+        'actionsGetArtifactAndLogRetentionSettingsRepository answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetArtifactAndLogRetentionSettingsRepository', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsGetArtifactAndLogRetentionSettingsRepository(
+        () =>
+            actions_methods.actionsGetArtifactAndLogRetentionSettingsRepository(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
@@ -891,7 +1042,8 @@ void main() {
 
     test('actionsGetConcurrencyGroupForRepository', () async {
       final example = MethodExample('actionsGetConcurrencyGroupForRepository');
-      final actual = await actions_methods.actionsGetConcurrencyGroupForRepository(
+      final actual =
+          await actions_methods.actionsGetConcurrencyGroupForRepository(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -902,8 +1054,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGetConcurrencyGroupForRepository answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsGetConcurrencyGroupForRepository', '404');
+    test(
+        'actionsGetConcurrencyGroupForRepository answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('actionsGetConcurrencyGroupForRepository', '404');
       await example.expectError(
         404,
         () => actions_methods.actionsGetConcurrencyGroupForRepository(
@@ -919,13 +1074,17 @@ void main() {
 
     test('actionsGetCustomImageForOrg', () async {
       final example = MethodExample('actionsGetCustomImageForOrg');
-      final actual = await actions_methods.actionsGetCustomImageForOrg(config, org: 'org', imageDefinitionId: 30);
+      final actual = await actions_methods.actionsGetCustomImageForOrg(config,
+          org: 'org', imageDefinitionId: 30);
       example.expectAnswer(actual);
     });
 
-    test('actionsGetCustomImageVersionForOrg refuses a body that breaks its schema', () async {
+    test(
+        'actionsGetCustomImageVersionForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        actions_methods.actionsGetCustomImageVersionForOrg(config, org: 'org', imageDefinitionId: 30, version: '0.0.0'),
+        actions_methods.actionsGetCustomImageVersionForOrg(config,
+            org: 'org', imageDefinitionId: 30, version: '0.0.0'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
@@ -940,11 +1099,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGetCustomOidcSubClaimForRepo answers 400 with its declared error body', () async {
-      final example = MethodExample('actionsGetCustomOidcSubClaimForRepo', '400');
+    test(
+        'actionsGetCustomOidcSubClaimForRepo answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('actionsGetCustomOidcSubClaimForRepo', '400');
       await example.expectError(
         400,
-        () => actions_methods.actionsGetCustomOidcSubClaimForRepo(config, owner: 'octocat', repo: 'Hello-World'),
+        () => actions_methods.actionsGetCustomOidcSubClaimForRepo(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
@@ -983,9 +1146,12 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGetForkPrContributorApprovalPermissionsOrganization', () async {
-      final example = MethodExample('actionsGetForkPrContributorApprovalPermissionsOrganization');
-      final actual = await actions_methods.actionsGetForkPrContributorApprovalPermissionsOrganization(
+    test('actionsGetForkPrContributorApprovalPermissionsOrganization',
+        () async {
+      final example = MethodExample(
+          'actionsGetForkPrContributorApprovalPermissionsOrganization');
+      final actual = await actions_methods
+          .actionsGetForkPrContributorApprovalPermissionsOrganization(
         config,
         org: 'org',
       );
@@ -993,18 +1159,23 @@ void main() {
     });
 
     test(
-      'actionsGetForkPrContributorApprovalPermissionsOrganization answers 404 with its declared error body',
-      () async {
-        final example = MethodExample('actionsGetForkPrContributorApprovalPermissionsOrganization', '404');
-        await example.expectError(
-          404,
-          () => actions_methods.actionsGetForkPrContributorApprovalPermissionsOrganization(config, org: 'org'),
-        );
-      });
+        'actionsGetForkPrContributorApprovalPermissionsOrganization answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetForkPrContributorApprovalPermissionsOrganization', '404');
+      await example.expectError(
+        404,
+        () => actions_methods
+            .actionsGetForkPrContributorApprovalPermissionsOrganization(config,
+                org: 'org'),
+      );
+    });
 
     test('actionsGetForkPrContributorApprovalPermissionsRepository', () async {
-      final example = MethodExample('actionsGetForkPrContributorApprovalPermissionsRepository');
-      final actual = await actions_methods.actionsGetForkPrContributorApprovalPermissionsRepository(
+      final example = MethodExample(
+          'actionsGetForkPrContributorApprovalPermissionsRepository');
+      final actual = await actions_methods
+          .actionsGetForkPrContributorApprovalPermissionsRepository(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -1012,11 +1183,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGetForkPrContributorApprovalPermissionsRepository answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsGetForkPrContributorApprovalPermissionsRepository', '404');
+    test(
+        'actionsGetForkPrContributorApprovalPermissionsRepository answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetForkPrContributorApprovalPermissionsRepository', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsGetForkPrContributorApprovalPermissionsRepository(
+        () => actions_methods
+            .actionsGetForkPrContributorApprovalPermissionsRepository(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
@@ -1024,18 +1199,24 @@ void main() {
       );
     });
 
-    test('actionsGetGithubActionsDefaultWorkflowPermissionsOrganization', () async {
-      final example = MethodExample('actionsGetGithubActionsDefaultWorkflowPermissionsOrganization');
-      final actual = await actions_methods.actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
+    test('actionsGetGithubActionsDefaultWorkflowPermissionsOrganization',
+        () async {
+      final example = MethodExample(
+          'actionsGetGithubActionsDefaultWorkflowPermissionsOrganization');
+      final actual = await actions_methods
+          .actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
         config,
         org: 'org',
       );
       example.expectAnswer(actual);
     });
 
-    test('actionsGetGithubActionsDefaultWorkflowPermissionsRepository', () async {
-      final example = MethodExample('actionsGetGithubActionsDefaultWorkflowPermissionsRepository');
-      final actual = await actions_methods.actionsGetGithubActionsDefaultWorkflowPermissionsRepository(
+    test('actionsGetGithubActionsDefaultWorkflowPermissionsRepository',
+        () async {
+      final example = MethodExample(
+          'actionsGetGithubActionsDefaultWorkflowPermissionsRepository');
+      final actual = await actions_methods
+          .actionsGetGithubActionsDefaultWorkflowPermissionsRepository(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -1044,14 +1225,18 @@ void main() {
     });
 
     test('actionsGetGithubActionsPermissionsOrganization', () async {
-      final example = MethodExample('actionsGetGithubActionsPermissionsOrganization');
-      final actual = await actions_methods.actionsGetGithubActionsPermissionsOrganization(config, org: 'org');
+      final example =
+          MethodExample('actionsGetGithubActionsPermissionsOrganization');
+      final actual = await actions_methods
+          .actionsGetGithubActionsPermissionsOrganization(config, org: 'org');
       example.expectAnswer(actual);
     });
 
     test('actionsGetGithubActionsPermissionsRepository', () async {
-      final example = MethodExample('actionsGetGithubActionsPermissionsRepository');
-      final actual = await actions_methods.actionsGetGithubActionsPermissionsRepository(
+      final example =
+          MethodExample('actionsGetGithubActionsPermissionsRepository');
+      final actual =
+          await actions_methods.actionsGetGithubActionsPermissionsRepository(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -1061,46 +1246,60 @@ void main() {
 
     test('actionsGetHostedRunnerForOrg', () async {
       final example = MethodExample('actionsGetHostedRunnerForOrg');
-      final actual = await actions_methods.actionsGetHostedRunnerForOrg(config, org: 'org', hostedRunnerId: 1);
+      final actual = await actions_methods.actionsGetHostedRunnerForOrg(config,
+          org: 'org', hostedRunnerId: 1);
       example.expectAnswer(actual);
     });
 
-    test('actionsGetHostedRunnersGithubOwnedImagesForOrg refuses a body that breaks its schema', () async {
+    test(
+        'actionsGetHostedRunnersGithubOwnedImagesForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        actions_methods.actionsGetHostedRunnersGithubOwnedImagesForOrg(config, org: 'org'),
+        actions_methods.actionsGetHostedRunnersGithubOwnedImagesForOrg(config,
+            org: 'org'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
     test('actionsGetHostedRunnersLimitsForOrg', () async {
       final example = MethodExample('actionsGetHostedRunnersLimitsForOrg');
-      final actual = await actions_methods.actionsGetHostedRunnersLimitsForOrg(config, org: 'org');
+      final actual = await actions_methods
+          .actionsGetHostedRunnersLimitsForOrg(config, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('actionsGetHostedRunnersMachineSpecsForOrg refuses a body that breaks its schema', () async {
+    test(
+        'actionsGetHostedRunnersMachineSpecsForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        actions_methods.actionsGetHostedRunnersMachineSpecsForOrg(config, org: 'org'),
+        actions_methods.actionsGetHostedRunnersMachineSpecsForOrg(config,
+            org: 'org'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('actionsGetHostedRunnersPartnerImagesForOrg refuses a body that breaks its schema', () async {
+    test(
+        'actionsGetHostedRunnersPartnerImagesForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        actions_methods.actionsGetHostedRunnersPartnerImagesForOrg(config, org: 'org'),
+        actions_methods.actionsGetHostedRunnersPartnerImagesForOrg(config,
+            org: 'org'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
     test('actionsGetHostedRunnersPlatformsForOrg', () async {
       final example = MethodExample('actionsGetHostedRunnersPlatformsForOrg');
-      final actual = await actions_methods.actionsGetHostedRunnersPlatformsForOrg(config, org: 'org');
+      final actual = await actions_methods
+          .actionsGetHostedRunnersPlatformsForOrg(config, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('actionsGetJobForWorkflowRun refuses a body that breaks its schema', () async {
+    test('actionsGetJobForWorkflowRun refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        actions_methods.actionsGetJobForWorkflowRun(config, owner: 'octocat', repo: 'Hello-World', jobId: 1),
+        actions_methods.actionsGetJobForWorkflowRun(config,
+            owner: 'octocat', repo: 'Hello-World', jobId: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
@@ -1117,67 +1316,91 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGetOrgActionsPolicies answers 404 with its declared error body', () async {
+    test(
+        'actionsGetOrgActionsPolicies answers 404 with its declared error body',
+        () async {
       final example = MethodExample('actionsGetOrgActionsPolicies', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsGetOrgActionsPolicies(config, org: 'org', perPage: 30, page: 1, hasParents: true),
+        () => actions_methods.actionsGetOrgActionsPolicies(config,
+            org: 'org', perPage: 30, page: 1, hasParents: true),
       );
     });
 
     test('actionsGetOrgActionsPolicy', () async {
       final example = MethodExample('actionsGetOrgActionsPolicy');
-      final actual = await actions_methods.actionsGetOrgActionsPolicy(config, org: 'org', policyId: 1);
+      final actual = await actions_methods.actionsGetOrgActionsPolicy(config,
+          org: 'org', policyId: 1);
       example.expectAnswer(actual);
     });
 
-    test('actionsGetOrgActionsPolicy answers 404 with its declared error body', () async {
+    test('actionsGetOrgActionsPolicy answers 404 with its declared error body',
+        () async {
       final example = MethodExample('actionsGetOrgActionsPolicy', '404');
-      await example.expectError(404, () => actions_methods.actionsGetOrgActionsPolicy(config, org: 'org', policyId: 1));
+      await example.expectError(
+          404,
+          () => actions_methods.actionsGetOrgActionsPolicy(config,
+              org: 'org', policyId: 1));
     });
 
     test('actionsGetOrgPublicKey', () async {
       final example = MethodExample('actionsGetOrgPublicKey');
-      final actual = await actions_methods.actionsGetOrgPublicKey(config, org: 'org');
+      final actual =
+          await actions_methods.actionsGetOrgPublicKey(config, org: 'org');
       example.expectAnswer(actual);
     });
 
     test('actionsGetOrgSecret', () async {
       final example = MethodExample('actionsGetOrgSecret');
-      final actual = await actions_methods.actionsGetOrgSecret(config, org: 'org', secretName: 'Example Name');
+      final actual = await actions_methods.actionsGetOrgSecret(config,
+          org: 'org', secretName: 'Example Name');
       example.expectAnswer(actual);
     });
 
     test('actionsGetOrgVariable', () async {
       final example = MethodExample('actionsGetOrgVariable');
-      final actual = await actions_methods.actionsGetOrgVariable(config, org: 'org', name: 'Example Name');
+      final actual = await actions_methods.actionsGetOrgVariable(config,
+          org: 'org', name: 'Example Name');
       example.expectAnswer(actual);
     });
 
-    test('actionsGetPendingDeploymentsForRun refuses a body that breaks its schema', () async {
+    test(
+        'actionsGetPendingDeploymentsForRun refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        actions_methods.actionsGetPendingDeploymentsForRun(config, owner: 'octocat', repo: 'Hello-World', runId: 1),
+        actions_methods.actionsGetPendingDeploymentsForRun(config,
+            owner: 'octocat', repo: 'Hello-World', runId: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
     test('actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization', () async {
-      final example = MethodExample('actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization');
-      final actual = await actions_methods.actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(config, org: 'org');
+      final example = MethodExample(
+          'actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization');
+      final actual = await actions_methods
+          .actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(config,
+              org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization', '403');
+    test(
+        'actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(config, org: 'org'),
+        () => actions_methods
+            .actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(config,
+                org: 'org'),
       );
     });
 
     test('actionsGetPrivateRepoForkPrWorkflowsSettingsRepository', () async {
-      final example = MethodExample('actionsGetPrivateRepoForkPrWorkflowsSettingsRepository');
-      final actual = await actions_methods.actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
+      final example = MethodExample(
+          'actionsGetPrivateRepoForkPrWorkflowsSettingsRepository');
+      final actual = await actions_methods
+          .actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -1185,11 +1408,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGetPrivateRepoForkPrWorkflowsSettingsRepository answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsGetPrivateRepoForkPrWorkflowsSettingsRepository', '403');
+    test(
+        'actionsGetPrivateRepoForkPrWorkflowsSettingsRepository answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetPrivateRepoForkPrWorkflowsSettingsRepository', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
+        () => actions_methods
+            .actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
@@ -1210,7 +1437,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGetRepoActionsPolicies answers 404 with its declared error body', () async {
+    test(
+        'actionsGetRepoActionsPolicies answers 404 with its declared error body',
+        () async {
       final example = MethodExample('actionsGetRepoActionsPolicies', '404');
       await example.expectError(
         404,
@@ -1236,17 +1465,20 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsGetRepoActionsPolicy answers 404 with its declared error body', () async {
+    test('actionsGetRepoActionsPolicy answers 404 with its declared error body',
+        () async {
       final example = MethodExample('actionsGetRepoActionsPolicy', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsGetRepoActionsPolicy(config, owner: 'octocat', repo: 'Hello-World', policyId: 1),
+        () => actions_methods.actionsGetRepoActionsPolicy(config,
+            owner: 'octocat', repo: 'Hello-World', policyId: 1),
       );
     });
 
     test('actionsGetRepoPublicKey', () async {
       final example = MethodExample('actionsGetRepoPublicKey');
-      final actual = await actions_methods.actionsGetRepoPublicKey(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await actions_methods.actionsGetRepoPublicKey(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
@@ -1285,7 +1517,8 @@ void main() {
 
     test('actionsGetRunnerVersionDeprecationForOrg', () async {
       final example = MethodExample('actionsGetRunnerVersionDeprecationForOrg');
-      final actual = await actions_methods.actionsGetRunnerVersionDeprecationForOrg(
+      final actual =
+          await actions_methods.actionsGetRunnerVersionDeprecationForOrg(
         config,
         org: 'org',
         version: '2.300.0',
@@ -1294,8 +1527,10 @@ void main() {
     });
 
     test('actionsGetRunnerVersionDeprecationForRepo', () async {
-      final example = MethodExample('actionsGetRunnerVersionDeprecationForRepo');
-      final actual = await actions_methods.actionsGetRunnerVersionDeprecationForRepo(
+      final example =
+          MethodExample('actionsGetRunnerVersionDeprecationForRepo');
+      final actual =
+          await actions_methods.actionsGetRunnerVersionDeprecationForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -1306,7 +1541,8 @@ void main() {
 
     test('actionsGetSelfHostedRunnerForOrg', () async {
       final example = MethodExample('actionsGetSelfHostedRunnerForOrg');
-      final actual = await actions_methods.actionsGetSelfHostedRunnerForOrg(config, org: 'org', runnerId: 1);
+      final actual = await actions_methods
+          .actionsGetSelfHostedRunnerForOrg(config, org: 'org', runnerId: 1);
       example.expectAnswer(actual);
     });
 
@@ -1323,21 +1559,31 @@ void main() {
 
     test('actionsGetSelfHostedRunnerGroupForOrg', () async {
       final example = MethodExample('actionsGetSelfHostedRunnerGroupForOrg');
-      final actual = await actions_methods.actionsGetSelfHostedRunnerGroupForOrg(config, org: 'org', runnerGroupId: 1);
+      final actual =
+          await actions_methods.actionsGetSelfHostedRunnerGroupForOrg(config,
+              org: 'org', runnerGroupId: 1);
       example.expectAnswer(actual);
     });
 
     test('actionsGetSelfHostedRunnersPermissionsOrganization', () async {
-      final example = MethodExample('actionsGetSelfHostedRunnersPermissionsOrganization');
-      final actual = await actions_methods.actionsGetSelfHostedRunnersPermissionsOrganization(config, org: 'org');
+      final example =
+          MethodExample('actionsGetSelfHostedRunnersPermissionsOrganization');
+      final actual = await actions_methods
+          .actionsGetSelfHostedRunnersPermissionsOrganization(config,
+              org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('actionsGetSelfHostedRunnersPermissionsOrganization answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsGetSelfHostedRunnersPermissionsOrganization', '403');
+    test(
+        'actionsGetSelfHostedRunnersPermissionsOrganization answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsGetSelfHostedRunnersPermissionsOrganization', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsGetSelfHostedRunnersPermissionsOrganization(config, org: 'org'),
+        () => actions_methods
+            .actionsGetSelfHostedRunnersPermissionsOrganization(config,
+                org: 'org'),
       );
     });
 
@@ -1423,8 +1669,10 @@ void main() {
     });
 
     test('actionsListConcurrencyGroupsForRepository', () async {
-      final example = MethodExample('actionsListConcurrencyGroupsForRepository');
-      final actual = await actions_methods.actionsListConcurrencyGroupsForRepository(
+      final example =
+          MethodExample('actionsListConcurrencyGroupsForRepository');
+      final actual =
+          await actions_methods.actionsListConcurrencyGroupsForRepository(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -1434,8 +1682,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsListConcurrencyGroupsForRepository answers 422 with its declared error body', () async {
-      final example = MethodExample('actionsListConcurrencyGroupsForRepository', '422');
+    test(
+        'actionsListConcurrencyGroupsForRepository answers 422 with its declared error body',
+        () async {
+      final example =
+          MethodExample('actionsListConcurrencyGroupsForRepository', '422');
       await example.expectError(
         422,
         () => actions_methods.actionsListConcurrencyGroupsForRepository(
@@ -1449,8 +1700,10 @@ void main() {
     });
 
     test('actionsListConcurrencyGroupsForWorkflowRun', () async {
-      final example = MethodExample('actionsListConcurrencyGroupsForWorkflowRun');
-      final actual = await actions_methods.actionsListConcurrencyGroupsForWorkflowRun(
+      final example =
+          MethodExample('actionsListConcurrencyGroupsForWorkflowRun');
+      final actual =
+          await actions_methods.actionsListConcurrencyGroupsForWorkflowRun(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -1462,8 +1715,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsListConcurrencyGroupsForWorkflowRun answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsListConcurrencyGroupsForWorkflowRun', '404');
+    test(
+        'actionsListConcurrencyGroupsForWorkflowRun answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('actionsListConcurrencyGroupsForWorkflowRun', '404');
       await example.expectError(
         404,
         () => actions_methods.actionsListConcurrencyGroupsForWorkflowRun(
@@ -1478,16 +1734,20 @@ void main() {
       );
     });
 
-    test('actionsListCustomImagesForOrg refuses a body that breaks its schema', () async {
+    test('actionsListCustomImagesForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
         actions_methods.actionsListCustomImagesForOrg(config, org: 'org'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('actionsListCustomImageVersionsForOrg refuses a body that breaks its schema', () async {
+    test(
+        'actionsListCustomImageVersionsForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        actions_methods.actionsListCustomImageVersionsForOrg(config, imageDefinitionId: 30, org: 'org'),
+        actions_methods.actionsListCustomImageVersionsForOrg(config,
+            imageDefinitionId: 30, org: 'org'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
@@ -1519,8 +1779,10 @@ void main() {
     });
 
     test('actionsListGithubHostedRunnersInGroupForOrg', () async {
-      final example = MethodExample('actionsListGithubHostedRunnersInGroupForOrg');
-      final actual = await actions_methods.actionsListGithubHostedRunnersInGroupForOrg(
+      final example =
+          MethodExample('actionsListGithubHostedRunnersInGroupForOrg');
+      final actual =
+          await actions_methods.actionsListGithubHostedRunnersInGroupForOrg(
         config,
         org: 'org',
         runnerGroupId: 1,
@@ -1532,11 +1794,16 @@ void main() {
 
     test('actionsListHostedRunnersForOrg', () async {
       final example = MethodExample('actionsListHostedRunnersForOrg');
-      final actual = await actions_methods.actionsListHostedRunnersForOrg(config, org: 'org', perPage: 30, page: 1);
+      final actual = await actions_methods.actionsListHostedRunnersForOrg(
+          config,
+          org: 'org',
+          perPage: 30,
+          page: 1);
       example.expectAnswer(actual);
     });
 
-    test('actionsListJobsForWorkflowRun refuses a body that breaks its schema', () async {
+    test('actionsListJobsForWorkflowRun refuses a body that breaks its schema',
+        () async {
       await expectLater(
         actions_methods.actionsListJobsForWorkflowRun(
           config,
@@ -1551,7 +1818,9 @@ void main() {
       );
     });
 
-    test('actionsListJobsForWorkflowRunAttempt refuses a body that breaks its schema', () async {
+    test(
+        'actionsListJobsForWorkflowRunAttempt refuses a body that breaks its schema',
+        () async {
       await expectLater(
         actions_methods.actionsListJobsForWorkflowRunAttempt(
           config,
@@ -1566,8 +1835,11 @@ void main() {
       );
     });
 
-    test('actionsListJobsForWorkflowRunAttempt answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsListJobsForWorkflowRunAttempt', '404');
+    test(
+        'actionsListJobsForWorkflowRunAttempt answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('actionsListJobsForWorkflowRunAttempt', '404');
       await example.expectError(
         404,
         () => actions_methods.actionsListJobsForWorkflowRunAttempt(
@@ -1583,22 +1855,31 @@ void main() {
     });
 
     test('actionsListLabelsForSelfHostedRunnerForOrg', () async {
-      final example = MethodExample('actionsListLabelsForSelfHostedRunnerForOrg');
-      final actual = await actions_methods.actionsListLabelsForSelfHostedRunnerForOrg(config, org: 'org', runnerId: 1);
+      final example =
+          MethodExample('actionsListLabelsForSelfHostedRunnerForOrg');
+      final actual = await actions_methods
+          .actionsListLabelsForSelfHostedRunnerForOrg(config,
+              org: 'org', runnerId: 1);
       example.expectAnswer(actual);
     });
 
-    test('actionsListLabelsForSelfHostedRunnerForOrg answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsListLabelsForSelfHostedRunnerForOrg', '404');
+    test(
+        'actionsListLabelsForSelfHostedRunnerForOrg answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('actionsListLabelsForSelfHostedRunnerForOrg', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsListLabelsForSelfHostedRunnerForOrg(config, org: 'org', runnerId: 1),
+        () => actions_methods.actionsListLabelsForSelfHostedRunnerForOrg(config,
+            org: 'org', runnerId: 1),
       );
     });
 
     test('actionsListLabelsForSelfHostedRunnerForRepo', () async {
-      final example = MethodExample('actionsListLabelsForSelfHostedRunnerForRepo');
-      final actual = await actions_methods.actionsListLabelsForSelfHostedRunnerForRepo(
+      final example =
+          MethodExample('actionsListLabelsForSelfHostedRunnerForRepo');
+      final actual =
+          await actions_methods.actionsListLabelsForSelfHostedRunnerForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -1607,8 +1888,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsListLabelsForSelfHostedRunnerForRepo answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsListLabelsForSelfHostedRunnerForRepo', '404');
+    test(
+        'actionsListLabelsForSelfHostedRunnerForRepo answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('actionsListLabelsForSelfHostedRunnerForRepo', '404');
       await example.expectError(
         404,
         () => actions_methods.actionsListLabelsForSelfHostedRunnerForRepo(
@@ -1622,19 +1906,23 @@ void main() {
 
     test('actionsListOrgSecrets', () async {
       final example = MethodExample('actionsListOrgSecrets');
-      final actual = await actions_methods.actionsListOrgSecrets(config, org: 'org', perPage: 30, page: 1);
+      final actual = await actions_methods.actionsListOrgSecrets(config,
+          org: 'org', perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
     test('actionsListOrgVariables', () async {
       final example = MethodExample('actionsListOrgVariables');
-      final actual = await actions_methods.actionsListOrgVariables(config, org: 'org', perPage: 10, page: 1);
+      final actual = await actions_methods.actionsListOrgVariables(config,
+          org: 'org', perPage: 10, page: 1);
       example.expectAnswer(actual);
     });
 
     test('actionsListRepoAccessToSelfHostedRunnerGroupInOrg', () async {
-      final example = MethodExample('actionsListRepoAccessToSelfHostedRunnerGroupInOrg');
-      final actual = await actions_methods.actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
+      final example =
+          MethodExample('actionsListRepoAccessToSelfHostedRunnerGroupInOrg');
+      final actual = await actions_methods
+          .actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
         config,
         org: 'org',
         runnerGroupId: 1,
@@ -1706,7 +1994,8 @@ void main() {
 
     test('actionsListRunnerApplicationsForOrg', () async {
       final example = MethodExample('actionsListRunnerApplicationsForOrg');
-      final actual = await actions_methods.actionsListRunnerApplicationsForOrg(config, org: 'org');
+      final actual = await actions_methods
+          .actionsListRunnerApplicationsForOrg(config, org: 'org');
       example.expectAnswer(actual);
     });
 
@@ -1734,7 +2023,8 @@ void main() {
 
     test('actionsListSelectedReposForOrgVariable', () async {
       final example = MethodExample('actionsListSelectedReposForOrgVariable');
-      final actual = await actions_methods.actionsListSelectedReposForOrgVariable(
+      final actual =
+          await actions_methods.actionsListSelectedReposForOrgVariable(
         config,
         org: 'org',
         name: 'Example Name',
@@ -1744,9 +2034,12 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsListSelectedRepositoriesEnabledGithubActionsOrganization', () async {
-      final example = MethodExample('actionsListSelectedRepositoriesEnabledGithubActionsOrganization');
-      final actual = await actions_methods.actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
+    test('actionsListSelectedRepositoriesEnabledGithubActionsOrganization',
+        () async {
+      final example = MethodExample(
+          'actionsListSelectedRepositoriesEnabledGithubActionsOrganization');
+      final actual = await actions_methods
+          .actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
         config,
         org: 'org',
         perPage: 30,
@@ -1755,9 +2048,12 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsListSelectedRepositoriesSelfHostedRunnersOrganization', () async {
-      final example = MethodExample('actionsListSelectedRepositoriesSelfHostedRunnersOrganization');
-      final actual = await actions_methods.actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
+    test('actionsListSelectedRepositoriesSelfHostedRunnersOrganization',
+        () async {
+      final example = MethodExample(
+          'actionsListSelectedRepositoriesSelfHostedRunnersOrganization');
+      final actual = await actions_methods
+          .actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
         config,
         org: 'org',
         perPage: 30,
@@ -1767,23 +2063,27 @@ void main() {
     });
 
     test(
-      'actionsListSelectedRepositoriesSelfHostedRunnersOrganization answers 403 with its declared error body',
-      () async {
-        final example = MethodExample('actionsListSelectedRepositoriesSelfHostedRunnersOrganization', '403');
-        await example.expectError(
-          403,
-          () => actions_methods.actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
-            config,
-            org: 'org',
-            perPage: 30,
-            page: 1,
-          ),
-        );
-      });
+        'actionsListSelectedRepositoriesSelfHostedRunnersOrganization answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsListSelectedRepositoriesSelfHostedRunnersOrganization',
+          '403');
+      await example.expectError(
+        403,
+        () => actions_methods
+            .actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
+          config,
+          org: 'org',
+          perPage: 30,
+          page: 1,
+        ),
+      );
+    });
 
     test('actionsListSelfHostedRunnerGroupsForOrg', () async {
       final example = MethodExample('actionsListSelfHostedRunnerGroupsForOrg');
-      final actual = await actions_methods.actionsListSelfHostedRunnerGroupsForOrg(
+      final actual =
+          await actions_methods.actionsListSelfHostedRunnerGroupsForOrg(
         config,
         org: 'org',
         perPage: 30,
@@ -1819,8 +2119,10 @@ void main() {
     });
 
     test('actionsListSelfHostedRunnersInGroupForOrg', () async {
-      final example = MethodExample('actionsListSelfHostedRunnersInGroupForOrg');
-      final actual = await actions_methods.actionsListSelfHostedRunnersInGroupForOrg(
+      final example =
+          MethodExample('actionsListSelfHostedRunnersInGroupForOrg');
+      final actual =
+          await actions_methods.actionsListSelfHostedRunnersInGroupForOrg(
         config,
         org: 'org',
         runnerGroupId: 1,
@@ -1840,7 +2142,8 @@ void main() {
         perPage: 30,
         page: 1,
         name: 'Example Name',
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
       );
       example.expectAnswer(actual);
     });
@@ -1887,8 +2190,10 @@ void main() {
     });
 
     test('actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg', () async {
-      final example = MethodExample('actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg');
-      final actual = await actions_methods.actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg(
+      final example = MethodExample(
+          'actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg');
+      final actual = await actions_methods
+          .actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg(
         config,
         org: 'org',
         runnerId: 1,
@@ -1896,17 +2201,24 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg', '404');
+    test(
+        'actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg(config, org: 'org', runnerId: 1),
+        () => actions_methods
+            .actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg(config,
+                org: 'org', runnerId: 1),
       );
     });
 
     test('actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo', () async {
-      final example = MethodExample('actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo');
-      final actual = await actions_methods.actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo(
+      final example = MethodExample(
+          'actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo');
+      final actual = await actions_methods
+          .actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -1915,11 +2227,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo', '404');
+    test(
+        'actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo(
+        () => actions_methods
+            .actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
@@ -1929,8 +2245,10 @@ void main() {
     });
 
     test('actionsRemoveCustomLabelFromSelfHostedRunnerForOrg', () async {
-      final example = MethodExample('actionsRemoveCustomLabelFromSelfHostedRunnerForOrg');
-      final actual = await actions_methods.actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
+      final example =
+          MethodExample('actionsRemoveCustomLabelFromSelfHostedRunnerForOrg');
+      final actual = await actions_methods
+          .actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
         config,
         org: 'org',
         runnerId: 1,
@@ -1939,11 +2257,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsRemoveCustomLabelFromSelfHostedRunnerForOrg answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsRemoveCustomLabelFromSelfHostedRunnerForOrg', '404');
+    test(
+        'actionsRemoveCustomLabelFromSelfHostedRunnerForOrg answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsRemoveCustomLabelFromSelfHostedRunnerForOrg', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
+        () =>
+            actions_methods.actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
           config,
           org: 'org',
           runnerId: 1,
@@ -1953,8 +2275,10 @@ void main() {
     });
 
     test('actionsRemoveCustomLabelFromSelfHostedRunnerForRepo', () async {
-      final example = MethodExample('actionsRemoveCustomLabelFromSelfHostedRunnerForRepo');
-      final actual = await actions_methods.actionsRemoveCustomLabelFromSelfHostedRunnerForRepo(
+      final example =
+          MethodExample('actionsRemoveCustomLabelFromSelfHostedRunnerForRepo');
+      final actual = await actions_methods
+          .actionsRemoveCustomLabelFromSelfHostedRunnerForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -1964,11 +2288,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsRemoveCustomLabelFromSelfHostedRunnerForRepo answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsRemoveCustomLabelFromSelfHostedRunnerForRepo', '404');
+    test(
+        'actionsRemoveCustomLabelFromSelfHostedRunnerForRepo answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsRemoveCustomLabelFromSelfHostedRunnerForRepo', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsRemoveCustomLabelFromSelfHostedRunnerForRepo(
+        () =>
+            actions_methods.actionsRemoveCustomLabelFromSelfHostedRunnerForRepo(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
@@ -2027,7 +2355,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsReRunJobForWorkflowRun answers 403 with its declared error body', () async {
+    test(
+        'actionsReRunJobForWorkflowRun answers 403 with its declared error body',
+        () async {
       final example = MethodExample('actionsReRunJobForWorkflowRun', '403');
       await example.expectError(
         403,
@@ -2081,15 +2411,17 @@ void main() {
 
     test('actionsReviewPendingDeploymentsForRun', () async {
       final example = MethodExample('actionsReviewPendingDeploymentsForRun');
-      final actual = await actions_methods.actionsReviewPendingDeploymentsForRun(
+      final actual =
+          await actions_methods.actionsReviewPendingDeploymentsForRun(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
         runId: 1,
-        environmentIds: (
-          example.argument('environmentIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
-        state: ActionsReviewPendingDeploymentsForRunRequestBodyState.fromJson('approved'),
+        environmentIds: (example.argument('environmentIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
+        state: ActionsReviewPendingDeploymentsForRunRequestBodyState.fromJson(
+            'approved'),
         comment: 'Ship it!',
       );
       example.expectAnswer(actual);
@@ -2103,8 +2435,11 @@ void main() {
       );
     });
 
-    test('actionsSetActionsCacheRetentionLimitForEnterprise answers 400 with its declared error body', () async {
-      final example = MethodExample('actionsSetActionsCacheRetentionLimitForEnterprise', '400');
+    test(
+        'actionsSetActionsCacheRetentionLimitForEnterprise answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetActionsCacheRetentionLimitForEnterprise', '400');
       await example.expectError(
         400,
         () => actions_methods.actionsSetActionsCacheRetentionLimitForEnterprise(
@@ -2123,11 +2458,15 @@ void main() {
       );
     });
 
-    test('actionsSetActionsCacheRetentionLimitForOrganization answers 400 with its declared error body', () async {
-      final example = MethodExample('actionsSetActionsCacheRetentionLimitForOrganization', '400');
+    test(
+        'actionsSetActionsCacheRetentionLimitForOrganization answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetActionsCacheRetentionLimitForOrganization', '400');
       await example.expectError(
         400,
-        () => actions_methods.actionsSetActionsCacheRetentionLimitForOrganization(
+        () =>
+            actions_methods.actionsSetActionsCacheRetentionLimitForOrganization(
           config,
           org: 'org',
           maxCacheRetentionDays: 80,
@@ -2144,8 +2483,11 @@ void main() {
       );
     });
 
-    test('actionsSetActionsCacheRetentionLimitForRepository answers 400 with its declared error body', () async {
-      final example = MethodExample('actionsSetActionsCacheRetentionLimitForRepository', '400');
+    test(
+        'actionsSetActionsCacheRetentionLimitForRepository answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetActionsCacheRetentionLimitForRepository', '400');
       await example.expectError(
         400,
         () => actions_methods.actionsSetActionsCacheRetentionLimitForRepository(
@@ -2165,8 +2507,11 @@ void main() {
       );
     });
 
-    test('actionsSetActionsCacheStorageLimitForEnterprise answers 400 with its declared error body', () async {
-      final example = MethodExample('actionsSetActionsCacheStorageLimitForEnterprise', '400');
+    test(
+        'actionsSetActionsCacheStorageLimitForEnterprise answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetActionsCacheStorageLimitForEnterprise', '400');
       await example.expectError(
         400,
         () => actions_methods.actionsSetActionsCacheStorageLimitForEnterprise(
@@ -2178,11 +2523,17 @@ void main() {
     });
 
     test('actionsSetActionsCacheStorageLimitForOrganization', () async {
-      await actions_methods.actionsSetActionsCacheStorageLimitForOrganization(config, org: 'org', maxCacheSizeGb: 150);
+      await actions_methods.actionsSetActionsCacheStorageLimitForOrganization(
+          config,
+          org: 'org',
+          maxCacheSizeGb: 150);
     });
 
-    test('actionsSetActionsCacheStorageLimitForOrganization answers 400 with its declared error body', () async {
-      final example = MethodExample('actionsSetActionsCacheStorageLimitForOrganization', '400');
+    test(
+        'actionsSetActionsCacheStorageLimitForOrganization answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetActionsCacheStorageLimitForOrganization', '400');
       await example.expectError(
         400,
         () => actions_methods.actionsSetActionsCacheStorageLimitForOrganization(
@@ -2202,8 +2553,11 @@ void main() {
       );
     });
 
-    test('actionsSetActionsCacheStorageLimitForRepository answers 400 with its declared error body', () async {
-      final example = MethodExample('actionsSetActionsCacheStorageLimitForRepository', '400');
+    test(
+        'actionsSetActionsCacheStorageLimitForRepository answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetActionsCacheStorageLimitForRepository', '400');
       await example.expectError(
         400,
         () => actions_methods.actionsSetActionsCacheStorageLimitForRepository(
@@ -2237,14 +2591,21 @@ void main() {
     });
 
     test('actionsSetArtifactAndLogRetentionSettingsOrganization', () async {
-      await actions_methods.actionsSetArtifactAndLogRetentionSettingsOrganization(config, org: 'org', days: 100);
+      await actions_methods
+          .actionsSetArtifactAndLogRetentionSettingsOrganization(config,
+              org: 'org', days: 100);
     });
 
-    test('actionsSetArtifactAndLogRetentionSettingsOrganization answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsSetArtifactAndLogRetentionSettingsOrganization', '403');
+    test(
+        'actionsSetArtifactAndLogRetentionSettingsOrganization answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetArtifactAndLogRetentionSettingsOrganization', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsSetArtifactAndLogRetentionSettingsOrganization(config, org: 'org', days: 100),
+        () => actions_methods
+            .actionsSetArtifactAndLogRetentionSettingsOrganization(config,
+                org: 'org', days: 100),
       );
     });
 
@@ -2257,11 +2618,15 @@ void main() {
       );
     });
 
-    test('actionsSetArtifactAndLogRetentionSettingsRepository answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsSetArtifactAndLogRetentionSettingsRepository', '404');
+    test(
+        'actionsSetArtifactAndLogRetentionSettingsRepository answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetArtifactAndLogRetentionSettingsRepository', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsSetArtifactAndLogRetentionSettingsRepository(
+        () =>
+            actions_methods.actionsSetArtifactAndLogRetentionSettingsRepository(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
@@ -2271,8 +2636,10 @@ void main() {
     });
 
     test('actionsSetCustomLabelsForSelfHostedRunnerForOrg', () async {
-      final example = MethodExample('actionsSetCustomLabelsForSelfHostedRunnerForOrg');
-      final actual = await actions_methods.actionsSetCustomLabelsForSelfHostedRunnerForOrg(
+      final example =
+          MethodExample('actionsSetCustomLabelsForSelfHostedRunnerForOrg');
+      final actual =
+          await actions_methods.actionsSetCustomLabelsForSelfHostedRunnerForOrg(
         config,
         org: 'org',
         runnerId: 1,
@@ -2281,8 +2648,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsSetCustomLabelsForSelfHostedRunnerForOrg answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsSetCustomLabelsForSelfHostedRunnerForOrg', '404');
+    test(
+        'actionsSetCustomLabelsForSelfHostedRunnerForOrg answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetCustomLabelsForSelfHostedRunnerForOrg', '404');
       await example.expectError(
         404,
         () => actions_methods.actionsSetCustomLabelsForSelfHostedRunnerForOrg(
@@ -2295,8 +2665,10 @@ void main() {
     });
 
     test('actionsSetCustomLabelsForSelfHostedRunnerForRepo', () async {
-      final example = MethodExample('actionsSetCustomLabelsForSelfHostedRunnerForRepo');
-      final actual = await actions_methods.actionsSetCustomLabelsForSelfHostedRunnerForRepo(
+      final example =
+          MethodExample('actionsSetCustomLabelsForSelfHostedRunnerForRepo');
+      final actual = await actions_methods
+          .actionsSetCustomLabelsForSelfHostedRunnerForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -2306,8 +2678,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsSetCustomLabelsForSelfHostedRunnerForRepo answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsSetCustomLabelsForSelfHostedRunnerForRepo', '404');
+    test(
+        'actionsSetCustomLabelsForSelfHostedRunnerForRepo answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetCustomLabelsForSelfHostedRunnerForRepo', '404');
       await example.expectError(
         404,
         () => actions_methods.actionsSetCustomLabelsForSelfHostedRunnerForRepo(
@@ -2333,8 +2708,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsSetCustomOidcSubClaimForRepo answers 400 with its declared error body', () async {
-      final example = MethodExample('actionsSetCustomOidcSubClaimForRepo', '400');
+    test(
+        'actionsSetCustomOidcSubClaimForRepo answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('actionsSetCustomOidcSubClaimForRepo', '400');
       await example.expectError(
         400,
         () => actions_methods.actionsSetCustomOidcSubClaimForRepo(
@@ -2348,65 +2726,86 @@ void main() {
       );
     });
 
-    test('actionsSetForkPrContributorApprovalPermissionsOrganization', () async {
-      await actions_methods.actionsSetForkPrContributorApprovalPermissionsOrganization(
+    test('actionsSetForkPrContributorApprovalPermissionsOrganization',
+        () async {
+      await actions_methods
+          .actionsSetForkPrContributorApprovalPermissionsOrganization(
         config,
         org: 'org',
-        approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicy.fromJson('first_time_contributors'),
+        approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicy.fromJson(
+            'first_time_contributors'),
       );
     });
 
     test(
-      'actionsSetForkPrContributorApprovalPermissionsOrganization answers 404 with its declared error body',
-      () async {
-        final example = MethodExample('actionsSetForkPrContributorApprovalPermissionsOrganization', '404');
-        await example.expectError(
-          404,
-          () => actions_methods.actionsSetForkPrContributorApprovalPermissionsOrganization(
-            config,
-            org: 'org',
-            approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicy.fromJson('first_time_contributors'),
-          ),
-        );
-      });
-
-    test('actionsSetForkPrContributorApprovalPermissionsRepository', () async {
-      await actions_methods.actionsSetForkPrContributorApprovalPermissionsRepository(
-        config,
-        owner: 'octocat',
-        repo: 'Hello-World',
-        approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicy.fromJson('first_time_contributors'),
-      );
-    });
-
-    test('actionsSetForkPrContributorApprovalPermissionsRepository answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsSetForkPrContributorApprovalPermissionsRepository', '404');
+        'actionsSetForkPrContributorApprovalPermissionsOrganization answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetForkPrContributorApprovalPermissionsOrganization', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsSetForkPrContributorApprovalPermissionsRepository(
+        () => actions_methods
+            .actionsSetForkPrContributorApprovalPermissionsOrganization(
           config,
-          owner: 'octocat',
-          repo: 'Hello-World',
-          approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicy.fromJson('first_time_contributors'),
+          org: 'org',
+          approvalPolicy:
+              ActionsForkPrContributorApprovalApprovalPolicy.fromJson(
+                  'first_time_contributors'),
         ),
       );
     });
 
-    test('actionsSetGithubActionsDefaultWorkflowPermissionsOrganization', () async {
-      await actions_methods.actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(
+    test('actionsSetForkPrContributorApprovalPermissionsRepository', () async {
+      await actions_methods
+          .actionsSetForkPrContributorApprovalPermissionsRepository(
+        config,
+        owner: 'octocat',
+        repo: 'Hello-World',
+        approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicy.fromJson(
+            'first_time_contributors'),
+      );
+    });
+
+    test(
+        'actionsSetForkPrContributorApprovalPermissionsRepository answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetForkPrContributorApprovalPermissionsRepository', '404');
+      await example.expectError(
+        404,
+        () => actions_methods
+            .actionsSetForkPrContributorApprovalPermissionsRepository(
+          config,
+          owner: 'octocat',
+          repo: 'Hello-World',
+          approvalPolicy:
+              ActionsForkPrContributorApprovalApprovalPolicy.fromJson(
+                  'first_time_contributors'),
+        ),
+      );
+    });
+
+    test('actionsSetGithubActionsDefaultWorkflowPermissionsOrganization',
+        () async {
+      await actions_methods
+          .actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(
         config,
         org: 'org',
-        defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions.fromJson('read'),
+        defaultWorkflowPermissions:
+            ActionsDefaultWorkflowPermissions.fromJson('read'),
         canApprovePullRequestReviews: true,
       );
     });
 
-    test('actionsSetGithubActionsDefaultWorkflowPermissionsRepository', () async {
-      await actions_methods.actionsSetGithubActionsDefaultWorkflowPermissionsRepository(
+    test('actionsSetGithubActionsDefaultWorkflowPermissionsRepository',
+        () async {
+      await actions_methods
+          .actionsSetGithubActionsDefaultWorkflowPermissionsRepository(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
-        defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions.fromJson('read'),
+        defaultWorkflowPermissions:
+            ActionsDefaultWorkflowPermissions.fromJson('read'),
         canApprovePullRequestReviews: true,
       );
     });
@@ -2433,7 +2832,8 @@ void main() {
     });
 
     test('actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization', () async {
-      await actions_methods.actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
+      await actions_methods
+          .actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
         config,
         org: 'org',
         runWorkflowsFromForkPullRequests: true,
@@ -2443,11 +2843,15 @@ void main() {
       );
     });
 
-    test('actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization', '403');
+    test(
+        'actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
+        () => actions_methods
+            .actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
           config,
           org: 'org',
           runWorkflowsFromForkPullRequests: true,
@@ -2459,7 +2863,8 @@ void main() {
     });
 
     test('actionsSetPrivateRepoForkPrWorkflowsSettingsRepository', () async {
-      await actions_methods.actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
+      await actions_methods
+          .actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -2470,11 +2875,15 @@ void main() {
       );
     });
 
-    test('actionsSetPrivateRepoForkPrWorkflowsSettingsRepository answers 404 with its declared error body', () async {
-      final example = MethodExample('actionsSetPrivateRepoForkPrWorkflowsSettingsRepository', '404');
+    test(
+        'actionsSetPrivateRepoForkPrWorkflowsSettingsRepository answers 404 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetPrivateRepoForkPrWorkflowsSettingsRepository', '404');
       await example.expectError(
         404,
-        () => actions_methods.actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
+        () => actions_methods
+            .actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
@@ -2487,14 +2896,16 @@ void main() {
     });
 
     test('actionsSetRepoAccessToSelfHostedRunnerGroupInOrg', () async {
-      final example = MethodExample('actionsSetRepoAccessToSelfHostedRunnerGroupInOrg');
+      final example =
+          MethodExample('actionsSetRepoAccessToSelfHostedRunnerGroupInOrg');
       await actions_methods.actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(
         config,
         org: 'org',
         runnerGroupId: 1,
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 
@@ -2504,9 +2915,10 @@ void main() {
         config,
         org: 'org',
         secretName: 'Example Name',
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 
@@ -2516,49 +2928,61 @@ void main() {
         config,
         org: 'org',
         name: 'Example Name',
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 
-    test('actionsSetSelectedRepositoriesEnabledGithubActionsOrganization', () async {
-      final example = MethodExample('actionsSetSelectedRepositoriesEnabledGithubActionsOrganization');
-      await actions_methods.actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
+    test('actionsSetSelectedRepositoriesEnabledGithubActionsOrganization',
+        () async {
+      final example = MethodExample(
+          'actionsSetSelectedRepositoriesEnabledGithubActionsOrganization');
+      await actions_methods
+          .actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
         config,
         org: 'org',
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 
-    test('actionsSetSelectedRepositoriesSelfHostedRunnersOrganization', () async {
-      final example = MethodExample('actionsSetSelectedRepositoriesSelfHostedRunnersOrganization');
-      await actions_methods.actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(
+    test('actionsSetSelectedRepositoriesSelfHostedRunnersOrganization',
+        () async {
+      final example = MethodExample(
+          'actionsSetSelectedRepositoriesSelfHostedRunnersOrganization');
+      await actions_methods
+          .actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(
         config,
         org: 'org',
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 
     test(
-      'actionsSetSelectedRepositoriesSelfHostedRunnersOrganization answers 403 with its declared error body',
-      () async {
-        final example = MethodExample('actionsSetSelectedRepositoriesSelfHostedRunnersOrganization', '403');
-        await example.expectError(
-          403,
-          () => actions_methods.actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(
-            config,
-            org: 'org',
-            selectedRepositoryIds: (
-              example.argument('selectedRepositoryIds') as List
-            ).map((element) => (element as num).toInt()).toList(),
-          ),
-        );
-      });
+        'actionsSetSelectedRepositoriesSelfHostedRunnersOrganization answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetSelectedRepositoriesSelfHostedRunnersOrganization', '403');
+      await example.expectError(
+        403,
+        () => actions_methods
+            .actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(
+          config,
+          org: 'org',
+          selectedRepositoryIds:
+              (example.argument('selectedRepositoryIds') as List)
+                  .map((element) => (element as num).toInt())
+                  .toList(),
+        ),
+      );
+    });
 
     test('actionsSetSelfHostedRunnersInGroupForOrg', () async {
       final example = MethodExample('actionsSetSelfHostedRunnersInGroupForOrg');
@@ -2566,7 +2990,9 @@ void main() {
         config,
         org: 'org',
         runnerGroupId: 1,
-        runners: (example.argument('runners') as List).map((element) => (element as num).toInt()).toList(),
+        runners: (example.argument('runners') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
       );
     });
 
@@ -2574,18 +3000,26 @@ void main() {
       await actions_methods.actionsSetSelfHostedRunnersPermissionsOrganization(
         config,
         org: 'org',
-        enabledRepositories: ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories.fromJson('all'),
+        enabledRepositories:
+            ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+                .fromJson('all'),
       );
     });
 
-    test('actionsSetSelfHostedRunnersPermissionsOrganization answers 403 with its declared error body', () async {
-      final example = MethodExample('actionsSetSelfHostedRunnersPermissionsOrganization', '403');
+    test(
+        'actionsSetSelfHostedRunnersPermissionsOrganization answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'actionsSetSelfHostedRunnersPermissionsOrganization', '403');
       await example.expectError(
         403,
-        () => actions_methods.actionsSetSelfHostedRunnersPermissionsOrganization(
+        () =>
+            actions_methods.actionsSetSelfHostedRunnersPermissionsOrganization(
           config,
           org: 'org',
-          enabledRepositories: ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories.fromJson('all'),
+          enabledRepositories:
+              ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+                  .fromJson('all'),
         ),
       );
     });
@@ -2595,7 +3029,8 @@ void main() {
         config,
         owner: 'octocat',
         repo: 'Hello-World',
-        accessLevel: ActionsWorkflowAccessToRepositoryAccessLevel.fromJson('organization'),
+        accessLevel: ActionsWorkflowAccessToRepositoryAccessLevel.fromJson(
+            'organization'),
       );
     });
 
@@ -2644,7 +3079,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsUpdateOrgActionsPolicy answers 404 with its declared error body', () async {
+    test(
+        'actionsUpdateOrgActionsPolicy answers 404 with its declared error body',
+        () async {
       final example = MethodExample('actionsUpdateOrgActionsPolicy', '404');
       await example.expectError(
         404,
@@ -2668,10 +3105,12 @@ void main() {
         name: 'Example Name',
         name_2: 'USERNAME',
         value_: 'octocat',
-        visibility: ActionsUpdateOrgVariableRequestBodyVisibility.fromJson('selected'),
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        visibility:
+            ActionsUpdateOrgVariableRequestBodyVisibility.fromJson('selected'),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 
@@ -2690,7 +3129,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actionsUpdateRepoActionsPolicy answers 404 with its declared error body', () async {
+    test(
+        'actionsUpdateRepoActionsPolicy answers 404 with its declared error body',
+        () async {
       final example = MethodExample('actionsUpdateRepoActionsPolicy', '404');
       await example.expectError(
         404,
@@ -2720,12 +3161,15 @@ void main() {
 
     test('actionsUpdateSelfHostedRunnerGroupForOrg', () async {
       final example = MethodExample('actionsUpdateSelfHostedRunnerGroupForOrg');
-      final actual = await actions_methods.actionsUpdateSelfHostedRunnerGroupForOrg(
+      final actual =
+          await actions_methods.actionsUpdateSelfHostedRunnerGroupForOrg(
         config,
         org: 'org',
         runnerGroupId: 1,
         name: 'Expensive hardware runners',
-        visibility: ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility.fromJson('selected'),
+        visibility:
+            ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility
+                .fromJson('selected'),
         allowsPublicRepositories: null,
         restrictedToWorkflows: null,
         selectedWorkflows: null,

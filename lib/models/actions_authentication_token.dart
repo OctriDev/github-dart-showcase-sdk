@@ -8,14 +8,19 @@ part of 'actions.dart';
 class AuthenticationToken implements SdkJsonModel {
   /// The token used for authentication
   final String token;
+
   /// The time this token expires
   final String expiresAt;
+
   /// Optional object value serialized in the `permissions` wire field.
   final Map<String, dynamic>? permissions;
+
   /// The repositories this token has access to
   final List<Repository>? repositories;
+
   /// Optional `string` value serialized in the `single_file` wire field.
   final String? singleFile;
+
   /// Describe whether all repositories have been selected or there's a selection involved
   final AuthenticationTokenRepositorySelection? repositorySelection;
 
@@ -44,36 +49,58 @@ class AuthenticationToken implements SdkJsonModel {
     Object? repositories = sdkOmittedValue,
     Object? singleFile = sdkOmittedValue,
     Object? repositorySelection = sdkOmittedValue,
-  }) => AuthenticationToken(
-    token: identical(token, sdkOmittedValue) ? this.token : token as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as Map<String, dynamic>?,
-    repositories: identical(repositories, sdkOmittedValue) ? this.repositories : repositories as List<Repository>?,
-    singleFile: identical(singleFile, sdkOmittedValue) ? this.singleFile : singleFile as String?,
-    repositorySelection: identical(
-      repositorySelection,
-      sdkOmittedValue,
-    ) ? this.repositorySelection : repositorySelection as AuthenticationTokenRepositorySelection?,
-  );
+  }) =>
+      AuthenticationToken(
+        token: identical(token, sdkOmittedValue) ? this.token : token as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as Map<String, dynamic>?,
+        repositories: identical(repositories, sdkOmittedValue)
+            ? this.repositories
+            : repositories as List<Repository>?,
+        singleFile: identical(singleFile, sdkOmittedValue)
+            ? this.singleFile
+            : singleFile as String?,
+        repositorySelection: identical(
+          repositorySelection,
+          sdkOmittedValue,
+        )
+            ? this.repositorySelection
+            : repositorySelection as AuthenticationTokenRepositorySelection?,
+      );
 
-  factory AuthenticationToken.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuthenticationToken(
-    token: sdkRequired<String>(json['token'] as String?, 'token'),
-    expiresAt: sdkRequired<String>(json['expires_at'] as String?, 'expires_at'),
-    permissions: json['permissions'] == null ? null : json['permissions'] as Map<String, dynamic>,
-    repositories: (json['repositories'] as List?)?.map((e) => Repository.fromJson(e as Map<String, dynamic>)).toList(),
-    singleFile: json['single_file'] as String?,
-    repositorySelection: json['repository_selection'] != null
-      ? AuthenticationTokenRepositorySelection.fromJson(json['repository_selection'] as String)
-      : null,
-  ), json);
+  factory AuthenticationToken.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuthenticationToken(
+            token: sdkRequired<String>(json['token'] as String?, 'token'),
+            expiresAt: sdkRequired<String>(
+                json['expires_at'] as String?, 'expires_at'),
+            permissions: json['permissions'] == null
+                ? null
+                : json['permissions'] as Map<String, dynamic>,
+            repositories: (json['repositories'] as List?)
+                ?.map((e) => Repository.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            singleFile: json['single_file'] as String?,
+            repositorySelection: json['repository_selection'] != null
+                ? AuthenticationTokenRepositorySelection.fromJson(
+                    json['repository_selection'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'token': token,
-    'expires_at': expiresAt,
-    if (permissions case final value?) 'permissions': value,
-    if (repositories case final value?) 'repositories': value.map((item) => item.toJson()).toList(),
-    if (singleFile case final value?) 'single_file': value,
-    if (repositorySelection case final value?) 'repository_selection': value.toJson(),
-  };
+        'token': token,
+        'expires_at': expiresAt,
+        if (permissions case final value?) 'permissions': value,
+        if (repositories case final value?)
+          'repositories': value.map((item) => item.toJson()).toList(),
+        if (singleFile case final value?) 'single_file': value,
+        if (repositorySelection case final value?)
+          'repository_selection': value.toJson(),
+      };
 }

@@ -8,96 +8,121 @@ part of 'repos_content.dart';
 class ContentTreeLinks implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `git` wire field.
   final String? git;
+
   /// Required `uri`-formatted value serialized in the `html` wire field.
   final String? html;
+
   /// Required `uri`-formatted value serialized in the `self` wire field.
   final String self;
 
-  const ContentTreeLinks({required this.git, required this.html, required this.self});
+  const ContentTreeLinks(
+      {required this.git, required this.html, required this.self});
 
-  ContentTreeLinks Function({String? git, String? html, String self}) get copyWith => _copyWith;
+  ContentTreeLinks Function({String? git, String? html, String self})
+      get copyWith => _copyWith;
 
   ContentTreeLinks _copyWith({
     Object? git = sdkOmittedValue,
     Object? html = sdkOmittedValue,
     Object? self = sdkOmittedValue,
-  }) => ContentTreeLinks(
-    git: identical(git, sdkOmittedValue) ? this.git : git as String?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String?,
-    self: identical(self, sdkOmittedValue) ? this.self : self as String,
-  );
+  }) =>
+      ContentTreeLinks(
+        git: identical(git, sdkOmittedValue) ? this.git : git as String?,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String?,
+        self: identical(self, sdkOmittedValue) ? this.self : self as String,
+      );
 
-  factory ContentTreeLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentTreeLinks(
-    git: json['git'] as String?,
-    html: json['html'] as String?,
-    self: sdkRequired<String>(json['self'] as String?, 'self'),
-  ), json);
+  factory ContentTreeLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentTreeLinks(
+            git: json['git'] as String?,
+            html: json['html'] as String?,
+            self: sdkRequired<String>(json['self'] as String?, 'self'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'git': git,
-    'html': html,
-    'self': self,
-  };
+        'git': git,
+        'html': html,
+        'self': self,
+      };
 }
 
 /// Required object value serialized in the `_links` wire field.
 class ContentTreeEntriesItemLinks implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `git` wire field.
   final String? git;
+
   /// Required `uri`-formatted value serialized in the `html` wire field.
   final String? html;
+
   /// Required `uri`-formatted value serialized in the `self` wire field.
   final String self;
 
-  const ContentTreeEntriesItemLinks({required this.git, required this.html, required this.self});
+  const ContentTreeEntriesItemLinks(
+      {required this.git, required this.html, required this.self});
 
-  ContentTreeEntriesItemLinks Function({String? git, String? html, String self}) get copyWith => _copyWith;
+  ContentTreeEntriesItemLinks Function({String? git, String? html, String self})
+      get copyWith => _copyWith;
 
   ContentTreeEntriesItemLinks _copyWith({
     Object? git = sdkOmittedValue,
     Object? html = sdkOmittedValue,
     Object? self = sdkOmittedValue,
-  }) => ContentTreeEntriesItemLinks(
-    git: identical(git, sdkOmittedValue) ? this.git : git as String?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String?,
-    self: identical(self, sdkOmittedValue) ? this.self : self as String,
-  );
+  }) =>
+      ContentTreeEntriesItemLinks(
+        git: identical(git, sdkOmittedValue) ? this.git : git as String?,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String?,
+        self: identical(self, sdkOmittedValue) ? this.self : self as String,
+      );
 
-  factory ContentTreeEntriesItemLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentTreeEntriesItemLinks(
-    git: json['git'] as String?,
-    html: json['html'] as String?,
-    self: sdkRequired<String>(json['self'] as String?, 'self'),
-  ), json);
+  factory ContentTreeEntriesItemLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentTreeEntriesItemLinks(
+            git: json['git'] as String?,
+            html: json['html'] as String?,
+            self: sdkRequired<String>(json['self'] as String?, 'self'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'git': git,
-    'html': html,
-    'self': self,
-  };
+        'git': git,
+        'html': html,
+        'self': self,
+      };
 }
 
 /// Required object value serialized in the `entries[]` wire field.
 class ContentTreeEntriesItem implements SdkJsonModel {
   /// Required `string` value serialized in the `type` wire field.
   final String type;
+
   /// Required `integer` value serialized in the `size` wire field.
   final int size;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `string` value serialized in the `path` wire field.
   final String path;
+
   /// Required `string` value serialized in the `sha` wire field.
   final String sha;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `git_url` wire field.
   final String? gitUrl;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Required `uri`-formatted value serialized in the `download_url` wire field.
   final String? downloadUrl;
+
   /// Required object value serialized in the `_links` wire field.
   final ContentTreeEntriesItemLinks links;
 
@@ -138,76 +163,103 @@ class ContentTreeEntriesItem implements SdkJsonModel {
     Object? htmlUrl = sdkOmittedValue,
     Object? downloadUrl = sdkOmittedValue,
     Object? links = sdkOmittedValue,
-  }) => ContentTreeEntriesItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    gitUrl: identical(gitUrl, sdkOmittedValue) ? this.gitUrl : gitUrl as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ContentTreeEntriesItemLinks,
-  );
+  }) =>
+      ContentTreeEntriesItem(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        gitUrl: identical(gitUrl, sdkOmittedValue)
+            ? this.gitUrl
+            : gitUrl as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as ContentTreeEntriesItemLinks,
+      );
 
-  factory ContentTreeEntriesItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentTreeEntriesItem(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    gitUrl: json['git_url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    downloadUrl: json['download_url'] as String?,
-    links: sdkRequired<ContentTreeEntriesItemLinks>(
-      json['_links'] != null ? ContentTreeEntriesItemLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-  ), json);
+  factory ContentTreeEntriesItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentTreeEntriesItem(
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            gitUrl: json['git_url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            downloadUrl: json['download_url'] as String?,
+            links: sdkRequired<ContentTreeEntriesItemLinks>(
+              json['_links'] != null
+                  ? ContentTreeEntriesItemLinks.fromJson(
+                      json['_links'] as Map<String, dynamic>)
+                  : null,
+              '_links',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'size': size,
-    'name': name,
-    'path': path,
-    'sha': sha,
-    'url': url,
-    'git_url': gitUrl,
-    'html_url': htmlUrl,
-    'download_url': downloadUrl,
-    '_links': links.toJson(),
-  };
+        'type': type,
+        'size': size,
+        'name': name,
+        'path': path,
+        'sha': sha,
+        'url': url,
+        'git_url': gitUrl,
+        'html_url': htmlUrl,
+        'download_url': downloadUrl,
+        '_links': links.toJson(),
+      };
 }
 
 /// Content Tree
 class ContentTree implements SdkJsonModel {
   /// Required `string` value serialized in the `type` wire field.
   final String type;
+
   /// Required `integer` value serialized in the `size` wire field.
   final int size;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `string` value serialized in the `path` wire field.
   final String path;
+
   /// Required `string` value serialized in the `sha` wire field.
   final String sha;
+
   /// Optional `string` value serialized in the `content` wire field.
   final String? content;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `git_url` wire field.
   final String? gitUrl;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Required `uri`-formatted value serialized in the `download_url` wire field.
   final String? downloadUrl;
+
   /// Optional array value serialized in the `entries` wire field.
   final List<ContentTreeEntriesItem>? entries;
+
   /// Optional `string` value serialized in the `encoding` wire field.
   final String? encoding;
+
   /// Required object value serialized in the `_links` wire field.
   final ContentTreeLinks links;
 
@@ -257,57 +309,79 @@ class ContentTree implements SdkJsonModel {
     Object? entries = sdkOmittedValue,
     Object? encoding = sdkOmittedValue,
     Object? links = sdkOmittedValue,
-  }) => ContentTree(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    gitUrl: identical(gitUrl, sdkOmittedValue) ? this.gitUrl : gitUrl as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    entries: identical(entries, sdkOmittedValue) ? this.entries : entries as List<ContentTreeEntriesItem>?,
-    encoding: identical(encoding, sdkOmittedValue) ? this.encoding : encoding as String?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ContentTreeLinks,
-  );
+  }) =>
+      ContentTree(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        gitUrl: identical(gitUrl, sdkOmittedValue)
+            ? this.gitUrl
+            : gitUrl as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        entries: identical(entries, sdkOmittedValue)
+            ? this.entries
+            : entries as List<ContentTreeEntriesItem>?,
+        encoding: identical(encoding, sdkOmittedValue)
+            ? this.encoding
+            : encoding as String?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as ContentTreeLinks,
+      );
 
-  factory ContentTree.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentTree(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    content: json['content'] as String?,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    gitUrl: json['git_url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    downloadUrl: json['download_url'] as String?,
-    entries: (json['entries'] as List?)?.map(
-      (e) => ContentTreeEntriesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    encoding: json['encoding'] as String?,
-    links: sdkRequired<ContentTreeLinks>(
-      json['_links'] != null ? ContentTreeLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-  ), json);
+  factory ContentTree.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContentTree(
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        path: sdkRequired<String>(json['path'] as String?, 'path'),
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        content: json['content'] as String?,
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        gitUrl: json['git_url'] as String?,
+        htmlUrl: json['html_url'] as String?,
+        downloadUrl: json['download_url'] as String?,
+        entries: (json['entries'] as List?)
+            ?.map((e) =>
+                ContentTreeEntriesItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        encoding: json['encoding'] as String?,
+        links: sdkRequired<ContentTreeLinks>(
+          json['_links'] != null
+              ? ContentTreeLinks.fromJson(
+                  json['_links'] as Map<String, dynamic>)
+              : null,
+          '_links',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'size': size,
-    'name': name,
-    'path': path,
-    'sha': sha,
-    if (content case final value?) 'content': value,
-    'url': url,
-    'git_url': gitUrl,
-    'html_url': htmlUrl,
-    'download_url': downloadUrl,
-    if (entries case final value?) 'entries': value.map((item) => item.toJson()).toList(),
-    if (encoding case final value?) 'encoding': value,
-    '_links': links.toJson(),
-  };
+        'type': type,
+        'size': size,
+        'name': name,
+        'path': path,
+        'sha': sha,
+        if (content case final value?) 'content': value,
+        'url': url,
+        'git_url': gitUrl,
+        'html_url': htmlUrl,
+        'download_url': downloadUrl,
+        if (entries case final value?)
+          'entries': value.map((item) => item.toJson()).toList(),
+        if (encoding case final value?) 'encoding': value,
+        '_links': links.toJson(),
+      };
 }

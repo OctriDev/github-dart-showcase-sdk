@@ -9,10 +9,12 @@ part of 'secret_scanning_secret_scanning_location.dart';
 class SecretScanningLocationPullRequestComment implements SdkJsonModel {
   /// The API URL to get the pull request comment where the secret was detected.
   final String pullRequestCommentUrl;
+
   /// The GitHub URL for the pull request comment where the secret was detected.
   final String? htmlUrl;
 
-  const SecretScanningLocationPullRequestComment({required this.pullRequestCommentUrl, this.htmlUrl});
+  const SecretScanningLocationPullRequestComment(
+      {required this.pullRequestCommentUrl, this.htmlUrl});
 
   SecretScanningLocationPullRequestComment Function({
     String pullRequestCommentUrl,
@@ -22,23 +24,33 @@ class SecretScanningLocationPullRequestComment implements SdkJsonModel {
   SecretScanningLocationPullRequestComment _copyWith({
     Object? pullRequestCommentUrl = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => SecretScanningLocationPullRequestComment(
-    pullRequestCommentUrl: identical(
-      pullRequestCommentUrl,
-      sdkOmittedValue,
-    ) ? this.pullRequestCommentUrl : pullRequestCommentUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      SecretScanningLocationPullRequestComment(
+        pullRequestCommentUrl: identical(
+          pullRequestCommentUrl,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestCommentUrl
+            : pullRequestCommentUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory SecretScanningLocationPullRequestComment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningLocationPullRequestComment(
-    pullRequestCommentUrl: sdkRequired<String>(json['pull_request_comment_url'] as String?, 'pull_request_comment_url'),
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory SecretScanningLocationPullRequestComment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningLocationPullRequestComment(
+            pullRequestCommentUrl: sdkRequired<String>(
+                json['pull_request_comment_url'] as String?,
+                'pull_request_comment_url'),
+            htmlUrl: json['html_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pull_request_comment_url': pullRequestCommentUrl,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        'pull_request_comment_url': pullRequestCommentUrl,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }

@@ -8,24 +8,34 @@ part of 'orgs.dart';
 class ArtifactDeploymentRecord implements SdkJsonModel {
   /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
+
   /// Optional `string` value serialized in the `digest` wire field.
   final String? digest;
+
   /// Optional `string` value serialized in the `logical_environment` wire field.
   final String? logicalEnvironment;
+
   /// Optional `string` value serialized in the `physical_environment` wire field.
   final String? physicalEnvironment;
+
   /// Optional `string` value serialized in the `cluster` wire field.
   final String? cluster;
+
   /// Optional `string` value serialized in the `deployment_name` wire field.
   final String? deploymentName;
+
   /// Optional object value serialized in the `tags` wire field.
   final Map<String, String>? tags;
+
   /// A list of runtime risks associated with the deployment.
   final List<ArtifactDeploymentRecordRuntimeRisksItem>? runtimeRisks;
+
   /// Optional `string` value serialized in the `created_at` wire field.
   final String? createdAt;
+
   /// Optional `string` value serialized in the `updated_at` wire field.
   final String? updatedAt;
+
   /// The ID of the provenance attestation associated with the deployment record.
   final int? attestationId;
 
@@ -69,77 +79,111 @@ class ArtifactDeploymentRecord implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? attestationId = sdkOmittedValue,
-  }) => ArtifactDeploymentRecord(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    digest: identical(digest, sdkOmittedValue) ? this.digest : digest as String?,
-    logicalEnvironment: identical(
-      logicalEnvironment,
-      sdkOmittedValue,
-    ) ? this.logicalEnvironment : logicalEnvironment as String?,
-    physicalEnvironment: identical(
-      physicalEnvironment,
-      sdkOmittedValue,
-    ) ? this.physicalEnvironment : physicalEnvironment as String?,
-    cluster: identical(cluster, sdkOmittedValue) ? this.cluster : cluster as String?,
-    deploymentName: identical(deploymentName, sdkOmittedValue) ? this.deploymentName : deploymentName as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as Map<String, String>?,
-    runtimeRisks: identical(
-      runtimeRisks,
-      sdkOmittedValue,
-    ) ? this.runtimeRisks : runtimeRisks as List<ArtifactDeploymentRecordRuntimeRisksItem>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    attestationId: identical(attestationId, sdkOmittedValue) ? this.attestationId : attestationId as int?,
-  );
+  }) =>
+      ArtifactDeploymentRecord(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        digest: identical(digest, sdkOmittedValue)
+            ? this.digest
+            : digest as String?,
+        logicalEnvironment: identical(
+          logicalEnvironment,
+          sdkOmittedValue,
+        )
+            ? this.logicalEnvironment
+            : logicalEnvironment as String?,
+        physicalEnvironment: identical(
+          physicalEnvironment,
+          sdkOmittedValue,
+        )
+            ? this.physicalEnvironment
+            : physicalEnvironment as String?,
+        cluster: identical(cluster, sdkOmittedValue)
+            ? this.cluster
+            : cluster as String?,
+        deploymentName: identical(deploymentName, sdkOmittedValue)
+            ? this.deploymentName
+            : deploymentName as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as Map<String, String>?,
+        runtimeRisks: identical(
+          runtimeRisks,
+          sdkOmittedValue,
+        )
+            ? this.runtimeRisks
+            : runtimeRisks as List<ArtifactDeploymentRecordRuntimeRisksItem>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        attestationId: identical(attestationId, sdkOmittedValue)
+            ? this.attestationId
+            : attestationId as int?,
+      );
 
-  factory ArtifactDeploymentRecord.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ArtifactDeploymentRecord(
-    id: (json['id'] as num?)?.toInt(),
-    digest: json['digest'] as String?,
-    logicalEnvironment: json['logical_environment'] as String?,
-    physicalEnvironment: json['physical_environment'] as String?,
-    cluster: json['cluster'] as String?,
-    deploymentName: json['deployment_name'] as String?,
-    tags: json['tags'] == null ? null : Map<String, dynamic>.from(json['tags'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    runtimeRisks: (json['runtime_risks'] as List?)?.map(
-      (e) => ArtifactDeploymentRecordRuntimeRisksItem.fromJson(e as String)
-    ).toList(),
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    attestationId: (json['attestation_id'] as num?)?.toInt(),
-  ), json);
+  factory ArtifactDeploymentRecord.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ArtifactDeploymentRecord(
+            id: (json['id'] as num?)?.toInt(),
+            digest: json['digest'] as String?,
+            logicalEnvironment: json['logical_environment'] as String?,
+            physicalEnvironment: json['physical_environment'] as String?,
+            cluster: json['cluster'] as String?,
+            deploymentName: json['deployment_name'] as String?,
+            tags: json['tags'] == null
+                ? null
+                : Map<String, dynamic>.from(json['tags'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            runtimeRisks: (json['runtime_risks'] as List?)
+                ?.map((e) => ArtifactDeploymentRecordRuntimeRisksItem.fromJson(
+                    e as String))
+                .toList(),
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            attestationId: (json['attestation_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (digest case final value?) 'digest': value,
-    if (logicalEnvironment case final value?) 'logical_environment': value,
-    if (physicalEnvironment case final value?) 'physical_environment': value,
-    if (cluster case final value?) 'cluster': value,
-    if (deploymentName case final value?) 'deployment_name': value,
-    if (tags case final value?) 'tags': value,
-    if (runtimeRisks case final value?) 'runtime_risks': value.map((item) => item.toJson()).toList(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (attestationId case final value?) 'attestation_id': value,
-  };
+        if (id case final value?) 'id': value,
+        if (digest case final value?) 'digest': value,
+        if (logicalEnvironment case final value?) 'logical_environment': value,
+        if (physicalEnvironment case final value?)
+          'physical_environment': value,
+        if (cluster case final value?) 'cluster': value,
+        if (deploymentName case final value?) 'deployment_name': value,
+        if (tags case final value?) 'tags': value,
+        if (runtimeRisks case final value?)
+          'runtime_risks': value.map((item) => item.toJson()).toList(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (attestationId case final value?) 'attestation_id': value,
+      };
 }
 
 /// Required object value serialized in the `options[]` wire field.
 class IssueFieldOptionsItem implements SdkJsonModel {
   /// The unique identifier of the option.
   final int id;
+
   /// The name of the option.
   final String name;
+
   /// The description of the option.
   final String? description;
+
   /// The color of the option.
   final IssueFieldOptionsItemColor? color;
+
   /// The priority of the option for ordering.
   final int? priority;
+
   /// The time the option was created.
   final String? createdAt;
+
   /// The time the option was last updated.
   final String? updatedAt;
 
@@ -171,57 +215,81 @@ class IssueFieldOptionsItem implements SdkJsonModel {
     Object? priority = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => IssueFieldOptionsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as IssueFieldOptionsItemColor?,
-    priority: identical(priority, sdkOmittedValue) ? this.priority : priority as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      IssueFieldOptionsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        color: identical(color, sdkOmittedValue)
+            ? this.color
+            : color as IssueFieldOptionsItemColor?,
+        priority: identical(priority, sdkOmittedValue)
+            ? this.priority
+            : priority as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory IssueFieldOptionsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueFieldOptionsItem(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    color: json['color'] != null ? IssueFieldOptionsItemColor.fromJson(json['color'] as String) : null,
-    priority: (json['priority'] as num?)?.toInt(),
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory IssueFieldOptionsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssueFieldOptionsItem(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            color: json['color'] != null
+                ? IssueFieldOptionsItemColor.fromJson(json['color'] as String)
+                : null,
+            priority: (json['priority'] as num?)?.toInt(),
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    if (description case final value?) 'description': value,
-    if (color case final value?) 'color': value.toJson(),
-    if (priority case final value?) 'priority': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        'id': id,
+        'name': name,
+        if (description case final value?) 'description': value,
+        if (color case final value?) 'color': value.toJson(),
+        if (priority case final value?) 'priority': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// A custom attribute defined at the organization level for attaching structured data to issues.
 class IssueField implements SdkJsonModel {
   /// The unique identifier of the issue field.
   final int id;
+
   /// The node identifier of the issue field.
   final String nodeId;
+
   /// The name of the issue field.
   final String name;
+
   /// The description of the issue field.
   final String? description;
+
   /// The data type of the issue field.
   final IssueFieldDataType dataType;
+
   /// The visibility of the issue field. Can be `organization_members_only` (visible only within the organization) or
   /// `all` (visible to all users who can see issues).
   final IssueFieldVisibility? visibility;
+
   /// Available options for single select and multi select fields.
   final List<IssueFieldOptionsItem>? options;
+
   /// The time the issue field was created.
   final String? createdAt;
+
   /// The time the issue field was last updated.
   final String? updatedAt;
 
@@ -259,43 +327,67 @@ class IssueField implements SdkJsonModel {
     Object? options = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => IssueField(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    dataType: identical(dataType, sdkOmittedValue) ? this.dataType : dataType as IssueFieldDataType,
-    visibility: identical(visibility, sdkOmittedValue) ? this.visibility : visibility as IssueFieldVisibility?,
-    options: identical(options, sdkOmittedValue) ? this.options : options as List<IssueFieldOptionsItem>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      IssueField(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        dataType: identical(dataType, sdkOmittedValue)
+            ? this.dataType
+            : dataType as IssueFieldDataType,
+        visibility: identical(visibility, sdkOmittedValue)
+            ? this.visibility
+            : visibility as IssueFieldVisibility?,
+        options: identical(options, sdkOmittedValue)
+            ? this.options
+            : options as List<IssueFieldOptionsItem>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory IssueField.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueField(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    dataType: sdkRequired<IssueFieldDataType>(
-      json['data_type'] != null ? IssueFieldDataType.fromJson(json['data_type'] as String) : null,
-      'data_type',
-    ),
-    visibility: json['visibility'] != null ? IssueFieldVisibility.fromJson(json['visibility'] as String) : null,
-    options: (json['options'] as List?)?.map((e) => IssueFieldOptionsItem.fromJson(e as Map<String, dynamic>)).toList(),
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory IssueField.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      IssueField(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        description: json['description'] as String?,
+        dataType: sdkRequired<IssueFieldDataType>(
+          json['data_type'] != null
+              ? IssueFieldDataType.fromJson(json['data_type'] as String)
+              : null,
+          'data_type',
+        ),
+        visibility: json['visibility'] != null
+            ? IssueFieldVisibility.fromJson(json['visibility'] as String)
+            : null,
+        options: (json['options'] as List?)
+            ?.map((e) =>
+                IssueFieldOptionsItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'name': name,
-    if (description case final value?) 'description': value,
-    'data_type': dataType.toJson(),
-    if (visibility case final value?) 'visibility': value.toJson(),
-    if (options case final value?) 'options': value.map((item) => item.toJson()).toList(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        'id': id,
+        'node_id': nodeId,
+        'name': name,
+        if (description case final value?) 'description': value,
+        'data_type': dataType.toJson(),
+        if (visibility case final value?) 'visibility': value.toJson(),
+        if (options case final value?)
+          'options': value.map((item) => item.toJson()).toList(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

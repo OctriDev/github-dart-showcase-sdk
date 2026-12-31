@@ -8,23 +8,29 @@ class ReposCreateDeploymentStatusRequestBody implements SdkJsonModel {
   /// The state of the status. When you set a transient deployment to `inactive`, the deployment will be shown as
   /// `destroyed` in GitHub.
   final ReposCreateDeploymentStatusRequestBodyState state;
+
   /// The target URL to associate with this status. This URL should contain output to keep the user updated while the
   /// task is running or serve as historical information for what happened in the deployment.
   /// &gt; [!NOTE]
   /// &gt; It's recommended to use the `log_url` parameter, which replaces `target_url`.
   final String? targetUrl;
+
   /// The full URL of the deployment's output. This parameter replaces `target_url`. We will continue to accept
   /// `target_url` to support legacy uses, but we recommend replacing `target_url` with `log_url`. Setting `log_url`
   /// will automatically set `target_url` to the same value. Default: `""`
   final String? logUrl;
+
   /// A short description of the status. The maximum description length is 140 characters.
   final String? description;
+
   /// Name for the target deployment environment, which can be changed when setting a deploy status. For example,
   /// `production`, `staging`, or `qa`. If not defined, the environment of the previous status on the deployment will be
   /// used, if it exists. Otherwise, the environment of the deployment will be used.
   final String? environment;
+
   /// Sets the URL for accessing your environment. Default: `""`
   final String? environmentUrl;
+
   /// Adds a new `inactive` status to all prior non-transient, non-production environment deployments with the same
   /// repository and `environment` name as the created status's deployment. An `inactive` status is only added to
   /// deployments that had a `success` state. Default: `true`
@@ -58,50 +64,73 @@ class ReposCreateDeploymentStatusRequestBody implements SdkJsonModel {
     Object? environment = sdkOmittedValue,
     Object? environmentUrl = sdkOmittedValue,
     Object? autoInactive = sdkOmittedValue,
-  }) => ReposCreateDeploymentStatusRequestBody(
-    state: identical(state, sdkOmittedValue) ? this.state : state as ReposCreateDeploymentStatusRequestBodyState,
-    targetUrl: identical(targetUrl, sdkOmittedValue) ? this.targetUrl : targetUrl as String?,
-    logUrl: identical(logUrl, sdkOmittedValue) ? this.logUrl : logUrl as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as String?,
-    environmentUrl: identical(environmentUrl, sdkOmittedValue) ? this.environmentUrl : environmentUrl as String?,
-    autoInactive: identical(autoInactive, sdkOmittedValue) ? this.autoInactive : autoInactive as bool?,
-  );
+  }) =>
+      ReposCreateDeploymentStatusRequestBody(
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as ReposCreateDeploymentStatusRequestBodyState,
+        targetUrl: identical(targetUrl, sdkOmittedValue)
+            ? this.targetUrl
+            : targetUrl as String?,
+        logUrl: identical(logUrl, sdkOmittedValue)
+            ? this.logUrl
+            : logUrl as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as String?,
+        environmentUrl: identical(environmentUrl, sdkOmittedValue)
+            ? this.environmentUrl
+            : environmentUrl as String?,
+        autoInactive: identical(autoInactive, sdkOmittedValue)
+            ? this.autoInactive
+            : autoInactive as bool?,
+      );
 
-  factory ReposCreateDeploymentStatusRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreateDeploymentStatusRequestBody(
-    state: sdkRequired<ReposCreateDeploymentStatusRequestBodyState>(
-      json['state'] != null ? ReposCreateDeploymentStatusRequestBodyState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    targetUrl: json['target_url'] as String?,
-    logUrl: json['log_url'] as String?,
-    description: json['description'] as String?,
-    environment: json['environment'] as String?,
-    environmentUrl: json['environment_url'] as String?,
-    autoInactive: json['auto_inactive'] as bool?,
-  ), json);
+  factory ReposCreateDeploymentStatusRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCreateDeploymentStatusRequestBody(
+            state: sdkRequired<ReposCreateDeploymentStatusRequestBodyState>(
+              json['state'] != null
+                  ? ReposCreateDeploymentStatusRequestBodyState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            targetUrl: json['target_url'] as String?,
+            logUrl: json['log_url'] as String?,
+            description: json['description'] as String?,
+            environment: json['environment'] as String?,
+            environmentUrl: json['environment_url'] as String?,
+            autoInactive: json['auto_inactive'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'state': state.toJson(),
-    if (targetUrl case final value?) 'target_url': value,
-    if (logUrl case final value?) 'log_url': value,
-    if (description case final value?) 'description': value,
-    if (environment case final value?) 'environment': value,
-    if (environmentUrl case final value?) 'environment_url': value,
-    if (autoInactive case final value?) 'auto_inactive': value,
-  };
+        'state': state.toJson(),
+        if (targetUrl case final value?) 'target_url': value,
+        if (logUrl case final value?) 'log_url': value,
+        if (description case final value?) 'description': value,
+        if (environment case final value?) 'environment': value,
+        if (environmentUrl case final value?) 'environment_url': value,
+        if (autoInactive case final value?) 'auto_inactive': value,
+      };
 }
 
 class ReposCreateDispatchEventRequestBody implements SdkJsonModel {
   /// A custom webhook event name. Must be 100 characters or fewer.
   final String eventType;
+
   /// JSON payload with extra information about the webhook event that your action or workflow may use. The maximum
   /// number of top-level properties is 10. The total size of the JSON payload must be less than 64KB.
   final Map<String, Object?>? clientPayload;
 
-  const ReposCreateDispatchEventRequestBody({required this.eventType, this.clientPayload});
+  const ReposCreateDispatchEventRequestBody(
+      {required this.eventType, this.clientPayload});
 
   ReposCreateDispatchEventRequestBody Function({
     String eventType,
@@ -111,27 +140,37 @@ class ReposCreateDispatchEventRequestBody implements SdkJsonModel {
   ReposCreateDispatchEventRequestBody _copyWith({
     Object? eventType = sdkOmittedValue,
     Object? clientPayload = sdkOmittedValue,
-  }) => ReposCreateDispatchEventRequestBody(
-    eventType: identical(eventType, sdkOmittedValue) ? this.eventType : eventType as String,
-    clientPayload: identical(
-      clientPayload,
-      sdkOmittedValue,
-    ) ? this.clientPayload : clientPayload as Map<String, Object?>?,
-  );
+  }) =>
+      ReposCreateDispatchEventRequestBody(
+        eventType: identical(eventType, sdkOmittedValue)
+            ? this.eventType
+            : eventType as String,
+        clientPayload: identical(
+          clientPayload,
+          sdkOmittedValue,
+        )
+            ? this.clientPayload
+            : clientPayload as Map<String, Object?>?,
+      );
 
-  factory ReposCreateDispatchEventRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreateDispatchEventRequestBody(
-    eventType: sdkRequired<String>(json['event_type'] as String?, 'event_type'),
-    clientPayload: json['client_payload'] == null
-      ? null
-      : Map<String, dynamic>.from(json['client_payload'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+  factory ReposCreateDispatchEventRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCreateDispatchEventRequestBody(
+            eventType: sdkRequired<String>(
+                json['event_type'] as String?, 'event_type'),
+            clientPayload: json['client_payload'] == null
+                ? null
+                : Map<String, dynamic>.from(json['client_payload'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_type': eventType,
-    if (clientPayload case final value?) 'client_payload': value,
-  };
+        'event_type': eventType,
+        if (clientPayload case final value?) 'client_payload': value,
+      };
 }
 
 class ReposGetAllEnvironmentsResponse implements SdkJsonModel {
@@ -149,31 +188,44 @@ class ReposGetAllEnvironmentsResponse implements SdkJsonModel {
   ReposGetAllEnvironmentsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? environments = sdkOmittedValue,
-  }) => ReposGetAllEnvironmentsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    environments: identical(environments, sdkOmittedValue) ? this.environments : environments as List<Environment>?,
-  );
+  }) =>
+      ReposGetAllEnvironmentsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        environments: identical(environments, sdkOmittedValue)
+            ? this.environments
+            : environments as List<Environment>?,
+      );
 
   factory ReposGetAllEnvironmentsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposGetAllEnvironmentsResponse(
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    environments: (json['environments'] as List?)?.map((e) => Environment.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ReposGetAllEnvironmentsResponse(
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            environments: (json['environments'] as List?)
+                ?.map((e) => Environment.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (totalCount case final value?) 'total_count': value,
-    if (environments case final value?) 'environments': value.map((item) => item.toJson()).toList(),
-  };
+        if (totalCount case final value?) 'total_count': value,
+        if (environments case final value?)
+          'environments': value.map((item) => item.toJson()).toList(),
+      };
 }
 
-class ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem implements SdkJsonModel {
+class ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem
+    implements SdkJsonModel {
   /// The type of reviewer.
   final DeploymentReviewerType? type;
+
   /// The id of the user or team who can review the deployment
   final int? id;
 
-  const ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem({this.type, this.id});
+  const ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem(
+      {this.type, this.id});
 
   ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem Function({
     DeploymentReviewerType? type,
@@ -183,36 +235,48 @@ class ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem implements SdkJsonM
   ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DeploymentReviewerType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-  );
+  }) =>
+      ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DeploymentReviewerType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+      );
 
-  factory ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem(
-    type: json['type'] != null ? DeploymentReviewerType.fromJson(json['type'] as String) : null,
-    id: (json['id'] as num?)?.toInt(),
-  ), json);
+  factory ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem(
+            type: json['type'] != null
+                ? DeploymentReviewerType.fromJson(json['type'] as String)
+                : null,
+            id: (json['id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+      };
 }
 
 class ReposCreateOrUpdateEnvironmentRequestBody implements SdkJsonModel {
   /// The amount of time to delay a job after the job is initially triggered. The time (in minutes) must be an integer
   /// between 0 and 43,200 (30 days).
   final int? waitTimer;
+
   /// Whether or not a user who created the job is prevented from approving their own job.
   final bool? preventSelfReview;
+
   /// The people or teams that may review jobs that reference the environment. You can list up to six users or teams as
   /// reviewers. The reviewers must have at least read access to the repository. Only one of the required reviewers
   /// needs to approve the job for it to proceed.
   final List<ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem>? reviewers;
+
   /// The type of deployment branch policy for this environment. To allow all branches to deploy, set to `null`.
   final DeploymentBranchPolicySettings? deploymentBranchPolicy;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -236,43 +300,62 @@ class ReposCreateOrUpdateEnvironmentRequestBody implements SdkJsonModel {
     Object? preventSelfReview = sdkOmittedValue,
     Object? reviewers = sdkOmittedValue,
     Object? deploymentBranchPolicy = sdkOmittedValue,
-  }) => ReposCreateOrUpdateEnvironmentRequestBody(
-    waitTimer: identical(waitTimer, sdkOmittedValue) ? this.waitTimer : waitTimer as int?,
-    preventSelfReview: identical(
-      preventSelfReview,
-      sdkOmittedValue,
-    ) ? this.preventSelfReview : preventSelfReview as bool?,
-    reviewers: identical(
-      reviewers,
-      sdkOmittedValue,
-    ) ? this.reviewers : reviewers as List<ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem>?,
-    deploymentBranchPolicy: identical(
-      deploymentBranchPolicy,
-      sdkOmittedValue,
-    ) ? this.deploymentBranchPolicy : deploymentBranchPolicy as DeploymentBranchPolicySettings?,
-    clear: clear,
-  );
+  }) =>
+      ReposCreateOrUpdateEnvironmentRequestBody(
+        waitTimer: identical(waitTimer, sdkOmittedValue)
+            ? this.waitTimer
+            : waitTimer as int?,
+        preventSelfReview: identical(
+          preventSelfReview,
+          sdkOmittedValue,
+        )
+            ? this.preventSelfReview
+            : preventSelfReview as bool?,
+        reviewers: identical(
+          reviewers,
+          sdkOmittedValue,
+        )
+            ? this.reviewers
+            : reviewers as List<
+                ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem>?,
+        deploymentBranchPolicy: identical(
+          deploymentBranchPolicy,
+          sdkOmittedValue,
+        )
+            ? this.deploymentBranchPolicy
+            : deploymentBranchPolicy as DeploymentBranchPolicySettings?,
+        clear: clear,
+      );
 
-  factory ReposCreateOrUpdateEnvironmentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreateOrUpdateEnvironmentRequestBody(
-    waitTimer: (json['wait_timer'] as num?)?.toInt(),
-    preventSelfReview: json['prevent_self_review'] as bool?,
-    reviewers: (json['reviewers'] as List?)?.map(
-      (e) => ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    deploymentBranchPolicy: json['deployment_branch_policy'] != null ? DeploymentBranchPolicySettings.fromJson(
-      json['deployment_branch_policy'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ReposCreateOrUpdateEnvironmentRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCreateOrUpdateEnvironmentRequestBody(
+            waitTimer: (json['wait_timer'] as num?)?.toInt(),
+            preventSelfReview: json['prevent_self_review'] as bool?,
+            reviewers: (json['reviewers'] as List?)
+                ?.map((e) =>
+                    ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            deploymentBranchPolicy: json['deployment_branch_policy'] != null
+                ? DeploymentBranchPolicySettings.fromJson(
+                    json['deployment_branch_policy'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'reviewers', 'deployment_branch_policy'}),
-    if (waitTimer case final value?) 'wait_timer': value,
-    if (preventSelfReview case final value?) 'prevent_self_review': value,
-    if (reviewers case final value?) 'reviewers': value.map((item) => item.toJson()).toList(),
-    if (deploymentBranchPolicy case final value?) 'deployment_branch_policy': value.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'reviewers', 'deployment_branch_policy'}),
+        if (waitTimer case final value?) 'wait_timer': value,
+        if (preventSelfReview case final value?) 'prevent_self_review': value,
+        if (reviewers case final value?)
+          'reviewers': value.map((item) => item.toJson()).toList(),
+        if (deploymentBranchPolicy case final value?)
+          'deployment_branch_policy': value.toJson(),
+      };
 }
 
 class ReposListDeploymentBranchPoliciesResponse implements SdkJsonModel {
@@ -280,7 +363,8 @@ class ReposListDeploymentBranchPoliciesResponse implements SdkJsonModel {
   final int totalCount;
   final List<DeploymentBranchPolicy> branchPolicies;
 
-  const ReposListDeploymentBranchPoliciesResponse({required this.totalCount, required this.branchPolicies});
+  const ReposListDeploymentBranchPoliciesResponse(
+      {required this.totalCount, required this.branchPolicies});
 
   ReposListDeploymentBranchPoliciesResponse Function({
     int totalCount,
@@ -290,30 +374,40 @@ class ReposListDeploymentBranchPoliciesResponse implements SdkJsonModel {
   ReposListDeploymentBranchPoliciesResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? branchPolicies = sdkOmittedValue,
-  }) => ReposListDeploymentBranchPoliciesResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    branchPolicies: identical(
-      branchPolicies,
-      sdkOmittedValue,
-    ) ? this.branchPolicies : branchPolicies as List<DeploymentBranchPolicy>,
-  );
+  }) =>
+      ReposListDeploymentBranchPoliciesResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        branchPolicies: identical(
+          branchPolicies,
+          sdkOmittedValue,
+        )
+            ? this.branchPolicies
+            : branchPolicies as List<DeploymentBranchPolicy>,
+      );
 
-  factory ReposListDeploymentBranchPoliciesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposListDeploymentBranchPoliciesResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    branchPolicies: sdkRequired<List<DeploymentBranchPolicy>>(
-      (json['branch_policies'] as List?)?.map(
-        (e) => DeploymentBranchPolicy.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'branch_policies',
-    ),
-  ), json);
+  factory ReposListDeploymentBranchPoliciesResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposListDeploymentBranchPoliciesResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            branchPolicies: sdkRequired<List<DeploymentBranchPolicy>>(
+              (json['branch_policies'] as List?)
+                  ?.map((e) => DeploymentBranchPolicy.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'branch_policies',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'branch_policies': branchPolicies.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'branch_policies': branchPolicies.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ReposGetAllDeploymentProtectionRulesResponse implements SdkJsonModel {
@@ -321,7 +415,8 @@ class ReposGetAllDeploymentProtectionRulesResponse implements SdkJsonModel {
   final int? totalCount;
   final List<DeploymentProtectionRule>? customDeploymentProtectionRules;
 
-  const ReposGetAllDeploymentProtectionRulesResponse({this.totalCount, this.customDeploymentProtectionRules});
+  const ReposGetAllDeploymentProtectionRulesResponse(
+      {this.totalCount, this.customDeploymentProtectionRules});
 
   ReposGetAllDeploymentProtectionRulesResponse Function({
     int? totalCount,
@@ -331,29 +426,40 @@ class ReposGetAllDeploymentProtectionRulesResponse implements SdkJsonModel {
   ReposGetAllDeploymentProtectionRulesResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? customDeploymentProtectionRules = sdkOmittedValue,
-  }) => ReposGetAllDeploymentProtectionRulesResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    customDeploymentProtectionRules: identical(
-      customDeploymentProtectionRules,
-      sdkOmittedValue,
-    ) ? this.customDeploymentProtectionRules : customDeploymentProtectionRules as List<DeploymentProtectionRule>?,
-  );
+  }) =>
+      ReposGetAllDeploymentProtectionRulesResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        customDeploymentProtectionRules: identical(
+          customDeploymentProtectionRules,
+          sdkOmittedValue,
+        )
+            ? this.customDeploymentProtectionRules
+            : customDeploymentProtectionRules
+                as List<DeploymentProtectionRule>?,
+      );
 
-  factory ReposGetAllDeploymentProtectionRulesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposGetAllDeploymentProtectionRulesResponse(
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    customDeploymentProtectionRules: (json['custom_deployment_protection_rules'] as List?)?.map(
-      (e) => DeploymentProtectionRule.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ReposGetAllDeploymentProtectionRulesResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposGetAllDeploymentProtectionRulesResponse(
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            customDeploymentProtectionRules:
+                (json['custom_deployment_protection_rules'] as List?)
+                    ?.map((e) => DeploymentProtectionRule.fromJson(
+                        e as Map<String, dynamic>))
+                    .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (totalCount case final value?) 'total_count': value,
-    if (
-      customDeploymentProtectionRules case final value?
-    ) 'custom_deployment_protection_rules': value.map((item) => item.toJson()).toList(),
-  };
+        if (totalCount case final value?) 'total_count': value,
+        if (customDeploymentProtectionRules case final value?)
+          'custom_deployment_protection_rules':
+              value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ReposCreateDeploymentProtectionRuleRequestBody implements SdkJsonModel {
@@ -362,29 +468,37 @@ class ReposCreateDeploymentProtectionRuleRequestBody implements SdkJsonModel {
 
   const ReposCreateDeploymentProtectionRuleRequestBody({this.integrationId});
 
-  ReposCreateDeploymentProtectionRuleRequestBody Function({int? integrationId}) get copyWith => _copyWith;
+  ReposCreateDeploymentProtectionRuleRequestBody Function({int? integrationId})
+      get copyWith => _copyWith;
 
   ReposCreateDeploymentProtectionRuleRequestBody _copyWith(
-    {Object? integrationId = sdkOmittedValue}
-  ) => ReposCreateDeploymentProtectionRuleRequestBody(
-    integrationId: identical(integrationId, sdkOmittedValue) ? this.integrationId : integrationId as int?,
-  );
+          {Object? integrationId = sdkOmittedValue}) =>
+      ReposCreateDeploymentProtectionRuleRequestBody(
+        integrationId: identical(integrationId, sdkOmittedValue)
+            ? this.integrationId
+            : integrationId as int?,
+      );
 
-  factory ReposCreateDeploymentProtectionRuleRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreateDeploymentProtectionRuleRequestBody(
-    integrationId: (json['integration_id'] as num?)?.toInt(),
-  ), json);
+  factory ReposCreateDeploymentProtectionRuleRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCreateDeploymentProtectionRuleRequestBody(
+            integrationId: (json['integration_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (integrationId case final value?) 'integration_id': value,
-  };
+        if (integrationId case final value?) 'integration_id': value,
+      };
 }
 
-class ReposListCustomDeploymentRuleIntegrationsResponse implements SdkJsonModel {
+class ReposListCustomDeploymentRuleIntegrationsResponse
+    implements SdkJsonModel {
   /// The total number of custom deployment protection rule integrations available for this environment.
   final int? totalCount;
-  final List<CustomDeploymentRuleApp>? availableCustomDeploymentProtectionRuleIntegrations;
+  final List<CustomDeploymentRuleApp>?
+      availableCustomDeploymentProtectionRuleIntegrations;
 
   const ReposListCustomDeploymentRuleIntegrationsResponse({
     this.totalCount,
@@ -393,35 +507,48 @@ class ReposListCustomDeploymentRuleIntegrationsResponse implements SdkJsonModel 
 
   ReposListCustomDeploymentRuleIntegrationsResponse Function({
     int? totalCount,
-    List<CustomDeploymentRuleApp>? availableCustomDeploymentProtectionRuleIntegrations,
+    List<CustomDeploymentRuleApp>?
+        availableCustomDeploymentProtectionRuleIntegrations,
   }) get copyWith => _copyWith;
 
   ReposListCustomDeploymentRuleIntegrationsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
-    Object? availableCustomDeploymentProtectionRuleIntegrations = sdkOmittedValue,
-  }) => ReposListCustomDeploymentRuleIntegrationsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    availableCustomDeploymentProtectionRuleIntegrations: identical(
-      availableCustomDeploymentProtectionRuleIntegrations,
-      sdkOmittedValue,
-    )
-      ? this.availableCustomDeploymentProtectionRuleIntegrations
-      : availableCustomDeploymentProtectionRuleIntegrations as List<CustomDeploymentRuleApp>?,
-  );
+    Object? availableCustomDeploymentProtectionRuleIntegrations =
+        sdkOmittedValue,
+  }) =>
+      ReposListCustomDeploymentRuleIntegrationsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        availableCustomDeploymentProtectionRuleIntegrations: identical(
+          availableCustomDeploymentProtectionRuleIntegrations,
+          sdkOmittedValue,
+        )
+            ? this.availableCustomDeploymentProtectionRuleIntegrations
+            : availableCustomDeploymentProtectionRuleIntegrations
+                as List<CustomDeploymentRuleApp>?,
+      );
 
-  factory ReposListCustomDeploymentRuleIntegrationsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposListCustomDeploymentRuleIntegrationsResponse(
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    availableCustomDeploymentProtectionRuleIntegrations: (
-      json['available_custom_deployment_protection_rule_integrations'] as List?
-    )?.map((e) => CustomDeploymentRuleApp.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ReposListCustomDeploymentRuleIntegrationsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposListCustomDeploymentRuleIntegrationsResponse(
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            availableCustomDeploymentProtectionRuleIntegrations:
+                (json['available_custom_deployment_protection_rule_integrations']
+                        as List?)
+                    ?.map((e) => CustomDeploymentRuleApp.fromJson(
+                        e as Map<String, dynamic>))
+                    .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (totalCount case final value?) 'total_count': value,
-    if (
-      availableCustomDeploymentProtectionRuleIntegrations case final value?
-    ) 'available_custom_deployment_protection_rule_integrations': value.map((item) => item.toJson()).toList(),
-  };
+        if (totalCount case final value?) 'total_count': value,
+        if (availableCustomDeploymentProtectionRuleIntegrations
+            case final value?)
+          'available_custom_deployment_protection_rule_integrations':
+              value.map((item) => item.toJson()).toList(),
+      };
 }

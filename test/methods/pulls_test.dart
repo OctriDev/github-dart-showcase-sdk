@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/pulls.dart' as pulls_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,12 +17,15 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         stackNumber: 1,
-        pullRequests: (example.argument('pullRequests') as List).map((element) => (element as num).toInt()).toList(),
+        pullRequests: (example.argument('pullRequests') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('pullRequestStacksAdd answers 404 with its declared error body', () async {
+    test('pullRequestStacksAdd answers 404 with its declared error body',
+        () async {
       final example = MethodExample('pullRequestStacksAdd', '404');
       await example.expectError(
         404,
@@ -30,7 +34,9 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           stackNumber: 1,
-          pullRequests: (example.argument('pullRequests') as List).map((element) => (element as num).toInt()).toList(),
+          pullRequests: (example.argument('pullRequests') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
         ),
       );
     });
@@ -41,12 +47,15 @@ void main() {
         config,
         owner: 'octocat',
         repo: 'Hello-World',
-        pullRequests: (example.argument('pullRequests') as List).map((element) => (element as num).toInt()).toList(),
+        pullRequests: (example.argument('pullRequests') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('pullRequestStacksCreate answers 404 with its declared error body', () async {
+    test('pullRequestStacksCreate answers 404 with its declared error body',
+        () async {
       final example = MethodExample('pullRequestStacksCreate', '404');
       await example.expectError(
         404,
@@ -54,7 +63,9 @@ void main() {
           config,
           owner: 'octocat',
           repo: 'Hello-World',
-          pullRequests: (example.argument('pullRequests') as List).map((element) => (element as num).toInt()).toList(),
+          pullRequests: (example.argument('pullRequests') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
         ),
       );
     });
@@ -70,11 +81,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pullRequestStacksGet answers 404 with its declared error body', () async {
+    test('pullRequestStacksGet answers 404 with its declared error body',
+        () async {
       final example = MethodExample('pullRequestStacksGet', '404');
       await example.expectError(
         404,
-        () => pulls_methods.pullRequestStacksGet(config, owner: 'octocat', repo: 'Hello-World', stackNumber: 1),
+        () => pulls_methods.pullRequestStacksGet(config,
+            owner: 'octocat', repo: 'Hello-World', stackNumber: 1),
       );
     });
 
@@ -91,7 +104,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pullRequestStacksList answers 404 with its declared error body', () async {
+    test('pullRequestStacksList answers 404 with its declared error body',
+        () async {
       final example = MethodExample('pullRequestStacksList', '404');
       await example.expectError(
         404,
@@ -117,16 +131,19 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pullRequestStacksUnstack answers 404 with its declared error body', () async {
+    test('pullRequestStacksUnstack answers 404 with its declared error body',
+        () async {
       final example = MethodExample('pullRequestStacksUnstack', '404');
       await example.expectError(
         404,
-        () => pulls_methods.pullRequestStacksUnstack(config, owner: 'octocat', repo: 'Hello-World', stackNumber: 1),
+        () => pulls_methods.pullRequestStacksUnstack(config,
+            owner: 'octocat', repo: 'Hello-World', stackNumber: 1),
       );
     });
 
     test('pullsCheckIfMerged', () async {
-      await pulls_methods.pullsCheckIfMerged(config, owner: 'octocat', repo: 'Hello-World', pullNumber: 1);
+      await pulls_methods.pullsCheckIfMerged(config,
+          owner: 'octocat', repo: 'Hello-World', pullNumber: 1);
     });
 
     test('pullsCreate refuses a body that breaks its schema', () async {
@@ -181,7 +198,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pullsCreateReplyForReviewComment answers 404 with its declared error body', () async {
+    test(
+        'pullsCreateReplyForReviewComment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('pullsCreateReplyForReviewComment', '404');
       await example.expectError(
         404,
@@ -204,16 +223,19 @@ void main() {
         repo: 'Hello-World',
         pullNumber: 1,
         commitId: 'ecdd80bb57125d7ba9641ffaa4d7d2c19d3f3091',
-        body: 'This is close to perfect! Please address the suggested inline change.',
+        body:
+            'This is close to perfect! Please address the suggested inline change.',
         event: PullsCreateReviewRequestBodyEvent.fromJson('REQUEST_CHANGES'),
-        comments: (example.argument('comments') as List).map(
-          (element) => PullsCreateReviewRequestBodyCommentsItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        comments: (example.argument('comments') as List)
+            .map((element) => PullsCreateReviewRequestBodyCommentsItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('pullsCreateReview answers 403 with its declared error body', () async {
+    test('pullsCreateReview answers 403 with its declared error body',
+        () async {
       final example = MethodExample('pullsCreateReview', '403');
       await example.expectError(
         403,
@@ -223,11 +245,14 @@ void main() {
           repo: 'Hello-World',
           pullNumber: 1,
           commitId: 'ecdd80bb57125d7ba9641ffaa4d7d2c19d3f3091',
-          body: 'This is close to perfect! Please address the suggested inline change.',
+          body:
+              'This is close to perfect! Please address the suggested inline change.',
           event: PullsCreateReviewRequestBodyEvent.fromJson('REQUEST_CHANGES'),
-          comments: (example.argument('comments') as List).map(
-            (element) => PullsCreateReviewRequestBodyCommentsItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          comments: (example.argument('comments') as List)
+              .map((element) =>
+                  PullsCreateReviewRequestBodyCommentsItem.fromJson(
+                      (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -246,14 +271,16 @@ void main() {
         side: PullsCreateReviewCommentRequestBodySide.fromJson('RIGHT'),
         line: 2,
         startLine: 1,
-        startSide: PullsCreateReviewCommentRequestBodyStartSide.fromJson('RIGHT'),
+        startSide:
+            PullsCreateReviewCommentRequestBodyStartSide.fromJson('RIGHT'),
         inReplyTo: null,
         subjectType: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('pullsCreateReviewComment answers 403 with its declared error body', () async {
+    test('pullsCreateReviewComment answers 403 with its declared error body',
+        () async {
       final example = MethodExample('pullsCreateReviewComment', '403');
       await example.expectError(
         403,
@@ -269,7 +296,8 @@ void main() {
           side: PullsCreateReviewCommentRequestBodySide.fromJson('RIGHT'),
           line: 2,
           startLine: 1,
-          startSide: PullsCreateReviewCommentRequestBodyStartSide.fromJson('RIGHT'),
+          startSide:
+              PullsCreateReviewCommentRequestBodyStartSide.fromJson('RIGHT'),
           inReplyTo: null,
           subjectType: null,
         ),
@@ -288,7 +316,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pullsDeletePendingReview answers 404 with its declared error body', () async {
+    test('pullsDeletePendingReview answers 404 with its declared error body',
+        () async {
       final example = MethodExample('pullsDeletePendingReview', '404');
       await example.expectError(
         404,
@@ -303,14 +332,17 @@ void main() {
     });
 
     test('pullsDeleteReviewComment', () async {
-      await pulls_methods.pullsDeleteReviewComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1);
+      await pulls_methods.pullsDeleteReviewComment(config,
+          owner: 'octocat', repo: 'Hello-World', commentId: 1);
     });
 
-    test('pullsDeleteReviewComment answers 404 with its declared error body', () async {
+    test('pullsDeleteReviewComment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('pullsDeleteReviewComment', '404');
       await example.expectError(
         404,
-        () => pulls_methods.pullsDeleteReviewComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1),
+        () => pulls_methods.pullsDeleteReviewComment(config,
+            owner: 'octocat', repo: 'Hello-World', commentId: 1),
       );
     });
 
@@ -328,7 +360,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pullsDismissReview answers 404 with its declared error body', () async {
+    test('pullsDismissReview answers 404 with its declared error body',
+        () async {
       final example = MethodExample('pullsDismissReview', '404');
       await example.expectError(
         404,
@@ -346,7 +379,8 @@ void main() {
 
     test('pullsGet refuses a body that breaks its schema', () async {
       await expectLater(
-        pulls_methods.pullsGet(config, owner: 'octocat', repo: 'Hello-World', pullNumber: 1),
+        pulls_methods.pullsGet(config,
+            owner: 'octocat', repo: 'Hello-World', pullNumber: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
@@ -355,7 +389,8 @@ void main() {
       final example = MethodExample('pullsGet', '404');
       await example.expectError(
         404,
-        () => pulls_methods.pullsGet(config, owner: 'octocat', repo: 'Hello-World', pullNumber: 1),
+        () => pulls_methods.pullsGet(config,
+            owner: 'octocat', repo: 'Hello-World', pullNumber: 1),
       );
     });
 
@@ -371,7 +406,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pullsGetMergeAsyncResult answers 403 with its declared error body', () async {
+    test('pullsGetMergeAsyncResult answers 403 with its declared error body',
+        () async {
       final example = MethodExample('pullsGetMergeAsyncResult', '403');
       await example.expectError(
         403,
@@ -401,7 +437,8 @@ void main() {
       final example = MethodExample('pullsGetReview', '404');
       await example.expectError(
         404,
-        () => pulls_methods.pullsGetReview(config, owner: 'octocat', repo: 'Hello-World', pullNumber: 1, reviewId: 1),
+        () => pulls_methods.pullsGetReview(config,
+            owner: 'octocat', repo: 'Hello-World', pullNumber: 1, reviewId: 1),
       );
     });
 
@@ -416,11 +453,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pullsGetReviewComment answers 404 with its declared error body', () async {
+    test('pullsGetReviewComment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('pullsGetReviewComment', '404');
       await example.expectError(
         404,
-        () => pulls_methods.pullsGetReviewComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1),
+        () => pulls_methods.pullsGetReviewComment(config,
+            owner: 'octocat', repo: 'Hello-World', commentId: 1),
       );
     });
 
@@ -475,7 +514,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pullsListCommentsForReview answers 404 with its declared error body', () async {
+    test('pullsListCommentsForReview answers 404 with its declared error body',
+        () async {
       final example = MethodExample('pullsListCommentsForReview', '404');
       await example.expectError(
         404,
@@ -532,9 +572,11 @@ void main() {
       );
     });
 
-    test('pullsListRequestedReviewers refuses a body that breaks its schema', () async {
+    test('pullsListRequestedReviewers refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        pulls_methods.pullsListRequestedReviewers(config, owner: 'octocat', repo: 'Hello-World', pullNumber: 1),
+        pulls_methods.pullsListRequestedReviewers(config,
+            owner: 'octocat', repo: 'Hello-World', pullNumber: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
@@ -623,10 +665,12 @@ void main() {
         repo: 'Hello-World',
         pullNumber: 1,
         commitTitle: 'Fix race condition',
-        commitMessage: 'Avoids a race by trying to read the file and handling the exception if it does not exist.',
+        commitMessage:
+            'Avoids a race by trying to read the file and handling the exception if it does not exist.',
         sha: '6358cd125586d9def8c3e5943f23506202da81cc',
         mergeMethod: PullsMergeAsyncRequestBodyMergeMethod.fromJson('squash'),
-        mergeAction: PullsMergeAsyncRequestBodyMergeAction.fromJson('direct_merge'),
+        mergeAction:
+            PullsMergeAsyncRequestBodyMergeAction.fromJson('direct_merge'),
         bypassRules: null,
       );
       example.expectAnswer(actual);
@@ -642,16 +686,19 @@ void main() {
           repo: 'Hello-World',
           pullNumber: 1,
           commitTitle: 'Fix race condition',
-          commitMessage: 'Avoids a race by trying to read the file and handling the exception if it does not exist.',
+          commitMessage:
+              'Avoids a race by trying to read the file and handling the exception if it does not exist.',
           sha: '6358cd125586d9def8c3e5943f23506202da81cc',
           mergeMethod: PullsMergeAsyncRequestBodyMergeMethod.fromJson('squash'),
-          mergeAction: PullsMergeAsyncRequestBodyMergeAction.fromJson('direct_merge'),
+          mergeAction:
+              PullsMergeAsyncRequestBodyMergeAction.fromJson('direct_merge'),
           bypassRules: null,
         ),
       );
     });
 
-    test('pullsRemoveRequestedReviewers refuses a body that breaks its schema', () async {
+    test('pullsRemoveRequestedReviewers refuses a body that breaks its schema',
+        () async {
       await expectLater(
         pulls_methods.pullsRemoveRequestedReviewers(
           config,
@@ -665,7 +712,9 @@ void main() {
       );
     });
 
-    test('pullsRemoveRequestedReviewers answers 422 with its declared error body', () async {
+    test(
+        'pullsRemoveRequestedReviewers answers 422 with its declared error body',
+        () async {
       final example = MethodExample('pullsRemoveRequestedReviewers', '422');
       await example.expectError(
         422,
@@ -680,7 +729,8 @@ void main() {
       );
     });
 
-    test('pullsRequestReviewers refuses a body that breaks its schema', () async {
+    test('pullsRequestReviewers refuses a body that breaks its schema',
+        () async {
       await expectLater(
         pulls_methods.pullsRequestReviewers(
           config,
@@ -694,7 +744,8 @@ void main() {
       );
     });
 
-    test('pullsRequestReviewers answers 403 with its declared error body', () async {
+    test('pullsRequestReviewers answers 403 with its declared error body',
+        () async {
       final example = MethodExample('pullsRequestReviewers', '403');
       await example.expectError(
         403,
@@ -709,7 +760,8 @@ void main() {
       );
     });
 
-    test('pullsRerequestReviewers refuses a body that breaks its schema', () async {
+    test('pullsRerequestReviewers refuses a body that breaks its schema',
+        () async {
       await expectLater(
         pulls_methods.pullsRerequestReviewers(
           config,
@@ -723,7 +775,8 @@ void main() {
       );
     });
 
-    test('pullsRerequestReviewers answers 403 with its declared error body', () async {
+    test('pullsRerequestReviewers answers 403 with its declared error body',
+        () async {
       final example = MethodExample('pullsRerequestReviewers', '403');
       await example.expectError(
         403,
@@ -752,7 +805,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pullsSubmitReview answers 403 with its declared error body', () async {
+    test('pullsSubmitReview answers 403 with its declared error body',
+        () async {
       final example = MethodExample('pullsSubmitReview', '403');
       await example.expectError(
         403,
@@ -815,7 +869,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pullsUpdateBranch answers 403 with its declared error body', () async {
+    test('pullsUpdateBranch answers 403 with its declared error body',
+        () async {
       final example = MethodExample('pullsUpdateBranch', '403');
       await example.expectError(
         403,
@@ -837,12 +892,14 @@ void main() {
         repo: 'Hello-World',
         pullNumber: 1,
         reviewId: 1,
-        body: 'This is close to perfect! Please address the suggested inline change. And add more about this.',
+        body:
+            'This is close to perfect! Please address the suggested inline change. And add more about this.',
       );
       example.expectAnswer(actual);
     });
 
-    test('pullsUpdateReview answers 422 with its declared error body', () async {
+    test('pullsUpdateReview answers 422 with its declared error body',
+        () async {
       final example = MethodExample('pullsUpdateReview', '422');
       await example.expectError(
         422,
@@ -852,7 +909,8 @@ void main() {
           repo: 'Hello-World',
           pullNumber: 1,
           reviewId: 1,
-          body: 'This is close to perfect! Please address the suggested inline change. And add more about this.',
+          body:
+              'This is close to perfect! Please address the suggested inline change. And add more about this.',
         ),
       );
     });

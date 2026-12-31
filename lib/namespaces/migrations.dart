@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class MigrationsNamespace {
   final ClientConfig _config;
   MigrationsNamespace(ClientConfig config) : _config = config;
+
   /// Lists the most recent migrations, including both exports (which can be started through the REST API) and imports
   /// (which cannot be started using the REST API). A list of `repositories` is only returned for export migrations.
   Future<List<Migration>> listForOrg(
@@ -239,7 +240,8 @@ class MigrationsNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return migrations_methods.migrationsCancelImport(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return migrations_methods.migrationsCancelImport(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Each type of source control system represents authors in a different way. For example, a Git commit author has a
@@ -461,5 +463,4 @@ class MigrationsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

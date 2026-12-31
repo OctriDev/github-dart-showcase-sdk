@@ -4,25 +4,35 @@
 part of 'webhook_pull_request_locked_pull_request_head_repo_pushed_at.dart';
 
 // webhook_pull_request_locked_pull_request_head_repo_pushed_at domain models
-sealed class WebhookPullRequestLockedPullRequestHeadRepoPushedAt extends SdkUnion {
+sealed class WebhookPullRequestLockedPullRequestHeadRepoPushedAt
+    extends SdkUnion {
   const WebhookPullRequestLockedPullRequestHeadRepoPushedAt();
-  factory WebhookPullRequestLockedPullRequestHeadRepoPushedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestLockedPullRequestHeadRepoPushedAtString(json); }
-    if (json is num) { return WebhookPullRequestLockedPullRequestHeadRepoPushedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestLockedPullRequestHeadRepoPushedAt");
+  factory WebhookPullRequestLockedPullRequestHeadRepoPushedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestLockedPullRequestHeadRepoPushedAtString(json);
+    }
+    if (json is num) {
+      return WebhookPullRequestLockedPullRequestHeadRepoPushedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestLockedPullRequestHeadRepoPushedAt");
   }
 }
 
 final class WebhookPullRequestLockedPullRequestHeadRepoPushedAtInt
-  extends WebhookPullRequestLockedPullRequestHeadRepoPushedAt {
+    extends WebhookPullRequestLockedPullRequestHeadRepoPushedAt {
   final int value;
   const WebhookPullRequestLockedPullRequestHeadRepoPushedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestLockedPullRequestHeadRepoPushedAtString
-  extends WebhookPullRequestLockedPullRequestHeadRepoPushedAt {
+    extends WebhookPullRequestLockedPullRequestHeadRepoPushedAt {
   final String value;
   const WebhookPullRequestLockedPullRequestHeadRepoPushedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

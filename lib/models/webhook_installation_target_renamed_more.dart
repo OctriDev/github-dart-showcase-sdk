@@ -8,27 +8,35 @@ part of 'webhook_installation_target_renamed.dart';
 class WebhookInstallationTargetRenamed implements SdkJsonModel {
   /// Required object value serialized in the `account` wire field.
   final WebhookInstallationTargetRenamedAccount account;
+
   /// Required enumerated value serialized in the `action` wire field.
   final WebhookInstallationTargetRenamedAction action;
+
   /// Required object value serialized in the `changes` wire field.
   final WebhookInstallationTargetRenamedChanges changes;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks? repository;
+
   /// A GitHub user.
   final SimpleUser? sender;
+
   /// Required `string` value serialized in the `target_type` wire field.
   final String targetType;
 
@@ -66,66 +74,102 @@ class WebhookInstallationTargetRenamed implements SdkJsonModel {
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
     Object? targetType = sdkOmittedValue,
-  }) => WebhookInstallationTargetRenamed(
-    account: identical(account, sdkOmittedValue) ? this.account : account as WebhookInstallationTargetRenamedAccount,
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookInstallationTargetRenamedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookInstallationTargetRenamedChanges,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser?,
-    targetType: identical(targetType, sdkOmittedValue) ? this.targetType : targetType as String,
-  );
+  }) =>
+      WebhookInstallationTargetRenamed(
+        account: identical(account, sdkOmittedValue)
+            ? this.account
+            : account as WebhookInstallationTargetRenamedAccount,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookInstallationTargetRenamedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookInstallationTargetRenamedChanges,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser?,
+        targetType: identical(targetType, sdkOmittedValue)
+            ? this.targetType
+            : targetType as String,
+      );
 
-  factory WebhookInstallationTargetRenamed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookInstallationTargetRenamed(
-    account: sdkRequired<WebhookInstallationTargetRenamedAccount>(
-      json['account'] != null
-        ? WebhookInstallationTargetRenamedAccount.fromJson(json['account'] as Map<String, dynamic>)
-        : null,
-      'account',
-    ),
-    action: sdkRequired<WebhookInstallationTargetRenamedAction>(
-      json['action'] != null ? WebhookInstallationTargetRenamedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: sdkRequired<WebhookInstallationTargetRenamedChanges>(
-      json['changes'] != null
-        ? WebhookInstallationTargetRenamedChanges.fromJson(json['changes'] as Map<String, dynamic>)
-        : null,
-      'changes',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: sdkRequired<SimpleInstallation>(
-      json['installation'] != null ? SimpleInstallation.fromJson(json['installation'] as Map<String, dynamic>) : null,
-      'installation',
-    ),
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: json['repository'] != null ? RepositoryWebhooks.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    sender: json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-    targetType: sdkRequired<String>(json['target_type'] as String?, 'target_type'),
-  ), json);
+  factory WebhookInstallationTargetRenamed.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookInstallationTargetRenamed(
+            account: sdkRequired<WebhookInstallationTargetRenamedAccount>(
+              json['account'] != null
+                  ? WebhookInstallationTargetRenamedAccount.fromJson(
+                      json['account'] as Map<String, dynamic>)
+                  : null,
+              'account',
+            ),
+            action: sdkRequired<WebhookInstallationTargetRenamedAction>(
+              json['action'] != null
+                  ? WebhookInstallationTargetRenamedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: sdkRequired<WebhookInstallationTargetRenamedChanges>(
+              json['changes'] != null
+                  ? WebhookInstallationTargetRenamedChanges.fromJson(
+                      json['changes'] as Map<String, dynamic>)
+                  : null,
+              'changes',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: sdkRequired<SimpleInstallation>(
+              json['installation'] != null
+                  ? SimpleInstallation.fromJson(
+                      json['installation'] as Map<String, dynamic>)
+                  : null,
+              'installation',
+            ),
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: json['repository'] != null
+                ? RepositoryWebhooks.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            sender: json['sender'] != null
+                ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                : null,
+            targetType: sdkRequired<String>(
+                json['target_type'] as String?, 'target_type'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'account': account.toJson(),
-    'action': action.toJson(),
-    'changes': changes.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    'installation': installation.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    if (sender case final value?) 'sender': value.toJson(),
-    'target_type': targetType,
-  };
+        'account': account.toJson(),
+        'action': action.toJson(),
+        'changes': changes.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        'installation': installation.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        if (sender case final value?) 'sender': value.toJson(),
+        'target_type': targetType,
+      };
 }

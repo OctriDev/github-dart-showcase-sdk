@@ -6,12 +6,14 @@ part of '../git_hub.dart';
 class PackagesNamespace {
   final ClientConfig _config;
   PackagesNamespace(ClientConfig config) : _config = config;
+
   /// Lists all packages that are in a specific organization, are readable by the requesting user, and that encountered
   /// a conflict during a Docker migration. OAuth app tokens and personal access tokens (classic) need the
   /// `read:packages` scope to use this endpoint.
   Future<List<Package>> listDockerMigrationConflictingPackagesForOrganization(
       {required String org, RequestOptions? requestOptions}) async {
-    return packages_methods.packagesListDockerMigrationConflictingPackagesForOrganization(
+    return packages_methods
+        .packagesListDockerMigrationConflictingPackagesForOrganization(
       _config,
       org: org,
       requestOptions: requestOptions,
@@ -111,15 +113,14 @@ class PackagesNamespace {
   /// (classic) need the `read:packages` scope to use this endpoint. For more information, see "[About permissions for
   /// GitHub
   /// Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
-  Future<List<PackageVersion>>
-      getAllPackageVersionsForPackageOwnedByOrg(
-          {required PackagesGetPackageForOrganizationPackageType packageType,
-          required String packageName,
-          required String org,
-          int? page,
-          int? perPage,
-          PackagesGetAllPackageVersionsForPackageOwnedByOrgState? state,
-          RequestOptions? requestOptions}) async {
+  Future<List<PackageVersion>> getAllPackageVersionsForPackageOwnedByOrg(
+      {required PackagesGetPackageForOrganizationPackageType packageType,
+      required String packageName,
+      required String org,
+      int? page,
+      int? perPage,
+      PackagesGetAllPackageVersionsForPackageOwnedByOrgState? state,
+      RequestOptions? requestOptions}) async {
     return packages_methods.packagesGetAllPackageVersionsForPackageOwnedByOrg(
       _config,
       packageType: packageType,
@@ -208,9 +209,11 @@ class PackagesNamespace {
   /// Lists all packages that are owned by the authenticated user within the user's namespace, and that encountered a
   /// conflict during a Docker migration. OAuth app tokens and personal access tokens (classic) need the `read:packages`
   /// scope to use this endpoint.
-  Future<List<Package>> listDockerMigrationConflictingPackagesForAuthenticatedUser(
-      {RequestOptions? requestOptions}) async {
-    return packages_methods.packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
+  Future<List<Package>>
+      listDockerMigrationConflictingPackagesForAuthenticatedUser(
+          {RequestOptions? requestOptions}) async {
+    return packages_methods
+        .packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
       _config,
       requestOptions: requestOptions,
     );
@@ -301,9 +304,11 @@ class PackagesNamespace {
           required String packageName,
           int? page,
           int? perPage,
-          PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState? state,
+          PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState?
+              state,
           RequestOptions? requestOptions}) async {
-    return packages_methods.packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
+    return packages_methods
+        .packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
       _config,
       packageType: packageType,
       packageName: packageName,
@@ -379,7 +384,8 @@ class PackagesNamespace {
   /// `read:packages` scope to use this endpoint.
   Future<List<Package>> listDockerMigrationConflictingPackagesForUser(
       {required String username, RequestOptions? requestOptions}) async {
-    return packages_methods.packagesListDockerMigrationConflictingPackagesForUser(
+    return packages_methods
+        .packagesListDockerMigrationConflictingPackagesForUser(
       _config,
       username: username,
       requestOptions: requestOptions,
@@ -479,12 +485,11 @@ class PackagesNamespace {
   /// (classic) need the `read:packages` scope to use this endpoint. For more information, see "[About permissions for
   /// GitHub
   /// Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
-  Future<List<PackageVersion>>
-      getAllPackageVersionsForPackageOwnedByUser(
-          {required PackagesGetPackageForOrganizationPackageType packageType,
-          required String packageName,
-          required String username,
-          RequestOptions? requestOptions}) async {
+  Future<List<PackageVersion>> getAllPackageVersionsForPackageOwnedByUser(
+      {required PackagesGetPackageForOrganizationPackageType packageType,
+      required String packageName,
+      required String username,
+      RequestOptions? requestOptions}) async {
     return packages_methods.packagesGetAllPackageVersionsForPackageOwnedByUser(
       _config,
       packageType: packageType,
@@ -565,5 +570,4 @@ class PackagesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

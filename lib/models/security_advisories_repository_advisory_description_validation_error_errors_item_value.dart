@@ -4,37 +4,51 @@
 part of 'security_advisories.dart';
 
 // security_advisories domain models
-sealed class RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue extends SdkUnion {
+sealed class RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue
+    extends SdkUnion {
   const RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue();
-  factory RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue.fromJson(Object? json) {
-    if (json is String) { return RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueString(json); }
-    if (json is num) { return RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueInt(json.toInt()); }
+  factory RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue.fromJson(
+      Object? json) {
+    if (json is String) {
+      return RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueString(
+          json);
+    }
+    if (json is num) {
+      return RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueInt(
+          json.toInt());
+    }
     if (json is List) {
       return RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueList(
-        json.map((item) => item as String).toList()
-      );
+          json.map((item) => item as String).toList());
     }
-    throw FormatException("No variant matched for RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue");
+    throw FormatException(
+        "No variant matched for RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue");
   }
 }
 
 final class RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueString
-  extends RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue {
+    extends RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue {
   final String value;
-  const RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueString(this.value);
-  @override Object? toJson() => value;
+  const RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueInt
-  extends RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue {
+    extends RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue {
   final int value;
-  const RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueInt(this.value);
-  @override Object? toJson() => value;
+  const RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueList
-  extends RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue {
+    extends RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue {
   final List<String> value;
-  const RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueList(this.value);
-  @override Object? toJson() => value;
+  const RepositoryAdvisoryDescriptionValidationErrorErrorsItemValueList(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

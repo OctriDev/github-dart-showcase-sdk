@@ -8,16 +8,25 @@ part of 'code_scanning_code_scanning_alert.dart';
 class CodeScanningAlertLocation implements SdkJsonModel {
   /// Optional `string` value serialized in the `path` wire field.
   final String? path;
+
   /// Optional `integer` value serialized in the `start_line` wire field.
   final int? startLine;
+
   /// Optional `integer` value serialized in the `end_line` wire field.
   final int? endLine;
+
   /// Optional `integer` value serialized in the `start_column` wire field.
   final int? startColumn;
+
   /// Optional `integer` value serialized in the `end_column` wire field.
   final int? endColumn;
 
-  const CodeScanningAlertLocation({this.path, this.startLine, this.endLine, this.startColumn, this.endColumn});
+  const CodeScanningAlertLocation(
+      {this.path,
+      this.startLine,
+      this.endLine,
+      this.startColumn,
+      this.endColumn});
 
   CodeScanningAlertLocation Function({
     String? path,
@@ -33,28 +42,40 @@ class CodeScanningAlertLocation implements SdkJsonModel {
     Object? endLine = sdkOmittedValue,
     Object? startColumn = sdkOmittedValue,
     Object? endColumn = sdkOmittedValue,
-  }) => CodeScanningAlertLocation(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int?,
-    endLine: identical(endLine, sdkOmittedValue) ? this.endLine : endLine as int?,
-    startColumn: identical(startColumn, sdkOmittedValue) ? this.startColumn : startColumn as int?,
-    endColumn: identical(endColumn, sdkOmittedValue) ? this.endColumn : endColumn as int?,
-  );
+  }) =>
+      CodeScanningAlertLocation(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int?,
+        endLine: identical(endLine, sdkOmittedValue)
+            ? this.endLine
+            : endLine as int?,
+        startColumn: identical(startColumn, sdkOmittedValue)
+            ? this.startColumn
+            : startColumn as int?,
+        endColumn: identical(endColumn, sdkOmittedValue)
+            ? this.endColumn
+            : endColumn as int?,
+      );
 
-  factory CodeScanningAlertLocation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeScanningAlertLocation(
-    path: json['path'] as String?,
-    startLine: (json['start_line'] as num?)?.toInt(),
-    endLine: (json['end_line'] as num?)?.toInt(),
-    startColumn: (json['start_column'] as num?)?.toInt(),
-    endColumn: (json['end_column'] as num?)?.toInt(),
-  ), json);
+  factory CodeScanningAlertLocation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningAlertLocation(
+            path: json['path'] as String?,
+            startLine: (json['start_line'] as num?)?.toInt(),
+            endLine: (json['end_line'] as num?)?.toInt(),
+            startColumn: (json['start_column'] as num?)?.toInt(),
+            endColumn: (json['end_column'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (path case final value?) 'path': value,
-    if (startLine case final value?) 'start_line': value,
-    if (endLine case final value?) 'end_line': value,
-    if (startColumn case final value?) 'start_column': value,
-    if (endColumn case final value?) 'end_column': value,
-  };
+        if (path case final value?) 'path': value,
+        if (startLine case final value?) 'start_line': value,
+        if (endLine case final value?) 'end_line': value,
+        if (startColumn case final value?) 'start_column': value,
+        if (endColumn case final value?) 'end_column': value,
+      };
 }

@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/dependabot.dart' as dependabot_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -24,19 +25,25 @@ void main() {
         config,
         org: 'org',
         secretName: 'Example Name',
-        visibility: DependabotCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson('selected'),
+        visibility:
+            DependabotCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(
+                'selected'),
         encryptedValue: 'c2VjcmV0',
         keyId: '012345678912345678',
-        selectedRepositoryIds: (example.argument('selectedRepositoryIds') as List).map(
-          (element) => DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem.fromJson(element)
-        ).toList(),
+        selectedRepositoryIds: (example.argument('selectedRepositoryIds')
+                as List)
+            .map((element) =>
+                DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem
+                    .fromJson(element))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
     test('dependabotCreateOrUpdateRepoSecret', () async {
       final example = MethodExample('dependabotCreateOrUpdateRepoSecret');
-      final actual = await dependabot_methods.dependabotCreateOrUpdateRepoSecret(
+      final actual =
+          await dependabot_methods.dependabotCreateOrUpdateRepoSecret(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -48,7 +55,8 @@ void main() {
     });
 
     test('dependabotDeleteOrgSecret', () async {
-      await dependabot_methods.dependabotDeleteOrgSecret(config, org: 'org', secretName: 'Example Name');
+      await dependabot_methods.dependabotDeleteOrgSecret(config,
+          org: 'org', secretName: 'Example Name');
     });
 
     test('dependabotDeleteRepoSecret', () async {
@@ -71,29 +79,34 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dependabotGetAlert answers 403 with its declared error body', () async {
+    test('dependabotGetAlert answers 403 with its declared error body',
+        () async {
       final example = MethodExample('dependabotGetAlert', '403');
       await example.expectError(
         403,
-        () => dependabot_methods.dependabotGetAlert(config, owner: 'octocat', repo: 'Hello-World', alertNumber: 1),
+        () => dependabot_methods.dependabotGetAlert(config,
+            owner: 'octocat', repo: 'Hello-World', alertNumber: 1),
       );
     });
 
     test('dependabotGetOrgPublicKey', () async {
       final example = MethodExample('dependabotGetOrgPublicKey');
-      final actual = await dependabot_methods.dependabotGetOrgPublicKey(config, org: 'org');
+      final actual = await dependabot_methods.dependabotGetOrgPublicKey(config,
+          org: 'org');
       example.expectAnswer(actual);
     });
 
     test('dependabotGetOrgSecret', () async {
       final example = MethodExample('dependabotGetOrgSecret');
-      final actual = await dependabot_methods.dependabotGetOrgSecret(config, org: 'org', secretName: 'Example Name');
+      final actual = await dependabot_methods.dependabotGetOrgSecret(config,
+          org: 'org', secretName: 'Example Name');
       example.expectAnswer(actual);
     });
 
     test('dependabotGetRepoPublicKey', () async {
       final example = MethodExample('dependabotGetRepoPublicKey');
-      final actual = await dependabot_methods.dependabotGetRepoPublicKey(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await dependabot_methods.dependabotGetRepoPublicKey(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
@@ -124,7 +137,8 @@ void main() {
         scope: DependabotListAlertsForEnterpriseScope.fromJson('development'),
         relationship: 'relationship',
         sort: DependabotListAlertsForEnterpriseSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         before: 'before',
         after: 'after',
         perPage: 30,
@@ -132,7 +146,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dependabotListAlertsForEnterprise answers 403 with its declared error body', () async {
+    test(
+        'dependabotListAlertsForEnterprise answers 403 with its declared error body',
+        () async {
       final example = MethodExample('dependabotListAlertsForEnterprise', '403');
       await example.expectError(
         403,
@@ -150,7 +166,8 @@ void main() {
           scope: DependabotListAlertsForEnterpriseScope.fromJson('development'),
           relationship: 'relationship',
           sort: DependabotListAlertsForEnterpriseSort.fromJson('created'),
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           before: 'before',
           after: 'after',
           perPage: 30,
@@ -177,7 +194,8 @@ void main() {
         scope: DependabotListAlertsForEnterpriseScope.fromJson('development'),
         relationship: 'relationship',
         sort: DependabotListAlertsForEnterpriseSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         before: 'before',
         after: 'after',
         perPage: 30,
@@ -185,7 +203,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dependabotListAlertsForOrg answers 400 with its declared error body', () async {
+    test('dependabotListAlertsForOrg answers 400 with its declared error body',
+        () async {
       final example = MethodExample('dependabotListAlertsForOrg', '400');
       await example.expectError(
         400,
@@ -206,7 +225,8 @@ void main() {
           scope: DependabotListAlertsForEnterpriseScope.fromJson('development'),
           relationship: 'relationship',
           sort: DependabotListAlertsForEnterpriseSort.fromJson('created'),
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           before: 'before',
           after: 'after',
           perPage: 30,
@@ -232,7 +252,8 @@ void main() {
         scope: DependabotListAlertsForEnterpriseScope.fromJson('development'),
         relationship: 'relationship',
         sort: DependabotListAlertsForEnterpriseSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         before: 'before',
         after: 'after',
         perPage: 30,
@@ -240,7 +261,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dependabotListAlertsForRepo answers 400 with its declared error body', () async {
+    test('dependabotListAlertsForRepo answers 400 with its declared error body',
+        () async {
       final example = MethodExample('dependabotListAlertsForRepo', '400');
       await example.expectError(
         400,
@@ -260,7 +282,8 @@ void main() {
           scope: DependabotListAlertsForEnterpriseScope.fromJson('development'),
           relationship: 'relationship',
           sort: DependabotListAlertsForEnterpriseSort.fromJson('created'),
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           before: 'before',
           after: 'after',
           perPage: 30,
@@ -270,7 +293,8 @@ void main() {
 
     test('dependabotListOrgSecrets', () async {
       final example = MethodExample('dependabotListOrgSecrets');
-      final actual = await dependabot_methods.dependabotListOrgSecrets(config, org: 'org', perPage: 30, page: 1);
+      final actual = await dependabot_methods.dependabotListOrgSecrets(config,
+          org: 'org', perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
@@ -288,7 +312,8 @@ void main() {
 
     test('dependabotListSelectedReposForOrgSecret', () async {
       final example = MethodExample('dependabotListSelectedReposForOrgSecret');
-      final actual = await dependabot_methods.dependabotListSelectedReposForOrgSecret(
+      final actual =
+          await dependabot_methods.dependabotListSelectedReposForOrgSecret(
         config,
         org: 'org',
         secretName: 'Example Name',
@@ -309,7 +334,8 @@ void main() {
 
     test('dependabotRepositoryAccessForEnterprise', () async {
       final example = MethodExample('dependabotRepositoryAccessForEnterprise');
-      final actual = await dependabot_methods.dependabotRepositoryAccessForEnterprise(
+      final actual =
+          await dependabot_methods.dependabotRepositoryAccessForEnterprise(
         config,
         enterprise: 'enterprise',
         page: 1,
@@ -318,8 +344,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dependabotRepositoryAccessForEnterprise answers 403 with its declared error body', () async {
-      final example = MethodExample('dependabotRepositoryAccessForEnterprise', '403');
+    test(
+        'dependabotRepositoryAccessForEnterprise answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('dependabotRepositoryAccessForEnterprise', '403');
       await example.expectError(
         403,
         () => dependabot_methods.dependabotRepositoryAccessForEnterprise(
@@ -342,11 +371,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dependabotRepositoryAccessForOrg answers 403 with its declared error body', () async {
+    test(
+        'dependabotRepositoryAccessForOrg answers 403 with its declared error body',
+        () async {
       final example = MethodExample('dependabotRepositoryAccessForOrg', '403');
       await example.expectError(
         403,
-        () => dependabot_methods.dependabotRepositoryAccessForOrg(config, org: 'org', page: 1, perPage: 30),
+        () => dependabot_methods.dependabotRepositoryAccessForOrg(config,
+            org: 'org', page: 1, perPage: 30),
       );
     });
 
@@ -354,38 +386,54 @@ void main() {
       await dependabot_methods.dependabotSetRepositoryAccessDefaultLevel(
         config,
         org: 'org',
-        defaultLevel: DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel.fromJson('public'),
+        defaultLevel:
+            DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel
+                .fromJson('public'),
       );
     });
 
-    test('dependabotSetRepositoryAccessDefaultLevel answers 403 with its declared error body', () async {
-      final example = MethodExample('dependabotSetRepositoryAccessDefaultLevel', '403');
+    test(
+        'dependabotSetRepositoryAccessDefaultLevel answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('dependabotSetRepositoryAccessDefaultLevel', '403');
       await example.expectError(
         403,
         () => dependabot_methods.dependabotSetRepositoryAccessDefaultLevel(
           config,
           org: 'org',
-          defaultLevel: DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel.fromJson('public'),
+          defaultLevel:
+              DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel
+                  .fromJson('public'),
         ),
       );
     });
 
     test('dependabotSetRepositoryAccessDefaultLevelForEnterprise', () async {
-      await dependabot_methods.dependabotSetRepositoryAccessDefaultLevelForEnterprise(
+      await dependabot_methods
+          .dependabotSetRepositoryAccessDefaultLevelForEnterprise(
         config,
         enterprise: 'enterprise',
-        defaultLevel: DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBodyDefaultLevel.fromJson('public'),
+        defaultLevel:
+            DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBodyDefaultLevel
+                .fromJson('public'),
       );
     });
 
-    test('dependabotSetRepositoryAccessDefaultLevelForEnterprise answers 403 with its declared error body', () async {
-      final example = MethodExample('dependabotSetRepositoryAccessDefaultLevelForEnterprise', '403');
+    test(
+        'dependabotSetRepositoryAccessDefaultLevelForEnterprise answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'dependabotSetRepositoryAccessDefaultLevelForEnterprise', '403');
       await example.expectError(
         403,
-        () => dependabot_methods.dependabotSetRepositoryAccessDefaultLevelForEnterprise(
+        () => dependabot_methods
+            .dependabotSetRepositoryAccessDefaultLevelForEnterprise(
           config,
           enterprise: 'enterprise',
-          defaultLevel: DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBodyDefaultLevel.fromJson('public'),
+          defaultLevel:
+              DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBodyDefaultLevel
+                  .fromJson('public'),
         ),
       );
     });
@@ -396,9 +444,10 @@ void main() {
         config,
         org: 'org',
         secretName: 'Example Name',
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 
@@ -410,7 +459,9 @@ void main() {
         repo: 'Hello-World',
         alertNumber: 1,
         state: DependabotUpdateAlertRequestBodyState.fromJson('dismissed'),
-        dismissedReason: DependabotUpdateAlertRequestBodyDismissedReason.fromJson('tolerable_risk'),
+        dismissedReason:
+            DependabotUpdateAlertRequestBodyDismissedReason.fromJson(
+                'tolerable_risk'),
         dismissedComment: 'This alert is accurate but we use a sanitizer.',
         assignees: null,
         agentAssignment: null,
@@ -418,7 +469,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dependabotUpdateAlert answers 400 with its declared error body', () async {
+    test('dependabotUpdateAlert answers 400 with its declared error body',
+        () async {
       final example = MethodExample('dependabotUpdateAlert', '400');
       await example.expectError(
         400,
@@ -428,7 +480,9 @@ void main() {
           repo: 'Hello-World',
           alertNumber: 1,
           state: DependabotUpdateAlertRequestBodyState.fromJson('dismissed'),
-          dismissedReason: DependabotUpdateAlertRequestBodyDismissedReason.fromJson('tolerable_risk'),
+          dismissedReason:
+              DependabotUpdateAlertRequestBodyDismissedReason.fromJson(
+                  'tolerable_risk'),
           dismissedComment: 'This alert is accurate but we use a sanitizer.',
           assignees: null,
           agentAssignment: null,
@@ -437,27 +491,31 @@ void main() {
     });
 
     test('dependabotUpdateRepositoryAccessForEnterprise', () async {
-      final example = MethodExample('dependabotUpdateRepositoryAccessForEnterprise');
+      final example =
+          MethodExample('dependabotUpdateRepositoryAccessForEnterprise');
       await dependabot_methods.dependabotUpdateRepositoryAccessForEnterprise(
         config,
         enterprise: 'enterprise',
-        repositoryIdsToAdd: (
-          example.argument('repositoryIdsToAdd') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        repositoryIdsToAdd: (example.argument('repositoryIdsToAdd') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
         repositoryIdsToRemove: null,
       );
     });
 
-    test('dependabotUpdateRepositoryAccessForEnterprise answers 403 with its declared error body', () async {
-      final example = MethodExample('dependabotUpdateRepositoryAccessForEnterprise', '403');
+    test(
+        'dependabotUpdateRepositoryAccessForEnterprise answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('dependabotUpdateRepositoryAccessForEnterprise', '403');
       await example.expectError(
         403,
         () => dependabot_methods.dependabotUpdateRepositoryAccessForEnterprise(
           config,
           enterprise: 'enterprise',
-          repositoryIdsToAdd: (
-            example.argument('repositoryIdsToAdd') as List
-          ).map((element) => (element as num).toInt()).toList(),
+          repositoryIdsToAdd: (example.argument('repositoryIdsToAdd') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
           repositoryIdsToRemove: null,
         ),
       );
@@ -468,23 +526,26 @@ void main() {
       await dependabot_methods.dependabotUpdateRepositoryAccessForOrg(
         config,
         org: 'org',
-        repositoryIdsToAdd: (
-          example.argument('repositoryIdsToAdd') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        repositoryIdsToAdd: (example.argument('repositoryIdsToAdd') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
         repositoryIdsToRemove: null,
       );
     });
 
-    test('dependabotUpdateRepositoryAccessForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('dependabotUpdateRepositoryAccessForOrg', '403');
+    test(
+        'dependabotUpdateRepositoryAccessForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('dependabotUpdateRepositoryAccessForOrg', '403');
       await example.expectError(
         403,
         () => dependabot_methods.dependabotUpdateRepositoryAccessForOrg(
           config,
           org: 'org',
-          repositoryIdsToAdd: (
-            example.argument('repositoryIdsToAdd') as List
-          ).map((element) => (element as num).toInt()).toList(),
+          repositoryIdsToAdd: (example.argument('repositoryIdsToAdd') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
           repositoryIdsToRemove: null,
         ),
       );

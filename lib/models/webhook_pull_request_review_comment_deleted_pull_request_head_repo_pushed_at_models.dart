@@ -4,25 +4,38 @@
 part of 'webhook_pull_request_review_comment_deleted_pull_request_head_repo_pushed_at.dart';
 
 // webhook_pull_request_review_comment_deleted_pull_request_head_repo_pushed_at domain models
-sealed class WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAt extends SdkUnion {
+sealed class WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAt
+    extends SdkUnion {
   const WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAt();
-  factory WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAtString(json); }
-    if (json is num) { return WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAt");
+  factory WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAtString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAt");
   }
 }
 
 final class WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAtInt
-  extends WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAt {
+    extends WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAt {
   final int value;
-  const WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAtInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAtInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAtString
-  extends WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAt {
+    extends WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAt {
   final String value;
-  const WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoPushedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

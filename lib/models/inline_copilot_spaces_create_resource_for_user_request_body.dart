@@ -7,10 +7,12 @@ part of 'inline.dart';
 class CopilotSpacesCreateResourceForUserRequestBody implements SdkJsonModel {
   /// The type of resource to create.
   final CopilotSpacesCreateResourceForUserRequestBodyResourceType resourceType;
+
   /// Resource-specific metadata.
   final Map<String, Object?> metadata;
 
-  const CopilotSpacesCreateResourceForUserRequestBody({required this.resourceType, required this.metadata});
+  const CopilotSpacesCreateResourceForUserRequestBody(
+      {required this.resourceType, required this.metadata});
 
   CopilotSpacesCreateResourceForUserRequestBody Function({
     CopilotSpacesCreateResourceForUserRequestBodyResourceType resourceType,
@@ -20,35 +22,47 @@ class CopilotSpacesCreateResourceForUserRequestBody implements SdkJsonModel {
   CopilotSpacesCreateResourceForUserRequestBody _copyWith({
     Object? resourceType = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => CopilotSpacesCreateResourceForUserRequestBody(
-    resourceType: identical(
-      resourceType,
-      sdkOmittedValue,
-    ) ? this.resourceType : resourceType as CopilotSpacesCreateResourceForUserRequestBodyResourceType,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, Object?>,
-  );
+  }) =>
+      CopilotSpacesCreateResourceForUserRequestBody(
+        resourceType: identical(
+          resourceType,
+          sdkOmittedValue,
+        )
+            ? this.resourceType
+            : resourceType
+                as CopilotSpacesCreateResourceForUserRequestBodyResourceType,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, Object?>,
+      );
 
-  factory CopilotSpacesCreateResourceForUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpacesCreateResourceForUserRequestBody(
-    resourceType: sdkRequired<CopilotSpacesCreateResourceForUserRequestBodyResourceType>(
-      json['resource_type'] != null
-        ? CopilotSpacesCreateResourceForUserRequestBodyResourceType.fromJson(json['resource_type'] as String)
-        : null,
-      'resource_type',
-    ),
-    metadata: sdkRequired<Map<String, Object?>>(
-      json['metadata'] == null
-        ? null
-        : Map<String, dynamic>.from(json['metadata'] as Map).map((key, value) => MapEntry(key, value)),
-      'metadata',
-    ),
-  ), json);
+  factory CopilotSpacesCreateResourceForUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpacesCreateResourceForUserRequestBody(
+            resourceType: sdkRequired<
+                CopilotSpacesCreateResourceForUserRequestBodyResourceType>(
+              json['resource_type'] != null
+                  ? CopilotSpacesCreateResourceForUserRequestBodyResourceType
+                      .fromJson(json['resource_type'] as String)
+                  : null,
+              'resource_type',
+            ),
+            metadata: sdkRequired<Map<String, Object?>>(
+              json['metadata'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['metadata'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'metadata',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'resource_type': resourceType.toJson(),
-    'metadata': metadata,
-  };
+        'resource_type': resourceType.toJson(),
+        'metadata': metadata,
+      };
 }
 
 class CopilotSpacesUpdateResourceForUserRequestBody implements SdkJsonModel {
@@ -57,32 +71,42 @@ class CopilotSpacesUpdateResourceForUserRequestBody implements SdkJsonModel {
 
   const CopilotSpacesUpdateResourceForUserRequestBody({this.metadata});
 
-  CopilotSpacesUpdateResourceForUserRequestBody Function({Map<String, Object?>? metadata}) get copyWith => _copyWith;
+  CopilotSpacesUpdateResourceForUserRequestBody Function(
+      {Map<String, Object?>? metadata}) get copyWith => _copyWith;
 
   CopilotSpacesUpdateResourceForUserRequestBody _copyWith(
-    {Object? metadata = sdkOmittedValue}
-  ) => CopilotSpacesUpdateResourceForUserRequestBody(
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, Object?>?,
-  );
+          {Object? metadata = sdkOmittedValue}) =>
+      CopilotSpacesUpdateResourceForUserRequestBody(
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, Object?>?,
+      );
 
-  factory CopilotSpacesUpdateResourceForUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpacesUpdateResourceForUserRequestBody(
-    metadata: json['metadata'] == null
-      ? null
-      : Map<String, dynamic>.from(json['metadata'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+  factory CopilotSpacesUpdateResourceForUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpacesUpdateResourceForUserRequestBody(
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (metadata case final value?) 'metadata': value,
-  };
+        if (metadata case final value?) 'metadata': value,
+      };
 }
 
-class InteractionsGetPullRequestCreationCapForOrgResponse implements SdkJsonModel {
+class InteractionsGetPullRequestCreationCapForOrgResponse
+    implements SdkJsonModel {
   /// Whether the pull request creation cap is enabled
   final bool enabled;
+
   /// The maximum number of open pull requests a user can have at one time
   final int maxOpenPullRequests;
+
   /// Whether draft pull requests count toward the pull request creation cap
   final bool? includeDrafts;
 
@@ -102,35 +126,50 @@ class InteractionsGetPullRequestCreationCapForOrgResponse implements SdkJsonMode
     Object? enabled = sdkOmittedValue,
     Object? maxOpenPullRequests = sdkOmittedValue,
     Object? includeDrafts = sdkOmittedValue,
-  }) => InteractionsGetPullRequestCreationCapForOrgResponse(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    maxOpenPullRequests: identical(
-      maxOpenPullRequests,
-      sdkOmittedValue,
-    ) ? this.maxOpenPullRequests : maxOpenPullRequests as int,
-    includeDrafts: identical(includeDrafts, sdkOmittedValue) ? this.includeDrafts : includeDrafts as bool?,
-  );
+  }) =>
+      InteractionsGetPullRequestCreationCapForOrgResponse(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        maxOpenPullRequests: identical(
+          maxOpenPullRequests,
+          sdkOmittedValue,
+        )
+            ? this.maxOpenPullRequests
+            : maxOpenPullRequests as int,
+        includeDrafts: identical(includeDrafts, sdkOmittedValue)
+            ? this.includeDrafts
+            : includeDrafts as bool?,
+      );
 
-  factory InteractionsGetPullRequestCreationCapForOrgResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InteractionsGetPullRequestCreationCapForOrgResponse(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    maxOpenPullRequests: sdkRequired<int>((json['max_open_pull_requests'] as num?)?.toInt(), 'max_open_pull_requests'),
-    includeDrafts: json['include_drafts'] as bool?,
-  ), json);
+  factory InteractionsGetPullRequestCreationCapForOrgResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InteractionsGetPullRequestCreationCapForOrgResponse(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            maxOpenPullRequests: sdkRequired<int>(
+                (json['max_open_pull_requests'] as num?)?.toInt(),
+                'max_open_pull_requests'),
+            includeDrafts: json['include_drafts'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    'max_open_pull_requests': maxOpenPullRequests,
-    if (includeDrafts case final value?) 'include_drafts': value,
-  };
+        'enabled': enabled,
+        'max_open_pull_requests': maxOpenPullRequests,
+        if (includeDrafts case final value?) 'include_drafts': value,
+      };
 }
 
-class InteractionsUpdatePullRequestCreationCapForOrgRequestBody implements SdkJsonModel {
+class InteractionsUpdatePullRequestCreationCapForOrgRequestBody
+    implements SdkJsonModel {
   /// Whether the pull request creation cap is enabled
   final bool enabled;
+
   /// The maximum number of open pull requests a user can have at one time
   final int? maxOpenPullRequests;
+
   /// Whether draft pull requests count toward the pull request creation cap
   final bool? includeDrafts;
 
@@ -150,35 +189,50 @@ class InteractionsUpdatePullRequestCreationCapForOrgRequestBody implements SdkJs
     Object? enabled = sdkOmittedValue,
     Object? maxOpenPullRequests = sdkOmittedValue,
     Object? includeDrafts = sdkOmittedValue,
-  }) => InteractionsUpdatePullRequestCreationCapForOrgRequestBody(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    maxOpenPullRequests: identical(
-      maxOpenPullRequests,
-      sdkOmittedValue,
-    ) ? this.maxOpenPullRequests : maxOpenPullRequests as int?,
-    includeDrafts: identical(includeDrafts, sdkOmittedValue) ? this.includeDrafts : includeDrafts as bool?,
-  );
+  }) =>
+      InteractionsUpdatePullRequestCreationCapForOrgRequestBody(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        maxOpenPullRequests: identical(
+          maxOpenPullRequests,
+          sdkOmittedValue,
+        )
+            ? this.maxOpenPullRequests
+            : maxOpenPullRequests as int?,
+        includeDrafts: identical(includeDrafts, sdkOmittedValue)
+            ? this.includeDrafts
+            : includeDrafts as bool?,
+      );
 
-  factory InteractionsUpdatePullRequestCreationCapForOrgRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InteractionsUpdatePullRequestCreationCapForOrgRequestBody(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    maxOpenPullRequests: (json['max_open_pull_requests'] as num?)?.toInt(),
-    includeDrafts: json['include_drafts'] as bool?,
-  ), json);
+  factory InteractionsUpdatePullRequestCreationCapForOrgRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InteractionsUpdatePullRequestCreationCapForOrgRequestBody(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            maxOpenPullRequests:
+                (json['max_open_pull_requests'] as num?)?.toInt(),
+            includeDrafts: json['include_drafts'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    if (maxOpenPullRequests case final value?) 'max_open_pull_requests': value,
-    if (includeDrafts case final value?) 'include_drafts': value,
-  };
+        'enabled': enabled,
+        if (maxOpenPullRequests case final value?)
+          'max_open_pull_requests': value,
+        if (includeDrafts case final value?) 'include_drafts': value,
+      };
 }
 
-class InteractionsUpdatePullRequestCreationCapForOrgResponse implements SdkJsonModel {
+class InteractionsUpdatePullRequestCreationCapForOrgResponse
+    implements SdkJsonModel {
   /// Whether the pull request creation cap is enabled
   final bool enabled;
+
   /// The maximum number of open pull requests a user can have at one time
   final int maxOpenPullRequests;
+
   /// Whether draft pull requests count toward the pull request creation cap
   final bool? includeDrafts;
 
@@ -198,35 +252,50 @@ class InteractionsUpdatePullRequestCreationCapForOrgResponse implements SdkJsonM
     Object? enabled = sdkOmittedValue,
     Object? maxOpenPullRequests = sdkOmittedValue,
     Object? includeDrafts = sdkOmittedValue,
-  }) => InteractionsUpdatePullRequestCreationCapForOrgResponse(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    maxOpenPullRequests: identical(
-      maxOpenPullRequests,
-      sdkOmittedValue,
-    ) ? this.maxOpenPullRequests : maxOpenPullRequests as int,
-    includeDrafts: identical(includeDrafts, sdkOmittedValue) ? this.includeDrafts : includeDrafts as bool?,
-  );
+  }) =>
+      InteractionsUpdatePullRequestCreationCapForOrgResponse(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        maxOpenPullRequests: identical(
+          maxOpenPullRequests,
+          sdkOmittedValue,
+        )
+            ? this.maxOpenPullRequests
+            : maxOpenPullRequests as int,
+        includeDrafts: identical(includeDrafts, sdkOmittedValue)
+            ? this.includeDrafts
+            : includeDrafts as bool?,
+      );
 
-  factory InteractionsUpdatePullRequestCreationCapForOrgResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InteractionsUpdatePullRequestCreationCapForOrgResponse(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    maxOpenPullRequests: sdkRequired<int>((json['max_open_pull_requests'] as num?)?.toInt(), 'max_open_pull_requests'),
-    includeDrafts: json['include_drafts'] as bool?,
-  ), json);
+  factory InteractionsUpdatePullRequestCreationCapForOrgResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InteractionsUpdatePullRequestCreationCapForOrgResponse(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            maxOpenPullRequests: sdkRequired<int>(
+                (json['max_open_pull_requests'] as num?)?.toInt(),
+                'max_open_pull_requests'),
+            includeDrafts: json['include_drafts'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    'max_open_pull_requests': maxOpenPullRequests,
-    if (includeDrafts case final value?) 'include_drafts': value,
-  };
+        'enabled': enabled,
+        'max_open_pull_requests': maxOpenPullRequests,
+        if (includeDrafts case final value?) 'include_drafts': value,
+      };
 }
 
-class InteractionsGetPullRequestCreationCapForRepoResponse implements SdkJsonModel {
+class InteractionsGetPullRequestCreationCapForRepoResponse
+    implements SdkJsonModel {
   /// Whether the pull request creation cap is enabled
   final bool enabled;
+
   /// The maximum number of open pull requests a user can have at one time
   final int maxOpenPullRequests;
+
   /// Whether draft pull requests count toward the pull request creation cap
   final bool? includeDrafts;
 
@@ -246,35 +315,50 @@ class InteractionsGetPullRequestCreationCapForRepoResponse implements SdkJsonMod
     Object? enabled = sdkOmittedValue,
     Object? maxOpenPullRequests = sdkOmittedValue,
     Object? includeDrafts = sdkOmittedValue,
-  }) => InteractionsGetPullRequestCreationCapForRepoResponse(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    maxOpenPullRequests: identical(
-      maxOpenPullRequests,
-      sdkOmittedValue,
-    ) ? this.maxOpenPullRequests : maxOpenPullRequests as int,
-    includeDrafts: identical(includeDrafts, sdkOmittedValue) ? this.includeDrafts : includeDrafts as bool?,
-  );
+  }) =>
+      InteractionsGetPullRequestCreationCapForRepoResponse(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        maxOpenPullRequests: identical(
+          maxOpenPullRequests,
+          sdkOmittedValue,
+        )
+            ? this.maxOpenPullRequests
+            : maxOpenPullRequests as int,
+        includeDrafts: identical(includeDrafts, sdkOmittedValue)
+            ? this.includeDrafts
+            : includeDrafts as bool?,
+      );
 
-  factory InteractionsGetPullRequestCreationCapForRepoResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InteractionsGetPullRequestCreationCapForRepoResponse(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    maxOpenPullRequests: sdkRequired<int>((json['max_open_pull_requests'] as num?)?.toInt(), 'max_open_pull_requests'),
-    includeDrafts: json['include_drafts'] as bool?,
-  ), json);
+  factory InteractionsGetPullRequestCreationCapForRepoResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InteractionsGetPullRequestCreationCapForRepoResponse(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            maxOpenPullRequests: sdkRequired<int>(
+                (json['max_open_pull_requests'] as num?)?.toInt(),
+                'max_open_pull_requests'),
+            includeDrafts: json['include_drafts'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    'max_open_pull_requests': maxOpenPullRequests,
-    if (includeDrafts case final value?) 'include_drafts': value,
-  };
+        'enabled': enabled,
+        'max_open_pull_requests': maxOpenPullRequests,
+        if (includeDrafts case final value?) 'include_drafts': value,
+      };
 }
 
-class InteractionsUpdatePullRequestCreationCapForRepoRequestBody implements SdkJsonModel {
+class InteractionsUpdatePullRequestCreationCapForRepoRequestBody
+    implements SdkJsonModel {
   /// Whether the pull request creation cap is enabled
   final bool enabled;
+
   /// The maximum number of open pull requests a user can have at one time
   final int? maxOpenPullRequests;
+
   /// Whether draft pull requests count toward the pull request creation cap
   final bool? includeDrafts;
 
@@ -294,35 +378,50 @@ class InteractionsUpdatePullRequestCreationCapForRepoRequestBody implements SdkJ
     Object? enabled = sdkOmittedValue,
     Object? maxOpenPullRequests = sdkOmittedValue,
     Object? includeDrafts = sdkOmittedValue,
-  }) => InteractionsUpdatePullRequestCreationCapForRepoRequestBody(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    maxOpenPullRequests: identical(
-      maxOpenPullRequests,
-      sdkOmittedValue,
-    ) ? this.maxOpenPullRequests : maxOpenPullRequests as int?,
-    includeDrafts: identical(includeDrafts, sdkOmittedValue) ? this.includeDrafts : includeDrafts as bool?,
-  );
+  }) =>
+      InteractionsUpdatePullRequestCreationCapForRepoRequestBody(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        maxOpenPullRequests: identical(
+          maxOpenPullRequests,
+          sdkOmittedValue,
+        )
+            ? this.maxOpenPullRequests
+            : maxOpenPullRequests as int?,
+        includeDrafts: identical(includeDrafts, sdkOmittedValue)
+            ? this.includeDrafts
+            : includeDrafts as bool?,
+      );
 
-  factory InteractionsUpdatePullRequestCreationCapForRepoRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InteractionsUpdatePullRequestCreationCapForRepoRequestBody(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    maxOpenPullRequests: (json['max_open_pull_requests'] as num?)?.toInt(),
-    includeDrafts: json['include_drafts'] as bool?,
-  ), json);
+  factory InteractionsUpdatePullRequestCreationCapForRepoRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InteractionsUpdatePullRequestCreationCapForRepoRequestBody(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            maxOpenPullRequests:
+                (json['max_open_pull_requests'] as num?)?.toInt(),
+            includeDrafts: json['include_drafts'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    if (maxOpenPullRequests case final value?) 'max_open_pull_requests': value,
-    if (includeDrafts case final value?) 'include_drafts': value,
-  };
+        'enabled': enabled,
+        if (maxOpenPullRequests case final value?)
+          'max_open_pull_requests': value,
+        if (includeDrafts case final value?) 'include_drafts': value,
+      };
 }
 
-class InteractionsUpdatePullRequestCreationCapForRepoResponse implements SdkJsonModel {
+class InteractionsUpdatePullRequestCreationCapForRepoResponse
+    implements SdkJsonModel {
   /// Whether the pull request creation cap is enabled
   final bool enabled;
+
   /// The maximum number of open pull requests a user can have at one time
   final int maxOpenPullRequests;
+
   /// Whether draft pull requests count toward the pull request creation cap
   final bool? includeDrafts;
 
@@ -342,26 +441,38 @@ class InteractionsUpdatePullRequestCreationCapForRepoResponse implements SdkJson
     Object? enabled = sdkOmittedValue,
     Object? maxOpenPullRequests = sdkOmittedValue,
     Object? includeDrafts = sdkOmittedValue,
-  }) => InteractionsUpdatePullRequestCreationCapForRepoResponse(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    maxOpenPullRequests: identical(
-      maxOpenPullRequests,
-      sdkOmittedValue,
-    ) ? this.maxOpenPullRequests : maxOpenPullRequests as int,
-    includeDrafts: identical(includeDrafts, sdkOmittedValue) ? this.includeDrafts : includeDrafts as bool?,
-  );
+  }) =>
+      InteractionsUpdatePullRequestCreationCapForRepoResponse(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        maxOpenPullRequests: identical(
+          maxOpenPullRequests,
+          sdkOmittedValue,
+        )
+            ? this.maxOpenPullRequests
+            : maxOpenPullRequests as int,
+        includeDrafts: identical(includeDrafts, sdkOmittedValue)
+            ? this.includeDrafts
+            : includeDrafts as bool?,
+      );
 
-  factory InteractionsUpdatePullRequestCreationCapForRepoResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InteractionsUpdatePullRequestCreationCapForRepoResponse(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    maxOpenPullRequests: sdkRequired<int>((json['max_open_pull_requests'] as num?)?.toInt(), 'max_open_pull_requests'),
-    includeDrafts: json['include_drafts'] as bool?,
-  ), json);
+  factory InteractionsUpdatePullRequestCreationCapForRepoResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InteractionsUpdatePullRequestCreationCapForRepoResponse(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            maxOpenPullRequests: sdkRequired<int>(
+                (json['max_open_pull_requests'] as num?)?.toInt(),
+                'max_open_pull_requests'),
+            includeDrafts: json['include_drafts'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    'max_open_pull_requests': maxOpenPullRequests,
-    if (includeDrafts case final value?) 'include_drafts': value,
-  };
+        'enabled': enabled,
+        'max_open_pull_requests': maxOpenPullRequests,
+        if (includeDrafts case final value?) 'include_drafts': value,
+      };
 }

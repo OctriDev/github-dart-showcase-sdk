@@ -8,14 +8,18 @@ part of 'shared.dart';
 class BasicError implements SdkJsonModel {
   /// Optional `string` value serialized in the `message` wire field.
   final String? message;
+
   /// Optional `string` value serialized in the `documentation_url` wire field.
   final String? documentationUrl;
+
   /// Optional `string` value serialized in the `url` wire field.
   final String? url;
+
   /// Optional `string` value serialized in the `status` wire field.
   final String? status;
 
-  const BasicError({this.message, this.documentationUrl, this.url, this.status});
+  const BasicError(
+      {this.message, this.documentationUrl, this.url, this.status});
 
   BasicError Function({
     String? message,
@@ -29,28 +33,37 @@ class BasicError implements SdkJsonModel {
     Object? documentationUrl = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => BasicError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    documentationUrl: identical(
-      documentationUrl,
-      sdkOmittedValue,
-    ) ? this.documentationUrl : documentationUrl as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  }) =>
+      BasicError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        documentationUrl: identical(
+          documentationUrl,
+          sdkOmittedValue,
+        )
+            ? this.documentationUrl
+            : documentationUrl as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
-  factory BasicError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BasicError(
-    message: json['message'] as String?,
-    documentationUrl: json['documentation_url'] as String?,
-    url: json['url'] as String?,
-    status: json['status'] as String?,
-  ), json);
+  factory BasicError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BasicError(
+        message: json['message'] as String?,
+        documentationUrl: json['documentation_url'] as String?,
+        url: json['url'] as String?,
+        status: json['status'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-    if (documentationUrl case final value?) 'documentation_url': value,
-    if (url case final value?) 'url': value,
-    if (status case final value?) 'status': value,
-  };
+        if (message case final value?) 'message': value,
+        if (documentationUrl case final value?) 'documentation_url': value,
+        if (url case final value?) 'url': value,
+        if (status case final value?) 'status': value,
+      };
 }

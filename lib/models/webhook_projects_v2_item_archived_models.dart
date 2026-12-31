@@ -8,18 +8,23 @@ part of 'webhook_projects_v2_item_archived.dart';
 class WebhookProjectsV2ItemArchived implements SdkJsonModel {
   /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectsV2ItemArchivedAction action;
+
   /// Required object value serialized in the `changes` wire field.
   final WebhooksProjectChanges changes;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks organization;
+
   /// An item belonging to a project
   final ProjectsV2Item projectsV2Item;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -48,56 +53,82 @@ class WebhookProjectsV2ItemArchived implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? projectsV2Item = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookProjectsV2ItemArchived(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookProjectsV2ItemArchivedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhooksProjectChanges,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks,
-    projectsV2Item: identical(projectsV2Item, sdkOmittedValue) ? this.projectsV2Item : projectsV2Item as ProjectsV2Item,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookProjectsV2ItemArchived(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookProjectsV2ItemArchivedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhooksProjectChanges,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks,
+        projectsV2Item: identical(projectsV2Item, sdkOmittedValue)
+            ? this.projectsV2Item
+            : projectsV2Item as ProjectsV2Item,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
   factory WebhookProjectsV2ItemArchived.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectsV2ItemArchived(
-    action: sdkRequired<WebhookProjectsV2ItemArchivedAction>(
-      json['action'] != null ? WebhookProjectsV2ItemArchivedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: sdkRequired<WebhooksProjectChanges>(
-      json['changes'] != null ? WebhooksProjectChanges.fromJson(json['changes'] as Map<String, dynamic>) : null,
-      'changes',
-    ),
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: sdkRequired<OrganizationSimpleWebhooks>(
-      json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-        json['organization'] as Map<String, dynamic>
-      ) : null,
-      'organization',
-    ),
-    projectsV2Item: sdkRequired<ProjectsV2Item>(
-      json['projects_v2_item'] != null ? ProjectsV2Item.fromJson(
-        json['projects_v2_item'] as Map<String, dynamic>
-      ) : null,
-      'projects_v2_item',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          WebhookProjectsV2ItemArchived(
+            action: sdkRequired<WebhookProjectsV2ItemArchivedAction>(
+              json['action'] != null
+                  ? WebhookProjectsV2ItemArchivedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: sdkRequired<WebhooksProjectChanges>(
+              json['changes'] != null
+                  ? WebhooksProjectChanges.fromJson(
+                      json['changes'] as Map<String, dynamic>)
+                  : null,
+              'changes',
+            ),
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: sdkRequired<OrganizationSimpleWebhooks>(
+              json['organization'] != null
+                  ? OrganizationSimpleWebhooks.fromJson(
+                      json['organization'] as Map<String, dynamic>)
+                  : null,
+              'organization',
+            ),
+            projectsV2Item: sdkRequired<ProjectsV2Item>(
+              json['projects_v2_item'] != null
+                  ? ProjectsV2Item.fromJson(
+                      json['projects_v2_item'] as Map<String, dynamic>)
+                  : null,
+              'projects_v2_item',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'changes': changes.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'organization': organization.toJson(),
-    'projects_v2_item': projectsV2Item.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        'changes': changes.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'organization': organization.toJson(),
+        'projects_v2_item': projectsV2Item.toJson(),
+        'sender': sender.toJson(),
+      };
 }

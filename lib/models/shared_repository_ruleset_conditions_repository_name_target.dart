@@ -5,16 +5,20 @@ part of 'shared_repository.dart';
 
 // shared_repository domain models
 /// Required object value serialized in the `repository_name` wire field.
-class RepositoryRulesetConditionsRepositoryNameTargetRepositoryName implements SdkJsonModel {
+class RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
+    implements SdkJsonModel {
   /// Array of repository names or patterns to include. One of these patterns must match for the condition to pass. Also
   /// accepts `~ALL` to include all repositories.
   final List<String>? include;
+
   /// Array of repository names or patterns to exclude. The condition will not pass if any of these patterns match.
   final List<String>? exclude;
+
   /// Whether renaming of target repositories is prevented.
   final bool? protected;
 
-  const RepositoryRulesetConditionsRepositoryNameTargetRepositoryName({this.include, this.exclude, this.protected});
+  const RepositoryRulesetConditionsRepositoryNameTargetRepositoryName(
+      {this.include, this.exclude, this.protected});
 
   RepositoryRulesetConditionsRepositoryNameTargetRepositoryName Function({
     List<String>? include,
@@ -26,59 +30,81 @@ class RepositoryRulesetConditionsRepositoryNameTargetRepositoryName implements S
     Object? include = sdkOmittedValue,
     Object? exclude = sdkOmittedValue,
     Object? protected = sdkOmittedValue,
-  }) => RepositoryRulesetConditionsRepositoryNameTargetRepositoryName(
-    include: identical(include, sdkOmittedValue) ? this.include : include as List<String>?,
-    exclude: identical(exclude, sdkOmittedValue) ? this.exclude : exclude as List<String>?,
-    protected: identical(protected, sdkOmittedValue) ? this.protected : protected as bool?,
-  );
+  }) =>
+      RepositoryRulesetConditionsRepositoryNameTargetRepositoryName(
+        include: identical(include, sdkOmittedValue)
+            ? this.include
+            : include as List<String>?,
+        exclude: identical(exclude, sdkOmittedValue)
+            ? this.exclude
+            : exclude as List<String>?,
+        protected: identical(protected, sdkOmittedValue)
+            ? this.protected
+            : protected as bool?,
+      );
 
-  factory RepositoryRulesetConditionsRepositoryNameTargetRepositoryName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRulesetConditionsRepositoryNameTargetRepositoryName(
-    include: (json['include'] as List?)?.map((e) => e as String).toList(),
-    exclude: (json['exclude'] as List?)?.map((e) => e as String).toList(),
-    protected: json['protected'] as bool?,
-  ), json);
+  factory RepositoryRulesetConditionsRepositoryNameTargetRepositoryName.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulesetConditionsRepositoryNameTargetRepositoryName(
+            include:
+                (json['include'] as List?)?.map((e) => e as String).toList(),
+            exclude:
+                (json['exclude'] as List?)?.map((e) => e as String).toList(),
+            protected: json['protected'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (include case final value?) 'include': value,
-    if (exclude case final value?) 'exclude': value,
-    if (protected case final value?) 'protected': value,
-  };
+        if (include case final value?) 'include': value,
+        if (exclude case final value?) 'exclude': value,
+        if (protected case final value?) 'protected': value,
+      };
 }
 
 /// Parameters for a repository name condition
 class RepositoryRulesetConditionsRepositoryNameTarget implements SdkJsonModel {
   /// Required object value serialized in the `repository_name` wire field.
-  final RepositoryRulesetConditionsRepositoryNameTargetRepositoryName repositoryName;
+  final RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
+      repositoryName;
 
-  const RepositoryRulesetConditionsRepositoryNameTarget({required this.repositoryName});
+  const RepositoryRulesetConditionsRepositoryNameTarget(
+      {required this.repositoryName});
 
-  RepositoryRulesetConditionsRepositoryNameTarget Function({
-    RepositoryRulesetConditionsRepositoryNameTargetRepositoryName repositoryName
-  }) get copyWith => _copyWith;
+  RepositoryRulesetConditionsRepositoryNameTarget Function(
+      {RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
+          repositoryName}) get copyWith => _copyWith;
 
-  RepositoryRulesetConditionsRepositoryNameTarget _copyWith({
-    Object? repositoryName = sdkOmittedValue
-  }) => RepositoryRulesetConditionsRepositoryNameTarget(
-    repositoryName: identical(
-      repositoryName,
-      sdkOmittedValue,
-    ) ? this.repositoryName : repositoryName as RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
-  );
+  RepositoryRulesetConditionsRepositoryNameTarget _copyWith(
+          {Object? repositoryName = sdkOmittedValue}) =>
+      RepositoryRulesetConditionsRepositoryNameTarget(
+        repositoryName: identical(
+          repositoryName,
+          sdkOmittedValue,
+        )
+            ? this.repositoryName
+            : repositoryName
+                as RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
+      );
 
-  factory RepositoryRulesetConditionsRepositoryNameTarget.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRulesetConditionsRepositoryNameTarget(
-    repositoryName: sdkRequired<RepositoryRulesetConditionsRepositoryNameTargetRepositoryName>(
-      json['repository_name'] != null ? RepositoryRulesetConditionsRepositoryNameTargetRepositoryName.fromJson(
-        json['repository_name'] as Map<String, dynamic>
-      ) : null,
-      'repository_name',
-    ),
-  ), json);
+  factory RepositoryRulesetConditionsRepositoryNameTarget.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulesetConditionsRepositoryNameTarget(
+            repositoryName: sdkRequired<
+                RepositoryRulesetConditionsRepositoryNameTargetRepositoryName>(
+              json['repository_name'] != null
+                  ? RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
+                      .fromJson(json['repository_name'] as Map<String, dynamic>)
+                  : null,
+              'repository_name',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_name': repositoryName.toJson(),
-  };
+        'repository_name': repositoryName.toJson(),
+      };
 }

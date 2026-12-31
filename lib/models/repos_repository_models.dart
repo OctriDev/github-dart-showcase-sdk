@@ -8,12 +8,15 @@ part of 'repos_repository.dart';
 class RepositoryCollaboratorPermission implements SdkJsonModel {
   /// Required `string` value serialized in the `permission` wire field.
   final String permission;
+
   /// Required `string` value serialized in the `role_name` wire field.
   final String roleName;
+
   /// Collaborator
   final NullableCollaborator? user;
 
-  const RepositoryCollaboratorPermission({required this.permission, required this.roleName, required this.user});
+  const RepositoryCollaboratorPermission(
+      {required this.permission, required this.roleName, required this.user});
 
   RepositoryCollaboratorPermission Function({
     String permission,
@@ -25,25 +28,40 @@ class RepositoryCollaboratorPermission implements SdkJsonModel {
     Object? permission = sdkOmittedValue,
     Object? roleName = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => RepositoryCollaboratorPermission(
-    permission: identical(permission, sdkOmittedValue) ? this.permission : permission as String,
-    roleName: identical(roleName, sdkOmittedValue) ? this.roleName : roleName as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableCollaborator?,
-  );
+  }) =>
+      RepositoryCollaboratorPermission(
+        permission: identical(permission, sdkOmittedValue)
+            ? this.permission
+            : permission as String,
+        roleName: identical(roleName, sdkOmittedValue)
+            ? this.roleName
+            : roleName as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableCollaborator?,
+      );
 
-  factory RepositoryCollaboratorPermission.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryCollaboratorPermission(
-    permission: sdkRequired<String>(json['permission'] as String?, 'permission'),
-    roleName: sdkRequired<String>(json['role_name'] as String?, 'role_name'),
-    user: json['user'] != null ? NullableCollaborator.fromJson(json['user'] as Map<String, dynamic>) : null,
-  ), json);
+  factory RepositoryCollaboratorPermission.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryCollaboratorPermission(
+            permission: sdkRequired<String>(
+                json['permission'] as String?, 'permission'),
+            roleName:
+                sdkRequired<String>(json['role_name'] as String?, 'role_name'),
+            user: json['user'] != null
+                ? NullableCollaborator.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'permission': permission,
-    'role_name': roleName,
-    'user': user?.toJson(),
-  };
+        'permission': permission,
+        'role_name': roleName,
+        'user': user?.toJson(),
+      };
 }
 
 /// Repository hash algorithm
@@ -53,50 +71,69 @@ class RepositoryHashAlgorithm implements SdkJsonModel {
 
   const RepositoryHashAlgorithm({required this.hashAlgorithm});
 
-  RepositoryHashAlgorithm Function({RepositoryHashAlgorithmHashAlgorithm hashAlgorithm}) get copyWith => _copyWith;
+  RepositoryHashAlgorithm Function(
+          {RepositoryHashAlgorithmHashAlgorithm hashAlgorithm})
+      get copyWith => _copyWith;
 
-  RepositoryHashAlgorithm _copyWith({Object? hashAlgorithm = sdkOmittedValue}) => RepositoryHashAlgorithm(
-    hashAlgorithm: identical(
-      hashAlgorithm,
-      sdkOmittedValue,
-    ) ? this.hashAlgorithm : hashAlgorithm as RepositoryHashAlgorithmHashAlgorithm,
-  );
+  RepositoryHashAlgorithm _copyWith(
+          {Object? hashAlgorithm = sdkOmittedValue}) =>
+      RepositoryHashAlgorithm(
+        hashAlgorithm: identical(
+          hashAlgorithm,
+          sdkOmittedValue,
+        )
+            ? this.hashAlgorithm
+            : hashAlgorithm as RepositoryHashAlgorithmHashAlgorithm,
+      );
 
-  factory RepositoryHashAlgorithm.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryHashAlgorithm(
-    hashAlgorithm: sdkRequired<RepositoryHashAlgorithmHashAlgorithm>(
-      json['hash_algorithm'] != null
-        ? RepositoryHashAlgorithmHashAlgorithm.fromJson(json['hash_algorithm'] as String)
-        : null,
-      'hash_algorithm',
-    ),
-  ), json);
+  factory RepositoryHashAlgorithm.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryHashAlgorithm(
+            hashAlgorithm: sdkRequired<RepositoryHashAlgorithmHashAlgorithm>(
+              json['hash_algorithm'] != null
+                  ? RepositoryHashAlgorithmHashAlgorithm.fromJson(
+                      json['hash_algorithm'] as String)
+                  : null,
+              'hash_algorithm',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'hash_algorithm': hashAlgorithm.toJson(),
-  };
+        'hash_algorithm': hashAlgorithm.toJson(),
+      };
 }
 
 /// Repository invitations let you manage who you collaborate with.
 class RepositoryInvitation implements SdkJsonModel {
   /// Unique identifier of the repository invitation.
   final int id;
+
   /// Minimal Repository
   final MinimalRepository repository;
+
   /// A GitHub user.
   final NullableSimpleUser? invitee;
+
   /// A GitHub user.
   final NullableSimpleUser? inviter;
+
   /// The permission associated with the invitation.
   final RepositoryInvitationPermissions permissions;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Whether or not the invitation has expired
   final bool? expired;
+
   /// URL for the repository invitation
   final String url;
+
   /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
 
@@ -137,52 +174,85 @@ class RepositoryInvitation implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
-  }) => RepositoryInvitation(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as MinimalRepository,
-    invitee: identical(invitee, sdkOmittedValue) ? this.invitee : invitee as NullableSimpleUser?,
-    inviter: identical(inviter, sdkOmittedValue) ? this.inviter : inviter as NullableSimpleUser?,
-    permissions: identical(
-      permissions,
-      sdkOmittedValue,
-    ) ? this.permissions : permissions as RepositoryInvitationPermissions,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    expired: identical(expired, sdkOmittedValue) ? this.expired : expired as bool?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-  );
+  }) =>
+      RepositoryInvitation(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as MinimalRepository,
+        invitee: identical(invitee, sdkOmittedValue)
+            ? this.invitee
+            : invitee as NullableSimpleUser?,
+        inviter: identical(inviter, sdkOmittedValue)
+            ? this.inviter
+            : inviter as NullableSimpleUser?,
+        permissions: identical(
+          permissions,
+          sdkOmittedValue,
+        )
+            ? this.permissions
+            : permissions as RepositoryInvitationPermissions,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        expired: identical(expired, sdkOmittedValue)
+            ? this.expired
+            : expired as bool?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+      );
 
-  factory RepositoryInvitation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryInvitation(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    repository: sdkRequired<MinimalRepository>(
-      json['repository'] != null ? MinimalRepository.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    invitee: json['invitee'] != null ? NullableSimpleUser.fromJson(json['invitee'] as Map<String, dynamic>) : null,
-    inviter: json['inviter'] != null ? NullableSimpleUser.fromJson(json['inviter'] as Map<String, dynamic>) : null,
-    permissions: sdkRequired<RepositoryInvitationPermissions>(
-      json['permissions'] != null ? RepositoryInvitationPermissions.fromJson(json['permissions'] as String) : null,
-      'permissions',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    expired: json['expired'] as bool?,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-  ), json);
+  factory RepositoryInvitation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryInvitation(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            repository: sdkRequired<MinimalRepository>(
+              json['repository'] != null
+                  ? MinimalRepository.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            invitee: json['invitee'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['invitee'] as Map<String, dynamic>)
+                : null,
+            inviter: json['inviter'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['inviter'] as Map<String, dynamic>)
+                : null,
+            permissions: sdkRequired<RepositoryInvitationPermissions>(
+              json['permissions'] != null
+                  ? RepositoryInvitationPermissions.fromJson(
+                      json['permissions'] as String)
+                  : null,
+              'permissions',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            expired: json['expired'] as bool?,
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'repository': repository.toJson(),
-    'invitee': invitee?.toJson(),
-    'inviter': inviter?.toJson(),
-    'permissions': permissions.toJson(),
-    'created_at': createdAt,
-    if (expired case final value?) 'expired': value,
-    'url': url,
-    'html_url': htmlUrl,
-    'node_id': nodeId,
-  };
+        'id': id,
+        'repository': repository.toJson(),
+        'invitee': invitee?.toJson(),
+        'inviter': inviter?.toJson(),
+        'permissions': permissions.toJson(),
+        'created_at': createdAt,
+        if (expired case final value?) 'expired': value,
+        'url': url,
+        'html_url': htmlUrl,
+        'node_id': nodeId,
+      };
 }

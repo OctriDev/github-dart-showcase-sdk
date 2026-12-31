@@ -9,31 +9,40 @@ class RepositoryRuleFilePathRestrictionParameters implements SdkJsonModel {
   /// The file paths that are restricted from being pushed to the commit graph.
   final List<String> restrictedFilePaths;
 
-  const RepositoryRuleFilePathRestrictionParameters({required this.restrictedFilePaths});
+  const RepositoryRuleFilePathRestrictionParameters(
+      {required this.restrictedFilePaths});
 
-  RepositoryRuleFilePathRestrictionParameters Function({List<String> restrictedFilePaths}) get copyWith => _copyWith;
+  RepositoryRuleFilePathRestrictionParameters Function(
+      {List<String> restrictedFilePaths}) get copyWith => _copyWith;
 
-  RepositoryRuleFilePathRestrictionParameters _copyWith({
-    Object? restrictedFilePaths = sdkOmittedValue
-  }) => RepositoryRuleFilePathRestrictionParameters(
-    restrictedFilePaths: identical(
-      restrictedFilePaths,
-      sdkOmittedValue,
-    ) ? this.restrictedFilePaths : restrictedFilePaths as List<String>,
-  );
+  RepositoryRuleFilePathRestrictionParameters _copyWith(
+          {Object? restrictedFilePaths = sdkOmittedValue}) =>
+      RepositoryRuleFilePathRestrictionParameters(
+        restrictedFilePaths: identical(
+          restrictedFilePaths,
+          sdkOmittedValue,
+        )
+            ? this.restrictedFilePaths
+            : restrictedFilePaths as List<String>,
+      );
 
-  factory RepositoryRuleFilePathRestrictionParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleFilePathRestrictionParameters(
-    restrictedFilePaths: sdkRequired<List<String>>(
-      (json['restricted_file_paths'] as List?)?.map((e) => e as String).toList(),
-      'restricted_file_paths',
-    ),
-  ), json);
+  factory RepositoryRuleFilePathRestrictionParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleFilePathRestrictionParameters(
+            restrictedFilePaths: sdkRequired<List<String>>(
+              (json['restricted_file_paths'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'restricted_file_paths',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'restricted_file_paths': restrictedFilePaths,
-  };
+        'restricted_file_paths': restrictedFilePaths,
+      };
 }
 
 /// Prevent commits that include changes in specified file and folder paths from being pushed to the commit graph. This
@@ -41,10 +50,12 @@ class RepositoryRuleFilePathRestrictionParameters implements SdkJsonModel {
 class RepositoryRuleFilePathRestriction implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleFilePathRestrictionType type;
+
   /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleFilePathRestrictionParameters? parameters;
 
-  const RepositoryRuleFilePathRestriction({required this.type, this.parameters});
+  const RepositoryRuleFilePathRestriction(
+      {required this.type, this.parameters});
 
   RepositoryRuleFilePathRestriction Function({
     RepositoryRuleFilePathRestrictionType type,
@@ -54,28 +65,40 @@ class RepositoryRuleFilePathRestriction implements SdkJsonModel {
   RepositoryRuleFilePathRestriction _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleFilePathRestriction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleFilePathRestrictionType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleFilePathRestrictionParameters?,
-  );
+  }) =>
+      RepositoryRuleFilePathRestriction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleFilePathRestrictionType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleFilePathRestrictionParameters?,
+      );
 
-  factory RepositoryRuleFilePathRestriction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleFilePathRestriction(
-    type: sdkRequired<RepositoryRuleFilePathRestrictionType>(
-      json['type'] != null ? RepositoryRuleFilePathRestrictionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleFilePathRestrictionParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRuleFilePathRestriction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleFilePathRestriction(
+            type: sdkRequired<RepositoryRuleFilePathRestrictionType>(
+              json['type'] != null
+                  ? RepositoryRuleFilePathRestrictionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleFilePathRestrictionParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

@@ -14,21 +14,23 @@ import '../types.dart';
 /// managers need `write:org`.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<CodeScanningAiScanOrgSettings> codeScanningGetAiScanEnablementForOrg(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
+Future<CodeScanningAiScanOrgSettings> codeScanningGetAiScanEnablementForOrg(
+    ClientConfig config,
+    {required String org,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningAiScanOrgSettings>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-scanning/ai-scan',
           config: config,
           operationId: 'codeScanningGetAiScanEnablementForOrg',
-          fromJsonRaw: (value) => CodeScanningAiScanOrgSettings.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodeScanningAiScanOrgSettings.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the AI Scan setting stored on an organization. The organization respects the enterprise policy, so enabling
 /// is rejected when the enterprise disallows AI Scan. OAuth app tokens and personal access tokens (classic) need the
@@ -40,26 +42,29 @@ Future<CodeScanningAiScanOrgSettings> codeScanningGetAiScanEnablementForOrg(Clie
 ///   respects enterprise policy. Disabled organizations prevent repositories from
 ///   enabling AI Scan. Enabled organizations enable AI Scan for their
 ///   repositories, but individual repositories can opt out.
-Future<CodeScanningAiScanOrgSettings>
-    codeScanningUpdateAiScanEnablementForOrg(ClientConfig config,
-        {required String org,
-        CodeScanningAiScanOrgEnablementUpdatePrScan? prScan,
-        RequestOptions? requestOptions}) async {
+Future<CodeScanningAiScanOrgSettings> codeScanningUpdateAiScanEnablementForOrg(
+    ClientConfig config,
+    {required String org,
+    CodeScanningAiScanOrgEnablementUpdatePrScan? prScan,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningAiScanOrgSettings>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-scanning/ai-scan',
           config: config,
           body: {'pr_scan': SdkUtils.optional(prScan)},
           operationId: 'codeScanningUpdateAiScanEnablementForOrg',
-          fromJsonRaw: (value) => CodeScanningAiScanOrgSettings.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodeScanningAiScanOrgSettings.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists code scanning alerts for the default branch for all eligible repositories in an organization. Eligible
 /// repositories are repositories that are owned by organizations that you own or for which you are a security manager.
@@ -106,21 +111,21 @@ Future<CodeScanningAiScanOrgSettings>
 /// [assignees] Filter alerts by assignees. Provide a comma-separated list of
 ///   user handles (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts
 ///   with at least one assignee or `none` to list alerts with no assignees.
-Future<List<CodeScanningOrganizationAlertItems>>
-    codeScanningListAlertsForOrg(ClientConfig config,
-        {required String org,
-        String? toolName,
-        String? toolGuid,
-        String? before,
-        String? after,
-        int? page,
-        int? perPage,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        CodeScanningAlertStateQuery? state,
-        CodeScanningListAlertsForOrgSort? sort,
-        CodeScanningAlertSeverity? severity,
-        String? assignees,
-        RequestOptions? requestOptions}) async {
+Future<List<CodeScanningOrganizationAlertItems>> codeScanningListAlertsForOrg(
+    ClientConfig config,
+    {required String org,
+    String? toolName,
+    String? toolGuid,
+    String? before,
+    String? after,
+    int? page,
+    int? perPage,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    CodeScanningAlertStateQuery? state,
+    CodeScanningListAlertsForOrgSort? sort,
+    CodeScanningAlertSeverity? severity,
+    String? assignees,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CodeScanningOrganizationAlertItems>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-scanning/alerts',
           config: config,
@@ -138,17 +143,19 @@ Future<List<CodeScanningOrganizationAlertItems>>
             'assignees': assignees
           },
           operationId: 'codeScanningListAlertsForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CodeScanningOrganizationAlertItems.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => CodeScanningOrganizationAlertItems.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need the
 /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
@@ -157,25 +164,26 @@ Future<List<CodeScanningOrganizationAlertItems>>
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
-Future<CodeScanningAiScanEnablement>
-    codeScanningGetAiScanEnablement(ClientConfig config,
-        {required String owner,
-        required String repo,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningAiScanEnablement>('GET',
+Future<CodeScanningAiScanEnablement> codeScanningGetAiScanEnablement(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodeScanningAiScanEnablement>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/ai-scan',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/ai-scan',
           config: config,
           operationId: 'codeScanningGetAiScanEnablement',
-          fromJsonRaw: (value) => CodeScanningAiScanEnablement.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodeScanningAiScanEnablement.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need the
 /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
@@ -185,28 +193,32 @@ Future<CodeScanningAiScanEnablement>
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 /// [prScan] Whether to enable or disable AI Scan for the repository.
-Future<CodeScanningAiScanEnablement>
-    codeScanningUpdateAiScanEnablement(ClientConfig config,
-        {required String owner,
-        required String repo,
-        CodeScanningAiScanEnablementUpdatePrScan? prScan,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningAiScanEnablement>('PATCH',
+Future<CodeScanningAiScanEnablement> codeScanningUpdateAiScanEnablement(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    CodeScanningAiScanEnablementUpdatePrScan? prScan,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodeScanningAiScanEnablement>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/ai-scan',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/ai-scan',
           config: config,
           body: {'pr_scan': SdkUtils.optional(prScan)},
           operationId: 'codeScanningUpdateAiScanEnablement',
-          fromJsonRaw: (value) => CodeScanningAiScanEnablement.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodeScanningAiScanEnablement.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists code scanning alerts. The response includes a `most_recent_instance` object. This provides details of the most
 /// recent instance of this alert for the default branch (or for the specified Git reference if you used `ref` in the
@@ -258,27 +270,28 @@ Future<CodeScanningAiScanEnablement>
 /// [assignees] Filter alerts by assignees. Provide a comma-separated list of
 ///   user handles (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts
 ///   with at least one assignee or `none` to list alerts with no assignees.
-Future<List<CodeScanningAlertItems>>
-    codeScanningListAlertsForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        String? toolName,
-        String? toolGuid,
-        int? page,
-        int? perPage,
-        String? ref,
-        int? pr,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        String? before,
-        String? after,
-        CodeScanningListAlertsForRepoSort? sort,
-        CodeScanningAlertStateQuery? state,
-        CodeScanningAlertSeverity? severity,
-        String? assignees,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CodeScanningAlertItems>>('GET',
+Future<List<CodeScanningAlertItems>> codeScanningListAlertsForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    String? toolName,
+    String? toolGuid,
+    int? page,
+    int? perPage,
+    String? ref,
+    int? pr,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    String? before,
+    String? after,
+    CodeScanningListAlertsForRepoSort? sort,
+    CodeScanningAlertStateQuery? state,
+    CodeScanningAlertSeverity? severity,
+    String? assignees,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<CodeScanningAlertItems>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts',
           config: config,
           query: {
             'tool_name': toolName,
@@ -296,18 +309,21 @@ Future<List<CodeScanningAlertItems>>
             'assignees': assignees
           },
           operationId: 'codeScanningListAlertsForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CodeScanningAlertItems.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  CodeScanningAlertItems.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets a single code scanning alert. OAuth app tokens and personal access tokens (classic) need the `security_events`
 /// scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
@@ -325,22 +341,24 @@ Future<CodeScanningAlert> codeScanningGetAlert(ClientConfig config,
     required String repo,
     required int alertNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningAlert>('GET',
+  return (await sdkRequest<CodeScanningAlert>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}',
           config: config,
           operationId: 'codeScanningGetAlert',
-          fromJsonRaw: (value) => CodeScanningAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeScanningAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the status of a single code scanning alert. OAuth app tokens and personal access tokens (classic) need the
 /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
@@ -376,10 +394,11 @@ Future<CodeScanningAlert> codeScanningUpdateAlert(ClientConfig config,
     validateLength('dismissed_comment', dismissedComment, max: 280);
   }
 
-  return (await sdkRequest<CodeScanningAlert>('PATCH',
+  return (await sdkRequest<CodeScanningAlert>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}',
           config: config,
           body: {
             'state': SdkUtils.optional(state),
@@ -389,17 +408,21 @@ Future<CodeScanningAlert> codeScanningUpdateAlert(ClientConfig config,
             'assignees': SdkUtils.optional(assignees)
           },
           operationId: 'codeScanningUpdateAlert',
-          fromJsonRaw: (value) => CodeScanningAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeScanningAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets the status and description of an autofix for a code scanning alert on the repository's default branch. OAuth
 /// app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with private
@@ -417,23 +440,24 @@ Future<CodeScanningAutofix> codeScanningGetAutofix(ClientConfig config,
     required String repo,
     required int alertNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningAutofix>('GET',
+  return (await sdkRequest<CodeScanningAutofix>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}/autofix',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}/autofix',
           config: config,
           operationId: 'codeScanningGetAutofix',
-          fromJsonRaw: (value) => CodeScanningAutofix.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeScanningAutofix.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates an autofix for a code scanning alert using the repository's default branch. If an autofix already exists,
 /// the response returns it; if one is being generated, the response confirms the request was accepted. OAuth app tokens
@@ -458,23 +482,24 @@ Future<CodeScanningAutofix> codeScanningCreateAutofix(ClientConfig config,
     required String repo,
     required int alertNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningAutofix>('POST',
+  return (await sdkRequest<CodeScanningAutofix>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}/autofix',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}/autofix',
           config: config,
           operationId: 'codeScanningCreateAutofix',
-          fromJsonRaw: (value) => CodeScanningAutofix.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeScanningAutofix.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Commits an autofix for a code scanning alert from the repository's default branch. If an autofix is committed as a
 /// result of this request, then this endpoint will return a 201 Created response. OAuth app tokens and personal access
@@ -493,36 +518,41 @@ Future<CodeScanningAutofix> codeScanningCreateAutofix(ClientConfig config,
 ///   References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in
 ///   the Git documentation.
 /// [message] Commit message to be used.
-Future<CodeScanningAutofixCommitsResponse>
-    codeScanningCommitAutofix(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int alertNumber,
-        String? targetRef,
-        String? message,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningAutofixCommitsResponse>('POST',
+Future<CodeScanningAutofixCommitsResponse> codeScanningCommitAutofix(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int alertNumber,
+    String? targetRef,
+    String? message,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodeScanningAutofixCommitsResponse>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}/autofix'
-'/commits',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}/autofix'
+              '/commits',
           config: config,
           body: {
             'target_ref': SdkUtils.optional(targetRef),
             'message': SdkUtils.optional(message)
           },
           operationId: 'codeScanningCommitAutofix',
-          fromJsonRaw: (value) => CodeScanningAutofixCommitsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodeScanningAutofixCommitsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens (classic) need
 /// the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
@@ -548,35 +578,39 @@ Future<CodeScanningAutofixCommitsResponse>
 ///   `&lt;branch name&gt;`. To reference a pull request use
 ///   `refs/pull/&lt;number&gt;/merge`.
 /// [pr] The number of the pull request for the results you want to list.
-Future<List<CodeScanningAlertInstanceList>>
-    codeScanningListAlertInstances(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int alertNumber,
-        int? page,
-        int? perPage,
-        String? ref,
-        int? pr,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CodeScanningAlertInstanceList>>('GET',
+Future<List<CodeScanningAlertInstanceList>> codeScanningListAlertInstances(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int alertNumber,
+    int? page,
+    int? perPage,
+    String? ref,
+    int? pr,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<CodeScanningAlertInstanceList>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}/instances',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}/instances',
           config: config,
           query: {'page': page, 'per_page': perPage, 'ref': ref, 'pr': pr},
           operationId: 'codeScanningListAlertInstances',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CodeScanningAlertInstanceList.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => CodeScanningAlertInstanceList.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the details of all code scanning analyses for a repository, starting with the most recent. The response is
 /// paginated and you can use the `page` and `per_page` parameters to list the analyses you're interested in. By default
@@ -614,23 +648,24 @@ Future<List<CodeScanningAlertInstanceList>>
 /// [sarifId] Filter analyses belonging to the same SARIF upload.
 /// [direction] The direction to sort the results by.
 /// [sort] The property by which to sort the results.
-Future<List<CodeScanningAnalysis>>
-    codeScanningListRecentAnalyses(ClientConfig config,
-        {required String owner,
-        required String repo,
-        String? toolName,
-        String? toolGuid,
-        int? page,
-        int? perPage,
-        int? pr,
-        String? ref,
-        String? sarifId,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        CodeScanningListRecentAnalysesSort? sort,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CodeScanningAnalysis>>('GET',
+Future<List<CodeScanningAnalysis>> codeScanningListRecentAnalyses(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    String? toolName,
+    String? toolGuid,
+    int? page,
+    int? perPage,
+    int? pr,
+    String? ref,
+    String? sarifId,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    CodeScanningListRecentAnalysesSort? sort,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<CodeScanningAnalysis>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/analyses',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/analyses',
           config: config,
           query: {
             'tool_name': toolName,
@@ -644,18 +679,21 @@ Future<List<CodeScanningAnalysis>>
             'sort': sort
           },
           operationId: 'codeScanningListRecentAnalyses',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CodeScanningAnalysis.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  CodeScanningAnalysis.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets a specified code scanning analysis for a repository. The default JSON response contains fields that describe
 /// the analysis. This includes the Git reference and commit SHA to which the analysis relates, the datetime of the
@@ -680,23 +718,25 @@ Future<CodeScanningAnalysis> codeScanningGetAnalysis(ClientConfig config,
     required String repo,
     required int analysisId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningAnalysis>('GET',
+  return (await sdkRequest<CodeScanningAnalysis>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/analyses'
-'/${SdkUtils.pathSegment('analysis_id', analysisId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/analyses'
+              '/${SdkUtils.pathSegment('analysis_id', analysisId)}',
           config: config,
           operationId: 'codeScanningGetAnalysis',
-          fromJsonRaw: (value) => CodeScanningAnalysis.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeScanningAnalysis.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Deletes a specified code scanning analysis from a repository. You can delete one analysis at a time. To delete a
 /// series of analyses, start with the most recent analysis and work backwards. Conceptually, the process is similar to
@@ -727,31 +767,36 @@ Future<CodeScanningAnalysis> codeScanningGetAnalysis(ClientConfig config,
 ///   this parameter to `true`, you'll get a 400 response with the message:
 ///   `Analysis is last of its type and deletion may result in the loss of
 ///   historical alert data. Please specify confirm_delete.`
-Future<CodeScanningAnalysisDeletion>
-    codeScanningDeleteAnalysis(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int analysisId,
-        String? confirmDelete,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningAnalysisDeletion>('DELETE',
+Future<CodeScanningAnalysisDeletion> codeScanningDeleteAnalysis(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int analysisId,
+    String? confirmDelete,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodeScanningAnalysisDeletion>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/analyses'
-'/${SdkUtils.pathSegment('analysis_id', analysisId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/analyses'
+              '/${SdkUtils.pathSegment('analysis_id', analysisId)}',
           config: config,
           query: {'confirm_delete': confirmDelete},
           operationId: 'codeScanningDeleteAnalysis',
-          fromJsonRaw: (value) => CodeScanningAnalysisDeletion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodeScanningAnalysisDeletion.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the CodeQL databases that are available in a repository. OAuth app tokens and personal access tokens (classic)
 /// need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
@@ -760,29 +805,31 @@ Future<CodeScanningAnalysisDeletion>
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
-Future<List<CodeScanningCodeqlDatabase>>
-    codeScanningListCodeqlDatabases(ClientConfig config,
-        {required String owner,
-        required String repo,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CodeScanningCodeqlDatabase>>('GET',
+Future<List<CodeScanningCodeqlDatabase>> codeScanningListCodeqlDatabases(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<CodeScanningCodeqlDatabase>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
-'/databases',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
+              '/databases',
           config: config,
           operationId: 'codeScanningListCodeqlDatabases',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CodeScanningCodeqlDatabase.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => CodeScanningCodeqlDatabase.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Gets a CodeQL database for a language in a repository. By default this endpoint returns JSON metadata about the
 /// CodeQL database. To download the CodeQL database binary content, set the `Accept` header of the request to
@@ -796,28 +843,30 @@ Future<List<CodeScanningCodeqlDatabase>>
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 /// [language] The language of the CodeQL database.
-Future<CodeScanningCodeqlDatabase>
-    codeScanningGetCodeqlDatabase(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String language,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningCodeqlDatabase>('GET',
+Future<CodeScanningCodeqlDatabase> codeScanningGetCodeqlDatabase(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String language,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodeScanningCodeqlDatabase>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
-'/databases/${SdkUtils.pathSegment('language', language)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
+              '/databases/${SdkUtils.pathSegment('language', language)}',
           config: config,
           operationId: 'codeScanningGetCodeqlDatabase',
-          fromJsonRaw: (value) => CodeScanningCodeqlDatabase.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodeScanningCodeqlDatabase.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Deletes a CodeQL database for a language in a repository. OAuth app tokens and personal access tokens (classic) need
 /// the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
@@ -832,22 +881,23 @@ Future<void> codeScanningDeleteCodeqlDatabase(ClientConfig config,
     required String repo,
     required String language,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
-'/databases/${SdkUtils.pathSegment('language', language)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
+              '/databases/${SdkUtils.pathSegment('language', language)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codeScanningDeleteCodeqlDatabase',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates a new CodeQL variant analysis, which will run a CodeQL query against one or more repositories. Get started
 /// by learning more about [running CodeQL queries at scale with Multi-Repository Variant
@@ -871,16 +921,16 @@ Future<void> codeScanningDeleteCodeqlDatabase(ClientConfig config,
 /// [repositoryOwners] List of organization or user names whose repositories the
 ///   query should be run against. Precisely one property from `repositories`,
 ///   `repository_lists` and `repository_owners` is required.
-Future<CodeScanningVariantAnalysis>
-    codeScanningCreateVariantAnalysis(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required CodeScanningVariantAnalysisLanguage language,
-        required String queryPack,
-        List<String>? repositories,
-        List<String>? repositoryLists,
-        List<String>? repositoryOwners,
-        RequestOptions? requestOptions}) async {
+Future<CodeScanningVariantAnalysis> codeScanningCreateVariantAnalysis(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required CodeScanningVariantAnalysisLanguage language,
+    required String queryPack,
+    List<String>? repositories,
+    List<String>? repositoryLists,
+    List<String>? repositoryOwners,
+    RequestOptions? requestOptions}) async {
   if (repositoryLists != null) {
     validateItems('repository_lists', repositoryLists, max: 1);
   }
@@ -888,10 +938,11 @@ Future<CodeScanningVariantAnalysis>
     validateItems('repository_owners', repositoryOwners, max: 1);
   }
 
-  return (await sdkRequest<CodeScanningVariantAnalysis>('POST',
+  return (await sdkRequest<CodeScanningVariantAnalysis>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
-'/variant-analyses',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
+              '/variant-analyses',
           config: config,
           body: {
             'language': language,
@@ -901,16 +952,19 @@ Future<CodeScanningVariantAnalysis>
             'repository_owners': SdkUtils.optional(repositoryOwners)
           },
           operationId: 'codeScanningCreateVariantAnalysis',
-          fromJsonRaw: (value) => CodeScanningVariantAnalysis.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodeScanningVariantAnalysis.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets the summary of a CodeQL variant analysis. OAuth app tokens and personal access tokens (classic) need the
 /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
@@ -920,28 +974,30 @@ Future<CodeScanningVariantAnalysis>
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 /// [codeqlVariantAnalysisId] The unique identifier of the variant analysis.
-Future<CodeScanningVariantAnalysis>
-    codeScanningGetVariantAnalysis(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int codeqlVariantAnalysisId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningVariantAnalysis>('GET',
+Future<CodeScanningVariantAnalysis> codeScanningGetVariantAnalysis(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int codeqlVariantAnalysisId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodeScanningVariantAnalysis>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
-'/variant-analyses'
-'/${SdkUtils.pathSegment('codeql_variant_analysis_id', codeqlVariantAnalysisId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
+              '/variant-analyses'
+              '/${SdkUtils.pathSegment('codeql_variant_analysis_id', codeqlVariantAnalysisId)}',
           config: config,
           operationId: 'codeScanningGetVariantAnalysis',
-          fromJsonRaw: (value) => CodeScanningVariantAnalysis.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodeScanningVariantAnalysis.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Gets the analysis status of a repository in a CodeQL variant analysis. OAuth app tokens and personal access tokens
 /// (classic) need the `security_events` scope to use this endpoint with private or public repositories, or the
@@ -961,24 +1017,26 @@ Future<CodeScanningVariantAnalysisRepoTask>
         required String repoOwner,
         required String repoName,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningVariantAnalysisRepoTask>('GET',
+  return (await sdkRequest<CodeScanningVariantAnalysisRepoTask>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
-'/variant-analyses'
-'/${SdkUtils.pathSegment('codeql_variant_analysis_id', codeqlVariantAnalysisId)}'
-'/repos/${SdkUtils.pathSegment('repo_owner', repoOwner)}'
-'/${SdkUtils.pathSegment('repo_name', repoName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
+              '/variant-analyses'
+              '/${SdkUtils.pathSegment('codeql_variant_analysis_id', codeqlVariantAnalysisId)}'
+              '/repos/${SdkUtils.pathSegment('repo_owner', repoOwner)}'
+              '/${SdkUtils.pathSegment('repo_name', repoName)}',
           config: config,
           operationId: 'codeScanningGetVariantAnalysisRepoTask',
-          fromJsonRaw: (value) => CodeScanningVariantAnalysisRepoTask.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodeScanningVariantAnalysisRepoTask.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Gets a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need the
 /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
@@ -987,26 +1045,28 @@ Future<CodeScanningVariantAnalysisRepoTask>
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
-Future<CodeScanningDefaultSetup>
-    codeScanningGetDefaultSetup(ClientConfig config,
-        {required String owner,
-        required String repo,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningDefaultSetup>('GET',
+Future<CodeScanningDefaultSetup> codeScanningGetDefaultSetup(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodeScanningDefaultSetup>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/default-setup',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/default-setup',
           config: config,
           operationId: 'codeScanningGetDefaultSetup',
-          fromJsonRaw: (value) => CodeScanningDefaultSetup.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeScanningDefaultSetup.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need the
 /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
@@ -1034,9 +1094,10 @@ Future<Map<String, dynamic>> codeScanningUpdateDefaultSetup(ClientConfig config,
     CodeScanningDefaultSetupUpdateThreatModel? threatModel,
     List<CodeScanningDefaultSetupUpdateLanguagesItem>? languages,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('PATCH',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/default-setup',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/default-setup',
           config: config,
           body: {
             'state': SdkUtils.optional(state),
@@ -1050,15 +1111,19 @@ Future<Map<String, dynamic>> codeScanningUpdateDefaultSetup(ClientConfig config,
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Uploads SARIF data containing the results of a code scanning analysis to make the results available in a repository.
 /// For troubleshooting information, see "[Troubleshooting SARIF
@@ -1122,7 +1187,8 @@ Future<CodeScanningSarifsReceipt> codeScanningUploadSarif(ClientConfig config,
     bool? validate,
     RequestOptions? requestOptions}) async {
   validateLength('commit_sha', commitSha, min: 40, max: 64);
-  sdkValidatePattern('commit_sha', commitSha, '^([0-9a-fA-F]{40}(?:[0-9a-fA-F]{24})?)\$');
+  sdkValidatePattern(
+      'commit_sha', commitSha, '^([0-9a-fA-F]{40}(?:[0-9a-fA-F]{24})?)\$');
   sdkValidatePattern('ref', ref, '^refs/(heads|tags|pull)/.*\$');
   if (checkoutUri != null) {
     sdkValidateUri('checkout_uri', checkoutUri);
@@ -1131,9 +1197,10 @@ Future<CodeScanningSarifsReceipt> codeScanningUploadSarif(ClientConfig config,
     sdkValidateDateTime('started_at', startedAt);
   }
 
-  return (await sdkRequest<CodeScanningSarifsReceipt>('POST',
+  return (await sdkRequest<CodeScanningSarifsReceipt>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/sarifs',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/sarifs',
           config: config,
           body: {
             'commit_sha': commitSha,
@@ -1145,16 +1212,19 @@ Future<CodeScanningSarifsReceipt> codeScanningUploadSarif(ClientConfig config,
             'validate': SdkUtils.optional(validate)
           },
           operationId: 'codeScanningUploadSarif',
-          fromJsonRaw: (value) => CodeScanningSarifsReceipt.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeScanningSarifsReceipt.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Gets information about a SARIF upload, including the status and the URL of the analysis that was uploaded so that
 /// you can retrieve details of the analysis. For more information, see "Get a code scanning analysis for a repository."
@@ -1170,17 +1240,20 @@ Future<CodeScanningSarifsStatus> codeScanningGetSarif(ClientConfig config,
     required String repo,
     required String sarifId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeScanningSarifsStatus>('GET',
+  return (await sdkRequest<CodeScanningSarifsStatus>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/sarifs'
-'/${SdkUtils.pathSegment('sarif_id', sarifId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/sarifs'
+              '/${SdkUtils.pathSegment('sarif_id', sarifId)}',
           config: config,
           operationId: 'codeScanningGetSarif',
-          fromJsonRaw: (value) => CodeScanningSarifsStatus.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeScanningSarifsStatus.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

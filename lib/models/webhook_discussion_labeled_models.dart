@@ -8,25 +8,32 @@ part of 'webhook_discussion_labeled.dart';
 class WebhookDiscussionLabeled implements SdkJsonModel {
   /// Required enumerated value serialized in the `action` wire field.
   final WebhookDiscussionLabeledAction action;
+
   /// A Discussion in a repository.
   final Discussion discussion;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// Required object value serialized in the `label` wire field.
   final WebhooksLabel label;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -61,61 +68,98 @@ class WebhookDiscussionLabeled implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookDiscussionLabeled(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookDiscussionLabeledAction,
-    discussion: identical(discussion, sdkOmittedValue) ? this.discussion : discussion as Discussion,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as WebhooksLabel,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookDiscussionLabeled(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookDiscussionLabeledAction,
+        discussion: identical(discussion, sdkOmittedValue)
+            ? this.discussion
+            : discussion as Discussion,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        label: identical(label, sdkOmittedValue)
+            ? this.label
+            : label as WebhooksLabel,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookDiscussionLabeled.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookDiscussionLabeled(
-    action: sdkRequired<WebhookDiscussionLabeledAction>(
-      json['action'] != null ? WebhookDiscussionLabeledAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    discussion: sdkRequired<Discussion>(
-      json['discussion'] != null ? Discussion.fromJson(json['discussion'] as Map<String, dynamic>) : null,
-      'discussion',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    label: sdkRequired<WebhooksLabel>(
-      json['label'] != null ? WebhooksLabel.fromJson(json['label'] as Map<String, dynamic>) : null,
-      'label',
-    ),
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookDiscussionLabeled.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDiscussionLabeled(
+            action: sdkRequired<WebhookDiscussionLabeledAction>(
+              json['action'] != null
+                  ? WebhookDiscussionLabeledAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            discussion: sdkRequired<Discussion>(
+              json['discussion'] != null
+                  ? Discussion.fromJson(
+                      json['discussion'] as Map<String, dynamic>)
+                  : null,
+              'discussion',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            label: sdkRequired<WebhooksLabel>(
+              json['label'] != null
+                  ? WebhooksLabel.fromJson(
+                      json['label'] as Map<String, dynamic>)
+                  : null,
+              'label',
+            ),
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'discussion': discussion.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'label': label.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        'discussion': discussion.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'label': label.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+      };
 }

@@ -18,11 +18,11 @@ Future<Integration> appsGetAuthenticated(ClientConfig config,
   return (await sdkRequest<Integration>('GET', '/app',
           config: config,
           operationId: 'appsGetAuthenticated',
-          fromJsonRaw: (value) => Integration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Integration.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates a GitHub App from a manifest to complete the GitHub App Manifest flow. Use the temporary `code` to retrieve
 /// the app details and credentials, including its `id`, `pem`, and `webhook_secret`.
@@ -31,21 +31,24 @@ Future<Integration> appsGetAuthenticated(ClientConfig config,
 /// flow](https://docs.github.com/apps/building-github-apps/creating-github-apps-from-a-manifest/). When you create a
 /// GitHub App with the manifest flow, you receive a temporary `code` used to retrieve the GitHub App's `id`, `pem`
 /// (private key), and `webhook_secret`.
-Future<AppsCreateFromManifestResponse> appsCreateFromManifest(ClientConfig config,
-    {required String code, RequestOptions? requestOptions}) async {
+Future<AppsCreateFromManifestResponse> appsCreateFromManifest(
+    ClientConfig config,
+    {required String code,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsCreateFromManifestResponse>('POST',
           '/app-manifests/${SdkUtils.pathSegment('code', code)}/conversions',
           config: config,
           operationId: 'appsCreateFromManifest',
-          fromJsonRaw: (value) => AppsCreateFromManifestResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AppsCreateFromManifestResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Returns the webhook configuration for a GitHub App. For more information about configuring a webhook for your app,
 /// see "Creating a GitHub App." You must use a
@@ -56,11 +59,11 @@ Future<WebhookConfig> appsGetWebhookConfigForApp(ClientConfig config,
   return (await sdkRequest<WebhookConfig>('GET', '/app/hook/config',
           config: config,
           operationId: 'appsGetWebhookConfigForApp',
-          fromJsonRaw: (value) => WebhookConfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WebhookConfig.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Updates the webhook configuration for a GitHub App, including its payload URL and delivery settings. Supply `url` as
 /// a URI; `content_type` defaults to `form`, and `insecure_ssl` defaults to `0`. Authenticate with a GitHub App JWT to
@@ -96,11 +99,11 @@ Future<WebhookConfig> appsUpdateWebhookConfigForApp(ClientConfig config,
             'insecure_ssl': SdkUtils.optional(insecureSsl)
           },
           operationId: 'appsUpdateWebhookConfigForApp',
-          fromJsonRaw: (value) => WebhookConfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WebhookConfig.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Returns a list of webhook deliveries for the webhook configured for a GitHub App. You must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -128,17 +131,19 @@ Future<List<HookDeliveryItem>> appsListWebhookDeliveries(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'cursor': cursor, 'status': status},
           operationId: 'appsListWebhookDeliveries',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => HookDeliveryItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  HookDeliveryItem.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a delivery for a webhook configured for a GitHub App. Use `delivery_id` to identify the delivery whose
 /// request, response, and delivery status you need to inspect. Authenticate with a GitHub App JWT to access this
@@ -149,20 +154,22 @@ Future<List<HookDeliveryItem>> appsListWebhookDeliveries(ClientConfig config,
 /// to access this endpoint.
 Future<HookDelivery> appsGetWebhookDelivery(ClientConfig config,
     {required int deliveryId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<HookDelivery>('GET',
+  return (await sdkRequest<HookDelivery>(
+          'GET',
           '/app/hook/deliveries'
-'/${SdkUtils.pathSegment('delivery_id', deliveryId)}',
+              '/${SdkUtils.pathSegment('delivery_id', deliveryId)}',
           config: config,
           operationId: 'appsGetWebhookDelivery',
-          fromJsonRaw: (value) => HookDelivery.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HookDelivery.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App. Supply `delivery_id` to
 /// identify the delivery to attempt again. Authenticate with a GitHub App JWT to access this endpoint.
@@ -172,20 +179,21 @@ Future<HookDelivery> appsGetWebhookDelivery(ClientConfig config,
 /// to access this endpoint.
 Future<Map<String, dynamic>> appsRedeliverWebhookDelivery(ClientConfig config,
     {required int deliveryId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/app/hook/deliveries'
-'/${SdkUtils.pathSegment('delivery_id', deliveryId)}/attempts',
+              '/${SdkUtils.pathSegment('delivery_id', deliveryId)}/attempts',
           config: config,
           operationId: 'appsRedeliverWebhookDelivery',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists all the pending installation requests for the authenticated GitHub App.
 ///
@@ -197,21 +205,24 @@ Future<Map<String, dynamic>> appsRedeliverWebhookDelivery(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<IntegrationInstallationRequest>> appsListInstallationRequestsForAuthenticatedApp(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<IntegrationInstallationRequest>>
+    appsListInstallationRequestsForAuthenticatedApp(ClientConfig config,
+        {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<IntegrationInstallationRequest>>(
           'GET', '/app/installation-requests',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListInstallationRequestsForAuthenticatedApp',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => IntegrationInstallationRequest.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => IntegrationInstallationRequest.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
 /// timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
@@ -251,13 +262,13 @@ Future<List<Installation>> appsListInstallations(ClientConfig config,
             'outdated': outdated
           },
           operationId: 'appsListInstallations',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Installation.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map(
+                  (item) => Installation.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
-
 
 /// Enables an authenticated GitHub App to find an installation's information using the installation id. You must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -266,17 +277,20 @@ Future<List<Installation>> appsListInstallations(ClientConfig config,
 /// [installationId] The unique identifier of the installation.
 Future<Installation> appsGetInstallation(ClientConfig config,
     {required int installationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Installation>('GET',
+  return (await sdkRequest<Installation>(
+          'GET',
           '/app/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}',
           config: config,
           operationId: 'appsGetInstallation',
-          fromJsonRaw: (value) => Installation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Installation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to temporarily suspend an
 /// app's access to your account's resources, then we recommend the "[Suspend an app
@@ -287,17 +301,19 @@ Future<Installation> appsGetInstallation(ClientConfig config,
 /// [installationId] The unique identifier of the installation.
 Future<void> appsDeleteInstallation(ClientConfig config,
     {required int installationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/app/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsDeleteInstallation',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Creates an installation access token that enables a GitHub App to make authenticated API requests for the app's
 /// installation on an organization or individual account. Installation tokens expire one hour from the time you create
@@ -329,10 +345,11 @@ Future<InstallationToken> appsCreateInstallationAccessToken(ClientConfig config,
     List<int>? repositoryIds,
     AppPermissions? permissions,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<InstallationToken>('POST',
+  return (await sdkRequest<InstallationToken>(
+          'POST',
           '/app/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}'
-'/access_tokens',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}'
+              '/access_tokens',
           config: config,
           body: {
             'repositories': SdkUtils.optional(repositories),
@@ -340,17 +357,21 @@ Future<InstallationToken> appsCreateInstallationAccessToken(ClientConfig config,
             'permissions': SdkUtils.optional(permissions)
           },
           operationId: 'appsCreateInstallationAccessToken',
-          fromJsonRaw: (value) => InstallationToken.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InstallationToken.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Suspends a GitHub App on a user, organization, or enterprise account, which blocks the app from accessing the
 /// account's resources. When a GitHub App is suspended, the app's access to the GitHub API or webhook events is blocked
@@ -361,18 +382,20 @@ Future<InstallationToken> appsCreateInstallationAccessToken(ClientConfig config,
 /// [installationId] The unique identifier of the installation.
 Future<void> appsSuspendInstallation(ClientConfig config,
     {required int installationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/app/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}'
-'/suspended',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}'
+              '/suspended',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsSuspendInstallation',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Removes a GitHub App installation suspension. You must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -381,18 +404,20 @@ Future<void> appsSuspendInstallation(ClientConfig config,
 /// [installationId] The unique identifier of the installation.
 Future<void> appsUnsuspendInstallation(ClientConfig config,
     {required int installationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/app/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}'
-'/suspended',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}'
+              '/suspended',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsUnsuspendInstallation',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// OAuth and GitHub application owners can revoke a grant for their application and a specific user. You must provide a
 /// valid OAuth `access_token` as an input parameter and the grant for the token's owner will be deleted. Deleting an
@@ -413,10 +438,12 @@ Future<void> appsDeleteAuthorization(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsDeleteAuthorization',
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// OAuth applications and GitHub applications with OAuth authorizations can use this API method for checking OAuth
 /// token validity without exceeding the normal rate limits for failed login attempts. Authentication works differently
@@ -433,15 +460,17 @@ Future<Authorization> appsCheckToken(ClientConfig config,
           config: config,
           body: {'access_token': accessToken},
           operationId: 'appsCheckToken',
-          fromJsonRaw: (value) => Authorization.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Authorization.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// OAuth applications and GitHub applications with OAuth authorizations can use this API method to reset a valid OAuth
 /// token without end-user involvement. Applications must save the "token" property in the response because changes take
@@ -458,12 +487,15 @@ Future<Authorization> appsResetToken(ClientConfig config,
           config: config,
           body: {'access_token': accessToken},
           operationId: 'appsResetToken',
-          fromJsonRaw: (value) => Authorization.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Authorization.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// OAuth or GitHub application owners can revoke a single token for an OAuth application or a GitHub application with
 /// an OAuth authorization.
@@ -481,10 +513,12 @@ Future<void> appsDeleteToken(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsDeleteToken',
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Use a non-scoped user access token to create a repository-scoped and/or permission-scoped user access token. You can
 /// specify which repositories the token can access and which permissions are granted to the token. Invalid tokens will
@@ -510,9 +544,10 @@ Future<Authorization> appsScopeToken(ClientConfig config,
     List<int>? repositoryIds,
     AppPermissions? permissions,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Authorization>('POST',
+  return (await sdkRequest<Authorization>(
+          'POST',
           '/applications/${SdkUtils.pathSegment('client_id', clientId)}/token'
-'/scoped',
+              '/scoped',
           config: config,
           body: {
             'access_token': accessToken,
@@ -523,17 +558,21 @@ Future<Authorization> appsScopeToken(ClientConfig config,
             'permissions': SdkUtils.optional(permissions)
           },
           operationId: 'appsScopeToken',
-          fromJsonRaw: (value) => Authorization.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Authorization.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a GitHub App by its URL-friendly slug. Use the `app_slug` path parameter shown in the app's settings URL
 /// to identify the app.
@@ -546,15 +585,15 @@ Future<Integration> appsGetBySlug(ClientConfig config,
           'GET', '/apps/${SdkUtils.pathSegment('app_slug', appSlug)}',
           config: config,
           operationId: 'appsGetBySlug',
-          fromJsonRaw: (value) => Integration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Integration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List repositories that an app installation can access.
 ///
@@ -566,22 +605,26 @@ Future<Integration> appsGetBySlug(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<AppsListReposAccessibleToInstallationResponse> appsListReposAccessibleToInstallation(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<AppsListReposAccessibleToInstallationResponse>
+    appsListReposAccessibleToInstallation(ClientConfig config,
+        {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsListReposAccessibleToInstallationResponse>(
           'GET', '/installation/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListReposAccessibleToInstallation',
-          fromJsonRaw: (value) => AppsListReposAccessibleToInstallationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsListReposAccessibleToInstallationResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Revokes the installation token you're using to authenticate as an installation and access this endpoint. Once an
 /// installation token is revoked, the token is invalidated and cannot be used. Other endpoints that require the revoked
@@ -598,7 +641,6 @@ Future<void> appsRevokeInstallationAccessToken(ClientConfig config,
       .data;
 }
 
-
 /// Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub App.
 /// When someone submits a plan change that won't be processed until the end of their billing cycle, you will also see
 /// the upcoming pending change. GitHub Apps must use a
@@ -608,22 +650,25 @@ Future<void> appsRevokeInstallationAccessToken(ClientConfig config,
 /// with their client ID and client secret to access this endpoint.
 ///
 /// [accountId] account_id parameter
-Future<MarketplacePurchase> appsGetSubscriptionPlanForAccount(ClientConfig config,
-    {required int accountId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<MarketplacePurchase>('GET',
+Future<MarketplacePurchase> appsGetSubscriptionPlanForAccount(
+    ClientConfig config,
+    {required int accountId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<MarketplacePurchase>(
+          'GET',
           '/marketplace_listing/accounts'
-'/${SdkUtils.pathSegment('account_id', accountId)}',
+              '/${SdkUtils.pathSegment('account_id', accountId)}',
           config: config,
           operationId: 'appsGetSubscriptionPlanForAccount',
-          fromJsonRaw: (value) => MarketplacePurchase.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MarketplacePurchase.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -646,17 +691,19 @@ Future<List<MarketplaceListingPlan>> appsListPlans(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListPlans',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MarketplaceListingPlan.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MarketplaceListingPlan.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns user and organization accounts associated with the specified plan, including free plans. For per-seat
 /// pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased. When
@@ -686,9 +733,10 @@ Future<List<MarketplacePurchase>> appsListAccountsForPlan(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<MarketplacePurchase>>('GET',
+  return (await sdkRequest<List<MarketplacePurchase>>(
+          'GET',
           '/marketplace_listing/plans'
-'/${SdkUtils.pathSegment('plan_id', planId)}/accounts',
+              '/${SdkUtils.pathSegment('plan_id', planId)}/accounts',
           config: config,
           query: {
             'sort': sort,
@@ -697,18 +745,21 @@ Future<List<MarketplacePurchase>> appsListAccountsForPlan(ClientConfig config,
             'page': page
           },
           operationId: 'appsListAccountsForPlan',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MarketplacePurchase.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MarketplacePurchase.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub App.
 /// When someone submits a plan change that won't be processed until the end of their billing cycle, you will also see
@@ -719,19 +770,24 @@ Future<List<MarketplacePurchase>> appsListAccountsForPlan(ClientConfig config,
 /// with their client ID and client secret to access this endpoint.
 ///
 /// [accountId] account_id parameter
-Future<MarketplacePurchase> appsGetSubscriptionPlanForAccountStubbed(ClientConfig config,
-    {required int accountId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<MarketplacePurchase>('GET',
+Future<MarketplacePurchase> appsGetSubscriptionPlanForAccountStubbed(
+    ClientConfig config,
+    {required int accountId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<MarketplacePurchase>(
+          'GET',
           '/marketplace_listing/stubbed/accounts'
-'/${SdkUtils.pathSegment('account_id', accountId)}',
+              '/${SdkUtils.pathSegment('account_id', accountId)}',
           config: config,
           operationId: 'appsGetSubscriptionPlanForAccountStubbed',
-          fromJsonRaw: (value) => MarketplacePurchase.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MarketplacePurchase.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -754,14 +810,16 @@ Future<List<MarketplaceListingPlan>> appsListPlansStubbed(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListPlansStubbed',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MarketplaceListingPlan.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MarketplaceListingPlan.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Returns repository and organization accounts associated with the specified plan, including free plans. For per-seat
 /// pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased. When
@@ -784,17 +842,18 @@ Future<List<MarketplaceListingPlan>> appsListPlansStubbed(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<MarketplacePurchase>>
-    appsListAccountsForPlanStubbed(ClientConfig config,
-        {required int planId,
-        AppsListAccountsForPlanSort? sort,
-        AppsListAccountsForPlanStubbedDirection? direction,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<MarketplacePurchase>>('GET',
+Future<List<MarketplacePurchase>> appsListAccountsForPlanStubbed(
+    ClientConfig config,
+    {required int planId,
+    AppsListAccountsForPlanSort? sort,
+    AppsListAccountsForPlanStubbedDirection? direction,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<MarketplacePurchase>>(
+          'GET',
           '/marketplace_listing/stubbed/plans'
-'/${SdkUtils.pathSegment('plan_id', planId)}/accounts',
+              '/${SdkUtils.pathSegment('plan_id', planId)}/accounts',
           config: config,
           query: {
             'sort': sort,
@@ -803,14 +862,16 @@ Future<List<MarketplacePurchase>>
             'page': page
           },
           operationId: 'appsListAccountsForPlanStubbed',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MarketplacePurchase.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MarketplacePurchase.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Enables an authenticated GitHub App to find the organization's installation information. You must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -823,11 +884,11 @@ Future<Installation> appsGetOrgInstallation(ClientConfig config,
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/installation',
           config: config,
           operationId: 'appsGetOrgInstallation',
-          fromJsonRaw: (value) => Installation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Installation.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Enables an authenticated GitHub App to find the repository's installation information. The installation's account
 /// type will be either an organization or a user account, depending which account the repository belongs to. You must
@@ -842,20 +903,21 @@ Future<Installation> appsGetRepoInstallation(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Installation>('GET',
+  return (await sdkRequest<Installation>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/installation',
+              '/${SdkUtils.pathSegment('repo', repo)}/installation',
           config: config,
           operationId: 'appsGetRepoInstallation',
-          fromJsonRaw: (value) => Installation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Installation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists installations of your GitHub App that the authenticated user has explicit permission (`:read`, `:write`, or
 /// `:admin`) to access. The authenticated user has explicit permission to access repositories they own, repositories
@@ -870,22 +932,26 @@ Future<Installation> appsGetRepoInstallation(ClientConfig config,
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<AppsListInstallationsForAuthenticatedUserResponse> appsListInstallationsForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<AppsListInstallationsForAuthenticatedUserResponse>
+    appsListInstallationsForAuthenticatedUser(ClientConfig config,
+        {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsListInstallationsForAuthenticatedUserResponse>(
           'GET', '/user/installations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListInstallationsForAuthenticatedUser',
-          fromJsonRaw: (value) => AppsListInstallationsForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsListInstallationsForAuthenticatedUserResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access for
 /// an installation. The authenticated user has explicit permission to access repositories they own, repositories where
@@ -907,22 +973,27 @@ Future<AppsListInstallationReposForAuthenticatedUserResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppsListInstallationReposForAuthenticatedUserResponse>('GET',
+  return (await sdkRequest<
+              AppsListInstallationReposForAuthenticatedUserResponse>(
+          'GET',
           '/user/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}'
-'/repositories',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}'
+              '/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListInstallationReposForAuthenticatedUser',
-          fromJsonRaw: (value) => AppsListInstallationReposForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsListInstallationReposForAuthenticatedUserResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Add a single repository to an installation. The authenticated user must have admin access to the repository.
 ///
@@ -932,21 +1003,21 @@ Future<void> appsAddRepoToInstallationForAuthenticatedUser(ClientConfig config,
     {required int installationId,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/user/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}'
-'/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}'
+              '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsAddRepoToInstallationForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Remove a single repository from an installation. The authenticated user must have admin access to the repository.
 /// The installation must have the `repository_selection` of `selected`. To use a PAT (classic) with this endpoint, the
@@ -954,26 +1025,26 @@ Future<void> appsAddRepoToInstallationForAuthenticatedUser(ClientConfig config,
 ///
 /// [installationId] The unique identifier of the installation.
 /// [repositoryId] The unique identifier of the repository.
-Future<void>
-    appsRemoveRepoFromInstallationForAuthenticatedUser(ClientConfig config,
-        {required int installationId,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+Future<void> appsRemoveRepoFromInstallationForAuthenticatedUser(
+    ClientConfig config,
+    {required int installationId,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}'
-'/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}'
+              '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsRemoveRepoFromInstallationForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists the active subscriptions for the authenticated user.
 ///
@@ -985,24 +1056,29 @@ Future<void>
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<UserMarketplacePurchase>> appsListSubscriptionsForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<UserMarketplacePurchase>> appsListSubscriptionsForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<UserMarketplacePurchase>>(
           'GET', '/user/marketplace_purchases',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListSubscriptionsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => UserMarketplacePurchase.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => UserMarketplacePurchase.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the active subscriptions for the authenticated user.
 ///
@@ -1014,21 +1090,24 @@ Future<List<UserMarketplacePurchase>> appsListSubscriptionsForAuthenticatedUser(
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
 ///   -rest-api)."
-Future<List<UserMarketplacePurchase>> appsListSubscriptionsForAuthenticatedUserStubbed(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<UserMarketplacePurchase>>
+    appsListSubscriptionsForAuthenticatedUserStubbed(ClientConfig config,
+        {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<UserMarketplacePurchase>>(
           'GET', '/user/marketplace_purchases/stubbed',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListSubscriptionsForAuthenticatedUserStubbed',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => UserMarketplacePurchase.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => UserMarketplacePurchase.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Enables an authenticated GitHub App to find the user’s installation information. You must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -1041,7 +1120,8 @@ Future<Installation> appsGetUserInstallation(ClientConfig config,
           '/users/${SdkUtils.pathSegment('username', username)}/installation',
           config: config,
           operationId: 'appsGetUserInstallation',
-          fromJsonRaw: (value) => Installation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Installation.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

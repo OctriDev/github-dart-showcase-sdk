@@ -8,40 +8,58 @@ part of 'repos_branch.dart';
 class BranchRestrictionPolicyUsersItem implements SdkJsonModel {
   /// Optional `string` value serialized in the `login` wire field.
   final String? login;
+
   /// Optional `int64`-formatted value serialized in the `id` wire field.
   final int? id;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// Optional `string` value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
+
   /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
+
   /// Optional `string` value serialized in the `url` wire field.
   final String? url;
+
   /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Optional `string` value serialized in the `followers_url` wire field.
   final String? followersUrl;
+
   /// Optional `string` value serialized in the `following_url` wire field.
   final String? followingUrl;
+
   /// Optional `string` value serialized in the `gists_url` wire field.
   final String? gistsUrl;
+
   /// Optional `string` value serialized in the `starred_url` wire field.
   final String? starredUrl;
+
   /// Optional `string` value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
+
   /// Optional `string` value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
+
   /// Optional `string` value serialized in the `repos_url` wire field.
   final String? reposUrl;
+
   /// Optional `string` value serialized in the `events_url` wire field.
   final String? eventsUrl;
+
   /// Optional `string` value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
+
   /// Optional `string` value serialized in the `type` wire field.
   final String? type;
+
   /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
+
   /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
@@ -109,132 +127,190 @@ class BranchRestrictionPolicyUsersItem implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? siteAdmin = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => BranchRestrictionPolicyUsersItem(
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      BranchRestrictionPolicyUsersItem(
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory BranchRestrictionPolicyUsersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BranchRestrictionPolicyUsersItem(
-    login: json['login'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-    nodeId: json['node_id'] as String?,
-    avatarUrl: json['avatar_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    type: json['type'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory BranchRestrictionPolicyUsersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BranchRestrictionPolicyUsersItem(
+            login: json['login'] as String?,
+            id: (json['id'] as num?)?.toInt(),
+            nodeId: json['node_id'] as String?,
+            avatarUrl: json['avatar_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            url: json['url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            type: json['type'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (login case final value?) 'login': value,
-    if (id case final value?) 'id': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (type case final value?) 'type': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (login case final value?) 'login': value,
+        if (id case final value?) 'id': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (type case final value?) 'type': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 /// Optional object value serialized in the `owner` wire field.
 class BranchRestrictionPolicyAppsItemOwner implements SdkJsonModel {
   /// Optional `string` value serialized in the `login` wire field.
   final String? login;
+
   /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// Optional `string` value serialized in the `url` wire field.
   final String? url;
+
   /// Optional `string` value serialized in the `repos_url` wire field.
   final String? reposUrl;
+
   /// Optional `string` value serialized in the `events_url` wire field.
   final String? eventsUrl;
+
   /// Optional `string` value serialized in the `hooks_url` wire field.
   final String? hooksUrl;
+
   /// Optional `string` value serialized in the `issues_url` wire field.
   final String? issuesUrl;
+
   /// Optional `string` value serialized in the `members_url` wire field.
   final String? membersUrl;
+
   /// Optional `string` value serialized in the `public_members_url` wire field.
   final String? publicMembersUrl;
+
   /// Optional `string` value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
+
   /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Optional `string` value serialized in the `followers_url` wire field.
   final String? followersUrl;
+
   /// Optional `string` value serialized in the `following_url` wire field.
   final String? followingUrl;
+
   /// Optional `string` value serialized in the `gists_url` wire field.
   final String? gistsUrl;
+
   /// Optional `string` value serialized in the `starred_url` wire field.
   final String? starredUrl;
+
   /// Optional `string` value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
+
   /// Optional `string` value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
+
   /// Optional `string` value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
+
   /// Optional `string` value serialized in the `type` wire field.
   final String? type;
+
   /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
+
   /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
@@ -317,114 +393,163 @@ class BranchRestrictionPolicyAppsItemOwner implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? siteAdmin = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => BranchRestrictionPolicyAppsItemOwner(
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    hooksUrl: identical(hooksUrl, sdkOmittedValue) ? this.hooksUrl : hooksUrl as String?,
-    issuesUrl: identical(issuesUrl, sdkOmittedValue) ? this.issuesUrl : issuesUrl as String?,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String?,
-    publicMembersUrl: identical(
-      publicMembersUrl,
-      sdkOmittedValue,
-    ) ? this.publicMembersUrl : publicMembersUrl as String?,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      BranchRestrictionPolicyAppsItemOwner(
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        hooksUrl: identical(hooksUrl, sdkOmittedValue)
+            ? this.hooksUrl
+            : hooksUrl as String?,
+        issuesUrl: identical(issuesUrl, sdkOmittedValue)
+            ? this.issuesUrl
+            : issuesUrl as String?,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String?,
+        publicMembersUrl: identical(
+          publicMembersUrl,
+          sdkOmittedValue,
+        )
+            ? this.publicMembersUrl
+            : publicMembersUrl as String?,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory BranchRestrictionPolicyAppsItemOwner.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BranchRestrictionPolicyAppsItemOwner(
-    login: json['login'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-    nodeId: json['node_id'] as String?,
-    url: json['url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    hooksUrl: json['hooks_url'] as String?,
-    issuesUrl: json['issues_url'] as String?,
-    membersUrl: json['members_url'] as String?,
-    publicMembersUrl: json['public_members_url'] as String?,
-    avatarUrl: json['avatar_url'] as String?,
-    description: json['description'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    type: json['type'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory BranchRestrictionPolicyAppsItemOwner.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BranchRestrictionPolicyAppsItemOwner(
+            login: json['login'] as String?,
+            id: (json['id'] as num?)?.toInt(),
+            nodeId: json['node_id'] as String?,
+            url: json['url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            hooksUrl: json['hooks_url'] as String?,
+            issuesUrl: json['issues_url'] as String?,
+            membersUrl: json['members_url'] as String?,
+            publicMembersUrl: json['public_members_url'] as String?,
+            avatarUrl: json['avatar_url'] as String?,
+            description: json['description'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            type: json['type'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (login case final value?) 'login': value,
-    if (id case final value?) 'id': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (url case final value?) 'url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (hooksUrl case final value?) 'hooks_url': value,
-    if (issuesUrl case final value?) 'issues_url': value,
-    if (membersUrl case final value?) 'members_url': value,
-    if (publicMembersUrl case final value?) 'public_members_url': value,
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (description case final value?) 'description': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (type case final value?) 'type': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (login case final value?) 'login': value,
+        if (id case final value?) 'id': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (url case final value?) 'url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (hooksUrl case final value?) 'hooks_url': value,
+        if (issuesUrl case final value?) 'issues_url': value,
+        if (membersUrl case final value?) 'members_url': value,
+        if (publicMembersUrl case final value?) 'public_members_url': value,
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (description case final value?) 'description': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (type case final value?) 'type': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 /// Optional object value serialized in the `permissions` wire field.
 class BranchRestrictionPolicyAppsItemPermissions implements SdkJsonModel {
   /// Optional `string` value serialized in the `metadata` wire field.
   final String? metadata;
+
   /// Optional `string` value serialized in the `contents` wire field.
   final String? contents;
+
   /// Optional `string` value serialized in the `issues` wire field.
   final String? issues;
+
   /// Optional `string` value serialized in the `single_file` wire field.
   final String? singleFile;
 
-  const BranchRestrictionPolicyAppsItemPermissions({this.metadata, this.contents, this.issues, this.singleFile});
+  const BranchRestrictionPolicyAppsItemPermissions(
+      {this.metadata, this.contents, this.issues, this.singleFile});
 
   BranchRestrictionPolicyAppsItemPermissions Function({
     String? metadata,
@@ -438,26 +563,38 @@ class BranchRestrictionPolicyAppsItemPermissions implements SdkJsonModel {
     Object? contents = sdkOmittedValue,
     Object? issues = sdkOmittedValue,
     Object? singleFile = sdkOmittedValue,
-  }) => BranchRestrictionPolicyAppsItemPermissions(
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as String?,
-    contents: identical(contents, sdkOmittedValue) ? this.contents : contents as String?,
-    issues: identical(issues, sdkOmittedValue) ? this.issues : issues as String?,
-    singleFile: identical(singleFile, sdkOmittedValue) ? this.singleFile : singleFile as String?,
-  );
+  }) =>
+      BranchRestrictionPolicyAppsItemPermissions(
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as String?,
+        contents: identical(contents, sdkOmittedValue)
+            ? this.contents
+            : contents as String?,
+        issues: identical(issues, sdkOmittedValue)
+            ? this.issues
+            : issues as String?,
+        singleFile: identical(singleFile, sdkOmittedValue)
+            ? this.singleFile
+            : singleFile as String?,
+      );
 
-  factory BranchRestrictionPolicyAppsItemPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BranchRestrictionPolicyAppsItemPermissions(
-    metadata: json['metadata'] as String?,
-    contents: json['contents'] as String?,
-    issues: json['issues'] as String?,
-    singleFile: json['single_file'] as String?,
-  ), json);
+  factory BranchRestrictionPolicyAppsItemPermissions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BranchRestrictionPolicyAppsItemPermissions(
+            metadata: json['metadata'] as String?,
+            contents: json['contents'] as String?,
+            issues: json['issues'] as String?,
+            singleFile: json['single_file'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (metadata case final value?) 'metadata': value,
-    if (contents case final value?) 'contents': value,
-    if (issues case final value?) 'issues': value,
-    if (singleFile case final value?) 'single_file': value,
-  };
+        if (metadata case final value?) 'metadata': value,
+        if (contents case final value?) 'contents': value,
+        if (issues case final value?) 'issues': value,
+        if (singleFile case final value?) 'single_file': value,
+      };
 }

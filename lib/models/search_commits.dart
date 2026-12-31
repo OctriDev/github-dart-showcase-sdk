@@ -8,86 +8,107 @@ part of 'search.dart';
 class CommitSearchResultItemCommitAuthor implements SdkJsonModel {
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `string` value serialized in the `email` wire field.
   final String email;
+
   /// Required `date-time`-formatted value serialized in the `date` wire field.
   final String date;
 
-  const CommitSearchResultItemCommitAuthor({required this.name, required this.email, required this.date});
+  const CommitSearchResultItemCommitAuthor(
+      {required this.name, required this.email, required this.date});
 
-  CommitSearchResultItemCommitAuthor Function({String name, String email, String date}) get copyWith => _copyWith;
+  CommitSearchResultItemCommitAuthor Function(
+      {String name, String email, String date}) get copyWith => _copyWith;
 
   CommitSearchResultItemCommitAuthor _copyWith({
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? date = sdkOmittedValue,
-  }) => CommitSearchResultItemCommitAuthor(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    date: identical(date, sdkOmittedValue) ? this.date : date as String,
-  );
+  }) =>
+      CommitSearchResultItemCommitAuthor(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        date: identical(date, sdkOmittedValue) ? this.date : date as String,
+      );
 
-  factory CommitSearchResultItemCommitAuthor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CommitSearchResultItemCommitAuthor(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    date: sdkRequired<String>(json['date'] as String?, 'date'),
-  ), json);
+  factory CommitSearchResultItemCommitAuthor.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CommitSearchResultItemCommitAuthor(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            date: sdkRequired<String>(json['date'] as String?, 'date'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'email': email,
-    'date': date,
-  };
+        'name': name,
+        'email': email,
+        'date': date,
+      };
 }
 
 /// Required object value serialized in the `tree` wire field.
 class CommitSearchResultItemCommitTree implements SdkJsonModel {
   /// Required `string` value serialized in the `sha` wire field.
   final String sha;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
-  const CommitSearchResultItemCommitTree({required this.sha, required this.url});
+  const CommitSearchResultItemCommitTree(
+      {required this.sha, required this.url});
 
-  CommitSearchResultItemCommitTree Function({String sha, String url}) get copyWith => _copyWith;
+  CommitSearchResultItemCommitTree Function({String sha, String url})
+      get copyWith => _copyWith;
 
   CommitSearchResultItemCommitTree _copyWith({
     Object? sha = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => CommitSearchResultItemCommitTree(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      CommitSearchResultItemCommitTree(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory CommitSearchResultItemCommitTree.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CommitSearchResultItemCommitTree(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory CommitSearchResultItemCommitTree.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CommitSearchResultItemCommitTree(
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'url': url,
-  };
+        'sha': sha,
+        'url': url,
+      };
 }
 
 /// Required object value serialized in the `commit` wire field.
 class CommitSearchResultItemCommit implements SdkJsonModel {
   /// Required object value serialized in the `author` wire field.
   final CommitSearchResultItemCommitAuthor author;
+
   /// Metaproperties for Git author/committer information.
   final NullableGitUser? committer;
+
   /// Required `integer` value serialized in the `comment_count` wire field.
   final int commentCount;
+
   /// Required `string` value serialized in the `message` wire field.
   final String message;
+
   /// Required object value serialized in the `tree` wire field.
   final CommitSearchResultItemCommitTree tree;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Optional object value serialized in the `verification` wire field.
   final Verification? verification;
 
@@ -119,111 +140,155 @@ class CommitSearchResultItemCommit implements SdkJsonModel {
     Object? tree = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? verification = sdkOmittedValue,
-  }) => CommitSearchResultItemCommit(
-    author: identical(author, sdkOmittedValue) ? this.author : author as CommitSearchResultItemCommitAuthor,
-    committer: identical(committer, sdkOmittedValue) ? this.committer : committer as NullableGitUser?,
-    commentCount: identical(commentCount, sdkOmittedValue) ? this.commentCount : commentCount as int,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    tree: identical(tree, sdkOmittedValue) ? this.tree : tree as CommitSearchResultItemCommitTree,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    verification: identical(verification, sdkOmittedValue) ? this.verification : verification as Verification?,
-  );
+  }) =>
+      CommitSearchResultItemCommit(
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as CommitSearchResultItemCommitAuthor,
+        committer: identical(committer, sdkOmittedValue)
+            ? this.committer
+            : committer as NullableGitUser?,
+        commentCount: identical(commentCount, sdkOmittedValue)
+            ? this.commentCount
+            : commentCount as int,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        tree: identical(tree, sdkOmittedValue)
+            ? this.tree
+            : tree as CommitSearchResultItemCommitTree,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        verification: identical(verification, sdkOmittedValue)
+            ? this.verification
+            : verification as Verification?,
+      );
 
   factory CommitSearchResultItemCommit.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CommitSearchResultItemCommit(
-    author: sdkRequired<CommitSearchResultItemCommitAuthor>(
-      json['author'] != null
-        ? CommitSearchResultItemCommitAuthor.fromJson(json['author'] as Map<String, dynamic>)
-        : null,
-      'author',
-    ),
-    committer: json['committer'] != null ? NullableGitUser.fromJson(json['committer'] as Map<String, dynamic>) : null,
-    commentCount: sdkRequired<int>((json['comment_count'] as num?)?.toInt(), 'comment_count'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    tree: sdkRequired<CommitSearchResultItemCommitTree>(
-      json['tree'] != null ? CommitSearchResultItemCommitTree.fromJson(json['tree'] as Map<String, dynamic>) : null,
-      'tree',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    verification: json['verification'] != null ? Verification.fromJson(
-      json['verification'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          CommitSearchResultItemCommit(
+            author: sdkRequired<CommitSearchResultItemCommitAuthor>(
+              json['author'] != null
+                  ? CommitSearchResultItemCommitAuthor.fromJson(
+                      json['author'] as Map<String, dynamic>)
+                  : null,
+              'author',
+            ),
+            committer: json['committer'] != null
+                ? NullableGitUser.fromJson(
+                    json['committer'] as Map<String, dynamic>)
+                : null,
+            commentCount: sdkRequired<int>(
+                (json['comment_count'] as num?)?.toInt(), 'comment_count'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            tree: sdkRequired<CommitSearchResultItemCommitTree>(
+              json['tree'] != null
+                  ? CommitSearchResultItemCommitTree.fromJson(
+                      json['tree'] as Map<String, dynamic>)
+                  : null,
+              'tree',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            verification: json['verification'] != null
+                ? Verification.fromJson(
+                    json['verification'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'author': author.toJson(),
-    'committer': committer?.toJson(),
-    'comment_count': commentCount,
-    'message': message,
-    'tree': tree.toJson(),
-    'url': url,
-    if (verification case final value?) 'verification': value.toJson(),
-  };
+        'author': author.toJson(),
+        'committer': committer?.toJson(),
+        'comment_count': commentCount,
+        'message': message,
+        'tree': tree.toJson(),
+        'url': url,
+        if (verification case final value?) 'verification': value.toJson(),
+      };
 }
 
 /// Required object value serialized in the `parents[]` wire field.
 class CommitSearchResultItemParentsItem implements SdkJsonModel {
   /// Optional `string` value serialized in the `url` wire field.
   final String? url;
+
   /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Optional `string` value serialized in the `sha` wire field.
   final String? sha;
 
   const CommitSearchResultItemParentsItem({this.url, this.htmlUrl, this.sha});
 
-  CommitSearchResultItemParentsItem Function({String? url, String? htmlUrl, String? sha}) get copyWith => _copyWith;
+  CommitSearchResultItemParentsItem Function(
+      {String? url, String? htmlUrl, String? sha}) get copyWith => _copyWith;
 
   CommitSearchResultItemParentsItem _copyWith({
     Object? url = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => CommitSearchResultItemParentsItem(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
-  );
+  }) =>
+      CommitSearchResultItemParentsItem(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
+      );
 
-  factory CommitSearchResultItemParentsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CommitSearchResultItemParentsItem(
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    sha: json['sha'] as String?,
-  ), json);
+  factory CommitSearchResultItemParentsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CommitSearchResultItemParentsItem(
+            url: json['url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            sha: json['sha'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (sha case final value?) 'sha': value,
-  };
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (sha case final value?) 'sha': value,
+      };
 }
 
 /// Commit Search Result Item
 class CommitSearchResultItem implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `string` value serialized in the `sha` wire field.
   final String sha;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
+
   /// Required object value serialized in the `commit` wire field.
   final CommitSearchResultItemCommit commit;
+
   /// A GitHub user.
   final NullableSimpleUser? author;
+
   /// Metaproperties for Git author/committer information.
   final NullableGitUser? committer;
+
   /// Required array value serialized in the `parents` wire field.
   final List<CommitSearchResultItemParentsItem> parents;
+
   /// Minimal Repository
   final MinimalRepository repository;
+
   /// Required `number` value serialized in the `score` wire field.
   final double score;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Optional array value serialized in the `text_matches` wire field.
   final List<SearchResultTextMatchesItem>? textMatches;
 
@@ -270,86 +335,128 @@ class CommitSearchResultItem implements SdkJsonModel {
     Object? score = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? textMatches = sdkOmittedValue,
-  }) => CommitSearchResultItem(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String,
-    commit: identical(commit, sdkOmittedValue) ? this.commit : commit as CommitSearchResultItemCommit,
-    author: identical(author, sdkOmittedValue) ? this.author : author as NullableSimpleUser?,
-    committer: identical(committer, sdkOmittedValue) ? this.committer : committer as NullableGitUser?,
-    parents: identical(parents, sdkOmittedValue) ? this.parents : parents as List<CommitSearchResultItemParentsItem>,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as MinimalRepository,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    textMatches: identical(
-      textMatches,
-      sdkOmittedValue,
-    ) ? this.textMatches : textMatches as List<SearchResultTextMatchesItem>?,
-  );
+  }) =>
+      CommitSearchResultItem(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        commentsUrl: identical(commentsUrl, sdkOmittedValue)
+            ? this.commentsUrl
+            : commentsUrl as String,
+        commit: identical(commit, sdkOmittedValue)
+            ? this.commit
+            : commit as CommitSearchResultItemCommit,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as NullableSimpleUser?,
+        committer: identical(committer, sdkOmittedValue)
+            ? this.committer
+            : committer as NullableGitUser?,
+        parents: identical(parents, sdkOmittedValue)
+            ? this.parents
+            : parents as List<CommitSearchResultItemParentsItem>,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as MinimalRepository,
+        score: identical(score, sdkOmittedValue) ? this.score : score as double,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        textMatches: identical(
+          textMatches,
+          sdkOmittedValue,
+        )
+            ? this.textMatches
+            : textMatches as List<SearchResultTextMatchesItem>?,
+      );
 
-  factory CommitSearchResultItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CommitSearchResultItem(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    commentsUrl: sdkRequired<String>(json['comments_url'] as String?, 'comments_url'),
-    commit: sdkRequired<CommitSearchResultItemCommit>(
-      json['commit'] != null ? CommitSearchResultItemCommit.fromJson(json['commit'] as Map<String, dynamic>) : null,
-      'commit',
-    ),
-    author: json['author'] != null ? NullableSimpleUser.fromJson(json['author'] as Map<String, dynamic>) : null,
-    committer: json['committer'] != null ? NullableGitUser.fromJson(json['committer'] as Map<String, dynamic>) : null,
-    parents: sdkRequired<List<CommitSearchResultItemParentsItem>>(
-      (json['parents'] as List?)?.map(
-        (e) => CommitSearchResultItemParentsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'parents',
-    ),
-    repository: sdkRequired<MinimalRepository>(
-      json['repository'] != null ? MinimalRepository.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    score: sdkRequired<double>((json['score'] as num?)?.toDouble(), 'score'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    textMatches: (json['text_matches'] as List?)?.map(
-      (e) => SearchResultTextMatchesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CommitSearchResultItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CommitSearchResultItem(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            commentsUrl: sdkRequired<String>(
+                json['comments_url'] as String?, 'comments_url'),
+            commit: sdkRequired<CommitSearchResultItemCommit>(
+              json['commit'] != null
+                  ? CommitSearchResultItemCommit.fromJson(
+                      json['commit'] as Map<String, dynamic>)
+                  : null,
+              'commit',
+            ),
+            author: json['author'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['author'] as Map<String, dynamic>)
+                : null,
+            committer: json['committer'] != null
+                ? NullableGitUser.fromJson(
+                    json['committer'] as Map<String, dynamic>)
+                : null,
+            parents: sdkRequired<List<CommitSearchResultItemParentsItem>>(
+              (json['parents'] as List?)
+                  ?.map((e) => CommitSearchResultItemParentsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'parents',
+            ),
+            repository: sdkRequired<MinimalRepository>(
+              json['repository'] != null
+                  ? MinimalRepository.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            score: sdkRequired<double>(
+                (json['score'] as num?)?.toDouble(), 'score'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            textMatches: (json['text_matches'] as List?)
+                ?.map((e) => SearchResultTextMatchesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'sha': sha,
-    'html_url': htmlUrl,
-    'comments_url': commentsUrl,
-    'commit': commit.toJson(),
-    'author': author?.toJson(),
-    'committer': committer?.toJson(),
-    'parents': parents.map((item) => item.toJson()).toList(),
-    'repository': repository.toJson(),
-    'score': score,
-    'node_id': nodeId,
-    if (textMatches case final value?) 'text_matches': value.map((item) => item.toJson()).toList(),
-  };
+        'url': url,
+        'sha': sha,
+        'html_url': htmlUrl,
+        'comments_url': commentsUrl,
+        'commit': commit.toJson(),
+        'author': author?.toJson(),
+        'committer': committer?.toJson(),
+        'parents': parents.map((item) => item.toJson()).toList(),
+        'repository': repository.toJson(),
+        'score': score,
+        'node_id': nodeId,
+        if (textMatches case final value?)
+          'text_matches': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 final class SearchCommitsSort {
-
   final String value;
 
   const SearchCommitsSort._(this.value);
 
-  factory SearchCommitsSort.fromJson(String value) => SearchCommitsSort._(value);
+  factory SearchCommitsSort.fromJson(String value) =>
+      SearchCommitsSort._(value);
 
   static const authorDate = SearchCommitsSort._('author-date');
   static const committerDate = SearchCommitsSort._('committer-date');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SearchCommitsSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SearchCommitsSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

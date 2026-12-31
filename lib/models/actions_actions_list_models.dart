@@ -5,36 +5,40 @@ part of 'actions_actions_list.dart';
 
 // actions_actions_list domain models
 final class ActionsListJobsForWorkflowRunFilter {
-
   final String value;
 
   const ActionsListJobsForWorkflowRunFilter._(this.value);
 
-  factory ActionsListJobsForWorkflowRunFilter.fromJson(String value) => ActionsListJobsForWorkflowRunFilter._(value);
+  factory ActionsListJobsForWorkflowRunFilter.fromJson(String value) =>
+      ActionsListJobsForWorkflowRunFilter._(value);
 
   static const latest = ActionsListJobsForWorkflowRunFilter._('latest');
   static const all = ActionsListJobsForWorkflowRunFilter._('all');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ActionsListJobsForWorkflowRunFilter && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ActionsListJobsForWorkflowRunFilter && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ActionsListWorkflowRunsForRepoStatus {
-
   final String value;
 
   const ActionsListWorkflowRunsForRepoStatus._(this.value);
 
-  factory ActionsListWorkflowRunsForRepoStatus.fromJson(String value) => ActionsListWorkflowRunsForRepoStatus._(value);
+  factory ActionsListWorkflowRunsForRepoStatus.fromJson(String value) =>
+      ActionsListWorkflowRunsForRepoStatus._(value);
 
   static const completed = ActionsListWorkflowRunsForRepoStatus._('completed');
-  static const actionRequired = ActionsListWorkflowRunsForRepoStatus._('action_required');
+  static const actionRequired =
+      ActionsListWorkflowRunsForRepoStatus._('action_required');
   static const cancelled = ActionsListWorkflowRunsForRepoStatus._('cancelled');
   static const failure = ActionsListWorkflowRunsForRepoStatus._('failure');
   static const neutral = ActionsListWorkflowRunsForRepoStatus._('neutral');
@@ -42,7 +46,8 @@ final class ActionsListWorkflowRunsForRepoStatus {
   static const stale = ActionsListWorkflowRunsForRepoStatus._('stale');
   static const success = ActionsListWorkflowRunsForRepoStatus._('success');
   static const timedOut = ActionsListWorkflowRunsForRepoStatus._('timed_out');
-  static const inProgress = ActionsListWorkflowRunsForRepoStatus._('in_progress');
+  static const inProgress =
+      ActionsListWorkflowRunsForRepoStatus._('in_progress');
   static const queued = ActionsListWorkflowRunsForRepoStatus._('queued');
   static const requested = ActionsListWorkflowRunsForRepoStatus._('requested');
   static const waiting = ActionsListWorkflowRunsForRepoStatus._('waiting');
@@ -50,10 +55,13 @@ final class ActionsListWorkflowRunsForRepoStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ActionsListWorkflowRunsForRepoStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ActionsListWorkflowRunsForRepoStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

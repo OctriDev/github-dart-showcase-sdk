@@ -8,12 +8,15 @@ part of 'security_advisories.dart';
 class RepositoryAdvisoryCredit implements SdkJsonModel {
   /// A GitHub user.
   final SimpleUser user;
+
   /// The type of credit the user is receiving.
   final SecurityAdvisoryCreditTypes type;
+
   /// The state of the user's acceptance of the credit.
   final RepositoryAdvisoryCreditState state;
 
-  const RepositoryAdvisoryCredit({required this.user, required this.type, required this.state});
+  const RepositoryAdvisoryCredit(
+      {required this.user, required this.type, required this.state});
 
   RepositoryAdvisoryCredit Function({
     SimpleUser user,
@@ -25,31 +28,46 @@ class RepositoryAdvisoryCredit implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? state = sdkOmittedValue,
-  }) => RepositoryAdvisoryCredit(
-    user: identical(user, sdkOmittedValue) ? this.user : user as SimpleUser,
-    type: identical(type, sdkOmittedValue) ? this.type : type as SecurityAdvisoryCreditTypes,
-    state: identical(state, sdkOmittedValue) ? this.state : state as RepositoryAdvisoryCreditState,
-  );
+  }) =>
+      RepositoryAdvisoryCredit(
+        user: identical(user, sdkOmittedValue) ? this.user : user as SimpleUser,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SecurityAdvisoryCreditTypes,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as RepositoryAdvisoryCreditState,
+      );
 
-  factory RepositoryAdvisoryCredit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryAdvisoryCredit(
-    user: sdkRequired<SimpleUser>(
-      json['user'] != null ? SimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-      'user',
-    ),
-    type: sdkRequired<SecurityAdvisoryCreditTypes>(
-      json['type'] != null ? SecurityAdvisoryCreditTypes.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    state: sdkRequired<RepositoryAdvisoryCreditState>(
-      json['state'] != null ? RepositoryAdvisoryCreditState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-  ), json);
+  factory RepositoryAdvisoryCredit.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryAdvisoryCredit(
+            user: sdkRequired<SimpleUser>(
+              json['user'] != null
+                  ? SimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+                  : null,
+              'user',
+            ),
+            type: sdkRequired<SecurityAdvisoryCreditTypes>(
+              json['type'] != null
+                  ? SecurityAdvisoryCreditTypes.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            state: sdkRequired<RepositoryAdvisoryCreditState>(
+              json['state'] != null
+                  ? RepositoryAdvisoryCreditState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'user': user.toJson(),
-    'type': type.toJson(),
-    'state': state.toJson(),
-  };
+        'user': user.toJson(),
+        'type': type.toJson(),
+        'state': state.toJson(),
+      };
 }

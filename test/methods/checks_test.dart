@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/checks.dart' as checks_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -23,7 +24,8 @@ void main() {
         startedAt: '2018-05-04T01:14:52Z',
         conclusion: null,
         completedAt: null,
-        output: ChecksCreateRequestBodyOutput.fromJson({'title': 'Mighty Readme report', 'summary': '', 'text': ''}),
+        output: ChecksCreateRequestBodyOutput.fromJson(
+            {'title': 'Mighty Readme report', 'summary': '', 'text': ''}),
         actions: null,
       );
       example.expectAnswer(actual);
@@ -42,7 +44,8 @@ void main() {
 
     test('checksGet', () async {
       final example = MethodExample('checksGet');
-      final actual = await checks_methods.checksGet(config, owner: 'octocat', repo: 'Hello-World', checkRunId: 1);
+      final actual = await checks_methods.checksGet(config,
+          owner: 'octocat', repo: 'Hello-World', checkRunId: 1);
       example.expectAnswer(actual);
     });
 
@@ -129,11 +132,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('checksRerequestRun answers 403 with its declared error body', () async {
+    test('checksRerequestRun answers 403 with its declared error body',
+        () async {
       final example = MethodExample('checksRerequestRun', '403');
       await example.expectError(
         403,
-        () => checks_methods.checksRerequestRun(config, owner: 'octocat', repo: 'Hello-World', checkRunId: 1),
+        () => checks_methods.checksRerequestRun(config,
+            owner: 'octocat', repo: 'Hello-World', checkRunId: 1),
       );
     });
 
@@ -155,7 +160,8 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         autoTriggerChecks: [
-          ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem.fromJson({'app_id': 4, 'setting': false})
+          ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem.fromJson(
+              {'app_id': 4, 'setting': false})
         ],
       );
       example.expectAnswer(actual);
@@ -168,7 +174,8 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         checkRunId: 1,
-        body: ChecksUpdateBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: ChecksUpdateBody.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });

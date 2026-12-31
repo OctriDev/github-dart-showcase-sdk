@@ -8,26 +8,38 @@ part of 'webhook_registry_package_published.dart';
 class WebhookRegistryPackagePublishedRegistryPackage implements SdkJsonModel {
   /// Required `string` value serialized in the `created_at` wire field.
   final String? createdAt;
+
   /// Required `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Required `string` value serialized in the `ecosystem` wire field.
   final String ecosystem;
+
   /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `integer` value serialized in the `id` wire field.
   final int id;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `string` value serialized in the `namespace` wire field.
   final String namespace;
+
   /// Required object value serialized in the `owner` wire field.
   final WebhookRegistryPackagePublishedRegistryPackageOwner owner;
+
   /// Required `string` value serialized in the `package_type` wire field.
   final String packageType;
+
   /// Required object value serialized in the `package_version` wire field.
-  final WebhookRegistryPackagePublishedRegistryPackagePackageVersion? packageVersion;
+  final WebhookRegistryPackagePublishedRegistryPackagePackageVersion?
+      packageVersion;
+
   /// Required object value serialized in the `registry` wire field.
   final WebhookRegistryPackagePublishedRegistryPackageRegistry? registry;
+
   /// Required `string` value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
@@ -56,7 +68,8 @@ class WebhookRegistryPackagePublishedRegistryPackage implements SdkJsonModel {
     String namespace,
     WebhookRegistryPackagePublishedRegistryPackageOwner owner,
     String packageType,
-    WebhookRegistryPackagePublishedRegistryPackagePackageVersion? packageVersion,
+    WebhookRegistryPackagePublishedRegistryPackagePackageVersion?
+        packageVersion,
     WebhookRegistryPackagePublishedRegistryPackageRegistry? registry,
     String? updatedAt,
   }) get copyWith => _copyWith;
@@ -74,88 +87,130 @@ class WebhookRegistryPackagePublishedRegistryPackage implements SdkJsonModel {
     Object? packageVersion = sdkOmittedValue,
     Object? registry = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhookRegistryPackagePublishedRegistryPackage(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    ecosystem: identical(ecosystem, sdkOmittedValue) ? this.ecosystem : ecosystem as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    namespace: identical(namespace, sdkOmittedValue) ? this.namespace : namespace as String,
-    owner: identical(
-      owner,
-      sdkOmittedValue,
-    ) ? this.owner : owner as WebhookRegistryPackagePublishedRegistryPackageOwner,
-    packageType: identical(packageType, sdkOmittedValue) ? this.packageType : packageType as String,
-    packageVersion: identical(packageVersion, sdkOmittedValue) ? this.packageVersion : packageVersion as WebhookRegistryPackagePublishedRegistryPackagePackageVersion?,
-    registry: identical(
-      registry,
-      sdkOmittedValue,
-    ) ? this.registry : registry as WebhookRegistryPackagePublishedRegistryPackageRegistry?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      WebhookRegistryPackagePublishedRegistryPackage(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        ecosystem: identical(ecosystem, sdkOmittedValue)
+            ? this.ecosystem
+            : ecosystem as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        namespace: identical(namespace, sdkOmittedValue)
+            ? this.namespace
+            : namespace as String,
+        owner: identical(
+          owner,
+          sdkOmittedValue,
+        )
+            ? this.owner
+            : owner as WebhookRegistryPackagePublishedRegistryPackageOwner,
+        packageType: identical(packageType, sdkOmittedValue)
+            ? this.packageType
+            : packageType as String,
+        packageVersion: identical(packageVersion, sdkOmittedValue)
+            ? this.packageVersion
+            : packageVersion
+                as WebhookRegistryPackagePublishedRegistryPackagePackageVersion?,
+        registry: identical(
+          registry,
+          sdkOmittedValue,
+        )
+            ? this.registry
+            : registry
+                as WebhookRegistryPackagePublishedRegistryPackageRegistry?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory WebhookRegistryPackagePublishedRegistryPackage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRegistryPackagePublishedRegistryPackage(
-    createdAt: json['created_at'] as String?,
-    description: json['description'] as String?,
-    ecosystem: sdkRequired<String>(json['ecosystem'] as String?, 'ecosystem'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    namespace: sdkRequired<String>(json['namespace'] as String?, 'namespace'),
-    owner: sdkRequired<WebhookRegistryPackagePublishedRegistryPackageOwner>(
-      json['owner'] != null
-        ? WebhookRegistryPackagePublishedRegistryPackageOwner.fromJson(json['owner'] as Map<String, dynamic>)
-        : null,
-      'owner',
-    ),
-    packageType: sdkRequired<String>(json['package_type'] as String?, 'package_type'),
-    packageVersion: json['package_version'] != null ? WebhookRegistryPackagePublishedRegistryPackagePackageVersion.fromJson(json['package_version'] as Map<String, dynamic>) : null,
-    registry: json['registry'] != null ? WebhookRegistryPackagePublishedRegistryPackageRegistry.fromJson(
-      json['registry'] as Map<String, dynamic>
-    ) : null,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory WebhookRegistryPackagePublishedRegistryPackage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRegistryPackagePublishedRegistryPackage(
+            createdAt: json['created_at'] as String?,
+            description: json['description'] as String?,
+            ecosystem:
+                sdkRequired<String>(json['ecosystem'] as String?, 'ecosystem'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            namespace:
+                sdkRequired<String>(json['namespace'] as String?, 'namespace'),
+            owner: sdkRequired<
+                WebhookRegistryPackagePublishedRegistryPackageOwner>(
+              json['owner'] != null
+                  ? WebhookRegistryPackagePublishedRegistryPackageOwner
+                      .fromJson(json['owner'] as Map<String, dynamic>)
+                  : null,
+              'owner',
+            ),
+            packageType: sdkRequired<String>(
+                json['package_type'] as String?, 'package_type'),
+            packageVersion: json['package_version'] != null
+                ? WebhookRegistryPackagePublishedRegistryPackagePackageVersion
+                    .fromJson(json['package_version'] as Map<String, dynamic>)
+                : null,
+            registry: json['registry'] != null
+                ? WebhookRegistryPackagePublishedRegistryPackageRegistry
+                    .fromJson(json['registry'] as Map<String, dynamic>)
+                : null,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'description': description,
-    'ecosystem': ecosystem,
-    'html_url': htmlUrl,
-    'id': id,
-    'name': name,
-    'namespace': namespace,
-    'owner': owner.toJson(),
-    'package_type': packageType,
-    'package_version': packageVersion?.toJson(),
-    'registry': registry?.toJson(),
-    'updated_at': updatedAt,
-  };
+        'created_at': createdAt,
+        'description': description,
+        'ecosystem': ecosystem,
+        'html_url': htmlUrl,
+        'id': id,
+        'name': name,
+        'namespace': namespace,
+        'owner': owner.toJson(),
+        'package_type': packageType,
+        'package_version': packageVersion?.toJson(),
+        'registry': registry?.toJson(),
+        'updated_at': updatedAt,
+      };
 }
 
 /// Typed representation of the `WebhookRegistryPackagePublished` API schema.
 class WebhookRegistryPackagePublished implements SdkJsonModel {
   /// Required enumerated value serialized in the `action` wire field.
   final WebhookRegistryPackagePublishedAction action;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// Required object value serialized in the `registry_package` wire field.
   final WebhookRegistryPackagePublishedRegistryPackage registryPackage;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks? repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -187,60 +242,88 @@ class WebhookRegistryPackagePublished implements SdkJsonModel {
     Object? registryPackage = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookRegistryPackagePublished(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookRegistryPackagePublishedAction,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    registryPackage: identical(
-      registryPackage,
-      sdkOmittedValue,
-    ) ? this.registryPackage : registryPackage as WebhookRegistryPackagePublishedRegistryPackage,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookRegistryPackagePublished(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookRegistryPackagePublishedAction,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        registryPackage: identical(
+          registryPackage,
+          sdkOmittedValue,
+        )
+            ? this.registryPackage
+            : registryPackage as WebhookRegistryPackagePublishedRegistryPackage,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
   factory WebhookRegistryPackagePublished.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRegistryPackagePublished(
-    action: sdkRequired<WebhookRegistryPackagePublishedAction>(
-      json['action'] != null ? WebhookRegistryPackagePublishedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    registryPackage: sdkRequired<WebhookRegistryPackagePublishedRegistryPackage>(
-      json['registry_package'] != null ? WebhookRegistryPackagePublishedRegistryPackage.fromJson(
-        json['registry_package'] as Map<String, dynamic>
-      ) : null,
-      'registry_package',
-    ),
-    repository: json['repository'] != null ? RepositoryWebhooks.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          WebhookRegistryPackagePublished(
+            action: sdkRequired<WebhookRegistryPackagePublishedAction>(
+              json['action'] != null
+                  ? WebhookRegistryPackagePublishedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            registryPackage:
+                sdkRequired<WebhookRegistryPackagePublishedRegistryPackage>(
+              json['registry_package'] != null
+                  ? WebhookRegistryPackagePublishedRegistryPackage.fromJson(
+                      json['registry_package'] as Map<String, dynamic>)
+                  : null,
+              'registry_package',
+            ),
+            repository: json['repository'] != null
+                ? RepositoryWebhooks.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'registry_package': registryPackage.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'registry_package': registryPackage.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        'sender': sender.toJson(),
+      };
 }

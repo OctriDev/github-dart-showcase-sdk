@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/octridev_github.dart';
-import 'package:octridev_github/methods/agent_automations.dart' as agent_automations_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_github/methods/agent_automations.dart'
+    as agent_automations_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,29 +13,39 @@ void main() {
   groupMethodTests('agent_automations', (config) {
     test('agentAutomationsCreateRepoAutomation', () async {
       final example = MethodExample('agentAutomationsCreateRepoAutomation');
-      final actual = await agent_automations_methods.agentAutomationsCreateRepoAutomation(
+      final actual =
+          await agent_automations_methods.agentAutomationsCreateRepoAutomation(
         config,
         owner: 'owner',
         repo: 'repo',
         name: 'Issue triage',
-        prompt: 'Inspect the new issue and suggest labels, priority, and next steps.',
-        triggers: AgentAutomationsCreateRepoAutomationRequestBodyTriggers.fromJson(
-          {'issue_opened': {'query': 'is:open'}}
-        ),
+        prompt:
+            'Inspect the new issue and suggest labels, priority, and next steps.',
+        triggers:
+            AgentAutomationsCreateRepoAutomationRequestBodyTriggers.fromJson({
+          'issue_opened': {'query': 'is:open'}
+        }),
         model: 'gpt-5.4',
-        reasoningEffort: AgentAutomationsCreateRepoAutomationRequestBodyReasoningEffort.fromJson('high'),
+        reasoningEffort:
+            AgentAutomationsCreateRepoAutomationRequestBodyReasoningEffort
+                .fromJson('high'),
         tools: ['github/get_file_contents', 'github/issue_read'],
         allowedCustomAgents: null,
         enabled: true,
-        ownerType: AgentAutomationsCreateRepoAutomationRequestBodyOwnerType.fromJson('user'),
+        ownerType:
+            AgentAutomationsCreateRepoAutomationRequestBodyOwnerType.fromJson(
+                'user'),
         writeScope: null,
         requireActorWritePermission: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('agentAutomationsCreateRepoAutomation answers 400 with its declared error body', () async {
-      final example = MethodExample('agentAutomationsCreateRepoAutomation', '400');
+    test(
+        'agentAutomationsCreateRepoAutomation answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('agentAutomationsCreateRepoAutomation', '400');
       await example.expectError(
         400,
         () => agent_automations_methods.agentAutomationsCreateRepoAutomation(
@@ -41,16 +53,22 @@ void main() {
           owner: 'owner',
           repo: 'repo',
           name: 'Issue triage',
-          prompt: 'Inspect the new issue and suggest labels, priority, and next steps.',
-          triggers: AgentAutomationsCreateRepoAutomationRequestBodyTriggers.fromJson(
-            {'issue_opened': {'query': 'is:open'}}
-          ),
+          prompt:
+              'Inspect the new issue and suggest labels, priority, and next steps.',
+          triggers:
+              AgentAutomationsCreateRepoAutomationRequestBodyTriggers.fromJson({
+            'issue_opened': {'query': 'is:open'}
+          }),
           model: 'gpt-5.4',
-          reasoningEffort: AgentAutomationsCreateRepoAutomationRequestBodyReasoningEffort.fromJson('high'),
+          reasoningEffort:
+              AgentAutomationsCreateRepoAutomationRequestBodyReasoningEffort
+                  .fromJson('high'),
           tools: ['github/get_file_contents', 'github/issue_read'],
           allowedCustomAgents: null,
           enabled: true,
-          ownerType: AgentAutomationsCreateRepoAutomationRequestBodyOwnerType.fromJson('user'),
+          ownerType:
+              AgentAutomationsCreateRepoAutomationRequestBodyOwnerType.fromJson(
+                  'user'),
           writeScope: null,
           requireActorWritePermission: null,
         ),
@@ -66,8 +84,11 @@ void main() {
       );
     });
 
-    test('agentAutomationsDeleteRepoAutomation answers 400 with its declared error body', () async {
-      final example = MethodExample('agentAutomationsDeleteRepoAutomation', '400');
+    test(
+        'agentAutomationsDeleteRepoAutomation answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('agentAutomationsDeleteRepoAutomation', '400');
       await example.expectError(
         400,
         () => agent_automations_methods.agentAutomationsDeleteRepoAutomation(
@@ -81,7 +102,8 @@ void main() {
 
     test('agentAutomationsEditRepoAutomation', () async {
       final example = MethodExample('agentAutomationsEditRepoAutomation');
-      final actual = await agent_automations_methods.agentAutomationsEditRepoAutomation(
+      final actual =
+          await agent_automations_methods.agentAutomationsEditRepoAutomation(
         config,
         owner: 'owner',
         repo: 'repo',
@@ -91,8 +113,11 @@ void main() {
         writeScope: null,
         requireActorWritePermission: null,
         model: 'gpt-5.4',
-        reasoningEffort: AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort.fromJson('high'),
-        triggers: AgentAutomationsEditRepoAutomationRequestBodyTriggers.fromJson({
+        reasoningEffort:
+            AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort
+                .fromJson('high'),
+        triggers:
+            AgentAutomationsEditRepoAutomationRequestBodyTriggers.fromJson({
           'issue_opened': {'query': 'is:open label:auto-triage'}
         }),
         prompt: null,
@@ -102,8 +127,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('agentAutomationsEditRepoAutomation answers 400 with its declared error body', () async {
-      final example = MethodExample('agentAutomationsEditRepoAutomation', '400');
+    test(
+        'agentAutomationsEditRepoAutomation answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('agentAutomationsEditRepoAutomation', '400');
       await example.expectError(
         400,
         () => agent_automations_methods.agentAutomationsEditRepoAutomation(
@@ -116,8 +144,11 @@ void main() {
           writeScope: null,
           requireActorWritePermission: null,
           model: 'gpt-5.4',
-          reasoningEffort: AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort.fromJson('high'),
-          triggers: AgentAutomationsEditRepoAutomationRequestBodyTriggers.fromJson({
+          reasoningEffort:
+              AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort
+                  .fromJson('high'),
+          triggers:
+              AgentAutomationsEditRepoAutomationRequestBodyTriggers.fromJson({
             'issue_opened': {'query': 'is:open label:auto-triage'}
           }),
           prompt: null,
@@ -129,24 +160,29 @@ void main() {
 
     test('agentAutomationsGetAutomation', () async {
       final example = MethodExample('agentAutomationsGetAutomation');
-      final actual = await agent_automations_methods.agentAutomationsGetAutomation(
+      final actual =
+          await agent_automations_methods.agentAutomationsGetAutomation(
         config,
         automationId: 'automation-1',
       );
       example.expectAnswer(actual);
     });
 
-    test('agentAutomationsGetAutomation answers 400 with its declared error body', () async {
+    test(
+        'agentAutomationsGetAutomation answers 400 with its declared error body',
+        () async {
       final example = MethodExample('agentAutomationsGetAutomation', '400');
       await example.expectError(
         400,
-        () => agent_automations_methods.agentAutomationsGetAutomation(config, automationId: 'automation-1'),
+        () => agent_automations_methods.agentAutomationsGetAutomation(config,
+            automationId: 'automation-1'),
       );
     });
 
     test('agentAutomationsGetRepoAutomation', () async {
       final example = MethodExample('agentAutomationsGetRepoAutomation');
-      final actual = await agent_automations_methods.agentAutomationsGetRepoAutomation(
+      final actual =
+          await agent_automations_methods.agentAutomationsGetRepoAutomation(
         config,
         owner: 'owner',
         repo: 'repo',
@@ -155,7 +191,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('agentAutomationsGetRepoAutomation answers 400 with its declared error body', () async {
+    test(
+        'agentAutomationsGetRepoAutomation answers 400 with its declared error body',
+        () async {
       final example = MethodExample('agentAutomationsGetRepoAutomation', '400');
       await example.expectError(
         400,
@@ -170,7 +208,8 @@ void main() {
 
     test('agentAutomationsListAutomations', () async {
       final example = MethodExample('agentAutomationsListAutomations');
-      final actual = await agent_automations_methods.agentAutomationsListAutomations(
+      final actual =
+          await agent_automations_methods.agentAutomationsListAutomations(
         config,
         page: 1,
         perPage: 30,
@@ -179,7 +218,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('agentAutomationsListAutomations answers 400 with its declared error body', () async {
+    test(
+        'agentAutomationsListAutomations answers 400 with its declared error body',
+        () async {
       final example = MethodExample('agentAutomationsListAutomations', '400');
       await example.expectError(
         400,
@@ -194,21 +235,26 @@ void main() {
 
     test('agentAutomationsListAutomationTasks', () async {
       final example = MethodExample('agentAutomationsListAutomationTasks');
-      final actual = await agent_automations_methods.agentAutomationsListAutomationTasks(
+      final actual =
+          await agent_automations_methods.agentAutomationsListAutomationTasks(
         config,
         automationId: 'automation-1',
         perPage: 30,
         page: 1,
         sort: AgentAutomationsListAutomationTasksSort.fromJson('updated_at'),
-        direction: AgentAutomationsListAutomationTasksDirection.fromJson('desc'),
+        direction:
+            AgentAutomationsListAutomationTasksDirection.fromJson('desc'),
         state: 'state',
         isArchived: false,
       );
       example.expectAnswer(actual);
     });
 
-    test('agentAutomationsListAutomationTasks answers 401 with its declared error body', () async {
-      final example = MethodExample('agentAutomationsListAutomationTasks', '401');
+    test(
+        'agentAutomationsListAutomationTasks answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('agentAutomationsListAutomationTasks', '401');
       await example.expectError(
         401,
         () => agent_automations_methods.agentAutomationsListAutomationTasks(
@@ -217,7 +263,8 @@ void main() {
           perPage: 30,
           page: 1,
           sort: AgentAutomationsListAutomationTasksSort.fromJson('updated_at'),
-          direction: AgentAutomationsListAutomationTasksDirection.fromJson('desc'),
+          direction:
+              AgentAutomationsListAutomationTasksDirection.fromJson('desc'),
           state: 'state',
           isArchived: false,
         ),
@@ -225,48 +272,65 @@ void main() {
     });
 
     test('agentAutomationsListAvailableAutomationTools', () async {
-      final example = MethodExample('agentAutomationsListAvailableAutomationTools');
-      final actual = await agent_automations_methods.agentAutomationsListAvailableAutomationTools(config);
+      final example =
+          MethodExample('agentAutomationsListAvailableAutomationTools');
+      final actual = await agent_automations_methods
+          .agentAutomationsListAvailableAutomationTools(config);
       example.expectAnswer(actual);
     });
 
-    test('agentAutomationsListAvailableAutomationTools answers 401 with its declared error body', () async {
-      final example = MethodExample('agentAutomationsListAvailableAutomationTools', '401');
+    test(
+        'agentAutomationsListAvailableAutomationTools answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('agentAutomationsListAvailableAutomationTools', '401');
       await example.expectError(
         401,
-        () => agent_automations_methods.agentAutomationsListAvailableAutomationTools(config),
+        () => agent_automations_methods
+            .agentAutomationsListAvailableAutomationTools(config),
       );
     });
 
     test('agentAutomationsListAvailableAutomationTriggers', () async {
-      final example = MethodExample('agentAutomationsListAvailableAutomationTriggers');
-      final actual = await agent_automations_methods.agentAutomationsListAvailableAutomationTriggers(config);
+      final example =
+          MethodExample('agentAutomationsListAvailableAutomationTriggers');
+      final actual = await agent_automations_methods
+          .agentAutomationsListAvailableAutomationTriggers(config);
       example.expectAnswer(actual);
     });
 
-    test('agentAutomationsListAvailableAutomationTriggers answers 401 with its declared error body', () async {
-      final example = MethodExample('agentAutomationsListAvailableAutomationTriggers', '401');
+    test(
+        'agentAutomationsListAvailableAutomationTriggers answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'agentAutomationsListAvailableAutomationTriggers', '401');
       await example.expectError(
         401,
-        () => agent_automations_methods.agentAutomationsListAvailableAutomationTriggers(config),
+        () => agent_automations_methods
+            .agentAutomationsListAvailableAutomationTriggers(config),
       );
     });
 
     test('agentAutomationsListRepoAutomations', () async {
       final example = MethodExample('agentAutomationsListRepoAutomations');
-      final actual = await agent_automations_methods.agentAutomationsListRepoAutomations(
+      final actual =
+          await agent_automations_methods.agentAutomationsListRepoAutomations(
         config,
         owner: 'owner',
         repo: 'repo',
         page: 1,
         perPage: 30,
-        ownerType: AgentAutomationsListRepoAutomationsOwnerType.fromJson('user'),
+        ownerType:
+            AgentAutomationsListRepoAutomationsOwnerType.fromJson('user'),
       );
       example.expectAnswer(actual);
     });
 
-    test('agentAutomationsListRepoAutomations answers 400 with its declared error body', () async {
-      final example = MethodExample('agentAutomationsListRepoAutomations', '400');
+    test(
+        'agentAutomationsListRepoAutomations answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('agentAutomationsListRepoAutomations', '400');
       await example.expectError(
         400,
         () => agent_automations_methods.agentAutomationsListRepoAutomations(
@@ -275,7 +339,8 @@ void main() {
           repo: 'repo',
           page: 1,
           perPage: 30,
-          ownerType: AgentAutomationsListRepoAutomationsOwnerType.fromJson('user'),
+          ownerType:
+              AgentAutomationsListRepoAutomationsOwnerType.fromJson('user'),
         ),
       );
     });

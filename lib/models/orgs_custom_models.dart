@@ -8,25 +8,35 @@ part of 'orgs_custom.dart';
 class CustomProperty implements SdkJsonModel {
   /// The name of the property
   final String propertyName;
+
   /// The URL that can be used to fetch, update, or delete info about this property via the API.
   final String? url;
+
   /// The source type of the property
   final CustomPropertySourceType? sourceType;
+
   /// The type of the value for the property
   final CustomPropertyValueType valueType;
+
   /// Whether the property is required.
   final bool? required_;
+
   /// Default value of the property
   final CustomPropertyDefaultValue? defaultValue;
+
   /// Short description of the property
   final String? description;
+
   /// An ordered list of the allowed values of the property.
   /// The property can have up to 200 allowed values.
   final List<String>? allowedValues;
+
   /// Who can edit the values of the property
   final CustomPropertyValuesEditableBy? valuesEditableBy;
+
   /// Whether setting properties values is mandatory
   final bool? requireExplicitValues;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -68,101 +78,153 @@ class CustomProperty implements SdkJsonModel {
     Object? allowedValues = sdkOmittedValue,
     Object? valuesEditableBy = sdkOmittedValue,
     Object? requireExplicitValues = sdkOmittedValue,
-  }) => CustomProperty(
-    propertyName: identical(propertyName, sdkOmittedValue) ? this.propertyName : propertyName as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    sourceType: identical(sourceType, sdkOmittedValue) ? this.sourceType : sourceType as CustomPropertySourceType?,
-    valueType: identical(valueType, sdkOmittedValue) ? this.valueType : valueType as CustomPropertyValueType,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as bool?,
-    defaultValue: identical(
-      defaultValue,
-      sdkOmittedValue,
-    ) ? this.defaultValue : defaultValue as CustomPropertyDefaultValue?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    allowedValues: identical(allowedValues, sdkOmittedValue) ? this.allowedValues : allowedValues as List<String>?,
-    valuesEditableBy: identical(
-      valuesEditableBy,
-      sdkOmittedValue,
-    ) ? this.valuesEditableBy : valuesEditableBy as CustomPropertyValuesEditableBy?,
-    requireExplicitValues: identical(
-      requireExplicitValues,
-      sdkOmittedValue,
-    ) ? this.requireExplicitValues : requireExplicitValues as bool?,
-    clear: clear,
-  );
+  }) =>
+      CustomProperty(
+        propertyName: identical(propertyName, sdkOmittedValue)
+            ? this.propertyName
+            : propertyName as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        sourceType: identical(sourceType, sdkOmittedValue)
+            ? this.sourceType
+            : sourceType as CustomPropertySourceType?,
+        valueType: identical(valueType, sdkOmittedValue)
+            ? this.valueType
+            : valueType as CustomPropertyValueType,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as bool?,
+        defaultValue: identical(
+          defaultValue,
+          sdkOmittedValue,
+        )
+            ? this.defaultValue
+            : defaultValue as CustomPropertyDefaultValue?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        allowedValues: identical(allowedValues, sdkOmittedValue)
+            ? this.allowedValues
+            : allowedValues as List<String>?,
+        valuesEditableBy: identical(
+          valuesEditableBy,
+          sdkOmittedValue,
+        )
+            ? this.valuesEditableBy
+            : valuesEditableBy as CustomPropertyValuesEditableBy?,
+        requireExplicitValues: identical(
+          requireExplicitValues,
+          sdkOmittedValue,
+        )
+            ? this.requireExplicitValues
+            : requireExplicitValues as bool?,
+        clear: clear,
+      );
 
-  factory CustomProperty.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomProperty(
-    propertyName: sdkRequired<String>(json['property_name'] as String?, 'property_name'),
-    url: json['url'] as String?,
-    sourceType: json['source_type'] != null ? CustomPropertySourceType.fromJson(json['source_type'] as String) : null,
-    valueType: sdkRequired<CustomPropertyValueType>(
-      json['value_type'] != null ? CustomPropertyValueType.fromJson(json['value_type'] as String) : null,
-      'value_type',
-    ),
-    required_: json['required'] as bool?,
-    defaultValue: json['default_value'] != null ? CustomPropertyDefaultValue.fromJson(json['default_value']) : null,
-    description: json['description'] as String?,
-    allowedValues: (json['allowed_values'] as List?)?.map((e) => e as String).toList(),
-    valuesEditableBy: json['values_editable_by'] != null
-      ? CustomPropertyValuesEditableBy.fromJson(json['values_editable_by'] as String)
-      : null,
-    requireExplicitValues: json['require_explicit_values'] as bool?,
-  ), json);
+  factory CustomProperty.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CustomProperty(
+        propertyName: sdkRequired<String>(
+            json['property_name'] as String?, 'property_name'),
+        url: json['url'] as String?,
+        sourceType: json['source_type'] != null
+            ? CustomPropertySourceType.fromJson(json['source_type'] as String)
+            : null,
+        valueType: sdkRequired<CustomPropertyValueType>(
+          json['value_type'] != null
+              ? CustomPropertyValueType.fromJson(json['value_type'] as String)
+              : null,
+          'value_type',
+        ),
+        required_: json['required'] as bool?,
+        defaultValue: json['default_value'] != null
+            ? CustomPropertyDefaultValue.fromJson(json['default_value'])
+            : null,
+        description: json['description'] as String?,
+        allowedValues:
+            (json['allowed_values'] as List?)?.map((e) => e as String).toList(),
+        valuesEditableBy: json['values_editable_by'] != null
+            ? CustomPropertyValuesEditableBy.fromJson(
+                json['values_editable_by'] as String)
+            : null,
+        requireExplicitValues: json['require_explicit_values'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'default_value', 'description', 'allowed_values', 'values_editable_by'}),
-    'property_name': propertyName,
-    if (url case final value?) 'url': value,
-    if (sourceType case final value?) 'source_type': value.toJson(),
-    'value_type': valueType.toJson(),
-    if (required_ case final value?) 'required': value,
-    if (defaultValue case final value?) 'default_value': value.toJson(),
-    if (description case final value?) 'description': value,
-    if (allowedValues case final value?) 'allowed_values': value,
-    if (valuesEditableBy case final value?) 'values_editable_by': value.toJson(),
-    if (requireExplicitValues case final value?) 'require_explicit_values': value,
-  };
+        ...sdkClearedFields(clear, const {
+          'default_value',
+          'description',
+          'allowed_values',
+          'values_editable_by'
+        }),
+        'property_name': propertyName,
+        if (url case final value?) 'url': value,
+        if (sourceType case final value?) 'source_type': value.toJson(),
+        'value_type': valueType.toJson(),
+        if (required_ case final value?) 'required': value,
+        if (defaultValue case final value?) 'default_value': value.toJson(),
+        if (description case final value?) 'description': value,
+        if (allowedValues case final value?) 'allowed_values': value,
+        if (valuesEditableBy case final value?)
+          'values_editable_by': value.toJson(),
+        if (requireExplicitValues case final value?)
+          'require_explicit_values': value,
+      };
 }
 
 sealed class CustomPropertyDefaultValue extends SdkUnion {
   const CustomPropertyDefaultValue();
   factory CustomPropertyDefaultValue.fromJson(Object? json) {
-    if (json is String) { return CustomPropertyDefaultValueString(json); }
-    if (json is List) { return CustomPropertyDefaultValueList(json.map((item) => item as String).toList()); }
+    if (json is String) {
+      return CustomPropertyDefaultValueString(json);
+    }
+    if (json is List) {
+      return CustomPropertyDefaultValueList(
+          json.map((item) => item as String).toList());
+    }
     throw FormatException("No variant matched for CustomPropertyDefaultValue");
   }
 }
 
-final class CustomPropertyDefaultValueString extends CustomPropertyDefaultValue {
+final class CustomPropertyDefaultValueString
+    extends CustomPropertyDefaultValue {
   final String value;
   const CustomPropertyDefaultValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class CustomPropertyDefaultValueList extends CustomPropertyDefaultValue {
   final List<String> value;
   const CustomPropertyDefaultValueList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Custom property set payload
 class CustomPropertySetPayload implements SdkJsonModel {
   /// The type of the value for the property
   final CustomPropertySetPayloadValueType valueType;
+
   /// Whether the property is required.
   final bool? required_;
+
   /// Default value of the property
   final List<String>? defaultValue;
+
   /// Short description of the property
   final String? description;
+
   /// An ordered list of the allowed values of the property.
   /// The property can have up to 200 allowed values.
   final List<String>? allowedValues;
+
   /// Who can edit the values of the property
   final CustomPropertySetPayloadValuesEditableBy? valuesEditableBy;
+
   /// Whether setting properties values is mandatory
   final bool? requireExplicitValues;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -195,47 +257,80 @@ class CustomPropertySetPayload implements SdkJsonModel {
     Object? allowedValues = sdkOmittedValue,
     Object? valuesEditableBy = sdkOmittedValue,
     Object? requireExplicitValues = sdkOmittedValue,
-  }) => CustomPropertySetPayload(
-    valueType: identical(valueType, sdkOmittedValue) ? this.valueType : valueType as CustomPropertySetPayloadValueType,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as bool?,
-    defaultValue: identical(defaultValue, sdkOmittedValue) ? this.defaultValue : defaultValue as List<String>?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    allowedValues: identical(allowedValues, sdkOmittedValue) ? this.allowedValues : allowedValues as List<String>?,
-    valuesEditableBy: identical(
-      valuesEditableBy,
-      sdkOmittedValue,
-    ) ? this.valuesEditableBy : valuesEditableBy as CustomPropertySetPayloadValuesEditableBy?,
-    requireExplicitValues: identical(
-      requireExplicitValues,
-      sdkOmittedValue,
-    ) ? this.requireExplicitValues : requireExplicitValues as bool?,
-    clear: clear,
-  );
+  }) =>
+      CustomPropertySetPayload(
+        valueType: identical(valueType, sdkOmittedValue)
+            ? this.valueType
+            : valueType as CustomPropertySetPayloadValueType,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as bool?,
+        defaultValue: identical(defaultValue, sdkOmittedValue)
+            ? this.defaultValue
+            : defaultValue as List<String>?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        allowedValues: identical(allowedValues, sdkOmittedValue)
+            ? this.allowedValues
+            : allowedValues as List<String>?,
+        valuesEditableBy: identical(
+          valuesEditableBy,
+          sdkOmittedValue,
+        )
+            ? this.valuesEditableBy
+            : valuesEditableBy as CustomPropertySetPayloadValuesEditableBy?,
+        requireExplicitValues: identical(
+          requireExplicitValues,
+          sdkOmittedValue,
+        )
+            ? this.requireExplicitValues
+            : requireExplicitValues as bool?,
+        clear: clear,
+      );
 
-  factory CustomPropertySetPayload.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomPropertySetPayload(
-    valueType: sdkRequired<CustomPropertySetPayloadValueType>(
-      json['value_type'] != null ? CustomPropertySetPayloadValueType.fromJson(json['value_type'] as String) : null,
-      'value_type',
-    ),
-    required_: json['required'] as bool?,
-    defaultValue: (json['default_value'] as List?)?.map((e) => e as String).toList(),
-    description: json['description'] as String?,
-    allowedValues: (json['allowed_values'] as List?)?.map((e) => e as String).toList(),
-    valuesEditableBy: json['values_editable_by'] != null
-      ? CustomPropertySetPayloadValuesEditableBy.fromJson(json['values_editable_by'] as String)
-      : null,
-    requireExplicitValues: json['require_explicit_values'] as bool?,
-  ), json);
+  factory CustomPropertySetPayload.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomPropertySetPayload(
+            valueType: sdkRequired<CustomPropertySetPayloadValueType>(
+              json['value_type'] != null
+                  ? CustomPropertySetPayloadValueType.fromJson(
+                      json['value_type'] as String)
+                  : null,
+              'value_type',
+            ),
+            required_: json['required'] as bool?,
+            defaultValue: (json['default_value'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            description: json['description'] as String?,
+            allowedValues: (json['allowed_values'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            valuesEditableBy: json['values_editable_by'] != null
+                ? CustomPropertySetPayloadValuesEditableBy.fromJson(
+                    json['values_editable_by'] as String)
+                : null,
+            requireExplicitValues: json['require_explicit_values'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'default_value', 'description', 'allowed_values', 'values_editable_by'}),
-    'value_type': valueType.toJson(),
-    if (required_ case final value?) 'required': value,
-    if (defaultValue case final value?) 'default_value': value,
-    if (description case final value?) 'description': value,
-    if (allowedValues case final value?) 'allowed_values': value,
-    if (valuesEditableBy case final value?) 'values_editable_by': value.toJson(),
-    if (requireExplicitValues case final value?) 'require_explicit_values': value,
-  };
+        ...sdkClearedFields(clear, const {
+          'default_value',
+          'description',
+          'allowed_values',
+          'values_editable_by'
+        }),
+        'value_type': valueType.toJson(),
+        if (required_ case final value?) 'required': value,
+        if (defaultValue case final value?) 'default_value': value,
+        if (description case final value?) 'description': value,
+        if (allowedValues case final value?) 'allowed_values': value,
+        if (valuesEditableBy case final value?)
+          'values_editable_by': value.toJson(),
+        if (requireExplicitValues case final value?)
+          'require_explicit_values': value,
+      };
 }

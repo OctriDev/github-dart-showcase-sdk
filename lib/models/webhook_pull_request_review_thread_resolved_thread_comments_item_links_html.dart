@@ -5,91 +5,111 @@ part of 'webhook_pull_request_review_thread_resolved.dart';
 
 // webhook_pull_request_review_thread_resolved domain models
 /// Required object value serialized in the `html` wire field.
-class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml implements SdkJsonModel {
+class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml
+    implements SdkJsonModel {
   /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
-  const WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml({required this.href});
+  const WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml(
+      {required this.href});
 
-  WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml Function(
+      {String href}) get copyWith => _copyWith;
 
   WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 /// Required object value serialized in the `pull_request` wire field.
-class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest implements SdkJsonModel {
+class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest
+    implements SdkJsonModel {
   /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
-  const WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest({required this.href});
+  const WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest(
+      {required this.href});
 
-  WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest Function(
-    {String href}
-  ) get copyWith => _copyWith;
+  WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest
+      Function({String href}) get copyWith => _copyWith;
 
-  WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+  WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest
+      _copyWith({Object? href = sdkOmittedValue}) =>
+          WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest(
+            href: identical(href, sdkOmittedValue) ? this.href : href as String,
+          );
 
-  factory WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 /// Required object value serialized in the `self` wire field.
-class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf implements SdkJsonModel {
+class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf
+    implements SdkJsonModel {
   /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
-  const WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf({required this.href});
+  const WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf(
+      {required this.href});
 
-  WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf Function(
+      {String href}) get copyWith => _copyWith;
 
   WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 /// Required object value serialized in the `_links` wire field.
-class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks implements SdkJsonModel {
+class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks
+    implements SdkJsonModel {
   /// Required object value serialized in the `html` wire field.
   final WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml html;
+
   /// Required object value serialized in the `pull_request` wire field.
-  final WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest pullRequest;
+  final WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest
+      pullRequest;
+
   /// Required object value serialized in the `self` wire field.
   final WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf self;
 
@@ -101,7 +121,8 @@ class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks implements S
 
   WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks Function({
     WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml html,
-    WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest pullRequest,
+    WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest
+        pullRequest,
     WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf self,
   }) get copyWith => _copyWith;
 
@@ -109,71 +130,100 @@ class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks implements S
     Object? html = sdkOmittedValue,
     Object? pullRequest = sdkOmittedValue,
     Object? self = sdkOmittedValue,
-  }) => WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks(
-    html: identical(
-      html,
-      sdkOmittedValue,
-    ) ? this.html : html as WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml,
-    pullRequest: identical(
-      pullRequest,
-      sdkOmittedValue,
-    ) ? this.pullRequest : pullRequest as WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest,
-    self: identical(
-      self,
-      sdkOmittedValue,
-    ) ? this.self : self as WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf,
-  );
+  }) =>
+      WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks(
+        html: identical(
+          html,
+          sdkOmittedValue,
+        )
+            ? this.html
+            : html
+                as WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml,
+        pullRequest: identical(
+          pullRequest,
+          sdkOmittedValue,
+        )
+            ? this.pullRequest
+            : pullRequest
+                as WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest,
+        self: identical(
+          self,
+          sdkOmittedValue,
+        )
+            ? this.self
+            : self
+                as WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf,
+      );
 
-  factory WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks(
-    html: sdkRequired<WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml>(
-      json['html'] != null
-        ? WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml.fromJson(json['html'] as Map<String, dynamic>)
-        : null,
-      'html',
-    ),
-    pullRequest: sdkRequired<WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest>(
-      json['pull_request'] != null ? WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest.fromJson(
-        json['pull_request'] as Map<String, dynamic>
-      ) : null,
-      'pull_request',
-    ),
-    self: sdkRequired<WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf>(
-      json['self'] != null
-        ? WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf.fromJson(json['self'] as Map<String, dynamic>)
-        : null,
-      'self',
-    ),
-  ), json);
+  factory WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks(
+            html: sdkRequired<
+                WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml>(
+              json['html'] != null
+                  ? WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml
+                      .fromJson(json['html'] as Map<String, dynamic>)
+                  : null,
+              'html',
+            ),
+            pullRequest: sdkRequired<
+                WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest>(
+              json['pull_request'] != null
+                  ? WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest
+                      .fromJson(json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+            self: sdkRequired<
+                WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf>(
+              json['self'] != null
+                  ? WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf
+                      .fromJson(json['self'] as Map<String, dynamic>)
+                  : null,
+              'self',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'html': html.toJson(),
-    'pull_request': pullRequest.toJson(),
-    'self': self.toJson(),
-  };
+        'html': html.toJson(),
+        'pull_request': pullRequest.toJson(),
+        'self': self.toJson(),
+      };
 }
 
 /// Required object value serialized in the `reactions` wire field.
-class WebhookPullRequestReviewThreadResolvedThreadCommentsItemReactions implements SdkJsonModel {
+class WebhookPullRequestReviewThreadResolvedThreadCommentsItemReactions
+    implements SdkJsonModel {
   /// Required `integer` value serialized in the `+1` wire field.
   final int plus1;
+
   /// Required `integer` value serialized in the `-1` wire field.
   final int minus1;
+
   /// Required `integer` value serialized in the `confused` wire field.
   final int confused;
+
   /// Required `integer` value serialized in the `eyes` wire field.
   final int eyes;
+
   /// Required `integer` value serialized in the `heart` wire field.
   final int heart;
+
   /// Required `integer` value serialized in the `hooray` wire field.
   final int hooray;
+
   /// Required `integer` value serialized in the `laugh` wire field.
   final int laugh;
+
   /// Required `integer` value serialized in the `rocket` wire field.
   final int rocket;
+
   /// Required `integer` value serialized in the `total_count` wire field.
   final int totalCount;
+
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
@@ -214,44 +264,59 @@ class WebhookPullRequestReviewThreadResolvedThreadCommentsItemReactions implemen
     Object? rocket = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookPullRequestReviewThreadResolvedThreadCommentsItemReactions(
-    plus1: identical(plus1, sdkOmittedValue) ? this.plus1 : plus1 as int,
-    minus1: identical(minus1, sdkOmittedValue) ? this.minus1 : minus1 as int,
-    confused: identical(confused, sdkOmittedValue) ? this.confused : confused as int,
-    eyes: identical(eyes, sdkOmittedValue) ? this.eyes : eyes as int,
-    heart: identical(heart, sdkOmittedValue) ? this.heart : heart as int,
-    hooray: identical(hooray, sdkOmittedValue) ? this.hooray : hooray as int,
-    laugh: identical(laugh, sdkOmittedValue) ? this.laugh : laugh as int,
-    rocket: identical(rocket, sdkOmittedValue) ? this.rocket : rocket as int,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookPullRequestReviewThreadResolvedThreadCommentsItemReactions(
+        plus1: identical(plus1, sdkOmittedValue) ? this.plus1 : plus1 as int,
+        minus1:
+            identical(minus1, sdkOmittedValue) ? this.minus1 : minus1 as int,
+        confused: identical(confused, sdkOmittedValue)
+            ? this.confused
+            : confused as int,
+        eyes: identical(eyes, sdkOmittedValue) ? this.eyes : eyes as int,
+        heart: identical(heart, sdkOmittedValue) ? this.heart : heart as int,
+        hooray:
+            identical(hooray, sdkOmittedValue) ? this.hooray : hooray as int,
+        laugh: identical(laugh, sdkOmittedValue) ? this.laugh : laugh as int,
+        rocket:
+            identical(rocket, sdkOmittedValue) ? this.rocket : rocket as int,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookPullRequestReviewThreadResolvedThreadCommentsItemReactions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewThreadResolvedThreadCommentsItemReactions(
-    plus1: sdkRequired<int>((json['+1'] as num?)?.toInt(), '+1'),
-    minus1: sdkRequired<int>((json['-1'] as num?)?.toInt(), '-1'),
-    confused: sdkRequired<int>((json['confused'] as num?)?.toInt(), 'confused'),
-    eyes: sdkRequired<int>((json['eyes'] as num?)?.toInt(), 'eyes'),
-    heart: sdkRequired<int>((json['heart'] as num?)?.toInt(), 'heart'),
-    hooray: sdkRequired<int>((json['hooray'] as num?)?.toInt(), 'hooray'),
-    laugh: sdkRequired<int>((json['laugh'] as num?)?.toInt(), 'laugh'),
-    rocket: sdkRequired<int>((json['rocket'] as num?)?.toInt(), 'rocket'),
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookPullRequestReviewThreadResolvedThreadCommentsItemReactions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewThreadResolvedThreadCommentsItemReactions(
+            plus1: sdkRequired<int>((json['+1'] as num?)?.toInt(), '+1'),
+            minus1: sdkRequired<int>((json['-1'] as num?)?.toInt(), '-1'),
+            confused: sdkRequired<int>(
+                (json['confused'] as num?)?.toInt(), 'confused'),
+            eyes: sdkRequired<int>((json['eyes'] as num?)?.toInt(), 'eyes'),
+            heart: sdkRequired<int>((json['heart'] as num?)?.toInt(), 'heart'),
+            hooray:
+                sdkRequired<int>((json['hooray'] as num?)?.toInt(), 'hooray'),
+            laugh: sdkRequired<int>((json['laugh'] as num?)?.toInt(), 'laugh'),
+            rocket:
+                sdkRequired<int>((json['rocket'] as num?)?.toInt(), 'rocket'),
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    '+1': plus1,
-    '-1': minus1,
-    'confused': confused,
-    'eyes': eyes,
-    'heart': heart,
-    'hooray': hooray,
-    'laugh': laugh,
-    'rocket': rocket,
-    'total_count': totalCount,
-    'url': url,
-  };
+        '+1': plus1,
+        '-1': minus1,
+        'confused': confused,
+        'eyes': eyes,
+        'heart': heart,
+        'hooray': hooray,
+        'laugh': laugh,
+        'rocket': rocket,
+        'total_count': totalCount,
+        'url': url,
+      };
 }

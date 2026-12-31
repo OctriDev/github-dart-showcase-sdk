@@ -8,14 +8,19 @@ part of 'actions.dart';
 class JobStepsItem implements SdkJsonModel {
   /// The phase of the lifecycle that the job is currently in.
   final JobStepsItemStatus status;
+
   /// The outcome of the job.
   final String? conclusion;
+
   /// The name of the job.
   final String name;
+
   /// Required `integer` value serialized in the `number` wire field.
   final int number;
+
   /// The time that the step started, in ISO 8601 format.
   final String? startedAt;
+
   /// The time that the job finished, in ISO 8601 format.
   final String? completedAt;
 
@@ -44,88 +49,124 @@ class JobStepsItem implements SdkJsonModel {
     Object? number = sdkOmittedValue,
     Object? startedAt = sdkOmittedValue,
     Object? completedAt = sdkOmittedValue,
-  }) => JobStepsItem(
-    status: identical(status, sdkOmittedValue) ? this.status : status as JobStepsItemStatus,
-    conclusion: identical(conclusion, sdkOmittedValue) ? this.conclusion : conclusion as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-  );
+  }) =>
+      JobStepsItem(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as JobStepsItemStatus,
+        conclusion: identical(conclusion, sdkOmittedValue)
+            ? this.conclusion
+            : conclusion as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+      );
 
-  factory JobStepsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(JobStepsItem(
-    status: sdkRequired<JobStepsItemStatus>(
-      json['status'] != null ? JobStepsItemStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    conclusion: json['conclusion'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    startedAt: json['started_at'] as String?,
-    completedAt: json['completed_at'] as String?,
-  ), json);
+  factory JobStepsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      JobStepsItem(
+        status: sdkRequired<JobStepsItemStatus>(
+          json['status'] != null
+              ? JobStepsItemStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        conclusion: json['conclusion'] as String?,
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+        startedAt: json['started_at'] as String?,
+        completedAt: json['completed_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'status': status.toJson(),
-    'conclusion': conclusion,
-    'name': name,
-    'number': number,
-    if (startedAt case final value?) 'started_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-  };
+        'status': status.toJson(),
+        'conclusion': conclusion,
+        'name': name,
+        'number': number,
+        if (startedAt case final value?) 'started_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+      };
 }
 
 /// Information of a job execution in a workflow run
 class Job implements SdkJsonModel {
   /// The id of the job.
   final int id;
+
   /// The id of the associated workflow run.
   final int runId;
+
   /// Required `string` value serialized in the `run_url` wire field.
   final String runUrl;
+
   /// Attempt number of the associated workflow run, 1 for first attempt and higher if the workflow was re-run.
   final int? runAttempt;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// The SHA of the commit that is being run.
   final String headSha;
+
   /// Required `string` value serialized in the `url` wire field.
   final String url;
+
   /// Required `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// The phase of the lifecycle that the job is currently in.
   final JobStatus status;
+
   /// The outcome of the job.
   final JobConclusion? conclusion;
+
   /// The time that the job created, in ISO 8601 format.
   final String createdAt;
+
   /// The time that the job started, in ISO 8601 format.
   final String startedAt;
+
   /// The time that the job finished, in ISO 8601 format.
   final String? completedAt;
+
   /// The name of the job.
   final String name;
+
   /// Steps in this job.
   final List<JobStepsItem>? steps;
+
   /// Required `string` value serialized in the `check_run_url` wire field.
   final String checkRunUrl;
+
   /// Labels for the workflow job. Specified by the "runs_on" attribute in the action's workflow file.
   final List<String> labels;
+
   /// The ID of the runner to which this job has been assigned. (If a runner hasn't yet been assigned, this will be
   /// null.)
   final int? runnerId;
+
   /// The name of the runner to which this job has been assigned. (If a runner hasn't yet been assigned, this will be
   /// null.)
   final String? runnerName;
+
   /// The ID of the runner group to which this job has been assigned. (If a runner hasn't yet been assigned, this will
   /// be null.)
   final int? runnerGroupId;
+
   /// The name of the runner group to which this job has been assigned. (If a runner hasn't yet been assigned, this will
   /// be null.)
   final String? runnerGroupName;
+
   /// The name of the workflow.
   final String? workflowName;
+
   /// The name of the current branch.
   final String? headBranch;
 
@@ -205,85 +246,136 @@ class Job implements SdkJsonModel {
     Object? runnerGroupName = sdkOmittedValue,
     Object? workflowName = sdkOmittedValue,
     Object? headBranch = sdkOmittedValue,
-  }) => Job(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    runId: identical(runId, sdkOmittedValue) ? this.runId : runId as int,
-    runUrl: identical(runUrl, sdkOmittedValue) ? this.runUrl : runUrl as String,
-    runAttempt: identical(runAttempt, sdkOmittedValue) ? this.runAttempt : runAttempt as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    headSha: identical(headSha, sdkOmittedValue) ? this.headSha : headSha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as JobStatus,
-    conclusion: identical(conclusion, sdkOmittedValue) ? this.conclusion : conclusion as JobConclusion?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    steps: identical(steps, sdkOmittedValue) ? this.steps : steps as List<JobStepsItem>?,
-    checkRunUrl: identical(checkRunUrl, sdkOmittedValue) ? this.checkRunUrl : checkRunUrl as String,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<String>,
-    runnerId: identical(runnerId, sdkOmittedValue) ? this.runnerId : runnerId as int?,
-    runnerName: identical(runnerName, sdkOmittedValue) ? this.runnerName : runnerName as String?,
-    runnerGroupId: identical(runnerGroupId, sdkOmittedValue) ? this.runnerGroupId : runnerGroupId as int?,
-    runnerGroupName: identical(runnerGroupName, sdkOmittedValue) ? this.runnerGroupName : runnerGroupName as String?,
-    workflowName: identical(workflowName, sdkOmittedValue) ? this.workflowName : workflowName as String?,
-    headBranch: identical(headBranch, sdkOmittedValue) ? this.headBranch : headBranch as String?,
-  );
+  }) =>
+      Job(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        runId: identical(runId, sdkOmittedValue) ? this.runId : runId as int,
+        runUrl:
+            identical(runUrl, sdkOmittedValue) ? this.runUrl : runUrl as String,
+        runAttempt: identical(runAttempt, sdkOmittedValue)
+            ? this.runAttempt
+            : runAttempt as int?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        headSha: identical(headSha, sdkOmittedValue)
+            ? this.headSha
+            : headSha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as JobStatus,
+        conclusion: identical(conclusion, sdkOmittedValue)
+            ? this.conclusion
+            : conclusion as JobConclusion?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        steps: identical(steps, sdkOmittedValue)
+            ? this.steps
+            : steps as List<JobStepsItem>?,
+        checkRunUrl: identical(checkRunUrl, sdkOmittedValue)
+            ? this.checkRunUrl
+            : checkRunUrl as String,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<String>,
+        runnerId: identical(runnerId, sdkOmittedValue)
+            ? this.runnerId
+            : runnerId as int?,
+        runnerName: identical(runnerName, sdkOmittedValue)
+            ? this.runnerName
+            : runnerName as String?,
+        runnerGroupId: identical(runnerGroupId, sdkOmittedValue)
+            ? this.runnerGroupId
+            : runnerGroupId as int?,
+        runnerGroupName: identical(runnerGroupName, sdkOmittedValue)
+            ? this.runnerGroupName
+            : runnerGroupName as String?,
+        workflowName: identical(workflowName, sdkOmittedValue)
+            ? this.workflowName
+            : workflowName as String?,
+        headBranch: identical(headBranch, sdkOmittedValue)
+            ? this.headBranch
+            : headBranch as String?,
+      );
 
-  factory Job.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Job(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    runId: sdkRequired<int>((json['run_id'] as num?)?.toInt(), 'run_id'),
-    runUrl: sdkRequired<String>(json['run_url'] as String?, 'run_url'),
-    runAttempt: (json['run_attempt'] as num?)?.toInt(),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    headSha: sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: json['html_url'] as String?,
-    status: sdkRequired<JobStatus>(
-      json['status'] != null ? JobStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    conclusion: json['conclusion'] != null ? JobConclusion.fromJson(json['conclusion'] as String) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    startedAt: sdkRequired<String>(json['started_at'] as String?, 'started_at'),
-    completedAt: json['completed_at'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    steps: (json['steps'] as List?)?.map((e) => JobStepsItem.fromJson(e as Map<String, dynamic>)).toList(),
-    checkRunUrl: sdkRequired<String>(json['check_run_url'] as String?, 'check_run_url'),
-    labels: sdkRequired<List<String>>((json['labels'] as List?)?.map((e) => e as String).toList(), 'labels'),
-    runnerId: (json['runner_id'] as num?)?.toInt(),
-    runnerName: json['runner_name'] as String?,
-    runnerGroupId: (json['runner_group_id'] as num?)?.toInt(),
-    runnerGroupName: json['runner_group_name'] as String?,
-    workflowName: json['workflow_name'] as String?,
-    headBranch: json['head_branch'] as String?,
-  ), json);
+  factory Job.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Job(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        runId: sdkRequired<int>((json['run_id'] as num?)?.toInt(), 'run_id'),
+        runUrl: sdkRequired<String>(json['run_url'] as String?, 'run_url'),
+        runAttempt: (json['run_attempt'] as num?)?.toInt(),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        headSha: sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        htmlUrl: json['html_url'] as String?,
+        status: sdkRequired<JobStatus>(
+          json['status'] != null
+              ? JobStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        conclusion: json['conclusion'] != null
+            ? JobConclusion.fromJson(json['conclusion'] as String)
+            : null,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        startedAt:
+            sdkRequired<String>(json['started_at'] as String?, 'started_at'),
+        completedAt: json['completed_at'] as String?,
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        steps: (json['steps'] as List?)
+            ?.map((e) => JobStepsItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        checkRunUrl: sdkRequired<String>(
+            json['check_run_url'] as String?, 'check_run_url'),
+        labels: sdkRequired<List<String>>(
+            (json['labels'] as List?)?.map((e) => e as String).toList(),
+            'labels'),
+        runnerId: (json['runner_id'] as num?)?.toInt(),
+        runnerName: json['runner_name'] as String?,
+        runnerGroupId: (json['runner_group_id'] as num?)?.toInt(),
+        runnerGroupName: json['runner_group_name'] as String?,
+        workflowName: json['workflow_name'] as String?,
+        headBranch: json['head_branch'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'run_id': runId,
-    'run_url': runUrl,
-    if (runAttempt case final value?) 'run_attempt': value,
-    'node_id': nodeId,
-    'head_sha': headSha,
-    'url': url,
-    'html_url': htmlUrl,
-    'status': status.toJson(),
-    'conclusion': conclusion?.toJson(),
-    'created_at': createdAt,
-    'started_at': startedAt,
-    'completed_at': completedAt,
-    'name': name,
-    if (steps case final value?) 'steps': value.map((item) => item.toJson()).toList(),
-    'check_run_url': checkRunUrl,
-    'labels': labels,
-    'runner_id': runnerId,
-    'runner_name': runnerName,
-    'runner_group_id': runnerGroupId,
-    'runner_group_name': runnerGroupName,
-    'workflow_name': workflowName,
-    'head_branch': headBranch,
-  };
+        'id': id,
+        'run_id': runId,
+        'run_url': runUrl,
+        if (runAttempt case final value?) 'run_attempt': value,
+        'node_id': nodeId,
+        'head_sha': headSha,
+        'url': url,
+        'html_url': htmlUrl,
+        'status': status.toJson(),
+        'conclusion': conclusion?.toJson(),
+        'created_at': createdAt,
+        'started_at': startedAt,
+        'completed_at': completedAt,
+        'name': name,
+        if (steps case final value?)
+          'steps': value.map((item) => item.toJson()).toList(),
+        'check_run_url': checkRunUrl,
+        'labels': labels,
+        'runner_id': runnerId,
+        'runner_name': runnerName,
+        'runner_group_id': runnerGroupId,
+        'runner_group_name': runnerGroupName,
+        'workflow_name': workflowName,
+        'head_branch': headBranch,
+      };
 }

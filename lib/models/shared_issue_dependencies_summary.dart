@@ -8,10 +8,13 @@ part of 'shared_issue.dart';
 class IssueDependenciesSummary implements SdkJsonModel {
   /// Required `integer` value serialized in the `blocked_by` wire field.
   final int blockedBy;
+
   /// Required `integer` value serialized in the `blocking` wire field.
   final int blocking;
+
   /// Required `integer` value serialized in the `total_blocked_by` wire field.
   final int totalBlockedBy;
+
   /// Required `integer` value serialized in the `total_blocking` wire field.
   final int totalBlocking;
 
@@ -34,25 +37,42 @@ class IssueDependenciesSummary implements SdkJsonModel {
     Object? blocking = sdkOmittedValue,
     Object? totalBlockedBy = sdkOmittedValue,
     Object? totalBlocking = sdkOmittedValue,
-  }) => IssueDependenciesSummary(
-    blockedBy: identical(blockedBy, sdkOmittedValue) ? this.blockedBy : blockedBy as int,
-    blocking: identical(blocking, sdkOmittedValue) ? this.blocking : blocking as int,
-    totalBlockedBy: identical(totalBlockedBy, sdkOmittedValue) ? this.totalBlockedBy : totalBlockedBy as int,
-    totalBlocking: identical(totalBlocking, sdkOmittedValue) ? this.totalBlocking : totalBlocking as int,
-  );
+  }) =>
+      IssueDependenciesSummary(
+        blockedBy: identical(blockedBy, sdkOmittedValue)
+            ? this.blockedBy
+            : blockedBy as int,
+        blocking: identical(blocking, sdkOmittedValue)
+            ? this.blocking
+            : blocking as int,
+        totalBlockedBy: identical(totalBlockedBy, sdkOmittedValue)
+            ? this.totalBlockedBy
+            : totalBlockedBy as int,
+        totalBlocking: identical(totalBlocking, sdkOmittedValue)
+            ? this.totalBlocking
+            : totalBlocking as int,
+      );
 
-  factory IssueDependenciesSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueDependenciesSummary(
-    blockedBy: sdkRequired<int>((json['blocked_by'] as num?)?.toInt(), 'blocked_by'),
-    blocking: sdkRequired<int>((json['blocking'] as num?)?.toInt(), 'blocking'),
-    totalBlockedBy: sdkRequired<int>((json['total_blocked_by'] as num?)?.toInt(), 'total_blocked_by'),
-    totalBlocking: sdkRequired<int>((json['total_blocking'] as num?)?.toInt(), 'total_blocking'),
-  ), json);
+  factory IssueDependenciesSummary.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssueDependenciesSummary(
+            blockedBy: sdkRequired<int>(
+                (json['blocked_by'] as num?)?.toInt(), 'blocked_by'),
+            blocking: sdkRequired<int>(
+                (json['blocking'] as num?)?.toInt(), 'blocking'),
+            totalBlockedBy: sdkRequired<int>(
+                (json['total_blocked_by'] as num?)?.toInt(),
+                'total_blocked_by'),
+            totalBlocking: sdkRequired<int>(
+                (json['total_blocking'] as num?)?.toInt(), 'total_blocking'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'blocked_by': blockedBy,
-    'blocking': blocking,
-    'total_blocked_by': totalBlockedBy,
-    'total_blocking': totalBlocking,
-  };
+        'blocked_by': blockedBy,
+        'blocking': blocking,
+        'total_blocked_by': totalBlockedBy,
+        'total_blocking': totalBlocking,
+      };
 }

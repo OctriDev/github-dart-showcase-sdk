@@ -9,22 +9,31 @@ part of 'secret_scanning_secret_scanning_location.dart';
 class SecretScanningLocationCommit implements SdkJsonModel {
   /// The file path in the repository
   final String path;
+
   /// Line number at which the secret starts in the file
   final double startLine;
+
   /// Line number at which the secret ends in the file
   final double endLine;
+
   /// The column at which the secret starts within the start line when the file is interpreted as 8BIT ASCII
   final double startColumn;
+
   /// The column at which the secret ends within the end line when the file is interpreted as 8BIT ASCII
   final double endColumn;
+
   /// SHA-1 hash ID of the associated blob
   final String blobSha;
+
   /// The API URL to get the associated blob resource
   final String blobUrl;
+
   /// SHA-1 hash ID of the associated commit
   final String commitSha;
+
   /// The API URL to get the associated commit resource
   final String commitUrl;
+
   /// The GitHub URL to get the associated commit resource.
   final String? htmlUrl;
 
@@ -65,44 +74,73 @@ class SecretScanningLocationCommit implements SdkJsonModel {
     Object? commitSha = sdkOmittedValue,
     Object? commitUrl = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => SecretScanningLocationCommit(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as double,
-    endLine: identical(endLine, sdkOmittedValue) ? this.endLine : endLine as double,
-    startColumn: identical(startColumn, sdkOmittedValue) ? this.startColumn : startColumn as double,
-    endColumn: identical(endColumn, sdkOmittedValue) ? this.endColumn : endColumn as double,
-    blobSha: identical(blobSha, sdkOmittedValue) ? this.blobSha : blobSha as String,
-    blobUrl: identical(blobUrl, sdkOmittedValue) ? this.blobUrl : blobUrl as String,
-    commitSha: identical(commitSha, sdkOmittedValue) ? this.commitSha : commitSha as String,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      SecretScanningLocationCommit(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as double,
+        endLine: identical(endLine, sdkOmittedValue)
+            ? this.endLine
+            : endLine as double,
+        startColumn: identical(startColumn, sdkOmittedValue)
+            ? this.startColumn
+            : startColumn as double,
+        endColumn: identical(endColumn, sdkOmittedValue)
+            ? this.endColumn
+            : endColumn as double,
+        blobSha: identical(blobSha, sdkOmittedValue)
+            ? this.blobSha
+            : blobSha as String,
+        blobUrl: identical(blobUrl, sdkOmittedValue)
+            ? this.blobUrl
+            : blobUrl as String,
+        commitSha: identical(commitSha, sdkOmittedValue)
+            ? this.commitSha
+            : commitSha as String,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
   factory SecretScanningLocationCommit.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningLocationCommit(
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    startLine: sdkRequired<double>((json['start_line'] as num?)?.toDouble(), 'start_line'),
-    endLine: sdkRequired<double>((json['end_line'] as num?)?.toDouble(), 'end_line'),
-    startColumn: sdkRequired<double>((json['start_column'] as num?)?.toDouble(), 'start_column'),
-    endColumn: sdkRequired<double>((json['end_column'] as num?)?.toDouble(), 'end_column'),
-    blobSha: sdkRequired<String>(json['blob_sha'] as String?, 'blob_sha'),
-    blobUrl: sdkRequired<String>(json['blob_url'] as String?, 'blob_url'),
-    commitSha: sdkRequired<String>(json['commit_sha'] as String?, 'commit_sha'),
-    commitUrl: sdkRequired<String>(json['commit_url'] as String?, 'commit_url'),
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          SecretScanningLocationCommit(
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            startLine: sdkRequired<double>(
+                (json['start_line'] as num?)?.toDouble(), 'start_line'),
+            endLine: sdkRequired<double>(
+                (json['end_line'] as num?)?.toDouble(), 'end_line'),
+            startColumn: sdkRequired<double>(
+                (json['start_column'] as num?)?.toDouble(), 'start_column'),
+            endColumn: sdkRequired<double>(
+                (json['end_column'] as num?)?.toDouble(), 'end_column'),
+            blobSha:
+                sdkRequired<String>(json['blob_sha'] as String?, 'blob_sha'),
+            blobUrl:
+                sdkRequired<String>(json['blob_url'] as String?, 'blob_url'),
+            commitSha: sdkRequired<String>(
+                json['commit_sha'] as String?, 'commit_sha'),
+            commitUrl: sdkRequired<String>(
+                json['commit_url'] as String?, 'commit_url'),
+            htmlUrl: json['html_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'path': path,
-    'start_line': startLine,
-    'end_line': endLine,
-    'start_column': startColumn,
-    'end_column': endColumn,
-    'blob_sha': blobSha,
-    'blob_url': blobUrl,
-    'commit_sha': commitSha,
-    'commit_url': commitUrl,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        'path': path,
+        'start_line': startLine,
+        'end_line': endLine,
+        'start_column': startColumn,
+        'end_column': endColumn,
+        'blob_sha': blobSha,
+        'blob_url': blobUrl,
+        'commit_sha': commitSha,
+        'commit_url': commitUrl,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }

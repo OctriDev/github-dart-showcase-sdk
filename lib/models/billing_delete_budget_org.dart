@@ -8,6 +8,7 @@ part of 'billing.dart';
 class DeleteBudget implements SdkJsonModel {
   /// A message indicating the result of the deletion operation
   final String message;
+
   /// The ID of the deleted budget
   final String id;
 
@@ -15,19 +16,25 @@ class DeleteBudget implements SdkJsonModel {
 
   DeleteBudget Function({String message, String id}) get copyWith => _copyWith;
 
-  DeleteBudget _copyWith({Object? message = sdkOmittedValue, Object? id = sdkOmittedValue}) => DeleteBudget(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  DeleteBudget _copyWith(
+          {Object? message = sdkOmittedValue, Object? id = sdkOmittedValue}) =>
+      DeleteBudget(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory DeleteBudget.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeleteBudget(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory DeleteBudget.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DeleteBudget(
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'id': id,
-  };
+        'message': message,
+        'id': id,
+      };
 }

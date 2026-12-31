@@ -8,12 +8,17 @@ part of 'code_scanning_code_scanning_autofix.dart';
 class CodeScanningAutofix implements SdkJsonModel {
   /// The status of an autofix.
   final CodeScanningAutofixStatus status;
+
   /// The description of an autofix.
   final String? description;
+
   /// The start time of an autofix in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String startedAt;
 
-  const CodeScanningAutofix({required this.status, required this.description, required this.startedAt});
+  const CodeScanningAutofix(
+      {required this.status,
+      required this.description,
+      required this.startedAt});
 
   CodeScanningAutofix Function({
     CodeScanningAutofixStatus status,
@@ -25,27 +30,40 @@ class CodeScanningAutofix implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? startedAt = sdkOmittedValue,
-  }) => CodeScanningAutofix(
-    status: identical(status, sdkOmittedValue) ? this.status : status as CodeScanningAutofixStatus,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String,
-  );
+  }) =>
+      CodeScanningAutofix(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as CodeScanningAutofixStatus,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String,
+      );
 
-  factory CodeScanningAutofix.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeScanningAutofix(
-    status: sdkRequired<CodeScanningAutofixStatus>(
-      json['status'] != null ? CodeScanningAutofixStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    description: json['description'] as String?,
-    startedAt: sdkRequired<String>(json['started_at'] as String?, 'started_at'),
-  ), json);
+  factory CodeScanningAutofix.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningAutofix(
+            status: sdkRequired<CodeScanningAutofixStatus>(
+              json['status'] != null
+                  ? CodeScanningAutofixStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            description: json['description'] as String?,
+            startedAt: sdkRequired<String>(
+                json['started_at'] as String?, 'started_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'status': status.toJson(),
-    'description': description,
-    'started_at': startedAt,
-  };
+        'status': status.toJson(),
+        'description': description,
+        'started_at': startedAt,
+      };
 }
 
 /// Commit an autofix for a code scanning alert
@@ -53,31 +71,41 @@ class CodeScanningAutofixCommits implements SdkJsonModel {
   /// The Git reference of target branch for the commit. Branch needs to already exist. For more information, see "[Git
   /// References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.
   final String? targetRef;
+
   /// Commit message to be used.
   final String? message;
 
   const CodeScanningAutofixCommits({this.targetRef, this.message});
 
-  CodeScanningAutofixCommits Function({String? targetRef, String? message}) get copyWith => _copyWith;
+  CodeScanningAutofixCommits Function({String? targetRef, String? message})
+      get copyWith => _copyWith;
 
   CodeScanningAutofixCommits _copyWith({
     Object? targetRef = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => CodeScanningAutofixCommits(
-    targetRef: identical(targetRef, sdkOmittedValue) ? this.targetRef : targetRef as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      CodeScanningAutofixCommits(
+        targetRef: identical(targetRef, sdkOmittedValue)
+            ? this.targetRef
+            : targetRef as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory CodeScanningAutofixCommits.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeScanningAutofixCommits(
-    targetRef: json['target_ref'] as String?,
-    message: json['message'] as String?,
-  ), json);
+  factory CodeScanningAutofixCommits.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningAutofixCommits(
+            targetRef: json['target_ref'] as String?,
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (targetRef case final value?) 'target_ref': value,
-    if (message case final value?) 'message': value,
-  };
+        if (targetRef case final value?) 'target_ref': value,
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Typed representation of the `CodeScanningAutofixCommitsResponse` API schema.
@@ -85,32 +113,40 @@ class CodeScanningAutofixCommitsResponse implements SdkJsonModel {
   /// The Git reference of target branch for the commit. For more information, see "[Git
   /// References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.
   final String? targetRef;
+
   /// SHA of commit with autofix.
   final String? sha;
 
   const CodeScanningAutofixCommitsResponse({this.targetRef, this.sha});
 
-  CodeScanningAutofixCommitsResponse Function({String? targetRef, String? sha}) get copyWith => _copyWith;
+  CodeScanningAutofixCommitsResponse Function({String? targetRef, String? sha})
+      get copyWith => _copyWith;
 
   CodeScanningAutofixCommitsResponse _copyWith({
     Object? targetRef = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => CodeScanningAutofixCommitsResponse(
-    targetRef: identical(targetRef, sdkOmittedValue) ? this.targetRef : targetRef as String?,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
-  );
+  }) =>
+      CodeScanningAutofixCommitsResponse(
+        targetRef: identical(targetRef, sdkOmittedValue)
+            ? this.targetRef
+            : targetRef as String?,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
+      );
 
-  factory CodeScanningAutofixCommitsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningAutofixCommitsResponse(
-    targetRef: json['target_ref'] as String?,
-    sha: json['sha'] as String?,
-  ), json);
+  factory CodeScanningAutofixCommitsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningAutofixCommitsResponse(
+            targetRef: json['target_ref'] as String?,
+            sha: json['sha'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (targetRef case final value?) 'target_ref': value,
-    if (sha case final value?) 'sha': value,
-  };
+        if (targetRef case final value?) 'target_ref': value,
+        if (sha case final value?) 'sha': value,
+      };
 }
 
 // CodeScanningAutofixDescription = String
@@ -119,12 +155,12 @@ class CodeScanningAutofixCommitsResponse implements SdkJsonModel {
 
 /// The status of an autofix.
 final class CodeScanningAutofixStatus {
-
   final String value;
 
   const CodeScanningAutofixStatus._(this.value);
 
-  factory CodeScanningAutofixStatus.fromJson(String value) => CodeScanningAutofixStatus._(value);
+  factory CodeScanningAutofixStatus.fromJson(String value) =>
+      CodeScanningAutofixStatus._(value);
 
   static const pending = CodeScanningAutofixStatus._('pending');
   static const error = CodeScanningAutofixStatus._('error');
@@ -133,10 +169,13 @@ final class CodeScanningAutofixStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CodeScanningAutofixStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CodeScanningAutofixStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

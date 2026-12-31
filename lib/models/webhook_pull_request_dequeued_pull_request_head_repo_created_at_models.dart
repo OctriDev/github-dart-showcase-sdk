@@ -4,25 +4,36 @@
 part of 'webhook_pull_request_dequeued_pull_request_head_repo_created_at.dart';
 
 // webhook_pull_request_dequeued_pull_request_head_repo_created_at domain models
-sealed class WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAt extends SdkUnion {
+sealed class WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAt
+    extends SdkUnion {
   const WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAt();
-  factory WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAtString(json); }
-    if (json is num) { return WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAt");
+  factory WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAtString(json);
+    }
+    if (json is num) {
+      return WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAt");
   }
 }
 
 final class WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAtInt
-  extends WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAt {
   final int value;
   const WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAtString
-  extends WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAt {
   final String value;
-  const WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestDequeuedPullRequestHeadRepoCreatedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

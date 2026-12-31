@@ -5,24 +5,27 @@ part of 'copilot_spaces.dart';
 
 // copilot_spaces domain models
 final class CopilotSpacesRemoveCollaboratorForUserActorType {
-
   final String value;
 
   const CopilotSpacesRemoveCollaboratorForUserActorType._(this.value);
 
-  factory CopilotSpacesRemoveCollaboratorForUserActorType.fromJson(String value) =>
-    CopilotSpacesRemoveCollaboratorForUserActorType._(value);
+  factory CopilotSpacesRemoveCollaboratorForUserActorType.fromJson(
+          String value) =>
+      CopilotSpacesRemoveCollaboratorForUserActorType._(value);
 
   static const user = CopilotSpacesRemoveCollaboratorForUserActorType._('User');
   static const team = CopilotSpacesRemoveCollaboratorForUserActorType._('Team');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CopilotSpacesRemoveCollaboratorForUserActorType && other.value == value;
+  bool operator ==(Object other) =>
+      other is CopilotSpacesRemoveCollaboratorForUserActorType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

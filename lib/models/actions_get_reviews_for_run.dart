@@ -8,16 +8,22 @@ part of 'actions.dart';
 class EnvironmentApprovalsEnvironmentsItem implements SdkJsonModel {
   /// The id of the environment.
   final int? id;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// The name of the environment.
   final String? name;
+
   /// Optional `string` value serialized in the `url` wire field.
   final String? url;
+
   /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// The time that the environment was created, in ISO 8601 format.
   final String? createdAt;
+
   /// The time that the environment was last updated, in ISO 8601 format.
   final String? updatedAt;
 
@@ -49,47 +55,62 @@ class EnvironmentApprovalsEnvironmentsItem implements SdkJsonModel {
     Object? htmlUrl = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => EnvironmentApprovalsEnvironmentsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      EnvironmentApprovalsEnvironmentsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory EnvironmentApprovalsEnvironmentsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EnvironmentApprovalsEnvironmentsItem(
-    id: (json['id'] as num?)?.toInt(),
-    nodeId: json['node_id'] as String?,
-    name: json['name'] as String?,
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory EnvironmentApprovalsEnvironmentsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnvironmentApprovalsEnvironmentsItem(
+            id: (json['id'] as num?)?.toInt(),
+            nodeId: json['node_id'] as String?,
+            name: json['name'] as String?,
+            url: json['url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (name case final value?) 'name': value,
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (name case final value?) 'name': value,
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// An entry in the reviews log for environment deployments
 class EnvironmentApprovals implements SdkJsonModel {
   /// The list of environments that were approved or rejected
   final List<EnvironmentApprovalsEnvironmentsItem> environments;
+
   /// Whether deployment to the environment(s) was approved or rejected or pending (with comments)
   final EnvironmentApprovalsState state;
+
   /// A GitHub user.
   final SimpleUser user;
+
   /// The comment submitted with the deployment review
   final String comment;
 
@@ -112,39 +133,55 @@ class EnvironmentApprovals implements SdkJsonModel {
     Object? state = sdkOmittedValue,
     Object? user = sdkOmittedValue,
     Object? comment = sdkOmittedValue,
-  }) => EnvironmentApprovals(
-    environments: identical(
-      environments,
-      sdkOmittedValue,
-    ) ? this.environments : environments as List<EnvironmentApprovalsEnvironmentsItem>,
-    state: identical(state, sdkOmittedValue) ? this.state : state as EnvironmentApprovalsState,
-    user: identical(user, sdkOmittedValue) ? this.user : user as SimpleUser,
-    comment: identical(comment, sdkOmittedValue) ? this.comment : comment as String,
-  );
+  }) =>
+      EnvironmentApprovals(
+        environments: identical(
+          environments,
+          sdkOmittedValue,
+        )
+            ? this.environments
+            : environments as List<EnvironmentApprovalsEnvironmentsItem>,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as EnvironmentApprovalsState,
+        user: identical(user, sdkOmittedValue) ? this.user : user as SimpleUser,
+        comment: identical(comment, sdkOmittedValue)
+            ? this.comment
+            : comment as String,
+      );
 
-  factory EnvironmentApprovals.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EnvironmentApprovals(
-    environments: sdkRequired<List<EnvironmentApprovalsEnvironmentsItem>>(
-      (json['environments'] as List?)?.map(
-        (e) => EnvironmentApprovalsEnvironmentsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'environments',
-    ),
-    state: sdkRequired<EnvironmentApprovalsState>(
-      json['state'] != null ? EnvironmentApprovalsState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    user: sdkRequired<SimpleUser>(
-      json['user'] != null ? SimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-      'user',
-    ),
-    comment: sdkRequired<String>(json['comment'] as String?, 'comment'),
-  ), json);
+  factory EnvironmentApprovals.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnvironmentApprovals(
+            environments:
+                sdkRequired<List<EnvironmentApprovalsEnvironmentsItem>>(
+              (json['environments'] as List?)
+                  ?.map((e) => EnvironmentApprovalsEnvironmentsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'environments',
+            ),
+            state: sdkRequired<EnvironmentApprovalsState>(
+              json['state'] != null
+                  ? EnvironmentApprovalsState.fromJson(json['state'] as String)
+                  : null,
+              'state',
+            ),
+            user: sdkRequired<SimpleUser>(
+              json['user'] != null
+                  ? SimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+                  : null,
+              'user',
+            ),
+            comment: sdkRequired<String>(json['comment'] as String?, 'comment'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'environments': environments.map((item) => item.toJson()).toList(),
-    'state': state.toJson(),
-    'user': user.toJson(),
-    'comment': comment,
-  };
+        'environments': environments.map((item) => item.toJson()).toList(),
+        'state': state.toJson(),
+        'user': user.toJson(),
+        'comment': comment,
+      };
 }

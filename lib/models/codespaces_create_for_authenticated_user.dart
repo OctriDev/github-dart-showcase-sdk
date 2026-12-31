@@ -4,31 +4,43 @@
 part of 'codespaces.dart';
 
 // codespaces domain models
-class CodespacesCreateForAuthenticatedUserBodyWithRepositoryId implements SdkJsonModel {
+class CodespacesCreateForAuthenticatedUserBodyWithRepositoryId
+    implements SdkJsonModel {
   /// Repository id for this codespace
   final int repositoryId;
+
   /// Git ref (typically a branch name) for this codespace
   final String? ref;
+
   /// The requested location for a new codespace. Best efforts are made to respect this upon creation. Assigned by IP if
   /// not provided.
   final String? location;
+
   /// The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces
   /// `location`, which is closing down.
   final CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeo? geo;
+
   /// IP for location auto-detection when proxying a request
   final String? clientIp;
+
   /// Machine type to use for this codespace
   final String? machine;
+
   /// Path to devcontainer.json config to use for this codespace
   final String? devcontainerPath;
+
   /// Whether to authorize requested permissions from devcontainer.json
   final bool? multiRepoPermissionsOptOut;
+
   /// Working directory for this codespace
   final String? workingDirectory;
+
   /// Time in minutes before codespace stops from inactivity
   final int? idleTimeoutMinutes;
+
   /// Display name for this codespace
   final String? displayName;
+
   /// Duration in minutes after codespace has gone idle in which it will be deleted. Must be integer minutes between 0
   /// and 43200 (30 days).
   final int? retentionPeriodMinutes;
@@ -76,78 +88,113 @@ class CodespacesCreateForAuthenticatedUserBodyWithRepositoryId implements SdkJso
     Object? idleTimeoutMinutes = sdkOmittedValue,
     Object? displayName = sdkOmittedValue,
     Object? retentionPeriodMinutes = sdkOmittedValue,
-  }) => CodespacesCreateForAuthenticatedUserBodyWithRepositoryId(
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
-    location: identical(location, sdkOmittedValue) ? this.location : location as String?,
-    geo: identical(
-      geo,
-      sdkOmittedValue,
-    ) ? this.geo : geo as CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeo?,
-    clientIp: identical(clientIp, sdkOmittedValue) ? this.clientIp : clientIp as String?,
-    machine: identical(machine, sdkOmittedValue) ? this.machine : machine as String?,
-    devcontainerPath: identical(
-      devcontainerPath,
-      sdkOmittedValue,
-    ) ? this.devcontainerPath : devcontainerPath as String?,
-    multiRepoPermissionsOptOut: identical(
-      multiRepoPermissionsOptOut,
-      sdkOmittedValue,
-    ) ? this.multiRepoPermissionsOptOut : multiRepoPermissionsOptOut as bool?,
-    workingDirectory: identical(
-      workingDirectory,
-      sdkOmittedValue,
-    ) ? this.workingDirectory : workingDirectory as String?,
-    idleTimeoutMinutes: identical(
-      idleTimeoutMinutes,
-      sdkOmittedValue,
-    ) ? this.idleTimeoutMinutes : idleTimeoutMinutes as int?,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    retentionPeriodMinutes: identical(
-      retentionPeriodMinutes,
-      sdkOmittedValue,
-    ) ? this.retentionPeriodMinutes : retentionPeriodMinutes as int?,
-  );
+  }) =>
+      CodespacesCreateForAuthenticatedUserBodyWithRepositoryId(
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
+        location: identical(location, sdkOmittedValue)
+            ? this.location
+            : location as String?,
+        geo: identical(
+          geo,
+          sdkOmittedValue,
+        )
+            ? this.geo
+            : geo
+                as CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeo?,
+        clientIp: identical(clientIp, sdkOmittedValue)
+            ? this.clientIp
+            : clientIp as String?,
+        machine: identical(machine, sdkOmittedValue)
+            ? this.machine
+            : machine as String?,
+        devcontainerPath: identical(
+          devcontainerPath,
+          sdkOmittedValue,
+        )
+            ? this.devcontainerPath
+            : devcontainerPath as String?,
+        multiRepoPermissionsOptOut: identical(
+          multiRepoPermissionsOptOut,
+          sdkOmittedValue,
+        )
+            ? this.multiRepoPermissionsOptOut
+            : multiRepoPermissionsOptOut as bool?,
+        workingDirectory: identical(
+          workingDirectory,
+          sdkOmittedValue,
+        )
+            ? this.workingDirectory
+            : workingDirectory as String?,
+        idleTimeoutMinutes: identical(
+          idleTimeoutMinutes,
+          sdkOmittedValue,
+        )
+            ? this.idleTimeoutMinutes
+            : idleTimeoutMinutes as int?,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        retentionPeriodMinutes: identical(
+          retentionPeriodMinutes,
+          sdkOmittedValue,
+        )
+            ? this.retentionPeriodMinutes
+            : retentionPeriodMinutes as int?,
+      );
 
-  factory CodespacesCreateForAuthenticatedUserBodyWithRepositoryId.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesCreateForAuthenticatedUserBodyWithRepositoryId(
-    repositoryId: sdkRequired<int>((json['repository_id'] as num?)?.toInt(), 'repository_id'),
-    ref: json['ref'] as String?,
-    location: json['location'] as String?,
-    geo: json['geo'] != null
-      ? CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeo.fromJson(json['geo'] as String)
-      : null,
-    clientIp: json['client_ip'] as String?,
-    machine: json['machine'] as String?,
-    devcontainerPath: json['devcontainer_path'] as String?,
-    multiRepoPermissionsOptOut: json['multi_repo_permissions_opt_out'] as bool?,
-    workingDirectory: json['working_directory'] as String?,
-    idleTimeoutMinutes: (json['idle_timeout_minutes'] as num?)?.toInt(),
-    displayName: json['display_name'] as String?,
-    retentionPeriodMinutes: (json['retention_period_minutes'] as num?)?.toInt(),
-  ), json);
+  factory CodespacesCreateForAuthenticatedUserBodyWithRepositoryId.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesCreateForAuthenticatedUserBodyWithRepositoryId(
+            repositoryId: sdkRequired<int>(
+                (json['repository_id'] as num?)?.toInt(), 'repository_id'),
+            ref: json['ref'] as String?,
+            location: json['location'] as String?,
+            geo: json['geo'] != null
+                ? CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeo
+                    .fromJson(json['geo'] as String)
+                : null,
+            clientIp: json['client_ip'] as String?,
+            machine: json['machine'] as String?,
+            devcontainerPath: json['devcontainer_path'] as String?,
+            multiRepoPermissionsOptOut:
+                json['multi_repo_permissions_opt_out'] as bool?,
+            workingDirectory: json['working_directory'] as String?,
+            idleTimeoutMinutes: (json['idle_timeout_minutes'] as num?)?.toInt(),
+            displayName: json['display_name'] as String?,
+            retentionPeriodMinutes:
+                (json['retention_period_minutes'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_id': repositoryId,
-    if (ref case final value?) 'ref': value,
-    if (location case final value?) 'location': value,
-    if (geo case final value?) 'geo': value.toJson(),
-    if (clientIp case final value?) 'client_ip': value,
-    if (machine case final value?) 'machine': value,
-    if (devcontainerPath case final value?) 'devcontainer_path': value,
-    if (multiRepoPermissionsOptOut case final value?) 'multi_repo_permissions_opt_out': value,
-    if (workingDirectory case final value?) 'working_directory': value,
-    if (idleTimeoutMinutes case final value?) 'idle_timeout_minutes': value,
-    if (displayName case final value?) 'display_name': value,
-    if (retentionPeriodMinutes case final value?) 'retention_period_minutes': value,
-  };
+        'repository_id': repositoryId,
+        if (ref case final value?) 'ref': value,
+        if (location case final value?) 'location': value,
+        if (geo case final value?) 'geo': value.toJson(),
+        if (clientIp case final value?) 'client_ip': value,
+        if (machine case final value?) 'machine': value,
+        if (devcontainerPath case final value?) 'devcontainer_path': value,
+        if (multiRepoPermissionsOptOut case final value?)
+          'multi_repo_permissions_opt_out': value,
+        if (workingDirectory case final value?) 'working_directory': value,
+        if (idleTimeoutMinutes case final value?) 'idle_timeout_minutes': value,
+        if (displayName case final value?) 'display_name': value,
+        if (retentionPeriodMinutes case final value?)
+          'retention_period_minutes': value,
+      };
 }
 
 /// Pull request number for this codespace
-class CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest implements SdkJsonModel {
+class CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest
+    implements SdkJsonModel {
   /// Pull request number
   final int pullRequestNumber;
+
   /// Repository id for this codespace
   final int repositoryId;
 
@@ -164,42 +211,61 @@ class CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest impleme
   CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest _copyWith({
     Object? pullRequestNumber = sdkOmittedValue,
     Object? repositoryId = sdkOmittedValue,
-  }) => CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest(
-    pullRequestNumber: identical(
-      pullRequestNumber,
-      sdkOmittedValue,
-    ) ? this.pullRequestNumber : pullRequestNumber as int,
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int,
-  );
+  }) =>
+      CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest(
+        pullRequestNumber: identical(
+          pullRequestNumber,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestNumber
+            : pullRequestNumber as int,
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int,
+      );
 
-  factory CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest(
-    pullRequestNumber: sdkRequired<int>((json['pull_request_number'] as num?)?.toInt(), 'pull_request_number'),
-    repositoryId: sdkRequired<int>((json['repository_id'] as num?)?.toInt(), 'repository_id'),
-  ), json);
+  factory CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest(
+            pullRequestNumber: sdkRequired<int>(
+                (json['pull_request_number'] as num?)?.toInt(),
+                'pull_request_number'),
+            repositoryId: sdkRequired<int>(
+                (json['repository_id'] as num?)?.toInt(), 'repository_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pull_request_number': pullRequestNumber,
-    'repository_id': repositoryId,
-  };
+        'pull_request_number': pullRequestNumber,
+        'repository_id': repositoryId,
+      };
 }
 
-class CodespacesCreateForAuthenticatedUserBodyWithPullRequest implements SdkJsonModel {
+class CodespacesCreateForAuthenticatedUserBodyWithPullRequest
+    implements SdkJsonModel {
   /// Pull request number for this codespace
-  final CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest pullRequest;
+  final CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest
+      pullRequest;
+
   /// The requested location for a new codespace. Best efforts are made to respect this upon creation. Assigned by IP if
   /// not provided.
   final String? location;
+
   /// The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces
   /// `location`, which is closing down.
   final CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeo? geo;
+
   /// Machine type to use for this codespace
   final String? machine;
+
   /// Path to devcontainer.json config to use for this codespace
   final String? devcontainerPath;
+
   /// Working directory for this codespace
   final String? workingDirectory;
+
   /// Time in minutes before codespace stops from inactivity
   final int? idleTimeoutMinutes;
 
@@ -214,7 +280,8 @@ class CodespacesCreateForAuthenticatedUserBodyWithPullRequest implements SdkJson
   });
 
   CodespacesCreateForAuthenticatedUserBodyWithPullRequest Function({
-    CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest pullRequest,
+    CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest
+        pullRequest,
     String? location,
     CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeo? geo,
     String? machine,
@@ -231,59 +298,82 @@ class CodespacesCreateForAuthenticatedUserBodyWithPullRequest implements SdkJson
     Object? devcontainerPath = sdkOmittedValue,
     Object? workingDirectory = sdkOmittedValue,
     Object? idleTimeoutMinutes = sdkOmittedValue,
-  }) => CodespacesCreateForAuthenticatedUserBodyWithPullRequest(
-    pullRequest: identical(
-      pullRequest,
-      sdkOmittedValue,
-    ) ? this.pullRequest : pullRequest as CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest,
-    location: identical(location, sdkOmittedValue) ? this.location : location as String?,
-    geo: identical(
-      geo,
-      sdkOmittedValue,
-    ) ? this.geo : geo as CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeo?,
-    machine: identical(machine, sdkOmittedValue) ? this.machine : machine as String?,
-    devcontainerPath: identical(
-      devcontainerPath,
-      sdkOmittedValue,
-    ) ? this.devcontainerPath : devcontainerPath as String?,
-    workingDirectory: identical(
-      workingDirectory,
-      sdkOmittedValue,
-    ) ? this.workingDirectory : workingDirectory as String?,
-    idleTimeoutMinutes: identical(
-      idleTimeoutMinutes,
-      sdkOmittedValue,
-    ) ? this.idleTimeoutMinutes : idleTimeoutMinutes as int?,
-  );
+  }) =>
+      CodespacesCreateForAuthenticatedUserBodyWithPullRequest(
+        pullRequest: identical(
+          pullRequest,
+          sdkOmittedValue,
+        )
+            ? this.pullRequest
+            : pullRequest
+                as CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest,
+        location: identical(location, sdkOmittedValue)
+            ? this.location
+            : location as String?,
+        geo: identical(
+          geo,
+          sdkOmittedValue,
+        )
+            ? this.geo
+            : geo
+                as CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeo?,
+        machine: identical(machine, sdkOmittedValue)
+            ? this.machine
+            : machine as String?,
+        devcontainerPath: identical(
+          devcontainerPath,
+          sdkOmittedValue,
+        )
+            ? this.devcontainerPath
+            : devcontainerPath as String?,
+        workingDirectory: identical(
+          workingDirectory,
+          sdkOmittedValue,
+        )
+            ? this.workingDirectory
+            : workingDirectory as String?,
+        idleTimeoutMinutes: identical(
+          idleTimeoutMinutes,
+          sdkOmittedValue,
+        )
+            ? this.idleTimeoutMinutes
+            : idleTimeoutMinutes as int?,
+      );
 
-  factory CodespacesCreateForAuthenticatedUserBodyWithPullRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesCreateForAuthenticatedUserBodyWithPullRequest(
-    pullRequest: sdkRequired<CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest>(
-      json['pull_request'] != null ? CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest.fromJson(
-        json['pull_request'] as Map<String, dynamic>
-      ) : null,
-      'pull_request',
-    ),
-    location: json['location'] as String?,
-    geo: json['geo'] != null
-      ? CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeo.fromJson(json['geo'] as String)
-      : null,
-    machine: json['machine'] as String?,
-    devcontainerPath: json['devcontainer_path'] as String?,
-    workingDirectory: json['working_directory'] as String?,
-    idleTimeoutMinutes: (json['idle_timeout_minutes'] as num?)?.toInt(),
-  ), json);
+  factory CodespacesCreateForAuthenticatedUserBodyWithPullRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesCreateForAuthenticatedUserBodyWithPullRequest(
+            pullRequest: sdkRequired<
+                CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest>(
+              json['pull_request'] != null
+                  ? CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest
+                      .fromJson(json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+            location: json['location'] as String?,
+            geo: json['geo'] != null
+                ? CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeo
+                    .fromJson(json['geo'] as String)
+                : null,
+            machine: json['machine'] as String?,
+            devcontainerPath: json['devcontainer_path'] as String?,
+            workingDirectory: json['working_directory'] as String?,
+            idleTimeoutMinutes: (json['idle_timeout_minutes'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pull_request': pullRequest.toJson(),
-    if (location case final value?) 'location': value,
-    if (geo case final value?) 'geo': value.toJson(),
-    if (machine case final value?) 'machine': value,
-    if (devcontainerPath case final value?) 'devcontainer_path': value,
-    if (workingDirectory case final value?) 'working_directory': value,
-    if (idleTimeoutMinutes case final value?) 'idle_timeout_minutes': value,
-  };
+        'pull_request': pullRequest.toJson(),
+        if (location case final value?) 'location': value,
+        if (geo case final value?) 'geo': value.toJson(),
+        if (machine case final value?) 'machine': value,
+        if (devcontainerPath case final value?) 'devcontainer_path': value,
+        if (workingDirectory case final value?) 'working_directory': value,
+        if (idleTimeoutMinutes case final value?) 'idle_timeout_minutes': value,
+      };
 }
 
 sealed class CodespacesCreateForAuthenticatedUserBody extends SdkUnion {
@@ -291,42 +381,53 @@ sealed class CodespacesCreateForAuthenticatedUserBody extends SdkUnion {
   factory CodespacesCreateForAuthenticatedUserBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = CodespacesCreateForAuthenticatedUserBodyWithRepositoryId.fromJson(json);
+        final value =
+            CodespacesCreateForAuthenticatedUserBodyWithRepositoryId.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdModel(value);
+          return CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = CodespacesCreateForAuthenticatedUserBodyWithPullRequest.fromJson(json);
+        final value =
+            CodespacesCreateForAuthenticatedUserBodyWithPullRequest.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CodespacesCreateForAuthenticatedUserBodyWithPullRequestModel(value);
+          return CodespacesCreateForAuthenticatedUserBodyWithPullRequestModel(
+              value);
         }
       } catch (_) {}
     }
     try {
       return CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdModel(
-        CodespacesCreateForAuthenticatedUserBodyWithRepositoryId.fromJson(json as Map<String, dynamic>)
-      );
+          CodespacesCreateForAuthenticatedUserBodyWithRepositoryId.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CodespacesCreateForAuthenticatedUserBodyWithPullRequestModel(
-        CodespacesCreateForAuthenticatedUserBodyWithPullRequest.fromJson(json as Map<String, dynamic>)
-      );
+          CodespacesCreateForAuthenticatedUserBodyWithPullRequest.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for CodespacesCreateForAuthenticatedUserBody");
+    throw FormatException(
+        "No variant matched for CodespacesCreateForAuthenticatedUserBody");
   }
 }
 
 final class CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdModel
-  extends CodespacesCreateForAuthenticatedUserBody {
+    extends CodespacesCreateForAuthenticatedUserBody {
   final CodespacesCreateForAuthenticatedUserBodyWithRepositoryId value;
-  const CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CodespacesCreateForAuthenticatedUserBodyWithPullRequestModel
-  extends CodespacesCreateForAuthenticatedUserBody {
+    extends CodespacesCreateForAuthenticatedUserBody {
   final CodespacesCreateForAuthenticatedUserBodyWithPullRequest value;
-  const CodespacesCreateForAuthenticatedUserBodyWithPullRequestModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const CodespacesCreateForAuthenticatedUserBodyWithPullRequestModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

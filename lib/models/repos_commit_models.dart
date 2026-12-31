@@ -8,65 +8,86 @@ part of 'repos_commit.dart';
 class CommitActivity implements SdkJsonModel {
   /// Required array value serialized in the `days` wire field.
   final List<int> days;
+
   /// Required `integer` value serialized in the `total` wire field.
   final int total;
+
   /// Required `integer` value serialized in the `week` wire field.
   final int week;
 
-  const CommitActivity({required this.days, required this.total, required this.week});
+  const CommitActivity(
+      {required this.days, required this.total, required this.week});
 
-  CommitActivity Function({List<int> days, int total, int week}) get copyWith => _copyWith;
+  CommitActivity Function({List<int> days, int total, int week}) get copyWith =>
+      _copyWith;
 
   CommitActivity _copyWith({
     Object? days = sdkOmittedValue,
     Object? total = sdkOmittedValue,
     Object? week = sdkOmittedValue,
-  }) => CommitActivity(
-    days: identical(days, sdkOmittedValue) ? this.days : days as List<int>,
-    total: identical(total, sdkOmittedValue) ? this.total : total as int,
-    week: identical(week, sdkOmittedValue) ? this.week : week as int,
-  );
+  }) =>
+      CommitActivity(
+        days: identical(days, sdkOmittedValue) ? this.days : days as List<int>,
+        total: identical(total, sdkOmittedValue) ? this.total : total as int,
+        week: identical(week, sdkOmittedValue) ? this.week : week as int,
+      );
 
-  factory CommitActivity.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CommitActivity(
-    days: sdkRequired<List<int>>((json['days'] as List?)?.map((e) => (e as num).toInt()).toList(), 'days'),
-    total: sdkRequired<int>((json['total'] as num?)?.toInt(), 'total'),
-    week: sdkRequired<int>((json['week'] as num?)?.toInt(), 'week'),
-  ), json);
+  factory CommitActivity.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CommitActivity(
+        days: sdkRequired<List<int>>(
+            (json['days'] as List?)?.map((e) => (e as num).toInt()).toList(),
+            'days'),
+        total: sdkRequired<int>((json['total'] as num?)?.toInt(), 'total'),
+        week: sdkRequired<int>((json['week'] as num?)?.toInt(), 'week'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'days': days,
-    'total': total,
-    'week': week,
-  };
+        'days': days,
+        'total': total,
+        'week': week,
+      };
 }
 
 /// Commit Comparison
 class CommitComparison implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Required `uri`-formatted value serialized in the `permalink_url` wire field.
   final String permalinkUrl;
+
   /// Required `uri`-formatted value serialized in the `diff_url` wire field.
   final String diffUrl;
+
   /// Required `uri`-formatted value serialized in the `patch_url` wire field.
   final String patchUrl;
+
   /// Commit
   final Commit baseCommit;
+
   /// Commit
   final Commit mergeBaseCommit;
+
   /// Required enumerated value serialized in the `status` wire field.
   final CommitComparisonStatus status;
+
   /// Required `integer` value serialized in the `ahead_by` wire field.
   final int aheadBy;
+
   /// Required `integer` value serialized in the `behind_by` wire field.
   final int behindBy;
+
   /// Required `integer` value serialized in the `total_commits` wire field.
   final int totalCommits;
+
   /// Required array value serialized in the `commits` wire field.
   final List<Commit> commits;
+
   /// Optional array value serialized in the `files` wire field.
   final List<DiffEntry>? files;
 
@@ -116,64 +137,110 @@ class CommitComparison implements SdkJsonModel {
     Object? totalCommits = sdkOmittedValue,
     Object? commits = sdkOmittedValue,
     Object? files = sdkOmittedValue,
-  }) => CommitComparison(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    permalinkUrl: identical(permalinkUrl, sdkOmittedValue) ? this.permalinkUrl : permalinkUrl as String,
-    diffUrl: identical(diffUrl, sdkOmittedValue) ? this.diffUrl : diffUrl as String,
-    patchUrl: identical(patchUrl, sdkOmittedValue) ? this.patchUrl : patchUrl as String,
-    baseCommit: identical(baseCommit, sdkOmittedValue) ? this.baseCommit : baseCommit as Commit,
-    mergeBaseCommit: identical(mergeBaseCommit, sdkOmittedValue) ? this.mergeBaseCommit : mergeBaseCommit as Commit,
-    status: identical(status, sdkOmittedValue) ? this.status : status as CommitComparisonStatus,
-    aheadBy: identical(aheadBy, sdkOmittedValue) ? this.aheadBy : aheadBy as int,
-    behindBy: identical(behindBy, sdkOmittedValue) ? this.behindBy : behindBy as int,
-    totalCommits: identical(totalCommits, sdkOmittedValue) ? this.totalCommits : totalCommits as int,
-    commits: identical(commits, sdkOmittedValue) ? this.commits : commits as List<Commit>,
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<DiffEntry>?,
-  );
+  }) =>
+      CommitComparison(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        permalinkUrl: identical(permalinkUrl, sdkOmittedValue)
+            ? this.permalinkUrl
+            : permalinkUrl as String,
+        diffUrl: identical(diffUrl, sdkOmittedValue)
+            ? this.diffUrl
+            : diffUrl as String,
+        patchUrl: identical(patchUrl, sdkOmittedValue)
+            ? this.patchUrl
+            : patchUrl as String,
+        baseCommit: identical(baseCommit, sdkOmittedValue)
+            ? this.baseCommit
+            : baseCommit as Commit,
+        mergeBaseCommit: identical(mergeBaseCommit, sdkOmittedValue)
+            ? this.mergeBaseCommit
+            : mergeBaseCommit as Commit,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as CommitComparisonStatus,
+        aheadBy:
+            identical(aheadBy, sdkOmittedValue) ? this.aheadBy : aheadBy as int,
+        behindBy: identical(behindBy, sdkOmittedValue)
+            ? this.behindBy
+            : behindBy as int,
+        totalCommits: identical(totalCommits, sdkOmittedValue)
+            ? this.totalCommits
+            : totalCommits as int,
+        commits: identical(commits, sdkOmittedValue)
+            ? this.commits
+            : commits as List<Commit>,
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<DiffEntry>?,
+      );
 
-  factory CommitComparison.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CommitComparison(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    permalinkUrl: sdkRequired<String>(json['permalink_url'] as String?, 'permalink_url'),
-    diffUrl: sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
-    patchUrl: sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
-    baseCommit: sdkRequired<Commit>(
-      json['base_commit'] != null ? Commit.fromJson(json['base_commit'] as Map<String, dynamic>) : null,
-      'base_commit',
-    ),
-    mergeBaseCommit: sdkRequired<Commit>(
-      json['merge_base_commit'] != null ? Commit.fromJson(json['merge_base_commit'] as Map<String, dynamic>) : null,
-      'merge_base_commit',
-    ),
-    status: sdkRequired<CommitComparisonStatus>(
-      json['status'] != null ? CommitComparisonStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    aheadBy: sdkRequired<int>((json['ahead_by'] as num?)?.toInt(), 'ahead_by'),
-    behindBy: sdkRequired<int>((json['behind_by'] as num?)?.toInt(), 'behind_by'),
-    totalCommits: sdkRequired<int>((json['total_commits'] as num?)?.toInt(), 'total_commits'),
-    commits: sdkRequired<List<Commit>>(
-      (json['commits'] as List?)?.map((e) => Commit.fromJson(e as Map<String, dynamic>)).toList(),
-      'commits',
-    ),
-    files: (json['files'] as List?)?.map((e) => DiffEntry.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory CommitComparison.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CommitComparison(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            permalinkUrl: sdkRequired<String>(
+                json['permalink_url'] as String?, 'permalink_url'),
+            diffUrl:
+                sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
+            patchUrl:
+                sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
+            baseCommit: sdkRequired<Commit>(
+              json['base_commit'] != null
+                  ? Commit.fromJson(json['base_commit'] as Map<String, dynamic>)
+                  : null,
+              'base_commit',
+            ),
+            mergeBaseCommit: sdkRequired<Commit>(
+              json['merge_base_commit'] != null
+                  ? Commit.fromJson(
+                      json['merge_base_commit'] as Map<String, dynamic>)
+                  : null,
+              'merge_base_commit',
+            ),
+            status: sdkRequired<CommitComparisonStatus>(
+              json['status'] != null
+                  ? CommitComparisonStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            aheadBy: sdkRequired<int>(
+                (json['ahead_by'] as num?)?.toInt(), 'ahead_by'),
+            behindBy: sdkRequired<int>(
+                (json['behind_by'] as num?)?.toInt(), 'behind_by'),
+            totalCommits: sdkRequired<int>(
+                (json['total_commits'] as num?)?.toInt(), 'total_commits'),
+            commits: sdkRequired<List<Commit>>(
+              (json['commits'] as List?)
+                  ?.map((e) => Commit.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'commits',
+            ),
+            files: (json['files'] as List?)
+                ?.map((e) => DiffEntry.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'html_url': htmlUrl,
-    'permalink_url': permalinkUrl,
-    'diff_url': diffUrl,
-    'patch_url': patchUrl,
-    'base_commit': baseCommit.toJson(),
-    'merge_base_commit': mergeBaseCommit.toJson(),
-    'status': status.toJson(),
-    'ahead_by': aheadBy,
-    'behind_by': behindBy,
-    'total_commits': totalCommits,
-    'commits': commits.map((item) => item.toJson()).toList(),
-    if (files case final value?) 'files': value.map((item) => item.toJson()).toList(),
-  };
+        'url': url,
+        'html_url': htmlUrl,
+        'permalink_url': permalinkUrl,
+        'diff_url': diffUrl,
+        'patch_url': patchUrl,
+        'base_commit': baseCommit.toJson(),
+        'merge_base_commit': mergeBaseCommit.toJson(),
+        'status': status.toJson(),
+        'ahead_by': aheadBy,
+        'behind_by': behindBy,
+        'total_commits': totalCommits,
+        'commits': commits.map((item) => item.toJson()).toList(),
+        if (files case final value?)
+          'files': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -9,23 +9,29 @@ class ActivityMarkNotificationsAsReadResponse implements SdkJsonModel {
 
   const ActivityMarkNotificationsAsReadResponse({this.message});
 
-  ActivityMarkNotificationsAsReadResponse Function({String? message}) get copyWith => _copyWith;
+  ActivityMarkNotificationsAsReadResponse Function({String? message})
+      get copyWith => _copyWith;
 
   ActivityMarkNotificationsAsReadResponse _copyWith(
-    {Object? message = sdkOmittedValue}
-  ) => ActivityMarkNotificationsAsReadResponse(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+          {Object? message = sdkOmittedValue}) =>
+      ActivityMarkNotificationsAsReadResponse(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory ActivityMarkNotificationsAsReadResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActivityMarkNotificationsAsReadResponse(
-    message: json['message'] as String?,
-  ), json);
+  factory ActivityMarkNotificationsAsReadResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActivityMarkNotificationsAsReadResponse(
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-  };
+        if (message case final value?) 'message': value,
+      };
 }
 
 class ActivitySetThreadSubscriptionRequestBody implements SdkJsonModel {
@@ -34,23 +40,29 @@ class ActivitySetThreadSubscriptionRequestBody implements SdkJsonModel {
 
   const ActivitySetThreadSubscriptionRequestBody({this.ignored});
 
-  ActivitySetThreadSubscriptionRequestBody Function({bool? ignored}) get copyWith => _copyWith;
+  ActivitySetThreadSubscriptionRequestBody Function({bool? ignored})
+      get copyWith => _copyWith;
 
   ActivitySetThreadSubscriptionRequestBody _copyWith(
-    {Object? ignored = sdkOmittedValue}
-  ) => ActivitySetThreadSubscriptionRequestBody(
-    ignored: identical(ignored, sdkOmittedValue) ? this.ignored : ignored as bool?,
-  );
+          {Object? ignored = sdkOmittedValue}) =>
+      ActivitySetThreadSubscriptionRequestBody(
+        ignored: identical(ignored, sdkOmittedValue)
+            ? this.ignored
+            : ignored as bool?,
+      );
 
-  factory ActivitySetThreadSubscriptionRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActivitySetThreadSubscriptionRequestBody(
-    ignored: json['ignored'] as bool?,
-  ), json);
+  factory ActivitySetThreadSubscriptionRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActivitySetThreadSubscriptionRequestBody(
+            ignored: json['ignored'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ignored case final value?) 'ignored': value,
-  };
+        if (ignored case final value?) 'ignored': value,
+      };
 }
 
 class ActivityMarkRepoNotificationsAsReadRequestBody implements SdkJsonModel {
@@ -61,23 +73,29 @@ class ActivityMarkRepoNotificationsAsReadRequestBody implements SdkJsonModel {
 
   const ActivityMarkRepoNotificationsAsReadRequestBody({this.lastReadAt});
 
-  ActivityMarkRepoNotificationsAsReadRequestBody Function({String? lastReadAt}) get copyWith => _copyWith;
+  ActivityMarkRepoNotificationsAsReadRequestBody Function({String? lastReadAt})
+      get copyWith => _copyWith;
 
   ActivityMarkRepoNotificationsAsReadRequestBody _copyWith(
-    {Object? lastReadAt = sdkOmittedValue}
-  ) => ActivityMarkRepoNotificationsAsReadRequestBody(
-    lastReadAt: identical(lastReadAt, sdkOmittedValue) ? this.lastReadAt : lastReadAt as String?,
-  );
+          {Object? lastReadAt = sdkOmittedValue}) =>
+      ActivityMarkRepoNotificationsAsReadRequestBody(
+        lastReadAt: identical(lastReadAt, sdkOmittedValue)
+            ? this.lastReadAt
+            : lastReadAt as String?,
+      );
 
-  factory ActivityMarkRepoNotificationsAsReadRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActivityMarkRepoNotificationsAsReadRequestBody(
-    lastReadAt: json['last_read_at'] as String?,
-  ), json);
+  factory ActivityMarkRepoNotificationsAsReadRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActivityMarkRepoNotificationsAsReadRequestBody(
+            lastReadAt: json['last_read_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (lastReadAt case final value?) 'last_read_at': value,
-  };
+        if (lastReadAt case final value?) 'last_read_at': value,
+      };
 }
 
 class ActivityMarkRepoNotificationsAsReadResponse implements SdkJsonModel {
@@ -86,27 +104,34 @@ class ActivityMarkRepoNotificationsAsReadResponse implements SdkJsonModel {
 
   const ActivityMarkRepoNotificationsAsReadResponse({this.message, this.url});
 
-  ActivityMarkRepoNotificationsAsReadResponse Function({String? message, String? url}) get copyWith => _copyWith;
+  ActivityMarkRepoNotificationsAsReadResponse Function(
+      {String? message, String? url}) get copyWith => _copyWith;
 
   ActivityMarkRepoNotificationsAsReadResponse _copyWith({
     Object? message = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => ActivityMarkRepoNotificationsAsReadResponse(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      ActivityMarkRepoNotificationsAsReadResponse(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory ActivityMarkRepoNotificationsAsReadResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActivityMarkRepoNotificationsAsReadResponse(
-    message: json['message'] as String?,
-    url: json['url'] as String?,
-  ), json);
+  factory ActivityMarkRepoNotificationsAsReadResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActivityMarkRepoNotificationsAsReadResponse(
+            message: json['message'] as String?,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-    if (url case final value?) 'url': value,
-  };
+        if (message case final value?) 'message': value,
+        if (url case final value?) 'url': value,
+      };
 }
 
 class ActivityGetStargazerCountForRepoResponse implements SdkJsonModel {
@@ -114,54 +139,68 @@ class ActivityGetStargazerCountForRepoResponse implements SdkJsonModel {
 
   const ActivityGetStargazerCountForRepoResponse({required this.count});
 
-  ActivityGetStargazerCountForRepoResponse Function({int count}) get copyWith => _copyWith;
+  ActivityGetStargazerCountForRepoResponse Function({int count}) get copyWith =>
+      _copyWith;
 
   ActivityGetStargazerCountForRepoResponse _copyWith(
-    {Object? count = sdkOmittedValue}
-  ) => ActivityGetStargazerCountForRepoResponse(
-    count: identical(count, sdkOmittedValue) ? this.count : count as int,
-  );
+          {Object? count = sdkOmittedValue}) =>
+      ActivityGetStargazerCountForRepoResponse(
+        count: identical(count, sdkOmittedValue) ? this.count : count as int,
+      );
 
-  factory ActivityGetStargazerCountForRepoResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActivityGetStargazerCountForRepoResponse(
-    count: sdkRequired<int>((json['count'] as num?)?.toInt(), 'count'),
-  ), json);
+  factory ActivityGetStargazerCountForRepoResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActivityGetStargazerCountForRepoResponse(
+            count: sdkRequired<int>((json['count'] as num?)?.toInt(), 'count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'count': count,
-  };
+        'count': count,
+      };
 }
 
 class ActivitySetRepoSubscriptionRequestBody implements SdkJsonModel {
   /// Determines if notifications should be received from this repository.
   final bool? subscribed;
+
   /// Determines if all notifications should be blocked from this repository.
   final bool? ignored;
 
   const ActivitySetRepoSubscriptionRequestBody({this.subscribed, this.ignored});
 
-  ActivitySetRepoSubscriptionRequestBody Function({bool? subscribed, bool? ignored}) get copyWith => _copyWith;
+  ActivitySetRepoSubscriptionRequestBody Function(
+      {bool? subscribed, bool? ignored}) get copyWith => _copyWith;
 
   ActivitySetRepoSubscriptionRequestBody _copyWith({
     Object? subscribed = sdkOmittedValue,
     Object? ignored = sdkOmittedValue,
-  }) => ActivitySetRepoSubscriptionRequestBody(
-    subscribed: identical(subscribed, sdkOmittedValue) ? this.subscribed : subscribed as bool?,
-    ignored: identical(ignored, sdkOmittedValue) ? this.ignored : ignored as bool?,
-  );
+  }) =>
+      ActivitySetRepoSubscriptionRequestBody(
+        subscribed: identical(subscribed, sdkOmittedValue)
+            ? this.subscribed
+            : subscribed as bool?,
+        ignored: identical(ignored, sdkOmittedValue)
+            ? this.ignored
+            : ignored as bool?,
+      );
 
-  factory ActivitySetRepoSubscriptionRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActivitySetRepoSubscriptionRequestBody(
-    subscribed: json['subscribed'] as bool?,
-    ignored: json['ignored'] as bool?,
-  ), json);
+  factory ActivitySetRepoSubscriptionRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActivitySetRepoSubscriptionRequestBody(
+            subscribed: json['subscribed'] as bool?,
+            ignored: json['ignored'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (subscribed case final value?) 'subscribed': value,
-    if (ignored case final value?) 'ignored': value,
-  };
+        if (subscribed case final value?) 'subscribed': value,
+        if (ignored case final value?) 'ignored': value,
+      };
 }
 
 class GistsCreateRequestBodyFilesValue implements SdkJsonModel {
@@ -170,31 +209,41 @@ class GistsCreateRequestBodyFilesValue implements SdkJsonModel {
 
   const GistsCreateRequestBodyFilesValue({required this.content});
 
-  GistsCreateRequestBodyFilesValue Function({String content}) get copyWith => _copyWith;
+  GistsCreateRequestBodyFilesValue Function({String content}) get copyWith =>
+      _copyWith;
 
-  GistsCreateRequestBodyFilesValue _copyWith({Object? content = sdkOmittedValue}) => GistsCreateRequestBodyFilesValue(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-  );
+  GistsCreateRequestBodyFilesValue _copyWith(
+          {Object? content = sdkOmittedValue}) =>
+      GistsCreateRequestBodyFilesValue(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+      );
 
-  factory GistsCreateRequestBodyFilesValue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GistsCreateRequestBodyFilesValue(
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-  ), json);
+  factory GistsCreateRequestBodyFilesValue.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GistsCreateRequestBodyFilesValue(
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content,
-  };
+        'content': content,
+      };
 }
 
 class GistsCreateRequestBody implements SdkJsonModel {
   /// Description of the gist
   final String? description;
+
   /// Names and content for the files that make up the gist
   final Map<String, GistsCreateRequestBodyFilesValue> files;
   final GistsCreateBodyPublic? public;
 
-  const GistsCreateRequestBody({this.description, required this.files, this.public});
+  const GistsCreateRequestBody(
+      {this.description, required this.files, this.public});
 
   GistsCreateRequestBody Function({
     String? description,
@@ -206,69 +255,98 @@ class GistsCreateRequestBody implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? files = sdkOmittedValue,
     Object? public = sdkOmittedValue,
-  }) => GistsCreateRequestBody(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    files: identical(files, sdkOmittedValue) ? this.files : files as Map<String, GistsCreateRequestBodyFilesValue>,
-    public: identical(public, sdkOmittedValue) ? this.public : public as GistsCreateBodyPublic?,
-  );
+  }) =>
+      GistsCreateRequestBody(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as Map<String, GistsCreateRequestBodyFilesValue>,
+        public: identical(public, sdkOmittedValue)
+            ? this.public
+            : public as GistsCreateBodyPublic?,
+      );
 
-  factory GistsCreateRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GistsCreateRequestBody(
-    description: json['description'] as String?,
-    files: sdkRequired<Map<String, GistsCreateRequestBodyFilesValue>>(
-      json['files'] == null ? null : Map<String, dynamic>.from(json['files'] as Map).map(
-        (key, value) => MapEntry(key, GistsCreateRequestBodyFilesValue.fromJson(value as Map<String, dynamic>))
-      ),
-      'files',
-    ),
-    public: json['public'] != null ? GistsCreateBodyPublic.fromJson(json['public']) : null,
-  ), json);
+  factory GistsCreateRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GistsCreateRequestBody(
+            description: json['description'] as String?,
+            files: sdkRequired<Map<String, GistsCreateRequestBodyFilesValue>>(
+              json['files'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['files'] as Map).map(
+                      (key, value) => MapEntry(
+                          key,
+                          GistsCreateRequestBodyFilesValue.fromJson(
+                              value as Map<String, dynamic>))),
+              'files',
+            ),
+            public: json['public'] != null
+                ? GistsCreateBodyPublic.fromJson(json['public'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    'files': files.map((key, value) => MapEntry(key, value.toJson())),
-    if (public case final value?) 'public': value.toJson(),
-  };
+        if (description case final value?) 'description': value,
+        'files': files.map((key, value) => MapEntry(key, value.toJson())),
+        if (public case final value?) 'public': value.toJson(),
+      };
 }
 
 class GistsUpdateRequestBodyFilesValue implements SdkJsonModel {
   /// The new content of the file.
   final String? content;
+
   /// The new filename for the file.
   final String? filename;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const GistsUpdateRequestBodyFilesValue({this.content, this.filename, this.clear = const {}});
+  const GistsUpdateRequestBodyFilesValue(
+      {this.content, this.filename, this.clear = const {}});
 
-  GistsUpdateRequestBodyFilesValue Function({String? content, String? filename}) get copyWith => _copyWith;
+  GistsUpdateRequestBodyFilesValue Function({String? content, String? filename})
+      get copyWith => _copyWith;
 
   GistsUpdateRequestBodyFilesValue _copyWith({
     Object? content = sdkOmittedValue,
     Object? filename = sdkOmittedValue,
-  }) => GistsUpdateRequestBodyFilesValue(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    clear: clear,
-  );
+  }) =>
+      GistsUpdateRequestBodyFilesValue(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        clear: clear,
+      );
 
-  factory GistsUpdateRequestBodyFilesValue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GistsUpdateRequestBodyFilesValue(
-    content: json['content'] as String?,
-    filename: json['filename'] as String?,
-  ), json);
+  factory GistsUpdateRequestBodyFilesValue.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GistsUpdateRequestBodyFilesValue(
+            content: json['content'] as String?,
+            filename: json['filename'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'filename'}),
-    if (content case final value?) 'content': value,
-    if (filename case final value?) 'filename': value,
-  };
+        ...sdkClearedFields(clear, const {'filename'}),
+        if (content case final value?) 'content': value,
+        if (filename case final value?) 'filename': value,
+      };
 }
 
 class GistsUpdateRequestBody implements SdkJsonModel {
   /// The description of the gist.
   final String? description;
+
   /// The gist files to be updated, renamed, or deleted. Each `key` must match the current filename
   /// (including extension) of the targeted gist file. For example: `hello.py`.
   /// To delete a file, set the whole file to null. For example: `hello.py : null`. The file will also be
@@ -285,26 +363,39 @@ class GistsUpdateRequestBody implements SdkJsonModel {
   GistsUpdateRequestBody _copyWith({
     Object? description = sdkOmittedValue,
     Object? files = sdkOmittedValue,
-  }) => GistsUpdateRequestBody(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    files: identical(files, sdkOmittedValue) ? this.files : files as Map<String, GistsUpdateRequestBodyFilesValue?>?,
-  );
+  }) =>
+      GistsUpdateRequestBody(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as Map<String, GistsUpdateRequestBodyFilesValue?>?,
+      );
 
-  factory GistsUpdateRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GistsUpdateRequestBody(
-    description: json['description'] as String?,
-    files: json['files'] == null ? null : Map<String, dynamic>.from(json['files'] as Map).map(
-      (key, value) => MapEntry(
-        key,
-        value == null ? null : GistsUpdateRequestBodyFilesValue.fromJson(value as Map<String, dynamic>),
-      )
-    ),
-  ), json);
+  factory GistsUpdateRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GistsUpdateRequestBody(
+            description: json['description'] as String?,
+            files: json['files'] == null
+                ? null
+                : Map<String, dynamic>.from(json['files'] as Map)
+                    .map((key, value) => MapEntry(
+                          key,
+                          value == null
+                              ? null
+                              : GistsUpdateRequestBodyFilesValue.fromJson(
+                                  value as Map<String, dynamic>),
+                        )),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    if (files case final value?) 'files': value.map((key, value) => MapEntry(key, value?.toJson())),
-  };
+        if (description case final value?) 'description': value,
+        if (files case final value?)
+          'files': value.map((key, value) => MapEntry(key, value?.toJson())),
+      };
 }
 
 class GistsCreateCommentRequestBody implements SdkJsonModel {
@@ -313,19 +404,23 @@ class GistsCreateCommentRequestBody implements SdkJsonModel {
 
   const GistsCreateCommentRequestBody({required this.body});
 
-  GistsCreateCommentRequestBody Function({String body}) get copyWith => _copyWith;
+  GistsCreateCommentRequestBody Function({String body}) get copyWith =>
+      _copyWith;
 
-  GistsCreateCommentRequestBody _copyWith({Object? body = sdkOmittedValue}) => GistsCreateCommentRequestBody(
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-  );
+  GistsCreateCommentRequestBody _copyWith({Object? body = sdkOmittedValue}) =>
+      GistsCreateCommentRequestBody(
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+      );
 
   factory GistsCreateCommentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GistsCreateCommentRequestBody(
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-  ), json);
+      sdkKeepRawJson(
+          GistsCreateCommentRequestBody(
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'body': body,
-  };
+        'body': body,
+      };
 }

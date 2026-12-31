@@ -4,14 +4,17 @@
 part of 'inline.dart';
 
 // Inline operation models
-class IssuesUpdateResponseSuggestionsIssueFieldValuesItem implements SdkJsonModel {
+class IssuesUpdateResponseSuggestionsIssueFieldValuesItem
+    implements SdkJsonModel {
   final int? fieldId;
   final IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue? value;
   final String? rationale;
   final bool? suggest;
-  final IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidence? confidence;
+  final IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidence?
+      confidence;
   final bool? ignored;
-  final IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReason? ignoredReason;
+  final IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReason?
+      ignoredReason;
 
   const IssuesUpdateResponseSuggestionsIssueFieldValuesItem({
     this.fieldId,
@@ -30,7 +33,8 @@ class IssuesUpdateResponseSuggestionsIssueFieldValuesItem implements SdkJsonMode
     bool? suggest,
     IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidence? confidence,
     bool? ignored,
-    IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReason? ignoredReason,
+    IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReason?
+        ignoredReason,
   }) get copyWith => _copyWith;
 
   IssuesUpdateResponseSuggestionsIssueFieldValuesItem _copyWith({
@@ -41,52 +45,76 @@ class IssuesUpdateResponseSuggestionsIssueFieldValuesItem implements SdkJsonMode
     Object? confidence = sdkOmittedValue,
     Object? ignored = sdkOmittedValue,
     Object? ignoredReason = sdkOmittedValue,
-  }) => IssuesUpdateResponseSuggestionsIssueFieldValuesItem(
-    fieldId: identical(fieldId, sdkOmittedValue) ? this.fieldId : fieldId as int?,
-    value: identical(
-      value,
-      sdkOmittedValue,
-    ) ? this.value : value as IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue?,
-    rationale: identical(rationale, sdkOmittedValue) ? this.rationale : rationale as String?,
-    suggest: identical(suggest, sdkOmittedValue) ? this.suggest : suggest as bool?,
-    confidence: identical(
-      confidence,
-      sdkOmittedValue,
-    ) ? this.confidence : confidence as IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidence?,
-    ignored: identical(ignored, sdkOmittedValue) ? this.ignored : ignored as bool?,
-    ignoredReason: identical(
-      ignoredReason,
-      sdkOmittedValue,
-    ) ? this.ignoredReason : ignoredReason as IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReason?,
-  );
+  }) =>
+      IssuesUpdateResponseSuggestionsIssueFieldValuesItem(
+        fieldId: identical(fieldId, sdkOmittedValue)
+            ? this.fieldId
+            : fieldId as int?,
+        value: identical(
+          value,
+          sdkOmittedValue,
+        )
+            ? this.value
+            : value
+                as IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue?,
+        rationale: identical(rationale, sdkOmittedValue)
+            ? this.rationale
+            : rationale as String?,
+        suggest: identical(suggest, sdkOmittedValue)
+            ? this.suggest
+            : suggest as bool?,
+        confidence: identical(
+          confidence,
+          sdkOmittedValue,
+        )
+            ? this.confidence
+            : confidence
+                as IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidence?,
+        ignored: identical(ignored, sdkOmittedValue)
+            ? this.ignored
+            : ignored as bool?,
+        ignoredReason: identical(
+          ignoredReason,
+          sdkOmittedValue,
+        )
+            ? this.ignoredReason
+            : ignoredReason
+                as IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReason?,
+      );
 
-  factory IssuesUpdateResponseSuggestionsIssueFieldValuesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesUpdateResponseSuggestionsIssueFieldValuesItem(
-    fieldId: (json['field_id'] as num?)?.toInt(),
-    value: json['value'] != null
-      ? IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue.fromJson(json['value'])
-      : null,
-    rationale: json['rationale'] as String?,
-    suggest: json['suggest'] as bool?,
-    confidence: json['confidence'] != null
-      ? IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidence.fromJson(json['confidence'] as String)
-      : null,
-    ignored: json['ignored'] as bool?,
-    ignoredReason: json['ignored_reason'] != null
-      ? IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReason.fromJson(json['ignored_reason'] as String)
-      : null,
-  ), json);
+  factory IssuesUpdateResponseSuggestionsIssueFieldValuesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesUpdateResponseSuggestionsIssueFieldValuesItem(
+            fieldId: (json['field_id'] as num?)?.toInt(),
+            value: json['value'] != null
+                ? IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue
+                    .fromJson(json['value'])
+                : null,
+            rationale: json['rationale'] as String?,
+            suggest: json['suggest'] as bool?,
+            confidence: json['confidence'] != null
+                ? IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidence
+                    .fromJson(json['confidence'] as String)
+                : null,
+            ignored: json['ignored'] as bool?,
+            ignoredReason: json['ignored_reason'] != null
+                ? IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReason
+                    .fromJson(json['ignored_reason'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fieldId case final value?) 'field_id': value,
-    if (value case final value?) 'value': value.toJson(),
-    if (rationale case final value?) 'rationale': value,
-    if (suggest case final value?) 'suggest': value,
-    if (confidence case final value?) 'confidence': value.toJson(),
-    if (ignored case final value?) 'ignored': value,
-    if (ignoredReason case final value?) 'ignored_reason': value.toJson(),
-  };
+        if (fieldId case final value?) 'field_id': value,
+        if (value case final value?) 'value': value.toJson(),
+        if (rationale case final value?) 'rationale': value,
+        if (suggest case final value?) 'suggest': value,
+        if (confidence case final value?) 'confidence': value.toJson(),
+        if (ignored case final value?) 'ignored': value,
+        if (ignoredReason case final value?) 'ignored_reason': value.toJson(),
+      };
 }
 
 class IssuesUpdateResponseSuggestionsLabelsItem implements SdkJsonModel {
@@ -122,44 +150,62 @@ class IssuesUpdateResponseSuggestionsLabelsItem implements SdkJsonModel {
     Object? confidence = sdkOmittedValue,
     Object? ignored = sdkOmittedValue,
     Object? ignoredReason = sdkOmittedValue,
-  }) => IssuesUpdateResponseSuggestionsLabelsItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    rationale: identical(rationale, sdkOmittedValue) ? this.rationale : rationale as String?,
-    suggest: identical(suggest, sdkOmittedValue) ? this.suggest : suggest as bool?,
-    confidence: identical(
-      confidence,
-      sdkOmittedValue,
-    ) ? this.confidence : confidence as IssuesUpdateResponseSuggestionsLabelsItemConfidence?,
-    ignored: identical(ignored, sdkOmittedValue) ? this.ignored : ignored as bool?,
-    ignoredReason: identical(
-      ignoredReason,
-      sdkOmittedValue,
-    ) ? this.ignoredReason : ignoredReason as IssuesUpdateResponseSuggestionsLabelsItemIgnoredReason?,
-  );
+  }) =>
+      IssuesUpdateResponseSuggestionsLabelsItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        rationale: identical(rationale, sdkOmittedValue)
+            ? this.rationale
+            : rationale as String?,
+        suggest: identical(suggest, sdkOmittedValue)
+            ? this.suggest
+            : suggest as bool?,
+        confidence: identical(
+          confidence,
+          sdkOmittedValue,
+        )
+            ? this.confidence
+            : confidence
+                as IssuesUpdateResponseSuggestionsLabelsItemConfidence?,
+        ignored: identical(ignored, sdkOmittedValue)
+            ? this.ignored
+            : ignored as bool?,
+        ignoredReason: identical(
+          ignoredReason,
+          sdkOmittedValue,
+        )
+            ? this.ignoredReason
+            : ignoredReason
+                as IssuesUpdateResponseSuggestionsLabelsItemIgnoredReason?,
+      );
 
-  factory IssuesUpdateResponseSuggestionsLabelsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesUpdateResponseSuggestionsLabelsItem(
-    name: json['name'] as String?,
-    rationale: json['rationale'] as String?,
-    suggest: json['suggest'] as bool?,
-    confidence: json['confidence'] != null
-      ? IssuesUpdateResponseSuggestionsLabelsItemConfidence.fromJson(json['confidence'] as String)
-      : null,
-    ignored: json['ignored'] as bool?,
-    ignoredReason: json['ignored_reason'] != null
-      ? IssuesUpdateResponseSuggestionsLabelsItemIgnoredReason.fromJson(json['ignored_reason'] as String)
-      : null,
-  ), json);
+  factory IssuesUpdateResponseSuggestionsLabelsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesUpdateResponseSuggestionsLabelsItem(
+            name: json['name'] as String?,
+            rationale: json['rationale'] as String?,
+            suggest: json['suggest'] as bool?,
+            confidence: json['confidence'] != null
+                ? IssuesUpdateResponseSuggestionsLabelsItemConfidence.fromJson(
+                    json['confidence'] as String)
+                : null,
+            ignored: json['ignored'] as bool?,
+            ignoredReason: json['ignored_reason'] != null
+                ? IssuesUpdateResponseSuggestionsLabelsItemIgnoredReason
+                    .fromJson(json['ignored_reason'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (rationale case final value?) 'rationale': value,
-    if (suggest case final value?) 'suggest': value,
-    if (confidence case final value?) 'confidence': value.toJson(),
-    if (ignored case final value?) 'ignored': value,
-    if (ignoredReason case final value?) 'ignored_reason': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (rationale case final value?) 'rationale': value,
+        if (suggest case final value?) 'suggest': value,
+        if (confidence case final value?) 'confidence': value.toJson(),
+        if (ignored case final value?) 'ignored': value,
+        if (ignoredReason case final value?) 'ignored_reason': value.toJson(),
+      };
 }
 
 class IssuesUpdateResponseSuggestionsAssigneesItem implements SdkJsonModel {
@@ -168,7 +214,8 @@ class IssuesUpdateResponseSuggestionsAssigneesItem implements SdkJsonModel {
   final bool? suggest;
   final IssuesUpdateResponseSuggestionsAssigneesItemConfidence? confidence;
   final bool? ignored;
-  final IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReason? ignoredReason;
+  final IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReason?
+      ignoredReason;
 
   const IssuesUpdateResponseSuggestionsAssigneesItem({
     this.login,
@@ -195,44 +242,63 @@ class IssuesUpdateResponseSuggestionsAssigneesItem implements SdkJsonModel {
     Object? confidence = sdkOmittedValue,
     Object? ignored = sdkOmittedValue,
     Object? ignoredReason = sdkOmittedValue,
-  }) => IssuesUpdateResponseSuggestionsAssigneesItem(
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    rationale: identical(rationale, sdkOmittedValue) ? this.rationale : rationale as String?,
-    suggest: identical(suggest, sdkOmittedValue) ? this.suggest : suggest as bool?,
-    confidence: identical(
-      confidence,
-      sdkOmittedValue,
-    ) ? this.confidence : confidence as IssuesUpdateResponseSuggestionsAssigneesItemConfidence?,
-    ignored: identical(ignored, sdkOmittedValue) ? this.ignored : ignored as bool?,
-    ignoredReason: identical(
-      ignoredReason,
-      sdkOmittedValue,
-    ) ? this.ignoredReason : ignoredReason as IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReason?,
-  );
+  }) =>
+      IssuesUpdateResponseSuggestionsAssigneesItem(
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        rationale: identical(rationale, sdkOmittedValue)
+            ? this.rationale
+            : rationale as String?,
+        suggest: identical(suggest, sdkOmittedValue)
+            ? this.suggest
+            : suggest as bool?,
+        confidence: identical(
+          confidence,
+          sdkOmittedValue,
+        )
+            ? this.confidence
+            : confidence
+                as IssuesUpdateResponseSuggestionsAssigneesItemConfidence?,
+        ignored: identical(ignored, sdkOmittedValue)
+            ? this.ignored
+            : ignored as bool?,
+        ignoredReason: identical(
+          ignoredReason,
+          sdkOmittedValue,
+        )
+            ? this.ignoredReason
+            : ignoredReason
+                as IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReason?,
+      );
 
-  factory IssuesUpdateResponseSuggestionsAssigneesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesUpdateResponseSuggestionsAssigneesItem(
-    login: json['login'] as String?,
-    rationale: json['rationale'] as String?,
-    suggest: json['suggest'] as bool?,
-    confidence: json['confidence'] != null
-      ? IssuesUpdateResponseSuggestionsAssigneesItemConfidence.fromJson(json['confidence'] as String)
-      : null,
-    ignored: json['ignored'] as bool?,
-    ignoredReason: json['ignored_reason'] != null
-      ? IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReason.fromJson(json['ignored_reason'] as String)
-      : null,
-  ), json);
+  factory IssuesUpdateResponseSuggestionsAssigneesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesUpdateResponseSuggestionsAssigneesItem(
+            login: json['login'] as String?,
+            rationale: json['rationale'] as String?,
+            suggest: json['suggest'] as bool?,
+            confidence: json['confidence'] != null
+                ? IssuesUpdateResponseSuggestionsAssigneesItemConfidence
+                    .fromJson(json['confidence'] as String)
+                : null,
+            ignored: json['ignored'] as bool?,
+            ignoredReason: json['ignored_reason'] != null
+                ? IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReason
+                    .fromJson(json['ignored_reason'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (login case final value?) 'login': value,
-    if (rationale case final value?) 'rationale': value,
-    if (suggest case final value?) 'suggest': value,
-    if (confidence case final value?) 'confidence': value.toJson(),
-    if (ignored case final value?) 'ignored': value,
-    if (ignoredReason case final value?) 'ignored_reason': value.toJson(),
-  };
+        if (login case final value?) 'login': value,
+        if (rationale case final value?) 'rationale': value,
+        if (suggest case final value?) 'suggest': value,
+        if (confidence case final value?) 'confidence': value.toJson(),
+        if (ignored case final value?) 'ignored': value,
+        if (ignoredReason case final value?) 'ignored_reason': value.toJson(),
+      };
 }
 
 class IssuesUpdateResponseSuggestionsStateItem implements SdkJsonModel {
@@ -276,50 +342,72 @@ class IssuesUpdateResponseSuggestionsStateItem implements SdkJsonModel {
     Object? confidence = sdkOmittedValue,
     Object? ignored = sdkOmittedValue,
     Object? ignoredReason = sdkOmittedValue,
-  }) => IssuesUpdateResponseSuggestionsStateItem(
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-    stateReason: identical(stateReason, sdkOmittedValue) ? this.stateReason : stateReason as String?,
-    duplicateIssueId: identical(duplicateIssueId, sdkOmittedValue) ? this.duplicateIssueId : duplicateIssueId as int?,
-    rationale: identical(rationale, sdkOmittedValue) ? this.rationale : rationale as String?,
-    suggest: identical(suggest, sdkOmittedValue) ? this.suggest : suggest as bool?,
-    confidence: identical(
-      confidence,
-      sdkOmittedValue,
-    ) ? this.confidence : confidence as IssuesUpdateResponseSuggestionsStateItemConfidence?,
-    ignored: identical(ignored, sdkOmittedValue) ? this.ignored : ignored as bool?,
-    ignoredReason: identical(
-      ignoredReason,
-      sdkOmittedValue,
-    ) ? this.ignoredReason : ignoredReason as IssuesUpdateResponseSuggestionsStateItemIgnoredReason?,
-  );
+  }) =>
+      IssuesUpdateResponseSuggestionsStateItem(
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+        stateReason: identical(stateReason, sdkOmittedValue)
+            ? this.stateReason
+            : stateReason as String?,
+        duplicateIssueId: identical(duplicateIssueId, sdkOmittedValue)
+            ? this.duplicateIssueId
+            : duplicateIssueId as int?,
+        rationale: identical(rationale, sdkOmittedValue)
+            ? this.rationale
+            : rationale as String?,
+        suggest: identical(suggest, sdkOmittedValue)
+            ? this.suggest
+            : suggest as bool?,
+        confidence: identical(
+          confidence,
+          sdkOmittedValue,
+        )
+            ? this.confidence
+            : confidence as IssuesUpdateResponseSuggestionsStateItemConfidence?,
+        ignored: identical(ignored, sdkOmittedValue)
+            ? this.ignored
+            : ignored as bool?,
+        ignoredReason: identical(
+          ignoredReason,
+          sdkOmittedValue,
+        )
+            ? this.ignoredReason
+            : ignoredReason
+                as IssuesUpdateResponseSuggestionsStateItemIgnoredReason?,
+      );
 
-  factory IssuesUpdateResponseSuggestionsStateItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesUpdateResponseSuggestionsStateItem(
-    value: json['value'] as String?,
-    stateReason: json['state_reason'] as String?,
-    duplicateIssueId: (json['duplicate_issue_id'] as num?)?.toInt(),
-    rationale: json['rationale'] as String?,
-    suggest: json['suggest'] as bool?,
-    confidence: json['confidence'] != null
-      ? IssuesUpdateResponseSuggestionsStateItemConfidence.fromJson(json['confidence'] as String)
-      : null,
-    ignored: json['ignored'] as bool?,
-    ignoredReason: json['ignored_reason'] != null
-      ? IssuesUpdateResponseSuggestionsStateItemIgnoredReason.fromJson(json['ignored_reason'] as String)
-      : null,
-  ), json);
+  factory IssuesUpdateResponseSuggestionsStateItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesUpdateResponseSuggestionsStateItem(
+            value: json['value'] as String?,
+            stateReason: json['state_reason'] as String?,
+            duplicateIssueId: (json['duplicate_issue_id'] as num?)?.toInt(),
+            rationale: json['rationale'] as String?,
+            suggest: json['suggest'] as bool?,
+            confidence: json['confidence'] != null
+                ? IssuesUpdateResponseSuggestionsStateItemConfidence.fromJson(
+                    json['confidence'] as String)
+                : null,
+            ignored: json['ignored'] as bool?,
+            ignoredReason: json['ignored_reason'] != null
+                ? IssuesUpdateResponseSuggestionsStateItemIgnoredReason
+                    .fromJson(json['ignored_reason'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (value case final value?) 'value': value,
-    if (stateReason case final value?) 'state_reason': value,
-    if (duplicateIssueId case final value?) 'duplicate_issue_id': value,
-    if (rationale case final value?) 'rationale': value,
-    if (suggest case final value?) 'suggest': value,
-    if (confidence case final value?) 'confidence': value.toJson(),
-    if (ignored case final value?) 'ignored': value,
-    if (ignoredReason case final value?) 'ignored_reason': value.toJson(),
-  };
+        if (value case final value?) 'value': value,
+        if (stateReason case final value?) 'state_reason': value,
+        if (duplicateIssueId case final value?) 'duplicate_issue_id': value,
+        if (rationale case final value?) 'rationale': value,
+        if (suggest case final value?) 'suggest': value,
+        if (confidence case final value?) 'confidence': value.toJson(),
+        if (ignored case final value?) 'ignored': value,
+        if (ignoredReason case final value?) 'ignored_reason': value.toJson(),
+      };
 }
 
 /// Pending suggestions for each suggestible field (`type`,
@@ -330,12 +418,18 @@ class IssuesUpdateResponseSuggestionsStateItem implements SdkJsonModel {
 /// were not persisted as pending suggestions.
 class IssuesUpdateResponseSuggestions implements SdkJsonModel {
   final List<IssuesUpdateResponseSuggestionsTypeItem>? type;
-  final List<IssuesUpdateResponseSuggestionsIssueFieldValuesItem>? issueFieldValues;
+  final List<IssuesUpdateResponseSuggestionsIssueFieldValuesItem>?
+      issueFieldValues;
   final List<IssuesUpdateResponseSuggestionsLabelsItem>? labels;
   final List<IssuesUpdateResponseSuggestionsAssigneesItem>? assignees;
   final List<IssuesUpdateResponseSuggestionsStateItem>? state;
 
-  const IssuesUpdateResponseSuggestions({this.type, this.issueFieldValues, this.labels, this.assignees, this.state});
+  const IssuesUpdateResponseSuggestions(
+      {this.type,
+      this.issueFieldValues,
+      this.labels,
+      this.assignees,
+      this.state});
 
   IssuesUpdateResponseSuggestions Function({
     List<IssuesUpdateResponseSuggestionsTypeItem>? type,
@@ -351,48 +445,73 @@ class IssuesUpdateResponseSuggestions implements SdkJsonModel {
     Object? labels = sdkOmittedValue,
     Object? assignees = sdkOmittedValue,
     Object? state = sdkOmittedValue,
-  }) => IssuesUpdateResponseSuggestions(
-    type: identical(type, sdkOmittedValue) ? this.type : type as List<IssuesUpdateResponseSuggestionsTypeItem>?,
-    issueFieldValues: identical(
-      issueFieldValues,
-      sdkOmittedValue,
-    ) ? this.issueFieldValues : issueFieldValues as List<IssuesUpdateResponseSuggestionsIssueFieldValuesItem>?,
-    labels: identical(
-      labels,
-      sdkOmittedValue,
-    ) ? this.labels : labels as List<IssuesUpdateResponseSuggestionsLabelsItem>?,
-    assignees: identical(
-      assignees,
-      sdkOmittedValue,
-    ) ? this.assignees : assignees as List<IssuesUpdateResponseSuggestionsAssigneesItem>?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as List<IssuesUpdateResponseSuggestionsStateItem>?,
-  );
+  }) =>
+      IssuesUpdateResponseSuggestions(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as List<IssuesUpdateResponseSuggestionsTypeItem>?,
+        issueFieldValues: identical(
+          issueFieldValues,
+          sdkOmittedValue,
+        )
+            ? this.issueFieldValues
+            : issueFieldValues
+                as List<IssuesUpdateResponseSuggestionsIssueFieldValuesItem>?,
+        labels: identical(
+          labels,
+          sdkOmittedValue,
+        )
+            ? this.labels
+            : labels as List<IssuesUpdateResponseSuggestionsLabelsItem>?,
+        assignees: identical(
+          assignees,
+          sdkOmittedValue,
+        )
+            ? this.assignees
+            : assignees as List<IssuesUpdateResponseSuggestionsAssigneesItem>?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as List<IssuesUpdateResponseSuggestionsStateItem>?,
+      );
 
   factory IssuesUpdateResponseSuggestions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesUpdateResponseSuggestions(
-    type: (json['type'] as List?)?.map(
-      (e) => IssuesUpdateResponseSuggestionsTypeItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    issueFieldValues: (json['issue_field_values'] as List?)?.map(
-      (e) => IssuesUpdateResponseSuggestionsIssueFieldValuesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    labels: (json['labels'] as List?)?.map(
-      (e) => IssuesUpdateResponseSuggestionsLabelsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    assignees: (json['assignees'] as List?)?.map(
-      (e) => IssuesUpdateResponseSuggestionsAssigneesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    state: (json['state'] as List?)?.map(
-      (e) => IssuesUpdateResponseSuggestionsStateItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          IssuesUpdateResponseSuggestions(
+            type: (json['type'] as List?)
+                ?.map((e) => IssuesUpdateResponseSuggestionsTypeItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            issueFieldValues: (json['issue_field_values'] as List?)
+                ?.map((e) => IssuesUpdateResponseSuggestionsIssueFieldValuesItem
+                    .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            labels: (json['labels'] as List?)
+                ?.map((e) => IssuesUpdateResponseSuggestionsLabelsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            assignees: (json['assignees'] as List?)
+                ?.map((e) =>
+                    IssuesUpdateResponseSuggestionsAssigneesItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            state: (json['state'] as List?)
+                ?.map((e) => IssuesUpdateResponseSuggestionsStateItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.map((item) => item.toJson()).toList(),
-    if (issueFieldValues case final value?) 'issue_field_values': value.map((item) => item.toJson()).toList(),
-    if (labels case final value?) 'labels': value.map((item) => item.toJson()).toList(),
-    if (assignees case final value?) 'assignees': value.map((item) => item.toJson()).toList(),
-    if (state case final value?) 'state': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?)
+          'type': value.map((item) => item.toJson()).toList(),
+        if (issueFieldValues case final value?)
+          'issue_field_values': value.map((item) => item.toJson()).toList(),
+        if (labels case final value?)
+          'labels': value.map((item) => item.toJson()).toList(),
+        if (assignees case final value?)
+          'assignees': value.map((item) => item.toJson()).toList(),
+        if (state case final value?)
+          'state': value.map((item) => item.toJson()).toList(),
+      };
 }

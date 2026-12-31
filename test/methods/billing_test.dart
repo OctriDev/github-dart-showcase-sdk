@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/billing.dart' as billing_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,13 +17,18 @@ void main() {
         org: 'org',
         budgetAmount: 500,
         preventFurtherUsage: true,
-        budgetAlerting: BillingCreateOrganizationBudgetRequestBodyBudgetAlerting.fromJson({
+        budgetAlerting:
+            BillingCreateOrganizationBudgetRequestBodyBudgetAlerting.fromJson({
           'will_alert': false,
           'alert_recipients': [],
         }),
-        budgetScope: BillingCreateOrganizationBudgetRequestBodyBudgetScope.fromJson('organization'),
+        budgetScope:
+            BillingCreateOrganizationBudgetRequestBodyBudgetScope.fromJson(
+                'organization'),
         budgetEntityName: '',
-        budgetType: BillingCreateOrganizationBudgetRequestBodyBudgetType.fromJson('ProductPricing'),
+        budgetType:
+            BillingCreateOrganizationBudgetRequestBodyBudgetType.fromJson(
+                'ProductPricing'),
         budgetProductSku: 'actions',
         user: null,
         expiresAt: null,
@@ -30,7 +36,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('billingCreateOrganizationBudget answers 400 with its declared error body', () async {
+    test(
+        'billingCreateOrganizationBudget answers 400 with its declared error body',
+        () async {
       final example = MethodExample('billingCreateOrganizationBudget', '400');
       await example.expectError(
         400,
@@ -39,13 +47,19 @@ void main() {
           org: 'org',
           budgetAmount: 500,
           preventFurtherUsage: true,
-          budgetAlerting: BillingCreateOrganizationBudgetRequestBodyBudgetAlerting.fromJson({
+          budgetAlerting:
+              BillingCreateOrganizationBudgetRequestBodyBudgetAlerting
+                  .fromJson({
             'will_alert': false,
             'alert_recipients': [],
           }),
-          budgetScope: BillingCreateOrganizationBudgetRequestBodyBudgetScope.fromJson('organization'),
+          budgetScope:
+              BillingCreateOrganizationBudgetRequestBodyBudgetScope.fromJson(
+                  'organization'),
           budgetEntityName: '',
-          budgetType: BillingCreateOrganizationBudgetRequestBodyBudgetType.fromJson('ProductPricing'),
+          budgetType:
+              BillingCreateOrganizationBudgetRequestBodyBudgetType.fromJson(
+                  'ProductPricing'),
           budgetProductSku: 'actions',
           user: null,
           expiresAt: null,
@@ -53,22 +67,27 @@ void main() {
       );
     });
 
-    test('billingDeleteBudgetOrg refuses a body that breaks its schema', () async {
+    test('billingDeleteBudgetOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        billing_methods.billingDeleteBudgetOrg(config, org: 'org', budgetId: 'budget-1'),
+        billing_methods.billingDeleteBudgetOrg(config,
+            org: 'org', budgetId: 'budget-1'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('billingDeleteBudgetOrg answers 400 with its declared error body', () async {
+    test('billingDeleteBudgetOrg answers 400 with its declared error body',
+        () async {
       final example = MethodExample('billingDeleteBudgetOrg', '400');
       await example.expectError(
         400,
-        () => billing_methods.billingDeleteBudgetOrg(config, org: 'org', budgetId: 'budget-1'),
+        () => billing_methods.billingDeleteBudgetOrg(config,
+            org: 'org', budgetId: 'budget-1'),
       );
     });
 
-    test('billingGetAllBudgetsOrg refuses a body that breaks its schema', () async {
+    test('billingGetAllBudgetsOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
         billing_methods.billingGetAllBudgetsOrg(
           config,
@@ -82,7 +101,8 @@ void main() {
       );
     });
 
-    test('billingGetAllBudgetsOrg answers 403 with its declared error body', () async {
+    test('billingGetAllBudgetsOrg answers 403 with its declared error body',
+        () async {
       final example = MethodExample('billingGetAllBudgetsOrg', '403');
       await example.expectError(
         403,
@@ -99,21 +119,26 @@ void main() {
 
     test('billingGetBudgetOrg', () async {
       final example = MethodExample('billingGetBudgetOrg');
-      final actual = await billing_methods.billingGetBudgetOrg(config, org: 'org', budgetId: 'budget-1');
+      final actual = await billing_methods.billingGetBudgetOrg(config,
+          org: 'org', budgetId: 'budget-1');
       example.expectAnswer(actual);
     });
 
-    test('billingGetBudgetOrg answers 400 with its declared error body', () async {
+    test('billingGetBudgetOrg answers 400 with its declared error body',
+        () async {
       final example = MethodExample('billingGetBudgetOrg', '400');
       await example.expectError(
         400,
-        () => billing_methods.billingGetBudgetOrg(config, org: 'org', budgetId: 'budget-1'),
+        () => billing_methods.billingGetBudgetOrg(config,
+            org: 'org', budgetId: 'budget-1'),
       );
     });
 
     test('billingGetGithubBillingAiCreditUsageReportOrg', () async {
-      final example = MethodExample('billingGetGithubBillingAiCreditUsageReportOrg');
-      final actual = await billing_methods.billingGetGithubBillingAiCreditUsageReportOrg(
+      final example =
+          MethodExample('billingGetGithubBillingAiCreditUsageReportOrg');
+      final actual =
+          await billing_methods.billingGetGithubBillingAiCreditUsageReportOrg(
         config,
         org: 'org',
         year: 1,
@@ -126,8 +151,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('billingGetGithubBillingAiCreditUsageReportOrg answers 400 with its declared error body', () async {
-      final example = MethodExample('billingGetGithubBillingAiCreditUsageReportOrg', '400');
+    test(
+        'billingGetGithubBillingAiCreditUsageReportOrg answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('billingGetGithubBillingAiCreditUsageReportOrg', '400');
       await example.expectError(
         400,
         () => billing_methods.billingGetGithubBillingAiCreditUsageReportOrg(
@@ -144,8 +172,10 @@ void main() {
     });
 
     test('billingGetGithubBillingAiCreditUsageReportUser', () async {
-      final example = MethodExample('billingGetGithubBillingAiCreditUsageReportUser');
-      final actual = await billing_methods.billingGetGithubBillingAiCreditUsageReportUser(
+      final example =
+          MethodExample('billingGetGithubBillingAiCreditUsageReportUser');
+      final actual =
+          await billing_methods.billingGetGithubBillingAiCreditUsageReportUser(
         config,
         username: 'Example Name',
         year: 1,
@@ -157,8 +187,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('billingGetGithubBillingAiCreditUsageReportUser answers 400 with its declared error body', () async {
-      final example = MethodExample('billingGetGithubBillingAiCreditUsageReportUser', '400');
+    test(
+        'billingGetGithubBillingAiCreditUsageReportUser answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'billingGetGithubBillingAiCreditUsageReportUser', '400');
       await example.expectError(
         400,
         () => billing_methods.billingGetGithubBillingAiCreditUsageReportUser(
@@ -174,8 +207,10 @@ void main() {
     });
 
     test('billingGetGithubBillingPremiumRequestUsageReportOrg', () async {
-      final example = MethodExample('billingGetGithubBillingPremiumRequestUsageReportOrg');
-      final actual = await billing_methods.billingGetGithubBillingPremiumRequestUsageReportOrg(
+      final example =
+          MethodExample('billingGetGithubBillingPremiumRequestUsageReportOrg');
+      final actual = await billing_methods
+          .billingGetGithubBillingPremiumRequestUsageReportOrg(
         config,
         org: 'org',
         year: 1,
@@ -188,11 +223,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('billingGetGithubBillingPremiumRequestUsageReportOrg answers 400 with its declared error body', () async {
-      final example = MethodExample('billingGetGithubBillingPremiumRequestUsageReportOrg', '400');
+    test(
+        'billingGetGithubBillingPremiumRequestUsageReportOrg answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'billingGetGithubBillingPremiumRequestUsageReportOrg', '400');
       await example.expectError(
         400,
-        () => billing_methods.billingGetGithubBillingPremiumRequestUsageReportOrg(
+        () =>
+            billing_methods.billingGetGithubBillingPremiumRequestUsageReportOrg(
           config,
           org: 'org',
           year: 1,
@@ -206,8 +245,10 @@ void main() {
     });
 
     test('billingGetGithubBillingPremiumRequestUsageReportUser', () async {
-      final example = MethodExample('billingGetGithubBillingPremiumRequestUsageReportUser');
-      final actual = await billing_methods.billingGetGithubBillingPremiumRequestUsageReportUser(
+      final example =
+          MethodExample('billingGetGithubBillingPremiumRequestUsageReportUser');
+      final actual = await billing_methods
+          .billingGetGithubBillingPremiumRequestUsageReportUser(
         config,
         username: 'Example Name',
         year: 1,
@@ -219,11 +260,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('billingGetGithubBillingPremiumRequestUsageReportUser answers 400 with its declared error body', () async {
-      final example = MethodExample('billingGetGithubBillingPremiumRequestUsageReportUser', '400');
+    test(
+        'billingGetGithubBillingPremiumRequestUsageReportUser answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'billingGetGithubBillingPremiumRequestUsageReportUser', '400');
       await example.expectError(
         400,
-        () => billing_methods.billingGetGithubBillingPremiumRequestUsageReportUser(
+        () => billing_methods
+            .billingGetGithubBillingPremiumRequestUsageReportUser(
           config,
           username: 'Example Name',
           year: 1,
@@ -237,7 +282,8 @@ void main() {
 
     test('billingGetGithubBillingUsageReportOrg', () async {
       final example = MethodExample('billingGetGithubBillingUsageReportOrg');
-      final actual = await billing_methods.billingGetGithubBillingUsageReportOrg(
+      final actual =
+          await billing_methods.billingGetGithubBillingUsageReportOrg(
         config,
         org: 'org',
         year: 1,
@@ -247,17 +293,22 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('billingGetGithubBillingUsageReportOrg answers 400 with its declared error body', () async {
-      final example = MethodExample('billingGetGithubBillingUsageReportOrg', '400');
+    test(
+        'billingGetGithubBillingUsageReportOrg answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('billingGetGithubBillingUsageReportOrg', '400');
       await example.expectError(
         400,
-        () => billing_methods.billingGetGithubBillingUsageReportOrg(config, org: 'org', year: 1, month: 1, day: 1),
+        () => billing_methods.billingGetGithubBillingUsageReportOrg(config,
+            org: 'org', year: 1, month: 1, day: 1),
       );
     });
 
     test('billingGetGithubBillingUsageReportUser', () async {
       final example = MethodExample('billingGetGithubBillingUsageReportUser');
-      final actual = await billing_methods.billingGetGithubBillingUsageReportUser(
+      final actual =
+          await billing_methods.billingGetGithubBillingUsageReportUser(
         config,
         username: 'Example Name',
         year: 1,
@@ -267,8 +318,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('billingGetGithubBillingUsageReportUser answers 400 with its declared error body', () async {
-      final example = MethodExample('billingGetGithubBillingUsageReportUser', '400');
+    test(
+        'billingGetGithubBillingUsageReportUser answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('billingGetGithubBillingUsageReportUser', '400');
       await example.expectError(
         400,
         () => billing_methods.billingGetGithubBillingUsageReportUser(
@@ -282,8 +336,10 @@ void main() {
     });
 
     test('billingGetGithubBillingUsageSummaryReportOrg', () async {
-      final example = MethodExample('billingGetGithubBillingUsageSummaryReportOrg');
-      final actual = await billing_methods.billingGetGithubBillingUsageSummaryReportOrg(
+      final example =
+          MethodExample('billingGetGithubBillingUsageSummaryReportOrg');
+      final actual =
+          await billing_methods.billingGetGithubBillingUsageSummaryReportOrg(
         config,
         org: 'org',
         year: 1,
@@ -296,8 +352,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('billingGetGithubBillingUsageSummaryReportOrg answers 400 with its declared error body', () async {
-      final example = MethodExample('billingGetGithubBillingUsageSummaryReportOrg', '400');
+    test(
+        'billingGetGithubBillingUsageSummaryReportOrg answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('billingGetGithubBillingUsageSummaryReportOrg', '400');
       await example.expectError(
         400,
         () => billing_methods.billingGetGithubBillingUsageSummaryReportOrg(
@@ -314,8 +373,10 @@ void main() {
     });
 
     test('billingGetGithubBillingUsageSummaryReportUser', () async {
-      final example = MethodExample('billingGetGithubBillingUsageSummaryReportUser');
-      final actual = await billing_methods.billingGetGithubBillingUsageSummaryReportUser(
+      final example =
+          MethodExample('billingGetGithubBillingUsageSummaryReportUser');
+      final actual =
+          await billing_methods.billingGetGithubBillingUsageSummaryReportUser(
         config,
         username: 'Example Name',
         year: 1,
@@ -328,8 +389,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('billingGetGithubBillingUsageSummaryReportUser answers 400 with its declared error body', () async {
-      final example = MethodExample('billingGetGithubBillingUsageSummaryReportUser', '400');
+    test(
+        'billingGetGithubBillingUsageSummaryReportUser answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('billingGetGithubBillingUsageSummaryReportUser', '400');
       await example.expectError(
         400,
         () => billing_methods.billingGetGithubBillingUsageSummaryReportUser(
@@ -353,7 +417,8 @@ void main() {
         budgetId: 'budget-1',
         budgetAmount: 10,
         preventFurtherUsage: false,
-        budgetAlerting: BillingUpdateBudgetOrgRequestBodyBudgetAlerting.fromJson({
+        budgetAlerting:
+            BillingUpdateBudgetOrgRequestBodyBudgetAlerting.fromJson({
           'will_alert': false,
           'alert_recipients': [],
         }),
@@ -362,7 +427,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('billingUpdateBudgetOrg answers 400 with its declared error body', () async {
+    test('billingUpdateBudgetOrg answers 400 with its declared error body',
+        () async {
       final example = MethodExample('billingUpdateBudgetOrg', '400');
       await example.expectError(
         400,
@@ -372,7 +438,8 @@ void main() {
           budgetId: 'budget-1',
           budgetAmount: 10,
           preventFurtherUsage: false,
-          budgetAlerting: BillingUpdateBudgetOrgRequestBodyBudgetAlerting.fromJson({
+          budgetAlerting:
+              BillingUpdateBudgetOrgRequestBodyBudgetAlerting.fromJson({
             'will_alert': false,
             'alert_recipients': [],
           }),

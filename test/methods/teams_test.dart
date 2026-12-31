@@ -3,21 +3,25 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/teams.dart' as teams_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('teams', (config) {
     test('teamsAddMemberLegacy', () async {
-      await teams_methods.teamsAddMemberLegacy(config, teamId: 1, username: 'Example Name');
+      await teams_methods.teamsAddMemberLegacy(config,
+          teamId: 1, username: 'Example Name');
     });
 
-    test('teamsAddMemberLegacy answers 403 with its declared error body', () async {
+    test('teamsAddMemberLegacy answers 403 with its declared error body',
+        () async {
       final example = MethodExample('teamsAddMemberLegacy', '403');
       await example.expectError(
         403,
-        () => teams_methods.teamsAddMemberLegacy(config, teamId: 1, username: 'Example Name'),
+        () => teams_methods.teamsAddMemberLegacy(config,
+            teamId: 1, username: 'Example Name'),
       );
     });
 
@@ -28,31 +32,38 @@ void main() {
         org: 'org',
         teamSlug: 'team_slug',
         username: 'Example Name',
-        role: TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole.fromJson('maintainer'),
+        role: TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole.fromJson(
+            'maintainer'),
       );
       example.expectAnswer(actual);
     });
 
     test('teamsAddOrUpdateMembershipForUserLegacy', () async {
       final example = MethodExample('teamsAddOrUpdateMembershipForUserLegacy');
-      final actual = await teams_methods.teamsAddOrUpdateMembershipForUserLegacy(
+      final actual =
+          await teams_methods.teamsAddOrUpdateMembershipForUserLegacy(
         config,
         teamId: 1,
         username: 'Example Name',
-        role: TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole.fromJson('member'),
+        role: TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole.fromJson(
+            'member'),
       );
       example.expectAnswer(actual);
     });
 
-    test('teamsAddOrUpdateMembershipForUserLegacy answers 404 with its declared error body', () async {
-      final example = MethodExample('teamsAddOrUpdateMembershipForUserLegacy', '404');
+    test(
+        'teamsAddOrUpdateMembershipForUserLegacy answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('teamsAddOrUpdateMembershipForUserLegacy', '404');
       await example.expectError(
         404,
         () => teams_methods.teamsAddOrUpdateMembershipForUserLegacy(
           config,
           teamId: 1,
           username: 'Example Name',
-          role: TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole.fromJson('member'),
+          role: TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole.fromJson(
+              'member'),
         ),
       );
     });
@@ -74,12 +85,17 @@ void main() {
         teamId: 1,
         owner: 'octocat',
         repo: 'Hello-World',
-        permission: TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission.fromJson('push'),
+        permission:
+            TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission.fromJson(
+                'push'),
       );
     });
 
-    test('teamsAddOrUpdateRepoPermissionsLegacy answers 403 with its declared error body', () async {
-      final example = MethodExample('teamsAddOrUpdateRepoPermissionsLegacy', '403');
+    test(
+        'teamsAddOrUpdateRepoPermissionsLegacy answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('teamsAddOrUpdateRepoPermissionsLegacy', '403');
       await example.expectError(
         403,
         () => teams_methods.teamsAddOrUpdateRepoPermissionsLegacy(
@@ -87,7 +103,8 @@ void main() {
           teamId: 1,
           owner: 'octocat',
           repo: 'Hello-World',
-          permission: TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission.fromJson('push'),
+          permission: TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission
+              .fromJson('push'),
         ),
       );
     });
@@ -125,7 +142,9 @@ void main() {
           maintainers: null,
           repoNames: null,
           privacy: TeamsCreateRequestBodyPrivacy.fromJson('closed'),
-          notificationSetting: TeamsCreateRequestBodyNotificationSetting.fromJson('notifications_enabled'),
+          notificationSetting:
+              TeamsCreateRequestBodyNotificationSetting.fromJson(
+                  'notifications_enabled'),
           permission: TeamsCreateRequestBodyPermission.fromJson('push'),
           parentTeamId: null,
           parentTeamSlug: null,
@@ -146,7 +165,9 @@ void main() {
           maintainers: null,
           repoNames: null,
           privacy: TeamsCreateRequestBodyPrivacy.fromJson('closed'),
-          notificationSetting: TeamsCreateRequestBodyNotificationSetting.fromJson('notifications_enabled'),
+          notificationSetting:
+              TeamsCreateRequestBodyNotificationSetting.fromJson(
+                  'notifications_enabled'),
           permission: TeamsCreateRequestBodyPermission.fromJson('push'),
           parentTeamId: null,
           parentTeamSlug: null,
@@ -155,16 +176,19 @@ void main() {
     });
 
     test('teamsDeleteInOrg', () async {
-      await teams_methods.teamsDeleteInOrg(config, org: 'org', teamSlug: 'team_slug');
+      await teams_methods.teamsDeleteInOrg(config,
+          org: 'org', teamSlug: 'team_slug');
     });
 
     test('teamsDeleteLegacy', () async {
       await teams_methods.teamsDeleteLegacy(config, teamId: 1);
     });
 
-    test('teamsDeleteLegacy answers 404 with its declared error body', () async {
+    test('teamsDeleteLegacy answers 404 with its declared error body',
+        () async {
       final example = MethodExample('teamsDeleteLegacy', '404');
-      await example.expectError(404, () => teams_methods.teamsDeleteLegacy(config, teamId: 1));
+      await example.expectError(
+          404, () => teams_methods.teamsDeleteLegacy(config, teamId: 1));
     });
 
     test('teamsGetByName refuses a body that breaks its schema', () async {
@@ -176,20 +200,26 @@ void main() {
 
     test('teamsGetByName answers 404 with its declared error body', () async {
       final example = MethodExample('teamsGetByName', '404');
-      await example.expectError(404, () => teams_methods.teamsGetByName(config, org: 'org', teamSlug: 'team_slug'));
+      await example.expectError(
+          404,
+          () => teams_methods.teamsGetByName(config,
+              org: 'org', teamSlug: 'team_slug'));
     });
 
     test('teamsGetLegacy refuses a body that breaks its schema', () async {
-      await expectLater(teams_methods.teamsGetLegacy(config, teamId: 1), throwsA(isA<SdkResponseDecodeError>()));
+      await expectLater(teams_methods.teamsGetLegacy(config, teamId: 1),
+          throwsA(isA<SdkResponseDecodeError>()));
     });
 
     test('teamsGetLegacy answers 404 with its declared error body', () async {
       final example = MethodExample('teamsGetLegacy', '404');
-      await example.expectError(404, () => teams_methods.teamsGetLegacy(config, teamId: 1));
+      await example.expectError(
+          404, () => teams_methods.teamsGetLegacy(config, teamId: 1));
     });
 
     test('teamsGetMemberLegacy', () async {
-      await teams_methods.teamsGetMemberLegacy(config, teamId: 1, username: 'Example Name');
+      await teams_methods.teamsGetMemberLegacy(config,
+          teamId: 1, username: 'Example Name');
     });
 
     test('teamsGetMembershipForUserInOrg', () async {
@@ -205,21 +235,29 @@ void main() {
 
     test('teamsGetMembershipForUserLegacy', () async {
       final example = MethodExample('teamsGetMembershipForUserLegacy');
-      final actual = await teams_methods.teamsGetMembershipForUserLegacy(config, teamId: 1, username: 'Example Name');
+      final actual = await teams_methods.teamsGetMembershipForUserLegacy(config,
+          teamId: 1, username: 'Example Name');
       example.expectAnswer(actual);
     });
 
-    test('teamsGetMembershipForUserLegacy answers 404 with its declared error body', () async {
+    test(
+        'teamsGetMembershipForUserLegacy answers 404 with its declared error body',
+        () async {
       final example = MethodExample('teamsGetMembershipForUserLegacy', '404');
       await example.expectError(
         404,
-        () => teams_methods.teamsGetMembershipForUserLegacy(config, teamId: 1, username: 'Example Name'),
+        () => teams_methods.teamsGetMembershipForUserLegacy(config,
+            teamId: 1, username: 'Example Name'),
       );
     });
 
     test('teamsList refuses a body that breaks its schema', () async {
       await expectLater(
-        teams_methods.teamsList(config, org: 'org', perPage: 30, page: 1, teamType: TeamsListTeamType.fromJson('all')),
+        teams_methods.teamsList(config,
+            org: 'org',
+            perPage: 30,
+            page: 1,
+            teamType: TeamsListTeamType.fromJson('all')),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
@@ -240,33 +278,47 @@ void main() {
 
     test('teamsListChildInOrg refuses a body that breaks its schema', () async {
       await expectLater(
-        teams_methods.teamsListChildInOrg(config, org: 'org', teamSlug: 'team_slug', perPage: 30, page: 1),
+        teams_methods.teamsListChildInOrg(config,
+            org: 'org', teamSlug: 'team_slug', perPage: 30, page: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('teamsListChildLegacy refuses a body that breaks its schema', () async {
+    test('teamsListChildLegacy refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        teams_methods.teamsListChildLegacy(config, teamId: 1, perPage: 30, page: 1),
+        teams_methods.teamsListChildLegacy(config,
+            teamId: 1, perPage: 30, page: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('teamsListChildLegacy answers 403 with its declared error body', () async {
+    test('teamsListChildLegacy answers 403 with its declared error body',
+        () async {
       final example = MethodExample('teamsListChildLegacy', '403');
-      await example.expectError(403, () => teams_methods.teamsListChildLegacy(config, teamId: 1, perPage: 30, page: 1));
+      await example.expectError(
+          403,
+          () => teams_methods.teamsListChildLegacy(config,
+              teamId: 1, perPage: 30, page: 1));
     });
 
-    test('teamsListForAuthenticatedUser refuses a body that breaks its schema', () async {
+    test('teamsListForAuthenticatedUser refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        teams_methods.teamsListForAuthenticatedUser(config, perPage: 30, page: 1),
+        teams_methods.teamsListForAuthenticatedUser(config,
+            perPage: 30, page: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('teamsListForAuthenticatedUser answers 403 with its declared error body', () async {
+    test(
+        'teamsListForAuthenticatedUser answers 403 with its declared error body',
+        () async {
       final example = MethodExample('teamsListForAuthenticatedUser', '403');
-      await example.expectError(403, () => teams_methods.teamsListForAuthenticatedUser(config, perPage: 30, page: 1));
+      await example.expectError(
+          403,
+          () => teams_methods.teamsListForAuthenticatedUser(config,
+              perPage: 30, page: 1));
     });
 
     test('teamsListMembersInOrg', () async {
@@ -294,7 +346,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('teamsListMembersLegacy answers 404 with its declared error body', () async {
+    test('teamsListMembersLegacy answers 404 with its declared error body',
+        () async {
       final example = MethodExample('teamsListMembersLegacy', '404');
       await example.expectError(
         404,
@@ -322,7 +375,11 @@ void main() {
 
     test('teamsListPendingInvitationsLegacy', () async {
       final example = MethodExample('teamsListPendingInvitationsLegacy');
-      final actual = await teams_methods.teamsListPendingInvitationsLegacy(config, teamId: 1, perPage: 30, page: 1);
+      final actual = await teams_methods.teamsListPendingInvitationsLegacy(
+          config,
+          teamId: 1,
+          perPage: 30,
+          page: 1);
       example.expectAnswer(actual);
     });
 
@@ -340,17 +397,23 @@ void main() {
 
     test('teamsListReposLegacy', () async {
       final example = MethodExample('teamsListReposLegacy');
-      final actual = await teams_methods.teamsListReposLegacy(config, teamId: 1, perPage: 30, page: 1);
+      final actual = await teams_methods.teamsListReposLegacy(config,
+          teamId: 1, perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('teamsListReposLegacy answers 404 with its declared error body', () async {
+    test('teamsListReposLegacy answers 404 with its declared error body',
+        () async {
       final example = MethodExample('teamsListReposLegacy', '404');
-      await example.expectError(404, () => teams_methods.teamsListReposLegacy(config, teamId: 1, perPage: 30, page: 1));
+      await example.expectError(
+          404,
+          () => teams_methods.teamsListReposLegacy(config,
+              teamId: 1, perPage: 30, page: 1));
     });
 
     test('teamsRemoveMemberLegacy', () async {
-      await teams_methods.teamsRemoveMemberLegacy(config, teamId: 1, username: 'Example Name');
+      await teams_methods.teamsRemoveMemberLegacy(config,
+          teamId: 1, username: 'Example Name');
     });
 
     test('teamsRemoveMembershipForUserInOrg', () async {
@@ -363,7 +426,8 @@ void main() {
     });
 
     test('teamsRemoveMembershipForUserLegacy', () async {
-      await teams_methods.teamsRemoveMembershipForUserLegacy(config, teamId: 1, username: 'Example Name');
+      await teams_methods.teamsRemoveMembershipForUserLegacy(config,
+          teamId: 1, username: 'Example Name');
     });
 
     test('teamsRemoveRepoInOrg', () async {
@@ -377,7 +441,8 @@ void main() {
     });
 
     test('teamsRemoveRepoLegacy', () async {
-      await teams_methods.teamsRemoveRepoLegacy(config, teamId: 1, owner: 'octocat', repo: 'Hello-World');
+      await teams_methods.teamsRemoveRepoLegacy(config,
+          teamId: 1, owner: 'octocat', repo: 'Hello-World');
     });
 
     test('teamsUpdateInOrg refuses a body that breaks its schema', () async {
@@ -389,7 +454,9 @@ void main() {
           name: 'new team name',
           description: 'new team description',
           privacy: TeamsUpdateInOrgRequestBodyPrivacy.fromJson('closed'),
-          notificationSetting: TeamsUpdateInOrgRequestBodyNotificationSetting.fromJson('notifications_enabled'),
+          notificationSetting:
+              TeamsUpdateInOrgRequestBodyNotificationSetting.fromJson(
+                  'notifications_enabled'),
           permission: null,
           parentTeamId: null,
           parentTeamSlug: null,
@@ -409,7 +476,9 @@ void main() {
           name: 'new team name',
           description: 'new team description',
           privacy: TeamsUpdateInOrgRequestBodyPrivacy.fromJson('closed'),
-          notificationSetting: TeamsUpdateInOrgRequestBodyNotificationSetting.fromJson('notifications_enabled'),
+          notificationSetting:
+              TeamsUpdateInOrgRequestBodyNotificationSetting.fromJson(
+                  'notifications_enabled'),
           permission: null,
           parentTeamId: null,
           parentTeamSlug: null,
@@ -425,7 +494,9 @@ void main() {
           name: 'new team name',
           description: 'new team description',
           privacy: TeamsUpdateLegacyRequestBodyPrivacy.fromJson('closed'),
-          notificationSetting: TeamsUpdateLegacyRequestBodyNotificationSetting.fromJson('notifications_enabled'),
+          notificationSetting:
+              TeamsUpdateLegacyRequestBodyNotificationSetting.fromJson(
+                  'notifications_enabled'),
           permission: null,
           parentTeamId: null,
           parentTeamSlug: null,
@@ -434,7 +505,8 @@ void main() {
       );
     });
 
-    test('teamsUpdateLegacy answers 403 with its declared error body', () async {
+    test('teamsUpdateLegacy answers 403 with its declared error body',
+        () async {
       final example = MethodExample('teamsUpdateLegacy', '403');
       await example.expectError(
         403,
@@ -444,7 +516,9 @@ void main() {
           name: 'new team name',
           description: 'new team description',
           privacy: TeamsUpdateLegacyRequestBodyPrivacy.fromJson('closed'),
-          notificationSetting: TeamsUpdateLegacyRequestBodyNotificationSetting.fromJson('notifications_enabled'),
+          notificationSetting:
+              TeamsUpdateLegacyRequestBodyNotificationSetting.fromJson(
+                  'notifications_enabled'),
           permission: null,
           parentTeamId: null,
           parentTeamSlug: null,

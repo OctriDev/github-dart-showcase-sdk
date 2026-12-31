@@ -13,52 +13,66 @@ class ActionsArtifactAndLogRetention implements SdkJsonModel {
 
   ActionsArtifactAndLogRetention Function({int days}) get copyWith => _copyWith;
 
-  ActionsArtifactAndLogRetention _copyWith({Object? days = sdkOmittedValue}) => ActionsArtifactAndLogRetention(
-    days: identical(days, sdkOmittedValue) ? this.days : days as int,
-  );
+  ActionsArtifactAndLogRetention _copyWith({Object? days = sdkOmittedValue}) =>
+      ActionsArtifactAndLogRetention(
+        days: identical(days, sdkOmittedValue) ? this.days : days as int,
+      );
 
   factory ActionsArtifactAndLogRetention.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsArtifactAndLogRetention(
-    days: sdkRequired<int>((json['days'] as num?)?.toInt(), 'days'),
-  ), json);
+      sdkKeepRawJson(
+          ActionsArtifactAndLogRetention(
+            days: sdkRequired<int>((json['days'] as num?)?.toInt(), 'days'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'days': days,
-  };
+        'days': days,
+      };
 }
 
 /// Typed representation of the `ActionsArtifactAndLogRetentionResponse` API schema.
 class ActionsArtifactAndLogRetentionResponse implements SdkJsonModel {
   /// The number of days checks, workflow runs, commit statuses, artifacts, and logs are retained
   final int days;
+
   /// The maximum number of days that can be configured
   final int maximumAllowedDays;
 
-  const ActionsArtifactAndLogRetentionResponse({required this.days, required this.maximumAllowedDays});
+  const ActionsArtifactAndLogRetentionResponse(
+      {required this.days, required this.maximumAllowedDays});
 
-  ActionsArtifactAndLogRetentionResponse Function({int days, int maximumAllowedDays}) get copyWith => _copyWith;
+  ActionsArtifactAndLogRetentionResponse Function(
+      {int days, int maximumAllowedDays}) get copyWith => _copyWith;
 
   ActionsArtifactAndLogRetentionResponse _copyWith({
     Object? days = sdkOmittedValue,
     Object? maximumAllowedDays = sdkOmittedValue,
-  }) => ActionsArtifactAndLogRetentionResponse(
-    days: identical(days, sdkOmittedValue) ? this.days : days as int,
-    maximumAllowedDays: identical(
-      maximumAllowedDays,
-      sdkOmittedValue,
-    ) ? this.maximumAllowedDays : maximumAllowedDays as int,
-  );
+  }) =>
+      ActionsArtifactAndLogRetentionResponse(
+        days: identical(days, sdkOmittedValue) ? this.days : days as int,
+        maximumAllowedDays: identical(
+          maximumAllowedDays,
+          sdkOmittedValue,
+        )
+            ? this.maximumAllowedDays
+            : maximumAllowedDays as int,
+      );
 
-  factory ActionsArtifactAndLogRetentionResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsArtifactAndLogRetentionResponse(
-    days: sdkRequired<int>((json['days'] as num?)?.toInt(), 'days'),
-    maximumAllowedDays: sdkRequired<int>((json['maximum_allowed_days'] as num?)?.toInt(), 'maximum_allowed_days'),
-  ), json);
+  factory ActionsArtifactAndLogRetentionResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsArtifactAndLogRetentionResponse(
+            days: sdkRequired<int>((json['days'] as num?)?.toInt(), 'days'),
+            maximumAllowedDays: sdkRequired<int>(
+                (json['maximum_allowed_days'] as num?)?.toInt(),
+                'maximum_allowed_days'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'days': days,
-    'maximum_allowed_days': maximumAllowedDays,
-  };
+        'days': days,
+        'maximum_allowed_days': maximumAllowedDays,
+      };
 }

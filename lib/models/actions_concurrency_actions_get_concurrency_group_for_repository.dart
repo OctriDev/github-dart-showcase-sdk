@@ -8,20 +8,28 @@ part of 'actions_concurrency.dart';
 class ConcurrencyGroupGroupMembersItem implements SdkJsonModel {
   /// The ID of the workflow run.
   final int runId;
+
   /// The name of the workflow run.
   final String runName;
+
   /// API URL for the workflow run.
   final String? runUrl;
+
   /// Web URL for the workflow run.
   final String? runHtmlUrl;
+
   /// The ID of the job, when the item represents a job-level or reusable-workflow-level lease.
   final int? jobId;
+
   /// The display name of the job, when the item represents a job-level or reusable-workflow-level lease.
   final String? jobName;
+
   /// API URL for the job.
   final String? jobUrl;
+
   /// Web URL for the job.
   final String? jobHtmlUrl;
+
   /// Required enumerated value serialized in the `status` wire field.
   final ConcurrencyGroupGroupMembersItemStatus status;
 
@@ -59,46 +67,69 @@ class ConcurrencyGroupGroupMembersItem implements SdkJsonModel {
     Object? jobUrl = sdkOmittedValue,
     Object? jobHtmlUrl = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => ConcurrencyGroupGroupMembersItem(
-    runId: identical(runId, sdkOmittedValue) ? this.runId : runId as int,
-    runName: identical(runName, sdkOmittedValue) ? this.runName : runName as String,
-    runUrl: identical(runUrl, sdkOmittedValue) ? this.runUrl : runUrl as String?,
-    runHtmlUrl: identical(runHtmlUrl, sdkOmittedValue) ? this.runHtmlUrl : runHtmlUrl as String?,
-    jobId: identical(jobId, sdkOmittedValue) ? this.jobId : jobId as int?,
-    jobName: identical(jobName, sdkOmittedValue) ? this.jobName : jobName as String?,
-    jobUrl: identical(jobUrl, sdkOmittedValue) ? this.jobUrl : jobUrl as String?,
-    jobHtmlUrl: identical(jobHtmlUrl, sdkOmittedValue) ? this.jobHtmlUrl : jobHtmlUrl as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ConcurrencyGroupGroupMembersItemStatus,
-  );
+  }) =>
+      ConcurrencyGroupGroupMembersItem(
+        runId: identical(runId, sdkOmittedValue) ? this.runId : runId as int,
+        runName: identical(runName, sdkOmittedValue)
+            ? this.runName
+            : runName as String,
+        runUrl: identical(runUrl, sdkOmittedValue)
+            ? this.runUrl
+            : runUrl as String?,
+        runHtmlUrl: identical(runHtmlUrl, sdkOmittedValue)
+            ? this.runHtmlUrl
+            : runHtmlUrl as String?,
+        jobId: identical(jobId, sdkOmittedValue) ? this.jobId : jobId as int?,
+        jobName: identical(jobName, sdkOmittedValue)
+            ? this.jobName
+            : jobName as String?,
+        jobUrl: identical(jobUrl, sdkOmittedValue)
+            ? this.jobUrl
+            : jobUrl as String?,
+        jobHtmlUrl: identical(jobHtmlUrl, sdkOmittedValue)
+            ? this.jobHtmlUrl
+            : jobHtmlUrl as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ConcurrencyGroupGroupMembersItemStatus,
+      );
 
-  factory ConcurrencyGroupGroupMembersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConcurrencyGroupGroupMembersItem(
-    runId: sdkRequired<int>((json['run_id'] as num?)?.toInt(), 'run_id'),
-    runName: sdkRequired<String>(json['run_name'] as String?, 'run_name'),
-    runUrl: json['run_url'] as String?,
-    runHtmlUrl: json['run_html_url'] as String?,
-    jobId: (json['job_id'] as num?)?.toInt(),
-    jobName: json['job_name'] as String?,
-    jobUrl: json['job_url'] as String?,
-    jobHtmlUrl: json['job_html_url'] as String?,
-    status: sdkRequired<ConcurrencyGroupGroupMembersItemStatus>(
-      json['status'] != null ? ConcurrencyGroupGroupMembersItemStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-  ), json);
+  factory ConcurrencyGroupGroupMembersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConcurrencyGroupGroupMembersItem(
+            runId:
+                sdkRequired<int>((json['run_id'] as num?)?.toInt(), 'run_id'),
+            runName:
+                sdkRequired<String>(json['run_name'] as String?, 'run_name'),
+            runUrl: json['run_url'] as String?,
+            runHtmlUrl: json['run_html_url'] as String?,
+            jobId: (json['job_id'] as num?)?.toInt(),
+            jobName: json['job_name'] as String?,
+            jobUrl: json['job_url'] as String?,
+            jobHtmlUrl: json['job_html_url'] as String?,
+            status: sdkRequired<ConcurrencyGroupGroupMembersItemStatus>(
+              json['status'] != null
+                  ? ConcurrencyGroupGroupMembersItemStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'run_id': runId,
-    'run_name': runName,
-    'run_url': runUrl,
-    'run_html_url': runHtmlUrl,
-    if (jobId case final value?) 'job_id': value,
-    if (jobName case final value?) 'job_name': value,
-    if (jobUrl case final value?) 'job_url': value,
-    if (jobHtmlUrl case final value?) 'job_html_url': value,
-    'status': status.toJson(),
-  };
+        'run_id': runId,
+        'run_name': runName,
+        'run_url': runUrl,
+        'run_html_url': runHtmlUrl,
+        if (jobId case final value?) 'job_id': value,
+        if (jobName case final value?) 'job_name': value,
+        if (jobUrl case final value?) 'job_url': value,
+        if (jobHtmlUrl case final value?) 'job_html_url': value,
+        'status': status.toJson(),
+      };
 }
 
 /// A concurrency group with the workflow runs and jobs that are either currently holding
@@ -106,10 +137,13 @@ class ConcurrencyGroupGroupMembersItem implements SdkJsonModel {
 class ConcurrencyGroup implements SdkJsonModel {
   /// The name of the concurrency group.
   final String groupName;
+
   /// API URL for this concurrency group.
   final String groupUrl;
+
   /// Required `integer` value serialized in the `total_count` wire field.
   final int totalCount;
+
   /// Required array value serialized in the `group_members` wire field.
   final List<ConcurrencyGroupGroupMembersItem> groupMembers;
 
@@ -132,33 +166,49 @@ class ConcurrencyGroup implements SdkJsonModel {
     Object? groupUrl = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? groupMembers = sdkOmittedValue,
-  }) => ConcurrencyGroup(
-    groupName: identical(groupName, sdkOmittedValue) ? this.groupName : groupName as String,
-    groupUrl: identical(groupUrl, sdkOmittedValue) ? this.groupUrl : groupUrl as String,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    groupMembers: identical(
-      groupMembers,
-      sdkOmittedValue,
-    ) ? this.groupMembers : groupMembers as List<ConcurrencyGroupGroupMembersItem>,
-  );
+  }) =>
+      ConcurrencyGroup(
+        groupName: identical(groupName, sdkOmittedValue)
+            ? this.groupName
+            : groupName as String,
+        groupUrl: identical(groupUrl, sdkOmittedValue)
+            ? this.groupUrl
+            : groupUrl as String,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        groupMembers: identical(
+          groupMembers,
+          sdkOmittedValue,
+        )
+            ? this.groupMembers
+            : groupMembers as List<ConcurrencyGroupGroupMembersItem>,
+      );
 
-  factory ConcurrencyGroup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConcurrencyGroup(
-    groupName: sdkRequired<String>(json['group_name'] as String?, 'group_name'),
-    groupUrl: sdkRequired<String>(json['group_url'] as String?, 'group_url'),
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    groupMembers: sdkRequired<List<ConcurrencyGroupGroupMembersItem>>(
-      (json['group_members'] as List?)?.map(
-        (e) => ConcurrencyGroupGroupMembersItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'group_members',
-    ),
-  ), json);
+  factory ConcurrencyGroup.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConcurrencyGroup(
+            groupName: sdkRequired<String>(
+                json['group_name'] as String?, 'group_name'),
+            groupUrl:
+                sdkRequired<String>(json['group_url'] as String?, 'group_url'),
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            groupMembers: sdkRequired<List<ConcurrencyGroupGroupMembersItem>>(
+              (json['group_members'] as List?)
+                  ?.map((e) => ConcurrencyGroupGroupMembersItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'group_members',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'group_name': groupName,
-    'group_url': groupUrl,
-    'total_count': totalCount,
-    'group_members': groupMembers.map((item) => item.toJson()).toList(),
-  };
+        'group_name': groupName,
+        'group_url': groupUrl,
+        'total_count': totalCount,
+        'group_members': groupMembers.map((item) => item.toJson()).toList(),
+      };
 }

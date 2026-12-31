@@ -4,25 +4,35 @@
 part of 'checks.dart';
 
 // checks domain models
-class ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem implements SdkJsonModel {
+class ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem
+    implements SdkJsonModel {
   /// The path of the file to add an annotation to. For example, `assets/css/main.css`.
   final String path;
+
   /// The start line of the annotation. Line numbers start at 1.
   final int startLine;
+
   /// The end line of the annotation.
   final int endLine;
+
   /// The start column of the annotation. Annotations only support `start_column` and `end_column` on the same line.
   /// Omit this parameter if `start_line` and `end_line` have different values. Column numbers start at 1.
   final int? startColumn;
+
   /// The end column of the annotation. Annotations only support `start_column` and `end_column` on the same line. Omit
   /// this parameter if `start_line` and `end_line` have different values.
   final int? endColumn;
+
   /// The level of the annotation.
-  final ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel annotationLevel;
+  final ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel
+      annotationLevel;
+
   /// A short description of the feedback for these lines of code. The maximum size is 64 KB.
   final String message;
+
   /// The title that represents the annotation. The maximum size is 255 characters.
   final String? title;
+
   /// Details about this annotation. The maximum size is 64 KB.
   final String? rawDetails;
 
@@ -44,7 +54,8 @@ class ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem implements SdkJsonMo
     int endLine,
     int? startColumn,
     int? endColumn,
-    ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel annotationLevel,
+    ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel
+        annotationLevel,
     String message,
     String? title,
     String? rawDetails,
@@ -60,62 +71,88 @@ class ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem implements SdkJsonMo
     Object? message = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? rawDetails = sdkOmittedValue,
-  }) => ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int,
-    endLine: identical(endLine, sdkOmittedValue) ? this.endLine : endLine as int,
-    startColumn: identical(startColumn, sdkOmittedValue) ? this.startColumn : startColumn as int?,
-    endColumn: identical(endColumn, sdkOmittedValue) ? this.endColumn : endColumn as int?,
-    annotationLevel: identical(
-      annotationLevel,
-      sdkOmittedValue,
-    ) ? this.annotationLevel : annotationLevel as ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    rawDetails: identical(rawDetails, sdkOmittedValue) ? this.rawDetails : rawDetails as String?,
-  );
+  }) =>
+      ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int,
+        endLine:
+            identical(endLine, sdkOmittedValue) ? this.endLine : endLine as int,
+        startColumn: identical(startColumn, sdkOmittedValue)
+            ? this.startColumn
+            : startColumn as int?,
+        endColumn: identical(endColumn, sdkOmittedValue)
+            ? this.endColumn
+            : endColumn as int?,
+        annotationLevel: identical(
+          annotationLevel,
+          sdkOmittedValue,
+        )
+            ? this.annotationLevel
+            : annotationLevel
+                as ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        rawDetails: identical(rawDetails, sdkOmittedValue)
+            ? this.rawDetails
+            : rawDetails as String?,
+      );
 
-  factory ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem(
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    startLine: sdkRequired<int>((json['start_line'] as num?)?.toInt(), 'start_line'),
-    endLine: sdkRequired<int>((json['end_line'] as num?)?.toInt(), 'end_line'),
-    startColumn: (json['start_column'] as num?)?.toInt(),
-    endColumn: (json['end_column'] as num?)?.toInt(),
-    annotationLevel: sdkRequired<ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel>(
-      json['annotation_level'] != null
-        ? ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel.fromJson(json['annotation_level'] as String)
-        : null,
-      'annotation_level',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    title: json['title'] as String?,
-    rawDetails: json['raw_details'] as String?,
-  ), json);
+  factory ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem(
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            startLine: sdkRequired<int>(
+                (json['start_line'] as num?)?.toInt(), 'start_line'),
+            endLine: sdkRequired<int>(
+                (json['end_line'] as num?)?.toInt(), 'end_line'),
+            startColumn: (json['start_column'] as num?)?.toInt(),
+            endColumn: (json['end_column'] as num?)?.toInt(),
+            annotationLevel: sdkRequired<
+                ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel>(
+              json['annotation_level'] != null
+                  ? ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevel
+                      .fromJson(json['annotation_level'] as String)
+                  : null,
+              'annotation_level',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            title: json['title'] as String?,
+            rawDetails: json['raw_details'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'path': path,
-    'start_line': startLine,
-    'end_line': endLine,
-    if (startColumn case final value?) 'start_column': value,
-    if (endColumn case final value?) 'end_column': value,
-    'annotation_level': annotationLevel.toJson(),
-    'message': message,
-    if (title case final value?) 'title': value,
-    if (rawDetails case final value?) 'raw_details': value,
-  };
+        'path': path,
+        'start_line': startLine,
+        'end_line': endLine,
+        if (startColumn case final value?) 'start_column': value,
+        if (endColumn case final value?) 'end_column': value,
+        'annotation_level': annotationLevel.toJson(),
+        'message': message,
+        if (title case final value?) 'title': value,
+        if (rawDetails case final value?) 'raw_details': value,
+      };
 }
 
 class ChecksUpdateBodyWithStatusQueuedOutputImagesItem implements SdkJsonModel {
   /// The alternative text for the image.
   final String alt;
+
   /// The full URL of the image.
   final String imageUrl;
+
   /// A short image description.
   final String? caption;
 
-  const ChecksUpdateBodyWithStatusQueuedOutputImagesItem({required this.alt, required this.imageUrl, this.caption});
+  const ChecksUpdateBodyWithStatusQueuedOutputImagesItem(
+      {required this.alt, required this.imageUrl, this.caption});
 
   ChecksUpdateBodyWithStatusQueuedOutputImagesItem Function({
     String alt,
@@ -127,25 +164,34 @@ class ChecksUpdateBodyWithStatusQueuedOutputImagesItem implements SdkJsonModel {
     Object? alt = sdkOmittedValue,
     Object? imageUrl = sdkOmittedValue,
     Object? caption = sdkOmittedValue,
-  }) => ChecksUpdateBodyWithStatusQueuedOutputImagesItem(
-    alt: identical(alt, sdkOmittedValue) ? this.alt : alt as String,
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String,
-    caption: identical(caption, sdkOmittedValue) ? this.caption : caption as String?,
-  );
+  }) =>
+      ChecksUpdateBodyWithStatusQueuedOutputImagesItem(
+        alt: identical(alt, sdkOmittedValue) ? this.alt : alt as String,
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String,
+        caption: identical(caption, sdkOmittedValue)
+            ? this.caption
+            : caption as String?,
+      );
 
-  factory ChecksUpdateBodyWithStatusQueuedOutputImagesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksUpdateBodyWithStatusQueuedOutputImagesItem(
-    alt: sdkRequired<String>(json['alt'] as String?, 'alt'),
-    imageUrl: sdkRequired<String>(json['image_url'] as String?, 'image_url'),
-    caption: json['caption'] as String?,
-  ), json);
+  factory ChecksUpdateBodyWithStatusQueuedOutputImagesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksUpdateBodyWithStatusQueuedOutputImagesItem(
+            alt: sdkRequired<String>(json['alt'] as String?, 'alt'),
+            imageUrl:
+                sdkRequired<String>(json['image_url'] as String?, 'image_url'),
+            caption: json['caption'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'alt': alt,
-    'image_url': imageUrl,
-    if (caption case final value?) 'caption': value,
-  };
+        'alt': alt,
+        'image_url': imageUrl,
+        if (caption case final value?) 'caption': value,
+      };
 }
 
 /// Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can optionally
@@ -153,10 +199,13 @@ class ChecksUpdateBodyWithStatusQueuedOutputImagesItem implements SdkJsonModel {
 class ChecksUpdateBodyWithStatusQueuedOutput implements SdkJsonModel {
   /// **Required**.
   final String? title;
+
   /// Can contain Markdown.
   final String summary;
+
   /// Can contain Markdown.
   final String? text;
+
   /// Adds information from your analysis to specific lines of code. Annotations are visible in GitHub's pull request
   /// UI. Annotations are visible in GitHub's pull request UI. The Checks API limits the number of annotations to a
   /// maximum of 50 per API request. To create more than 50 annotations, you have to make multiple requests to the
@@ -164,7 +213,9 @@ class ChecksUpdateBodyWithStatusQueuedOutput implements SdkJsonModel {
   /// the check run, annotations are appended to the list of annotations that already exist for the check run. GitHub
   /// Actions are limited to 10 warning annotations and 10 error annotations per step. For details about annotations in
   /// the UI, see "[About status checks](https://docs.github.com/articles/about-status-checks#checks)".
-  final List<ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem>? annotations;
+  final List<ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem>?
+      annotations;
+
   /// Adds images to the output displayed in the GitHub pull request UI.
   final List<ChecksUpdateBodyWithStatusQueuedOutputImagesItem>? images;
 
@@ -190,48 +241,68 @@ class ChecksUpdateBodyWithStatusQueuedOutput implements SdkJsonModel {
     Object? text = sdkOmittedValue,
     Object? annotations = sdkOmittedValue,
     Object? images = sdkOmittedValue,
-  }) => ChecksUpdateBodyWithStatusQueuedOutput(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as String,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    annotations: identical(
-      annotations,
-      sdkOmittedValue,
-    ) ? this.annotations : annotations as List<ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem>?,
-    images: identical(
-      images,
-      sdkOmittedValue,
-    ) ? this.images : images as List<ChecksUpdateBodyWithStatusQueuedOutputImagesItem>?,
-  );
+  }) =>
+      ChecksUpdateBodyWithStatusQueuedOutput(
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as String,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        annotations: identical(
+          annotations,
+          sdkOmittedValue,
+        )
+            ? this.annotations
+            : annotations
+                as List<ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem>?,
+        images: identical(
+          images,
+          sdkOmittedValue,
+        )
+            ? this.images
+            : images as List<ChecksUpdateBodyWithStatusQueuedOutputImagesItem>?,
+      );
 
-  factory ChecksUpdateBodyWithStatusQueuedOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksUpdateBodyWithStatusQueuedOutput(
-    title: json['title'] as String?,
-    summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
-    text: json['text'] as String?,
-    annotations: (json['annotations'] as List?)?.map(
-      (e) => ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    images: (json['images'] as List?)?.map(
-      (e) => ChecksUpdateBodyWithStatusQueuedOutputImagesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ChecksUpdateBodyWithStatusQueuedOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksUpdateBodyWithStatusQueuedOutput(
+            title: json['title'] as String?,
+            summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
+            text: json['text'] as String?,
+            annotations: (json['annotations'] as List?)
+                ?.map((e) =>
+                    ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            images: (json['images'] as List?)
+                ?.map((e) =>
+                    ChecksUpdateBodyWithStatusQueuedOutputImagesItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (title case final value?) 'title': value,
-    'summary': summary,
-    if (text case final value?) 'text': value,
-    if (annotations case final value?) 'annotations': value.map((item) => item.toJson()).toList(),
-    if (images case final value?) 'images': value.map((item) => item.toJson()).toList(),
-  };
+        if (title case final value?) 'title': value,
+        'summary': summary,
+        if (text case final value?) 'text': value,
+        if (annotations case final value?)
+          'annotations': value.map((item) => item.toJson()).toList(),
+        if (images case final value?)
+          'images': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ChecksUpdateBodyWithStatusQueuedActionsItem implements SdkJsonModel {
   /// The text to be displayed on a button in the web UI. The maximum size is 20 characters.
   final String label;
+
   /// A short explanation of what this action would do. The maximum size is 40 characters.
   final String description;
+
   /// A reference for the action on the integrator's system. The maximum size is 20 characters.
   final String identifier;
 
@@ -251,47 +322,64 @@ class ChecksUpdateBodyWithStatusQueuedActionsItem implements SdkJsonModel {
     Object? label = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? identifier = sdkOmittedValue,
-  }) => ChecksUpdateBodyWithStatusQueuedActionsItem(
-    label: identical(label, sdkOmittedValue) ? this.label : label as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    identifier: identical(identifier, sdkOmittedValue) ? this.identifier : identifier as String,
-  );
+  }) =>
+      ChecksUpdateBodyWithStatusQueuedActionsItem(
+        label: identical(label, sdkOmittedValue) ? this.label : label as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        identifier: identical(identifier, sdkOmittedValue)
+            ? this.identifier
+            : identifier as String,
+      );
 
-  factory ChecksUpdateBodyWithStatusQueuedActionsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksUpdateBodyWithStatusQueuedActionsItem(
-    label: sdkRequired<String>(json['label'] as String?, 'label'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    identifier: sdkRequired<String>(json['identifier'] as String?, 'identifier'),
-  ), json);
+  factory ChecksUpdateBodyWithStatusQueuedActionsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksUpdateBodyWithStatusQueuedActionsItem(
+            label: sdkRequired<String>(json['label'] as String?, 'label'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            identifier: sdkRequired<String>(
+                json['identifier'] as String?, 'identifier'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'label': label,
-    'description': description,
-    'identifier': identifier,
-  };
+        'label': label,
+        'description': description,
+        'identifier': identifier,
+      };
 }
 
 class ChecksUpdateBodyWithStatusQueued implements SdkJsonModel {
   /// The name of the check. For example, "code-coverage".
   final String? name;
+
   /// The URL of the integrator's site that has the full details of the check.
   final String? detailsUrl;
+
   /// A reference for the run on the integrator's system.
   final String? externalId;
+
   /// This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String? startedAt;
   final ChecksUpdateBodyWithStatusQueuedStatus? status;
+
   /// **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of the check.
   /// **Note:** Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot change a
   /// check run conclusion to `stale`, only GitHub can set this.
   final ChecksUpdateBodyWithStatusQueuedConclusion? conclusion;
+
   /// The time the check completed. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
   /// `YYYY-MM-DDTHH:MM:SSZ`.
   final String? completedAt;
+
   /// Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can
   /// optionally provide descriptive details about the run.
   final ChecksUpdateBodyWithStatusQueuedOutput? output;
+
   /// Possible further actions the integrator can perform, which a user may trigger. Each action includes a `label`,
   /// `identifier` and `description`. A maximum of three actions are accepted. To learn more about check runs and
   /// requested actions, see "[Check runs and requested
@@ -309,8 +397,7 @@ class ChecksUpdateBodyWithStatusQueued implements SdkJsonModel {
     this.completedAt,
     this.output,
     this.actions,
-    this.additionalProperties = const <String,
-    dynamic>{},
+    this.additionalProperties = const <String, dynamic>{},
   });
 
   ChecksUpdateBodyWithStatusQueued Function({
@@ -335,70 +422,97 @@ class ChecksUpdateBodyWithStatusQueued implements SdkJsonModel {
     Object? completedAt = sdkOmittedValue,
     Object? output = sdkOmittedValue,
     Object? actions = sdkOmittedValue,
-  }) => ChecksUpdateBodyWithStatusQueued(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    detailsUrl: identical(detailsUrl, sdkOmittedValue) ? this.detailsUrl : detailsUrl as String?,
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ChecksUpdateBodyWithStatusQueuedStatus?,
-    conclusion: identical(
-      conclusion,
-      sdkOmittedValue,
-    ) ? this.conclusion : conclusion as ChecksUpdateBodyWithStatusQueuedConclusion?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as ChecksUpdateBodyWithStatusQueuedOutput?,
-    actions: identical(
-      actions,
-      sdkOmittedValue,
-    ) ? this.actions : actions as List<ChecksUpdateBodyWithStatusQueuedActionsItem>?,
-    additionalProperties: additionalProperties,
-  );
+  }) =>
+      ChecksUpdateBodyWithStatusQueued(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        detailsUrl: identical(detailsUrl, sdkOmittedValue)
+            ? this.detailsUrl
+            : detailsUrl as String?,
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ChecksUpdateBodyWithStatusQueuedStatus?,
+        conclusion: identical(
+          conclusion,
+          sdkOmittedValue,
+        )
+            ? this.conclusion
+            : conclusion as ChecksUpdateBodyWithStatusQueuedConclusion?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as ChecksUpdateBodyWithStatusQueuedOutput?,
+        actions: identical(
+          actions,
+          sdkOmittedValue,
+        )
+            ? this.actions
+            : actions as List<ChecksUpdateBodyWithStatusQueuedActionsItem>?,
+        additionalProperties: additionalProperties,
+      );
 
-  factory ChecksUpdateBodyWithStatusQueued.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksUpdateBodyWithStatusQueued(
-    name: json['name'] as String?,
-    detailsUrl: json['details_url'] as String?,
-    externalId: json['external_id'] as String?,
-    startedAt: json['started_at'] as String?,
-    status: json['status'] != null ? ChecksUpdateBodyWithStatusQueuedStatus.fromJson(json['status'] as String) : null,
-    conclusion: json['conclusion'] != null
-      ? ChecksUpdateBodyWithStatusQueuedConclusion.fromJson(json['conclusion'] as String)
-      : null,
-    completedAt: json['completed_at'] as String?,
-    output: json['output'] != null
-      ? ChecksUpdateBodyWithStatusQueuedOutput.fromJson(json['output'] as Map<String, dynamic>)
-      : null,
-    actions: (json['actions'] as List?)?.map(
-      (e) => ChecksUpdateBodyWithStatusQueuedActionsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    additionalProperties: Map.of(json)..removeWhere(
-      (key, _) => const <String>{
-        'name',
-        'details_url',
-        'external_id',
-        'started_at',
-        'status',
-        'conclusion',
-        'completed_at',
-        'output',
-        'actions',
-      }.contains(key)
-    ),
-  ), json);
+  factory ChecksUpdateBodyWithStatusQueued.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksUpdateBodyWithStatusQueued(
+            name: json['name'] as String?,
+            detailsUrl: json['details_url'] as String?,
+            externalId: json['external_id'] as String?,
+            startedAt: json['started_at'] as String?,
+            status: json['status'] != null
+                ? ChecksUpdateBodyWithStatusQueuedStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            conclusion: json['conclusion'] != null
+                ? ChecksUpdateBodyWithStatusQueuedConclusion.fromJson(
+                    json['conclusion'] as String)
+                : null,
+            completedAt: json['completed_at'] as String?,
+            output: json['output'] != null
+                ? ChecksUpdateBodyWithStatusQueuedOutput.fromJson(
+                    json['output'] as Map<String, dynamic>)
+                : null,
+            actions: (json['actions'] as List?)
+                ?.map((e) =>
+                    ChecksUpdateBodyWithStatusQueuedActionsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{
+                    'name',
+                    'details_url',
+                    'external_id',
+                    'started_at',
+                    'status',
+                    'conclusion',
+                    'completed_at',
+                    'output',
+                    'actions',
+                  }.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    if (name case final value?) 'name': value,
-    if (detailsUrl case final value?) 'details_url': value,
-    if (externalId case final value?) 'external_id': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (conclusion case final value?) 'conclusion': value.toJson(),
-    if (completedAt case final value?) 'completed_at': value,
-    if (output case final value?) 'output': value.toJson(),
-    if (actions case final value?) 'actions': value.map((item) => item.toJson()).toList(),
-  };
+        ...additionalProperties,
+        if (name case final value?) 'name': value,
+        if (detailsUrl case final value?) 'details_url': value,
+        if (externalId case final value?) 'external_id': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (conclusion case final value?) 'conclusion': value.toJson(),
+        if (completedAt case final value?) 'completed_at': value,
+        if (output case final value?) 'output': value.toJson(),
+        if (actions case final value?)
+          'actions': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class ChecksUpdateBody extends SdkUnion {
@@ -407,20 +521,25 @@ sealed class ChecksUpdateBody extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ChecksUpdateBodyCompleted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChecksUpdateBodyCompletedModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChecksUpdateBodyCompletedModel(value);
+        }
       } catch (_) {}
       try {
         final value = ChecksUpdateBodyWithStatusQueued.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChecksUpdateBodyWithStatusQueuedModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChecksUpdateBodyWithStatusQueuedModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return ChecksUpdateBodyCompletedModel(ChecksUpdateBodyCompleted.fromJson(json as Map<String, dynamic>));
+      return ChecksUpdateBodyCompletedModel(
+          ChecksUpdateBodyCompleted.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ChecksUpdateBodyWithStatusQueuedModel(
-        ChecksUpdateBodyWithStatusQueued.fromJson(json as Map<String, dynamic>)
-      );
+          ChecksUpdateBodyWithStatusQueued.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for ChecksUpdateBody");
   }
@@ -429,11 +548,13 @@ sealed class ChecksUpdateBody extends SdkUnion {
 final class ChecksUpdateBodyCompletedModel extends ChecksUpdateBody {
   final ChecksUpdateBodyCompleted value;
   const ChecksUpdateBodyCompletedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ChecksUpdateBodyWithStatusQueuedModel extends ChecksUpdateBody {
   final ChecksUpdateBodyWithStatusQueued value;
   const ChecksUpdateBodyWithStatusQueuedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

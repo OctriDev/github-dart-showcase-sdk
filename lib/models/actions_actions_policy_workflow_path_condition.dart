@@ -10,11 +10,13 @@ class ActionsPolicyWorkflowPathConditionWorkflowPath implements SdkJsonModel {
   /// workflows not matched by an excluded pattern. Use `~ALL` by itself to include all workflows.
   /// `~ALL` cannot be combined with other included patterns.
   final List<String> include;
+
   /// Array of workflow file paths or glob patterns to exclude. The condition will not pass
   /// if any of these patterns match. `~ALL` is not allowed in this array.
   final List<String> exclude;
 
-  const ActionsPolicyWorkflowPathConditionWorkflowPath({required this.include, required this.exclude});
+  const ActionsPolicyWorkflowPathConditionWorkflowPath(
+      {required this.include, required this.exclude});
 
   ActionsPolicyWorkflowPathConditionWorkflowPath Function({
     List<String> include,
@@ -24,22 +26,34 @@ class ActionsPolicyWorkflowPathConditionWorkflowPath implements SdkJsonModel {
   ActionsPolicyWorkflowPathConditionWorkflowPath _copyWith({
     Object? include = sdkOmittedValue,
     Object? exclude = sdkOmittedValue,
-  }) => ActionsPolicyWorkflowPathConditionWorkflowPath(
-    include: identical(include, sdkOmittedValue) ? this.include : include as List<String>,
-    exclude: identical(exclude, sdkOmittedValue) ? this.exclude : exclude as List<String>,
-  );
+  }) =>
+      ActionsPolicyWorkflowPathConditionWorkflowPath(
+        include: identical(include, sdkOmittedValue)
+            ? this.include
+            : include as List<String>,
+        exclude: identical(exclude, sdkOmittedValue)
+            ? this.exclude
+            : exclude as List<String>,
+      );
 
-  factory ActionsPolicyWorkflowPathConditionWorkflowPath.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsPolicyWorkflowPathConditionWorkflowPath(
-    include: sdkRequired<List<String>>((json['include'] as List?)?.map((e) => e as String).toList(), 'include'),
-    exclude: sdkRequired<List<String>>((json['exclude'] as List?)?.map((e) => e as String).toList(), 'exclude'),
-  ), json);
+  factory ActionsPolicyWorkflowPathConditionWorkflowPath.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsPolicyWorkflowPathConditionWorkflowPath(
+            include: sdkRequired<List<String>>(
+                (json['include'] as List?)?.map((e) => e as String).toList(),
+                'include'),
+            exclude: sdkRequired<List<String>>(
+                (json['exclude'] as List?)?.map((e) => e as String).toList(),
+                'exclude'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'include': include,
-    'exclude': exclude,
-  };
+        'include': include,
+        'exclude': exclude,
+      };
 }
 
 /// Parameters for an Actions policy workflow path condition. Omitting `workflow_path` when creating
@@ -53,28 +67,34 @@ class ActionsPolicyWorkflowPathCondition implements SdkJsonModel {
 
   const ActionsPolicyWorkflowPathCondition({this.workflowPath});
 
-  ActionsPolicyWorkflowPathCondition Function({
-    ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath
-  }) get copyWith => _copyWith;
+  ActionsPolicyWorkflowPathCondition Function(
+          {ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath})
+      get copyWith => _copyWith;
 
   ActionsPolicyWorkflowPathCondition _copyWith(
-    {Object? workflowPath = sdkOmittedValue}
-  ) => ActionsPolicyWorkflowPathCondition(
-    workflowPath: identical(
-      workflowPath,
-      sdkOmittedValue,
-    ) ? this.workflowPath : workflowPath as ActionsPolicyWorkflowPathConditionWorkflowPath?,
-  );
+          {Object? workflowPath = sdkOmittedValue}) =>
+      ActionsPolicyWorkflowPathCondition(
+        workflowPath: identical(
+          workflowPath,
+          sdkOmittedValue,
+        )
+            ? this.workflowPath
+            : workflowPath as ActionsPolicyWorkflowPathConditionWorkflowPath?,
+      );
 
-  factory ActionsPolicyWorkflowPathCondition.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsPolicyWorkflowPathCondition(
-    workflowPath: json['workflow_path'] != null ? ActionsPolicyWorkflowPathConditionWorkflowPath.fromJson(
-      json['workflow_path'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ActionsPolicyWorkflowPathCondition.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsPolicyWorkflowPathCondition(
+            workflowPath: json['workflow_path'] != null
+                ? ActionsPolicyWorkflowPathConditionWorkflowPath.fromJson(
+                    json['workflow_path'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (workflowPath case final value?) 'workflow_path': value.toJson(),
-  };
+        if (workflowPath case final value?) 'workflow_path': value.toJson(),
+      };
 }

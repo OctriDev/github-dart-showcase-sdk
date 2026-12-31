@@ -9,18 +9,24 @@ class RepositoryRuleMergeQueueParameters implements SdkJsonModel {
   /// Maximum time for a required status check to report a conclusion. After this much time has elapsed, checks that
   /// have not reported a conclusion will be assumed to have failed
   final int checkResponseTimeoutMinutes;
+
   /// When set to ALLGREEN, the merge commit created by merge queue for each PR in the group must pass all required
   /// checks to merge. When set to HEADGREEN, only the commit at the head of the merge group, i.e. the commit containing
   /// changes from all of the PRs in the group, must pass its required checks to merge.
   final RepositoryRuleMergeQueueParametersGroupingStrategy groupingStrategy;
+
   /// Limit the number of queued pull requests requesting checks and workflow runs at the same time.
   final int maxEntriesToBuild;
+
   /// The maximum number of PRs that will be merged together in a group.
   final int maxEntriesToMerge;
+
   /// Method to use when merging changes from queued pull requests.
   final RepositoryRuleMergeQueueParametersMergeMethod mergeMethod;
+
   /// The minimum number of PRs that will be merged together in a group.
   final int minEntriesToMerge;
+
   /// The time merge queue should wait after the first PR is added to the queue for the minimum group size to be met.
   /// After this time has elapsed, the minimum group size will be ignored and a smaller group will be merged.
   final int minEntriesToMergeWaitMinutes;
@@ -53,80 +59,110 @@ class RepositoryRuleMergeQueueParameters implements SdkJsonModel {
     Object? mergeMethod = sdkOmittedValue,
     Object? minEntriesToMerge = sdkOmittedValue,
     Object? minEntriesToMergeWaitMinutes = sdkOmittedValue,
-  }) => RepositoryRuleMergeQueueParameters(
-    checkResponseTimeoutMinutes: identical(
-      checkResponseTimeoutMinutes,
-      sdkOmittedValue,
-    ) ? this.checkResponseTimeoutMinutes : checkResponseTimeoutMinutes as int,
-    groupingStrategy: identical(
-      groupingStrategy,
-      sdkOmittedValue,
-    ) ? this.groupingStrategy : groupingStrategy as RepositoryRuleMergeQueueParametersGroupingStrategy,
-    maxEntriesToBuild: identical(
-      maxEntriesToBuild,
-      sdkOmittedValue,
-    ) ? this.maxEntriesToBuild : maxEntriesToBuild as int,
-    maxEntriesToMerge: identical(
-      maxEntriesToMerge,
-      sdkOmittedValue,
-    ) ? this.maxEntriesToMerge : maxEntriesToMerge as int,
-    mergeMethod: identical(
-      mergeMethod,
-      sdkOmittedValue,
-    ) ? this.mergeMethod : mergeMethod as RepositoryRuleMergeQueueParametersMergeMethod,
-    minEntriesToMerge: identical(
-      minEntriesToMerge,
-      sdkOmittedValue,
-    ) ? this.minEntriesToMerge : minEntriesToMerge as int,
-    minEntriesToMergeWaitMinutes: identical(
-      minEntriesToMergeWaitMinutes,
-      sdkOmittedValue,
-    ) ? this.minEntriesToMergeWaitMinutes : minEntriesToMergeWaitMinutes as int,
-  );
+  }) =>
+      RepositoryRuleMergeQueueParameters(
+        checkResponseTimeoutMinutes: identical(
+          checkResponseTimeoutMinutes,
+          sdkOmittedValue,
+        )
+            ? this.checkResponseTimeoutMinutes
+            : checkResponseTimeoutMinutes as int,
+        groupingStrategy: identical(
+          groupingStrategy,
+          sdkOmittedValue,
+        )
+            ? this.groupingStrategy
+            : groupingStrategy
+                as RepositoryRuleMergeQueueParametersGroupingStrategy,
+        maxEntriesToBuild: identical(
+          maxEntriesToBuild,
+          sdkOmittedValue,
+        )
+            ? this.maxEntriesToBuild
+            : maxEntriesToBuild as int,
+        maxEntriesToMerge: identical(
+          maxEntriesToMerge,
+          sdkOmittedValue,
+        )
+            ? this.maxEntriesToMerge
+            : maxEntriesToMerge as int,
+        mergeMethod: identical(
+          mergeMethod,
+          sdkOmittedValue,
+        )
+            ? this.mergeMethod
+            : mergeMethod as RepositoryRuleMergeQueueParametersMergeMethod,
+        minEntriesToMerge: identical(
+          minEntriesToMerge,
+          sdkOmittedValue,
+        )
+            ? this.minEntriesToMerge
+            : minEntriesToMerge as int,
+        minEntriesToMergeWaitMinutes: identical(
+          minEntriesToMergeWaitMinutes,
+          sdkOmittedValue,
+        )
+            ? this.minEntriesToMergeWaitMinutes
+            : minEntriesToMergeWaitMinutes as int,
+      );
 
-  factory RepositoryRuleMergeQueueParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleMergeQueueParameters(
-    checkResponseTimeoutMinutes: sdkRequired<int>(
-      (json['check_response_timeout_minutes'] as num?)?.toInt(),
-      'check_response_timeout_minutes',
-    ),
-    groupingStrategy: sdkRequired<RepositoryRuleMergeQueueParametersGroupingStrategy>(
-      json['grouping_strategy'] != null
-        ? RepositoryRuleMergeQueueParametersGroupingStrategy.fromJson(json['grouping_strategy'] as String)
-        : null,
-      'grouping_strategy',
-    ),
-    maxEntriesToBuild: sdkRequired<int>((json['max_entries_to_build'] as num?)?.toInt(), 'max_entries_to_build'),
-    maxEntriesToMerge: sdkRequired<int>((json['max_entries_to_merge'] as num?)?.toInt(), 'max_entries_to_merge'),
-    mergeMethod: sdkRequired<RepositoryRuleMergeQueueParametersMergeMethod>(
-      json['merge_method'] != null
-        ? RepositoryRuleMergeQueueParametersMergeMethod.fromJson(json['merge_method'] as String)
-        : null,
-      'merge_method',
-    ),
-    minEntriesToMerge: sdkRequired<int>((json['min_entries_to_merge'] as num?)?.toInt(), 'min_entries_to_merge'),
-    minEntriesToMergeWaitMinutes: sdkRequired<int>(
-      (json['min_entries_to_merge_wait_minutes'] as num?)?.toInt(),
-      'min_entries_to_merge_wait_minutes',
-    ),
-  ), json);
+  factory RepositoryRuleMergeQueueParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleMergeQueueParameters(
+            checkResponseTimeoutMinutes: sdkRequired<int>(
+              (json['check_response_timeout_minutes'] as num?)?.toInt(),
+              'check_response_timeout_minutes',
+            ),
+            groupingStrategy:
+                sdkRequired<RepositoryRuleMergeQueueParametersGroupingStrategy>(
+              json['grouping_strategy'] != null
+                  ? RepositoryRuleMergeQueueParametersGroupingStrategy.fromJson(
+                      json['grouping_strategy'] as String)
+                  : null,
+              'grouping_strategy',
+            ),
+            maxEntriesToBuild: sdkRequired<int>(
+                (json['max_entries_to_build'] as num?)?.toInt(),
+                'max_entries_to_build'),
+            maxEntriesToMerge: sdkRequired<int>(
+                (json['max_entries_to_merge'] as num?)?.toInt(),
+                'max_entries_to_merge'),
+            mergeMethod:
+                sdkRequired<RepositoryRuleMergeQueueParametersMergeMethod>(
+              json['merge_method'] != null
+                  ? RepositoryRuleMergeQueueParametersMergeMethod.fromJson(
+                      json['merge_method'] as String)
+                  : null,
+              'merge_method',
+            ),
+            minEntriesToMerge: sdkRequired<int>(
+                (json['min_entries_to_merge'] as num?)?.toInt(),
+                'min_entries_to_merge'),
+            minEntriesToMergeWaitMinutes: sdkRequired<int>(
+              (json['min_entries_to_merge_wait_minutes'] as num?)?.toInt(),
+              'min_entries_to_merge_wait_minutes',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'check_response_timeout_minutes': checkResponseTimeoutMinutes,
-    'grouping_strategy': groupingStrategy.toJson(),
-    'max_entries_to_build': maxEntriesToBuild,
-    'max_entries_to_merge': maxEntriesToMerge,
-    'merge_method': mergeMethod.toJson(),
-    'min_entries_to_merge': minEntriesToMerge,
-    'min_entries_to_merge_wait_minutes': minEntriesToMergeWaitMinutes,
-  };
+        'check_response_timeout_minutes': checkResponseTimeoutMinutes,
+        'grouping_strategy': groupingStrategy.toJson(),
+        'max_entries_to_build': maxEntriesToBuild,
+        'max_entries_to_merge': maxEntriesToMerge,
+        'merge_method': mergeMethod.toJson(),
+        'min_entries_to_merge': minEntriesToMerge,
+        'min_entries_to_merge_wait_minutes': minEntriesToMergeWaitMinutes,
+      };
 }
 
 /// Merges must be performed via a merge queue.
 class RepositoryRuleMergeQueue implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleMergeQueueType type;
+
   /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleMergeQueueParameters? parameters;
 
@@ -140,27 +176,39 @@ class RepositoryRuleMergeQueue implements SdkJsonModel {
   RepositoryRuleMergeQueue _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleMergeQueue(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleMergeQueueType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleMergeQueueParameters?,
-  );
+  }) =>
+      RepositoryRuleMergeQueue(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleMergeQueueType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleMergeQueueParameters?,
+      );
 
-  factory RepositoryRuleMergeQueue.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRuleMergeQueue(
-    type: sdkRequired<RepositoryRuleMergeQueueType>(
-      json['type'] != null ? RepositoryRuleMergeQueueType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleMergeQueueParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRuleMergeQueue.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleMergeQueue(
+            type: sdkRequired<RepositoryRuleMergeQueueType>(
+              json['type'] != null
+                  ? RepositoryRuleMergeQueueType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleMergeQueueParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

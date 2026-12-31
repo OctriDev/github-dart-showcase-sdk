@@ -4,25 +4,37 @@
 part of 'issues_issues.dart';
 
 // issues_issues domain models
-sealed class IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue extends SdkUnion {
+sealed class IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue
+    extends SdkUnion {
   const IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue();
-  factory IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue.fromJson(Object? json) {
-    if (json is String) { return IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValueString(json); }
-    if (json is num) { return IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValueDouble(json.toDouble()); }
-    throw FormatException("No variant matched for IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue");
+  factory IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue.fromJson(
+      Object? json) {
+    if (json is String) {
+      return IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValueString(json);
+    }
+    if (json is num) {
+      return IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValueDouble(
+          json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue");
   }
 }
 
 final class IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValueString
-  extends IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue {
+    extends IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue {
   final String value;
-  const IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValueString(this.value);
-  @override Object? toJson() => value;
+  const IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValueString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValueDouble
-  extends IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue {
+    extends IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue {
   final double value;
-  const IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValueDouble(this.value);
-  @override Object? toJson() => value;
+  const IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValueDouble(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

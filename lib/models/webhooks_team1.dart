@@ -8,32 +8,46 @@ part of 'webhooks.dart';
 class WebhooksTeam1Parent implements SdkJsonModel {
   /// Description of the team
   final String? description;
+
   /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
+
   /// Unique identifier of the team
   final int id;
+
   /// Required `uri-template`-formatted value serialized in the `members_url` wire field.
   final String membersUrl;
+
   /// Name of the team
   final String name;
+
   /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
+
   /// Permission that the team will have for its repositories
   final String permission;
+
   /// Required enumerated value serialized in the `privacy` wire field.
   final WebhooksTeam1ParentPrivacy privacy;
+
   /// Whether team members will receive notifications when their team is @mentioned
   final WebhooksTeam1ParentNotificationSetting notificationSetting;
+
   /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
   final String repositoriesUrl;
+
   /// Required `string` value serialized in the `slug` wire field.
   final String slug;
+
   /// URL for the team
   final String url;
+
   /// The ownership type of the team
   final WebhooksTeam1ParentType type;
+
   /// Unique identifier of the organization to which this team belongs
   final int? organizationId;
+
   /// Unique identifier of the enterprise to which this team belongs
   final int? enterpriseId;
 
@@ -89,110 +103,162 @@ class WebhooksTeam1Parent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? enterpriseId = sdkOmittedValue,
-  }) => WebhooksTeam1Parent(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    permission: identical(permission, sdkOmittedValue) ? this.permission : permission as String,
-    privacy: identical(privacy, sdkOmittedValue) ? this.privacy : privacy as WebhooksTeam1ParentPrivacy,
-    notificationSetting: identical(
-      notificationSetting,
-      sdkOmittedValue,
-    ) ? this.notificationSetting : notificationSetting as WebhooksTeam1ParentNotificationSetting,
-    repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue) ? this.repositoriesUrl : repositoriesUrl as String,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhooksTeam1ParentType,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as int?,
-    enterpriseId: identical(enterpriseId, sdkOmittedValue) ? this.enterpriseId : enterpriseId as int?,
-  );
+  }) =>
+      WebhooksTeam1Parent(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        permission: identical(permission, sdkOmittedValue)
+            ? this.permission
+            : permission as String,
+        privacy: identical(privacy, sdkOmittedValue)
+            ? this.privacy
+            : privacy as WebhooksTeam1ParentPrivacy,
+        notificationSetting: identical(
+          notificationSetting,
+          sdkOmittedValue,
+        )
+            ? this.notificationSetting
+            : notificationSetting as WebhooksTeam1ParentNotificationSetting,
+        repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue)
+            ? this.repositoriesUrl
+            : repositoriesUrl as String,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhooksTeam1ParentType,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as int?,
+        enterpriseId: identical(enterpriseId, sdkOmittedValue)
+            ? this.enterpriseId
+            : enterpriseId as int?,
+      );
 
-  factory WebhooksTeam1Parent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksTeam1Parent(
-    description: json['description'] as String?,
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    membersUrl: sdkRequired<String>(json['members_url'] as String?, 'members_url'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    permission: sdkRequired<String>(json['permission'] as String?, 'permission'),
-    privacy: sdkRequired<WebhooksTeam1ParentPrivacy>(
-      json['privacy'] != null ? WebhooksTeam1ParentPrivacy.fromJson(json['privacy'] as String) : null,
-      'privacy',
-    ),
-    notificationSetting: sdkRequired<WebhooksTeam1ParentNotificationSetting>(
-      json['notification_setting'] != null
-        ? WebhooksTeam1ParentNotificationSetting.fromJson(json['notification_setting'] as String)
-        : null,
-      'notification_setting',
-    ),
-    repositoriesUrl: sdkRequired<String>(json['repositories_url'] as String?, 'repositories_url'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    type: sdkRequired<WebhooksTeam1ParentType>(
-      json['type'] != null ? WebhooksTeam1ParentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    organizationId: (json['organization_id'] as num?)?.toInt(),
-    enterpriseId: (json['enterprise_id'] as num?)?.toInt(),
-  ), json);
+  factory WebhooksTeam1Parent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksTeam1Parent(
+            description: json['description'] as String?,
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            membersUrl: sdkRequired<String>(
+                json['members_url'] as String?, 'members_url'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            permission: sdkRequired<String>(
+                json['permission'] as String?, 'permission'),
+            privacy: sdkRequired<WebhooksTeam1ParentPrivacy>(
+              json['privacy'] != null
+                  ? WebhooksTeam1ParentPrivacy.fromJson(
+                      json['privacy'] as String)
+                  : null,
+              'privacy',
+            ),
+            notificationSetting:
+                sdkRequired<WebhooksTeam1ParentNotificationSetting>(
+              json['notification_setting'] != null
+                  ? WebhooksTeam1ParentNotificationSetting.fromJson(
+                      json['notification_setting'] as String)
+                  : null,
+              'notification_setting',
+            ),
+            repositoriesUrl: sdkRequired<String>(
+                json['repositories_url'] as String?, 'repositories_url'),
+            slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            type: sdkRequired<WebhooksTeam1ParentType>(
+              json['type'] != null
+                  ? WebhooksTeam1ParentType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            organizationId: (json['organization_id'] as num?)?.toInt(),
+            enterpriseId: (json['enterprise_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'description': description,
-    'html_url': htmlUrl,
-    'id': id,
-    'members_url': membersUrl,
-    'name': name,
-    'node_id': nodeId,
-    'permission': permission,
-    'privacy': privacy.toJson(),
-    'notification_setting': notificationSetting.toJson(),
-    'repositories_url': repositoriesUrl,
-    'slug': slug,
-    'url': url,
-    'type': type.toJson(),
-    if (organizationId case final value?) 'organization_id': value,
-    if (enterpriseId case final value?) 'enterprise_id': value,
-  };
+        'description': description,
+        'html_url': htmlUrl,
+        'id': id,
+        'members_url': membersUrl,
+        'name': name,
+        'node_id': nodeId,
+        'permission': permission,
+        'privacy': privacy.toJson(),
+        'notification_setting': notificationSetting.toJson(),
+        'repositories_url': repositoriesUrl,
+        'slug': slug,
+        'url': url,
+        'type': type.toJson(),
+        if (organizationId case final value?) 'organization_id': value,
+        if (enterpriseId case final value?) 'enterprise_id': value,
+      };
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
 class WebhooksTeam1 implements SdkJsonModel {
   /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
+
   /// Description of the team
   final String? description;
+
   /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
+
   /// Unique identifier of the team
   final int id;
+
   /// Optional `uri-template`-formatted value serialized in the `members_url` wire field.
   final String? membersUrl;
+
   /// Name of the team
   final String name;
+
   /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
+
   /// Optional object value serialized in the `parent` wire field.
   final WebhooksTeam1Parent? parent;
+
   /// Permission that the team will have for its repositories
   final String? permission;
+
   /// Optional enumerated value serialized in the `privacy` wire field.
   final WebhooksTeam1Privacy? privacy;
+
   /// Whether team members will receive notifications when their team is @mentioned
   final WebhooksTeam1NotificationSetting? notificationSetting;
+
   /// Optional `uri`-formatted value serialized in the `repositories_url` wire field.
   final String? repositoriesUrl;
+
   /// Optional `string` value serialized in the `slug` wire field.
   final String? slug;
+
   /// URL for the team
   final String? url;
+
   /// The ownership type of the team
   final WebhooksTeam1Type? type;
+
   /// Unique identifier of the organization to which this team belongs
   final int? organizationId;
+
   /// Unique identifier of the enterprise to which this team belongs
   final int? enterpriseId;
 
@@ -254,69 +320,107 @@ class WebhooksTeam1 implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? enterpriseId = sdkOmittedValue,
-  }) => WebhooksTeam1(
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    parent: identical(parent, sdkOmittedValue) ? this.parent : parent as WebhooksTeam1Parent?,
-    permission: identical(permission, sdkOmittedValue) ? this.permission : permission as String?,
-    privacy: identical(privacy, sdkOmittedValue) ? this.privacy : privacy as WebhooksTeam1Privacy?,
-    notificationSetting: identical(
-      notificationSetting,
-      sdkOmittedValue,
-    ) ? this.notificationSetting : notificationSetting as WebhooksTeam1NotificationSetting?,
-    repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue) ? this.repositoriesUrl : repositoriesUrl as String?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhooksTeam1Type?,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as int?,
-    enterpriseId: identical(enterpriseId, sdkOmittedValue) ? this.enterpriseId : enterpriseId as int?,
-  );
+  }) =>
+      WebhooksTeam1(
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        parent: identical(parent, sdkOmittedValue)
+            ? this.parent
+            : parent as WebhooksTeam1Parent?,
+        permission: identical(permission, sdkOmittedValue)
+            ? this.permission
+            : permission as String?,
+        privacy: identical(privacy, sdkOmittedValue)
+            ? this.privacy
+            : privacy as WebhooksTeam1Privacy?,
+        notificationSetting: identical(
+          notificationSetting,
+          sdkOmittedValue,
+        )
+            ? this.notificationSetting
+            : notificationSetting as WebhooksTeam1NotificationSetting?,
+        repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue)
+            ? this.repositoriesUrl
+            : repositoriesUrl as String?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhooksTeam1Type?,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as int?,
+        enterpriseId: identical(enterpriseId, sdkOmittedValue)
+            ? this.enterpriseId
+            : enterpriseId as int?,
+      );
 
-  factory WebhooksTeam1.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksTeam1(
-    deleted: json['deleted'] as bool?,
-    description: json['description'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    membersUrl: json['members_url'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: json['node_id'] as String?,
-    parent: json['parent'] != null ? WebhooksTeam1Parent.fromJson(json['parent'] as Map<String, dynamic>) : null,
-    permission: json['permission'] as String?,
-    privacy: json['privacy'] != null ? WebhooksTeam1Privacy.fromJson(json['privacy'] as String) : null,
-    notificationSetting: json['notification_setting'] != null
-      ? WebhooksTeam1NotificationSetting.fromJson(json['notification_setting'] as String)
-      : null,
-    repositoriesUrl: json['repositories_url'] as String?,
-    slug: json['slug'] as String?,
-    url: json['url'] as String?,
-    type: json['type'] != null ? WebhooksTeam1Type.fromJson(json['type'] as String) : null,
-    organizationId: (json['organization_id'] as num?)?.toInt(),
-    enterpriseId: (json['enterprise_id'] as num?)?.toInt(),
-  ), json);
+  factory WebhooksTeam1.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebhooksTeam1(
+        deleted: json['deleted'] as bool?,
+        description: json['description'] as String?,
+        htmlUrl: json['html_url'] as String?,
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        membersUrl: json['members_url'] as String?,
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        nodeId: json['node_id'] as String?,
+        parent: json['parent'] != null
+            ? WebhooksTeam1Parent.fromJson(
+                json['parent'] as Map<String, dynamic>)
+            : null,
+        permission: json['permission'] as String?,
+        privacy: json['privacy'] != null
+            ? WebhooksTeam1Privacy.fromJson(json['privacy'] as String)
+            : null,
+        notificationSetting: json['notification_setting'] != null
+            ? WebhooksTeam1NotificationSetting.fromJson(
+                json['notification_setting'] as String)
+            : null,
+        repositoriesUrl: json['repositories_url'] as String?,
+        slug: json['slug'] as String?,
+        url: json['url'] as String?,
+        type: json['type'] != null
+            ? WebhooksTeam1Type.fromJson(json['type'] as String)
+            : null,
+        organizationId: (json['organization_id'] as num?)?.toInt(),
+        enterpriseId: (json['enterprise_id'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (deleted case final value?) 'deleted': value,
-    if (description case final value?) 'description': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    if (membersUrl case final value?) 'members_url': value,
-    'name': name,
-    if (nodeId case final value?) 'node_id': value,
-    if (parent case final value?) 'parent': value.toJson(),
-    if (permission case final value?) 'permission': value,
-    if (privacy case final value?) 'privacy': value.toJson(),
-    if (notificationSetting case final value?) 'notification_setting': value.toJson(),
-    if (repositoriesUrl case final value?) 'repositories_url': value,
-    if (slug case final value?) 'slug': value,
-    if (url case final value?) 'url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (organizationId case final value?) 'organization_id': value,
-    if (enterpriseId case final value?) 'enterprise_id': value,
-  };
+        if (deleted case final value?) 'deleted': value,
+        if (description case final value?) 'description': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        if (membersUrl case final value?) 'members_url': value,
+        'name': name,
+        if (nodeId case final value?) 'node_id': value,
+        if (parent case final value?) 'parent': value.toJson(),
+        if (permission case final value?) 'permission': value,
+        if (privacy case final value?) 'privacy': value.toJson(),
+        if (notificationSetting case final value?)
+          'notification_setting': value.toJson(),
+        if (repositoriesUrl case final value?) 'repositories_url': value,
+        if (slug case final value?) 'slug': value,
+        if (url case final value?) 'url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (organizationId case final value?) 'organization_id': value,
+        if (enterpriseId case final value?) 'enterprise_id': value,
+      };
 }

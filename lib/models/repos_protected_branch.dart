@@ -5,17 +5,23 @@ part of 'repos_protected.dart';
 
 // repos_protected domain models
 /// Optional object value serialized in the `dismissal_restrictions` wire field.
-class ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions implements SdkJsonModel {
+class ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions
+    implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `uri`-formatted value serialized in the `users_url` wire field.
   final String usersUrl;
+
   /// Required `uri`-formatted value serialized in the `teams_url` wire field.
   final String teamsUrl;
+
   /// Required array value serialized in the `users` wire field.
   final List<SimpleUser> users;
+
   /// Required array value serialized in the `teams` wire field.
   final List<Team> teams;
+
   /// Optional array value serialized in the `apps` wire field.
   final List<Integration?>? apps;
 
@@ -44,50 +50,76 @@ class ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions implements 
     Object? users = sdkOmittedValue,
     Object? teams = sdkOmittedValue,
     Object? apps = sdkOmittedValue,
-  }) => ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    usersUrl: identical(usersUrl, sdkOmittedValue) ? this.usersUrl : usersUrl as String,
-    teamsUrl: identical(teamsUrl, sdkOmittedValue) ? this.teamsUrl : teamsUrl as String,
-    users: identical(users, sdkOmittedValue) ? this.users : users as List<SimpleUser>,
-    teams: identical(teams, sdkOmittedValue) ? this.teams : teams as List<Team>,
-    apps: identical(apps, sdkOmittedValue) ? this.apps : apps as List<Integration?>?,
-  );
+  }) =>
+      ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        usersUrl: identical(usersUrl, sdkOmittedValue)
+            ? this.usersUrl
+            : usersUrl as String,
+        teamsUrl: identical(teamsUrl, sdkOmittedValue)
+            ? this.teamsUrl
+            : teamsUrl as String,
+        users: identical(users, sdkOmittedValue)
+            ? this.users
+            : users as List<SimpleUser>,
+        teams: identical(teams, sdkOmittedValue)
+            ? this.teams
+            : teams as List<Team>,
+        apps: identical(apps, sdkOmittedValue)
+            ? this.apps
+            : apps as List<Integration?>?,
+      );
 
-  factory ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    usersUrl: sdkRequired<String>(json['users_url'] as String?, 'users_url'),
-    teamsUrl: sdkRequired<String>(json['teams_url'] as String?, 'teams_url'),
-    users: sdkRequired<List<SimpleUser>>(
-      (json['users'] as List?)?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>)).toList(),
-      'users',
-    ),
-    teams: sdkRequired<List<Team>>(
-      (json['teams'] as List?)?.map((e) => Team.fromJson(e as Map<String, dynamic>)).toList(),
-      'teams',
-    ),
-    apps: (json['apps'] as List?)?.map(
-      (e) => e == null ? null : Integration.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            usersUrl:
+                sdkRequired<String>(json['users_url'] as String?, 'users_url'),
+            teamsUrl:
+                sdkRequired<String>(json['teams_url'] as String?, 'teams_url'),
+            users: sdkRequired<List<SimpleUser>>(
+              (json['users'] as List?)
+                  ?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'users',
+            ),
+            teams: sdkRequired<List<Team>>(
+              (json['teams'] as List?)
+                  ?.map((e) => Team.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'teams',
+            ),
+            apps: (json['apps'] as List?)
+                ?.map((e) => e == null
+                    ? null
+                    : Integration.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'users_url': usersUrl,
-    'teams_url': teamsUrl,
-    'users': users.map((item) => item.toJson()).toList(),
-    'teams': teams.map((item) => item.toJson()).toList(),
-    if (apps case final value?) 'apps': value.map((item) => item?.toJson()).toList(),
-  };
+        'url': url,
+        'users_url': usersUrl,
+        'teams_url': teamsUrl,
+        'users': users.map((item) => item.toJson()).toList(),
+        'teams': teams.map((item) => item.toJson()).toList(),
+        if (apps case final value?)
+          'apps': value.map((item) => item?.toJson()).toList(),
+      };
 }
 
 /// Optional object value serialized in the `bypass_pull_request_allowances` wire field.
-class ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances implements SdkJsonModel {
+class ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances
+    implements SdkJsonModel {
   /// Required array value serialized in the `users` wire field.
   final List<SimpleUser> users;
+
   /// Required array value serialized in the `teams` wire field.
   final List<Team> teams;
+
   /// Optional array value serialized in the `apps` wire field.
   final List<Integration?>? apps;
 
@@ -97,61 +129,88 @@ class ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances imple
     this.apps,
   });
 
-  ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances Function({
+  ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances
+      Function({
     List<SimpleUser> users,
     List<Team> teams,
     List<Integration?>? apps,
   }) get copyWith => _copyWith;
 
-  ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances _copyWith({
+  ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances
+      _copyWith({
     Object? users = sdkOmittedValue,
     Object? teams = sdkOmittedValue,
     Object? apps = sdkOmittedValue,
-  }) => ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances(
-    users: identical(users, sdkOmittedValue) ? this.users : users as List<SimpleUser>,
-    teams: identical(teams, sdkOmittedValue) ? this.teams : teams as List<Team>,
-    apps: identical(apps, sdkOmittedValue) ? this.apps : apps as List<Integration?>?,
-  );
+  }) =>
+          ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances(
+            users: identical(users, sdkOmittedValue)
+                ? this.users
+                : users as List<SimpleUser>,
+            teams: identical(teams, sdkOmittedValue)
+                ? this.teams
+                : teams as List<Team>,
+            apps: identical(apps, sdkOmittedValue)
+                ? this.apps
+                : apps as List<Integration?>?,
+          );
 
-  factory ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances(
-    users: sdkRequired<List<SimpleUser>>(
-      (json['users'] as List?)?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>)).toList(),
-      'users',
-    ),
-    teams: sdkRequired<List<Team>>(
-      (json['teams'] as List?)?.map((e) => Team.fromJson(e as Map<String, dynamic>)).toList(),
-      'teams',
-    ),
-    apps: (json['apps'] as List?)?.map(
-      (e) => e == null ? null : Integration.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances(
+            users: sdkRequired<List<SimpleUser>>(
+              (json['users'] as List?)
+                  ?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'users',
+            ),
+            teams: sdkRequired<List<Team>>(
+              (json['teams'] as List?)
+                  ?.map((e) => Team.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'teams',
+            ),
+            apps: (json['apps'] as List?)
+                ?.map((e) => e == null
+                    ? null
+                    : Integration.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'users': users.map((item) => item.toJson()).toList(),
-    'teams': teams.map((item) => item.toJson()).toList(),
-    if (apps case final value?) 'apps': value.map((item) => item?.toJson()).toList(),
-  };
+        'users': users.map((item) => item.toJson()).toList(),
+        'teams': teams.map((item) => item.toJson()).toList(),
+        if (apps case final value?)
+          'apps': value.map((item) => item?.toJson()).toList(),
+      };
 }
 
 /// Optional object value serialized in the `required_pull_request_reviews` wire field.
 class ProtectedBranchRequiredPullRequestReviews implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Optional `boolean` value serialized in the `dismiss_stale_reviews` wire field.
   final bool? dismissStaleReviews;
+
   /// Optional `boolean` value serialized in the `require_code_owner_reviews` wire field.
   final bool? requireCodeOwnerReviews;
+
   /// Optional `integer` value serialized in the `required_approving_review_count` wire field.
   final int? requiredApprovingReviewCount;
+
   /// Whether the most recent push must be approved by someone other than the person who pushed it.
   final bool? requireLastPushApproval;
+
   /// Optional object value serialized in the `dismissal_restrictions` wire field.
-  final ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions? dismissalRestrictions;
+  final ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions?
+      dismissalRestrictions;
+
   /// Optional object value serialized in the `bypass_pull_request_allowances` wire field.
-  final ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances? bypassPullRequestAllowances;
+  final ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances?
+      bypassPullRequestAllowances;
 
   const ProtectedBranchRequiredPullRequestReviews({
     required this.url,
@@ -169,8 +228,10 @@ class ProtectedBranchRequiredPullRequestReviews implements SdkJsonModel {
     bool? requireCodeOwnerReviews,
     int? requiredApprovingReviewCount,
     bool? requireLastPushApproval,
-    ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions? dismissalRestrictions,
-    ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances? bypassPullRequestAllowances,
+    ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions?
+        dismissalRestrictions,
+    ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances?
+        bypassPullRequestAllowances,
   }) get copyWith => _copyWith;
 
   ProtectedBranchRequiredPullRequestReviews _copyWith({
@@ -181,129 +242,173 @@ class ProtectedBranchRequiredPullRequestReviews implements SdkJsonModel {
     Object? requireLastPushApproval = sdkOmittedValue,
     Object? dismissalRestrictions = sdkOmittedValue,
     Object? bypassPullRequestAllowances = sdkOmittedValue,
-  }) => ProtectedBranchRequiredPullRequestReviews(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    dismissStaleReviews: identical(
-      dismissStaleReviews,
-      sdkOmittedValue,
-    ) ? this.dismissStaleReviews : dismissStaleReviews as bool?,
-    requireCodeOwnerReviews: identical(
-      requireCodeOwnerReviews,
-      sdkOmittedValue,
-    ) ? this.requireCodeOwnerReviews : requireCodeOwnerReviews as bool?,
-    requiredApprovingReviewCount: identical(
-      requiredApprovingReviewCount,
-      sdkOmittedValue,
-    ) ? this.requiredApprovingReviewCount : requiredApprovingReviewCount as int?,
-    requireLastPushApproval: identical(
-      requireLastPushApproval,
-      sdkOmittedValue,
-    ) ? this.requireLastPushApproval : requireLastPushApproval as bool?,
-    dismissalRestrictions: identical(
-      dismissalRestrictions,
-      sdkOmittedValue,
-    )
-      ? this.dismissalRestrictions
-      : dismissalRestrictions as ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions?,
-    bypassPullRequestAllowances: identical(
-      bypassPullRequestAllowances,
-      sdkOmittedValue,
-    )
-      ? this.bypassPullRequestAllowances
-      : bypassPullRequestAllowances as ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances?,
-  );
+  }) =>
+      ProtectedBranchRequiredPullRequestReviews(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        dismissStaleReviews: identical(
+          dismissStaleReviews,
+          sdkOmittedValue,
+        )
+            ? this.dismissStaleReviews
+            : dismissStaleReviews as bool?,
+        requireCodeOwnerReviews: identical(
+          requireCodeOwnerReviews,
+          sdkOmittedValue,
+        )
+            ? this.requireCodeOwnerReviews
+            : requireCodeOwnerReviews as bool?,
+        requiredApprovingReviewCount: identical(
+          requiredApprovingReviewCount,
+          sdkOmittedValue,
+        )
+            ? this.requiredApprovingReviewCount
+            : requiredApprovingReviewCount as int?,
+        requireLastPushApproval: identical(
+          requireLastPushApproval,
+          sdkOmittedValue,
+        )
+            ? this.requireLastPushApproval
+            : requireLastPushApproval as bool?,
+        dismissalRestrictions: identical(
+          dismissalRestrictions,
+          sdkOmittedValue,
+        )
+            ? this.dismissalRestrictions
+            : dismissalRestrictions
+                as ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions?,
+        bypassPullRequestAllowances: identical(
+          bypassPullRequestAllowances,
+          sdkOmittedValue,
+        )
+            ? this.bypassPullRequestAllowances
+            : bypassPullRequestAllowances
+                as ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances?,
+      );
 
-  factory ProtectedBranchRequiredPullRequestReviews.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProtectedBranchRequiredPullRequestReviews(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    dismissStaleReviews: json['dismiss_stale_reviews'] as bool?,
-    requireCodeOwnerReviews: json['require_code_owner_reviews'] as bool?,
-    requiredApprovingReviewCount: (json['required_approving_review_count'] as num?)?.toInt(),
-    requireLastPushApproval: json['require_last_push_approval'] as bool?,
-    dismissalRestrictions: json['dismissal_restrictions'] != null
-      ? ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions.fromJson(
-      json['dismissal_restrictions'] as Map<String, dynamic>
-    ) : null,
-    bypassPullRequestAllowances: json['bypass_pull_request_allowances'] != null
-      ? ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances.fromJson(
-      json['bypass_pull_request_allowances'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ProtectedBranchRequiredPullRequestReviews.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProtectedBranchRequiredPullRequestReviews(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            dismissStaleReviews: json['dismiss_stale_reviews'] as bool?,
+            requireCodeOwnerReviews:
+                json['require_code_owner_reviews'] as bool?,
+            requiredApprovingReviewCount:
+                (json['required_approving_review_count'] as num?)?.toInt(),
+            requireLastPushApproval:
+                json['require_last_push_approval'] as bool?,
+            dismissalRestrictions: json['dismissal_restrictions'] != null
+                ? ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions
+                    .fromJson(
+                        json['dismissal_restrictions'] as Map<String, dynamic>)
+                : null,
+            bypassPullRequestAllowances: json[
+                        'bypass_pull_request_allowances'] !=
+                    null
+                ? ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances
+                    .fromJson(json['bypass_pull_request_allowances']
+                        as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    if (dismissStaleReviews case final value?) 'dismiss_stale_reviews': value,
-    if (requireCodeOwnerReviews case final value?) 'require_code_owner_reviews': value,
-    if (requiredApprovingReviewCount case final value?) 'required_approving_review_count': value,
-    if (requireLastPushApproval case final value?) 'require_last_push_approval': value,
-    if (dismissalRestrictions case final value?) 'dismissal_restrictions': value.toJson(),
-    if (bypassPullRequestAllowances case final value?) 'bypass_pull_request_allowances': value.toJson(),
-  };
+        'url': url,
+        if (dismissStaleReviews case final value?)
+          'dismiss_stale_reviews': value,
+        if (requireCodeOwnerReviews case final value?)
+          'require_code_owner_reviews': value,
+        if (requiredApprovingReviewCount case final value?)
+          'required_approving_review_count': value,
+        if (requireLastPushApproval case final value?)
+          'require_last_push_approval': value,
+        if (dismissalRestrictions case final value?)
+          'dismissal_restrictions': value.toJson(),
+        if (bypassPullRequestAllowances case final value?)
+          'bypass_pull_request_allowances': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `required_signatures` wire field.
 class ProtectedBranchRequiredSignatures implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
 
-  const ProtectedBranchRequiredSignatures({required this.url, required this.enabled});
+  const ProtectedBranchRequiredSignatures(
+      {required this.url, required this.enabled});
 
-  ProtectedBranchRequiredSignatures Function({String url, bool enabled}) get copyWith => _copyWith;
+  ProtectedBranchRequiredSignatures Function({String url, bool enabled})
+      get copyWith => _copyWith;
 
   ProtectedBranchRequiredSignatures _copyWith({
     Object? url = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => ProtectedBranchRequiredSignatures(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  }) =>
+      ProtectedBranchRequiredSignatures(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory ProtectedBranchRequiredSignatures.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProtectedBranchRequiredSignatures(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory ProtectedBranchRequiredSignatures.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProtectedBranchRequiredSignatures(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'enabled': enabled,
-  };
+        'url': url,
+        'enabled': enabled,
+      };
 }
 
 /// Optional object value serialized in the `enforce_admins` wire field.
 class ProtectedBranchEnforceAdmins implements SdkJsonModel {
   /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
+
   /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
 
-  const ProtectedBranchEnforceAdmins({required this.url, required this.enabled});
+  const ProtectedBranchEnforceAdmins(
+      {required this.url, required this.enabled});
 
-  ProtectedBranchEnforceAdmins Function({String url, bool enabled}) get copyWith => _copyWith;
+  ProtectedBranchEnforceAdmins Function({String url, bool enabled})
+      get copyWith => _copyWith;
 
   ProtectedBranchEnforceAdmins _copyWith({
     Object? url = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => ProtectedBranchEnforceAdmins(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  }) =>
+      ProtectedBranchEnforceAdmins(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
   factory ProtectedBranchEnforceAdmins.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProtectedBranchEnforceAdmins(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+      sdkKeepRawJson(
+          ProtectedBranchEnforceAdmins(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'enabled': enabled,
-  };
+        'url': url,
+        'enabled': enabled,
+      };
 }
 
 /// Optional object value serialized in the `required_linear_history` wire field.
@@ -313,23 +418,29 @@ class ProtectedBranchRequiredLinearHistory implements SdkJsonModel {
 
   const ProtectedBranchRequiredLinearHistory({required this.enabled});
 
-  ProtectedBranchRequiredLinearHistory Function({bool enabled}) get copyWith => _copyWith;
+  ProtectedBranchRequiredLinearHistory Function({bool enabled}) get copyWith =>
+      _copyWith;
 
   ProtectedBranchRequiredLinearHistory _copyWith(
-    {Object? enabled = sdkOmittedValue}
-  ) => ProtectedBranchRequiredLinearHistory(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+          {Object? enabled = sdkOmittedValue}) =>
+      ProtectedBranchRequiredLinearHistory(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory ProtectedBranchRequiredLinearHistory.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProtectedBranchRequiredLinearHistory(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory ProtectedBranchRequiredLinearHistory.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProtectedBranchRequiredLinearHistory(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }
 
 /// Optional object value serialized in the `allow_force_pushes` wire field.
@@ -339,21 +450,28 @@ class ProtectedBranchAllowForcePushes implements SdkJsonModel {
 
   const ProtectedBranchAllowForcePushes({required this.enabled});
 
-  ProtectedBranchAllowForcePushes Function({bool enabled}) get copyWith => _copyWith;
+  ProtectedBranchAllowForcePushes Function({bool enabled}) get copyWith =>
+      _copyWith;
 
-  ProtectedBranchAllowForcePushes _copyWith({Object? enabled = sdkOmittedValue}) => ProtectedBranchAllowForcePushes(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  ProtectedBranchAllowForcePushes _copyWith(
+          {Object? enabled = sdkOmittedValue}) =>
+      ProtectedBranchAllowForcePushes(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
   factory ProtectedBranchAllowForcePushes.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProtectedBranchAllowForcePushes(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+      sdkKeepRawJson(
+          ProtectedBranchAllowForcePushes(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }
 
 /// Optional object value serialized in the `allow_deletions` wire field.
@@ -363,21 +481,28 @@ class ProtectedBranchAllowDeletions implements SdkJsonModel {
 
   const ProtectedBranchAllowDeletions({required this.enabled});
 
-  ProtectedBranchAllowDeletions Function({bool enabled}) get copyWith => _copyWith;
+  ProtectedBranchAllowDeletions Function({bool enabled}) get copyWith =>
+      _copyWith;
 
-  ProtectedBranchAllowDeletions _copyWith({Object? enabled = sdkOmittedValue}) => ProtectedBranchAllowDeletions(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  ProtectedBranchAllowDeletions _copyWith(
+          {Object? enabled = sdkOmittedValue}) =>
+      ProtectedBranchAllowDeletions(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
   factory ProtectedBranchAllowDeletions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProtectedBranchAllowDeletions(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+      sdkKeepRawJson(
+          ProtectedBranchAllowDeletions(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }
 
 /// Optional object value serialized in the `required_conversation_resolution` wire field.
@@ -387,21 +512,27 @@ class ProtectedBranchRequiredConversationResolution implements SdkJsonModel {
 
   const ProtectedBranchRequiredConversationResolution({this.enabled});
 
-  ProtectedBranchRequiredConversationResolution Function({bool? enabled}) get copyWith => _copyWith;
+  ProtectedBranchRequiredConversationResolution Function({bool? enabled})
+      get copyWith => _copyWith;
 
   ProtectedBranchRequiredConversationResolution _copyWith(
-    {Object? enabled = sdkOmittedValue}
-  ) => ProtectedBranchRequiredConversationResolution(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+          {Object? enabled = sdkOmittedValue}) =>
+      ProtectedBranchRequiredConversationResolution(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory ProtectedBranchRequiredConversationResolution.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProtectedBranchRequiredConversationResolution(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory ProtectedBranchRequiredConversationResolution.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProtectedBranchRequiredConversationResolution(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }

@@ -4,104 +4,144 @@
 part of 'inline.dart';
 
 // Inline operation models
-class AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened
+    implements SdkJsonModel {
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpenedWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpenedWriteScope?
+      writeScope;
 
-  const AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened({this.query, this.writeScope});
+  const AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened(
+      {this.query, this.writeScope});
 
   AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened Function({
     String? query,
-    AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpenedWriteScope? writeScope,
+    AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpenedWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
   AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened _copyWith({
     Object? query = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    ) ? this.writeScope : writeScope as AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpenedWriteScope?,
-  );
+  }) =>
+      AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened(
+        query:
+            identical(query, sdkOmittedValue) ? this.query : query as String?,
+        writeScope: identical(
+          writeScope,
+          sdkOmittedValue,
+        )
+            ? this.writeScope
+            : writeScope
+                as AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpenedWriteScope?,
+      );
 
-  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened(
-    query: json['query'] as String?,
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpenedWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened(
+            query: json['query'] as String?,
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpenedWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (query case final value?) 'query': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (query case final value?) 'query': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled
+    implements SdkJsonModel {
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Label names matched case-insensitively against the label added by the event. Omit or use an empty array to match
   /// every added label.
   final List<String>? labels;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeledWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeledWriteScope?
+      writeScope;
 
-  const AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled({this.query, this.labels, this.writeScope});
+  const AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled(
+      {this.query, this.labels, this.writeScope});
 
   AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled Function({
     String? query,
     List<String>? labels,
-    AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeledWriteScope? writeScope,
+    AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeledWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled _copyWith({
+  AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled
+      _copyWith({
     Object? query = sdkOmittedValue,
     Object? labels = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<String>?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    ) ? this.writeScope : writeScope as AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeledWriteScope?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled(
+            query: identical(query, sdkOmittedValue)
+                ? this.query
+                : query as String?,
+            labels: identical(labels, sdkOmittedValue)
+                ? this.labels
+                : labels as List<String>?,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeledWriteScope?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled(
-    query: json['query'] as String?,
-    labels: (json['labels'] as List?)?.map((e) => e as String).toList(),
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeledWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled(
+            query: json['query'] as String?,
+            labels: (json['labels'] as List?)?.map((e) => e as String).toList(),
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeledWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (query case final value?) 'query': value,
-    if (labels case final value?) 'labels': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (query case final value?) 'query': value,
+        if (labels case final value?) 'labels': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun
+    implements SdkJsonModel {
   /// Workflow names matched against the name in each workflow YAML file.
   final List<String> workflows;
+
   /// Workflow conclusions to match. The current trigger supports failure.
-  final List<AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunConclusionsItem> conclusions;
+  final List<
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunConclusionsItem>
+      conclusions;
+
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunWriteScope?
+      writeScope;
 
   const AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun({
     required this.workflows,
@@ -112,9 +152,11 @@ class AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun impleme
 
   AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun Function({
     List<String> workflows,
-    List<AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunConclusionsItem> conclusions,
+    List<AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunConclusionsItem>
+        conclusions,
     String? query,
-    AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunWriteScope? writeScope,
+    AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
   AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun _copyWith({
@@ -122,53 +164,75 @@ class AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun impleme
     Object? conclusions = sdkOmittedValue,
     Object? query = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun(
-    workflows: identical(workflows, sdkOmittedValue) ? this.workflows : workflows as List<String>,
-    conclusions: identical(
-      conclusions,
-      sdkOmittedValue,
-    )
-      ? this.conclusions
-      : conclusions as List<AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunConclusionsItem>,
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    ) ? this.writeScope : writeScope as AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunWriteScope?,
-  );
+  }) =>
+      AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun(
+        workflows: identical(workflows, sdkOmittedValue)
+            ? this.workflows
+            : workflows as List<String>,
+        conclusions: identical(
+          conclusions,
+          sdkOmittedValue,
+        )
+            ? this.conclusions
+            : conclusions as List<
+                AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunConclusionsItem>,
+        query:
+            identical(query, sdkOmittedValue) ? this.query : query as String?,
+        writeScope: identical(
+          writeScope,
+          sdkOmittedValue,
+        )
+            ? this.writeScope
+            : writeScope
+                as AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunWriteScope?,
+      );
 
-  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun(
-    workflows: sdkRequired<List<String>>((json['workflows'] as List?)?.map((e) => e as String).toList(), 'workflows'),
-    conclusions: sdkRequired<List<AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunConclusionsItem>>(
-      (json['conclusions'] as List?)?.map(
-        (e) => AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunConclusionsItem.fromJson(e as String)
-      ).toList(),
-      'conclusions',
-    ),
-    query: json['query'] as String?,
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun(
+            workflows: sdkRequired<List<String>>(
+                (json['workflows'] as List?)?.map((e) => e as String).toList(),
+                'workflows'),
+            conclusions: sdkRequired<
+                List<
+                    AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunConclusionsItem>>(
+              (json['conclusions'] as List?)
+                  ?.map((e) =>
+                      AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunConclusionsItem
+                          .fromJson(e as String))
+                  .toList(),
+              'conclusions',
+            ),
+            query: json['query'] as String?,
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRunWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'workflows': workflows,
-    'conclusions': conclusions.map((item) => item.toJson()).toList(),
-    if (query case final value?) 'query': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        'workflows': workflows,
+        'conclusions': conclusions.map((item) => item.toJson()).toList(),
+        if (query case final value?) 'query': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened
+    implements SdkJsonModel {
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Gitignore-style changed-file path globs.
   final List<String>? paths;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpenedWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpenedWriteScope?
+      writeScope;
 
   const AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened({
     this.query,
@@ -176,52 +240,69 @@ class AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened i
     this.writeScope,
   });
 
-  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened Function({
+  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened
+      Function({
     String? query,
     List<String>? paths,
-    AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpenedWriteScope? writeScope,
+    AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpenedWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened _copyWith({
+  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened
+      _copyWith({
     Object? query = sdkOmittedValue,
     Object? paths = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    paths: identical(paths, sdkOmittedValue) ? this.paths : paths as List<String>?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    )
-      ? this.writeScope
-      : writeScope as AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpenedWriteScope?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened(
+            query: identical(query, sdkOmittedValue)
+                ? this.query
+                : query as String?,
+            paths: identical(paths, sdkOmittedValue)
+                ? this.paths
+                : paths as List<String>?,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpenedWriteScope?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened(
-    query: json['query'] as String?,
-    paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpenedWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpened(
+            query: json['query'] as String?,
+            paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestOpenedWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (query case final value?) 'query': value,
-    if (paths case final value?) 'paths': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (query case final value?) 'query': value,
+        if (paths case final value?) 'paths': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize
+    implements SdkJsonModel {
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Gitignore-style changed-file path globs.
   final List<String>? paths;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronizeWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronizeWriteScope?
+      writeScope;
 
   const AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize({
     this.query,
@@ -229,52 +310,69 @@ class AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchron
     this.writeScope,
   });
 
-  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize Function({
+  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize
+      Function({
     String? query,
     List<String>? paths,
-    AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronizeWriteScope? writeScope,
+    AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronizeWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize _copyWith({
+  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize
+      _copyWith({
     Object? query = sdkOmittedValue,
     Object? paths = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    paths: identical(paths, sdkOmittedValue) ? this.paths : paths as List<String>?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    )
-      ? this.writeScope
-      : writeScope as AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronizeWriteScope?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize(
+            query: identical(query, sdkOmittedValue)
+                ? this.query
+                : query as String?,
+            paths: identical(paths, sdkOmittedValue)
+                ? this.paths
+                : paths as List<String>?,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronizeWriteScope?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize(
-    query: json['query'] as String?,
-    paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronizeWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize(
+            query: json['query'] as String?,
+            paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronizeWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (query case final value?) 'query': value,
-    if (paths case final value?) 'paths': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (query case final value?) 'query': value,
+        if (paths case final value?) 'paths': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged
+    implements SdkJsonModel {
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Gitignore-style changed-file path globs.
   final List<String>? paths;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMergedWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMergedWriteScope?
+      writeScope;
 
   const AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged({
     this.query,
@@ -282,92 +380,127 @@ class AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged i
     this.writeScope,
   });
 
-  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged Function({
+  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged
+      Function({
     String? query,
     List<String>? paths,
-    AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMergedWriteScope? writeScope,
+    AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMergedWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged _copyWith({
+  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged
+      _copyWith({
     Object? query = sdkOmittedValue,
     Object? paths = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    paths: identical(paths, sdkOmittedValue) ? this.paths : paths as List<String>?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    )
-      ? this.writeScope
-      : writeScope as AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMergedWriteScope?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged(
+            query: identical(query, sdkOmittedValue)
+                ? this.query
+                : query as String?,
+            paths: identical(paths, sdkOmittedValue)
+                ? this.paths
+                : paths as List<String>?,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMergedWriteScope?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged(
-    query: json['query'] as String?,
-    paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMergedWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMerged(
+            query: json['query'] as String?,
+            paths: (json['paths'] as List?)?.map((e) => e as String).toList(),
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMergedWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (query case final value?) 'query': value,
-    if (paths case final value?) 'paths': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (query case final value?) 'query': value,
+        if (paths case final value?) 'paths': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment
+    implements SdkJsonModel {
   /// A case-insensitive substring matched against the event body.
   final String? bodySubstring;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueCommentWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueCommentWriteScope?
+      writeScope;
 
-  const AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment({this.bodySubstring, this.writeScope});
+  const AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment(
+      {this.bodySubstring, this.writeScope});
 
   AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment Function({
     String? bodySubstring,
-    AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueCommentWriteScope? writeScope,
+    AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueCommentWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment _copyWith({
+  AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment
+      _copyWith({
     Object? bodySubstring = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment(
-    bodySubstring: identical(bodySubstring, sdkOmittedValue) ? this.bodySubstring : bodySubstring as String?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    ) ? this.writeScope : writeScope as AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueCommentWriteScope?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment(
+            bodySubstring: identical(bodySubstring, sdkOmittedValue)
+                ? this.bodySubstring
+                : bodySubstring as String?,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueCommentWriteScope?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment(
-    bodySubstring: json['body_substring'] as String?,
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueCommentWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment(
+            bodySubstring: json['body_substring'] as String?,
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueCommentWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (bodySubstring case final value?) 'body_substring': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (bodySubstring case final value?) 'body_substring': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment
+    implements SdkJsonModel {
   /// Pull request conversation and inline review comment types to match.
-  final List<AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentCommentTypesItem> commentTypes;
+  final List<
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentCommentTypesItem>
+      commentTypes;
+
   /// A case-insensitive substring matched against the event body.
   final String? bodySubstring;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentWriteScope?
+      writeScope;
 
   const AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment({
     required this.commentTypes,
@@ -375,62 +508,83 @@ class AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment 
     this.writeScope,
   });
 
-  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment Function({
-    List<AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentCommentTypesItem> commentTypes,
+  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment
+      Function({
+    List<AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentCommentTypesItem>
+        commentTypes,
     String? bodySubstring,
-    AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentWriteScope? writeScope,
+    AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment _copyWith({
+  AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment
+      _copyWith({
     Object? commentTypes = sdkOmittedValue,
     Object? bodySubstring = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment(
-    commentTypes: identical(
-      commentTypes,
-      sdkOmittedValue,
-    )
-      ? this.commentTypes
-      : commentTypes as List<AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentCommentTypesItem>,
-    bodySubstring: identical(bodySubstring, sdkOmittedValue) ? this.bodySubstring : bodySubstring as String?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    )
-      ? this.writeScope
-      : writeScope as AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentWriteScope?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment(
+            commentTypes: identical(
+              commentTypes,
+              sdkOmittedValue,
+            )
+                ? this.commentTypes
+                : commentTypes as List<
+                    AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentCommentTypesItem>,
+            bodySubstring: identical(bodySubstring, sdkOmittedValue)
+                ? this.bodySubstring
+                : bodySubstring as String?,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentWriteScope?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment(
-    commentTypes: sdkRequired<List<AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentCommentTypesItem>>(
-      (json['comment_types'] as List?)?.map(
-        (e) => AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentCommentTypesItem.fromJson(e as String)
-      ).toList(),
-      'comment_types',
-    ),
-    bodySubstring: json['body_substring'] as String?,
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestComment(
+            commentTypes: sdkRequired<
+                List<
+                    AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentCommentTypesItem>>(
+              (json['comment_types'] as List?)
+                  ?.map((e) =>
+                      AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentCommentTypesItem
+                          .fromJson(e as String))
+                  .toList(),
+              'comment_types',
+            ),
+            bodySubstring: json['body_substring'] as String?,
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestCommentWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'comment_types': commentTypes.map((item) => item.toJson()).toList(),
-    if (bodySubstring case final value?) 'body_substring': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        'comment_types': commentTypes.map((item) => item.toJson()).toList(),
+        if (bodySubstring case final value?) 'body_substring': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened implements SdkJsonModel {
+class AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened
+    implements SdkJsonModel {
   /// Discussion category names matched case-insensitively.
   final List<String>? categories;
+
   /// A case-insensitive substring matched against the event body.
   final String? bodySubstring;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpenedWriteScope? writeScope;
+  final AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpenedWriteScope?
+      writeScope;
 
   const AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened({
     this.categories,
@@ -438,40 +592,54 @@ class AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened im
     this.writeScope,
   });
 
-  AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened Function({
+  AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened
+      Function({
     List<String>? categories,
     String? bodySubstring,
-    AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpenedWriteScope? writeScope,
+    AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpenedWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened _copyWith({
+  AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened
+      _copyWith({
     Object? categories = sdkOmittedValue,
     Object? bodySubstring = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened(
-    categories: identical(categories, sdkOmittedValue) ? this.categories : categories as List<String>?,
-    bodySubstring: identical(bodySubstring, sdkOmittedValue) ? this.bodySubstring : bodySubstring as String?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    )
-      ? this.writeScope
-      : writeScope as AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpenedWriteScope?,
-  );
+  }) =>
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened(
+            categories: identical(categories, sdkOmittedValue)
+                ? this.categories
+                : categories as List<String>?,
+            bodySubstring: identical(bodySubstring, sdkOmittedValue)
+                ? this.bodySubstring
+                : bodySubstring as String?,
+            writeScope: identical(
+              writeScope,
+              sdkOmittedValue,
+            )
+                ? this.writeScope
+                : writeScope
+                    as AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpenedWriteScope?,
+          );
 
-  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened(
-    categories: (json['categories'] as List?)?.map((e) => e as String).toList(),
-    bodySubstring: json['body_substring'] as String?,
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpenedWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpened(
+            categories:
+                (json['categories'] as List?)?.map((e) => e as String).toList(),
+            bodySubstring: json['body_substring'] as String?,
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionOpenedWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (categories case final value?) 'categories': value,
-    if (bodySubstring case final value?) 'body_substring': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (categories case final value?) 'categories': value,
+        if (bodySubstring case final value?) 'body_substring': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }

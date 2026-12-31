@@ -5,21 +5,24 @@ part of 'orgs_orgs.dart';
 
 // orgs_orgs domain models
 final class OrgsListPatGrantRequestsSort {
-
   final String value;
 
   const OrgsListPatGrantRequestsSort._(this.value);
 
-  factory OrgsListPatGrantRequestsSort.fromJson(String value) => OrgsListPatGrantRequestsSort._(value);
+  factory OrgsListPatGrantRequestsSort.fromJson(String value) =>
+      OrgsListPatGrantRequestsSort._(value);
 
   static const createdAt = OrgsListPatGrantRequestsSort._('created_at');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OrgsListPatGrantRequestsSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OrgsListPatGrantRequestsSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

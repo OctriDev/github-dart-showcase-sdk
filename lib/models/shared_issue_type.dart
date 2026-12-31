@@ -8,18 +8,25 @@ part of 'shared_issue.dart';
 class IssueType implements SdkJsonModel {
   /// The unique identifier of the issue type.
   final int id;
+
   /// The node identifier of the issue type.
   final String nodeId;
+
   /// The name of the issue type.
   final String name;
+
   /// The description of the issue type.
   final String? description;
+
   /// The color of the issue type.
   final IssueTypeColor? color;
+
   /// The time the issue type created.
   final String? createdAt;
+
   /// The time the issue type last updated.
   final String? updatedAt;
+
   /// The enabled state of the issue type.
   final bool? isEnabled;
 
@@ -54,37 +61,53 @@ class IssueType implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? isEnabled = sdkOmittedValue,
-  }) => IssueType(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as IssueTypeColor?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    isEnabled: identical(isEnabled, sdkOmittedValue) ? this.isEnabled : isEnabled as bool?,
-  );
+  }) =>
+      IssueType(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        color: identical(color, sdkOmittedValue)
+            ? this.color
+            : color as IssueTypeColor?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        isEnabled: identical(isEnabled, sdkOmittedValue)
+            ? this.isEnabled
+            : isEnabled as bool?,
+      );
 
-  factory IssueType.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueType(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    color: json['color'] != null ? IssueTypeColor.fromJson(json['color'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    isEnabled: json['is_enabled'] as bool?,
-  ), json);
+  factory IssueType.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      IssueType(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        description: json['description'] as String?,
+        color: json['color'] != null
+            ? IssueTypeColor.fromJson(json['color'] as String)
+            : null,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        isEnabled: json['is_enabled'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'name': name,
-    'description': description,
-    if (color case final value?) 'color': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (isEnabled case final value?) 'is_enabled': value,
-  };
+        'id': id,
+        'node_id': nodeId,
+        'name': name,
+        'description': description,
+        if (color case final value?) 'color': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (isEnabled case final value?) 'is_enabled': value,
+      };
 }

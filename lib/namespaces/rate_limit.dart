@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class RateLimitNamespace {
   final ClientConfig _config;
   RateLimitNamespace(ClientConfig config) : _config = config;
+
   /// &gt; [!NOTE] &gt; Accessing this endpoint does not count against your REST API rate limit. Rate limit status
   /// reflects the applicable limits for the requester and resource category, not the hostname used for the request.
   /// Requests authenticated as a user share the user's rate limit across credentials. Requests without authentication
@@ -25,9 +26,8 @@ class RateLimitNamespace {
   /// manifest](https://docs.github.com/apps/creating-github-apps/setting-up-a-github-app/creating-a-github-app-from-a-manifest#3-you-exchange-the-temporary-code-to-retrieve-the-app-configuration)." *
   /// The `dependency_snapshots` object provides your rate limit status for submitting snapshots to the dependency
   /// graph. For more information, see "[Dependency…
-  Future<RateLimitOverview> get(
-      {RequestOptions? requestOptions}) async {
-    return rate_limit_methods.rateLimitGet(_config, requestOptions: requestOptions);
+  Future<RateLimitOverview> get({RequestOptions? requestOptions}) async {
+    return rate_limit_methods.rateLimitGet(_config,
+        requestOptions: requestOptions);
   }
-
 }

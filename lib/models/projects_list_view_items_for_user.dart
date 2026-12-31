@@ -7,20 +7,30 @@ part of 'projects.dart';
 sealed class ProjectsListViewItemsForUserFields extends SdkUnion {
   const ProjectsListViewItemsForUserFields();
   factory ProjectsListViewItemsForUserFields.fromJson(Object? json) {
-    if (json is String) { return ProjectsListViewItemsForUserFieldsString(json); }
-    if (json is List) { return ProjectsListViewItemsForUserFieldsList(json.map((item) => item as String).toList()); }
-    throw FormatException("No variant matched for ProjectsListViewItemsForUserFields");
+    if (json is String) {
+      return ProjectsListViewItemsForUserFieldsString(json);
+    }
+    if (json is List) {
+      return ProjectsListViewItemsForUserFieldsList(
+          json.map((item) => item as String).toList());
+    }
+    throw FormatException(
+        "No variant matched for ProjectsListViewItemsForUserFields");
   }
 }
 
-final class ProjectsListViewItemsForUserFieldsString extends ProjectsListViewItemsForUserFields {
+final class ProjectsListViewItemsForUserFieldsString
+    extends ProjectsListViewItemsForUserFields {
   final String value;
   const ProjectsListViewItemsForUserFieldsString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ProjectsListViewItemsForUserFieldsList extends ProjectsListViewItemsForUserFields {
+final class ProjectsListViewItemsForUserFieldsList
+    extends ProjectsListViewItemsForUserFields {
   final List<String> value;
   const ProjectsListViewItemsForUserFieldsList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

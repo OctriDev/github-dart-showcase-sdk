@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class ClassroomNamespace {
   final ClientConfig _config;
   ClassroomNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a classroom assignment by its unique identifier. This operation is closing down and will be removed on
   /// August 28, 2026. Use the `assignment_id` path parameter to identify the classroom assignment.
   ///
@@ -62,7 +63,8 @@ class ClassroomNamespace {
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<void> listClassrooms({RequestOptions? requestOptions}) async {
-    return classroom_methods.classroomListClassrooms(_config, requestOptions: requestOptions);
+    return classroom_methods.classroomListClassrooms(_config,
+        requestOptions: requestOptions);
   }
 
   /// Retrieves a classroom by its unique identifier. Supply `classroom_id` to identify the classroom you want to
@@ -74,7 +76,8 @@ class ClassroomNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<void> getAClassroom(
       {required int classroomId, RequestOptions? requestOptions}) async {
-    return classroom_methods.classroomGetAClassroom(_config, classroomId: classroomId, requestOptions: requestOptions);
+    return classroom_methods.classroomGetAClassroom(_config,
+        classroomId: classroomId, requestOptions: requestOptions);
   }
 
   /// Lists assignments for a classroom. Supply `classroom_id` to identify the classroom whose assignments you want to
@@ -92,5 +95,4 @@ class ClassroomNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

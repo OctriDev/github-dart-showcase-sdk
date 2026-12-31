@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class IssuesNamespace {
   final ClientConfig _config;
   IssuesNamespace(ClientConfig config) : _config = config;
+
   /// Lists issues assigned to the authenticated user across repositories the user can access, including owned, member,
   /// and organization repositories. Use `filter`, `state`, and `labels` to narrow the results, and use `page` and
   /// `per_page` to paginate the results. Responses can include pull requests; identify them by the `pull_request` key,
@@ -819,7 +820,8 @@ class IssuesNamespace {
       {required String owner,
       required String repo,
       required int issueNumber,
-      List<IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem>? issueFieldValues,
+      List<IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem>?
+          issueFieldValues,
       RequestOptions? requestOptions}) async {
     return issues_methods.issuesAddIssueFieldValues(
       _config,
@@ -849,7 +851,8 @@ class IssuesNamespace {
       {required String owner,
       required String repo,
       required int issueNumber,
-      List<IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem>? issueFieldValues,
+      List<IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem>?
+          issueFieldValues,
       RequestOptions? requestOptions}) async {
     return issues_methods.issuesSetIssueFieldValues(
       _config,
@@ -1405,7 +1408,8 @@ class IssuesNamespace {
       required String repo,
       required String name,
       RequestOptions? requestOptions}) async {
-    return issues_methods.issuesGetLabel(_config, owner: owner, repo: repo, name: name, requestOptions: requestOptions);
+    return issues_methods.issuesGetLabel(_config,
+        owner: owner, repo: repo, name: name, requestOptions: requestOptions);
   }
 
   /// Updates a label in a repository using its current name. Supply any fields you want to change; all body fields are
@@ -1612,5 +1616,4 @@ class IssuesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

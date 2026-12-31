@@ -5,7 +5,7 @@ part of 'webhook_pull_request_review_requested_with_requested_reviewer_pull_requ
 
 // webhook_pull_request_review_requested_with_requested_reviewer_pull_request_requested_reviewers_item domain models
 class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser
-  implements SdkJsonModel {
+    implements SdkJsonModel {
   final String? avatarUrl;
   final bool? deleted;
   final String? email;
@@ -25,7 +25,8 @@ class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequested
   final bool? siteAdmin;
   final String? starredUrl;
   final String? subscriptionsUrl;
-  final WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserType? type;
+  final WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserType?
+      type;
   final String? url;
   final String? userViewType;
 
@@ -54,7 +55,8 @@ class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequested
     this.userViewType,
   });
 
-  WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser Function({
+  WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser
+      Function({
     String? avatarUrl,
     bool? deleted,
     String? email,
@@ -74,12 +76,14 @@ class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequested
     bool? siteAdmin,
     String? starredUrl,
     String? subscriptionsUrl,
-    WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserType? type,
+    WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserType?
+        type,
     String? url,
     String? userViewType,
   }) get copyWith => _copyWith;
 
-  WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser _copyWith({
+  WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser
+      _copyWith({
     Object? avatarUrl = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
     Object? email = sdkOmittedValue,
@@ -102,116 +106,164 @@ class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequested
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    )
-      ? this.type
-      : type as WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+          WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser(
+            avatarUrl: identical(avatarUrl, sdkOmittedValue)
+                ? this.avatarUrl
+                : avatarUrl as String?,
+            deleted: identical(deleted, sdkOmittedValue)
+                ? this.deleted
+                : deleted as bool?,
+            email: identical(email, sdkOmittedValue)
+                ? this.email
+                : email as String?,
+            eventsUrl: identical(eventsUrl, sdkOmittedValue)
+                ? this.eventsUrl
+                : eventsUrl as String?,
+            followersUrl: identical(followersUrl, sdkOmittedValue)
+                ? this.followersUrl
+                : followersUrl as String?,
+            followingUrl: identical(followingUrl, sdkOmittedValue)
+                ? this.followingUrl
+                : followingUrl as String?,
+            gistsUrl: identical(gistsUrl, sdkOmittedValue)
+                ? this.gistsUrl
+                : gistsUrl as String?,
+            gravatarId: identical(gravatarId, sdkOmittedValue)
+                ? this.gravatarId
+                : gravatarId as String?,
+            htmlUrl: identical(htmlUrl, sdkOmittedValue)
+                ? this.htmlUrl
+                : htmlUrl as String?,
+            id: identical(id, sdkOmittedValue) ? this.id : id as int,
+            login: identical(login, sdkOmittedValue)
+                ? this.login
+                : login as String,
+            name:
+                identical(name, sdkOmittedValue) ? this.name : name as String?,
+            nodeId: identical(nodeId, sdkOmittedValue)
+                ? this.nodeId
+                : nodeId as String?,
+            organizationsUrl: identical(
+              organizationsUrl,
+              sdkOmittedValue,
+            )
+                ? this.organizationsUrl
+                : organizationsUrl as String?,
+            receivedEventsUrl: identical(
+              receivedEventsUrl,
+              sdkOmittedValue,
+            )
+                ? this.receivedEventsUrl
+                : receivedEventsUrl as String?,
+            reposUrl: identical(reposUrl, sdkOmittedValue)
+                ? this.reposUrl
+                : reposUrl as String?,
+            siteAdmin: identical(siteAdmin, sdkOmittedValue)
+                ? this.siteAdmin
+                : siteAdmin as bool?,
+            starredUrl: identical(starredUrl, sdkOmittedValue)
+                ? this.starredUrl
+                : starredUrl as String?,
+            subscriptionsUrl: identical(
+              subscriptionsUrl,
+              sdkOmittedValue,
+            )
+                ? this.subscriptionsUrl
+                : subscriptionsUrl as String?,
+            type: identical(
+              type,
+              sdkOmittedValue,
+            )
+                ? this.type
+                : type
+                    as WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserType?,
+            url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+            userViewType: identical(userViewType, sdkOmittedValue)
+                ? this.userViewType
+                : userViewType as String?,
+          );
 
-  factory WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null
-      ? WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserType.fromJson(json['type'] as String)
-      : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserType
+                    .fromJson(json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent
-  implements SdkJsonModel {
+    implements SdkJsonModel {
   /// Description of the team
   final String? description;
   final String htmlUrl;
+
   /// Unique identifier of the team
   final int id;
   final String membersUrl;
+
   /// Name of the team
   final String name;
   final String nodeId;
+
   /// Permission that the team will have for its repositories
   final String permission;
-  final WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParentPrivacy privacy;
+  final WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParentPrivacy
+      privacy;
   final String repositoriesUrl;
   final String slug;
+
   /// URL for the team
   final String url;
 
@@ -229,7 +281,8 @@ class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequested
     required this.url,
   });
 
-  WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent Function({
+  WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent
+      Function({
     String? description,
     String htmlUrl,
     int id,
@@ -237,13 +290,15 @@ class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequested
     String name,
     String nodeId,
     String permission,
-    WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParentPrivacy privacy,
+    WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParentPrivacy
+        privacy,
     String repositoriesUrl,
     String slug,
     String url,
   }) get copyWith => _copyWith;
 
-  WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent _copyWith({
+  WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent
+      _copyWith({
     Object? description = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
     Object? id = sdkOmittedValue,
@@ -255,80 +310,110 @@ class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequested
     Object? repositoriesUrl = sdkOmittedValue,
     Object? slug = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    permission: identical(permission, sdkOmittedValue) ? this.permission : permission as String,
-    privacy: identical(
-      privacy,
-      sdkOmittedValue,
-    )
-      ? this.privacy
-      : privacy as WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParentPrivacy,
-    repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue) ? this.repositoriesUrl : repositoriesUrl as String,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+          WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent(
+            description: identical(description, sdkOmittedValue)
+                ? this.description
+                : description as String?,
+            htmlUrl: identical(htmlUrl, sdkOmittedValue)
+                ? this.htmlUrl
+                : htmlUrl as String,
+            id: identical(id, sdkOmittedValue) ? this.id : id as int,
+            membersUrl: identical(membersUrl, sdkOmittedValue)
+                ? this.membersUrl
+                : membersUrl as String,
+            name: identical(name, sdkOmittedValue) ? this.name : name as String,
+            nodeId: identical(nodeId, sdkOmittedValue)
+                ? this.nodeId
+                : nodeId as String,
+            permission: identical(permission, sdkOmittedValue)
+                ? this.permission
+                : permission as String,
+            privacy: identical(
+              privacy,
+              sdkOmittedValue,
+            )
+                ? this.privacy
+                : privacy
+                    as WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParentPrivacy,
+            repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue)
+                ? this.repositoriesUrl
+                : repositoriesUrl as String,
+            slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+            url: identical(url, sdkOmittedValue) ? this.url : url as String,
+          );
 
-  factory WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent(
-    description: json['description'] as String?,
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    membersUrl: sdkRequired<String>(json['members_url'] as String?, 'members_url'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    permission: sdkRequired<String>(json['permission'] as String?, 'permission'),
-    privacy: sdkRequired<WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParentPrivacy>(
-      json['privacy'] != null
-        ? WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParentPrivacy.fromJson(json['privacy'] as String)
-        : null,
-      'privacy',
-    ),
-    repositoriesUrl: sdkRequired<String>(json['repositories_url'] as String?, 'repositories_url'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent(
+            description: json['description'] as String?,
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            membersUrl: sdkRequired<String>(
+                json['members_url'] as String?, 'members_url'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            permission: sdkRequired<String>(
+                json['permission'] as String?, 'permission'),
+            privacy: sdkRequired<
+                WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParentPrivacy>(
+              json['privacy'] != null
+                  ? WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParentPrivacy
+                      .fromJson(json['privacy'] as String)
+                  : null,
+              'privacy',
+            ),
+            repositoriesUrl: sdkRequired<String>(
+                json['repositories_url'] as String?, 'repositories_url'),
+            slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'description': description,
-    'html_url': htmlUrl,
-    'id': id,
-    'members_url': membersUrl,
-    'name': name,
-    'node_id': nodeId,
-    'permission': permission,
-    'privacy': privacy.toJson(),
-    'repositories_url': repositoriesUrl,
-    'slug': slug,
-    'url': url,
-  };
+        'description': description,
+        'html_url': htmlUrl,
+        'id': id,
+        'members_url': membersUrl,
+        'name': name,
+        'node_id': nodeId,
+        'permission': permission,
+        'privacy': privacy.toJson(),
+        'repositories_url': repositoriesUrl,
+        'slug': slug,
+        'url': url,
+      };
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
 class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam
-  implements SdkJsonModel {
+    implements SdkJsonModel {
   final bool? deleted;
+
   /// Description of the team
   final String? description;
   final String htmlUrl;
+
   /// Unique identifier of the team
   final int id;
   final String membersUrl;
+
   /// Name of the team
   final String name;
   final String nodeId;
-  final WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent? parent;
+  final WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent?
+      parent;
+
   /// Permission that the team will have for its repositories
   final String permission;
-  final WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamPrivacy privacy;
+  final WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamPrivacy
+      privacy;
   final String repositoriesUrl;
   final String slug;
+
   /// URL for the team
   final String url;
 
@@ -348,7 +433,8 @@ class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequested
     required this.url,
   });
 
-  WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam Function({
+  WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam
+      Function({
     bool? deleted,
     String? description,
     String htmlUrl,
@@ -356,15 +442,18 @@ class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequested
     String membersUrl,
     String name,
     String nodeId,
-    WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent? parent,
+    WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent?
+        parent,
     String permission,
-    WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamPrivacy privacy,
+    WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamPrivacy
+        privacy,
     String repositoriesUrl,
     String slug,
     String url,
   }) get copyWith => _copyWith;
 
-  WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam _copyWith({
+  WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam
+      _copyWith({
     Object? deleted = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
@@ -378,117 +467,157 @@ class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequested
     Object? repositoriesUrl = sdkOmittedValue,
     Object? slug = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam(
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    parent: identical(
-      parent,
-      sdkOmittedValue,
-    )
-      ? this.parent
-      : parent as WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent?,
-    permission: identical(permission, sdkOmittedValue) ? this.permission : permission as String,
-    privacy: identical(
-      privacy,
-      sdkOmittedValue,
-    )
-      ? this.privacy
-      : privacy as WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamPrivacy,
-    repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue) ? this.repositoriesUrl : repositoriesUrl as String,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+          WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam(
+            deleted: identical(deleted, sdkOmittedValue)
+                ? this.deleted
+                : deleted as bool?,
+            description: identical(description, sdkOmittedValue)
+                ? this.description
+                : description as String?,
+            htmlUrl: identical(htmlUrl, sdkOmittedValue)
+                ? this.htmlUrl
+                : htmlUrl as String,
+            id: identical(id, sdkOmittedValue) ? this.id : id as int,
+            membersUrl: identical(membersUrl, sdkOmittedValue)
+                ? this.membersUrl
+                : membersUrl as String,
+            name: identical(name, sdkOmittedValue) ? this.name : name as String,
+            nodeId: identical(nodeId, sdkOmittedValue)
+                ? this.nodeId
+                : nodeId as String,
+            parent: identical(
+              parent,
+              sdkOmittedValue,
+            )
+                ? this.parent
+                : parent
+                    as WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent?,
+            permission: identical(permission, sdkOmittedValue)
+                ? this.permission
+                : permission as String,
+            privacy: identical(
+              privacy,
+              sdkOmittedValue,
+            )
+                ? this.privacy
+                : privacy
+                    as WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamPrivacy,
+            repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue)
+                ? this.repositoriesUrl
+                : repositoriesUrl as String,
+            slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+            url: identical(url, sdkOmittedValue) ? this.url : url as String,
+          );
 
-  factory WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam(
-    deleted: json['deleted'] as bool?,
-    description: json['description'] as String?,
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    membersUrl: sdkRequired<String>(json['members_url'] as String?, 'members_url'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    parent: json['parent'] != null
-      ? WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent.fromJson(json['parent'] as Map<String, dynamic>)
-      : null,
-    permission: sdkRequired<String>(json['permission'] as String?, 'permission'),
-    privacy: sdkRequired<WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamPrivacy>(
-      json['privacy'] != null
-        ? WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamPrivacy.fromJson(json['privacy'] as String)
-        : null,
-      'privacy',
-    ),
-    repositoriesUrl: sdkRequired<String>(json['repositories_url'] as String?, 'repositories_url'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam(
+            deleted: json['deleted'] as bool?,
+            description: json['description'] as String?,
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            membersUrl: sdkRequired<String>(
+                json['members_url'] as String?, 'members_url'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            parent: json['parent'] != null
+                ? WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent
+                    .fromJson(json['parent'] as Map<String, dynamic>)
+                : null,
+            permission: sdkRequired<String>(
+                json['permission'] as String?, 'permission'),
+            privacy: sdkRequired<
+                WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamPrivacy>(
+              json['privacy'] != null
+                  ? WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamPrivacy
+                      .fromJson(json['privacy'] as String)
+                  : null,
+              'privacy',
+            ),
+            repositoriesUrl: sdkRequired<String>(
+                json['repositories_url'] as String?, 'repositories_url'),
+            slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (deleted case final value?) 'deleted': value,
-    'description': description,
-    'html_url': htmlUrl,
-    'id': id,
-    'members_url': membersUrl,
-    'name': name,
-    'node_id': nodeId,
-    if (parent case final value?) 'parent': value.toJson(),
-    'permission': permission,
-    'privacy': privacy.toJson(),
-    'repositories_url': repositoriesUrl,
-    'slug': slug,
-    'url': url,
-  };
+        if (deleted case final value?) 'deleted': value,
+        'description': description,
+        'html_url': htmlUrl,
+        'id': id,
+        'members_url': membersUrl,
+        'name': name,
+        'node_id': nodeId,
+        if (parent case final value?) 'parent': value.toJson(),
+        'permission': permission,
+        'privacy': privacy.toJson(),
+        'repositories_url': repositoriesUrl,
+        'slug': slug,
+        'url': url,
+      };
 }
 
-sealed class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem extends SdkUnion {
+sealed class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem
+    extends SdkUnion {
   const WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem();
-  factory WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem.fromJson(Object? json) {
+  factory WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser.fromJson(json);
+        final value =
+            WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserModel(value);
+          return WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam.fromJson(json);
+        final value =
+            WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamModel(value);
+          return WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamModel(
+              value);
         }
       } catch (_) {}
     }
     try {
       return WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserModel(
-        WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser.fromJson(json as Map<String, dynamic>)
-      );
+          WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser
+              .fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamModel(
-        WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam.fromJson(json as Map<String, dynamic>)
-      );
+          WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam
+              .fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException(
-      "No variant matched for WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem"
-    );
+        "No variant matched for WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem");
   }
 }
 
 final class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserModel
-  extends WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem {
-  final WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser value;
-  const WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserModel(this.value);
-  @override Object? toJson() => value.toJson();
+    extends WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem {
+  final WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser
+      value;
+  const WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUserModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamModel
-  extends WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem {
-  final WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam value;
-  const WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamModel(this.value);
-  @override Object? toJson() => value.toJson();
+    extends WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem {
+  final WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam
+      value;
+  const WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

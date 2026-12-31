@@ -5,12 +5,12 @@ part of 'orgs_orgs.dart';
 
 // orgs_orgs domain models
 final class OrgsListMembersFilter {
-
   final String value;
 
   const OrgsListMembersFilter._(this.value);
 
-  factory OrgsListMembersFilter.fromJson(String value) => OrgsListMembersFilter._(value);
+  factory OrgsListMembersFilter.fromJson(String value) =>
+      OrgsListMembersFilter._(value);
 
   static const v2faDisabled = OrgsListMembersFilter._('2fa_disabled');
   static const v2faInsecure = OrgsListMembersFilter._('2fa_insecure');
@@ -18,21 +18,24 @@ final class OrgsListMembersFilter {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OrgsListMembersFilter && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OrgsListMembersFilter && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class OrgsListMembersRole {
-
   final String value;
 
   const OrgsListMembersRole._(this.value);
 
-  factory OrgsListMembersRole.fromJson(String value) => OrgsListMembersRole._(value);
+  factory OrgsListMembersRole.fromJson(String value) =>
+      OrgsListMembersRole._(value);
 
   static const all = OrgsListMembersRole._('all');
   static const admin = OrgsListMembersRole._('admin');
@@ -40,10 +43,13 @@ final class OrgsListMembersRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OrgsListMembersRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OrgsListMembersRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
