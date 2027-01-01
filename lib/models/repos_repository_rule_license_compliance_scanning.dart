@@ -3,10 +3,8 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// Enforce any added or changed dependencies to comply with the organization's license policy.
 class RepositoryRuleLicenseComplianceScanning implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleLicenseComplianceScanningType type;
 
   const RepositoryRuleLicenseComplianceScanning({required this.type});

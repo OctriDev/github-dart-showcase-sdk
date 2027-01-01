@@ -3,10 +3,8 @@
 
 part of 'issues_issue.dart';
 
-// issues_issue domain models
 /// Issue Event Milestone
 class IssueEventMilestone implements SdkJsonModel {
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
 
   const IssueEventMilestone({required this.title});

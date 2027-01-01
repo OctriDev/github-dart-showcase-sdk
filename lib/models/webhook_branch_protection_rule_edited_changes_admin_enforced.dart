@@ -3,10 +3,7 @@
 
 part of 'webhook_branch_protection_rule_edited.dart';
 
-// webhook_branch_protection_rule_edited domain models
-/// Optional object value serialized in the `admin_enforced` wire field.
 class WebhookBranchProtectionRuleEditedChangesAdminEnforced implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `from` wire field.
   final bool? from;
 
   const WebhookBranchProtectionRuleEditedChangesAdminEnforced({required this.from});
@@ -30,9 +27,7 @@ class WebhookBranchProtectionRuleEditedChangesAdminEnforced implements SdkJsonMo
   };
 }
 
-/// Optional object value serialized in the `authorized_actor_names` wire field.
 class WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames implements SdkJsonModel {
-  /// Required array value serialized in the `from` wire field.
   final List<String> from;
 
   const WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames({required this.from});
@@ -56,9 +51,7 @@ class WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames implements Sd
   };
 }
 
-/// Optional object value serialized in the `authorized_actors_only` wire field.
 class WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `from` wire field.
   final bool? from;
 
   const WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly({required this.from});
@@ -82,9 +75,7 @@ class WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly implements Sd
   };
 }
 
-/// Optional object value serialized in the `authorized_dismissal_actors_only` wire field.
 class WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `from` wire field.
   final bool? from;
 
   const WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly({required this.from});
@@ -110,9 +101,7 @@ class WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly impl
   };
 }
 
-/// Optional object value serialized in the `linear_history_requirement_enforcement_level` wire field.
 class WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel implements SdkJsonModel {
-  /// Required enumerated value serialized in the `from` wire field.
   final WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom from;
 
   const WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel({required this.from});
@@ -146,9 +135,7 @@ class WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcemen
   };
 }
 
-/// Optional object value serialized in the `lock_branch_enforcement_level` wire field.
 class WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel implements SdkJsonModel {
-  /// Required enumerated value serialized in the `from` wire field.
   final WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom from;
 
   const WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel({required this.from});
@@ -182,9 +169,7 @@ class WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel impleme
   };
 }
 
-/// Optional object value serialized in the `lock_allows_fork_sync` wire field.
 class WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `from` wire field.
   final bool? from;
 
   const WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync({required this.from});
@@ -208,9 +193,7 @@ class WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync implements SdkJ
   };
 }
 
-/// Optional object value serialized in the `pull_request_reviews_enforcement_level` wire field.
 class WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel implements SdkJsonModel {
-  /// Required enumerated value serialized in the `from` wire field.
   final WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom from;
 
   const WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel({required this.from});
@@ -244,9 +227,7 @@ class WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel
   };
 }
 
-/// Optional object value serialized in the `require_last_push_approval` wire field.
 class WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `from` wire field.
   final bool? from;
 
   const WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval({required this.from});
@@ -270,9 +251,7 @@ class WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval implements
   };
 }
 
-/// Optional object value serialized in the `required_status_checks` wire field.
 class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks implements SdkJsonModel {
-  /// Required array value serialized in the `from` wire field.
   final List<String> from;
 
   const WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks({required this.from});
@@ -296,9 +275,7 @@ class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks implements Sd
   };
 }
 
-/// Optional object value serialized in the `required_status_checks_enforcement_level` wire field.
 class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel implements SdkJsonModel {
-  /// Required enumerated value serialized in the `from` wire field.
   final WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom from;
 
   const WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel({required this.from});

@@ -3,22 +3,13 @@
 
 part of 'apps.dart';
 
-// apps domain models
-/// Typed representation of the `MarketplaceAccount` API schema.
 class MarketplaceAccount implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `email`-formatted value serialized in the `email` wire field.
   final String? email;
-  /// Optional `email`-formatted value serialized in the `organization_billing_email` wire field.
   final String? organizationBillingEmail;
 
   const MarketplaceAccount({

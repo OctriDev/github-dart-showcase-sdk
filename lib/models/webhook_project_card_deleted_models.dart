@@ -3,52 +3,28 @@
 
 part of 'webhook_project_card_deleted.dart';
 
-// webhook_project_card_deleted domain models
-/// Required object value serialized in the `creator` wire field.
 class WebhookProjectCardDeletedProjectCardCreator implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookProjectCardDeletedProjectCardCreatorType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookProjectCardDeletedProjectCardCreator({
@@ -213,33 +189,21 @@ class WebhookProjectCardDeletedProjectCardCreator implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `project_card` wire field.
 class WebhookProjectCardDeletedProjectCard implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `after_id` wire field.
   final int? afterId;
   /// Whether or not the card is archived
   final bool archived;
-  /// Required `integer` value serialized in the `column_id` wire field.
   final int? columnId;
-  /// Required `uri`-formatted value serialized in the `column_url` wire field.
   final String columnUrl;
-  /// Optional `uri`-formatted value serialized in the `content_url` wire field.
   final String? contentUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required object value serialized in the `creator` wire field.
   final WebhookProjectCardDeletedProjectCardCreator? creator;
   /// The project card's ID
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `note` wire field.
   final String? note;
-  /// Required `uri`-formatted value serialized in the `project_url` wire field.
   final String projectUrl;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookProjectCardDeletedProjectCard({
@@ -344,9 +308,7 @@ class WebhookProjectCardDeletedProjectCard implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookProjectCardDeleted` API schema.
 class WebhookProjectCardDeleted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectCardDeletedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -360,7 +322,6 @@ class WebhookProjectCardDeleted implements SdkJsonModel {
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
-  /// Required object value serialized in the `project_card` wire field.
   final WebhookProjectCardDeletedProjectCard projectCard;
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.

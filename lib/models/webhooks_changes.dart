@@ -3,8 +3,6 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
-/// Optional object value serialized in the `body` wire field.
 class WebhooksChangesBody implements SdkJsonModel {
   /// The previous version of the body.
   final String from;
@@ -29,7 +27,6 @@ class WebhooksChangesBody implements SdkJsonModel {
 
 /// The changes to the comment.
 class WebhooksChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `body` wire field.
   final WebhooksChangesBody? body;
 
   const WebhooksChanges({this.body});

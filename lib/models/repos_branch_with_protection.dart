@@ -3,12 +3,8 @@
 
 part of 'repos_branch.dart';
 
-// repos_branch domain models
-/// Required object value serialized in the `_links` wire field.
 class BranchWithProtectionLinks implements SdkJsonModel {
-  /// Required `string` value serialized in the `html` wire field.
   final String html;
-  /// Required `uri`-formatted value serialized in the `self` wire field.
   final String self;
 
   const BranchWithProtectionLinks({required this.html, required this.self});
@@ -37,21 +33,15 @@ class BranchWithProtectionLinks implements SdkJsonModel {
 
 /// Branch With Protection
 class BranchWithProtection implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
   /// Commit
   final Commit commit;
-  /// Required object value serialized in the `_links` wire field.
   final BranchWithProtectionLinks links;
-  /// Required `boolean` value serialized in the `protected` wire field.
   final bool protected;
   /// Branch Protection
   final BranchProtection protection;
-  /// Required `uri`-formatted value serialized in the `protection_url` wire field.
   final String protectionUrl;
-  /// Optional `string` value serialized in the `pattern` wire field.
   final String? pattern;
-  /// Optional `integer` value serialized in the `required_approving_review_count` wire field.
   final int? requiredApprovingReviewCount;
 
   const BranchWithProtection({

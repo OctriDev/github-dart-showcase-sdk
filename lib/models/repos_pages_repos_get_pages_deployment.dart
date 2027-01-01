@@ -3,8 +3,6 @@
 
 part of 'repos_pages.dart';
 
-// repos_pages domain models
-/// Typed representation of the `PagesDeploymentStatus` API schema.
 class PagesDeploymentStatus implements SdkJsonModel {
   /// The current status of the deployment.
   final PagesDeploymentStatusStatus? status;

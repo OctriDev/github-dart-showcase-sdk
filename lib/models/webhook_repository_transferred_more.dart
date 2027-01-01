@@ -3,12 +3,8 @@
 
 part of 'webhook_repository_transferred.dart';
 
-// webhook_repository_transferred domain models
-/// Typed representation of the `WebhookRepositoryTransferred` API schema.
 class WebhookRepositoryTransferred implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookRepositoryTransferredAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhookRepositoryTransferredChanges changes;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

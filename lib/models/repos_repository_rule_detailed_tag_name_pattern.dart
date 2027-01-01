@@ -3,11 +3,8 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 class RepositoryRuleDetailedTagNamePattern implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleTagNamePatternType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleTagNamePatternParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -79,9 +76,7 @@ class RepositoryRuleDetailedTagNamePattern implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedWorkflows implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleWorkflowsType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleWorkflowsParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -153,9 +148,7 @@ class RepositoryRuleDetailedWorkflows implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedCodeScanning implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCodeScanningType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCodeScanningParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -227,9 +220,7 @@ class RepositoryRuleDetailedCodeScanning implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedCodeQuality implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCodeQualityType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCodeQualityParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -301,9 +292,7 @@ class RepositoryRuleDetailedCodeQuality implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedCodeCoverage implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCodeCoverageType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCodeCoverageParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -375,9 +364,7 @@ class RepositoryRuleDetailedCodeCoverage implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedCopilotCodeReview implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCopilotCodeReviewType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCopilotCodeReviewParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -449,7 +436,6 @@ class RepositoryRuleDetailedCopilotCodeReview implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedLicenseComplianceScanning implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleLicenseComplianceScanningType type;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;

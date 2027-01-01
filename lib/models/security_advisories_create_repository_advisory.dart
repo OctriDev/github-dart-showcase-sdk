@@ -3,7 +3,6 @@
 
 part of 'security_advisories.dart';
 
-// security_advisories domain models
 /// The name of the package affected by the vulnerability.
 class RepositoryAdvisoryCreateVulnerabilitiesItemPackage implements SdkJsonModel {
   /// The package's language or package management ecosystem.
@@ -46,7 +45,6 @@ class RepositoryAdvisoryCreateVulnerabilitiesItemPackage implements SdkJsonModel
   };
 }
 
-/// Required object value serialized in the `vulnerabilities[]` wire field.
 class RepositoryAdvisoryCreateVulnerabilitiesItem implements SdkJsonModel {
   /// The name of the package affected by the vulnerability.
   final RepositoryAdvisoryCreateVulnerabilitiesItemPackage package;
@@ -111,7 +109,6 @@ class RepositoryAdvisoryCreateVulnerabilitiesItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `credits[]` wire field.
 class RepositoryAdvisoryCreateCreditsItem implements SdkJsonModel {
   /// The username of the user credited.
   final String login;
@@ -149,7 +146,6 @@ class RepositoryAdvisoryCreateCreditsItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RepositoryAdvisoryCreate` API schema.
 class RepositoryAdvisoryCreate implements SdkJsonModel {
   /// A short summary of the advisory.
   final String summary;

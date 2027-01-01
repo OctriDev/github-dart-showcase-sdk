@@ -3,18 +3,11 @@
 
 part of 'teams.dart';
 
-// teams domain models
-/// Optional object value serialized in the `permissions` wire field.
 class TeamRepositoryPermissions implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `admin` wire field.
   final bool admin;
-  /// Required `boolean` value serialized in the `pull` wire field.
   final bool pull;
-  /// Optional `boolean` value serialized in the `triage` wire field.
   final bool? triage;
-  /// Required `boolean` value serialized in the `push` wire field.
   final bool push;
-  /// Optional `boolean` value serialized in the `maintain` wire field.
   final bool? maintain;
 
   const TeamRepositoryPermissions({

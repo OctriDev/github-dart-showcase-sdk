@@ -3,14 +3,10 @@
 
 part of 'git.dart';
 
-// git domain models
-/// Required object value serialized in the `object` wire field.
 class GitRefObject implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
   /// SHA for the reference
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const GitRefObject({required this.type, required this.sha, required this.url});
@@ -43,13 +39,9 @@ class GitRefObject implements SdkJsonModel {
 
 /// Git references within a repository
 class GitRef implements SdkJsonModel {
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required object value serialized in the `object` wire field.
   final GitRefObject object;
 
   const GitRef({required this.ref, required this.nodeId, required this.url, required this.object});

@@ -3,22 +3,14 @@
 
 part of 'activity.dart';
 
-// activity domain models
 /// Thread Subscription
 class ThreadSubscription implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `subscribed` wire field.
   final bool subscribed;
-  /// Required `boolean` value serialized in the `ignored` wire field.
   final bool ignored;
-  /// Required `string` value serialized in the `reason` wire field.
   final String? reason;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Optional `uri`-formatted value serialized in the `thread_url` wire field.
   final String? threadUrl;
-  /// Optional `uri`-formatted value serialized in the `repository_url` wire field.
   final String? repositoryUrl;
 
   const ThreadSubscription({

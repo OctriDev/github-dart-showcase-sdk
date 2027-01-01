@@ -3,7 +3,6 @@
 
 part of 'codespaces.dart';
 
-// codespaces domain models
 /// Secrets for a GitHub Codespace.
 class CodespacesOrgSecret implements SdkJsonModel {
   /// The name of the secret

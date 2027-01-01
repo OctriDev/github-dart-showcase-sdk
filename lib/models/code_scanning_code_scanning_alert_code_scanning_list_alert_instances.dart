@@ -3,10 +3,7 @@
 
 part of 'code_scanning_code_scanning_alert.dart';
 
-// code_scanning_code_scanning_alert domain models
-/// Optional object value serialized in the `message` wire field.
 class CodeScanningAlertInstanceListMessage implements SdkJsonModel {
-  /// Optional `string` value serialized in the `text` wire field.
   final String? text;
 
   const CodeScanningAlertInstanceListMessage({this.text});
@@ -30,7 +27,6 @@ class CodeScanningAlertInstanceListMessage implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CodeScanningAlertInstanceList` API schema.
 class CodeScanningAlertInstanceList implements SdkJsonModel {
   /// The Git reference, formatted as `refs/pull/&lt;number&gt;/merge`, `refs/pull/&lt;number&gt;/head`,
   /// `refs/heads/&lt;branch name&gt;` or simply `&lt;branch name&gt;`.
@@ -46,13 +42,10 @@ class CodeScanningAlertInstanceList implements SdkJsonModel {
   final String? category;
   /// State of a code scanning alert instance.
   final CodeScanningAlertInstanceState? state;
-  /// Optional `string` value serialized in the `commit_sha` wire field.
   final String? commitSha;
-  /// Optional object value serialized in the `message` wire field.
   final CodeScanningAlertInstanceListMessage? message;
   /// Describe a region within a file for the alert.
   final CodeScanningAlertLocation? location;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
   /// Classifications that have been applied to the file that triggered the alert.
   /// For example identifying it as documentation, or a generated file.

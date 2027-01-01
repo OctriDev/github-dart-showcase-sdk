@@ -3,7 +3,6 @@
 
 part of 'webhook_pull_request_review_thread_resolved.dart';
 
-// webhook_pull_request_review_thread_resolved domain models
 /// A git repository
 class WebhookPullRequestReviewThreadResolvedPullRequestBaseRepo implements SdkJsonModel {
   /// Whether to allow auto-merge for pull requests.
@@ -16,71 +15,44 @@ class WebhookPullRequestReviewThreadResolvedPullRequestBaseRepo implements SdkJs
   final bool? allowRebaseMerge;
   /// Whether to allow squash merges for pull requests.
   final bool? allowSquashMerge;
-  /// Optional `boolean` value serialized in the `allow_update_branch` wire field.
   final bool? allowUpdateBranch;
-  /// Required `uri-template`-formatted value serialized in the `archive_url` wire field.
   final String archiveUrl;
   /// Whether the repository is archived.
   final bool archived;
-  /// Required `uri-template`-formatted value serialized in the `assignees_url` wire field.
   final String assigneesUrl;
-  /// Required `uri-template`-formatted value serialized in the `blobs_url` wire field.
   final String blobsUrl;
-  /// Required `uri-template`-formatted value serialized in the `branches_url` wire field.
   final String branchesUrl;
-  /// Required `uri`-formatted value serialized in the `clone_url` wire field.
   final String cloneUrl;
-  /// Required `uri-template`-formatted value serialized in the `collaborators_url` wire field.
   final String collaboratorsUrl;
-  /// Required `uri-template`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Required `uri-template`-formatted value serialized in the `commits_url` wire field.
   final String commitsUrl;
-  /// Required `uri-template`-formatted value serialized in the `compare_url` wire field.
   final String compareUrl;
-  /// Required `uri-template`-formatted value serialized in the `contents_url` wire field.
   final String contentsUrl;
-  /// Required `uri`-formatted value serialized in the `contributors_url` wire field.
   final String contributorsUrl;
-  /// Required API value serialized in the `created_at` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestBaseRepoCreatedAt createdAt;
   /// The default branch of the repository.
   final String defaultBranch;
   /// Whether to delete head branches when pull requests are merged
   final bool? deleteBranchOnMerge;
-  /// Required `uri`-formatted value serialized in the `deployments_url` wire field.
   final String deploymentsUrl;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// Returns whether or not this repository is disabled.
   final bool? disabled;
-  /// Required `uri`-formatted value serialized in the `downloads_url` wire field.
   final String downloadsUrl;
-  /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `boolean` value serialized in the `fork` wire field.
   final bool fork;
-  /// Required `integer` value serialized in the `forks` wire field.
   final int forks;
-  /// Required `integer` value serialized in the `forks_count` wire field.
   final int forksCount;
-  /// Required `uri`-formatted value serialized in the `forks_url` wire field.
   final String forksUrl;
-  /// Required `string` value serialized in the `full_name` wire field.
   final String fullName;
-  /// Required `uri-template`-formatted value serialized in the `git_commits_url` wire field.
   final String gitCommitsUrl;
-  /// Required `uri-template`-formatted value serialized in the `git_refs_url` wire field.
   final String gitRefsUrl;
-  /// Required `uri-template`-formatted value serialized in the `git_tags_url` wire field.
   final String gitTagsUrl;
-  /// Required `uri`-formatted value serialized in the `git_url` wire field.
   final String gitUrl;
   /// Whether downloads are enabled.
   final bool hasDownloads;
   /// Whether issues are enabled.
   final bool hasIssues;
-  /// Required `boolean` value serialized in the `has_pages` wire field.
   final bool hasPages;
   /// Whether projects are enabled.
   final bool hasProjects;
@@ -92,103 +64,57 @@ class WebhookPullRequestReviewThreadResolvedPullRequestBaseRepo implements SdkJs
   final bool? hasPullRequests;
   /// The policy controlling who can create pull requests: all or collaborators_only.
   final WebhookPullRequestReviewThreadResolvedPullRequestBaseRepoPullRequestCreationPolicy? pullRequestCreationPolicy;
-  /// Required `string` value serialized in the `homepage` wire field.
   final String? homepage;
-  /// Required `uri`-formatted value serialized in the `hooks_url` wire field.
   final String hooksUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// Unique identifier of the repository
   final int id;
-  /// Optional `boolean` value serialized in the `is_template` wire field.
   final bool? isTemplate;
-  /// Required `uri-template`-formatted value serialized in the `issue_comment_url` wire field.
   final String issueCommentUrl;
-  /// Required `uri-template`-formatted value serialized in the `issue_events_url` wire field.
   final String issueEventsUrl;
-  /// Required `uri-template`-formatted value serialized in the `issues_url` wire field.
   final String issuesUrl;
-  /// Required `uri-template`-formatted value serialized in the `keys_url` wire field.
   final String keysUrl;
-  /// Required `uri-template`-formatted value serialized in the `labels_url` wire field.
   final String labelsUrl;
-  /// Required `string` value serialized in the `language` wire field.
   final String? language;
-  /// Required `uri`-formatted value serialized in the `languages_url` wire field.
   final String languagesUrl;
-  /// Required object value serialized in the `license` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestBaseRepoLicense? license;
-  /// Optional `string` value serialized in the `master_branch` wire field.
   final String? masterBranch;
-  /// Required `uri`-formatted value serialized in the `merges_url` wire field.
   final String mergesUrl;
-  /// Required `uri-template`-formatted value serialized in the `milestones_url` wire field.
   final String milestonesUrl;
-  /// Required `uri`-formatted value serialized in the `mirror_url` wire field.
   final String? mirrorUrl;
   /// The name of the repository.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri-template`-formatted value serialized in the `notifications_url` wire field.
   final String notificationsUrl;
-  /// Required `integer` value serialized in the `open_issues` wire field.
   final int openIssues;
-  /// Required `integer` value serialized in the `open_issues_count` wire field.
   final int openIssuesCount;
-  /// Optional `string` value serialized in the `organization` wire field.
   final String? organization;
-  /// Required object value serialized in the `owner` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestBaseRepoOwner? owner;
-  /// Optional object value serialized in the `permissions` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestBaseRepoPermissions? permissions;
   /// Whether the repository is private or public.
   final bool private;
-  /// Optional `boolean` value serialized in the `public` wire field.
   final bool? public;
-  /// Required `uri-template`-formatted value serialized in the `pulls_url` wire field.
   final String pullsUrl;
-  /// Required API value serialized in the `pushed_at` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestBaseRepoPushedAt? pushedAt;
-  /// Required `uri-template`-formatted value serialized in the `releases_url` wire field.
   final String releasesUrl;
-  /// Optional `string` value serialized in the `role_name` wire field.
   final String? roleName;
-  /// Required `integer` value serialized in the `size` wire field.
   final int size;
-  /// Required `string` value serialized in the `ssh_url` wire field.
   final String sshUrl;
-  /// Optional `integer` value serialized in the `stargazers` wire field.
   final int? stargazers;
-  /// Required `integer` value serialized in the `stargazers_count` wire field.
   final int stargazersCount;
-  /// Required `uri`-formatted value serialized in the `stargazers_url` wire field.
   final String stargazersUrl;
-  /// Required `uri-template`-formatted value serialized in the `statuses_url` wire field.
   final String statusesUrl;
-  /// Required `uri`-formatted value serialized in the `subscribers_url` wire field.
   final String subscribersUrl;
-  /// Required `uri`-formatted value serialized in the `subscription_url` wire field.
   final String subscriptionUrl;
-  /// Required `uri`-formatted value serialized in the `svn_url` wire field.
   final String svnUrl;
-  /// Required `uri`-formatted value serialized in the `tags_url` wire field.
   final String tagsUrl;
-  /// Required `uri`-formatted value serialized in the `teams_url` wire field.
   final String teamsUrl;
-  /// Required array value serialized in the `topics` wire field.
   final List<String> topics;
-  /// Required `uri-template`-formatted value serialized in the `trees_url` wire field.
   final String treesUrl;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required enumerated value serialized in the `visibility` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestBaseRepoVisibility visibility;
-  /// Required `integer` value serialized in the `watchers` wire field.
   final int watchers;
-  /// Required `integer` value serialized in the `watchers_count` wire field.
   final int watchersCount;
   /// Whether to require contributors to sign off on web-based commits
   final bool? webCommitSignoffRequired;

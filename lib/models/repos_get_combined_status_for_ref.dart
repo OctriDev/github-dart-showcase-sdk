@@ -3,22 +3,15 @@
 
 part of 'repos.dart';
 
-// repos domain models
 /// Combined Commit Status
 class CombinedCommitStatus implements SdkJsonModel {
-  /// Required `string` value serialized in the `state` wire field.
   final String state;
-  /// Required array value serialized in the `statuses` wire field.
   final List<SimpleCommitStatus> statuses;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `integer` value serialized in the `total_count` wire field.
   final int totalCount;
   /// Minimal Repository
   final MinimalRepository repository;
-  /// Required `uri`-formatted value serialized in the `commit_url` wire field.
   final String commitUrl;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const CombinedCommitStatus({
@@ -87,29 +80,17 @@ class CombinedCommitStatus implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SimpleCommitStatus` API schema.
 class SimpleCommitStatus implements SdkJsonModel {
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `state` wire field.
   final String state;
-  /// Required `string` value serialized in the `context` wire field.
   final String context;
-  /// Required `uri`-formatted value serialized in the `target_url` wire field.
   final String? targetUrl;
-  /// Optional `boolean` value serialized in the `required` wire field.
   final bool? required_;
-  /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const SimpleCommitStatus({

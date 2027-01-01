@@ -3,12 +3,9 @@
 
 part of 'shared_ruleset.dart';
 
-// shared_ruleset domain models
 /// The actor who updated the ruleset
 class RulesetVersionActor implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `type` wire field.
   final String? type;
 
   const RulesetVersionActor({this.id, this.type});
@@ -38,7 +35,6 @@ class RulesetVersion implements SdkJsonModel {
   final int versionId;
   /// The actor who updated the ruleset
   final RulesetVersionActor actor;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const RulesetVersion({required this.versionId, required this.actor, required this.updatedAt});
@@ -72,13 +68,11 @@ class RulesetVersion implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RulesetVersionWithState` API schema.
 class RulesetVersionWithState implements SdkJsonModel {
   /// The ID of the previous version of the ruleset
   final int versionId;
   /// The actor who updated the ruleset
   final RulesetVersionActor actor;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// The state of the ruleset version
   final Map<String, dynamic> state;

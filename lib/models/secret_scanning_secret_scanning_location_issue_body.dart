@@ -3,7 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_location.dart';
 
-// secret_scanning_secret_scanning_location domain models
 /// Represents an 'issue_body' secret scanning location type. This location type shows that a secret was detected in the
 /// body of an issue.
 class SecretScanningLocationIssueBody implements SdkJsonModel {

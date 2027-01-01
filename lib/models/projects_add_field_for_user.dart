@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 class ProjectsAddFieldForUserBodyWithDataTypeText implements SdkJsonModel {
   /// The name of the field.
   final String name;
@@ -173,34 +172,15 @@ sealed class ProjectsAddFieldForUserBody extends SdkUnion {
   const ProjectsAddFieldForUserBody();
   factory ProjectsAddFieldForUserBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ProjectsAddFieldForUserBodyWithDataTypeText.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsAddFieldForUserBodyWithDataTypeTextModel(value); }
-      } catch (_) {}
-      try {
-        final value = ProjectsAddFieldForUserBodySingleSelect.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsAddFieldForUserBodySingleSelectModel(value); }
-      } catch (_) {}
-      try {
-        final value = ProjectsAddFieldForUserBodyIteration.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsAddFieldForUserBodyIterationModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ProjectsAddFieldForUserBody>(json, [
+        () => ProjectsAddFieldForUserBodyWithDataTypeTextModel(
+          ProjectsAddFieldForUserBodyWithDataTypeText.fromJson(json)
+        ),
+        () => ProjectsAddFieldForUserBodySingleSelectModel(ProjectsAddFieldForUserBodySingleSelect.fromJson(json)),
+        () => ProjectsAddFieldForUserBodyIterationModel(ProjectsAddFieldForUserBodyIteration.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ProjectsAddFieldForUserBodyWithDataTypeTextModel(
-        ProjectsAddFieldForUserBodyWithDataTypeText.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ProjectsAddFieldForUserBodySingleSelectModel(
-        ProjectsAddFieldForUserBodySingleSelect.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ProjectsAddFieldForUserBodyIterationModel(
-        ProjectsAddFieldForUserBodyIteration.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for ProjectsAddFieldForUserBody");
   }
 }

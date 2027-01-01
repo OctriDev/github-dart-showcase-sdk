@@ -3,8 +3,6 @@
 
 part of 'pulls.dart';
 
-// pulls domain models
-/// Required object value serialized in the `_links` wire field.
 class ReviewCommentLinks implements SdkJsonModel {
   /// Hypermedia Link
   final Link self;
@@ -46,49 +44,29 @@ class ReviewCommentLinks implements SdkJsonModel {
 
 /// Legacy Review Comment
 class ReviewComment implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `int64`-formatted value serialized in the `pull_request_review_id` wire field.
   final int? pullRequestReviewId;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `diff_hunk` wire field.
   final String diffHunk;
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `integer` value serialized in the `position` wire field.
   final int? position;
-  /// Required `integer` value serialized in the `original_position` wire field.
   final int originalPosition;
-  /// Required `string` value serialized in the `commit_id` wire field.
   final String commitId;
-  /// Required `string` value serialized in the `original_commit_id` wire field.
   final String originalCommitId;
-  /// Optional `integer` value serialized in the `in_reply_to_id` wire field.
   final int? inReplyToId;
   /// A GitHub user.
   final NullableSimpleUser? user;
-  /// Required `string` value serialized in the `body` wire field.
   final String body;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `pull_request_url` wire field.
   final String pullRequestUrl;
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;
-  /// Required object value serialized in the `_links` wire field.
   final ReviewCommentLinks links;
-  /// Optional `string` value serialized in the `body_text` wire field.
   final String? bodyText;
-  /// Optional `string` value serialized in the `body_html` wire field.
   final String? bodyHtml;
-  /// Optional object value serialized in the `reactions` wire field.
   final ReactionRollup? reactions;
   /// The side of the first line of the range for a multi-line comment.
   final ReviewCommentSide? side;

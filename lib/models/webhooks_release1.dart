@@ -3,207 +3,452 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
-/// The [release](https://docs.github.com/rest/releases/releases/#get-a-release) object.
-class WebhooksRelease1 implements SdkJsonModel {
-  /// Required array value serialized in the `assets` wire field.
-  final List<WebhooksRelease1AssetsItem?> assets;
-  /// Required `uri`-formatted value serialized in the `assets_url` wire field.
-  final String assetsUrl;
-  /// Required object value serialized in the `author` wire field.
-  final WebhooksRelease1Author? author;
-  /// Required `string` value serialized in the `body` wire field.
-  final String? body;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
-  final String? createdAt;
-  /// Optional `uri`-formatted value serialized in the `discussion_url` wire field.
-  final String? discussionUrl;
-  /// Whether the release is a draft or published
-  final bool draft;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
-  final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
+class WebhooksRelease1Author implements SdkJsonModel {
+  final String? avatarUrl;
+  final bool? deleted;
+  final String? email;
+  final String? eventsUrl;
+  final String? followersUrl;
+  final String? followingUrl;
+  final String? gistsUrl;
+  final String? gravatarId;
+  final String? htmlUrl;
   final int id;
-  /// Whether or not the release is immutable.
-  final bool immutable;
-  /// Required `string` value serialized in the `name` wire field.
+  final String login;
   final String? name;
-  /// Required `string` value serialized in the `node_id` wire field.
-  final String nodeId;
-  /// Whether the release is identified as a prerelease or a full release.
-  final bool prerelease;
-  /// Required `date-time`-formatted value serialized in the `published_at` wire field.
-  final String? publishedAt;
-  /// Optional object value serialized in the `reactions` wire field.
-  final WebhooksRelease1Reactions? reactions;
-  /// The name of the tag.
-  final String tagName;
-  /// Required `uri`-formatted value serialized in the `tarball_url` wire field.
-  final String? tarballUrl;
-  /// Specifies the commitish value that determines where the Git tag is created from.
-  final String targetCommitish;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
-  final String? updatedAt;
-  /// Required `uri-template`-formatted value serialized in the `upload_url` wire field.
-  final String uploadUrl;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
-  final String url;
-  /// Required `uri`-formatted value serialized in the `zipball_url` wire field.
-  final String? zipballUrl;
+  final String? nodeId;
+  final String? organizationsUrl;
+  final String? receivedEventsUrl;
+  final String? reposUrl;
+  final bool? siteAdmin;
+  final String? starredUrl;
+  final String? subscriptionsUrl;
+  final WebhooksRelease1AuthorType? type;
+  final String? url;
+  final String? userViewType;
 
-  const WebhooksRelease1({
-    required this.assets,
-    required this.assetsUrl,
-    required this.author,
-    required this.body,
-    required this.createdAt,
-    this.discussionUrl,
-    required this.draft,
-    required this.htmlUrl,
+  const WebhooksRelease1Author({
+    this.avatarUrl,
+    this.deleted,
+    this.email,
+    this.eventsUrl,
+    this.followersUrl,
+    this.followingUrl,
+    this.gistsUrl,
+    this.gravatarId,
+    this.htmlUrl,
     required this.id,
-    required this.immutable,
-    required this.name,
-    required this.nodeId,
-    required this.prerelease,
-    required this.publishedAt,
-    this.reactions,
-    required this.tagName,
-    required this.tarballUrl,
-    required this.targetCommitish,
-    required this.updatedAt,
-    required this.uploadUrl,
-    required this.url,
-    required this.zipballUrl,
+    required this.login,
+    this.name,
+    this.nodeId,
+    this.organizationsUrl,
+    this.receivedEventsUrl,
+    this.reposUrl,
+    this.siteAdmin,
+    this.starredUrl,
+    this.subscriptionsUrl,
+    this.type,
+    this.url,
+    this.userViewType,
   });
 
-  WebhooksRelease1 Function({
-    List<WebhooksRelease1AssetsItem?> assets,
-    String assetsUrl,
-    WebhooksRelease1Author? author,
-    String? body,
-    String? createdAt,
-    String? discussionUrl,
-    bool draft,
-    String htmlUrl,
+  WebhooksRelease1Author Function({
+    String? avatarUrl,
+    bool? deleted,
+    String? email,
+    String? eventsUrl,
+    String? followersUrl,
+    String? followingUrl,
+    String? gistsUrl,
+    String? gravatarId,
+    String? htmlUrl,
     int id,
-    bool immutable,
+    String login,
     String? name,
-    String nodeId,
-    bool prerelease,
-    String? publishedAt,
-    WebhooksRelease1Reactions? reactions,
-    String tagName,
-    String? tarballUrl,
-    String targetCommitish,
-    String? updatedAt,
-    String uploadUrl,
-    String url,
-    String? zipballUrl,
+    String? nodeId,
+    String? organizationsUrl,
+    String? receivedEventsUrl,
+    String? reposUrl,
+    bool? siteAdmin,
+    String? starredUrl,
+    String? subscriptionsUrl,
+    WebhooksRelease1AuthorType? type,
+    String? url,
+    String? userViewType,
   }) get copyWith => _copyWith;
 
-  WebhooksRelease1 _copyWith({
-    Object? assets = sdkOmittedValue,
-    Object? assetsUrl = sdkOmittedValue,
-    Object? author = sdkOmittedValue,
-    Object? body = sdkOmittedValue,
-    Object? createdAt = sdkOmittedValue,
-    Object? discussionUrl = sdkOmittedValue,
-    Object? draft = sdkOmittedValue,
+  WebhooksRelease1Author _copyWith({
+    Object? avatarUrl = sdkOmittedValue,
+    Object? deleted = sdkOmittedValue,
+    Object? email = sdkOmittedValue,
+    Object? eventsUrl = sdkOmittedValue,
+    Object? followersUrl = sdkOmittedValue,
+    Object? followingUrl = sdkOmittedValue,
+    Object? gistsUrl = sdkOmittedValue,
+    Object? gravatarId = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-    Object? immutable = sdkOmittedValue,
+    Object? login = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
-    Object? prerelease = sdkOmittedValue,
-    Object? publishedAt = sdkOmittedValue,
-    Object? reactions = sdkOmittedValue,
-    Object? tagName = sdkOmittedValue,
-    Object? tarballUrl = sdkOmittedValue,
-    Object? targetCommitish = sdkOmittedValue,
-    Object? updatedAt = sdkOmittedValue,
-    Object? uploadUrl = sdkOmittedValue,
+    Object? organizationsUrl = sdkOmittedValue,
+    Object? receivedEventsUrl = sdkOmittedValue,
+    Object? reposUrl = sdkOmittedValue,
+    Object? siteAdmin = sdkOmittedValue,
+    Object? starredUrl = sdkOmittedValue,
+    Object? subscriptionsUrl = sdkOmittedValue,
+    Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-    Object? zipballUrl = sdkOmittedValue,
-  }) => WebhooksRelease1(
-    assets: identical(assets, sdkOmittedValue) ? this.assets : assets as List<WebhooksRelease1AssetsItem?>,
-    assetsUrl: identical(assetsUrl, sdkOmittedValue) ? this.assetsUrl : assetsUrl as String,
-    author: identical(author, sdkOmittedValue) ? this.author : author as WebhooksRelease1Author?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    discussionUrl: identical(discussionUrl, sdkOmittedValue) ? this.discussionUrl : discussionUrl as String?,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
+    Object? userViewType = sdkOmittedValue,
+  }) => WebhooksRelease1Author(
+    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
+    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
+    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
+    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
+    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
+    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
+    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
+    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
+    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
     id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    immutable: identical(immutable, sdkOmittedValue) ? this.immutable : immutable as bool,
+    login: identical(login, sdkOmittedValue) ? this.login : login as String,
     name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    prerelease: identical(prerelease, sdkOmittedValue) ? this.prerelease : prerelease as bool,
-    publishedAt: identical(publishedAt, sdkOmittedValue) ? this.publishedAt : publishedAt as String?,
-    reactions: identical(reactions, sdkOmittedValue) ? this.reactions : reactions as WebhooksRelease1Reactions?,
-    tagName: identical(tagName, sdkOmittedValue) ? this.tagName : tagName as String,
-    tarballUrl: identical(tarballUrl, sdkOmittedValue) ? this.tarballUrl : tarballUrl as String?,
-    targetCommitish: identical(targetCommitish, sdkOmittedValue) ? this.targetCommitish : targetCommitish as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    uploadUrl: identical(uploadUrl, sdkOmittedValue) ? this.uploadUrl : uploadUrl as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    zipballUrl: identical(zipballUrl, sdkOmittedValue) ? this.zipballUrl : zipballUrl as String?,
+    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
+    organizationsUrl: identical(
+      organizationsUrl,
+      sdkOmittedValue,
+    ) ? this.organizationsUrl : organizationsUrl as String?,
+    receivedEventsUrl: identical(
+      receivedEventsUrl,
+      sdkOmittedValue,
+    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
+    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
+    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
+    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
+    subscriptionsUrl: identical(
+      subscriptionsUrl,
+      sdkOmittedValue,
+    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
+    type: identical(type, sdkOmittedValue) ? this.type : type as WebhooksRelease1AuthorType?,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
   );
 
-  factory WebhooksRelease1.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksRelease1(
-    assets: sdkRequired<List<WebhooksRelease1AssetsItem?>>(
-      (json['assets'] as List?)?.map(
-        (e) => e == null ? null : WebhooksRelease1AssetsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'assets',
-    ),
-    assetsUrl: sdkRequired<String>(json['assets_url'] as String?, 'assets_url'),
-    author: json['author'] != null ? WebhooksRelease1Author.fromJson(json['author'] as Map<String, dynamic>) : null,
-    body: json['body'] as String?,
-    createdAt: json['created_at'] as String?,
-    discussionUrl: json['discussion_url'] as String?,
-    draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+  factory WebhooksRelease1Author.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksRelease1Author(
+    avatarUrl: json['avatar_url'] as String?,
+    deleted: json['deleted'] as bool?,
+    email: json['email'] as String?,
+    eventsUrl: json['events_url'] as String?,
+    followersUrl: json['followers_url'] as String?,
+    followingUrl: json['following_url'] as String?,
+    gistsUrl: json['gists_url'] as String?,
+    gravatarId: json['gravatar_id'] as String?,
+    htmlUrl: json['html_url'] as String?,
     id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    immutable: sdkRequired<bool>(json['immutable'] as bool?, 'immutable'),
+    login: sdkRequired<String>(json['login'] as String?, 'login'),
     name: json['name'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    prerelease: sdkRequired<bool>(json['prerelease'] as bool?, 'prerelease'),
-    publishedAt: json['published_at'] as String?,
-    reactions: json['reactions'] != null ? WebhooksRelease1Reactions.fromJson(
-      json['reactions'] as Map<String, dynamic>
-    ) : null,
-    tagName: sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
-    tarballUrl: json['tarball_url'] as String?,
-    targetCommitish: sdkRequired<String>(json['target_commitish'] as String?, 'target_commitish'),
-    updatedAt: json['updated_at'] as String?,
-    uploadUrl: sdkRequired<String>(json['upload_url'] as String?, 'upload_url'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    zipballUrl: json['zipball_url'] as String?,
+    nodeId: json['node_id'] as String?,
+    organizationsUrl: json['organizations_url'] as String?,
+    receivedEventsUrl: json['received_events_url'] as String?,
+    reposUrl: json['repos_url'] as String?,
+    siteAdmin: json['site_admin'] as bool?,
+    starredUrl: json['starred_url'] as String?,
+    subscriptionsUrl: json['subscriptions_url'] as String?,
+    type: json['type'] != null ? WebhooksRelease1AuthorType.fromJson(json['type'] as String) : null,
+    url: json['url'] as String?,
+    userViewType: json['user_view_type'] as String?,
   ), json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'assets': assets.map((item) => item?.toJson()).toList(),
-    'assets_url': assetsUrl,
-    'author': author?.toJson(),
-    'body': body,
-    'created_at': createdAt,
-    if (discussionUrl case final value?) 'discussion_url': value,
-    'draft': draft,
-    'html_url': htmlUrl,
+    if (avatarUrl case final value?) 'avatar_url': value,
+    if (deleted case final value?) 'deleted': value,
+    if (email case final value?) 'email': value,
+    if (eventsUrl case final value?) 'events_url': value,
+    if (followersUrl case final value?) 'followers_url': value,
+    if (followingUrl case final value?) 'following_url': value,
+    if (gistsUrl case final value?) 'gists_url': value,
+    if (gravatarId case final value?) 'gravatar_id': value,
+    if (htmlUrl case final value?) 'html_url': value,
     'id': id,
-    'immutable': immutable,
-    'name': name,
-    'node_id': nodeId,
-    'prerelease': prerelease,
-    'published_at': publishedAt,
-    if (reactions case final value?) 'reactions': value.toJson(),
-    'tag_name': tagName,
-    'tarball_url': tarballUrl,
-    'target_commitish': targetCommitish,
-    'updated_at': updatedAt,
-    'upload_url': uploadUrl,
+    'login': login,
+    if (name case final value?) 'name': value,
+    if (nodeId case final value?) 'node_id': value,
+    if (organizationsUrl case final value?) 'organizations_url': value,
+    if (receivedEventsUrl case final value?) 'received_events_url': value,
+    if (reposUrl case final value?) 'repos_url': value,
+    if (siteAdmin case final value?) 'site_admin': value,
+    if (starredUrl case final value?) 'starred_url': value,
+    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+    if (type case final value?) 'type': value.toJson(),
+    if (url case final value?) 'url': value,
+    if (userViewType case final value?) 'user_view_type': value,
+  };
+}
+
+class WebhooksRelease1Reactions implements SdkJsonModel {
+  final int plus1;
+  final int minus1;
+  final int confused;
+  final int eyes;
+  final int heart;
+  final int hooray;
+  final int laugh;
+  final int rocket;
+  final int totalCount;
+  final String url;
+
+  const WebhooksRelease1Reactions({
+    required this.plus1,
+    required this.minus1,
+    required this.confused,
+    required this.eyes,
+    required this.heart,
+    required this.hooray,
+    required this.laugh,
+    required this.rocket,
+    required this.totalCount,
+    required this.url,
+  });
+
+  WebhooksRelease1Reactions Function({
+    int plus1,
+    int minus1,
+    int confused,
+    int eyes,
+    int heart,
+    int hooray,
+    int laugh,
+    int rocket,
+    int totalCount,
+    String url,
+  }) get copyWith => _copyWith;
+
+  WebhooksRelease1Reactions _copyWith({
+    Object? plus1 = sdkOmittedValue,
+    Object? minus1 = sdkOmittedValue,
+    Object? confused = sdkOmittedValue,
+    Object? eyes = sdkOmittedValue,
+    Object? heart = sdkOmittedValue,
+    Object? hooray = sdkOmittedValue,
+    Object? laugh = sdkOmittedValue,
+    Object? rocket = sdkOmittedValue,
+    Object? totalCount = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+  }) => WebhooksRelease1Reactions(
+    plus1: identical(plus1, sdkOmittedValue) ? this.plus1 : plus1 as int,
+    minus1: identical(minus1, sdkOmittedValue) ? this.minus1 : minus1 as int,
+    confused: identical(confused, sdkOmittedValue) ? this.confused : confused as int,
+    eyes: identical(eyes, sdkOmittedValue) ? this.eyes : eyes as int,
+    heart: identical(heart, sdkOmittedValue) ? this.heart : heart as int,
+    hooray: identical(hooray, sdkOmittedValue) ? this.hooray : hooray as int,
+    laugh: identical(laugh, sdkOmittedValue) ? this.laugh : laugh as int,
+    rocket: identical(rocket, sdkOmittedValue) ? this.rocket : rocket as int,
+    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String,
+  );
+
+  factory WebhooksRelease1Reactions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksRelease1Reactions(
+    plus1: sdkRequired<int>((json['+1'] as num?)?.toInt(), '+1'),
+    minus1: sdkRequired<int>((json['-1'] as num?)?.toInt(), '-1'),
+    confused: sdkRequired<int>((json['confused'] as num?)?.toInt(), 'confused'),
+    eyes: sdkRequired<int>((json['eyes'] as num?)?.toInt(), 'eyes'),
+    heart: sdkRequired<int>((json['heart'] as num?)?.toInt(), 'heart'),
+    hooray: sdkRequired<int>((json['hooray'] as num?)?.toInt(), 'hooray'),
+    laugh: sdkRequired<int>((json['laugh'] as num?)?.toInt(), 'laugh'),
+    rocket: sdkRequired<int>((json['rocket'] as num?)?.toInt(), 'rocket'),
+    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
+    url: sdkRequired<String>(json['url'] as String?, 'url'),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    '+1': plus1,
+    '-1': minus1,
+    'confused': confused,
+    'eyes': eyes,
+    'heart': heart,
+    'hooray': hooray,
+    'laugh': laugh,
+    'rocket': rocket,
+    'total_count': totalCount,
     'url': url,
-    'zipball_url': zipballUrl,
+  };
+}
+
+class WebhooksRelease1AssetsItemUploader implements SdkJsonModel {
+  final String? avatarUrl;
+  final bool? deleted;
+  final String? email;
+  final String? eventsUrl;
+  final String? followersUrl;
+  final String? followingUrl;
+  final String? gistsUrl;
+  final String? gravatarId;
+  final String? htmlUrl;
+  final int id;
+  final String login;
+  final String? name;
+  final String? nodeId;
+  final String? organizationsUrl;
+  final String? receivedEventsUrl;
+  final String? reposUrl;
+  final bool? siteAdmin;
+  final String? starredUrl;
+  final String? subscriptionsUrl;
+  final WebhooksRelease1AssetsItemUploaderType? type;
+  final String? url;
+
+  const WebhooksRelease1AssetsItemUploader({
+    this.avatarUrl,
+    this.deleted,
+    this.email,
+    this.eventsUrl,
+    this.followersUrl,
+    this.followingUrl,
+    this.gistsUrl,
+    this.gravatarId,
+    this.htmlUrl,
+    required this.id,
+    required this.login,
+    this.name,
+    this.nodeId,
+    this.organizationsUrl,
+    this.receivedEventsUrl,
+    this.reposUrl,
+    this.siteAdmin,
+    this.starredUrl,
+    this.subscriptionsUrl,
+    this.type,
+    this.url,
+  });
+
+  WebhooksRelease1AssetsItemUploader Function({
+    String? avatarUrl,
+    bool? deleted,
+    String? email,
+    String? eventsUrl,
+    String? followersUrl,
+    String? followingUrl,
+    String? gistsUrl,
+    String? gravatarId,
+    String? htmlUrl,
+    int id,
+    String login,
+    String? name,
+    String? nodeId,
+    String? organizationsUrl,
+    String? receivedEventsUrl,
+    String? reposUrl,
+    bool? siteAdmin,
+    String? starredUrl,
+    String? subscriptionsUrl,
+    WebhooksRelease1AssetsItemUploaderType? type,
+    String? url,
+  }) get copyWith => _copyWith;
+
+  WebhooksRelease1AssetsItemUploader _copyWith({
+    Object? avatarUrl = sdkOmittedValue,
+    Object? deleted = sdkOmittedValue,
+    Object? email = sdkOmittedValue,
+    Object? eventsUrl = sdkOmittedValue,
+    Object? followersUrl = sdkOmittedValue,
+    Object? followingUrl = sdkOmittedValue,
+    Object? gistsUrl = sdkOmittedValue,
+    Object? gravatarId = sdkOmittedValue,
+    Object? htmlUrl = sdkOmittedValue,
+    Object? id = sdkOmittedValue,
+    Object? login = sdkOmittedValue,
+    Object? name = sdkOmittedValue,
+    Object? nodeId = sdkOmittedValue,
+    Object? organizationsUrl = sdkOmittedValue,
+    Object? receivedEventsUrl = sdkOmittedValue,
+    Object? reposUrl = sdkOmittedValue,
+    Object? siteAdmin = sdkOmittedValue,
+    Object? starredUrl = sdkOmittedValue,
+    Object? subscriptionsUrl = sdkOmittedValue,
+    Object? type = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+  }) => WebhooksRelease1AssetsItemUploader(
+    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
+    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
+    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
+    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
+    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
+    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
+    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
+    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
+    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
+    id: identical(id, sdkOmittedValue) ? this.id : id as int,
+    login: identical(login, sdkOmittedValue) ? this.login : login as String,
+    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
+    organizationsUrl: identical(
+      organizationsUrl,
+      sdkOmittedValue,
+    ) ? this.organizationsUrl : organizationsUrl as String?,
+    receivedEventsUrl: identical(
+      receivedEventsUrl,
+      sdkOmittedValue,
+    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
+    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
+    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
+    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
+    subscriptionsUrl: identical(
+      subscriptionsUrl,
+      sdkOmittedValue,
+    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
+    type: identical(type, sdkOmittedValue) ? this.type : type as WebhooksRelease1AssetsItemUploaderType?,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+  );
+
+  factory WebhooksRelease1AssetsItemUploader.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhooksRelease1AssetsItemUploader(
+    avatarUrl: json['avatar_url'] as String?,
+    deleted: json['deleted'] as bool?,
+    email: json['email'] as String?,
+    eventsUrl: json['events_url'] as String?,
+    followersUrl: json['followers_url'] as String?,
+    followingUrl: json['following_url'] as String?,
+    gistsUrl: json['gists_url'] as String?,
+    gravatarId: json['gravatar_id'] as String?,
+    htmlUrl: json['html_url'] as String?,
+    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+    login: sdkRequired<String>(json['login'] as String?, 'login'),
+    name: json['name'] as String?,
+    nodeId: json['node_id'] as String?,
+    organizationsUrl: json['organizations_url'] as String?,
+    receivedEventsUrl: json['received_events_url'] as String?,
+    reposUrl: json['repos_url'] as String?,
+    siteAdmin: json['site_admin'] as bool?,
+    starredUrl: json['starred_url'] as String?,
+    subscriptionsUrl: json['subscriptions_url'] as String?,
+    type: json['type'] != null ? WebhooksRelease1AssetsItemUploaderType.fromJson(json['type'] as String) : null,
+    url: json['url'] as String?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (avatarUrl case final value?) 'avatar_url': value,
+    if (deleted case final value?) 'deleted': value,
+    if (email case final value?) 'email': value,
+    if (eventsUrl case final value?) 'events_url': value,
+    if (followersUrl case final value?) 'followers_url': value,
+    if (followingUrl case final value?) 'following_url': value,
+    if (gistsUrl case final value?) 'gists_url': value,
+    if (gravatarId case final value?) 'gravatar_id': value,
+    if (htmlUrl case final value?) 'html_url': value,
+    'id': id,
+    'login': login,
+    if (name case final value?) 'name': value,
+    if (nodeId case final value?) 'node_id': value,
+    if (organizationsUrl case final value?) 'organizations_url': value,
+    if (receivedEventsUrl case final value?) 'received_events_url': value,
+    if (reposUrl case final value?) 'repos_url': value,
+    if (siteAdmin case final value?) 'site_admin': value,
+    if (starredUrl case final value?) 'starred_url': value,
+    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+    if (type case final value?) 'type': value.toJson(),
+    if (url case final value?) 'url': value,
   };
 }

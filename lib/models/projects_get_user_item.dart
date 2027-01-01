@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 sealed class ProjectsGetUserItemFields extends SdkUnion {
   const ProjectsGetUserItemFields();
   factory ProjectsGetUserItemFields.fromJson(Object? json) {

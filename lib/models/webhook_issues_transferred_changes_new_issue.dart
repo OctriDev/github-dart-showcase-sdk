@@ -3,80 +3,53 @@
 
 part of 'webhook_issues_transferred.dart';
 
-// webhook_issues_transferred domain models
 /// The [issue](https://docs.github.com/rest/issues/issues#get-an-issue) itself.
 class WebhookIssuesTransferredChangesNewIssue implements SdkJsonModel {
-  /// Required enumerated value serialized in the `active_lock_reason` wire field.
   final WebhookIssuesTransferredChangesNewIssueActiveLockReason? activeLockReason;
-  /// Optional object value serialized in the `assignee` wire field.
   final WebhookIssuesTransferredChangesNewIssueAssignee? assignee;
-  /// Required array value serialized in the `assignees` wire field.
   final List<WebhookIssuesTransferredChangesNewIssueAssigneesItem?> assignees;
   /// How the author is associated with the repository.
   final WebhookIssuesTransferredChangesNewIssueAuthorAssociation authorAssociation;
   /// Contents of the issue
   final String? body;
-  /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
   final String? closedAt;
-  /// Required `integer` value serialized in the `comments` wire field.
   final int comments;
-  /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Optional `boolean` value serialized in the `draft` wire field.
   final bool? draft;
-  /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Optional array value serialized in the `labels` wire field.
   final List<WebhookIssuesTransferredChangesNewIssueLabelsItem>? labels;
-  /// Required `uri-template`-formatted value serialized in the `labels_url` wire field.
   final String labelsUrl;
-  /// Optional `boolean` value serialized in the `locked` wire field.
   final bool? locked;
   /// A collection of related issues and pull requests.
   final WebhookIssuesTransferredChangesNewIssueMilestone? milestone;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final WebhookIssuesTransferredChangesNewIssuePerformedViaGithubApp? performedViaGithubApp;
-  /// Optional object value serialized in the `pull_request` wire field.
   final WebhookIssuesTransferredChangesNewIssuePullRequest? pullRequest;
-  /// Required object value serialized in the `reactions` wire field.
   final WebhookIssuesTransferredChangesNewIssueReactions reactions;
-  /// Required `uri`-formatted value serialized in the `repository_url` wire field.
   final String repositoryUrl;
   /// Comments provide a way for people to collaborate on an issue.
   final NullableIssueComment? pinnedComment;
-  /// Optional object value serialized in the `sub_issues_summary` wire field.
   final SubIssuesSummary? subIssuesSummary;
-  /// Optional object value serialized in the `issue_dependencies_summary` wire field.
   final IssueDependenciesSummary? issueDependenciesSummary;
-  /// Optional array value serialized in the `issue_field_values` wire field.
   final List<IssueFieldValue>? issueFieldValues;
   /// State of the issue; either 'open' or 'closed'
   final WebhookIssuesTransferredChangesNewIssueState? state;
-  /// Optional `string` value serialized in the `state_reason` wire field.
   final String? stateReason;
-  /// Optional `uri`-formatted value serialized in the `timeline_url` wire field.
   final String? timelineUrl;
   /// Title of the issue
   final String title;
   /// The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
   final IssueType? type;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// URL for the issue
   final String url;
-  /// Required object value serialized in the `user` wire field.
   final WebhookIssuesTransferredChangesNewIssueUser? user;
 
   const WebhookIssuesTransferredChangesNewIssue({
@@ -391,17 +364,11 @@ class WebhookIssuesTransferredChangesNewIssue implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `license` wire field.
 class WebhookIssuesTransferredChangesNewRepositoryLicense implements SdkJsonModel {
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `spdx_id` wire field.
   final String spdxId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
   const WebhookIssuesTransferredChangesNewRepositoryLicense({

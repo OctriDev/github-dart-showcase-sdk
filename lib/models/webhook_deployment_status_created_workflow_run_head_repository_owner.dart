@@ -3,44 +3,24 @@
 
 part of 'webhook_deployment_status_created.dart';
 
-// webhook_deployment_status_created domain models
-/// Optional object value serialized in the `owner` wire field.
 class WebhookDeploymentStatusCreatedWorkflowRunHeadRepositoryOwner implements SdkJsonModel {
-  /// Optional `string` value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `string` value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `string` value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `string` value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `string` value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `login` wire field.
   final String? login;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `string` value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `string` value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `string` value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `string` value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `string` value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional `string` value serialized in the `type` wire field.
   final String? type;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
 
   const WebhookDeploymentStatusCreatedWorkflowRunHeadRepositoryOwner({
@@ -175,6 +155,360 @@ class WebhookDeploymentStatusCreatedWorkflowRunHeadRepositoryOwner implements Sd
     if (starredUrl case final value?) 'starred_url': value,
     if (subscriptionsUrl case final value?) 'subscriptions_url': value,
     if (type case final value?) 'type': value,
+    if (url case final value?) 'url': value,
+  };
+}
+
+class WebhookDeploymentStatusCreatedWorkflowRunHeadRepository implements SdkJsonModel {
+  final String? archiveUrl;
+  final String? assigneesUrl;
+  final String? blobsUrl;
+  final String? branchesUrl;
+  final String? collaboratorsUrl;
+  final String? commentsUrl;
+  final String? commitsUrl;
+  final String? compareUrl;
+  final String? contentsUrl;
+  final String? contributorsUrl;
+  final String? deploymentsUrl;
+  final dynamic description;
+  final String? downloadsUrl;
+  final String? eventsUrl;
+  final bool? fork;
+  final String? forksUrl;
+  final String? fullName;
+  final String? gitCommitsUrl;
+  final String? gitRefsUrl;
+  final String? gitTagsUrl;
+  final String? hooksUrl;
+  final String? htmlUrl;
+  final int? id;
+  final String? issueCommentUrl;
+  final String? issueEventsUrl;
+  final String? issuesUrl;
+  final String? keysUrl;
+  final String? labelsUrl;
+  final String? languagesUrl;
+  final String? mergesUrl;
+  final String? milestonesUrl;
+  final String? name;
+  final String? nodeId;
+  final String? notificationsUrl;
+  final WebhookDeploymentStatusCreatedWorkflowRunHeadRepositoryOwner? owner;
+  final bool? private;
+  final String? pullsUrl;
+  final String? releasesUrl;
+  final String? stargazersUrl;
+  final String? statusesUrl;
+  final String? subscribersUrl;
+  final String? subscriptionUrl;
+  final String? tagsUrl;
+  final String? teamsUrl;
+  final String? treesUrl;
+  final String? url;
+
+  const WebhookDeploymentStatusCreatedWorkflowRunHeadRepository({
+    this.archiveUrl,
+    this.assigneesUrl,
+    this.blobsUrl,
+    this.branchesUrl,
+    this.collaboratorsUrl,
+    this.commentsUrl,
+    this.commitsUrl,
+    this.compareUrl,
+    this.contentsUrl,
+    this.contributorsUrl,
+    this.deploymentsUrl,
+    this.description,
+    this.downloadsUrl,
+    this.eventsUrl,
+    this.fork,
+    this.forksUrl,
+    this.fullName,
+    this.gitCommitsUrl,
+    this.gitRefsUrl,
+    this.gitTagsUrl,
+    this.hooksUrl,
+    this.htmlUrl,
+    this.id,
+    this.issueCommentUrl,
+    this.issueEventsUrl,
+    this.issuesUrl,
+    this.keysUrl,
+    this.labelsUrl,
+    this.languagesUrl,
+    this.mergesUrl,
+    this.milestonesUrl,
+    this.name,
+    this.nodeId,
+    this.notificationsUrl,
+    this.owner,
+    this.private,
+    this.pullsUrl,
+    this.releasesUrl,
+    this.stargazersUrl,
+    this.statusesUrl,
+    this.subscribersUrl,
+    this.subscriptionUrl,
+    this.tagsUrl,
+    this.teamsUrl,
+    this.treesUrl,
+    this.url,
+  });
+
+  WebhookDeploymentStatusCreatedWorkflowRunHeadRepository Function({
+    String? archiveUrl,
+    String? assigneesUrl,
+    String? blobsUrl,
+    String? branchesUrl,
+    String? collaboratorsUrl,
+    String? commentsUrl,
+    String? commitsUrl,
+    String? compareUrl,
+    String? contentsUrl,
+    String? contributorsUrl,
+    String? deploymentsUrl,
+    dynamic description,
+    String? downloadsUrl,
+    String? eventsUrl,
+    bool? fork,
+    String? forksUrl,
+    String? fullName,
+    String? gitCommitsUrl,
+    String? gitRefsUrl,
+    String? gitTagsUrl,
+    String? hooksUrl,
+    String? htmlUrl,
+    int? id,
+    String? issueCommentUrl,
+    String? issueEventsUrl,
+    String? issuesUrl,
+    String? keysUrl,
+    String? labelsUrl,
+    String? languagesUrl,
+    String? mergesUrl,
+    String? milestonesUrl,
+    String? name,
+    String? nodeId,
+    String? notificationsUrl,
+    WebhookDeploymentStatusCreatedWorkflowRunHeadRepositoryOwner? owner,
+    bool? private,
+    String? pullsUrl,
+    String? releasesUrl,
+    String? stargazersUrl,
+    String? statusesUrl,
+    String? subscribersUrl,
+    String? subscriptionUrl,
+    String? tagsUrl,
+    String? teamsUrl,
+    String? treesUrl,
+    String? url,
+  }) get copyWith => _copyWith;
+
+  WebhookDeploymentStatusCreatedWorkflowRunHeadRepository _copyWith({
+    Object? archiveUrl = sdkOmittedValue,
+    Object? assigneesUrl = sdkOmittedValue,
+    Object? blobsUrl = sdkOmittedValue,
+    Object? branchesUrl = sdkOmittedValue,
+    Object? collaboratorsUrl = sdkOmittedValue,
+    Object? commentsUrl = sdkOmittedValue,
+    Object? commitsUrl = sdkOmittedValue,
+    Object? compareUrl = sdkOmittedValue,
+    Object? contentsUrl = sdkOmittedValue,
+    Object? contributorsUrl = sdkOmittedValue,
+    Object? deploymentsUrl = sdkOmittedValue,
+    Object? description = sdkOmittedValue,
+    Object? downloadsUrl = sdkOmittedValue,
+    Object? eventsUrl = sdkOmittedValue,
+    Object? fork = sdkOmittedValue,
+    Object? forksUrl = sdkOmittedValue,
+    Object? fullName = sdkOmittedValue,
+    Object? gitCommitsUrl = sdkOmittedValue,
+    Object? gitRefsUrl = sdkOmittedValue,
+    Object? gitTagsUrl = sdkOmittedValue,
+    Object? hooksUrl = sdkOmittedValue,
+    Object? htmlUrl = sdkOmittedValue,
+    Object? id = sdkOmittedValue,
+    Object? issueCommentUrl = sdkOmittedValue,
+    Object? issueEventsUrl = sdkOmittedValue,
+    Object? issuesUrl = sdkOmittedValue,
+    Object? keysUrl = sdkOmittedValue,
+    Object? labelsUrl = sdkOmittedValue,
+    Object? languagesUrl = sdkOmittedValue,
+    Object? mergesUrl = sdkOmittedValue,
+    Object? milestonesUrl = sdkOmittedValue,
+    Object? name = sdkOmittedValue,
+    Object? nodeId = sdkOmittedValue,
+    Object? notificationsUrl = sdkOmittedValue,
+    Object? owner = sdkOmittedValue,
+    Object? private = sdkOmittedValue,
+    Object? pullsUrl = sdkOmittedValue,
+    Object? releasesUrl = sdkOmittedValue,
+    Object? stargazersUrl = sdkOmittedValue,
+    Object? statusesUrl = sdkOmittedValue,
+    Object? subscribersUrl = sdkOmittedValue,
+    Object? subscriptionUrl = sdkOmittedValue,
+    Object? tagsUrl = sdkOmittedValue,
+    Object? teamsUrl = sdkOmittedValue,
+    Object? treesUrl = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+  }) => WebhookDeploymentStatusCreatedWorkflowRunHeadRepository(
+    archiveUrl: identical(archiveUrl, sdkOmittedValue) ? this.archiveUrl : archiveUrl as String?,
+    assigneesUrl: identical(assigneesUrl, sdkOmittedValue) ? this.assigneesUrl : assigneesUrl as String?,
+    blobsUrl: identical(blobsUrl, sdkOmittedValue) ? this.blobsUrl : blobsUrl as String?,
+    branchesUrl: identical(branchesUrl, sdkOmittedValue) ? this.branchesUrl : branchesUrl as String?,
+    collaboratorsUrl: identical(
+      collaboratorsUrl,
+      sdkOmittedValue,
+    ) ? this.collaboratorsUrl : collaboratorsUrl as String?,
+    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String?,
+    commitsUrl: identical(commitsUrl, sdkOmittedValue) ? this.commitsUrl : commitsUrl as String?,
+    compareUrl: identical(compareUrl, sdkOmittedValue) ? this.compareUrl : compareUrl as String?,
+    contentsUrl: identical(contentsUrl, sdkOmittedValue) ? this.contentsUrl : contentsUrl as String?,
+    contributorsUrl: identical(contributorsUrl, sdkOmittedValue) ? this.contributorsUrl : contributorsUrl as String?,
+    deploymentsUrl: identical(deploymentsUrl, sdkOmittedValue) ? this.deploymentsUrl : deploymentsUrl as String?,
+    description: identical(description, sdkOmittedValue) ? this.description : description as dynamic,
+    downloadsUrl: identical(downloadsUrl, sdkOmittedValue) ? this.downloadsUrl : downloadsUrl as String?,
+    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
+    fork: identical(fork, sdkOmittedValue) ? this.fork : fork as bool?,
+    forksUrl: identical(forksUrl, sdkOmittedValue) ? this.forksUrl : forksUrl as String?,
+    fullName: identical(fullName, sdkOmittedValue) ? this.fullName : fullName as String?,
+    gitCommitsUrl: identical(gitCommitsUrl, sdkOmittedValue) ? this.gitCommitsUrl : gitCommitsUrl as String?,
+    gitRefsUrl: identical(gitRefsUrl, sdkOmittedValue) ? this.gitRefsUrl : gitRefsUrl as String?,
+    gitTagsUrl: identical(gitTagsUrl, sdkOmittedValue) ? this.gitTagsUrl : gitTagsUrl as String?,
+    hooksUrl: identical(hooksUrl, sdkOmittedValue) ? this.hooksUrl : hooksUrl as String?,
+    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
+    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+    issueCommentUrl: identical(issueCommentUrl, sdkOmittedValue) ? this.issueCommentUrl : issueCommentUrl as String?,
+    issueEventsUrl: identical(issueEventsUrl, sdkOmittedValue) ? this.issueEventsUrl : issueEventsUrl as String?,
+    issuesUrl: identical(issuesUrl, sdkOmittedValue) ? this.issuesUrl : issuesUrl as String?,
+    keysUrl: identical(keysUrl, sdkOmittedValue) ? this.keysUrl : keysUrl as String?,
+    labelsUrl: identical(labelsUrl, sdkOmittedValue) ? this.labelsUrl : labelsUrl as String?,
+    languagesUrl: identical(languagesUrl, sdkOmittedValue) ? this.languagesUrl : languagesUrl as String?,
+    mergesUrl: identical(mergesUrl, sdkOmittedValue) ? this.mergesUrl : mergesUrl as String?,
+    milestonesUrl: identical(milestonesUrl, sdkOmittedValue) ? this.milestonesUrl : milestonesUrl as String?,
+    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
+    notificationsUrl: identical(
+      notificationsUrl,
+      sdkOmittedValue,
+    ) ? this.notificationsUrl : notificationsUrl as String?,
+    owner: identical(
+      owner,
+      sdkOmittedValue,
+    ) ? this.owner : owner as WebhookDeploymentStatusCreatedWorkflowRunHeadRepositoryOwner?,
+    private: identical(private, sdkOmittedValue) ? this.private : private as bool?,
+    pullsUrl: identical(pullsUrl, sdkOmittedValue) ? this.pullsUrl : pullsUrl as String?,
+    releasesUrl: identical(releasesUrl, sdkOmittedValue) ? this.releasesUrl : releasesUrl as String?,
+    stargazersUrl: identical(stargazersUrl, sdkOmittedValue) ? this.stargazersUrl : stargazersUrl as String?,
+    statusesUrl: identical(statusesUrl, sdkOmittedValue) ? this.statusesUrl : statusesUrl as String?,
+    subscribersUrl: identical(subscribersUrl, sdkOmittedValue) ? this.subscribersUrl : subscribersUrl as String?,
+    subscriptionUrl: identical(subscriptionUrl, sdkOmittedValue) ? this.subscriptionUrl : subscriptionUrl as String?,
+    tagsUrl: identical(tagsUrl, sdkOmittedValue) ? this.tagsUrl : tagsUrl as String?,
+    teamsUrl: identical(teamsUrl, sdkOmittedValue) ? this.teamsUrl : teamsUrl as String?,
+    treesUrl: identical(treesUrl, sdkOmittedValue) ? this.treesUrl : treesUrl as String?,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+  );
+
+  factory WebhookDeploymentStatusCreatedWorkflowRunHeadRepository.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookDeploymentStatusCreatedWorkflowRunHeadRepository(
+    archiveUrl: json['archive_url'] as String?,
+    assigneesUrl: json['assignees_url'] as String?,
+    blobsUrl: json['blobs_url'] as String?,
+    branchesUrl: json['branches_url'] as String?,
+    collaboratorsUrl: json['collaborators_url'] as String?,
+    commentsUrl: json['comments_url'] as String?,
+    commitsUrl: json['commits_url'] as String?,
+    compareUrl: json['compare_url'] as String?,
+    contentsUrl: json['contents_url'] as String?,
+    contributorsUrl: json['contributors_url'] as String?,
+    deploymentsUrl: json['deployments_url'] as String?,
+    description: json['description'],
+    downloadsUrl: json['downloads_url'] as String?,
+    eventsUrl: json['events_url'] as String?,
+    fork: json['fork'] as bool?,
+    forksUrl: json['forks_url'] as String?,
+    fullName: json['full_name'] as String?,
+    gitCommitsUrl: json['git_commits_url'] as String?,
+    gitRefsUrl: json['git_refs_url'] as String?,
+    gitTagsUrl: json['git_tags_url'] as String?,
+    hooksUrl: json['hooks_url'] as String?,
+    htmlUrl: json['html_url'] as String?,
+    id: (json['id'] as num?)?.toInt(),
+    issueCommentUrl: json['issue_comment_url'] as String?,
+    issueEventsUrl: json['issue_events_url'] as String?,
+    issuesUrl: json['issues_url'] as String?,
+    keysUrl: json['keys_url'] as String?,
+    labelsUrl: json['labels_url'] as String?,
+    languagesUrl: json['languages_url'] as String?,
+    mergesUrl: json['merges_url'] as String?,
+    milestonesUrl: json['milestones_url'] as String?,
+    name: json['name'] as String?,
+    nodeId: json['node_id'] as String?,
+    notificationsUrl: json['notifications_url'] as String?,
+    owner: json['owner'] != null
+      ? WebhookDeploymentStatusCreatedWorkflowRunHeadRepositoryOwner.fromJson(json['owner'] as Map<String, dynamic>)
+      : null,
+    private: json['private'] as bool?,
+    pullsUrl: json['pulls_url'] as String?,
+    releasesUrl: json['releases_url'] as String?,
+    stargazersUrl: json['stargazers_url'] as String?,
+    statusesUrl: json['statuses_url'] as String?,
+    subscribersUrl: json['subscribers_url'] as String?,
+    subscriptionUrl: json['subscription_url'] as String?,
+    tagsUrl: json['tags_url'] as String?,
+    teamsUrl: json['teams_url'] as String?,
+    treesUrl: json['trees_url'] as String?,
+    url: json['url'] as String?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (archiveUrl case final value?) 'archive_url': value,
+    if (assigneesUrl case final value?) 'assignees_url': value,
+    if (blobsUrl case final value?) 'blobs_url': value,
+    if (branchesUrl case final value?) 'branches_url': value,
+    if (collaboratorsUrl case final value?) 'collaborators_url': value,
+    if (commentsUrl case final value?) 'comments_url': value,
+    if (commitsUrl case final value?) 'commits_url': value,
+    if (compareUrl case final value?) 'compare_url': value,
+    if (contentsUrl case final value?) 'contents_url': value,
+    if (contributorsUrl case final value?) 'contributors_url': value,
+    if (deploymentsUrl case final value?) 'deployments_url': value,
+    if (description case final value?) 'description': value,
+    if (downloadsUrl case final value?) 'downloads_url': value,
+    if (eventsUrl case final value?) 'events_url': value,
+    if (fork case final value?) 'fork': value,
+    if (forksUrl case final value?) 'forks_url': value,
+    if (fullName case final value?) 'full_name': value,
+    if (gitCommitsUrl case final value?) 'git_commits_url': value,
+    if (gitRefsUrl case final value?) 'git_refs_url': value,
+    if (gitTagsUrl case final value?) 'git_tags_url': value,
+    if (hooksUrl case final value?) 'hooks_url': value,
+    if (htmlUrl case final value?) 'html_url': value,
+    if (id case final value?) 'id': value,
+    if (issueCommentUrl case final value?) 'issue_comment_url': value,
+    if (issueEventsUrl case final value?) 'issue_events_url': value,
+    if (issuesUrl case final value?) 'issues_url': value,
+    if (keysUrl case final value?) 'keys_url': value,
+    if (labelsUrl case final value?) 'labels_url': value,
+    if (languagesUrl case final value?) 'languages_url': value,
+    if (mergesUrl case final value?) 'merges_url': value,
+    if (milestonesUrl case final value?) 'milestones_url': value,
+    if (name case final value?) 'name': value,
+    if (nodeId case final value?) 'node_id': value,
+    if (notificationsUrl case final value?) 'notifications_url': value,
+    if (owner case final value?) 'owner': value.toJson(),
+    if (private case final value?) 'private': value,
+    if (pullsUrl case final value?) 'pulls_url': value,
+    if (releasesUrl case final value?) 'releases_url': value,
+    if (stargazersUrl case final value?) 'stargazers_url': value,
+    if (statusesUrl case final value?) 'statuses_url': value,
+    if (subscribersUrl case final value?) 'subscribers_url': value,
+    if (subscriptionUrl case final value?) 'subscription_url': value,
+    if (tagsUrl case final value?) 'tags_url': value,
+    if (teamsUrl case final value?) 'teams_url': value,
+    if (treesUrl case final value?) 'trees_url': value,
     if (url case final value?) 'url': value,
   };
 }

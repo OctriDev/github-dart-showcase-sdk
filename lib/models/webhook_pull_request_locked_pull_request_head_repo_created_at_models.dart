@@ -3,7 +3,6 @@
 
 part of 'webhook_pull_request_locked_pull_request_head_repo_created_at.dart';
 
-// webhook_pull_request_locked_pull_request_head_repo_created_at domain models
 sealed class WebhookPullRequestLockedPullRequestHeadRepoCreatedAt extends SdkUnion {
   const WebhookPullRequestLockedPullRequestHeadRepoCreatedAt();
   factory WebhookPullRequestLockedPullRequestHeadRepoCreatedAt.fromJson(Object? json) {

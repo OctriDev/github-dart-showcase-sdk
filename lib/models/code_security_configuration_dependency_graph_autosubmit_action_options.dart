@@ -3,7 +3,6 @@
 
 part of 'code_security.dart';
 
-// code_security domain models
 /// Feature options for Automatic dependency submission
 class CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions implements SdkJsonModel {
   /// Whether to use runners labeled with 'dependency-submission' or standard GitHub runners.
@@ -98,7 +97,6 @@ class CodeSecurityConfigurationCodeScanningDefaultSetupOptions implements SdkJso
   };
 }
 
-/// Required object value serialized in the `reviewers[]` wire field.
 class CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem implements SdkJsonModel {
   /// The ID of the team or role selected as a bypass reviewer
   final int reviewerId;

@@ -3,7 +3,6 @@
 
 part of 'security_advisories.dart';
 
-// security_advisories domain models
 /// The type of credit the user is receiving.
 final class SecurityAdvisoryCreditTypes {
 

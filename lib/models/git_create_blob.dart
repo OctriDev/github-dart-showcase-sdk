@@ -3,30 +3,16 @@
 
 part of 'git.dart';
 
-// git domain models
 sealed class GitCreateBlobUnprocessableEntityError extends SdkUnion {
   const GitCreateBlobUnprocessableEntityError();
   factory GitCreateBlobUnprocessableEntityError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ValidationError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return GitCreateBlobUnprocessableEntityErrorValidation(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleViolationError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<GitCreateBlobUnprocessableEntityError>(json, [
+        () => GitCreateBlobUnprocessableEntityErrorValidation(ValidationError.fromJson(json)),
+        () => GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation(RepositoryRuleViolationError.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return GitCreateBlobUnprocessableEntityErrorValidation(ValidationError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation(
-        RepositoryRuleViolationError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for GitCreateBlobUnprocessableEntityError");
   }
 }
@@ -45,9 +31,7 @@ final class GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation extends
 
 /// Short Blob
 class ShortBlob implements SdkJsonModel {
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
 
   const ShortBlob({required this.url, required this.sha});

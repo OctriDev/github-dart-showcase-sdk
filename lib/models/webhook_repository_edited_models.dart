@@ -3,10 +3,7 @@
 
 part of 'webhook_repository_edited.dart';
 
-// webhook_repository_edited domain models
-/// Optional object value serialized in the `default_branch` wire field.
 class WebhookRepositoryEditedChangesDefaultBranch implements SdkJsonModel {
-  /// Required `string` value serialized in the `from` wire field.
   final String from;
 
   const WebhookRepositoryEditedChangesDefaultBranch({required this.from});
@@ -30,9 +27,7 @@ class WebhookRepositoryEditedChangesDefaultBranch implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `description` wire field.
 class WebhookRepositoryEditedChangesDescription implements SdkJsonModel {
-  /// Required `string` value serialized in the `from` wire field.
   final String? from;
 
   const WebhookRepositoryEditedChangesDescription({required this.from});
@@ -56,9 +51,7 @@ class WebhookRepositoryEditedChangesDescription implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `homepage` wire field.
 class WebhookRepositoryEditedChangesHomepage implements SdkJsonModel {
-  /// Required `string` value serialized in the `from` wire field.
   final String? from;
 
   const WebhookRepositoryEditedChangesHomepage({required this.from});
@@ -82,9 +75,7 @@ class WebhookRepositoryEditedChangesHomepage implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `topics` wire field.
 class WebhookRepositoryEditedChangesTopics implements SdkJsonModel {
-  /// Optional array value serialized in the `from` wire field.
   final List<String>? from;
 
   const WebhookRepositoryEditedChangesTopics({this.from});
@@ -108,15 +99,10 @@ class WebhookRepositoryEditedChangesTopics implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `changes` wire field.
 class WebhookRepositoryEditedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `default_branch` wire field.
   final WebhookRepositoryEditedChangesDefaultBranch? defaultBranch;
-  /// Optional object value serialized in the `description` wire field.
   final WebhookRepositoryEditedChangesDescription? description;
-  /// Optional object value serialized in the `homepage` wire field.
   final WebhookRepositoryEditedChangesHomepage? homepage;
-  /// Optional object value serialized in the `topics` wire field.
   final WebhookRepositoryEditedChangesTopics? topics;
 
   const WebhookRepositoryEditedChanges({this.defaultBranch, this.description, this.homepage, this.topics});
@@ -174,11 +160,8 @@ class WebhookRepositoryEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookRepositoryEdited` API schema.
 class WebhookRepositoryEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookRepositoryEditedAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhookRepositoryEditedChanges changes;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

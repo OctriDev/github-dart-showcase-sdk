@@ -3,7 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
 sealed class BillingUpdateBudgetOrgBodyExpiresAt extends SdkUnion {
   const BillingUpdateBudgetOrgBodyExpiresAt();
   factory BillingUpdateBudgetOrgBodyExpiresAt.fromJson(Object? json) {
@@ -29,7 +28,6 @@ final class BillingUpdateBudgetOrgBodyExpiresAtPresetModel extends BillingUpdate
   @override Object? toJson() => value.toJson();
 }
 
-/// Optional object value serialized in the `budget_alerting` wire field.
 class UpdateBudgetBudgetBudgetAlerting implements SdkJsonModel {
   /// Whether alerts are enabled for this budget. Ignored for user-scope as alerting is always disabled for them.
   final bool? willAlert;
@@ -64,7 +62,6 @@ class UpdateBudgetBudgetBudgetAlerting implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `budget` wire field.
 class UpdateBudgetBudget implements SdkJsonModel {
   /// ID of the budget.
   final String? id;
@@ -84,7 +81,6 @@ class UpdateBudgetBudget implements SdkJsonModel {
   final String? budgetProductSku;
   /// The type of pricing for the budget
   final UpdateBudgetBudgetBudgetType? budgetType;
-  /// Optional object value serialized in the `budget_alerting` wire field.
   final UpdateBudgetBudgetBudgetAlerting? budgetAlerting;
   /// The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted.
   /// If not provided, the budget will not expire.
@@ -196,11 +192,9 @@ class UpdateBudgetBudget implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `UpdateBudget` API schema.
 class UpdateBudget implements SdkJsonModel {
   /// A message indicating the result of the update operation
   final String message;
-  /// Required object value serialized in the `budget` wire field.
   final UpdateBudgetBudget budget;
 
   const UpdateBudget({required this.message, required this.budget});

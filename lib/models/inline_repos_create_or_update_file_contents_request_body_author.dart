@@ -266,7 +266,6 @@ class ReposCreateDeploymentRequestBody implements SdkJsonModel {
   /// you omit this parameter, GitHub verifies all unique contexts before creating a deployment. To bypass checking
   /// entirely, pass an empty array. Defaults to all unique contexts.
   final List<String>? requiredContexts;
-  /// Typed representation of the `ReposCreateDeploymentRequestPayload` API schema.
   final ReposCreateDeploymentRequestPayload? payload;
   /// Name for the target deployment environment (e.g., `production`, `staging`, `qa`).
   final String? environment;

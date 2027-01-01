@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 sealed class ProjectsListViewItemsForOrgFields extends SdkUnion {
   const ProjectsListViewItemsForOrgFields();
   factory ProjectsListViewItemsForOrgFields.fromJson(Object? json) {

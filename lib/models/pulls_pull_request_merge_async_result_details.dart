@@ -3,16 +3,11 @@
 
 part of 'pulls.dart';
 
-// pulls domain models
 /// When the asynchronous merge request is pending
 class PullRequestMergeAsyncResultDetailsWithUuid implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `uuid` wire field.
   final String uuid;
-  /// Required enumerated value serialized in the `merge_method` wire field.
   final PullRequestMergeAsyncResultDetailsWithUuidMergeMethod mergeMethod;
-  /// Required enumerated value serialized in the `merge_action` wire field.
   final PullRequestMergeAsyncResultDetailsWithUuidMergeAction mergeAction;
   /// SHA that the pull request head must match for the enqueued merge to proceed.
   final String expectedHeadSha;
@@ -93,7 +88,6 @@ class PullRequestMergeAsyncResultDetailsWithUuid implements SdkJsonModel {
 
 /// When the pull request is in a merge queue
 class PullRequestMergeAsyncResultDetailsWithOnlyMessage implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
 
   const PullRequestMergeAsyncResultDetailsWithOnlyMessage({required this.message});
@@ -119,9 +113,7 @@ class PullRequestMergeAsyncResultDetailsWithOnlyMessage implements SdkJsonModel 
 
 /// When the pull request has been merged
 class PullRequestMergeAsyncResultDetailsWithSha implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
 
   const PullRequestMergeAsyncResultDetailsWithSha({required this.message, required this.sha});
@@ -153,36 +145,17 @@ sealed class PullRequestMergeAsyncResultDetails extends SdkUnion {
   const PullRequestMergeAsyncResultDetails();
   factory PullRequestMergeAsyncResultDetails.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = PullRequestMergeAsyncResultDetailsWithUuid.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PullRequestMergeAsyncResultDetailsWithUuidModel(value); }
-      } catch (_) {}
-      try {
-        final value = PullRequestMergeAsyncResultDetailsWithOnlyMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return PullRequestMergeAsyncResultDetailsWithOnlyMessageModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = PullRequestMergeAsyncResultDetailsWithSha.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PullRequestMergeAsyncResultDetailsWithShaModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<PullRequestMergeAsyncResultDetails>(json, [
+        () => PullRequestMergeAsyncResultDetailsWithUuidModel(
+          PullRequestMergeAsyncResultDetailsWithUuid.fromJson(json)
+        ),
+        () => PullRequestMergeAsyncResultDetailsWithOnlyMessageModel(
+          PullRequestMergeAsyncResultDetailsWithOnlyMessage.fromJson(json)
+        ),
+        () => PullRequestMergeAsyncResultDetailsWithShaModel(PullRequestMergeAsyncResultDetailsWithSha.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return PullRequestMergeAsyncResultDetailsWithUuidModel(
-        PullRequestMergeAsyncResultDetailsWithUuid.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return PullRequestMergeAsyncResultDetailsWithOnlyMessageModel(
-        PullRequestMergeAsyncResultDetailsWithOnlyMessage.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return PullRequestMergeAsyncResultDetailsWithShaModel(
-        PullRequestMergeAsyncResultDetailsWithSha.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for PullRequestMergeAsyncResultDetails");
   }
 }

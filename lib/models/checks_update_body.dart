@@ -3,7 +3,6 @@
 
 part of 'checks.dart';
 
-// checks domain models
 class ChecksUpdateBodyCompletedOutputAnnotationsItem implements SdkJsonModel {
   /// The path of the file to add an annotation to. For example, `assets/css/main.css`.
   final String path;

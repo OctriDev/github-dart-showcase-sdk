@@ -3,12 +3,8 @@
 
 part of 'repos_repos.dart';
 
-// repos_repos domain models
-/// Typed representation of the `ReposDeletePermissionDeniedError` API schema.
 class ReposDeletePermissionDeniedError implements SdkJsonModel {
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Optional `string` value serialized in the `documentation_url` wire field.
   final String? documentationUrl;
 
   const ReposDeletePermissionDeniedError({this.message, this.documentationUrl});

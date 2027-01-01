@@ -3,34 +3,19 @@
 
 part of 'repos_branch.dart';
 
-// repos_branch domain models
-/// Required object value serialized in the `apps[]` wire field.
 class BranchRestrictionPolicyAppsItem implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `slug` wire field.
   final String? slug;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional object value serialized in the `owner` wire field.
   final BranchRestrictionPolicyAppsItemOwner? owner;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `client_id` wire field.
   final String? clientId;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `external_url` wire field.
   final String? externalUrl;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `string` value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `string` value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Optional object value serialized in the `permissions` wire field.
   final BranchRestrictionPolicyAppsItemPermissions? permissions;
-  /// Optional array value serialized in the `events` wire field.
   final List<String>? events;
 
   const BranchRestrictionPolicyAppsItem({
@@ -139,19 +124,12 @@ class BranchRestrictionPolicyAppsItem implements SdkJsonModel {
 
 /// Branch Restriction Policy
 class BranchRestrictionPolicy implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `users_url` wire field.
   final String usersUrl;
-  /// Required `uri`-formatted value serialized in the `teams_url` wire field.
   final String teamsUrl;
-  /// Required `uri`-formatted value serialized in the `apps_url` wire field.
   final String appsUrl;
-  /// Required array value serialized in the `users` wire field.
   final List<BranchRestrictionPolicyUsersItem> users;
-  /// Required array value serialized in the `teams` wire field.
   final List<Team> teams;
-  /// Required array value serialized in the `apps` wire field.
   final List<BranchRestrictionPolicyAppsItem> apps;
 
   const BranchRestrictionPolicy({

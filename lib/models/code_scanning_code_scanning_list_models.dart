@@ -3,7 +3,6 @@
 
 part of 'code_scanning_code_scanning_list.dart';
 
-// code_scanning_code_scanning_list domain models
 final class CodeScanningListAlertsForOrgSort {
 
   final String value;

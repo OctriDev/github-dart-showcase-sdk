@@ -3,18 +3,15 @@
 
 part of 'actions.dart';
 
-// actions domain models
 /// Authentication Token
 class AuthenticationToken implements SdkJsonModel {
   /// The token used for authentication
   final String token;
   /// The time this token expires
   final String expiresAt;
-  /// Optional object value serialized in the `permissions` wire field.
   final Map<String, dynamic>? permissions;
   /// The repositories this token has access to
   final List<Repository>? repositories;
-  /// Optional `string` value serialized in the `single_file` wire field.
   final String? singleFile;
   /// Describe whether all repositories have been selected or there's a selection involved
   final AuthenticationTokenRepositorySelection? repositorySelection;

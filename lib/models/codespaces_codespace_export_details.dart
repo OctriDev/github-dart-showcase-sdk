@@ -3,7 +3,6 @@
 
 part of 'codespaces.dart';
 
-// codespaces domain models
 /// An export of a codespace. Also, latest export details for a codespace can be fetched with id = latest
 class CodespaceExportDetails implements SdkJsonModel {
   /// State of the latest export

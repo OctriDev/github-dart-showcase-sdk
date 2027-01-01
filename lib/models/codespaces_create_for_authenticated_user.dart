@@ -3,7 +3,6 @@
 
 part of 'codespaces.dart';
 
-// codespaces domain models
 class CodespacesCreateForAuthenticatedUserBodyWithRepositoryId implements SdkJsonModel {
   /// Repository id for this codespace
   final int repositoryId;
@@ -290,29 +289,16 @@ sealed class CodespacesCreateForAuthenticatedUserBody extends SdkUnion {
   const CodespacesCreateForAuthenticatedUserBody();
   factory CodespacesCreateForAuthenticatedUserBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = CodespacesCreateForAuthenticatedUserBodyWithRepositoryId.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = CodespacesCreateForAuthenticatedUserBodyWithPullRequest.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CodespacesCreateForAuthenticatedUserBodyWithPullRequestModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<CodespacesCreateForAuthenticatedUserBody>(json, [
+        () => CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdModel(
+          CodespacesCreateForAuthenticatedUserBodyWithRepositoryId.fromJson(json)
+        ),
+        () => CodespacesCreateForAuthenticatedUserBodyWithPullRequestModel(
+          CodespacesCreateForAuthenticatedUserBodyWithPullRequest.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdModel(
-        CodespacesCreateForAuthenticatedUserBodyWithRepositoryId.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CodespacesCreateForAuthenticatedUserBodyWithPullRequestModel(
-        CodespacesCreateForAuthenticatedUserBodyWithPullRequest.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for CodespacesCreateForAuthenticatedUserBody");
   }
 }

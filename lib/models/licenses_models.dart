@@ -3,34 +3,20 @@
 
 part of 'licenses.dart';
 
-// licenses domain models
 /// License
 class License implements SdkJsonModel {
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `spdx_id` wire field.
   final String? spdxId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `string` value serialized in the `description` wire field.
   final String description;
-  /// Required `string` value serialized in the `implementation` wire field.
   final String implementation;
-  /// Required array value serialized in the `permissions` wire field.
   final List<String> permissions;
-  /// Required array value serialized in the `conditions` wire field.
   final List<String> conditions;
-  /// Required array value serialized in the `limitations` wire field.
   final List<String> limitations;
-  /// Required `string` value serialized in the `body` wire field.
   final String body;
-  /// Required `boolean` value serialized in the `featured` wire field.
   final bool featured;
 
   const License({
@@ -138,13 +124,9 @@ class License implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class LicenseContentLinks implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `git` wire field.
   final String? git;
-  /// Required `uri`-formatted value serialized in the `html` wire field.
   final String? html;
-  /// Required `uri`-formatted value serialized in the `self` wire field.
   final String self;
 
   const LicenseContentLinks({required this.git, required this.html, required this.self});
@@ -177,29 +159,17 @@ class LicenseContentLinks implements SdkJsonModel {
 
 /// License Content
 class LicenseContent implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `integer` value serialized in the `size` wire field.
   final int size;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `uri`-formatted value serialized in the `git_url` wire field.
   final String? gitUrl;
-  /// Required `uri`-formatted value serialized in the `download_url` wire field.
   final String? downloadUrl;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `string` value serialized in the `content` wire field.
   final String content;
-  /// Required `string` value serialized in the `encoding` wire field.
   final String encoding;
-  /// Required object value serialized in the `_links` wire field.
   final LicenseContentLinks links;
   /// License Simple
   final NullableLicenseSimple? license;
@@ -305,17 +275,11 @@ class LicenseContent implements SdkJsonModel {
 
 /// License Simple
 class LicenseSimple implements SdkJsonModel {
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Required `string` value serialized in the `spdx_id` wire field.
   final String? spdxId;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
 
   const LicenseSimple({

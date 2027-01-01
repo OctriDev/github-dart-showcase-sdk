@@ -3,18 +3,11 @@
 
 part of 'shared_nullable.dart';
 
-// shared_nullable domain models
-/// Optional object value serialized in the `permissions` wire field.
 class NullableRepositoryPermissions implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `admin` wire field.
   final bool admin;
-  /// Required `boolean` value serialized in the `pull` wire field.
   final bool pull;
-  /// Optional `boolean` value serialized in the `triage` wire field.
   final bool? triage;
-  /// Required `boolean` value serialized in the `push` wire field.
   final bool push;
-  /// Optional `boolean` value serialized in the `maintain` wire field.
   final bool? maintain;
 
   const NullableRepositoryPermissions({
@@ -68,9 +61,7 @@ class NullableRepositoryPermissions implements SdkJsonModel {
 
 /// The status of the code search index for this repository
 class NullableRepositoryCodeSearchIndexStatus implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `lexical_search_ok` wire field.
   final bool? lexicalSearchOk;
-  /// Optional `string` value serialized in the `lexical_commit_sha` wire field.
   final String? lexicalCommitSha;
 
   const NullableRepositoryCodeSearchIndexStatus({this.lexicalSearchOk, this.lexicalCommitSha});

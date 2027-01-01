@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleCodeCoverageParameters implements SdkJsonModel {
   /// The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that
   /// reduce line coverage by more than this amount will be blocked.
@@ -45,9 +43,7 @@ class RepositoryRuleCodeCoverageParameters implements SdkJsonModel {
 /// wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a
 /// coverage upload a required status check.
 class RepositoryRuleCodeCoverage implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCodeCoverageType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCodeCoverageParameters? parameters;
 
   const RepositoryRuleCodeCoverage({required this.type, this.parameters});

@@ -3,7 +3,6 @@
 
 part of 'packages.dart';
 
-// packages domain models
 final class PackagesListPackagesForOrganizationVisibility {
 
   final String value;

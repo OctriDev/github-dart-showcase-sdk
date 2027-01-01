@@ -3,7 +3,6 @@
 
 part of 'packages.dart';
 
-// packages domain models
 final class PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState {
 
   final String value;

@@ -3,8 +3,6 @@
 
 part of 'security_advisories.dart';
 
-// security_advisories domain models
-/// Required object value serialized in the `cvss` wire field.
 class GlobalAdvisoryCvss implements SdkJsonModel {
   /// The CVSS vector.
   final String? vectorString;
@@ -35,7 +33,6 @@ class GlobalAdvisoryCvss implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `identifiers[]` wire field.
 class GlobalAdvisoryIdentifiersItem implements SdkJsonModel {
   /// The type of identifier.
   final GlobalAdvisoryIdentifiersItemType type;
@@ -73,7 +70,6 @@ class GlobalAdvisoryIdentifiersItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `cwes[]` wire field.
 class GlobalAdvisoryCwesItem implements SdkJsonModel {
   /// The Common Weakness Enumeration (CWE) identifier.
   final String cweId;
@@ -104,7 +100,6 @@ class GlobalAdvisoryCwesItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `credits[]` wire field.
 class GlobalAdvisoryCreditsItem implements SdkJsonModel {
   /// A GitHub user.
   final SimpleUser user;
@@ -163,9 +158,7 @@ class GlobalAdvisory implements SdkJsonModel {
   final GlobalAdvisorySeverity severity;
   /// The URL of the advisory's source code.
   final String? sourceCodeLocation;
-  /// Required array value serialized in the `identifiers` wire field.
   final List<GlobalAdvisoryIdentifiersItem>? identifiers;
-  /// Required array value serialized in the `references` wire field.
   final List<String>? references;
   /// The date and time of when the advisory was published, in ISO 8601 format.
   final String publishedAt;
@@ -180,13 +173,10 @@ class GlobalAdvisory implements SdkJsonModel {
   final String? withdrawnAt;
   /// The products and respective version ranges affected by the advisory.
   final List<Vulnerability>? vulnerabilities;
-  /// Required object value serialized in the `cvss` wire field.
   final GlobalAdvisoryCvss? cvss;
-  /// Optional object value serialized in the `cvss_severities` wire field.
   final CvssSeverities? cvssSeverities;
   /// The EPSS scores as calculated by the [Exploit Prediction Scoring System](https://www.first.org/epss).
   final SecurityAdvisoryEpss? epss;
-  /// Required array value serialized in the `cwes` wire field.
   final List<GlobalAdvisoryCwesItem>? cwes;
   /// The users who contributed to the advisory.
   final List<GlobalAdvisoryCreditsItem>? credits;

@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleTagNamePatternParameters implements SdkJsonModel {
   /// How this rule appears when configuring it.
   final String? name;
@@ -68,9 +66,7 @@ class RepositoryRuleTagNamePatternParameters implements SdkJsonModel {
 
 /// Parameters to be used for the tag_name_pattern rule
 class RepositoryRuleTagNamePattern implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleTagNamePatternType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleTagNamePatternParameters? parameters;
 
   const RepositoryRuleTagNamePattern({required this.type, this.parameters});

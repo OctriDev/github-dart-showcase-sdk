@@ -18,7 +18,7 @@ Future<ActionsCacheRetentionLimitForEnterprise> actionsGetActionsCacheRetentionL
     {required String enterprise, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsCacheRetentionLimitForEnterprise>('GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/actions/cache/retention-limit',
+              '/actions/cache/retention-limit',
           config: config,
           operationId: 'actionsGetActionsCacheRetentionLimitForEnterprise',
           fromJsonRaw: (value) => ActionsCacheRetentionLimitForEnterprise.fromJson(value as Map<String, dynamic>),
@@ -29,7 +29,6 @@ Future<ActionsCacheRetentionLimitForEnterprise> actionsGetActionsCacheRetentionL
           }))
       .data;
 }
-
 
 /// Sets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
 /// enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
@@ -48,7 +47,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/actions/cache/retention-limit',
+              '/actions/cache/retention-limit',
           config: config,
           body: {
             'max_cache_retention_days': SdkUtils.optional(maxCacheRetentionDays)
@@ -64,7 +63,6 @@ Future<void>
       .data;
 }
 
-
 /// Gets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this enterprise
 /// may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
 /// `admin:enterprise` scope to use this endpoint. &gt; [!NOTE] &gt; The "Enterprise administration" fine-grained
@@ -76,7 +74,7 @@ Future<ActionsCacheStorageLimitForEnterprise> actionsGetActionsCacheStorageLimit
     {required String enterprise, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsCacheStorageLimitForEnterprise>('GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/actions/cache/storage-limit',
+              '/actions/cache/storage-limit',
           config: config,
           operationId: 'actionsGetActionsCacheStorageLimitForEnterprise',
           fromJsonRaw: (value) => ActionsCacheStorageLimitForEnterprise.fromJson(value as Map<String, dynamic>),
@@ -87,7 +85,6 @@ Future<ActionsCacheStorageLimitForEnterprise> actionsGetActionsCacheStorageLimit
           }))
       .data;
 }
-
 
 /// Sets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this enterprise
 /// may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
@@ -105,7 +102,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/actions/cache/storage-limit',
+              '/actions/cache/storage-limit',
           config: config,
           body: {'max_cache_size_gb': SdkUtils.optional(maxCacheSizeGb)},
           decoder: SdkResponseDecoder.empty,
@@ -119,7 +116,6 @@ Future<void>
       .data;
 }
 
-
 /// Gets GitHub Actions cache retention limit for an organization. All repositories under this organization may not set
 /// a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the `admin:organization`
 /// scope to use this endpoint.
@@ -130,7 +126,7 @@ Future<ActionsCacheRetentionLimitForOrganization> actionsGetActionsCacheRetentio
       {required String org, RequestOptions? requestOptions}) async {
     return (await sdkRequest<ActionsCacheRetentionLimitForOrganization>('GET',
             '/organizations/${SdkUtils.pathSegment('org', org)}/actions/cache'
-  '/retention-limit',
+                '/retention-limit',
             config: config,
             operationId: 'actionsGetActionsCacheRetentionLimitForOrganization',
             fromJsonRaw: (value) => ActionsCacheRetentionLimitForOrganization.fromJson(value as Map<String, dynamic>),
@@ -141,7 +137,6 @@ Future<ActionsCacheRetentionLimitForOrganization> actionsGetActionsCacheRetentio
             }))
         .data;
   }
-
 
 /// Sets GitHub Actions cache retention limit for an organization. All repositories under this organization may not set
 /// a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the `admin:organization`
@@ -157,7 +152,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/organizations/${SdkUtils.pathSegment('org', org)}/actions/cache'
-'/retention-limit',
+              '/retention-limit',
           config: config,
           body: {
             'max_cache_retention_days': SdkUtils.optional(maxCacheRetentionDays)
@@ -173,7 +168,6 @@ Future<void>
       .data;
 }
 
-
 /// Gets GitHub Actions cache storage limit for an organization. All repositories under this organization may not set a
 /// higher cache storage limit. OAuth tokens and personal access tokens (classic) need the `admin:organization` scope to
 /// use this endpoint.
@@ -183,7 +177,7 @@ Future<ActionsCacheStorageLimitForOrganization> actionsGetActionsCacheStorageLim
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsCacheStorageLimitForOrganization>('GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/actions/cache'
-'/storage-limit',
+              '/storage-limit',
           config: config,
           operationId: 'actionsGetActionsCacheStorageLimitForOrganization',
           fromJsonRaw: (value) => ActionsCacheStorageLimitForOrganization.fromJson(value as Map<String, dynamic>),
@@ -194,7 +188,6 @@ Future<ActionsCacheStorageLimitForOrganization> actionsGetActionsCacheStorageLim
           }))
       .data;
 }
-
 
 /// Sets GitHub Actions cache storage limit for an organization. All organizations and repositories under this
 /// organization may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
@@ -210,7 +203,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/organizations/${SdkUtils.pathSegment('org', org)}/actions/cache'
-'/storage-limit',
+              '/storage-limit',
           config: config,
           body: {'max_cache_size_gb': SdkUtils.optional(maxCacheSizeGb)},
           decoder: SdkResponseDecoder.empty,
@@ -223,7 +216,6 @@ Future<void>
           }))
       .data;
 }
-
 
 /// Gets the total GitHub Actions cache usage for an organization. The data fetched using this API is refreshed
 /// approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get updated.
@@ -241,7 +233,6 @@ Future<ActionsCacheUsageOrgEnterprise> actionsGetActionsCacheUsageForOrg(ClientC
       .data;
 }
 
-
 /// Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API is
 /// refreshed approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get
 /// updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
@@ -249,12 +240,10 @@ Future<ActionsCacheUsageOrgEnterprise> actionsGetActionsCacheUsageForOrg(ClientC
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsGetActionsCacheUsageByRepoForOrgResponse>
     actionsGetActionsCacheUsageByRepoForOrg(ClientConfig config,
         {required String org,
@@ -263,7 +252,7 @@ Future<ActionsGetActionsCacheUsageByRepoForOrgResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsGetActionsCacheUsageByRepoForOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/cache'
-'/usage-by-repository',
+              '/usage-by-repository',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsGetActionsCacheUsageByRepoForOrg',
@@ -272,19 +261,16 @@ Future<ActionsGetActionsCacheUsageByRepoForOrgResponse>
       .data;
 }
 
-
 /// Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal access tokens (classic)
 /// need the `manage_runner:org` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListHostedRunnersForOrgResponse>
     actionsListHostedRunnersForOrg(ClientConfig config,
         {required String org,
@@ -300,7 +286,6 @@ Future<ActionsListHostedRunnersForOrgResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Creates a GitHub-hosted runner for an organization. OAuth tokens and personal access tokens (classic) need the
 /// `manage_runners:org` scope to use this endpoint.
@@ -348,7 +333,6 @@ Future<ActionsHostedRunner> actionsCreateHostedRunnerForOrg(ClientConfig config,
       .data;
 }
 
-
 /// List custom images for an organization. OAuth tokens and personal access tokens (classic) need the
 /// `manage_runners:org` scope to use this endpoint.
 ///
@@ -357,14 +341,13 @@ Future<ActionsListCustomImagesForOrgResponse> actionsListCustomImagesForOrg(Clie
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListCustomImagesForOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-'/images/custom',
+              '/images/custom',
           config: config,
           operationId: 'actionsListCustomImagesForOrg',
           fromJsonRaw: (value) => ActionsListCustomImagesForOrgResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Get a custom image definition for GitHub Actions Hosted Runners. OAuth tokens and personal access tokens (classic)
 /// need the `manage_runners:org` scope to use this endpoint.
@@ -378,15 +361,14 @@ Future<ActionsHostedRunnerCustomImage>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsHostedRunnerCustomImage>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-'/images/custom'
-'/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}',
+              '/images/custom'
+              '/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}',
           config: config,
           operationId: 'actionsGetCustomImageForOrg',
           fromJsonRaw: (value) => ActionsHostedRunnerCustomImage.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Delete a custom image from the organization. OAuth tokens and personal access tokens (classic) need the
 /// `manage_runners:org` scope to use this endpoint.
@@ -399,15 +381,14 @@ Future<void> actionsDeleteCustomImageFromOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-'/images/custom'
-'/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}',
+              '/images/custom'
+              '/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteCustomImageFromOrg',
           options: requestOptions))
       .data;
 }
-
 
 /// List image versions of a custom image for an organization. OAuth tokens and personal access tokens (classic) need
 /// the `manage_runners:org` scope to use this endpoint.
@@ -421,16 +402,15 @@ Future<ActionsListCustomImageVersionsForOrgResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListCustomImageVersionsForOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-'/images/custom'
-'/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}'
-'/versions',
+              '/images/custom'
+              '/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}'
+              '/versions',
           config: config,
           operationId: 'actionsListCustomImageVersionsForOrg',
           fromJsonRaw: (value) => ActionsListCustomImageVersionsForOrgResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Get an image version of a custom image for GitHub Actions Hosted Runners. OAuth tokens and personal access tokens
 /// (classic) need the `manage_runners:org` scope to use this endpoint.
@@ -448,16 +428,15 @@ Future<ActionsHostedRunnerCustomImageVersion>
 
   return (await sdkRequest<ActionsHostedRunnerCustomImageVersion>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-'/images/custom'
-'/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}'
-'/versions/${SdkUtils.pathSegment('version', version)}',
+              '/images/custom'
+              '/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}'
+              '/versions/${SdkUtils.pathSegment('version', version)}',
           config: config,
           operationId: 'actionsGetCustomImageVersionForOrg',
           fromJsonRaw: (value) => ActionsHostedRunnerCustomImageVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Delete an image version of custom image from the organization. OAuth tokens and personal access tokens (classic)
 /// need the `manage_runners:org` scope to use this endpoint.
@@ -474,16 +453,15 @@ Future<void> actionsDeleteCustomImageVersionFromOrg(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-'/images/custom'
-'/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}'
-'/versions/${SdkUtils.pathSegment('version', version)}',
+              '/images/custom'
+              '/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}'
+              '/versions/${SdkUtils.pathSegment('version', version)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteCustomImageVersionFromOrg',
           options: requestOptions))
       .data;
 }
-
 
 /// Get the list of GitHub-owned images available for GitHub-hosted runners for an organization.
 ///
@@ -493,14 +471,13 @@ Future<ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse> actionsGetHostedR
       {required String org, RequestOptions? requestOptions}) async {
     return (await sdkRequest<ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse>('GET',
             '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-  '/images/github-owned',
+                '/images/github-owned',
             config: config,
             operationId: 'actionsGetHostedRunnersGithubOwnedImagesForOrg',
             fromJsonRaw: (value) => ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse.fromJson(value as Map<String, dynamic>),
             options: requestOptions))
         .data;
   }
-
 
 /// Get the list of partner images available for GitHub-hosted runners for an organization.
 ///
@@ -510,14 +487,13 @@ Future<ActionsGetHostedRunnersPartnerImagesForOrgResponse> actionsGetHostedRunne
       {required String org, RequestOptions? requestOptions}) async {
     return (await sdkRequest<ActionsGetHostedRunnersPartnerImagesForOrgResponse>('GET',
             '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-  '/images/partner',
+                '/images/partner',
             config: config,
             operationId: 'actionsGetHostedRunnersPartnerImagesForOrg',
             fromJsonRaw: (value) => ActionsGetHostedRunnersPartnerImagesForOrgResponse.fromJson(value as Map<String, dynamic>),
             options: requestOptions))
         .data;
   }
-
 
 /// Get the GitHub-hosted runners limits for an organization.
 ///
@@ -526,14 +502,13 @@ Future<ActionsHostedRunnerLimits> actionsGetHostedRunnersLimitsForOrg(ClientConf
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsHostedRunnerLimits>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-'/limits',
+              '/limits',
           config: config,
           operationId: 'actionsGetHostedRunnersLimitsForOrg',
           fromJsonRaw: (value) => ActionsHostedRunnerLimits.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Get the list of machine specs available for GitHub-hosted runners for an organization.
 ///
@@ -542,14 +517,13 @@ Future<ActionsGetHostedRunnersMachineSpecsForOrgResponse> actionsGetHostedRunner
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsGetHostedRunnersMachineSpecsForOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-'/machine-sizes',
+              '/machine-sizes',
           config: config,
           operationId: 'actionsGetHostedRunnersMachineSpecsForOrg',
           fromJsonRaw: (value) => ActionsGetHostedRunnersMachineSpecsForOrgResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Get the list of platforms available for GitHub-hosted runners for an organization.
 ///
@@ -558,14 +532,13 @@ Future<ActionsGetHostedRunnersPlatformsForOrgResponse> actionsGetHostedRunnersPl
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsGetHostedRunnersPlatformsForOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-'/platforms',
+              '/platforms',
           config: config,
           operationId: 'actionsGetHostedRunnersPlatformsForOrg',
           fromJsonRaw: (value) => ActionsGetHostedRunnersPlatformsForOrgResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a GitHub-hosted runner configured in an organization. OAuth app tokens and personal access tokens (classic)
 /// need the `manage_runners:org` scope to use this endpoint.
@@ -578,14 +551,13 @@ Future<ActionsHostedRunner> actionsGetHostedRunnerForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsHostedRunner>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-'/${SdkUtils.pathSegment('hosted_runner_id', hostedRunnerId)}',
+              '/${SdkUtils.pathSegment('hosted_runner_id', hostedRunnerId)}',
           config: config,
           operationId: 'actionsGetHostedRunnerForOrg',
           fromJsonRaw: (value) => ActionsHostedRunner.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Updates a GitHub-hosted runner for an organization. OAuth app tokens and personal access tokens (classic) need the
 /// `manage_runners:org` scope to use this endpoint.
@@ -628,7 +600,7 @@ Future<ActionsHostedRunner> actionsUpdateHostedRunnerForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsHostedRunner>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-'/${SdkUtils.pathSegment('hosted_runner_id', hostedRunnerId)}',
+              '/${SdkUtils.pathSegment('hosted_runner_id', hostedRunnerId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -647,7 +619,6 @@ Future<ActionsHostedRunner> actionsUpdateHostedRunnerForOrg(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a GitHub-hosted runner for an organization.
 ///
 /// [org] The organization name. The name is not case sensitive.
@@ -658,14 +629,13 @@ Future<ActionsHostedRunner> actionsDeleteHostedRunnerForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsHostedRunner>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-'/${SdkUtils.pathSegment('hosted_runner_id', hostedRunnerId)}',
+              '/${SdkUtils.pathSegment('hosted_runner_id', hostedRunnerId)}',
           config: config,
           operationId: 'actionsDeleteHostedRunnerForOrg',
           fromJsonRaw: (value) => ActionsHostedRunner.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets the GitHub Actions permissions policy for repositories and allowed actions and reusable workflows in an
 /// organization. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -681,7 +651,6 @@ Future<ActionsOrganizationPermissions> actionsGetGithubActionsPermissionsOrganiz
           options: requestOptions))
       .data;
 }
-
 
 /// Sets the GitHub Actions permissions policy for repositories and allowed actions and reusable workflows in an
 /// organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -713,7 +682,6 @@ Future<void> actionsSetGithubActionsPermissionsOrganization(ClientConfig config,
       .data;
 }
 
-
 /// Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for an organization. Checks
 /// include check suites, check runs, and check annotations. These settings also apply to checks and commit statuses
 /// created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app tokens and
@@ -726,7 +694,7 @@ Future<ActionsArtifactAndLogRetentionResponse> actionsGetArtifactAndLogRetention
       {required String org, RequestOptions? requestOptions}) async {
     return (await sdkRequest<ActionsArtifactAndLogRetentionResponse>('GET',
             '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-  '/artifact-and-log-retention',
+                '/artifact-and-log-retention',
             config: config,
             operationId: 'actionsGetArtifactAndLogRetentionSettingsOrganization',
             fromJsonRaw: (value) => ActionsArtifactAndLogRetentionResponse.fromJson(value as Map<String, dynamic>),
@@ -737,7 +705,6 @@ Future<ActionsArtifactAndLogRetentionResponse> actionsGetArtifactAndLogRetention
             }))
         .data;
   }
-
 
 /// Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for an organization. Checks
 /// include check suites, check runs, and check annotations. These settings also apply to checks and commit statuses
@@ -755,7 +722,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/artifact-and-log-retention',
+              '/artifact-and-log-retention',
           config: config,
           body: {'days': days},
           decoder: SdkResponseDecoder.empty,
@@ -770,7 +737,6 @@ Future<void>
       .data;
 }
 
-
 /// Gets the fork PR contributor approval policy for an organization. OAuth app tokens and personal access tokens
 /// (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
 ///
@@ -779,7 +745,7 @@ Future<ActionsForkPrContributorApproval> actionsGetForkPrContributorApprovalPerm
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsForkPrContributorApproval>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/fork-pr-contributor-approval',
+              '/fork-pr-contributor-approval',
           config: config,
           operationId: 'actionsGetForkPrContributorApprovalPermissionsOrganization',
           fromJsonRaw: (value) => ActionsForkPrContributorApproval.fromJson(value as Map<String, dynamic>),
@@ -787,7 +753,6 @@ Future<ActionsForkPrContributorApproval> actionsGetForkPrContributorApprovalPerm
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Sets the fork PR contributor approval policy for an organization. OAuth app tokens and personal access tokens
 /// (classic) need the `admin:org` scope to use this endpoint.
@@ -802,7 +767,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/fork-pr-contributor-approval',
+              '/fork-pr-contributor-approval',
           config: config,
           body: {'approval_policy': approvalPolicy},
           decoder: SdkResponseDecoder.empty,
@@ -815,7 +780,6 @@ Future<void>
       .data;
 }
 
-
 /// Gets the settings for whether workflows from fork pull requests can run on private repositories in an organization.
 ///
 /// [org] The organization name. The name is not case sensitive.
@@ -823,7 +787,7 @@ Future<ActionsForkPrWorkflowsPrivateRepos> actionsGetPrivateRepoForkPrWorkflowsS
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsForkPrWorkflowsPrivateRepos>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/fork-pr-workflows-private-repos',
+              '/fork-pr-workflows-private-repos',
           config: config,
           operationId: 'actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization',
           fromJsonRaw: (value) => ActionsForkPrWorkflowsPrivateRepos.fromJson(value as Map<String, dynamic>),
@@ -834,7 +798,6 @@ Future<ActionsForkPrWorkflowsPrivateRepos> actionsGetPrivateRepoForkPrWorkflowsS
           }))
       .data;
 }
-
 
 /// Sets the settings for whether workflows from fork pull requests can run on private repositories in an organization.
 ///
@@ -858,7 +821,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/fork-pr-workflows-private-repos',
+              '/fork-pr-workflows-private-repos',
           config: config,
           body: {
             'run_workflows_from_fork_pull_requests': runWorkflowsFromForkPullRequests,
@@ -877,7 +840,6 @@ Future<void>
       .data;
 }
 
-
 /// Lists the selected repositories that are enabled for GitHub Actions in an organization. To use this endpoint, the
 /// organization permission policy for `enabled_repositories` must be configured to `selected`. For more information,
 /// see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens (classic) need
@@ -886,12 +848,10 @@ Future<void>
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse>
     actionsListSelectedRepositoriesEnabledGithubActionsOrganization(ClientConfig config,
         {required String org,
@@ -900,7 +860,7 @@ Future<ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/repositories',
+              '/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListSelectedRepositoriesEnabledGithubActionsOrganization',
@@ -908,7 +868,6 @@ Future<ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Replaces the list of selected repositories that are enabled for GitHub Actions in an organization. To use this
 /// endpoint, the organization permission policy for `enabled_repositories` must be configured to `selected`. For more
@@ -924,7 +883,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/repositories',
+              '/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -932,7 +891,6 @@ Future<void>
           options: requestOptions))
       .data;
 }
-
 
 /// Adds a repository to the list of selected repositories that are enabled for GitHub Actions in an organization. To
 /// use this endpoint, the organization permission policy for `enabled_repositories` must be must be configured to
@@ -948,14 +906,13 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsEnableSelectedRepositoryGithubActionsOrganization',
           options: requestOptions))
       .data;
 }
-
 
 /// Removes a repository from the list of selected repositories that are enabled for GitHub Actions in an organization.
 /// To use this endpoint, the organization permission policy for `enabled_repositories` must be configured to
@@ -971,14 +928,13 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDisableSelectedRepositoryGithubActionsOrganization',
           options: requestOptions))
       .data;
 }
-
 
 /// Gets the selected actions and reusable workflows that are allowed in an organization. To use this endpoint, the
 /// organization permission policy for `allowed_actions` must be configured to `selected`. For more information, see
@@ -990,14 +946,13 @@ Future<SelectedActions> actionsGetAllowedActionsOrganization(ClientConfig config
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<SelectedActions>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/selected-actions',
+              '/selected-actions',
           config: config,
           operationId: 'actionsGetAllowedActionsOrganization',
           fromJsonRaw: (value) => SelectedActions.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Sets the actions and reusable workflows that are allowed in an organization. To use this endpoint, the organization
 /// permission policy for `allowed_actions` must be configured to `selected`. For more information, see "Set GitHub
@@ -1023,7 +978,7 @@ Future<void> actionsSetAllowedActionsOrganization(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/selected-actions',
+              '/selected-actions',
           config: config,
           body: {
             'github_owned_allowed': SdkUtils.optional(githubOwnedAllowed),
@@ -1036,7 +991,6 @@ Future<void> actionsSetAllowedActionsOrganization(ClientConfig config,
       .data;
 }
 
-
 /// Gets the settings for self-hosted runners for an organization. OAuth app tokens and personal access tokens (classic)
 /// need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
 ///
@@ -1045,7 +999,7 @@ Future<SelfHostedRunnersSettings> actionsGetSelfHostedRunnersPermissionsOrganiza
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<SelfHostedRunnersSettings>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/self-hosted-runners',
+              '/self-hosted-runners',
           config: config,
           operationId: 'actionsGetSelfHostedRunnersPermissionsOrganization',
           fromJsonRaw: (value) => SelfHostedRunnersSettings.fromJson(value as Map<String, dynamic>),
@@ -1056,7 +1010,6 @@ Future<SelfHostedRunnersSettings> actionsGetSelfHostedRunnersPermissionsOrganiza
           }))
       .data;
 }
-
 
 /// Sets the settings for self-hosted runners for an organization. OAuth app tokens and personal access tokens (classic)
 /// need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
@@ -1071,7 +1024,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/self-hosted-runners',
+              '/self-hosted-runners',
           config: config,
           body: {'enabled_repositories': enabledRepositories},
           decoder: SdkResponseDecoder.empty,
@@ -1086,7 +1039,6 @@ Future<void>
       .data;
 }
 
-
 /// Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and personal
 /// access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this
 /// endpoint.
@@ -1094,12 +1046,10 @@ Future<void>
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse>
     actionsListSelectedRepositoriesSelfHostedRunnersOrganization(ClientConfig config,
         {required String org,
@@ -1108,7 +1058,7 @@ Future<ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/self-hosted-runners/repositories',
+              '/self-hosted-runners/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListSelectedRepositoriesSelfHostedRunnersOrganization',
@@ -1120,7 +1070,6 @@ Future<ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse>
           }))
       .data;
 }
-
 
 /// Sets repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and personal
 /// access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this
@@ -1136,7 +1085,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/self-hosted-runners/repositories',
+              '/self-hosted-runners/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -1149,7 +1098,6 @@ Future<void>
           }))
       .data;
 }
-
 
 /// Adds a repository to the list of repositories that are allowed to use self-hosted runners in an organization. OAuth
 /// app tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained
@@ -1164,8 +1112,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/self-hosted-runners/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/self-hosted-runners/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsEnableSelectedRepositorySelfHostedRunnersOrganization',
@@ -1178,7 +1126,6 @@ Future<void>
           }))
       .data;
 }
-
 
 /// Removes a repository from the list of repositories that are allowed to use self-hosted runners in an organization.
 /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
@@ -1193,8 +1140,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/self-hosted-runners/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/self-hosted-runners/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDisableSelectedRepositorySelfHostedRunnersOrganization',
@@ -1208,7 +1155,6 @@ Future<void>
       .data;
 }
 
-
 /// Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in an organization, as
 /// well as whether GitHub Actions can submit approving pull request reviews. For more information, see "[Setting the
 /// permissions of the GITHUB_TOKEN for your
@@ -1221,14 +1167,13 @@ Future<ActionsGetDefaultWorkflowPermissions> actionsGetGithubActionsDefaultWorkf
       {required String org, RequestOptions? requestOptions}) async {
     return (await sdkRequest<ActionsGetDefaultWorkflowPermissions>('GET',
             '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-  '/workflow',
+                '/workflow',
             config: config,
             operationId: 'actionsGetGithubActionsDefaultWorkflowPermissionsOrganization',
             fromJsonRaw: (value) => ActionsGetDefaultWorkflowPermissions.fromJson(value as Map<String, dynamic>),
             options: requestOptions))
         .data;
   }
-
 
 /// Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in an organization, and
 /// sets if GitHub Actions can submit approving pull request reviews. For more information, see "[Setting the
@@ -1249,7 +1194,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-'/workflow',
+              '/workflow',
           config: config,
           body: {
             'default_workflow_permissions': SdkUtils.optional(defaultWorkflowPermissions),
@@ -1261,7 +1206,6 @@ Future<void>
       .data;
 }
 
-
 /// Lists Actions policies configured for an organization. Set `has_parents` to include policies configured at higher
 /// levels that apply to the organization, and use `page` and `per_page` to paginate the results.
 ///
@@ -1270,12 +1214,10 @@ Future<void>
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [hasParents] Include policies configured at higher levels that apply to this
 ///   organization
 Future<ActionsGetOrgActionsPoliciesResponse>
@@ -1298,7 +1240,6 @@ Future<ActionsGetOrgActionsPoliciesResponse>
           }))
       .data;
 }
-
 
 /// Create an Actions policy for an organization. Omitting `workflow_path` targets all workflows without storing an
 /// explicit condition.
@@ -1339,7 +1280,6 @@ Future<ActionsPolicy> actionsCreateOrgActionsPolicy(ClientConfig config,
       .data;
 }
 
-
 /// Get a specific Actions policy for an organization.
 ///
 /// [org] The organization name. The name is not case sensitive.
@@ -1350,7 +1290,7 @@ Future<ActionsPolicy> actionsGetOrgActionsPolicy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsPolicy>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/policies'
-'/${SdkUtils.pathSegment('policy_id', policyId)}',
+              '/${SdkUtils.pathSegment('policy_id', policyId)}',
           config: config,
           operationId: 'actionsGetOrgActionsPolicy',
           fromJsonRaw: (value) => ActionsPolicy.fromJson(value as Map<String, dynamic>),
@@ -1361,7 +1301,6 @@ Future<ActionsPolicy> actionsGetOrgActionsPolicy(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Update an Actions policy for an organization. Omitting `workflow_path` preserves the policy's existing workflow
 /// targeting.
@@ -1386,7 +1325,7 @@ Future<ActionsPolicy> actionsUpdateOrgActionsPolicy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsPolicy>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/policies'
-'/${SdkUtils.pathSegment('policy_id', policyId)}',
+              '/${SdkUtils.pathSegment('policy_id', policyId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -1405,7 +1344,6 @@ Future<ActionsPolicy> actionsUpdateOrgActionsPolicy(ClientConfig config,
       .data;
 }
 
-
 /// Deletes an organization-level Actions policy. Use `org` and `policy_id` to identify the organization and policy to
 /// remove; the policy must belong to that organization.
 ///
@@ -1419,7 +1357,7 @@ Future<void> actionsDeleteOrgActionsPolicy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/policies'
-'/${SdkUtils.pathSegment('policy_id', policyId)}',
+              '/${SdkUtils.pathSegment('policy_id', policyId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteOrgActionsPolicy',
@@ -1431,19 +1369,16 @@ Future<void> actionsDeleteOrgActionsPolicy(ClientConfig config,
       .data;
 }
 
-
 /// Lists all self-hosted runner groups configured in an organization and inherited from an enterprise. OAuth app tokens
 /// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [visibleToRepository] Only return runner groups that are allowed to be used
 ///   by this repository.
 Future<ActionsListSelfHostedRunnerGroupsForOrgResponse>
@@ -1466,7 +1401,6 @@ Future<ActionsListSelfHostedRunnerGroupsForOrgResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Creates a new self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic) need
 /// the `admin:org` scope to use this endpoint.
@@ -1518,7 +1452,6 @@ Future<RunnerGroupsOrg>
       .data;
 }
 
-
 /// Gets a specific self-hosted runner group for an organization. OAuth app tokens and personal access tokens (classic)
 /// need the `admin:org` scope to use this endpoint.
 ///
@@ -1531,14 +1464,13 @@ Future<RunnerGroupsOrg>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<RunnerGroupsOrg>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
-'/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}',
+              '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}',
           config: config,
           operationId: 'actionsGetSelfHostedRunnerGroupForOrg',
           fromJsonRaw: (value) => RunnerGroupsOrg.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Updates the `name` and `visibility` of a self-hosted runner group in an organization. OAuth app tokens and personal
 /// access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -1570,7 +1502,7 @@ Future<RunnerGroupsOrg>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<RunnerGroupsOrg>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
-'/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}',
+              '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}',
           config: config,
           body: {
             'name': name,
@@ -1586,7 +1518,6 @@ Future<RunnerGroupsOrg>
       .data;
 }
 
-
 /// Deletes a self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic) need the
 /// `admin:org` scope to use this endpoint.
 ///
@@ -1598,14 +1529,13 @@ Future<void> actionsDeleteSelfHostedRunnerGroupFromOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
-'/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}',
+              '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteSelfHostedRunnerGroupFromOrg',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal access tokens (classic) need
 /// the `admin:org` scope to use this endpoint.
@@ -1614,12 +1544,10 @@ Future<void> actionsDeleteSelfHostedRunnerGroupFromOrg(ClientConfig config,
 /// [runnerGroupId] Unique identifier of the self-hosted runner group.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListGithubHostedRunnersInGroupForOrgResponse>
     actionsListGithubHostedRunnersInGroupForOrg(ClientConfig config,
         {required String org,
@@ -1629,8 +1557,8 @@ Future<ActionsListGithubHostedRunnersInGroupForOrgResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListGithubHostedRunnersInGroupForOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
-'/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
-'/hosted-runners',
+              '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
+              '/hosted-runners',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListGithubHostedRunnersInGroupForOrg',
@@ -1639,7 +1567,6 @@ Future<ActionsListGithubHostedRunnersInGroupForOrgResponse>
       .data;
 }
 
-
 /// Lists the repositories with access to a self-hosted runner group configured in an organization. OAuth app tokens and
 /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
 ///
@@ -1647,12 +1574,10 @@ Future<ActionsListGithubHostedRunnersInGroupForOrgResponse>
 /// [runnerGroupId] Unique identifier of the self-hosted runner group.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse>
     actionsListRepoAccessToSelfHostedRunnerGroupInOrg(ClientConfig config,
         {required String org,
@@ -1662,8 +1587,8 @@ Future<ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
-'/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
-'/repositories',
+              '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
+              '/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'actionsListRepoAccessToSelfHostedRunnerGroupInOrg',
@@ -1671,7 +1596,6 @@ Future<ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Replaces the list of repositories that have access to a self-hosted runner group configured in an organization.
 /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -1688,8 +1612,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
-'/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
-'/repositories',
+              '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
+              '/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -1697,7 +1621,6 @@ Future<void>
           options: requestOptions))
       .data;
 }
-
 
 /// Adds a repository to the list of repositories that can access a self-hosted runner group. The runner group must have
 /// `visibility` set to `selected`. For more information, see "Create a self-hosted runner group for an organization."
@@ -1714,15 +1637,14 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
-'/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
-'/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
+              '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsAddRepoAccessToSelfHostedRunnerGroupInOrg',
           options: requestOptions))
       .data;
 }
-
 
 /// Removes a repository from the list of selected repositories that can access a self-hosted runner group. The runner
 /// group must have `visibility` set to `selected`. For more information, see "Create a self-hosted runner group for an
@@ -1740,15 +1662,14 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
-'/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
-'/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
+              '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrg',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists self-hosted runners that are in a specific organization group. OAuth app tokens and personal access tokens
 /// (classic) need the `admin:org` scope to use this endpoint.
@@ -1757,12 +1678,10 @@ Future<void>
 /// [runnerGroupId] Unique identifier of the self-hosted runner group.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListSelfHostedRunnersInGroupForOrgResponse>
     actionsListSelfHostedRunnersInGroupForOrg(ClientConfig config,
         {required String org,
@@ -1772,7 +1691,7 @@ Future<ActionsListSelfHostedRunnersInGroupForOrgResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListSelfHostedRunnersInGroupForOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
-'/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}/runners',
+              '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}/runners',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListSelfHostedRunnersInGroupForOrg',
@@ -1780,7 +1699,6 @@ Future<ActionsListSelfHostedRunnersInGroupForOrgResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Replaces the list of self-hosted runners that are part of an organization runner group. OAuth app tokens and
 /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -1795,7 +1713,7 @@ Future<void> actionsSetSelfHostedRunnersInGroupForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
-'/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}/runners',
+              '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}/runners',
           config: config,
           body: {'runners': runners},
           decoder: SdkResponseDecoder.empty,
@@ -1803,7 +1721,6 @@ Future<void> actionsSetSelfHostedRunnersInGroupForOrg(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Adds a self-hosted runner to a runner group configured in an organization. OAuth tokens and personal access tokens
 /// (classic) need the `admin:org` scope to use this endpoint.
@@ -1818,15 +1735,14 @@ Future<void> actionsAddSelfHostedRunnerToGroupForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
-'/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}',
+              '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}/runners'
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsAddSelfHostedRunnerToGroupForOrg',
           options: requestOptions))
       .data;
 }
-
 
 /// Removes a self-hosted runner from a group configured in an organization. The runner is then returned to the default
 /// group. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -1841,15 +1757,14 @@ Future<void> actionsRemoveSelfHostedRunnerFromGroupForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
-'/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}',
+              '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}/runners'
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsRemoveSelfHostedRunnerFromGroupForOrg',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to the
 /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
@@ -1859,12 +1774,10 @@ Future<void> actionsRemoveSelfHostedRunnerFromGroupForOrg(ClientConfig config,
 /// [name] The name of a self-hosted runner.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListSelfHostedRunnersForOrgResponse>
     actionsListSelfHostedRunnersForOrg(ClientConfig config,
         {required String org,
@@ -1882,7 +1795,6 @@ Future<ActionsListSelfHostedRunnersForOrgResponse>
       .data;
 }
 
-
 /// Gets the end-of-life schedule for a specific runner version in an organization. Returns the runner version and the
 /// dates when registration and runtime support will end. Authenticated users must have admin access to the organization
 /// to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
@@ -1897,14 +1809,13 @@ Future<ActionsGetRunnerVersionDeprecationForOrgResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsGetRunnerVersionDeprecationForOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
-'/deprecations/${SdkUtils.pathSegment('version', version)}',
+              '/deprecations/${SdkUtils.pathSegment('version', version)}',
           config: config,
           operationId: 'actionsGetRunnerVersionDeprecationForOrg',
           fromJsonRaw: (value) => ActionsGetRunnerVersionDeprecationForOrgResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists binaries for the runner application that you can download and run. Authenticated users must have admin access
 /// to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
@@ -1923,7 +1834,6 @@ Future<List<RunnerApplication>> actionsListRunnerApplicationsForOrg(ClientConfig
           options: requestOptions))
       .data;
 }
-
 
 /// Generates a configuration that can be passed to the runner application at startup. The authenticated user must have
 /// admin access to the organization. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to use
@@ -1949,7 +1859,7 @@ Future<ActionsRunnerJitconfig>
 
   return (await sdkRequest<ActionsRunnerJitconfig>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
-'/generate-jitconfig',
+              '/generate-jitconfig',
           config: config,
           body: {
             'name': name,
@@ -1968,7 +1878,6 @@ Future<ActionsRunnerJitconfig>
       .data;
 }
 
-
 /// Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you can
 /// replace `TOKEN` in the following example with the registration token provided by this endpoint to configure your
 /// self-hosted runner: ``` ./config.sh --url https://github.com/octo-org --token TOKEN ``` Authenticated users must
@@ -1981,14 +1890,13 @@ Future<AuthenticationToken> actionsCreateRegistrationTokenForOrg(ClientConfig co
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AuthenticationToken>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
-'/registration-token',
+              '/registration-token',
           config: config,
           operationId: 'actionsCreateRegistrationTokenForOrg',
           fromJsonRaw: (value) => AuthenticationToken.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Returns a token that you can pass to the `config` script to remove a self-hosted runner from an organization. The
 /// token expires after one hour. For example, you can replace `TOKEN` in the following example with the registration
@@ -2002,14 +1910,13 @@ Future<AuthenticationToken> actionsCreateRemoveTokenForOrg(ClientConfig config,
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AuthenticationToken>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
-'/remove-token',
+              '/remove-token',
           config: config,
           operationId: 'actionsCreateRemoveTokenForOrg',
           fromJsonRaw: (value) => AuthenticationToken.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a specific self-hosted runner configured in an organization. Authenticated users must have admin access to the
 /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
@@ -2023,14 +1930,13 @@ Future<Runner> actionsGetSelfHostedRunnerForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Runner>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}',
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}',
           config: config,
           operationId: 'actionsGetSelfHostedRunnerForOrg',
           fromJsonRaw: (value) => Runner.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Forces the removal of a self-hosted runner from an organization. You can use this endpoint to completely remove the
 /// runner when the machine you were using no longer exists. Authenticated users must have admin access to the
@@ -2046,7 +1952,7 @@ Future<void> actionsDeleteSelfHostedRunnerFromOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}',
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteSelfHostedRunnerFromOrg',
@@ -2054,7 +1960,6 @@ Future<void> actionsDeleteSelfHostedRunnerFromOrg(ClientConfig config,
           errors: {'422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Lists all labels for a self-hosted runner configured in an organization. Authenticated users must have admin access
 /// to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
@@ -2069,7 +1974,7 @@ Future<ActionsRunnerLabels>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsRunnerLabels>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           operationId: 'actionsListLabelsForSelfHostedRunnerForOrg',
           fromJsonRaw: (value) => ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
@@ -2077,7 +1982,6 @@ Future<ActionsRunnerLabels>
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Adds custom labels to a self-hosted runner configured in an organization. Authenticated users must have admin access
 /// to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the `admin:org`
@@ -2096,7 +2000,7 @@ Future<ActionsRunnerLabels>
 
   return (await sdkRequest<ActionsRunnerLabels>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           body: {'labels': labels},
           operationId: 'actionsAddCustomLabelsToSelfHostedRunnerForOrg',
@@ -2108,7 +2012,6 @@ Future<ActionsRunnerLabels>
           }))
       .data;
 }
-
 
 /// Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured in an
 /// organization. Authenticated users must have admin access to the organization to use this endpoint. OAuth app tokens
@@ -2129,7 +2032,7 @@ Future<ActionsRunnerLabels>
 
   return (await sdkRequest<ActionsRunnerLabels>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           body: {'labels': labels},
           operationId: 'actionsSetCustomLabelsForSelfHostedRunnerForOrg',
@@ -2141,7 +2044,6 @@ Future<ActionsRunnerLabels>
           }))
       .data;
 }
-
 
 /// Remove all custom labels from a self-hosted runner configured in an organization. Returns the remaining read-only
 /// labels from the runner. Authenticated users must have admin access to the organization to use this endpoint. OAuth
@@ -2157,7 +2059,7 @@ Future<ActionsRunnerLabelsReadonly>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsRunnerLabelsReadonly>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           operationId: 'actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg',
           fromJsonRaw: (value) => ActionsRunnerLabelsReadonly.fromJson(value as Map<String, dynamic>),
@@ -2165,7 +2067,6 @@ Future<ActionsRunnerLabelsReadonly>
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Remove a custom label from a self-hosted runner configured in an organization. Returns the remaining labels from the
 /// runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
@@ -2184,8 +2085,8 @@ Future<ActionsRunnerLabels>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsRunnerLabels>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}/labels'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels'
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'actionsRemoveCustomLabelFromSelfHostedRunnerForOrg',
           fromJsonRaw: (value) => ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
@@ -2197,7 +2098,6 @@ Future<ActionsRunnerLabels>
       .data;
 }
 
-
 /// Lists all secrets available in an organization without revealing their encrypted values. Authenticated users must
 /// have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
 /// tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
@@ -2206,12 +2106,10 @@ Future<ActionsRunnerLabels>
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListOrgSecretsResponse> actionsListOrgSecrets(ClientConfig config,
     {required String org,
     int? perPage,
@@ -2226,7 +2124,6 @@ Future<ActionsListOrgSecretsResponse> actionsListOrgSecrets(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
 /// update secrets. The authenticated user must have collaborator access to a repository to create, update, or read
@@ -2245,7 +2142,6 @@ Future<ActionsPublicKey> actionsGetOrgPublicKey(ClientConfig config,
       .data;
 }
 
-
 /// Gets a single organization secret without revealing its encrypted value. The authenticated user must have
 /// collaborator access to a repository to create, update, or read secrets OAuth tokens and personal access tokens
 /// (classic) need the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal
@@ -2259,14 +2155,13 @@ Future<OrganizationActionsSecret> actionsGetOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<OrganizationActionsSecret>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'actionsGetOrgSecret',
           fromJsonRaw: (value) => OrganizationActionsSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates or updates an organization secret with an encrypted value. Encrypt your secret using
 /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "[Encrypting
@@ -2280,8 +2175,8 @@ Future<OrganizationActionsSecret> actionsGetOrgSecret(ClientConfig config,
 /// [encryptedValue] Value for your secret, encrypted with
 ///   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
 ///   using the public key retrieved from the [Get an organization public
-///   key](https://docs.github.com/rest/actions/secrets#get-an-organization-public
-///   -key) endpoint.
+///   key](https://docs.github.com/rest/actions/secrets#get-an-organization-public-key)
+///   endpoint.
 /// [keyId] ID of the key you used to encrypt the secret.
 /// [visibility] Which type of organization repositories have access to the
 ///   organization secret. `selected` means only the repositories specified by
@@ -2290,14 +2185,12 @@ Future<OrganizationActionsSecret> actionsGetOrgSecret(ClientConfig config,
 ///   organization secret. You can only provide a list of repository ids when the
 ///   `visibility` is set to `selected`. You can manage the list of selected
 ///   repositories using the [List selected repositories for an organization
-///   secret](https://docs.github.com/rest/actions/secrets#list-selected-repositor
-///   ies-for-an-organization-secret), [Set selected repositories for an
-///   organization
-///   secret](https://docs.github.com/rest/actions/secrets#set-selected-repositori
-///   es-for-an-organization-secret), and [Remove selected repository from an
-///   organization
-///   secret](https://docs.github.com/rest/actions/secrets#remove-selected-reposit
-///   ory-from-an-organization-secret) endpoints.
+///   secret](https://docs.github.com/rest/actions/secrets#list-selected-repositories-for-an-organization-secret),
+///   [Set selected repositories for an organization
+///   secret](https://docs.github.com/rest/actions/secrets#set-selected-repositories-for-an-organization-secret),
+///   and [Remove selected repository from an organization
+///   secret](https://docs.github.com/rest/actions/secrets#remove-selected-repository-from-an-organization-secret)
+///   endpoints.
 Future<Map<String, dynamic>> actionsCreateOrUpdateOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
@@ -2314,7 +2207,7 @@ Future<Map<String, dynamic>> actionsCreateOrUpdateOrgSecret(ClientConfig config,
 
   return (await sdkRequest<Map<String, dynamic>>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           body: {
             'encrypted_value': encryptedValue,
@@ -2327,7 +2220,6 @@ Future<Map<String, dynamic>> actionsCreateOrUpdateOrgSecret(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a secret in an organization using the secret name. Authenticated users must have collaborator access to a
 /// repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the`admin:org`
@@ -2342,14 +2234,13 @@ Future<void> actionsDeleteOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteOrgSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
 /// `selected`. Authenticated users must have collaborator access to a repository to create, update, or read secrets.
@@ -2360,12 +2251,10 @@ Future<void> actionsDeleteOrgSecret(ClientConfig config,
 /// [secretName] The name of the secret.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListSelectedReposForOrgSecretResponse>
     actionsListSelectedReposForOrgSecret(ClientConfig config,
         {required String org,
@@ -2375,7 +2264,7 @@ Future<ActionsListSelectedReposForOrgSecretResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListSelectedReposForOrgSecretResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'actionsListSelectedReposForOrgSecret',
@@ -2383,7 +2272,6 @@ Future<ActionsListSelectedReposForOrgSecretResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Replaces all repositories for an organization secret when the `visibility` for repository access is set to
 /// `selected`. The visibility is set when you [Create or update an organization
@@ -2398,11 +2286,10 @@ Future<ActionsListSelectedReposForOrgSecretResponse>
 ///   organization secret. You can only provide a list of repository ids when the
 ///   `visibility` is set to `selected`. You can add and remove individual
 ///   repositories using the [Add selected repository to an organization
-///   secret](https://docs.github.com/rest/actions/secrets#add-selected-repository
-///   -to-an-organization-secret) and [Remove selected repository from an
-///   organization
-///   secret](https://docs.github.com/rest/actions/secrets#remove-selected-reposit
-///   ory-from-an-organization-secret) endpoints.
+///   secret](https://docs.github.com/rest/actions/secrets#add-selected-repository-to-an-organization-secret)
+///   and [Remove selected repository from an organization
+///   secret](https://docs.github.com/rest/actions/secrets#remove-selected-repository-from-an-organization-secret)
+///   endpoints.
 Future<void> actionsSetSelectedReposForOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
@@ -2410,7 +2297,7 @@ Future<void> actionsSetSelectedReposForOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -2418,7 +2305,6 @@ Future<void> actionsSetSelectedReposForOrgSecret(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Adds a repository to an organization secret's selected repository list. Use this operation when the secret's
 /// `visibility` is set to `selected`; the authenticated user must have collaborator access to the repository. OAuth
@@ -2441,15 +2327,14 @@ Future<void> actionsAddSelectedRepoToOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsAddSelectedRepoToOrgSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// Removes a repository from an organization secret's selected repository list. Use this operation when the secret's
 /// `visibility` is set to `selected`; the authenticated user must have collaborator access to the repository. OAuth app
@@ -2472,15 +2357,14 @@ Future<void> actionsRemoveSelectedRepoFromOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsRemoveSelectedRepoFromOrgSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all organization variables. Authenticated users must have collaborator access to a repository to create,
 /// update, or read variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
@@ -2489,12 +2373,10 @@ Future<void> actionsRemoveSelectedRepoFromOrgSecret(ClientConfig config,
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 30). For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListOrgVariablesResponse>
     actionsListOrgVariables(ClientConfig config,
         {required String org,
@@ -2510,7 +2392,6 @@ Future<ActionsListOrgVariablesResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Creates an organization variable that you can reference in a GitHub Actions workflow. Authenticated users must have
 /// collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access tokens
@@ -2548,7 +2429,6 @@ Future<Map<String, dynamic>> actionsCreateOrgVariable(ClientConfig config,
       .data;
 }
 
-
 /// Gets a specific variable in an organization. The authenticated user must have collaborator access to a repository to
 /// create, update, or read variables. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to
 /// use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
@@ -2562,14 +2442,13 @@ Future<OrganizationActionsVariable> actionsGetOrgVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<OrganizationActionsVariable>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'actionsGetOrgVariable',
           fromJsonRaw: (value) => OrganizationActionsVariable.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Updates an organization variable that you can reference in a GitHub Actions workflow. Authenticated users must have
 /// collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal access
@@ -2596,7 +2475,7 @@ Future<void> actionsUpdateOrgVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name_2),
@@ -2609,7 +2488,6 @@ Future<void> actionsUpdateOrgVariable(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes an organization variable using the variable name. Authenticated users must have collaborator access to a
 /// repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need
@@ -2624,14 +2502,13 @@ Future<void> actionsDeleteOrgVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteOrgVariable',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all repositories that can access an organization variable that is available to selected repositories.
 /// Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
@@ -2642,12 +2519,10 @@ Future<void> actionsDeleteOrgVariable(ClientConfig config,
 /// [name] The name of the variable.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListSelectedReposForOrgVariableResponse>
     actionsListSelectedReposForOrgVariable(ClientConfig config,
         {required String org,
@@ -2657,7 +2532,7 @@ Future<ActionsListSelectedReposForOrgVariableResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListSelectedReposForOrgVariableResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
-'/${SdkUtils.pathSegment('name', name)}/repositories',
+              '/${SdkUtils.pathSegment('name', name)}/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'actionsListSelectedReposForOrgVariable',
@@ -2665,7 +2540,6 @@ Future<ActionsListSelectedReposForOrgVariableResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Replaces all repositories for an organization variable that is available to selected repositories. Organization
 /// variables that are available to selected repositories have their `visibility` field set to `selected`. Authenticated
@@ -2684,7 +2558,7 @@ Future<void> actionsSetSelectedReposForOrgVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
-'/${SdkUtils.pathSegment('name', name)}/repositories',
+              '/${SdkUtils.pathSegment('name', name)}/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -2692,7 +2566,6 @@ Future<void> actionsSetSelectedReposForOrgVariable(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Adds a repository to an organization variable configured for selected repositories. Use `name` and `repository_id`
 /// to identify the variable and repository to include; the variable must have `visibility` set to `selected`. The
@@ -2714,15 +2587,14 @@ Future<void> actionsAddSelectedRepoToOrgVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
-'/${SdkUtils.pathSegment('name', name)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('name', name)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsAddSelectedRepoToOrgVariable',
           options: requestOptions))
       .data;
 }
-
 
 /// Removes a repository from an organization variable configured for selected repositories. Use `name` and
 /// `repository_id` to identify the variable and repository to remove; the variable must have `visibility` set to
@@ -2744,15 +2616,14 @@ Future<void> actionsRemoveSelectedRepoFromOrgVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
-'/${SdkUtils.pathSegment('name', name)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('name', name)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsRemoveSelectedRepoFromOrgVariable',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
 /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
@@ -2762,12 +2633,10 @@ Future<void> actionsRemoveSelectedRepoFromOrgVariable(ClientConfig config,
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [name] The name field of an artifact. When specified, only artifacts with
 ///   this name will be returned.
 Future<ActionsListArtifactsForRepoResponse>
@@ -2780,7 +2649,7 @@ Future<ActionsListArtifactsForRepoResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListArtifactsForRepoResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/artifacts',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/artifacts',
           config: config,
           query: {'per_page': perPage, 'page': page, 'name': name},
           operationId: 'actionsListArtifactsForRepo',
@@ -2788,7 +2657,6 @@ Future<ActionsListArtifactsForRepoResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a specific artifact for a workflow run. Anyone with read access to the repository can use this endpoint. If the
 /// repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -2804,15 +2672,14 @@ Future<Artifact> actionsGetArtifact(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Artifact>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/artifacts'
-'/${SdkUtils.pathSegment('artifact_id', artifactId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/artifacts'
+              '/${SdkUtils.pathSegment('artifact_id', artifactId)}',
           config: config,
           operationId: 'actionsGetArtifact',
           fromJsonRaw: (value) => Artifact.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes an artifact for a workflow run. OAuth tokens and personal access tokens (classic) need the `repo` scope to
 /// use this endpoint.
@@ -2828,15 +2695,14 @@ Future<void> actionsDeleteArtifact(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/artifacts'
-'/${SdkUtils.pathSegment('artifact_id', artifactId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/artifacts'
+              '/${SdkUtils.pathSegment('artifact_id', artifactId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteArtifact',
           options: requestOptions))
       .data;
 }
-
 
 /// Retrieves a short-lived redirect URL for downloading an artifact archive from a repository. Use `owner`, `repo`, and
 /// `artifact_id` to identify the repository and artifact; the download URL expires after one minute. Send
@@ -2858,9 +2724,9 @@ Future<void> actionsDownloadArtifact(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/artifacts'
-'/${SdkUtils.pathSegment('artifact_id', artifactId)}'
-'/${SdkUtils.pathSegment('archive_format', archiveFormat)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/artifacts'
+              '/${SdkUtils.pathSegment('artifact_id', artifactId)}'
+              '/${SdkUtils.pathSegment('archive_format', archiveFormat)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDownloadArtifact',
@@ -2868,7 +2734,6 @@ Future<void> actionsDownloadArtifact(ClientConfig config,
           errors: {'410': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Gets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained for, if
 /// not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens (classic) need the
@@ -2884,7 +2749,7 @@ Future<ActionsCacheRetentionLimitForRepository>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsCacheRetentionLimitForRepository>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/cache/retention-limit',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/cache/retention-limit',
           config: config,
           operationId: 'actionsGetActionsCacheRetentionLimitForRepository',
           fromJsonRaw: (value) => ActionsCacheRetentionLimitForRepository.fromJson(value as Map<String, dynamic>),
@@ -2895,7 +2760,6 @@ Future<ActionsCacheRetentionLimitForRepository>
           }))
       .data;
 }
-
 
 /// Sets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained for, if
 /// not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens (classic) need the
@@ -2914,7 +2778,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/cache/retention-limit',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/cache/retention-limit',
           config: config,
           body: {
             'max_cache_retention_days': SdkUtils.optional(maxCacheRetentionDays)
@@ -2930,7 +2794,6 @@ Future<void>
       .data;
 }
 
-
 /// Gets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can be
 /// stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the `admin:repository` scope
 /// to use this endpoint.
@@ -2945,7 +2808,7 @@ Future<ActionsCacheStorageLimitForRepository>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsCacheStorageLimitForRepository>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/cache/storage-limit',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/cache/storage-limit',
           config: config,
           operationId: 'actionsGetActionsCacheStorageLimitForRepository',
           fromJsonRaw: (value) => ActionsCacheStorageLimitForRepository.fromJson(value as Map<String, dynamic>),
@@ -2956,7 +2819,6 @@ Future<ActionsCacheStorageLimitForRepository>
           }))
       .data;
 }
-
 
 /// Sets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can be
 /// stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the `admin:repository` scope
@@ -2975,7 +2837,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/cache/storage-limit',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/cache/storage-limit',
           config: config,
           body: {'max_cache_size_gb': SdkUtils.optional(maxCacheSizeGb)},
           decoder: SdkResponseDecoder.empty,
@@ -2988,7 +2850,6 @@ Future<void>
           }))
       .data;
 }
-
 
 /// Gets GitHub Actions cache usage for a repository. The data fetched using this API is refreshed approximately every 5
 /// minutes, so values returned from this endpoint may take at least 5 minutes to get updated. Anyone with read access
@@ -3005,14 +2866,13 @@ Future<ActionsCacheUsageByRepository>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsCacheUsageByRepository>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/cache/usage',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/cache/usage',
           config: config,
           operationId: 'actionsGetActionsCacheUsage',
           fromJsonRaw: (value) => ActionsCacheUsageByRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens (classic) need the `repo`
 /// scope to use this endpoint.
@@ -3022,12 +2882,10 @@ Future<ActionsCacheUsageByRepository>
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [ref] The full Git reference for narrowing down the cache. The `ref` for a
 ///   branch should be formatted as `refs/heads/&lt;branch name&gt;`. To reference
 ///   a pull request use `refs/pull/&lt;number&gt;/merge`.
@@ -3048,7 +2906,7 @@ Future<ActionsCacheList> actionsGetActionsCacheList(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsCacheList>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/caches',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/caches',
           config: config,
           query: {
             'per_page': perPage,
@@ -3063,7 +2921,6 @@ Future<ActionsCacheList> actionsGetActionsCacheList(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes one or more GitHub Actions caches for a repository, using a complete cache key. By default, all caches that
 /// match the provided key are deleted, but you can optionally provide a Git ref to restrict deletions to caches that
@@ -3085,7 +2942,7 @@ Future<ActionsCacheList> actionsDeleteActionsCacheByKey(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsCacheList>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/caches',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/caches',
           config: config,
           query: {'key': key, 'ref': ref},
           operationId: 'actionsDeleteActionsCacheByKey',
@@ -3093,7 +2950,6 @@ Future<ActionsCacheList> actionsDeleteActionsCacheByKey(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a GitHub Actions cache for a repository, using a cache ID. OAuth tokens and personal access tokens (classic)
 /// need the `repo` scope to use this endpoint.
@@ -3109,15 +2965,14 @@ Future<void> actionsDeleteActionsCacheById(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/caches'
-'/${SdkUtils.pathSegment('cache_id', cacheId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/caches'
+              '/${SdkUtils.pathSegment('cache_id', cacheId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteActionsCacheById',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the active concurrency groups for a repository. OAuth app tokens and personal access tokens (classic) need the
 /// `repo` scope to use this endpoint with a private repository.
@@ -3127,14 +2982,12 @@ Future<void> actionsDeleteActionsCacheById(ClientConfig config,
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ConcurrencyGroupList>
     actionsListConcurrencyGroupsForRepository(ClientConfig config,
         {required String owner,
@@ -3144,7 +2997,7 @@ Future<ConcurrencyGroupList>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ConcurrencyGroupList>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/concurrency_groups',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/concurrency_groups',
           config: config,
           query: {'per_page': perPage, 'after': after},
           operationId: 'actionsListConcurrencyGroupsForRepository',
@@ -3153,7 +3006,6 @@ Future<ConcurrencyGroupList>
           errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Gets a specific concurrency group for a repository, including all instances in the group's queue. Returns 404 if the
 /// group is inactive or does not exist. Optionally, pass `ahead_of_run` or `ahead_of_job` to filter the results to only
@@ -3193,8 +3045,8 @@ Future<ConcurrencyGroup>
 
   return (await sdkRequest<ConcurrencyGroup>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/concurrency_groups'
-'/${SdkUtils.pathSegment('concurrency_group_name', concurrencyGroupName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/concurrency_groups'
+              '/${SdkUtils.pathSegment('concurrency_group_name', concurrencyGroupName)}',
           config: config,
           query: {'ahead_of_run': aheadOfRun, 'ahead_of_job': aheadOfJob},
           operationId: 'actionsGetConcurrencyGroupForRepository',
@@ -3206,7 +3058,6 @@ Future<ConcurrencyGroup>
           }))
       .data;
 }
-
 
 /// Gets a specific job in a workflow run. Anyone with read access to the repository can use this endpoint. If the
 /// repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -3222,15 +3073,14 @@ Future<Job> actionsGetJobForWorkflowRun(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Job>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/jobs'
-'/${SdkUtils.pathSegment('job_id', jobId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/jobs'
+              '/${SdkUtils.pathSegment('job_id', jobId)}',
           config: config,
           operationId: 'actionsGetJobForWorkflowRun',
           fromJsonRaw: (value) => Job.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a redirect URL to download a plain text file of logs for a workflow job. This link expires after 1 minute. Look
 /// for `Location:` in the response header to find the URL for the download. Anyone with read access to the repository
@@ -3248,15 +3098,14 @@ Future<void> actionsDownloadJobLogsForWorkflowRun(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/jobs'
-'/${SdkUtils.pathSegment('job_id', jobId)}/logs',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/jobs'
+              '/${SdkUtils.pathSegment('job_id', jobId)}/logs',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDownloadJobLogsForWorkflowRun',
           options: requestOptions))
       .data;
 }
-
 
 /// Re-run a job and its dependent jobs in a workflow run. OAuth app tokens and personal access tokens (classic) need
 /// the `repo` scope to use this endpoint.
@@ -3276,8 +3125,8 @@ Future<Map<String, dynamic>> actionsReRunJobForWorkflowRun(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/jobs'
-'/${SdkUtils.pathSegment('job_id', jobId)}/rerun',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/jobs'
+              '/${SdkUtils.pathSegment('job_id', jobId)}/rerun',
           config: config,
           body: {
             'enable_debug_logging': SdkUtils.optional(enableDebugLogging),
@@ -3289,7 +3138,6 @@ Future<Map<String, dynamic>> actionsReRunJobForWorkflowRun(ClientConfig config,
           errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Gets a redirect URL to download a plain text file of logs for a specific step of a workflow job. This link expires
 /// after 1 minute. Look for `Location:` in the response header to find the URL for the download. This endpoint is
@@ -3313,16 +3161,15 @@ Future<void> actionsDownloadStepLogsForWorkflowRunJob(ClientConfig config,
 
   return (await sdkRequest<void>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/jobs'
-'/${SdkUtils.pathSegment('job_id', jobId)}/steps'
-'/${SdkUtils.pathSegment('step_number', stepNumber)}/logs',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/jobs'
+              '/${SdkUtils.pathSegment('job_id', jobId)}/steps'
+              '/${SdkUtils.pathSegment('step_number', stepNumber)}/logs',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDownloadStepLogsForWorkflowRunJob',
           options: requestOptions))
       .data;
 }
-
 
 /// Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth tokens and personal access tokens
 /// (classic) need the `repo` scope to use this endpoint.
@@ -3337,8 +3184,8 @@ Future<OidcCustomSubRepo>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<OidcCustomSubRepo>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/oidc/customization'
-'/sub',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/oidc/customization'
+              '/sub',
           config: config,
           operationId: 'actionsGetCustomOidcSubClaimForRepo',
           fromJsonRaw: (value) => OidcCustomSubRepo.fromJson(value as Map<String, dynamic>),
@@ -3349,7 +3196,6 @@ Future<OidcCustomSubRepo>
           }))
       .data;
 }
-
 
 /// Sets the customization template and `opt-in` or `opt-out` flag for an OpenID Connect (OIDC) subject claim for a
 /// repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -3374,8 +3220,8 @@ Future<Map<String, dynamic>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/oidc/customization'
-'/sub',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/oidc/customization'
+              '/sub',
           config: config,
           body: {
             'use_default': useDefault,
@@ -3393,7 +3239,6 @@ Future<Map<String, dynamic>>
       .data;
 }
 
-
 /// Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
 /// users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
 /// personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -3403,12 +3248,10 @@ Future<Map<String, dynamic>>
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListRepoOrganizationSecretsResponse>
     actionsListRepoOrganizationSecrets(ClientConfig config,
         {required String owner,
@@ -3418,7 +3261,7 @@ Future<ActionsListRepoOrganizationSecretsResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListRepoOrganizationSecretsResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/organization-secrets',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/organization-secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListRepoOrganizationSecrets',
@@ -3426,7 +3269,6 @@ Future<ActionsListRepoOrganizationSecretsResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all organization variables shared with a repository. Authenticated users must have collaborator access to a
 /// repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the
@@ -3437,12 +3279,10 @@ Future<ActionsListRepoOrganizationSecretsResponse>
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 30). For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListRepoOrganizationVariablesResponse>
     actionsListRepoOrganizationVariables(ClientConfig config,
         {required String owner,
@@ -3452,8 +3292,8 @@ Future<ActionsListRepoOrganizationVariablesResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListRepoOrganizationVariablesResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions'
-'/organization-variables',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions'
+              '/organization-variables',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListRepoOrganizationVariables',
@@ -3461,7 +3301,6 @@ Future<ActionsListRepoOrganizationVariablesResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Gets the GitHub Actions permissions policy for a repository, including whether GitHub Actions is enabled and the
 /// actions and reusable workflows allowed to run in the repository. OAuth tokens and personal access tokens (classic)
@@ -3477,14 +3316,13 @@ Future<ActionsRepositoryPermissions>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsRepositoryPermissions>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions',
           config: config,
           operationId: 'actionsGetGithubActionsPermissionsRepository',
           fromJsonRaw: (value) => ActionsRepositoryPermissions.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Sets the GitHub Actions permissions policy for enabling GitHub Actions and allowed actions and reusable workflows in
 /// the repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -3506,7 +3344,7 @@ Future<void> actionsSetGithubActionsPermissionsRepository(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions',
           config: config,
           body: {
             'enabled': enabled,
@@ -3518,7 +3356,6 @@ Future<void> actionsSetGithubActionsPermissionsRepository(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Gets the level of access that workflows outside of the repository have to actions and reusable workflows in the
 /// repository. This endpoint only applies to private repositories. For more information, see "[Allowing access to
@@ -3536,14 +3373,13 @@ Future<ActionsWorkflowAccessToRepository>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsWorkflowAccessToRepository>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions/access',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions/access',
           config: config,
           operationId: 'actionsGetWorkflowAccessToRepository',
           fromJsonRaw: (value) => ActionsWorkflowAccessToRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Sets the level of access that workflows outside of the repository have to actions and reusable workflows in the
 /// repository. This endpoint only applies to private repositories. For more information, see "[Allowing access to
@@ -3566,7 +3402,7 @@ Future<void> actionsSetWorkflowAccessToRepository(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions/access',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions/access',
           config: config,
           body: {'access_level': accessLevel},
           decoder: SdkResponseDecoder.empty,
@@ -3574,7 +3410,6 @@ Future<void> actionsSetWorkflowAccessToRepository(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a repository. Checks
 /// include check suites, check runs, and check annotations. These settings also apply to checks and commit statuses
@@ -3591,8 +3426,8 @@ Future<ActionsArtifactAndLogRetentionResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsArtifactAndLogRetentionResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
-'/artifact-and-log-retention',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
+              '/artifact-and-log-retention',
           config: config,
           operationId: 'actionsGetArtifactAndLogRetentionSettingsRepository',
           fromJsonRaw: (value) => ActionsArtifactAndLogRetentionResponse.fromJson(value as Map<String, dynamic>),
@@ -3600,7 +3435,6 @@ Future<ActionsArtifactAndLogRetentionResponse>
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a repository. Checks
 /// include check suites, check runs, and check annotations. These settings also apply to checks and commit statuses
@@ -3620,8 +3454,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
-'/artifact-and-log-retention',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
+              '/artifact-and-log-retention',
           config: config,
           body: {'days': days},
           decoder: SdkResponseDecoder.empty,
@@ -3633,7 +3467,6 @@ Future<void>
           }))
       .data;
 }
-
 
 /// Gets the fork PR contributor approval policy for a repository. OAuth app tokens and personal access tokens (classic)
 /// need the `repo` scope to use this endpoint.
@@ -3648,8 +3481,8 @@ Future<ActionsForkPrContributorApproval>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsForkPrContributorApproval>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
-'/fork-pr-contributor-approval',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
+              '/fork-pr-contributor-approval',
           config: config,
           operationId: 'actionsGetForkPrContributorApprovalPermissionsRepository',
           fromJsonRaw: (value) => ActionsForkPrContributorApproval.fromJson(value as Map<String, dynamic>),
@@ -3657,7 +3490,6 @@ Future<ActionsForkPrContributorApproval>
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Sets the fork PR contributor approval policy for a repository. OAuth app tokens and personal access tokens (classic)
 /// need the `repo` scope to use this endpoint.
@@ -3675,8 +3507,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
-'/fork-pr-contributor-approval',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
+              '/fork-pr-contributor-approval',
           config: config,
           body: {'approval_policy': approvalPolicy},
           decoder: SdkResponseDecoder.empty,
@@ -3688,7 +3520,6 @@ Future<void>
           }))
       .data;
 }
-
 
 /// Gets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app tokens
 /// and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -3703,8 +3534,8 @@ Future<ActionsForkPrWorkflowsPrivateRepos>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsForkPrWorkflowsPrivateRepos>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
-'/fork-pr-workflows-private-repos',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
+              '/fork-pr-workflows-private-repos',
           config: config,
           operationId: 'actionsGetPrivateRepoForkPrWorkflowsSettingsRepository',
           fromJsonRaw: (value) => ActionsForkPrWorkflowsPrivateRepos.fromJson(value as Map<String, dynamic>),
@@ -3715,7 +3546,6 @@ Future<ActionsForkPrWorkflowsPrivateRepos>
           }))
       .data;
 }
-
 
 /// Sets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app tokens
 /// and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -3743,8 +3573,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
-'/fork-pr-workflows-private-repos',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
+              '/fork-pr-workflows-private-repos',
           config: config,
           body: {
             'run_workflows_from_fork_pull_requests': runWorkflowsFromForkPullRequests,
@@ -3762,7 +3592,6 @@ Future<void>
       .data;
 }
 
-
 /// Gets the settings for selected actions and reusable workflows that are allowed in a repository. To use this
 /// endpoint, the repository policy for `allowed_actions` must be configured to `selected`. For more information, see
 /// "Set GitHub Actions permissions for a repository." OAuth tokens and personal access tokens (classic) need the `repo`
@@ -3777,15 +3606,14 @@ Future<SelectedActions> actionsGetAllowedActionsRepository(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<SelectedActions>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
-'/selected-actions',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
+              '/selected-actions',
           config: config,
           operationId: 'actionsGetAllowedActionsRepository',
           fromJsonRaw: (value) => SelectedActions.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Sets the actions and reusable workflows that are allowed in a repository. To use this endpoint, the repository
 /// permission policy for `allowed_actions` must be configured to `selected`. For more information, see "Set GitHub
@@ -3814,8 +3642,8 @@ Future<void> actionsSetAllowedActionsRepository(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
-'/selected-actions',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
+              '/selected-actions',
           config: config,
           body: {
             'github_owned_allowed': SdkUtils.optional(githubOwnedAllowed),
@@ -3827,7 +3655,6 @@ Future<void> actionsSetAllowedActionsRepository(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository, as well
 /// as if GitHub Actions can submit approving pull request reviews. For more information, see "[Setting the permissions
@@ -3845,14 +3672,13 @@ Future<ActionsGetDefaultWorkflowPermissions>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsGetDefaultWorkflowPermissions>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions/workflow',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions/workflow',
           config: config,
           operationId: 'actionsGetGithubActionsDefaultWorkflowPermissionsRepository',
           fromJsonRaw: (value) => ActionsGetDefaultWorkflowPermissions.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository, and sets
 /// if GitHub Actions can submit approving pull request reviews. For more information, see "[Setting the permissions of
@@ -3876,7 +3702,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/permissions/workflow',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions/workflow',
           config: config,
           body: {
             'default_workflow_permissions': SdkUtils.optional(defaultWorkflowPermissions),
@@ -3888,7 +3714,6 @@ Future<void>
       .data;
 }
 
-
 /// Lists Actions policies that apply to a repository. Use `has_parents` to include policies configured at higher
 /// levels, and `page` and `per_page` to paginate the results.
 ///
@@ -3899,12 +3724,10 @@ Future<void>
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [hasParents] Include policies configured at higher levels that apply to this
 ///   repository
 Future<ActionsGetRepoActionsPoliciesResponse>
@@ -3917,7 +3740,7 @@ Future<ActionsGetRepoActionsPoliciesResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsGetRepoActionsPoliciesResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/policies',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/policies',
           config: config,
           query: {'per_page': perPage, 'page': page, 'has_parents': hasParents},
           operationId: 'actionsGetRepoActionsPolicies',
@@ -3929,7 +3752,6 @@ Future<ActionsGetRepoActionsPoliciesResponse>
           }))
       .data;
 }
-
 
 /// Create an Actions policy for a repository. Omitting `workflow_path` targets all workflows without storing an
 /// explicit condition.
@@ -3955,7 +3777,7 @@ Future<ActionsPolicy> actionsCreateRepoActionsPolicy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsPolicy>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/policies',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/policies',
           config: config,
           body: {
             'name': name,
@@ -3974,7 +3796,6 @@ Future<ActionsPolicy> actionsCreateRepoActionsPolicy(ClientConfig config,
       .data;
 }
 
-
 /// Retrieves a specific Actions policy for a repository. Use `policy_id` to identify the policy and inspect its target,
 /// source, enforcement level, and rules.
 ///
@@ -3991,8 +3812,8 @@ Future<ActionsPolicy> actionsGetRepoActionsPolicy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsPolicy>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/policies'
-'/${SdkUtils.pathSegment('policy_id', policyId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/policies'
+              '/${SdkUtils.pathSegment('policy_id', policyId)}',
           config: config,
           operationId: 'actionsGetRepoActionsPolicy',
           fromJsonRaw: (value) => ActionsPolicy.fromJson(value as Map<String, dynamic>),
@@ -4003,7 +3824,6 @@ Future<ActionsPolicy> actionsGetRepoActionsPolicy(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Update an Actions policy for a repository. Omitting `workflow_path` preserves the policy's existing workflow
 /// targeting.
@@ -4031,8 +3851,8 @@ Future<ActionsPolicy> actionsUpdateRepoActionsPolicy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsPolicy>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/policies'
-'/${SdkUtils.pathSegment('policy_id', policyId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/policies'
+              '/${SdkUtils.pathSegment('policy_id', policyId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -4051,7 +3871,6 @@ Future<ActionsPolicy> actionsUpdateRepoActionsPolicy(ClientConfig config,
       .data;
 }
 
-
 /// Deletes an Actions policy from a repository. Use `policy_id` to identify the policy you want to remove; this
 /// operation does not return a response body when successful.
 ///
@@ -4068,8 +3887,8 @@ Future<void> actionsDeleteRepoActionsPolicy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/policies'
-'/${SdkUtils.pathSegment('policy_id', policyId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/policies'
+              '/${SdkUtils.pathSegment('policy_id', policyId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteRepoActionsPolicy',
@@ -4081,7 +3900,6 @@ Future<void> actionsDeleteRepoActionsPolicy(ClientConfig config,
       .data;
 }
 
-
 /// Lists all self-hosted runners configured in a repository. Authenticated users must have admin access to the
 /// repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
 /// this endpoint.
@@ -4092,12 +3910,10 @@ Future<void> actionsDeleteRepoActionsPolicy(ClientConfig config,
 /// [name] The name of a self-hosted runner.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListSelfHostedRunnersForRepoResponse>
     actionsListSelfHostedRunnersForRepo(ClientConfig config,
         {required String owner,
@@ -4108,7 +3924,7 @@ Future<ActionsListSelfHostedRunnersForRepoResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListSelfHostedRunnersForRepoResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners',
           config: config,
           query: {'name': name, 'per_page': perPage, 'page': page},
           operationId: 'actionsListSelfHostedRunnersForRepo',
@@ -4116,7 +3932,6 @@ Future<ActionsListSelfHostedRunnersForRepoResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Gets the end-of-life schedule for a specific runner version in a repository. Returns the runner version and the
 /// dates when registration and runtime support will end. Authenticated users must have admin access to the repository
@@ -4135,15 +3950,14 @@ Future<ActionsGetRunnerVersionDeprecationForRepoResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsGetRunnerVersionDeprecationForRepoResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners/deprecations'
-'/${SdkUtils.pathSegment('version', version)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners/deprecations'
+              '/${SdkUtils.pathSegment('version', version)}',
           config: config,
           operationId: 'actionsGetRunnerVersionDeprecationForRepo',
           fromJsonRaw: (value) => ActionsGetRunnerVersionDeprecationForRepoResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists binaries for the runner application that you can download and run. Authenticated users must have admin access
 /// to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope
@@ -4159,7 +3973,7 @@ Future<List<RunnerApplication>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<RunnerApplication>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners/downloads',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners/downloads',
           config: config,
           operationId: 'actionsListRunnerApplicationsForRepo',
           fromJsonRaw: (value) => (value as List).map(
@@ -4168,7 +3982,6 @@ Future<List<RunnerApplication>>
           options: requestOptions))
       .data;
 }
-
 
 /// Generates a configuration that can be passed to the runner application at startup. The authenticated user must have
 /// admin access to the repository. OAuth tokens and personal access tokens (classic) need the`repo` scope to use this
@@ -4196,8 +4009,8 @@ Future<ActionsRunnerJitconfig>
 
   return (await sdkRequest<ActionsRunnerJitconfig>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
-'/generate-jitconfig',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
+              '/generate-jitconfig',
           config: config,
           body: {
             'name': name,
@@ -4216,7 +4029,6 @@ Future<ActionsRunnerJitconfig>
       .data;
 }
 
-
 /// Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you can
 /// replace `TOKEN` in the following example with the registration token provided by this endpoint to configure your
 /// self-hosted runner: ``` ./config.sh --url https://github.com/octo-org --token TOKEN ``` Authenticated users must
@@ -4233,15 +4045,14 @@ Future<AuthenticationToken>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<AuthenticationToken>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
-'/registration-token',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
+              '/registration-token',
           config: config,
           operationId: 'actionsCreateRegistrationTokenForRepo',
           fromJsonRaw: (value) => AuthenticationToken.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Returns a token that you can pass to the `config` script to remove a self-hosted runner from an repository. The
 /// token expires after one hour. For example, you can replace `TOKEN` in the following example with the registration
@@ -4258,14 +4069,13 @@ Future<AuthenticationToken> actionsCreateRemoveTokenForRepo(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AuthenticationToken>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners/remove-token',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners/remove-token',
           config: config,
           operationId: 'actionsCreateRemoveTokenForRepo',
           fromJsonRaw: (value) => AuthenticationToken.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a specific self-hosted runner configured in a repository. Authenticated users must have admin access to the
 /// repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
@@ -4282,15 +4092,14 @@ Future<Runner> actionsGetSelfHostedRunnerForRepo(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Runner>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}',
           config: config,
           operationId: 'actionsGetSelfHostedRunnerForRepo',
           fromJsonRaw: (value) => Runner.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Forces the removal of a self-hosted runner from a repository. You can use this endpoint to completely remove the
 /// runner when the machine you were using no longer exists. Authenticated users must have admin access to the
@@ -4308,8 +4117,8 @@ Future<void> actionsDeleteSelfHostedRunnerFromRepo(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteSelfHostedRunnerFromRepo',
@@ -4317,7 +4126,6 @@ Future<void> actionsDeleteSelfHostedRunnerFromRepo(ClientConfig config,
           errors: {'422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Lists all labels for a self-hosted runner configured in a repository. Authenticated users must have admin access to
 /// the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
@@ -4335,8 +4143,8 @@ Future<ActionsRunnerLabels>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsRunnerLabels>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           operationId: 'actionsListLabelsForSelfHostedRunnerForRepo',
           fromJsonRaw: (value) => ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
@@ -4344,7 +4152,6 @@ Future<ActionsRunnerLabels>
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Adds custom labels to a self-hosted runner configured in a repository. Authenticated users must have admin access to
 /// the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope to
@@ -4366,8 +4173,8 @@ Future<ActionsRunnerLabels>
 
   return (await sdkRequest<ActionsRunnerLabels>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           body: {'labels': labels},
           operationId: 'actionsAddCustomLabelsToSelfHostedRunnerForRepo',
@@ -4379,7 +4186,6 @@ Future<ActionsRunnerLabels>
           }))
       .data;
 }
-
 
 /// Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured in a
 /// repository. Authenticated users must have admin access to the repository to use this endpoint. OAuth app tokens and
@@ -4402,8 +4208,8 @@ Future<ActionsRunnerLabels>
 
   return (await sdkRequest<ActionsRunnerLabels>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           body: {'labels': labels},
           operationId: 'actionsSetCustomLabelsForSelfHostedRunnerForRepo',
@@ -4415,7 +4221,6 @@ Future<ActionsRunnerLabels>
           }))
       .data;
 }
-
 
 /// Remove all custom labels from a self-hosted runner configured in a repository. Returns the remaining read-only
 /// labels from the runner. Authenticated users must have admin access to the repository to use this endpoint. OAuth app
@@ -4433,8 +4238,8 @@ Future<ActionsRunnerLabelsReadonly>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsRunnerLabelsReadonly>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           operationId: 'actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo',
           fromJsonRaw: (value) => ActionsRunnerLabelsReadonly.fromJson(value as Map<String, dynamic>),
@@ -4442,7 +4247,6 @@ Future<ActionsRunnerLabelsReadonly>
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Remove a custom label from a self-hosted runner configured in a repository. Returns the remaining labels from the
 /// runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
@@ -4463,9 +4267,9 @@ Future<ActionsRunnerLabels>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsRunnerLabels>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
-'/${SdkUtils.pathSegment('runner_id', runnerId)}/labels'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
+              '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels'
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'actionsRemoveCustomLabelFromSelfHostedRunnerForRepo',
           fromJsonRaw: (value) => ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
@@ -4476,7 +4280,6 @@ Future<ActionsRunnerLabels>
           }))
       .data;
 }
-
 
 /// Lists all workflow runs for a repository. You can use parameters to narrow the list of results. For more information
 /// about using parameters, see
@@ -4496,24 +4299,20 @@ Future<ActionsRunnerLabels>
 /// [event] Returns workflow run triggered by the event you specify. For
 ///   example, `push`, `pull_request` or `issue`. For more information, see
 ///   "[Events that trigger
-///   workflows](https://docs.github.com/actions/automating-your-workflow-with-git
-///   hub-actions/events-that-trigger-workflows)."
+///   workflows](https://docs.github.com/actions/automating-your-workflow-with-github-actions/events-that-trigger-workflows)."
 /// [status] Returns workflow runs with the check run `status` or `conclusion`
 ///   that you specify. For example, a conclusion can be `success` or a status can
 ///   be `in_progress`. Only GitHub Actions can set a status of `waiting`,
 ///   `pending`, or `requested`.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [created] Returns workflow runs created within the given date-time range.
 ///   For more information on the syntax, see "[Understanding the search
-///   syntax](https://docs.github.com/search-github/getting-started-with-searching
-///   -on-github/understanding-the-search-syntax#query-for-dates)."
+///   syntax](https://docs.github.com/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax#query-for-dates)."
 /// [excludePullRequests] If `true` pull requests are omitted from the response
 ///   (empty array).
 /// [checkSuiteId] Returns workflow runs with the `check_suite_id` that you
@@ -4541,7 +4340,7 @@ Future<ActionsListWorkflowRunsForRepoResponse>
 
   return (await sdkRequest<ActionsListWorkflowRunsForRepoResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs',
           config: config,
           query: {
             'actor': actor,
@@ -4561,7 +4360,6 @@ Future<ActionsListWorkflowRunsForRepoResponse>
       .data;
 }
 
-
 /// Gets a specific workflow run. Anyone with read access to the repository can use this endpoint. OAuth app tokens and
 /// personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
 ///
@@ -4579,8 +4377,8 @@ Future<WorkflowRun> actionsGetWorkflowRun(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<WorkflowRun>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}',
           config: config,
           query: {'exclude_pull_requests': excludePullRequests},
           operationId: 'actionsGetWorkflowRun',
@@ -4588,7 +4386,6 @@ Future<WorkflowRun> actionsGetWorkflowRun(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a specific workflow run. Anyone with write access to the repository can use this endpoint. If the repository
 /// is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -4604,15 +4401,14 @@ Future<void> actionsDeleteWorkflowRun(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteWorkflowRun',
           options: requestOptions))
       .data;
 }
-
 
 /// Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal access tokens
 /// (classic) need the `repo` scope to use this endpoint with a private repository.
@@ -4628,8 +4424,8 @@ Future<List<EnvironmentApprovals>> actionsGetReviewsForRun(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<EnvironmentApprovals>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/approvals',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/approvals',
           config: config,
           operationId: 'actionsGetReviewsForRun',
           fromJsonRaw: (value) => (value as List).map(
@@ -4638,7 +4434,6 @@ Future<List<EnvironmentApprovals>> actionsGetReviewsForRun(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Approves a workflow run for a pull request from a public fork of a first time contributor. For more information, see
 /// ["Approving workflow runs from public
@@ -4656,8 +4451,8 @@ Future<Map<String, dynamic>> actionsApproveWorkflowRun(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/approve',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/approve',
           config: config,
           operationId: 'actionsApproveWorkflowRun',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
@@ -4669,7 +4464,6 @@ Future<Map<String, dynamic>> actionsApproveWorkflowRun(ClientConfig config,
       .data;
 }
 
-
 /// Lists artifacts for a workflow run. Anyone with read access to the repository can use this endpoint. OAuth app
 /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
 ///
@@ -4679,12 +4473,10 @@ Future<Map<String, dynamic>> actionsApproveWorkflowRun(ClientConfig config,
 /// [runId] The unique identifier of the workflow run.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [name] The name field of an artifact. When specified, only artifacts with
 ///   this name will be returned.
 /// [direction] The direction to sort the results by.
@@ -4700,8 +4492,8 @@ Future<ActionsListWorkflowRunArtifactsResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListWorkflowRunArtifactsResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/artifacts',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/artifacts',
           config: config,
           query: {
             'per_page': perPage,
@@ -4714,7 +4506,6 @@ Future<ActionsListWorkflowRunArtifactsResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a specific workflow run attempt. Anyone with read access to the repository can use this endpoint. OAuth app
 /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
@@ -4735,9 +4526,9 @@ Future<WorkflowRun> actionsGetWorkflowRunAttempt(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<WorkflowRun>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/attempts'
-'/${SdkUtils.pathSegment('attempt_number', attemptNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/attempts'
+              '/${SdkUtils.pathSegment('attempt_number', attemptNumber)}',
           config: config,
           query: {'exclude_pull_requests': excludePullRequests},
           operationId: 'actionsGetWorkflowRunAttempt',
@@ -4745,7 +4536,6 @@ Future<WorkflowRun> actionsGetWorkflowRunAttempt(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of results. For more
 /// information about using parameters, see
@@ -4760,12 +4550,10 @@ Future<WorkflowRun> actionsGetWorkflowRunAttempt(ClientConfig config,
 /// [attemptNumber] The attempt number of the workflow run.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListJobsForWorkflowRunAttemptResponse>
     actionsListJobsForWorkflowRunAttempt(ClientConfig config,
         {required String owner,
@@ -4777,9 +4565,9 @@ Future<ActionsListJobsForWorkflowRunAttemptResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListJobsForWorkflowRunAttemptResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/attempts'
-'/${SdkUtils.pathSegment('attempt_number', attemptNumber)}/jobs',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/attempts'
+              '/${SdkUtils.pathSegment('attempt_number', attemptNumber)}/jobs',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListJobsForWorkflowRunAttempt',
@@ -4788,7 +4576,6 @@ Future<ActionsListJobsForWorkflowRunAttemptResponse>
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Gets a redirect URL to download an archive of log files for a specific workflow run attempt. This link expires after
 /// 1 minute. Look for `Location:` in the response header to find the URL for the download. Anyone with read access to
@@ -4808,16 +4595,15 @@ Future<void> actionsDownloadWorkflowRunAttemptLogs(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/attempts'
-'/${SdkUtils.pathSegment('attempt_number', attemptNumber)}/logs',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/attempts'
+              '/${SdkUtils.pathSegment('attempt_number', attemptNumber)}/logs',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDownloadWorkflowRunAttemptLogs',
           options: requestOptions))
       .data;
 }
-
 
 /// Cancels a workflow run using its `id`. OAuth tokens and personal access tokens (classic) need the `repo` scope to
 /// use this endpoint.
@@ -4833,8 +4619,8 @@ Future<Map<String, dynamic>> actionsCancelWorkflowRun(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/cancel',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/cancel',
           config: config,
           operationId: 'actionsCancelWorkflowRun',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
@@ -4842,7 +4628,6 @@ Future<Map<String, dynamic>> actionsCancelWorkflowRun(ClientConfig config,
           errors: {'409': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Lists all concurrency groups associated with a workflow run or its jobs. The set of groups is derived from the run's
 /// configuration, so a group is included even when the run no longer has any items currently holding or waiting in it.
@@ -4861,20 +4646,17 @@ Future<Map<String, dynamic>> actionsCancelWorkflowRun(ClientConfig config,
 /// [runId] The unique identifier of the workflow run.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ConcurrencyGroupRunList>
     actionsListConcurrencyGroupsForWorkflowRun(ClientConfig config,
         {required String owner,
@@ -4886,8 +4668,8 @@ Future<ConcurrencyGroupRunList>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ConcurrencyGroupRunList>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/concurrency_groups',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/concurrency_groups',
           config: config,
           query: {'per_page': perPage, 'before': before, 'after': after},
           operationId: 'actionsListConcurrencyGroupsForWorkflowRun',
@@ -4899,7 +4681,6 @@ Future<ConcurrencyGroupRunList>
           }))
       .data;
 }
-
 
 /// Submits an approval or rejection for a custom deployment protection rule on a workflow run. Use this endpoint when
 /// your GitHub App owns the rule; to review a deployment waiting on a person or team, use POST
@@ -4926,8 +4707,8 @@ Future<void> actionsReviewCustomGatesForRun(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/deployment_protection_rule',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/deployment_protection_rule',
           config: config,
           body: body,
           decoder: SdkResponseDecoder.empty,
@@ -4935,7 +4716,6 @@ Future<void> actionsReviewCustomGatesForRun(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Cancels a workflow run and bypasses conditions that would otherwise cause a workflow execution to continue, such as
 /// an `always()` condition on a job. You should only use this endpoint to cancel a workflow run when the workflow run
@@ -4953,8 +4733,8 @@ Future<Map<String, dynamic>> actionsForceCancelWorkflowRun(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/force-cancel',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/force-cancel',
           config: config,
           operationId: 'actionsForceCancelWorkflowRun',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
@@ -4962,7 +4742,6 @@ Future<Map<String, dynamic>> actionsForceCancelWorkflowRun(ClientConfig config,
           errors: {'409': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more information about
 /// using parameters, see
@@ -4979,12 +4758,10 @@ Future<Map<String, dynamic>> actionsForceCancelWorkflowRun(ClientConfig config,
 ///   jobs for a workflow run, including from old executions of the workflow run.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListJobsForWorkflowRunResponse>
     actionsListJobsForWorkflowRun(ClientConfig config,
         {required String owner,
@@ -4996,8 +4773,8 @@ Future<ActionsListJobsForWorkflowRunResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListJobsForWorkflowRunResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/jobs',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/jobs',
           config: config,
           query: {'filter': filter, 'per_page': perPage, 'page': page},
           operationId: 'actionsListJobsForWorkflowRun',
@@ -5005,7 +4782,6 @@ Future<ActionsListJobsForWorkflowRunResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a redirect URL to download an archive of log files for a workflow run. This link expires after 1 minute. Look
 /// for `Location:` in the response header to find the URL for the download. Anyone with read access to the repository
@@ -5023,15 +4799,14 @@ Future<void> actionsDownloadWorkflowRunLogs(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/logs',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/logs',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDownloadWorkflowRunLogs',
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes all logs for a workflow run. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
 /// this endpoint.
@@ -5047,8 +4822,8 @@ Future<void> actionsDeleteWorkflowRunLogs(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/logs',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/logs',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteWorkflowRunLogs',
@@ -5059,7 +4834,6 @@ Future<void> actionsDeleteWorkflowRunLogs(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Get all deployment environments for a workflow run that are waiting for protection rules to pass. Anyone with read
 /// access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal access
@@ -5077,8 +4851,8 @@ Future<List<PendingDeployment>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<PendingDeployment>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/pending_deployments',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/pending_deployments',
           config: config,
           operationId: 'actionsGetPendingDeploymentsForRun',
           fromJsonRaw: (value) => (value as List).map(
@@ -5087,7 +4861,6 @@ Future<List<PendingDeployment>>
           options: requestOptions))
       .data;
 }
-
 
 /// Approve or reject pending deployments that are waiting on approval by a required reviewer. Required reviewers with
 /// read access to the repository contents and deployments can use this endpoint. OAuth app tokens and personal access
@@ -5112,8 +4885,8 @@ Future<List<Deployment>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Deployment>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/pending_deployments',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/pending_deployments',
           config: config,
           body: {
             'environment_ids': environmentIds,
@@ -5127,7 +4900,6 @@ Future<List<Deployment>>
           options: requestOptions))
       .data;
 }
-
 
 /// Re-runs your workflow run using its `id`. OAuth app tokens and personal access tokens (classic) need the `repo`
 /// scope to use this endpoint.
@@ -5145,8 +4917,8 @@ Future<Map<String, dynamic>> actionsReRunWorkflow(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/rerun',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/rerun',
           config: config,
           body: {'enable_debug_logging': SdkUtils.optional(enableDebugLogging)},
           operationId: 'actionsReRunWorkflow',
@@ -5154,7 +4926,6 @@ Future<Map<String, dynamic>> actionsReRunWorkflow(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Re-run all of the failed jobs and their dependent jobs in a workflow run using the `id` of the workflow run. OAuth
 /// app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -5172,8 +4943,8 @@ Future<Map<String, dynamic>> actionsReRunWorkflowFailedJobs(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/rerun-failed-jobs',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/rerun-failed-jobs',
           config: config,
           body: {'enable_debug_logging': SdkUtils.optional(enableDebugLogging)},
           operationId: 'actionsReRunWorkflowFailedJobs',
@@ -5181,7 +4952,6 @@ Future<Map<String, dynamic>> actionsReRunWorkflowFailedJobs(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; This endpoint is in the process of closing down. Refer to "[Actions Get workflow usage and Get
 /// workflow run usage endpoints closing
@@ -5206,15 +4976,14 @@ Future<WorkflowRunUsage> actionsGetWorkflowRunUsage(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<WorkflowRunUsage>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/timing',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
+              '/${SdkUtils.pathSegment('run_id', runId)}/timing',
           config: config,
           operationId: 'actionsGetWorkflowRunUsage',
           fromJsonRaw: (value) => WorkflowRunUsage.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all secrets available in a repository without revealing their encrypted values. Authenticated users must have
 /// collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access tokens
@@ -5225,12 +4994,10 @@ Future<WorkflowRunUsage> actionsGetWorkflowRunUsage(ClientConfig config,
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListRepoSecretsResponse>
     actionsListRepoSecrets(ClientConfig config,
         {required String owner,
@@ -5240,7 +5007,7 @@ Future<ActionsListRepoSecretsResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListRepoSecretsResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/secrets',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListRepoSecrets',
@@ -5248,7 +5015,6 @@ Future<ActionsListRepoSecretsResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
 /// update secrets. Anyone with read access to the repository can use this endpoint. If the repository is private, OAuth
@@ -5263,14 +5029,13 @@ Future<ActionsPublicKey> actionsGetRepoPublicKey(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsPublicKey>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/secrets/public-key',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/secrets/public-key',
           config: config,
           operationId: 'actionsGetRepoPublicKey',
           fromJsonRaw: (value) => ActionsPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a single repository secret without revealing its encrypted value. The authenticated user must have collaborator
 /// access to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
@@ -5287,15 +5052,14 @@ Future<ActionsSecret> actionsGetRepoSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsSecret>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'actionsGetRepoSecret',
           fromJsonRaw: (value) => ActionsSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates or updates a repository secret with an encrypted value. Encrypt your secret using
 /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "[Encrypting
@@ -5310,8 +5074,8 @@ Future<ActionsSecret> actionsGetRepoSecret(ClientConfig config,
 /// [encryptedValue] Value for your secret, encrypted with
 ///   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
 ///   using the public key retrieved from the [Get a repository public
-///   key](https://docs.github.com/rest/actions/secrets#get-a-repository-public-ke
-///   y) endpoint.
+///   key](https://docs.github.com/rest/actions/secrets#get-a-repository-public-key)
+///   endpoint.
 /// [keyId] ID of the key you used to encrypt the secret.
 Future<Map<String, dynamic>>
     actionsCreateOrUpdateRepoSecret(ClientConfig config,
@@ -5329,8 +5093,8 @@ Future<Map<String, dynamic>>
 
   return (await sdkRequest<Map<String, dynamic>>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           body: {'encrypted_value': encryptedValue, 'key_id': keyId},
           operationId: 'actionsCreateOrUpdateRepoSecret',
@@ -5338,7 +5102,6 @@ Future<Map<String, dynamic>>
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a secret in a repository using the secret name. Authenticated users must have collaborator access to a
 /// repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
@@ -5355,15 +5118,14 @@ Future<void> actionsDeleteRepoSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteRepoSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all repository variables. Authenticated users must have collaborator access to a repository to create, update,
 /// or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -5373,12 +5135,10 @@ Future<void> actionsDeleteRepoSecret(ClientConfig config,
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 30). For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListRepoVariablesResponse>
     actionsListRepoVariables(ClientConfig config,
         {required String owner,
@@ -5388,7 +5148,7 @@ Future<ActionsListRepoVariablesResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListRepoVariablesResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/variables',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/variables',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListRepoVariables',
@@ -5396,7 +5156,6 @@ Future<ActionsListRepoVariablesResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Creates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
 /// collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access tokens
@@ -5415,7 +5174,7 @@ Future<Map<String, dynamic>> actionsCreateRepoVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/variables',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/variables',
           config: config,
           body: {'name': name, 'value': value_},
           operationId: 'actionsCreateRepoVariable',
@@ -5423,7 +5182,6 @@ Future<Map<String, dynamic>> actionsCreateRepoVariable(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a specific variable in a repository. The authenticated user must have collaborator access to the repository to
 /// use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -5439,15 +5197,14 @@ Future<ActionsVariable> actionsGetRepoVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsVariable>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/variables'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/variables'
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'actionsGetRepoVariable',
           fromJsonRaw: (value) => ActionsVariable.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Updates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
 /// collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal access
@@ -5468,8 +5225,8 @@ Future<void> actionsUpdateRepoVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/variables'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/variables'
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name_2),
@@ -5480,7 +5237,6 @@ Future<void> actionsUpdateRepoVariable(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a repository variable using the variable name. Authenticated users must have collaborator access to a
 /// repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the `repo`
@@ -5497,15 +5253,14 @@ Future<void> actionsDeleteRepoVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/variables'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/variables'
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteRepoVariable',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
 /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
@@ -5515,12 +5270,10 @@ Future<void> actionsDeleteRepoVariable(ClientConfig config,
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListRepoWorkflowsResponse>
     actionsListRepoWorkflows(ClientConfig config,
         {required String owner,
@@ -5530,7 +5283,7 @@ Future<ActionsListRepoWorkflowsResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListRepoWorkflowsResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/workflows',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListRepoWorkflows',
@@ -5538,7 +5291,6 @@ Future<ActionsListRepoWorkflowsResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a specific workflow. You can replace `workflow_id` with the workflow file name. For example, you could use
 /// `main.yaml`. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal access
@@ -5556,15 +5308,14 @@ Future<Workflow> actionsGetWorkflow(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Workflow>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
-'/${SdkUtils.pathSegment('workflow_id', workflowId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
+              '/${SdkUtils.pathSegment('workflow_id', workflowId)}',
           config: config,
           operationId: 'actionsGetWorkflow',
           fromJsonRaw: (value) => Workflow.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Disables a workflow and sets the `state` of the workflow to `disabled_manually`. You can replace `workflow_id` with
 /// the workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens (classic)
@@ -5582,15 +5333,14 @@ Future<void> actionsDisableWorkflow(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
-'/${SdkUtils.pathSegment('workflow_id', workflowId)}/disable',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
+              '/${SdkUtils.pathSegment('workflow_id', workflowId)}/disable',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDisableWorkflow',
           options: requestOptions))
       .data;
 }
-
 
 /// You can use this endpoint to manually trigger a GitHub Actions workflow run. You can replace `workflow_id` with the
 /// workflow file name. For example, you could use `main.yaml`. You must configure your GitHub Actions workflow to run
@@ -5621,8 +5371,8 @@ Future<WorkflowDispatchResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<WorkflowDispatchResponse>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
-'/${SdkUtils.pathSegment('workflow_id', workflowId)}/dispatches',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
+              '/${SdkUtils.pathSegment('workflow_id', workflowId)}/dispatches',
           config: config,
           body: {
             'ref': ref,
@@ -5634,7 +5384,6 @@ Future<WorkflowDispatchResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Enables a workflow and sets the `state` of the workflow to `active`. You can replace `workflow_id` with the workflow
 /// file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens (classic) need the `repo`
@@ -5652,15 +5401,14 @@ Future<void> actionsEnableWorkflow(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
-'/${SdkUtils.pathSegment('workflow_id', workflowId)}/enable',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
+              '/${SdkUtils.pathSegment('workflow_id', workflowId)}/enable',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsEnableWorkflow',
           options: requestOptions))
       .data;
 }
-
 
 /// List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file name. For example, you
 /// could use `main.yaml`. You can use parameters to narrow the list of results. For more information about using
@@ -5682,24 +5430,20 @@ Future<void> actionsEnableWorkflow(ClientConfig config,
 /// [event] Returns workflow run triggered by the event you specify. For
 ///   example, `push`, `pull_request` or `issue`. For more information, see
 ///   "[Events that trigger
-///   workflows](https://docs.github.com/actions/automating-your-workflow-with-git
-///   hub-actions/events-that-trigger-workflows)."
+///   workflows](https://docs.github.com/actions/automating-your-workflow-with-github-actions/events-that-trigger-workflows)."
 /// [status] Returns workflow runs with the check run `status` or `conclusion`
 ///   that you specify. For example, a conclusion can be `success` or a status can
 ///   be `in_progress`. Only GitHub Actions can set a status of `waiting`,
 ///   `pending`, or `requested`.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [created] Returns workflow runs created within the given date-time range.
 ///   For more information on the syntax, see "[Understanding the search
-///   syntax](https://docs.github.com/search-github/getting-started-with-searching
-///   -on-github/understanding-the-search-syntax#query-for-dates)."
+///   syntax](https://docs.github.com/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax#query-for-dates)."
 /// [excludePullRequests] If `true` pull requests are omitted from the response
 ///   (empty array).
 /// [checkSuiteId] Returns workflow runs with the `check_suite_id` that you
@@ -5728,8 +5472,8 @@ Future<ActionsListWorkflowRunsResponse>
 
   return (await sdkRequest<ActionsListWorkflowRunsResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
-'/${SdkUtils.pathSegment('workflow_id', workflowId)}/runs',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
+              '/${SdkUtils.pathSegment('workflow_id', workflowId)}/runs',
           config: config,
           query: {
             'actor': actor,
@@ -5748,7 +5492,6 @@ Future<ActionsListWorkflowRunsResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; This endpoint is in the process of closing down. Refer to "[Actions Get workflow usage and Get
 /// workflow run usage endpoints closing
@@ -5775,15 +5518,14 @@ Future<WorkflowUsage> actionsGetWorkflowUsage(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<WorkflowUsage>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
-'/${SdkUtils.pathSegment('workflow_id', workflowId)}/timing',
+              '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
+              '/${SdkUtils.pathSegment('workflow_id', workflowId)}/timing',
           config: config,
           operationId: 'actionsGetWorkflowUsage',
           fromJsonRaw: (value) => WorkflowUsage.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all secrets available in an environment without revealing their encrypted values. Authenticated users must
 /// have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
@@ -5796,12 +5538,10 @@ Future<WorkflowUsage> actionsGetWorkflowUsage(ClientConfig config,
 ///   For example, any slashes in the name must be replaced with `%2F`.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListEnvironmentSecretsResponse>
     actionsListEnvironmentSecrets(ClientConfig config,
         {required String owner,
@@ -5812,9 +5552,9 @@ Future<ActionsListEnvironmentSecretsResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListEnvironmentSecretsResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/environments'
-'/${SdkUtils.pathSegment('environment_name', environmentName)}'
-'/secrets',
+              '/${SdkUtils.pathSegment('repo', repo)}/environments'
+              '/${SdkUtils.pathSegment('environment_name', environmentName)}'
+              '/secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListEnvironmentSecrets',
@@ -5822,7 +5562,6 @@ Future<ActionsListEnvironmentSecretsResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Get the public key for an environment, which you need to encrypt environment secrets. You need to encrypt a secret
 /// before you can create or update secrets. Anyone with read access to the repository can use this endpoint. If the
@@ -5840,16 +5579,15 @@ Future<ActionsPublicKey> actionsGetEnvironmentPublicKey(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsPublicKey>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/environments'
-'/${SdkUtils.pathSegment('environment_name', environmentName)}'
-'/secrets/public-key',
+              '/${SdkUtils.pathSegment('repo', repo)}/environments'
+              '/${SdkUtils.pathSegment('environment_name', environmentName)}'
+              '/secrets/public-key',
           config: config,
           operationId: 'actionsGetEnvironmentPublicKey',
           fromJsonRaw: (value) => ActionsPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a single environment secret without revealing its encrypted value. Authenticated users must have collaborator
 /// access to a repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need
@@ -5869,16 +5607,15 @@ Future<ActionsSecret> actionsGetEnvironmentSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsSecret>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/environments'
-'/${SdkUtils.pathSegment('environment_name', environmentName)}'
-'/secrets/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/environments'
+              '/${SdkUtils.pathSegment('environment_name', environmentName)}'
+              '/secrets/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'actionsGetEnvironmentSecret',
           fromJsonRaw: (value) => ActionsSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates or updates an environment secret with an encrypted value. Encrypt your secret using
 /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "[Encrypting
@@ -5895,8 +5632,8 @@ Future<ActionsSecret> actionsGetEnvironmentSecret(ClientConfig config,
 /// [encryptedValue] Value for your secret, encrypted with
 ///   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
 ///   using the public key retrieved from the [Get an environment public
-///   key](https://docs.github.com/rest/actions/secrets#get-an-environment-public-
-///   key) endpoint.
+///   key](https://docs.github.com/rest/actions/secrets#get-an-environment-public-key)
+///   endpoint.
 /// [keyId] ID of the key you used to encrypt the secret.
 Future<Map<String, dynamic>>
     actionsCreateOrUpdateEnvironmentSecret(ClientConfig config,
@@ -5915,9 +5652,9 @@ Future<Map<String, dynamic>>
 
   return (await sdkRequest<Map<String, dynamic>>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/environments'
-'/${SdkUtils.pathSegment('environment_name', environmentName)}'
-'/secrets/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/environments'
+              '/${SdkUtils.pathSegment('environment_name', environmentName)}'
+              '/secrets/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           body: {'encrypted_value': encryptedValue, 'key_id': keyId},
           operationId: 'actionsCreateOrUpdateEnvironmentSecret',
@@ -5925,7 +5662,6 @@ Future<Map<String, dynamic>>
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a secret in an environment using the secret name. Authenticated users must have collaborator access to a
 /// repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
@@ -5945,16 +5681,15 @@ Future<void> actionsDeleteEnvironmentSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/environments'
-'/${SdkUtils.pathSegment('environment_name', environmentName)}'
-'/secrets/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/environments'
+              '/${SdkUtils.pathSegment('environment_name', environmentName)}'
+              '/secrets/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteEnvironmentSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all environment variables. Authenticated users must have collaborator access to a repository to create,
 /// update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
@@ -5967,12 +5702,10 @@ Future<void> actionsDeleteEnvironmentSecret(ClientConfig config,
 ///   For example, any slashes in the name must be replaced with `%2F`.
 /// [perPage] The number of results per page (max 30). For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListEnvironmentVariablesResponse>
     actionsListEnvironmentVariables(ClientConfig config,
         {required String owner,
@@ -5983,9 +5716,9 @@ Future<ActionsListEnvironmentVariablesResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListEnvironmentVariablesResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/environments'
-'/${SdkUtils.pathSegment('environment_name', environmentName)}'
-'/variables',
+              '/${SdkUtils.pathSegment('repo', repo)}/environments'
+              '/${SdkUtils.pathSegment('environment_name', environmentName)}'
+              '/variables',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListEnvironmentVariables',
@@ -5993,7 +5726,6 @@ Future<ActionsListEnvironmentVariablesResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Create an environment variable that you can reference in a GitHub Actions workflow. Authenticated users must have
 /// collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access tokens
@@ -6016,9 +5748,9 @@ Future<Map<String, dynamic>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/environments'
-'/${SdkUtils.pathSegment('environment_name', environmentName)}'
-'/variables',
+              '/${SdkUtils.pathSegment('repo', repo)}/environments'
+              '/${SdkUtils.pathSegment('environment_name', environmentName)}'
+              '/variables',
           config: config,
           body: {'name': name, 'value': value_},
           operationId: 'actionsCreateEnvironmentVariable',
@@ -6026,7 +5758,6 @@ Future<Map<String, dynamic>>
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a specific variable in an environment. Authenticated users must have collaborator access to a repository to
 /// create, update, or read variables. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
@@ -6046,16 +5777,15 @@ Future<ActionsVariable> actionsGetEnvironmentVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsVariable>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/environments'
-'/${SdkUtils.pathSegment('environment_name', environmentName)}'
-'/variables/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/environments'
+              '/${SdkUtils.pathSegment('environment_name', environmentName)}'
+              '/variables/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'actionsGetEnvironmentVariable',
           fromJsonRaw: (value) => ActionsVariable.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Updates an environment variable that you can reference in a GitHub Actions workflow. Authenticated users must have
 /// collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal access
@@ -6079,9 +5809,9 @@ Future<void> actionsUpdateEnvironmentVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/environments'
-'/${SdkUtils.pathSegment('environment_name', environmentName)}'
-'/variables/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/environments'
+              '/${SdkUtils.pathSegment('environment_name', environmentName)}'
+              '/variables/${SdkUtils.pathSegment('name', name)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name_2),
@@ -6092,7 +5822,6 @@ Future<void> actionsUpdateEnvironmentVariable(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes an environment variable using the variable name. Authenticated users must have collaborator access to a
 /// repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the `repo`
@@ -6112,9 +5841,9 @@ Future<void> actionsDeleteEnvironmentVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/environments'
-'/${SdkUtils.pathSegment('environment_name', environmentName)}'
-'/variables/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/environments'
+              '/${SdkUtils.pathSegment('environment_name', environmentName)}'
+              '/variables/${SdkUtils.pathSegment('name', name)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteEnvironmentVariable',

@@ -3,7 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// A workflow that must run for this rule to pass
 class RepositoryRuleParamsWorkflowFileReference implements SdkJsonModel {
   /// The path to the workflow file

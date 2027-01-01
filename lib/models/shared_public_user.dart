@@ -3,16 +3,10 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Optional object value serialized in the `plan` wire field.
 class PublicUserPlan implements SdkJsonModel {
-  /// Required `integer` value serialized in the `collaborators` wire field.
   final int collaborators;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `integer` value serialized in the `space` wire field.
   final int space;
-  /// Required `integer` value serialized in the `private_repos` wire field.
   final int privateRepos;
 
   const PublicUserPlan({
@@ -54,85 +48,45 @@ class PublicUserPlan implements SdkJsonModel {
 
 /// Public User
 class PublicUser implements SdkJsonModel {
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String avatarUrl;
-  /// Required `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `followers_url` wire field.
   final String followersUrl;
-  /// Required `string` value serialized in the `following_url` wire field.
   final String followingUrl;
-  /// Required `string` value serialized in the `gists_url` wire field.
   final String gistsUrl;
-  /// Required `string` value serialized in the `starred_url` wire field.
   final String starredUrl;
-  /// Required `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String subscriptionsUrl;
-  /// Required `uri`-formatted value serialized in the `organizations_url` wire field.
   final String organizationsUrl;
-  /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
-  /// Required `string` value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `uri`-formatted value serialized in the `received_events_url` wire field.
   final String receivedEventsUrl;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `boolean` value serialized in the `site_admin` wire field.
   final bool siteAdmin;
-  /// Required `string` value serialized in the `name` wire field.
   final String? name;
-  /// Required `string` value serialized in the `company` wire field.
   final String? company;
-  /// Required `string` value serialized in the `blog` wire field.
   final String? blog;
-  /// Required `string` value serialized in the `location` wire field.
   final String? location;
-  /// Required `email`-formatted value serialized in the `email` wire field.
   final String? email;
-  /// Optional `email`-formatted value serialized in the `notification_email` wire field.
   final String? notificationEmail;
-  /// Required `boolean` value serialized in the `hireable` wire field.
   final bool? hireable;
-  /// Required `string` value serialized in the `bio` wire field.
   final String? bio;
-  /// Optional `string` value serialized in the `twitter_username` wire field.
   final String? twitterUsername;
-  /// Required `integer` value serialized in the `public_repos` wire field.
   final int publicRepos;
-  /// Required `integer` value serialized in the `public_gists` wire field.
   final int publicGists;
-  /// Required `integer` value serialized in the `followers` wire field.
   final int followers;
-  /// Required `integer` value serialized in the `following` wire field.
   final int following;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Optional object value serialized in the `plan` wire field.
   final PublicUserPlan? plan;
-  /// Optional `integer` value serialized in the `private_gists` wire field.
   final int? privateGists;
-  /// Optional `integer` value serialized in the `total_private_repos` wire field.
   final int? totalPrivateRepos;
-  /// Optional `integer` value serialized in the `owned_private_repos` wire field.
   final int? ownedPrivateRepos;
-  /// Optional `integer` value serialized in the `disk_usage` wire field.
   final int? diskUsage;
-  /// Optional `integer` value serialized in the `collaborators` wire field.
   final int? collaborators;
 
   const PublicUser({

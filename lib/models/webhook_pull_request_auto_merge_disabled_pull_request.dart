@@ -3,106 +3,64 @@
 
 part of 'webhook_pull_request_auto_merge_disabled.dart';
 
-// webhook_pull_request_auto_merge_disabled domain models
-/// Required object value serialized in the `pull_request` wire field.
 class WebhookPullRequestAutoMergeDisabledPullRequest implements SdkJsonModel {
-  /// Required object value serialized in the `_links` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestLinks links;
-  /// Required enumerated value serialized in the `active_lock_reason` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestActiveLockReason? activeLockReason;
-  /// Optional `integer` value serialized in the `additions` wire field.
   final int? additions;
-  /// Required object value serialized in the `assignee` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestAssignee? assignee;
-  /// Required array value serialized in the `assignees` wire field.
   final List<WebhookPullRequestAutoMergeDisabledPullRequestAssigneesItem?> assignees;
   /// How the author is associated with the repository.
   final WebhookPullRequestAutoMergeDisabledPullRequestAuthorAssociation authorAssociation;
   /// The status of auto merging a pull request.
   final WebhookPullRequestAutoMergeDisabledPullRequestAutoMerge? autoMerge;
-  /// Required object value serialized in the `base` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestBase base;
-  /// Required `string` value serialized in the `body` wire field.
   final String? body;
-  /// Optional `integer` value serialized in the `changed_files` wire field.
   final int? changedFiles;
-  /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
   final String? closedAt;
-  /// Optional `integer` value serialized in the `comments` wire field.
   final int? comments;
-  /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Optional `integer` value serialized in the `commits` wire field.
   final int? commits;
-  /// Required `uri`-formatted value serialized in the `commits_url` wire field.
   final String commitsUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Optional `integer` value serialized in the `deletions` wire field.
   final int? deletions;
-  /// Required `uri`-formatted value serialized in the `diff_url` wire field.
   final String diffUrl;
   /// Indicates whether or not the pull request is a draft.
   final bool draft;
-  /// Required object value serialized in the `head` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestHead head;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `uri`-formatted value serialized in the `issue_url` wire field.
   final String issueUrl;
-  /// Required array value serialized in the `labels` wire field.
   final List<WebhookPullRequestAutoMergeDisabledPullRequestLabelsItem> labels;
-  /// Required `boolean` value serialized in the `locked` wire field.
   final bool locked;
   /// Indicates whether maintainers can modify the pull request.
   final bool? maintainerCanModify;
-  /// Required `string` value serialized in the `merge_commit_sha` wire field.
   final String? mergeCommitSha;
-  /// Optional `boolean` value serialized in the `mergeable` wire field.
   final bool? mergeable;
-  /// Optional `string` value serialized in the `mergeable_state` wire field.
   final String? mergeableState;
-  /// Optional `boolean` value serialized in the `merged` wire field.
   final bool? merged;
-  /// Required `date-time`-formatted value serialized in the `merged_at` wire field.
   final String? mergedAt;
-  /// Optional object value serialized in the `merged_by` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestMergedBy? mergedBy;
   /// A collection of related issues and pull requests.
   final WebhookPullRequestAutoMergeDisabledPullRequestMilestone? milestone;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// Number uniquely identifying the pull request within its repository.
   final int number;
-  /// Required `uri`-formatted value serialized in the `patch_url` wire field.
   final String patchUrl;
-  /// Optional `boolean` value serialized in the `rebaseable` wire field.
   final bool? rebaseable;
-  /// Required array value serialized in the `requested_reviewers` wire field.
   final List<WebhookPullRequestAutoMergeDisabledPullRequestRequestedReviewersItem?> requestedReviewers;
-  /// Required array value serialized in the `requested_teams` wire field.
   final List<WebhookPullRequestAutoMergeDisabledPullRequestRequestedTeamsItem> requestedTeams;
-  /// Required `uri-template`-formatted value serialized in the `review_comment_url` wire field.
   final String reviewCommentUrl;
-  /// Optional `integer` value serialized in the `review_comments` wire field.
   final int? reviewComments;
-  /// Required `uri`-formatted value serialized in the `review_comments_url` wire field.
   final String reviewCommentsUrl;
   /// The stack information associated with a pull request.
   final PullRequestStack? stack;
   /// State of this Pull Request. Either `open` or `closed`.
   final WebhookPullRequestAutoMergeDisabledPullRequestState state;
-  /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
   final String statusesUrl;
   /// The title of the pull request.
   final String title;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required object value serialized in the `user` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestUser? user;
 
   const WebhookPullRequestAutoMergeDisabledPullRequest({
@@ -518,5 +476,128 @@ class WebhookPullRequestAutoMergeDisabledPullRequest implements SdkJsonModel {
     'updated_at': updatedAt,
     'url': url,
     'user': user?.toJson(),
+  };
+}
+
+class WebhookPullRequestAutoMergeDisabled implements SdkJsonModel {
+  final WebhookPullRequestAutoMergeDisabledAction action;
+  /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
+  /// on an enterprise account or an organization that's part of an enterprise account. For more information,
+  /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
+  final EnterpriseWebhooks? enterprise;
+  /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
+  /// for and sent to a GitHub App. For more information,
+  /// see "[Using webhooks with GitHub
+  /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
+  final SimpleInstallation? installation;
+  /// The pull request number.
+  final int number;
+  /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
+  /// organization, or when the event occurs from activity in a repository owned by an organization.
+  final OrganizationSimpleWebhooks? organization;
+  final WebhookPullRequestAutoMergeDisabledPullRequest pullRequest;
+  final String reason;
+  /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
+  /// when the event occurs from activity in a repository.
+  final RepositoryWebhooks repository;
+  /// A GitHub user.
+  final SimpleUser sender;
+
+  const WebhookPullRequestAutoMergeDisabled({
+    required this.action,
+    this.enterprise,
+    this.installation,
+    required this.number,
+    this.organization,
+    required this.pullRequest,
+    required this.reason,
+    required this.repository,
+    required this.sender,
+  });
+
+  WebhookPullRequestAutoMergeDisabled Function({
+    WebhookPullRequestAutoMergeDisabledAction action,
+    EnterpriseWebhooks? enterprise,
+    SimpleInstallation? installation,
+    int number,
+    OrganizationSimpleWebhooks? organization,
+    WebhookPullRequestAutoMergeDisabledPullRequest pullRequest,
+    String reason,
+    RepositoryWebhooks repository,
+    SimpleUser sender,
+  }) get copyWith => _copyWith;
+
+  WebhookPullRequestAutoMergeDisabled _copyWith({
+    Object? action = sdkOmittedValue,
+    Object? enterprise = sdkOmittedValue,
+    Object? installation = sdkOmittedValue,
+    Object? number = sdkOmittedValue,
+    Object? organization = sdkOmittedValue,
+    Object? pullRequest = sdkOmittedValue,
+    Object? reason = sdkOmittedValue,
+    Object? repository = sdkOmittedValue,
+    Object? sender = sdkOmittedValue,
+  }) => WebhookPullRequestAutoMergeDisabled(
+    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookPullRequestAutoMergeDisabledAction,
+    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
+    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
+    number: identical(number, sdkOmittedValue) ? this.number : number as int,
+    organization: identical(
+      organization,
+      sdkOmittedValue,
+    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
+    pullRequest: identical(
+      pullRequest,
+      sdkOmittedValue,
+    ) ? this.pullRequest : pullRequest as WebhookPullRequestAutoMergeDisabledPullRequest,
+    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String,
+    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
+    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
+  );
+
+  factory WebhookPullRequestAutoMergeDisabled.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookPullRequestAutoMergeDisabled(
+    action: sdkRequired<WebhookPullRequestAutoMergeDisabledAction>(
+      json['action'] != null ? WebhookPullRequestAutoMergeDisabledAction.fromJson(json['action'] as String) : null,
+      'action',
+    ),
+    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
+      json['enterprise'] as Map<String, dynamic>
+    ) : null,
+    installation: json['installation'] != null ? SimpleInstallation.fromJson(
+      json['installation'] as Map<String, dynamic>
+    ) : null,
+    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
+      json['organization'] as Map<String, dynamic>
+    ) : null,
+    pullRequest: sdkRequired<WebhookPullRequestAutoMergeDisabledPullRequest>(
+      json['pull_request'] != null ? WebhookPullRequestAutoMergeDisabledPullRequest.fromJson(
+        json['pull_request'] as Map<String, dynamic>
+      ) : null,
+      'pull_request',
+    ),
+    reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
+    repository: sdkRequired<RepositoryWebhooks>(
+      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
+      'repository',
+    ),
+    sender: sdkRequired<SimpleUser>(
+      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
+      'sender',
+    ),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'action': action.toJson(),
+    if (enterprise case final value?) 'enterprise': value.toJson(),
+    if (installation case final value?) 'installation': value.toJson(),
+    'number': number,
+    if (organization case final value?) 'organization': value.toJson(),
+    'pull_request': pullRequest.toJson(),
+    'reason': reason,
+    'repository': repository.toJson(),
+    'sender': sender.toJson(),
   };
 }

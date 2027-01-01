@@ -3,7 +3,6 @@
 
 part of 'orgs.dart';
 
-// orgs domain models
 /// Repository name and associated external custom property value
 class RepositoryExternalPropertyPayload implements SdkJsonModel {
   /// The name of the repository

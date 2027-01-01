@@ -93,7 +93,6 @@ class ReposUpdateInformationAboutPagesSiteRequestBody implements SdkJsonModel {
   /// GitHub Actions workflow. `legacy` means that the site is built by GitHub when changes are pushed to a specific
   /// branch.
   final ReposUpdateInformationAboutPagesSiteRequestBodyBuildType? buildType;
-  /// Typed representation of the `ReposUpdateInformationAboutPagesSiteRequestSource` API schema.
   final ReposUpdateInformationAboutPagesSiteRequestSource? source;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

@@ -3,8 +3,6 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Required object value serialized in the `_links` wire field.
 class FeedLinks implements SdkJsonModel {
   /// Hypermedia Link with Type
   final LinkWithType timeline;
@@ -20,7 +18,6 @@ class FeedLinks implements SdkJsonModel {
   final LinkWithType? currentUserActor;
   /// Hypermedia Link with Type
   final LinkWithType? currentUserOrganization;
-  /// Optional array value serialized in the `current_user_organizations` wire field.
   final List<LinkWithType>? currentUserOrganizations;
   /// Hypermedia Link with Type
   final LinkWithType? repositoryDiscussions;
@@ -152,27 +149,18 @@ class FeedLinks implements SdkJsonModel {
 
 /// Feed
 class Feed implements SdkJsonModel {
-  /// Required `string` value serialized in the `timeline_url` wire field.
   final String timelineUrl;
-  /// Required `string` value serialized in the `user_url` wire field.
   final String userUrl;
-  /// Optional `string` value serialized in the `current_user_public_url` wire field.
   final String? currentUserPublicUrl;
-  /// Optional `string` value serialized in the `current_user_url` wire field.
   final String? currentUserUrl;
-  /// Optional `string` value serialized in the `current_user_actor_url` wire field.
   final String? currentUserActorUrl;
-  /// Optional `string` value serialized in the `current_user_organization_url` wire field.
   final String? currentUserOrganizationUrl;
-  /// Optional array value serialized in the `current_user_organization_urls` wire field.
   final List<String>? currentUserOrganizationUrls;
-  /// Optional `string` value serialized in the `security_advisories_url` wire field.
   final String? securityAdvisoriesUrl;
   /// A feed of discussions for a given repository.
   final String? repositoryDiscussionsUrl;
   /// A feed of discussions for a given repository and category.
   final String? repositoryDiscussionsCategoryUrl;
-  /// Required object value serialized in the `_links` wire field.
   final FeedLinks links;
 
   const Feed({
@@ -285,9 +273,7 @@ class Feed implements SdkJsonModel {
 
 /// Hypermedia Link with Type
 class LinkWithType implements SdkJsonModel {
-  /// Required `string` value serialized in the `href` wire field.
   final String href;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
 
   const LinkWithType({required this.href, required this.type});

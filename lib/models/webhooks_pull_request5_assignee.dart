@@ -3,52 +3,28 @@
 
 part of 'webhooks_pull_request5.dart';
 
-// webhooks_pull_request5 domain models
-/// Required object value serialized in the `assignee` wire field.
 class WebhooksPullRequest5Assignee implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhooksPullRequest5AssigneeType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhooksPullRequest5Assignee({
@@ -211,51 +187,28 @@ class WebhooksPullRequest5Assignee implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `enabled_by` wire field.
 class WebhooksPullRequest5AutoMergeEnabledBy implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhooksPullRequest5AutoMergeEnabledByType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhooksPullRequest5AutoMergeEnabledBy({
@@ -424,7 +377,6 @@ class WebhooksPullRequest5AutoMerge implements SdkJsonModel {
   final String? commitMessage;
   /// Title for the merge commit message.
   final String? commitTitle;
-  /// Required object value serialized in the `enabled_by` wire field.
   final WebhooksPullRequest5AutoMergeEnabledBy? enabledBy;
   /// The merge method to use.
   final WebhooksPullRequest5AutoMergeMergeMethod mergeMethod;
@@ -482,5 +434,61 @@ class WebhooksPullRequest5AutoMerge implements SdkJsonModel {
     'commit_title': commitTitle,
     'enabled_by': enabledBy?.toJson(),
     'merge_method': mergeMethod.toJson(),
+  };
+}
+
+class WebhooksPullRequest5BaseRepoLicense implements SdkJsonModel {
+  final String key;
+  final String name;
+  final String nodeId;
+  final String spdxId;
+  final String? url;
+
+  const WebhooksPullRequest5BaseRepoLicense({
+    required this.key,
+    required this.name,
+    required this.nodeId,
+    required this.spdxId,
+    required this.url,
+  });
+
+  WebhooksPullRequest5BaseRepoLicense Function({
+    String key,
+    String name,
+    String nodeId,
+    String spdxId,
+    String? url,
+  }) get copyWith => _copyWith;
+
+  WebhooksPullRequest5BaseRepoLicense _copyWith({
+    Object? key = sdkOmittedValue,
+    Object? name = sdkOmittedValue,
+    Object? nodeId = sdkOmittedValue,
+    Object? spdxId = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+  }) => WebhooksPullRequest5BaseRepoLicense(
+    key: identical(key, sdkOmittedValue) ? this.key : key as String,
+    name: identical(name, sdkOmittedValue) ? this.name : name as String,
+    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+    spdxId: identical(spdxId, sdkOmittedValue) ? this.spdxId : spdxId as String,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+  );
+
+  factory WebhooksPullRequest5BaseRepoLicense.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhooksPullRequest5BaseRepoLicense(
+    key: sdkRequired<String>(json['key'] as String?, 'key'),
+    name: sdkRequired<String>(json['name'] as String?, 'name'),
+    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+    spdxId: sdkRequired<String>(json['spdx_id'] as String?, 'spdx_id'),
+    url: json['url'] as String?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'key': key,
+    'name': name,
+    'node_id': nodeId,
+    'spdx_id': spdxId,
+    'url': url,
   };
 }

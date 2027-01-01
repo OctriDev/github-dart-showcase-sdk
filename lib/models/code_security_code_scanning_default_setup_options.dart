@@ -3,7 +3,6 @@
 
 part of 'code_security.dart';
 
-// code_security domain models
 /// Feature options for code scanning default setup
 class CodeScanningDefaultSetupOptions implements SdkJsonModel {
   /// Whether to use labeled runners or standard GitHub runners.

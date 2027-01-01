@@ -3,8 +3,6 @@
 
 part of 'actions.dart';
 
-// actions domain models
-/// Typed representation of the `SelfHostedRunnersSettings` API schema.
 class SelfHostedRunnersSettings implements SdkJsonModel {
   /// The policy that controls whether self-hosted runners can be used by repositories in the organization
   final SelfHostedRunnersSettingsEnabledRepositories enabledRepositories;

@@ -3,52 +3,28 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
-/// Required object value serialized in the `sponsorable` wire field.
 class WebhooksSponsorshipSponsorable implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhooksSponsorshipSponsorableType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhooksSponsorshipSponsorable({
@@ -214,23 +190,14 @@ class WebhooksSponsorshipSponsorable implements SdkJsonModel {
 /// The `tier_changed` and `pending_tier_change` will include the original tier before the change or pending change. For
 /// more information, see the pending tier change payload.
 class WebhooksSponsorshipTier implements SdkJsonModel {
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `description` wire field.
   final String description;
-  /// Optional `boolean` value serialized in the `is_custom_ammount` wire field.
   final bool? isCustomAmmount;
-  /// Optional `boolean` value serialized in the `is_custom_amount` wire field.
   final bool? isCustomAmount;
-  /// Required `boolean` value serialized in the `is_one_time` wire field.
   final bool isOneTime;
-  /// Required `integer` value serialized in the `monthly_price_in_cents` wire field.
   final int monthlyPriceInCents;
-  /// Required `integer` value serialized in the `monthly_price_in_dollars` wire field.
   final int monthlyPriceInDollars;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
 
   const WebhooksSponsorshipTier({
@@ -314,19 +281,12 @@ class WebhooksSponsorshipTier implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhooksSponsorship` API schema.
 class WebhooksSponsorship implements SdkJsonModel {
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Optional object value serialized in the `maintainer` wire field.
   final WebhooksSponsorshipMaintainer? maintainer;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `privacy_level` wire field.
   final String privacyLevel;
-  /// Required object value serialized in the `sponsor` wire field.
   final WebhooksSponsorshipSponsor? sponsor;
-  /// Required object value serialized in the `sponsorable` wire field.
   final WebhooksSponsorshipSponsorable? sponsorable;
   /// The `tier_changed` and `pending_tier_change` will include the original tier before the change or pending change.
   /// For more information, see the pending tier change payload.

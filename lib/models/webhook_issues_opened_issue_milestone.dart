@@ -3,40 +3,26 @@
 
 part of 'webhook_issues_opened.dart';
 
-// webhook_issues_opened domain models
 /// A collection of related issues and pull requests.
 class WebhookIssuesOpenedIssueMilestone implements SdkJsonModel {
-  /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
   final String? closedAt;
-  /// Required `integer` value serialized in the `closed_issues` wire field.
   final int closedIssues;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required object value serialized in the `creator` wire field.
   final WebhookIssuesOpenedIssueMilestoneCreator? creator;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `date-time`-formatted value serialized in the `due_on` wire field.
   final String? dueOn;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `uri`-formatted value serialized in the `labels_url` wire field.
   final String labelsUrl;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// The number of the milestone.
   final int number;
-  /// Required `integer` value serialized in the `open_issues` wire field.
   final int openIssues;
   /// The state of the milestone.
   final WebhookIssuesOpenedIssueMilestoneState state;
   /// The title of the milestone.
   final String title;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookIssuesOpenedIssueMilestone({
@@ -159,51 +145,28 @@ class WebhookIssuesOpenedIssueMilestone implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `owner` wire field.
 class WebhookIssuesOpenedIssuePerformedViaGithubAppOwner implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppOwnerType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookIssuesOpenedIssuePerformedViaGithubAppOwner({

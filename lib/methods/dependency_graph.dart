@@ -28,8 +28,8 @@ Future<List<DependencyGraphDiffItem>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<DependencyGraphDiffItem>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/compare'
-'/${SdkUtils.pathSegment('basehead', basehead)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/compare'
+              '/${SdkUtils.pathSegment('basehead', basehead)}',
           config: config,
           query: {'name': name},
           operationId: 'dependencyGraphDiffRange',
@@ -47,7 +47,6 @@ Future<List<DependencyGraphDiffItem>>
       .data;
 }
 
-
 /// &gt; [!WARNING] &gt; **Closing down notice:** This operation is closing down and will not be accessible after
 /// November 13, 2026. Please migrate to the asynchronous flow. Use "[Request generation of a software bill of materials
 /// (SBOM) for a
@@ -63,13 +62,14 @@ Future<List<DependencyGraphDiffItem>>
 ///   not case sensitive.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<DependencyGraphSpdxSbom> dependencyGraphExportSbom(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<DependencyGraphSpdxSbom>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/sbom',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/sbom',
           config: config,
           operationId: 'dependencyGraphExportSbom',
           fromJsonRaw: (value) => DependencyGraphSpdxSbom.fromJson(value as Map<String, dynamic>),
@@ -80,7 +80,6 @@ Future<DependencyGraphSpdxSbom> dependencyGraphExportSbom(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Fetches a previously generated software bill of materials (SBOM) for a repository. When the SBOM is ready, the
 /// response is a 302 redirect to a temporary download URL for the SBOM in SPDX JSON format. The generated SBOM report
@@ -98,8 +97,8 @@ Future<void> dependencyGraphFetchSbomReport(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/sbom'
-'/fetch-report/${SdkUtils.pathSegment('sbom_uuid', sbomUuid)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/sbom'
+              '/fetch-report/${SdkUtils.pathSegment('sbom_uuid', sbomUuid)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'dependencyGraphFetchSbomReport',
@@ -110,7 +109,6 @@ Future<void> dependencyGraphFetchSbomReport(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Triggers a job to generate a software bill of materials (SBOM) for a repository in SPDX JSON format.
 ///
@@ -124,8 +122,8 @@ Future<DependencyGraphGenerateSbomReportResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<DependencyGraphGenerateSbomReportResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/sbom'
-'/generate-report',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/sbom'
+              '/generate-report',
           config: config,
           operationId: 'dependencyGraphGenerateSbomReport',
           fromJsonRaw: (value) => DependencyGraphGenerateSbomReportResponse.fromJson(value as Map<String, dynamic>),
@@ -136,7 +134,6 @@ Future<DependencyGraphGenerateSbomReportResponse>
           }))
       .data;
 }
-
 
 /// Creates a dependency snapshot for a repository, recording the dependencies detected at a specific commit and ref.
 /// Supply the required `detector`, `version`, `ref`, `sha`, `job`, and `scanned` fields; `ref` must begin with `refs/`,
@@ -150,7 +147,6 @@ Future<DependencyGraphGenerateSbomReportResponse>
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 /// [version] The version of the repository snapshot submission.
-/// [job] Required object value serialized in the `job` wire field.
 /// [sha] The commit SHA associated with this dependency snapshot. Maximum
 ///   length: 64 characters.
 /// [ref] The repository branch that triggered this snapshot.
@@ -180,7 +176,7 @@ Future<DependencyGraphCreateRepositorySnapshotResponse>
 
   return (await sdkRequest<DependencyGraphCreateRepositorySnapshotResponse>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/snapshots',
+              '/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/snapshots',
           config: config,
           body: {
             'version': version,

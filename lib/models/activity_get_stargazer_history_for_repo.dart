@@ -3,7 +3,6 @@
 
 part of 'activity.dart';
 
-// activity domain models
 /// Stargazer History
 class StargazerHistory implements SdkJsonModel {
   /// The number of stars created on each day of the week, starting on Sunday.

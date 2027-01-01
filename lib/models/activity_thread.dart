@@ -3,16 +3,10 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Required object value serialized in the `subject` wire field.
 class ThreadSubject implements SdkJsonModel {
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `latest_comment_url` wire field.
   final String latestCommentUrl;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
 
   const ThreadSubject({required this.title, required this.url, required this.latestCommentUrl, required this.type});
@@ -49,23 +43,15 @@ class ThreadSubject implements SdkJsonModel {
 
 /// Thread
 class Thread implements SdkJsonModel {
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
   /// Minimal Repository
   final MinimalRepository repository;
-  /// Required object value serialized in the `subject` wire field.
   final ThreadSubject subject;
-  /// Required `string` value serialized in the `reason` wire field.
   final String reason;
-  /// Required `boolean` value serialized in the `unread` wire field.
   final bool unread;
-  /// Required `string` value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `string` value serialized in the `last_read_at` wire field.
   final String? lastReadAt;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `subscription_url` wire field.
   final String subscriptionUrl;
 
   const Thread({

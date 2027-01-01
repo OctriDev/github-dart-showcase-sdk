@@ -3,7 +3,6 @@
 
 part of 'shared_simple.dart';
 
-// shared_simple domain models
 /// A GitHub repository.
 class SimpleRepository implements SdkJsonModel {
   /// A unique identifier of the repository.

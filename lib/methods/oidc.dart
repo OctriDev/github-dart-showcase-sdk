@@ -16,7 +16,7 @@ Future<List<OidcCustomPropertyInclusion>> oidcListOidcCustomPropertyInclusionsFo
     {required String enterprise, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<OidcCustomPropertyInclusion>>('GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/actions/oidc/customization/properties/repo',
+              '/actions/oidc/customization/properties/repo',
           config: config,
           operationId: 'oidcListOidcCustomPropertyInclusionsForEnterprise',
           fromJsonRaw: (value) => (value as List).map(
@@ -29,7 +29,6 @@ Future<List<OidcCustomPropertyInclusion>> oidcListOidcCustomPropertyInclusionsFo
           }))
       .data;
 }
-
 
 /// Adds a repository custom property to be included in the OIDC token for repository actions in an enterprise. OAuth
 /// app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint. &gt; [!NOTE]
@@ -46,7 +45,7 @@ Future<OidcCustomPropertyInclusion>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<OidcCustomPropertyInclusion>('POST',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/actions/oidc/customization/properties/repo',
+              '/actions/oidc/customization/properties/repo',
           config: config,
           body: {'custom_property_name': customPropertyName},
           operationId: 'oidcCreateOidcCustomPropertyInclusionForEnterprise',
@@ -55,7 +54,6 @@ Future<OidcCustomPropertyInclusion>
           errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Removes a repository custom property from being included in the OIDC token for repository actions in an enterprise.
 /// OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint. &gt;
@@ -72,8 +70,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/actions/oidc/customization/properties/repo'
-'/${SdkUtils.pathSegment('custom_property_name', customPropertyName)}',
+              '/actions/oidc/customization/properties/repo'
+              '/${SdkUtils.pathSegment('custom_property_name', customPropertyName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'oidcDeleteOidcCustomPropertyInclusionForEnterprise',
@@ -81,7 +79,6 @@ Future<void>
           errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Lists the repository custom properties that are included in the OIDC token for repository actions in an
 /// organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
@@ -91,7 +88,7 @@ Future<List<OidcCustomPropertyInclusion>> oidcListOidcCustomPropertyInclusionsFo
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<OidcCustomPropertyInclusion>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/oidc/customization'
-'/properties/repo',
+              '/properties/repo',
           config: config,
           operationId: 'oidcListOidcCustomPropertyInclusionsForOrg',
           fromJsonRaw: (value) => (value as List).map(
@@ -104,7 +101,6 @@ Future<List<OidcCustomPropertyInclusion>> oidcListOidcCustomPropertyInclusionsFo
           }))
       .data;
 }
-
 
 /// Adds a repository custom property to be included in the OIDC token for repository actions in an organization. OAuth
 /// app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -119,7 +115,7 @@ Future<OidcCustomPropertyInclusion>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<OidcCustomPropertyInclusion>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/oidc/customization'
-'/properties/repo',
+              '/properties/repo',
           config: config,
           body: {'custom_property_name': customPropertyName},
           operationId: 'oidcCreateOidcCustomPropertyInclusionForOrg',
@@ -128,7 +124,6 @@ Future<OidcCustomPropertyInclusion>
           errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Removes a repository custom property from being included in the OIDC token for repository actions in an
 /// organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -142,8 +137,8 @@ Future<void> oidcDeleteOidcCustomPropertyInclusionForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/oidc/customization'
-'/properties/repo'
-'/${SdkUtils.pathSegment('custom_property_name', customPropertyName)}',
+              '/properties/repo'
+              '/${SdkUtils.pathSegment('custom_property_name', customPropertyName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'oidcDeleteOidcCustomPropertyInclusionForOrg',
@@ -151,7 +146,6 @@ Future<void> oidcDeleteOidcCustomPropertyInclusionForOrg(ClientConfig config,
           errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth app tokens and personal access
 /// tokens (classic) need the `read:org` scope to use this endpoint.
@@ -161,14 +155,13 @@ Future<OidcCustomSub> oidcGetOidcCustomSubTemplateForOrg(ClientConfig config,
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<OidcCustomSub>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/oidc/customization'
-'/sub',
+              '/sub',
           config: config,
           operationId: 'oidcGetOidcCustomSubTemplateForOrg',
           fromJsonRaw: (value) => OidcCustomSub.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates or updates the customization template for an OpenID Connect (OIDC) subject claim. OAuth app tokens and
 /// personal access tokens (classic) need the `write:org` scope to use this endpoint.
@@ -187,7 +180,7 @@ Future<Map<String, dynamic>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/oidc/customization'
-'/sub',
+              '/sub',
           config: config,
           body: {
             'include_claim_keys': SdkUtils.optional(includeClaimKeys),

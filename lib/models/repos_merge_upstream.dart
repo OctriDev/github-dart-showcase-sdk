@@ -3,14 +3,10 @@
 
 part of 'repos.dart';
 
-// repos domain models
 /// Results of a successful merge upstream request
 class MergedUpstream implements SdkJsonModel {
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Optional enumerated value serialized in the `merge_type` wire field.
   final MergedUpstreamMergeType? mergeType;
-  /// Optional `string` value serialized in the `base_branch` wire field.
   final String? baseBranch;
 
   const MergedUpstream({this.message, this.mergeType, this.baseBranch});

@@ -3,34 +3,19 @@
 
 part of 'webhook_repository_transferred.dart';
 
-// webhook_repository_transferred domain models
-/// Optional object value serialized in the `organization` wire field.
 class WebhookRepositoryTransferredChangesOwnerFromOrganization implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String avatarUrl;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `uri`-formatted value serialized in the `hooks_url` wire field.
   final String hooksUrl;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `uri`-formatted value serialized in the `issues_url` wire field.
   final String issuesUrl;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `uri-template`-formatted value serialized in the `members_url` wire field.
   final String membersUrl;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri-template`-formatted value serialized in the `public_members_url` wire field.
   final String publicMembersUrl;
-  /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookRepositoryTransferredChangesOwnerFromOrganization({
@@ -130,51 +115,28 @@ class WebhookRepositoryTransferredChangesOwnerFromOrganization implements SdkJso
   };
 }
 
-/// Optional object value serialized in the `user` wire field.
 class WebhookRepositoryTransferredChangesOwnerFromUser implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookRepositoryTransferredChangesOwnerFromUserType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookRepositoryTransferredChangesOwnerFromUser({
@@ -339,11 +301,8 @@ class WebhookRepositoryTransferredChangesOwnerFromUser implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `from` wire field.
 class WebhookRepositoryTransferredChangesOwnerFrom implements SdkJsonModel {
-  /// Optional object value serialized in the `organization` wire field.
   final WebhookRepositoryTransferredChangesOwnerFromOrganization? organization;
-  /// Optional object value serialized in the `user` wire field.
   final WebhookRepositoryTransferredChangesOwnerFromUser? user;
 
   const WebhookRepositoryTransferredChangesOwnerFrom({this.organization, this.user});
@@ -381,9 +340,7 @@ class WebhookRepositoryTransferredChangesOwnerFrom implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `owner` wire field.
 class WebhookRepositoryTransferredChangesOwner implements SdkJsonModel {
-  /// Required object value serialized in the `from` wire field.
   final WebhookRepositoryTransferredChangesOwnerFrom from;
 
   const WebhookRepositoryTransferredChangesOwner({required this.from});
@@ -414,9 +371,7 @@ class WebhookRepositoryTransferredChangesOwner implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `changes` wire field.
 class WebhookRepositoryTransferredChanges implements SdkJsonModel {
-  /// Required object value serialized in the `owner` wire field.
   final WebhookRepositoryTransferredChangesOwner owner;
 
   const WebhookRepositoryTransferredChanges({required this.owner});

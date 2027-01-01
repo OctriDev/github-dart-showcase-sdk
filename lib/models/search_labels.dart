@@ -3,30 +3,20 @@
 
 part of 'search.dart';
 
-// search domain models
 /// Label Search Result Item
 class LabelSearchResultItem implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `color` wire field.
   final String color;
-  /// Required `boolean` value serialized in the `default` wire field.
   final bool default_;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// Timestamp indicating when the label was archived, or `null` if it has not been archived.
   final String? archivedAt;
   /// The user who archived the label, or `null` if it has not been archived.
   final SimpleUser? archivedBy;
-  /// Required `number` value serialized in the `score` wire field.
   final double score;
-  /// Optional array value serialized in the `text_matches` wire field.
   final List<SearchResultTextMatchesItem>? textMatches;
 
   const LabelSearchResultItem({

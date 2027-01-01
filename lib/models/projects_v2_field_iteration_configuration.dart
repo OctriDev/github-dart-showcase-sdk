@@ -3,8 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
-/// Required object value serialized in the `iterations[]` wire field.
 class ProjectsV2FieldIterationConfigurationIterationsItem implements SdkJsonModel {
   /// The title of the iteration.
   final String title;

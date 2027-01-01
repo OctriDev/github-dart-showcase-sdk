@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleBranchNamePatternParameters implements SdkJsonModel {
   /// How this rule appears when configuring it.
   final String? name;
@@ -68,9 +66,7 @@ class RepositoryRuleBranchNamePatternParameters implements SdkJsonModel {
 
 /// Parameters to be used for the branch_name_pattern rule
 class RepositoryRuleBranchNamePattern implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleBranchNamePatternType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleBranchNamePatternParameters? parameters;
 
   const RepositoryRuleBranchNamePattern({required this.type, this.parameters});

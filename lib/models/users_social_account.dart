@@ -3,12 +3,9 @@
 
 part of 'users.dart';
 
-// users domain models
 /// Social media account
 class SocialAccount implements SdkJsonModel {
-  /// Required `string` value serialized in the `provider` wire field.
   final String provider;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
 
   const SocialAccount({required this.provider, required this.url});

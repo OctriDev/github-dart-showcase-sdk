@@ -3,7 +3,6 @@
 
 part of 'dependabot.dart';
 
-// dependabot domain models
 sealed class DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem extends SdkUnion {
   const DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem();
   factory DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem.fromJson(Object? json) {

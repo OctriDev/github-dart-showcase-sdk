@@ -3,234 +3,266 @@
 
 part of 'webhooks_review.dart';
 
-// webhooks_review domain models
-/// Required object value serialized in the `html` wire field.
-class WebhooksReviewCommentLinksHtml implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
-  final String href;
-
-  const WebhooksReviewCommentLinksHtml({required this.href});
-
-  WebhooksReviewCommentLinksHtml Function({String href}) get copyWith => _copyWith;
-
-  WebhooksReviewCommentLinksHtml _copyWith({Object? href = sdkOmittedValue}) => WebhooksReviewCommentLinksHtml(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
-
-  factory WebhooksReviewCommentLinksHtml.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksReviewCommentLinksHtml(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
-
-  @override
-  Map<String, dynamic> toJson() => {
-    'href': href,
-  };
-}
-
-/// Required object value serialized in the `pull_request` wire field.
-class WebhooksReviewCommentLinksPullRequest implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
-  final String href;
-
-  const WebhooksReviewCommentLinksPullRequest({required this.href});
-
-  WebhooksReviewCommentLinksPullRequest Function({String href}) get copyWith => _copyWith;
-
-  WebhooksReviewCommentLinksPullRequest _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhooksReviewCommentLinksPullRequest(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
-
-  factory WebhooksReviewCommentLinksPullRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksReviewCommentLinksPullRequest(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
-
-  @override
-  Map<String, dynamic> toJson() => {
-    'href': href,
-  };
-}
-
-/// Required object value serialized in the `self` wire field.
-class WebhooksReviewCommentLinksSelf implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
-  final String href;
-
-  const WebhooksReviewCommentLinksSelf({required this.href});
-
-  WebhooksReviewCommentLinksSelf Function({String href}) get copyWith => _copyWith;
-
-  WebhooksReviewCommentLinksSelf _copyWith({Object? href = sdkOmittedValue}) => WebhooksReviewCommentLinksSelf(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
-
-  factory WebhooksReviewCommentLinksSelf.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksReviewCommentLinksSelf(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
-
-  @override
-  Map<String, dynamic> toJson() => {
-    'href': href,
-  };
-}
-
-/// Required object value serialized in the `_links` wire field.
-class WebhooksReviewCommentLinks implements SdkJsonModel {
-  /// Required object value serialized in the `html` wire field.
-  final WebhooksReviewCommentLinksHtml html;
-  /// Required object value serialized in the `pull_request` wire field.
-  final WebhooksReviewCommentLinksPullRequest pullRequest;
-  /// Required object value serialized in the `self` wire field.
-  final WebhooksReviewCommentLinksSelf self;
-
-  const WebhooksReviewCommentLinks({required this.html, required this.pullRequest, required this.self});
-
-  WebhooksReviewCommentLinks Function({
-    WebhooksReviewCommentLinksHtml html,
-    WebhooksReviewCommentLinksPullRequest pullRequest,
-    WebhooksReviewCommentLinksSelf self,
-  }) get copyWith => _copyWith;
-
-  WebhooksReviewCommentLinks _copyWith({
-    Object? html = sdkOmittedValue,
-    Object? pullRequest = sdkOmittedValue,
-    Object? self = sdkOmittedValue,
-  }) => WebhooksReviewCommentLinks(
-    html: identical(html, sdkOmittedValue) ? this.html : html as WebhooksReviewCommentLinksHtml,
-    pullRequest: identical(
-      pullRequest,
-      sdkOmittedValue,
-    ) ? this.pullRequest : pullRequest as WebhooksReviewCommentLinksPullRequest,
-    self: identical(self, sdkOmittedValue) ? this.self : self as WebhooksReviewCommentLinksSelf,
-  );
-
-  factory WebhooksReviewCommentLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksReviewCommentLinks(
-    html: sdkRequired<WebhooksReviewCommentLinksHtml>(
-      json['html'] != null ? WebhooksReviewCommentLinksHtml.fromJson(json['html'] as Map<String, dynamic>) : null,
-      'html',
-    ),
-    pullRequest: sdkRequired<WebhooksReviewCommentLinksPullRequest>(
-      json['pull_request'] != null ? WebhooksReviewCommentLinksPullRequest.fromJson(
-        json['pull_request'] as Map<String, dynamic>
-      ) : null,
-      'pull_request',
-    ),
-    self: sdkRequired<WebhooksReviewCommentLinksSelf>(
-      json['self'] != null ? WebhooksReviewCommentLinksSelf.fromJson(json['self'] as Map<String, dynamic>) : null,
-      'self',
-    ),
-  ), json);
-
-  @override
-  Map<String, dynamic> toJson() => {
-    'html': html.toJson(),
-    'pull_request': pullRequest.toJson(),
-    'self': self.toJson(),
-  };
-}
-
-/// Required object value serialized in the `reactions` wire field.
-class WebhooksReviewCommentReactions implements SdkJsonModel {
-  /// Required `integer` value serialized in the `+1` wire field.
-  final int plus1;
-  /// Required `integer` value serialized in the `-1` wire field.
-  final int minus1;
-  /// Required `integer` value serialized in the `confused` wire field.
-  final int confused;
-  /// Required `integer` value serialized in the `eyes` wire field.
-  final int eyes;
-  /// Required `integer` value serialized in the `heart` wire field.
-  final int heart;
-  /// Required `integer` value serialized in the `hooray` wire field.
-  final int hooray;
-  /// Required `integer` value serialized in the `laugh` wire field.
-  final int laugh;
-  /// Required `integer` value serialized in the `rocket` wire field.
-  final int rocket;
-  /// Required `integer` value serialized in the `total_count` wire field.
-  final int totalCount;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
+/// The [comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request) itself.
+class WebhooksReviewComment implements SdkJsonModel {
+  final WebhooksReviewCommentLinks links;
+  /// How the author is associated with the repository.
+  final WebhooksReviewCommentAuthorAssociation authorAssociation;
+  /// The text of the comment.
+  final String body;
+  /// The SHA of the commit to which the comment applies.
+  final String commitId;
+  final String createdAt;
+  /// The diff of the line that the comment refers to.
+  final String diffHunk;
+  /// HTML URL for the pull request review comment.
+  final String htmlUrl;
+  /// The ID of the pull request review comment.
+  final int id;
+  /// The comment ID to reply to.
+  final int? inReplyToId;
+  /// The line of the blob to which the comment applies. The last line of the range for a multi-line comment
+  final int? line;
+  /// The node ID of the pull request review comment.
+  final String nodeId;
+  /// The SHA of the original commit to which the comment applies.
+  final String originalCommitId;
+  /// The line of the blob to which the comment applies. The last line of the range for a multi-line comment
+  final int originalLine;
+  /// The index of the original line in the diff to which the comment applies.
+  final int originalPosition;
+  /// The first line of the range for a multi-line comment.
+  final int? originalStartLine;
+  /// The relative path of the file to which the comment applies.
+  final String path;
+  /// The line index in the diff to which the comment applies.
+  final int? position;
+  /// The ID of the pull request review to which the comment belongs.
+  final int? pullRequestReviewId;
+  /// URL for the pull request that the review comment belongs to.
+  final String pullRequestUrl;
+  final WebhooksReviewCommentReactions reactions;
+  /// The side of the first line of the range for a multi-line comment.
+  final WebhooksReviewCommentSide side;
+  /// The first line of the range for a multi-line comment.
+  final int? startLine;
+  /// The side of the first line of the range for a multi-line comment.
+  final WebhooksReviewCommentStartSide? startSide;
+  /// The level at which the comment is targeted, can be a diff line or a file.
+  final WebhooksReviewCommentSubjectType? subjectType;
+  final String updatedAt;
+  /// URL for the pull request review comment
   final String url;
+  final WebhooksReviewCommentUser? user;
 
-  const WebhooksReviewCommentReactions({
-    required this.plus1,
-    required this.minus1,
-    required this.confused,
-    required this.eyes,
-    required this.heart,
-    required this.hooray,
-    required this.laugh,
-    required this.rocket,
-    required this.totalCount,
+  const WebhooksReviewComment({
+    required this.links,
+    required this.authorAssociation,
+    required this.body,
+    required this.commitId,
+    required this.createdAt,
+    required this.diffHunk,
+    required this.htmlUrl,
+    required this.id,
+    this.inReplyToId,
+    required this.line,
+    required this.nodeId,
+    required this.originalCommitId,
+    required this.originalLine,
+    required this.originalPosition,
+    required this.originalStartLine,
+    required this.path,
+    required this.position,
+    required this.pullRequestReviewId,
+    required this.pullRequestUrl,
+    required this.reactions,
+    required this.side,
+    required this.startLine,
+    required this.startSide,
+    this.subjectType,
+    required this.updatedAt,
     required this.url,
+    required this.user,
   });
 
-  WebhooksReviewCommentReactions Function({
-    int plus1,
-    int minus1,
-    int confused,
-    int eyes,
-    int heart,
-    int hooray,
-    int laugh,
-    int rocket,
-    int totalCount,
+  WebhooksReviewComment Function({
+    WebhooksReviewCommentLinks links,
+    WebhooksReviewCommentAuthorAssociation authorAssociation,
+    String body,
+    String commitId,
+    String createdAt,
+    String diffHunk,
+    String htmlUrl,
+    int id,
+    int? inReplyToId,
+    int? line,
+    String nodeId,
+    String originalCommitId,
+    int originalLine,
+    int originalPosition,
+    int? originalStartLine,
+    String path,
+    int? position,
+    int? pullRequestReviewId,
+    String pullRequestUrl,
+    WebhooksReviewCommentReactions reactions,
+    WebhooksReviewCommentSide side,
+    int? startLine,
+    WebhooksReviewCommentStartSide? startSide,
+    WebhooksReviewCommentSubjectType? subjectType,
+    String updatedAt,
     String url,
+    WebhooksReviewCommentUser? user,
   }) get copyWith => _copyWith;
 
-  WebhooksReviewCommentReactions _copyWith({
-    Object? plus1 = sdkOmittedValue,
-    Object? minus1 = sdkOmittedValue,
-    Object? confused = sdkOmittedValue,
-    Object? eyes = sdkOmittedValue,
-    Object? heart = sdkOmittedValue,
-    Object? hooray = sdkOmittedValue,
-    Object? laugh = sdkOmittedValue,
-    Object? rocket = sdkOmittedValue,
-    Object? totalCount = sdkOmittedValue,
+  WebhooksReviewComment _copyWith({
+    Object? links = sdkOmittedValue,
+    Object? authorAssociation = sdkOmittedValue,
+    Object? body = sdkOmittedValue,
+    Object? commitId = sdkOmittedValue,
+    Object? createdAt = sdkOmittedValue,
+    Object? diffHunk = sdkOmittedValue,
+    Object? htmlUrl = sdkOmittedValue,
+    Object? id = sdkOmittedValue,
+    Object? inReplyToId = sdkOmittedValue,
+    Object? line = sdkOmittedValue,
+    Object? nodeId = sdkOmittedValue,
+    Object? originalCommitId = sdkOmittedValue,
+    Object? originalLine = sdkOmittedValue,
+    Object? originalPosition = sdkOmittedValue,
+    Object? originalStartLine = sdkOmittedValue,
+    Object? path = sdkOmittedValue,
+    Object? position = sdkOmittedValue,
+    Object? pullRequestReviewId = sdkOmittedValue,
+    Object? pullRequestUrl = sdkOmittedValue,
+    Object? reactions = sdkOmittedValue,
+    Object? side = sdkOmittedValue,
+    Object? startLine = sdkOmittedValue,
+    Object? startSide = sdkOmittedValue,
+    Object? subjectType = sdkOmittedValue,
+    Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhooksReviewCommentReactions(
-    plus1: identical(plus1, sdkOmittedValue) ? this.plus1 : plus1 as int,
-    minus1: identical(minus1, sdkOmittedValue) ? this.minus1 : minus1 as int,
-    confused: identical(confused, sdkOmittedValue) ? this.confused : confused as int,
-    eyes: identical(eyes, sdkOmittedValue) ? this.eyes : eyes as int,
-    heart: identical(heart, sdkOmittedValue) ? this.heart : heart as int,
-    hooray: identical(hooray, sdkOmittedValue) ? this.hooray : hooray as int,
-    laugh: identical(laugh, sdkOmittedValue) ? this.laugh : laugh as int,
-    rocket: identical(rocket, sdkOmittedValue) ? this.rocket : rocket as int,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
+    Object? user = sdkOmittedValue,
+  }) => WebhooksReviewComment(
+    links: identical(links, sdkOmittedValue) ? this.links : links as WebhooksReviewCommentLinks,
+    authorAssociation: identical(
+      authorAssociation,
+      sdkOmittedValue,
+    ) ? this.authorAssociation : authorAssociation as WebhooksReviewCommentAuthorAssociation,
+    body: identical(body, sdkOmittedValue) ? this.body : body as String,
+    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String,
+    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
+    diffHunk: identical(diffHunk, sdkOmittedValue) ? this.diffHunk : diffHunk as String,
+    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
+    id: identical(id, sdkOmittedValue) ? this.id : id as int,
+    inReplyToId: identical(inReplyToId, sdkOmittedValue) ? this.inReplyToId : inReplyToId as int?,
+    line: identical(line, sdkOmittedValue) ? this.line : line as int?,
+    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+    originalCommitId: identical(originalCommitId, sdkOmittedValue) ? this.originalCommitId : originalCommitId as String,
+    originalLine: identical(originalLine, sdkOmittedValue) ? this.originalLine : originalLine as int,
+    originalPosition: identical(originalPosition, sdkOmittedValue) ? this.originalPosition : originalPosition as int,
+    originalStartLine: identical(
+      originalStartLine,
+      sdkOmittedValue,
+    ) ? this.originalStartLine : originalStartLine as int?,
+    path: identical(path, sdkOmittedValue) ? this.path : path as String,
+    position: identical(position, sdkOmittedValue) ? this.position : position as int?,
+    pullRequestReviewId: identical(
+      pullRequestReviewId,
+      sdkOmittedValue,
+    ) ? this.pullRequestReviewId : pullRequestReviewId as int?,
+    pullRequestUrl: identical(pullRequestUrl, sdkOmittedValue) ? this.pullRequestUrl : pullRequestUrl as String,
+    reactions: identical(reactions, sdkOmittedValue) ? this.reactions : reactions as WebhooksReviewCommentReactions,
+    side: identical(side, sdkOmittedValue) ? this.side : side as WebhooksReviewCommentSide,
+    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int?,
+    startSide: identical(startSide, sdkOmittedValue) ? this.startSide : startSide as WebhooksReviewCommentStartSide?,
+    subjectType: identical(
+      subjectType,
+      sdkOmittedValue,
+    ) ? this.subjectType : subjectType as WebhooksReviewCommentSubjectType?,
+    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
     url: identical(url, sdkOmittedValue) ? this.url : url as String,
+    user: identical(user, sdkOmittedValue) ? this.user : user as WebhooksReviewCommentUser?,
   );
 
-  factory WebhooksReviewCommentReactions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksReviewCommentReactions(
-    plus1: sdkRequired<int>((json['+1'] as num?)?.toInt(), '+1'),
-    minus1: sdkRequired<int>((json['-1'] as num?)?.toInt(), '-1'),
-    confused: sdkRequired<int>((json['confused'] as num?)?.toInt(), 'confused'),
-    eyes: sdkRequired<int>((json['eyes'] as num?)?.toInt(), 'eyes'),
-    heart: sdkRequired<int>((json['heart'] as num?)?.toInt(), 'heart'),
-    hooray: sdkRequired<int>((json['hooray'] as num?)?.toInt(), 'hooray'),
-    laugh: sdkRequired<int>((json['laugh'] as num?)?.toInt(), 'laugh'),
-    rocket: sdkRequired<int>((json['rocket'] as num?)?.toInt(), 'rocket'),
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
+  factory WebhooksReviewComment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksReviewComment(
+    links: sdkRequired<WebhooksReviewCommentLinks>(
+      json['_links'] != null ? WebhooksReviewCommentLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
+      '_links',
+    ),
+    authorAssociation: sdkRequired<WebhooksReviewCommentAuthorAssociation>(
+      json['author_association'] != null
+        ? WebhooksReviewCommentAuthorAssociation.fromJson(json['author_association'] as String)
+        : null,
+      'author_association',
+    ),
+    body: sdkRequired<String>(json['body'] as String?, 'body'),
+    commitId: sdkRequired<String>(json['commit_id'] as String?, 'commit_id'),
+    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+    diffHunk: sdkRequired<String>(json['diff_hunk'] as String?, 'diff_hunk'),
+    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+    inReplyToId: (json['in_reply_to_id'] as num?)?.toInt(),
+    line: (json['line'] as num?)?.toInt(),
+    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+    originalCommitId: sdkRequired<String>(json['original_commit_id'] as String?, 'original_commit_id'),
+    originalLine: sdkRequired<int>((json['original_line'] as num?)?.toInt(), 'original_line'),
+    originalPosition: sdkRequired<int>((json['original_position'] as num?)?.toInt(), 'original_position'),
+    originalStartLine: (json['original_start_line'] as num?)?.toInt(),
+    path: sdkRequired<String>(json['path'] as String?, 'path'),
+    position: (json['position'] as num?)?.toInt(),
+    pullRequestReviewId: (json['pull_request_review_id'] as num?)?.toInt(),
+    pullRequestUrl: sdkRequired<String>(json['pull_request_url'] as String?, 'pull_request_url'),
+    reactions: sdkRequired<WebhooksReviewCommentReactions>(
+      json['reactions'] != null ? WebhooksReviewCommentReactions.fromJson(
+        json['reactions'] as Map<String, dynamic>
+      ) : null,
+      'reactions',
+    ),
+    side: sdkRequired<WebhooksReviewCommentSide>(
+      json['side'] != null ? WebhooksReviewCommentSide.fromJson(json['side'] as String) : null,
+      'side',
+    ),
+    startLine: (json['start_line'] as num?)?.toInt(),
+    startSide: json['start_side'] != null
+      ? WebhooksReviewCommentStartSide.fromJson(json['start_side'] as String)
+      : null,
+    subjectType: json['subject_type'] != null
+      ? WebhooksReviewCommentSubjectType.fromJson(json['subject_type'] as String)
+      : null,
+    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
     url: sdkRequired<String>(json['url'] as String?, 'url'),
+    user: json['user'] != null ? WebhooksReviewCommentUser.fromJson(json['user'] as Map<String, dynamic>) : null,
   ), json);
 
   @override
   Map<String, dynamic> toJson() => {
-    '+1': plus1,
-    '-1': minus1,
-    'confused': confused,
-    'eyes': eyes,
-    'heart': heart,
-    'hooray': hooray,
-    'laugh': laugh,
-    'rocket': rocket,
-    'total_count': totalCount,
+    '_links': links.toJson(),
+    'author_association': authorAssociation.toJson(),
+    'body': body,
+    'commit_id': commitId,
+    'created_at': createdAt,
+    'diff_hunk': diffHunk,
+    'html_url': htmlUrl,
+    'id': id,
+    if (inReplyToId case final value?) 'in_reply_to_id': value,
+    'line': line,
+    'node_id': nodeId,
+    'original_commit_id': originalCommitId,
+    'original_line': originalLine,
+    'original_position': originalPosition,
+    'original_start_line': originalStartLine,
+    'path': path,
+    'position': position,
+    'pull_request_review_id': pullRequestReviewId,
+    'pull_request_url': pullRequestUrl,
+    'reactions': reactions.toJson(),
+    'side': side.toJson(),
+    'start_line': startLine,
+    'start_side': startSide?.toJson(),
+    if (subjectType case final value?) 'subject_type': value.toJson(),
+    'updated_at': updatedAt,
     'url': url,
+    'user': user?.toJson(),
   };
 }

@@ -3,18 +3,13 @@
 
 part of 'actions.dart';
 
-// actions domain models
-/// Required object value serialized in the `environments[]` wire field.
 class EnvironmentApprovalsEnvironmentsItem implements SdkJsonModel {
   /// The id of the environment.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
   /// The name of the environment.
   final String? name;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
   /// The time that the environment was created, in ISO 8601 format.
   final String? createdAt;

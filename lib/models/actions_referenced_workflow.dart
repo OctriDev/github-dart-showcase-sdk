@@ -3,14 +3,10 @@
 
 part of 'actions.dart';
 
-// actions domain models
 /// A workflow referenced/reused by the initial caller workflow
 class ReferencedWorkflow implements SdkJsonModel {
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Optional `string` value serialized in the `ref` wire field.
   final String? ref;
 
   const ReferencedWorkflow({required this.path, required this.sha, this.ref});

@@ -3,12 +3,9 @@
 
 part of 'shared_security.dart';
 
-// shared_security domain models
 /// The EPSS scores as calculated by the [Exploit Prediction Scoring System](https://www.first.org/epss).
 class SecurityAdvisoryEpss implements SdkJsonModel {
-  /// Optional `number` value serialized in the `percentage` wire field.
   final double? percentage;
-  /// Optional `number` value serialized in the `percentile` wire field.
   final double? percentile;
 
   const SecurityAdvisoryEpss({this.percentage, this.percentile});

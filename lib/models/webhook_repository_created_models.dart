@@ -3,10 +3,7 @@
 
 part of 'webhook_repository_created.dart';
 
-// webhook_repository_created domain models
-/// Typed representation of the `WebhookRepositoryCreated` API schema.
 class WebhookRepositoryCreated implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookRepositoryCreatedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

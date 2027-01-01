@@ -3,10 +3,7 @@
 
 part of 'webhook_branch_protection_configuration_disabled.dart';
 
-// webhook_branch_protection_configuration_disabled domain models
-/// Typed representation of the `WebhookBranchProtectionConfigurationDisabled` API schema.
 class WebhookBranchProtectionConfigurationDisabled implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookBranchProtectionConfigurationDisabledAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

@@ -3,24 +3,16 @@
 
 part of 'apps.dart';
 
-// apps domain models
 /// Authentication token for a GitHub App installed on a user or org.
 class InstallationToken implements SdkJsonModel {
-  /// Required `string` value serialized in the `token` wire field.
   final String token;
-  /// Required `string` value serialized in the `expires_at` wire field.
   final String expiresAt;
   /// The permissions granted to the fine-grained access token.
   final AppPermissions? permissions;
-  /// Optional enumerated value serialized in the `repository_selection` wire field.
   final InstallationTokenRepositorySelection? repositorySelection;
-  /// Optional array value serialized in the `repositories` wire field.
   final List<Repository>? repositories;
-  /// Optional `string` value serialized in the `single_file` wire field.
   final String? singleFile;
-  /// Optional `boolean` value serialized in the `has_multiple_single_files` wire field.
   final bool? hasMultipleSingleFiles;
-  /// Optional array value serialized in the `single_file_paths` wire field.
   final List<String>? singleFilePaths;
 
   const InstallationToken({

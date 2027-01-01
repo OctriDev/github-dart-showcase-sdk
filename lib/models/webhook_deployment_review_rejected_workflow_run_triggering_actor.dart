@@ -3,52 +3,28 @@
 
 part of 'webhook_deployment_review_rejected.dart';
 
-// webhook_deployment_review_rejected domain models
-/// Required object value serialized in the `triggering_actor` wire field.
 class WebhookDeploymentReviewRejectedWorkflowRunTriggeringActor implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookDeploymentReviewRejectedWorkflowRunTriggeringActorType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookDeploymentReviewRejectedWorkflowRunTriggeringActor({
@@ -216,13 +192,9 @@ class WebhookDeploymentReviewRejectedWorkflowRunTriggeringActor implements SdkJs
   };
 }
 
-/// Required object value serialized in the `repo` wire field.
 class WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBaseRepo implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBaseRepo({
@@ -262,13 +234,9 @@ class WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBaseRepo impleme
   };
 }
 
-/// Required object value serialized in the `base` wire field.
 class WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBase implements SdkJsonModel {
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
-  /// Required object value serialized in the `repo` wire field.
   final WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBaseRepo repo;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
 
   const WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBase({
@@ -316,13 +284,9 @@ class WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBase implements 
   };
 }
 
-/// Required object value serialized in the `repo` wire field.
 class WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHeadRepo implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHeadRepo({
@@ -362,13 +326,9 @@ class WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHeadRepo impleme
   };
 }
 
-/// Required object value serialized in the `head` wire field.
 class WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHead implements SdkJsonModel {
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
-  /// Required object value serialized in the `repo` wire field.
   final WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHeadRepo repo;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
 
   const WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHead({
@@ -412,6 +372,120 @@ class WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHead implements 
   Map<String, dynamic> toJson() => {
     'ref': ref,
     'repo': repo.toJson(),
+    'sha': sha,
+  };
+}
+
+class WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItem implements SdkJsonModel {
+  final WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBase base;
+  final WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHead head;
+  final int id;
+  final int number;
+  final String url;
+
+  const WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItem({
+    required this.base,
+    required this.head,
+    required this.id,
+    required this.number,
+    required this.url,
+  });
+
+  WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItem Function({
+    WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBase base,
+    WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHead head,
+    int id,
+    int number,
+    String url,
+  }) get copyWith => _copyWith;
+
+  WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItem _copyWith({
+    Object? base = sdkOmittedValue,
+    Object? head = sdkOmittedValue,
+    Object? id = sdkOmittedValue,
+    Object? number = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+  }) => WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItem(
+    base: identical(
+      base,
+      sdkOmittedValue,
+    ) ? this.base : base as WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBase,
+    head: identical(
+      head,
+      sdkOmittedValue,
+    ) ? this.head : head as WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHead,
+    id: identical(id, sdkOmittedValue) ? this.id : id as int,
+    number: identical(number, sdkOmittedValue) ? this.number : number as int,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String,
+  );
+
+  factory WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItem.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItem(
+    base: sdkRequired<WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBase>(
+      json['base'] != null
+        ? WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBase.fromJson(json['base'] as Map<String, dynamic>)
+        : null,
+      'base',
+    ),
+    head: sdkRequired<WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHead>(
+      json['head'] != null
+        ? WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHead.fromJson(json['head'] as Map<String, dynamic>)
+        : null,
+      'head',
+    ),
+    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+    url: sdkRequired<String>(json['url'] as String?, 'url'),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'base': base.toJson(),
+    'head': head.toJson(),
+    'id': id,
+    'number': number,
+    'url': url,
+  };
+}
+
+class WebhookDeploymentReviewRejectedWorkflowRunReferencedWorkflowsItem implements SdkJsonModel {
+  final String path;
+  final String? ref;
+  final String sha;
+
+  const WebhookDeploymentReviewRejectedWorkflowRunReferencedWorkflowsItem({
+    required this.path,
+    this.ref,
+    required this.sha,
+  });
+
+  WebhookDeploymentReviewRejectedWorkflowRunReferencedWorkflowsItem Function({
+    String path,
+    String? ref,
+    String sha,
+  }) get copyWith => _copyWith;
+
+  WebhookDeploymentReviewRejectedWorkflowRunReferencedWorkflowsItem _copyWith({
+    Object? path = sdkOmittedValue,
+    Object? ref = sdkOmittedValue,
+    Object? sha = sdkOmittedValue,
+  }) => WebhookDeploymentReviewRejectedWorkflowRunReferencedWorkflowsItem(
+    path: identical(path, sdkOmittedValue) ? this.path : path as String,
+    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
+    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+  );
+
+  factory WebhookDeploymentReviewRejectedWorkflowRunReferencedWorkflowsItem.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookDeploymentReviewRejectedWorkflowRunReferencedWorkflowsItem(
+    path: sdkRequired<String>(json['path'] as String?, 'path'),
+    ref: json['ref'] as String?,
+    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'path': path,
+    if (ref case final value?) 'ref': value,
     'sha': sha,
   };
 }

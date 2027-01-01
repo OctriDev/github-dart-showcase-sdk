@@ -3,7 +3,6 @@
 
 part of 'agent_tasks.dart';
 
-// agent_tasks domain models
 /// A GitHub resource (pull request, issue, etc.)
 class AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId implements SdkJsonModel {
   /// GitHub resource ID
@@ -81,29 +80,16 @@ sealed class AgentTasksListTasksForRepoResponseTasksItemArtifactsItemData extend
   const AgentTasksListTasksForRepoResponseTasksItemArtifactsItemData();
   factory AgentTasksListTasksForRepoResponseTasksItemArtifactsItemData.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithIdModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRef.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRefModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<AgentTasksListTasksForRepoResponseTasksItemArtifactsItemData>(json, [
+        () => AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithIdModel(
+          AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId.fromJson(json)
+        ),
+        () => AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRefModel(
+          AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRef.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithIdModel(
-        AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRefModel(
-        AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRef.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for AgentTasksListTasksForRepoResponseTasksItemArtifactsItemData");
   }
 }

@@ -3,16 +3,10 @@
 
 part of 'issues_review.dart';
 
-// issues_review domain models
-/// Required object value serialized in the `dismissed_review` wire field.
 class ReviewDismissedIssueEventDismissedReview implements SdkJsonModel {
-  /// Required `string` value serialized in the `state` wire field.
   final String state;
-  /// Required `integer` value serialized in the `review_id` wire field.
   final int reviewId;
-  /// Required `string` value serialized in the `dismissal_message` wire field.
   final String? dismissalMessage;
-  /// Optional `string` value serialized in the `dismissal_commit_id` wire field.
   final String? dismissalCommitId;
 
   const ReviewDismissedIssueEventDismissedReview({
@@ -66,27 +60,19 @@ class ReviewDismissedIssueEventDismissedReview implements SdkJsonModel {
 
 /// Review Dismissed Issue Event
 class ReviewDismissedIssueEvent implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
   /// A GitHub user.
   final SimpleUser actor;
-  /// Required `string` value serialized in the `event` wire field.
   final String event;
-  /// Required `string` value serialized in the `commit_id` wire field.
   final String? commitId;
-  /// Required `string` value serialized in the `commit_url` wire field.
   final String? commitUrl;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final NullableIntegration? performedViaGithubApp;
-  /// Required object value serialized in the `dismissed_review` wire field.
   final ReviewDismissedIssueEventDismissedReview dismissedReview;
 
   const ReviewDismissedIssueEvent({
@@ -185,21 +171,14 @@ class ReviewDismissedIssueEvent implements SdkJsonModel {
 
 /// Review Requested Issue Event
 class ReviewRequestedIssueEvent implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
   /// A GitHub user.
   final SimpleUser actor;
-  /// Required `string` value serialized in the `event` wire field.
   final String event;
-  /// Required `string` value serialized in the `commit_id` wire field.
   final String? commitId;
-  /// Required `string` value serialized in the `commit_url` wire field.
   final String? commitUrl;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
@@ -322,21 +301,14 @@ class ReviewRequestedIssueEvent implements SdkJsonModel {
 
 /// Review Request Removed Issue Event
 class ReviewRequestRemovedIssueEvent implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
   /// A GitHub user.
   final SimpleUser actor;
-  /// Required `string` value serialized in the `event` wire field.
   final String event;
-  /// Required `string` value serialized in the `commit_id` wire field.
   final String? commitId;
-  /// Required `string` value serialized in the `commit_url` wire field.
   final String? commitUrl;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps

@@ -3,30 +3,16 @@
 
 part of 'orgs_orgs.dart';
 
-// orgs_orgs domain models
 sealed class OrgsUpdateUnprocessableEntityError extends SdkUnion {
   const OrgsUpdateUnprocessableEntityError();
   factory OrgsUpdateUnprocessableEntityError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ValidationError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return OrgsUpdateUnprocessableEntityErrorValidation(value); }
-      } catch (_) {}
-      try {
-        final value = ValidationErrorSimple.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return OrgsUpdateUnprocessableEntityErrorValidationSimple(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<OrgsUpdateUnprocessableEntityError>(json, [
+        () => OrgsUpdateUnprocessableEntityErrorValidation(ValidationError.fromJson(json)),
+        () => OrgsUpdateUnprocessableEntityErrorValidationSimple(ValidationErrorSimple.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return OrgsUpdateUnprocessableEntityErrorValidation(ValidationError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return OrgsUpdateUnprocessableEntityErrorValidationSimple(
-        ValidationErrorSimple.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for OrgsUpdateUnprocessableEntityError");
   }
 }

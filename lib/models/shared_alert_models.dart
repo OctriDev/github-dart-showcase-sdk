@@ -3,7 +3,6 @@
 
 part of 'shared_alert.dart';
 
-// shared_alert domain models
 // AlertCreatedAt = String
 
 // AlertDismissedAt = String

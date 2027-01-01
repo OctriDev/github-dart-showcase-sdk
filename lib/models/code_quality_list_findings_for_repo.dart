@@ -3,7 +3,6 @@
 
 part of 'code_quality.dart';
 
-// code_quality domain models
 final class CodeQualityListFindingsForRepoState {
 
   final String value;

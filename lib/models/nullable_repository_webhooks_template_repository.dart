@@ -3,168 +3,86 @@
 
 part of 'nullable.dart';
 
-// nullable domain models
-/// Optional object value serialized in the `template_repository` wire field.
 class NullableRepositoryWebhooksTemplateRepository implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `full_name` wire field.
   final String? fullName;
-  /// Optional object value serialized in the `owner` wire field.
   final NullableRepositoryWebhooksTemplateRepositoryOwner? owner;
-  /// Optional `boolean` value serialized in the `private` wire field.
   final bool? private;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `boolean` value serialized in the `fork` wire field.
   final bool? fork;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `archive_url` wire field.
   final String? archiveUrl;
-  /// Optional `string` value serialized in the `assignees_url` wire field.
   final String? assigneesUrl;
-  /// Optional `string` value serialized in the `blobs_url` wire field.
   final String? blobsUrl;
-  /// Optional `string` value serialized in the `branches_url` wire field.
   final String? branchesUrl;
-  /// Optional `string` value serialized in the `collaborators_url` wire field.
   final String? collaboratorsUrl;
-  /// Optional `string` value serialized in the `comments_url` wire field.
   final String? commentsUrl;
-  /// Optional `string` value serialized in the `commits_url` wire field.
   final String? commitsUrl;
-  /// Optional `string` value serialized in the `compare_url` wire field.
   final String? compareUrl;
-  /// Optional `string` value serialized in the `contents_url` wire field.
   final String? contentsUrl;
-  /// Optional `string` value serialized in the `contributors_url` wire field.
   final String? contributorsUrl;
-  /// Optional `string` value serialized in the `deployments_url` wire field.
   final String? deploymentsUrl;
-  /// Optional `string` value serialized in the `downloads_url` wire field.
   final String? downloadsUrl;
-  /// Optional `string` value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `string` value serialized in the `forks_url` wire field.
   final String? forksUrl;
-  /// Optional `string` value serialized in the `git_commits_url` wire field.
   final String? gitCommitsUrl;
-  /// Optional `string` value serialized in the `git_refs_url` wire field.
   final String? gitRefsUrl;
-  /// Optional `string` value serialized in the `git_tags_url` wire field.
   final String? gitTagsUrl;
-  /// Optional `string` value serialized in the `git_url` wire field.
   final String? gitUrl;
-  /// Optional `string` value serialized in the `issue_comment_url` wire field.
   final String? issueCommentUrl;
-  /// Optional `string` value serialized in the `issue_events_url` wire field.
   final String? issueEventsUrl;
-  /// Optional `string` value serialized in the `issues_url` wire field.
   final String? issuesUrl;
-  /// Optional `string` value serialized in the `keys_url` wire field.
   final String? keysUrl;
-  /// Optional `string` value serialized in the `labels_url` wire field.
   final String? labelsUrl;
-  /// Optional `string` value serialized in the `languages_url` wire field.
   final String? languagesUrl;
-  /// Optional `string` value serialized in the `merges_url` wire field.
   final String? mergesUrl;
-  /// Optional `string` value serialized in the `milestones_url` wire field.
   final String? milestonesUrl;
-  /// Optional `string` value serialized in the `notifications_url` wire field.
   final String? notificationsUrl;
-  /// Optional `string` value serialized in the `pulls_url` wire field.
   final String? pullsUrl;
-  /// Optional `string` value serialized in the `releases_url` wire field.
   final String? releasesUrl;
-  /// Optional `string` value serialized in the `ssh_url` wire field.
   final String? sshUrl;
-  /// Optional `string` value serialized in the `stargazers_url` wire field.
   final String? stargazersUrl;
-  /// Optional `string` value serialized in the `statuses_url` wire field.
   final String? statusesUrl;
-  /// Optional `string` value serialized in the `subscribers_url` wire field.
   final String? subscribersUrl;
-  /// Optional `string` value serialized in the `subscription_url` wire field.
   final String? subscriptionUrl;
-  /// Optional `string` value serialized in the `tags_url` wire field.
   final String? tagsUrl;
-  /// Optional `string` value serialized in the `teams_url` wire field.
   final String? teamsUrl;
-  /// Optional `string` value serialized in the `trees_url` wire field.
   final String? treesUrl;
-  /// Optional `string` value serialized in the `clone_url` wire field.
   final String? cloneUrl;
-  /// Optional `string` value serialized in the `mirror_url` wire field.
   final String? mirrorUrl;
-  /// Optional `string` value serialized in the `hooks_url` wire field.
   final String? hooksUrl;
-  /// Optional `string` value serialized in the `svn_url` wire field.
   final String? svnUrl;
-  /// Optional `string` value serialized in the `homepage` wire field.
   final String? homepage;
-  /// Optional `string` value serialized in the `language` wire field.
   final String? language;
-  /// Optional `integer` value serialized in the `forks_count` wire field.
   final int? forksCount;
-  /// Optional `integer` value serialized in the `stargazers_count` wire field.
   final int? stargazersCount;
-  /// Optional `integer` value serialized in the `watchers_count` wire field.
   final int? watchersCount;
-  /// Optional `integer` value serialized in the `size` wire field.
   final int? size;
-  /// Optional `string` value serialized in the `default_branch` wire field.
   final String? defaultBranch;
-  /// Optional `integer` value serialized in the `open_issues_count` wire field.
   final int? openIssuesCount;
-  /// Optional `boolean` value serialized in the `is_template` wire field.
   final bool? isTemplate;
-  /// Optional array value serialized in the `topics` wire field.
   final List<String>? topics;
-  /// Optional `boolean` value serialized in the `has_issues` wire field.
   final bool? hasIssues;
-  /// Optional `boolean` value serialized in the `has_projects` wire field.
   final bool? hasProjects;
-  /// Optional `boolean` value serialized in the `has_wiki` wire field.
   final bool? hasWiki;
-  /// Optional `boolean` value serialized in the `has_pages` wire field.
   final bool? hasPages;
-  /// Optional `boolean` value serialized in the `has_downloads` wire field.
   final bool? hasDownloads;
-  /// Optional `boolean` value serialized in the `archived` wire field.
   final bool? archived;
-  /// Optional `boolean` value serialized in the `disabled` wire field.
   final bool? disabled;
-  /// Optional `string` value serialized in the `visibility` wire field.
   final String? visibility;
-  /// Optional `string` value serialized in the `pushed_at` wire field.
   final String? pushedAt;
-  /// Optional `string` value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `string` value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Optional object value serialized in the `permissions` wire field.
   final NullableRepositoryWebhooksTemplateRepositoryPermissions? permissions;
-  /// Optional `boolean` value serialized in the `allow_rebase_merge` wire field.
   final bool? allowRebaseMerge;
-  /// Optional `string` value serialized in the `temp_clone_token` wire field.
   final String? tempCloneToken;
-  /// Optional `boolean` value serialized in the `allow_squash_merge` wire field.
   final bool? allowSquashMerge;
-  /// Optional `boolean` value serialized in the `allow_auto_merge` wire field.
   final bool? allowAutoMerge;
-  /// Optional `boolean` value serialized in the `delete_branch_on_merge` wire field.
   final bool? deleteBranchOnMerge;
-  /// Optional `boolean` value serialized in the `allow_update_branch` wire field.
   final bool? allowUpdateBranch;
-  /// Optional `boolean` value serialized in the `use_squash_pr_title_as_default` wire field.
   final bool? useSquashPrTitleAsDefault;
   /// The default value for a squash merge commit title:
   /// - `PR_TITLE` - default to the pull request's title.
@@ -186,11 +104,8 @@ class NullableRepositoryWebhooksTemplateRepository implements SdkJsonModel {
   /// - `PR_BODY` - default to the pull request's body.
   /// - `BLANK` - default to a blank commit message.
   final NullableRepositoryWebhooksTemplateRepositoryMergeCommitMessage? mergeCommitMessage;
-  /// Optional `boolean` value serialized in the `allow_merge_commit` wire field.
   final bool? allowMergeCommit;
-  /// Optional `integer` value serialized in the `subscribers_count` wire field.
   final int? subscribersCount;
-  /// Optional `integer` value serialized in the `network_count` wire field.
   final int? networkCount;
 
   const NullableRepositoryWebhooksTemplateRepository({

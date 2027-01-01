@@ -3,10 +3,7 @@
 
 part of 'issues_timeline.dart';
 
-// issues_timeline domain models
-/// Required object value serialized in the `html` wire field.
 class TimelineReviewedEventLinksHtml implements SdkJsonModel {
-  /// Required `string` value serialized in the `href` wire field.
   final String href;
 
   const TimelineReviewedEventLinksHtml({required this.href});
@@ -28,9 +25,7 @@ class TimelineReviewedEventLinksHtml implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `pull_request` wire field.
 class TimelineReviewedEventLinksPullRequest implements SdkJsonModel {
-  /// Required `string` value serialized in the `href` wire field.
   final String href;
 
   const TimelineReviewedEventLinksPullRequest({required this.href});
@@ -54,11 +49,8 @@ class TimelineReviewedEventLinksPullRequest implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class TimelineReviewedEventLinks implements SdkJsonModel {
-  /// Required object value serialized in the `html` wire field.
   final TimelineReviewedEventLinksHtml html;
-  /// Required object value serialized in the `pull_request` wire field.
   final TimelineReviewedEventLinksPullRequest pullRequest;
 
   const TimelineReviewedEventLinks({required this.html, required this.pullRequest});
@@ -101,33 +93,23 @@ class TimelineReviewedEventLinks implements SdkJsonModel {
 
 /// Timeline Reviewed Event
 class TimelineReviewedEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `event` wire field.
   final String event;
   /// Unique identifier of the review
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// A GitHub user.
   final SimpleUser user;
   /// The text of the review.
   final String? body;
-  /// Required `string` value serialized in the `state` wire field.
   final String state;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `pull_request_url` wire field.
   final String pullRequestUrl;
-  /// Required object value serialized in the `_links` wire field.
   final TimelineReviewedEventLinks links;
-  /// Optional `date-time`-formatted value serialized in the `submitted_at` wire field.
   final String? submittedAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
   /// A commit SHA for the review.
   final String commitId;
-  /// Optional `string` value serialized in the `body_html` wire field.
   final String? bodyHtml;
-  /// Optional `string` value serialized in the `body_text` wire field.
   final String? bodyText;
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;

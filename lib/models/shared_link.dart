@@ -3,10 +3,8 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// Hypermedia Link
 class Link implements SdkJsonModel {
-  /// Required `string` value serialized in the `href` wire field.
   final String href;
 
   const Link({required this.href});

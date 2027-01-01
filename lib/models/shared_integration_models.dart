@@ -3,18 +3,12 @@
 
 part of 'shared_integration.dart';
 
-// shared_integration domain models
 /// The set of permissions for the GitHub app
 class IntegrationPermissions implements SdkJsonModel {
-  /// Optional `string` value serialized in the `issues` wire field.
   final String? issues;
-  /// Optional `string` value serialized in the `checks` wire field.
   final String? checks;
-  /// Optional `string` value serialized in the `metadata` wire field.
   final String? metadata;
-  /// Optional `string` value serialized in the `contents` wire field.
   final String? contents;
-  /// Optional `string` value serialized in the `deployments` wire field.
   final String? deployments;
   final Map<String, dynamic> additionalProperties;
 
@@ -81,23 +75,15 @@ class Integration implements SdkJsonModel {
   final int id;
   /// The slug name of the GitHub app
   final String? slug;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Optional `string` value serialized in the `client_id` wire field.
   final String? clientId;
-  /// Required API value serialized in the `owner` wire field.
   final IntegrationOwner owner;
   /// The name of the GitHub app
   final String name;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `uri`-formatted value serialized in the `external_url` wire field.
   final String externalUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// The set of permissions for the GitHub app
   final IntegrationPermissions permissions;
@@ -223,17 +209,12 @@ sealed class IntegrationOwner extends SdkUnion {
   const IntegrationOwner();
   factory IntegrationOwner.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = SimpleUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IntegrationOwnerSimpleUser(value); }
-      } catch (_) {}
-      try {
-        final value = Enterprise.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IntegrationOwnerEnterprise(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<IntegrationOwner>(json, [
+        () => IntegrationOwnerSimpleUser(SimpleUser.fromJson(json)),
+        () => IntegrationOwnerEnterprise(Enterprise.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return IntegrationOwnerSimpleUser(SimpleUser.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return IntegrationOwnerEnterprise(Enterprise.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     throw FormatException("No variant matched for IntegrationOwner");
   }
 }

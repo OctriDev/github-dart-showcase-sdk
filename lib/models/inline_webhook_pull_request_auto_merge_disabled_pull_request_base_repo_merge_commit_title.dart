@@ -32,7 +32,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestBaseRepoMergeCommitTit
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestBaseRepoOwnerType {
 
   final String value;
@@ -141,7 +140,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestBaseRepoSquashMergeCom
 
 }
 
-/// Required enumerated value serialized in the `visibility` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestBaseRepoVisibility {
 
   final String value;
@@ -167,7 +165,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestBaseRepoVisibility {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestBaseUserType {
 
   final String value;
@@ -250,7 +247,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoMergeCommitTit
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoOwnerType {
 
   final String value;

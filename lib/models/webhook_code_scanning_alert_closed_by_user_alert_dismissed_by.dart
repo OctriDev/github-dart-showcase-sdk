@@ -3,52 +3,28 @@
 
 part of 'webhook_code_scanning_alert_closed_by_user.dart';
 
-// webhook_code_scanning_alert_closed_by_user domain models
-/// Required object value serialized in the `dismissed_by` wire field.
 class WebhookCodeScanningAlertClosedByUserAlertDismissedBy implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookCodeScanningAlertClosedByUserAlertDismissedByType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookCodeScanningAlertClosedByUserAlertDismissedBy({
@@ -216,17 +192,11 @@ class WebhookCodeScanningAlertClosedByUserAlertDismissedBy implements SdkJsonMod
   };
 }
 
-/// Optional object value serialized in the `location` wire field.
 class WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceLocation implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `end_column` wire field.
   final int? endColumn;
-  /// Optional `integer` value serialized in the `end_line` wire field.
   final int? endLine;
-  /// Optional `string` value serialized in the `path` wire field.
   final String? path;
-  /// Optional `integer` value serialized in the `start_column` wire field.
   final int? startColumn;
-  /// Optional `integer` value serialized in the `start_line` wire field.
   final int? startLine;
 
   const WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceLocation({
@@ -278,9 +248,7 @@ class WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceLocation implem
   };
 }
 
-/// Optional object value serialized in the `message` wire field.
 class WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceMessage implements SdkJsonModel {
-  /// Optional `string` value serialized in the `text` wire field.
   final String? text;
 
   const WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceMessage({this.text});
@@ -304,23 +272,18 @@ class WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceMessage impleme
   };
 }
 
-/// Optional object value serialized in the `most_recent_instance` wire field.
 class WebhookCodeScanningAlertClosedByUserAlertMostRecentInstance implements SdkJsonModel {
   /// Identifies the configuration under which the analysis was executed. For example, in GitHub Actions this includes
   /// the workflow filename and job name.
   final String analysisKey;
   /// Identifies the configuration under which the analysis was executed.
   final String? category;
-  /// Optional array value serialized in the `classifications` wire field.
   final List<String>? classifications;
-  /// Optional `string` value serialized in the `commit_sha` wire field.
   final String? commitSha;
   /// Identifies the variable values associated with the environment in which the analysis that generated this alert
   /// instance was performed, such as the language that was analyzed.
   final String environment;
-  /// Optional object value serialized in the `location` wire field.
   final WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceLocation? location;
-  /// Optional object value serialized in the `message` wire field.
   final WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceMessage? message;
   /// The full Git reference, formatted as `refs/heads/&lt;branch name&gt;`.
   final String ref;
@@ -418,5 +381,91 @@ class WebhookCodeScanningAlertClosedByUserAlertMostRecentInstance implements Sdk
     if (message case final value?) 'message': value.toJson(),
     'ref': ref,
     'state': state.toJson(),
+  };
+}
+
+class WebhookCodeScanningAlertClosedByUserAlertRule implements SdkJsonModel {
+  /// A short description of the rule used to detect the alert.
+  final String description;
+  final String? fullDescription;
+  final String? help;
+  /// A link to the documentation for the rule used to detect the alert.
+  final String? helpUri;
+  /// A unique identifier for the rule used to detect the alert.
+  final String id;
+  final String? name;
+  /// The severity of the alert.
+  final WebhookCodeScanningAlertClosedByUserAlertRuleSeverity? severity;
+  final List<String>? tags;
+
+  const WebhookCodeScanningAlertClosedByUserAlertRule({
+    required this.description,
+    this.fullDescription,
+    this.help,
+    this.helpUri,
+    required this.id,
+    this.name,
+    required this.severity,
+    this.tags,
+  });
+
+  WebhookCodeScanningAlertClosedByUserAlertRule Function({
+    String description,
+    String? fullDescription,
+    String? help,
+    String? helpUri,
+    String id,
+    String? name,
+    WebhookCodeScanningAlertClosedByUserAlertRuleSeverity? severity,
+    List<String>? tags,
+  }) get copyWith => _copyWith;
+
+  WebhookCodeScanningAlertClosedByUserAlertRule _copyWith({
+    Object? description = sdkOmittedValue,
+    Object? fullDescription = sdkOmittedValue,
+    Object? help = sdkOmittedValue,
+    Object? helpUri = sdkOmittedValue,
+    Object? id = sdkOmittedValue,
+    Object? name = sdkOmittedValue,
+    Object? severity = sdkOmittedValue,
+    Object? tags = sdkOmittedValue,
+  }) => WebhookCodeScanningAlertClosedByUserAlertRule(
+    description: identical(description, sdkOmittedValue) ? this.description : description as String,
+    fullDescription: identical(fullDescription, sdkOmittedValue) ? this.fullDescription : fullDescription as String?,
+    help: identical(help, sdkOmittedValue) ? this.help : help as String?,
+    helpUri: identical(helpUri, sdkOmittedValue) ? this.helpUri : helpUri as String?,
+    id: identical(id, sdkOmittedValue) ? this.id : id as String,
+    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+    severity: identical(
+      severity,
+      sdkOmittedValue,
+    ) ? this.severity : severity as WebhookCodeScanningAlertClosedByUserAlertRuleSeverity?,
+    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
+  );
+
+  factory WebhookCodeScanningAlertClosedByUserAlertRule.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookCodeScanningAlertClosedByUserAlertRule(
+    description: sdkRequired<String>(json['description'] as String?, 'description'),
+    fullDescription: json['full_description'] as String?,
+    help: json['help'] as String?,
+    helpUri: json['help_uri'] as String?,
+    id: sdkRequired<String>(json['id'] as String?, 'id'),
+    name: json['name'] as String?,
+    severity: json['severity'] != null
+      ? WebhookCodeScanningAlertClosedByUserAlertRuleSeverity.fromJson(json['severity'] as String)
+      : null,
+    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'description': description,
+    if (fullDescription case final value?) 'full_description': value,
+    if (help case final value?) 'help': value,
+    if (helpUri case final value?) 'help_uri': value,
+    'id': id,
+    if (name case final value?) 'name': value,
+    'severity': severity?.toJson(),
+    if (tags case final value?) 'tags': value,
   };
 }

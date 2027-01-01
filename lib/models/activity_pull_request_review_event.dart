@@ -3,10 +3,7 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Required object value serialized in the `html` wire field.
 class PullRequestReviewEventReviewLinksHtml implements SdkJsonModel {
-  /// Required `string` value serialized in the `href` wire field.
   final String href;
 
   const PullRequestReviewEventReviewLinksHtml({required this.href});
@@ -30,9 +27,7 @@ class PullRequestReviewEventReviewLinksHtml implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `pull_request` wire field.
 class PullRequestReviewEventReviewLinksPullRequest implements SdkJsonModel {
-  /// Required `string` value serialized in the `href` wire field.
   final String href;
 
   const PullRequestReviewEventReviewLinksPullRequest({required this.href});
@@ -56,11 +51,8 @@ class PullRequestReviewEventReviewLinksPullRequest implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `_links` wire field.
 class PullRequestReviewEventReviewLinks implements SdkJsonModel {
-  /// Required object value serialized in the `html` wire field.
   final PullRequestReviewEventReviewLinksHtml html;
-  /// Required object value serialized in the `pull_request` wire field.
   final PullRequestReviewEventReviewLinksPullRequest pullRequest;
 
   const PullRequestReviewEventReviewLinks({required this.html, required this.pullRequest});
@@ -104,29 +96,18 @@ class PullRequestReviewEventReviewLinks implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `review` wire field.
 class PullRequestReviewEventReview implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
   /// A GitHub user.
   final NullableSimpleUser? user;
-  /// Optional `string` value serialized in the `body` wire field.
   final String? body;
-  /// Optional `string` value serialized in the `commit_id` wire field.
   final String? commitId;
-  /// Optional `string` value serialized in the `submitted_at` wire field.
   final String? submittedAt;
-  /// Optional `string` value serialized in the `state` wire field.
   final String? state;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `uri`-formatted value serialized in the `pull_request_url` wire field.
   final String? pullRequestUrl;
-  /// Optional object value serialized in the `_links` wire field.
   final PullRequestReviewEventReviewLinks? links;
-  /// Optional `string` value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const PullRequestReviewEventReview({
@@ -216,13 +197,9 @@ class PullRequestReviewEventReview implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PullRequestReviewEvent` API schema.
 class PullRequestReviewEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `action` wire field.
   final String action;
-  /// Required object value serialized in the `review` wire field.
   final PullRequestReviewEventReview review;
-  /// Required object value serialized in the `pull_request` wire field.
   final PullRequestMinimal pullRequest;
 
   const PullRequestReviewEvent({required this.action, required this.review, required this.pullRequest});

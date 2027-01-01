@@ -3,8 +3,6 @@
 
 part of 'actions_actions_artifact.dart';
 
-// actions_actions_artifact domain models
-/// Typed representation of the `ActionsArtifactAndLogRetention` API schema.
 class ActionsArtifactAndLogRetention implements SdkJsonModel {
   /// The number of days to retain checks, workflow runs, commit statuses, artifacts, and logs
   final int days;
@@ -28,7 +26,6 @@ class ActionsArtifactAndLogRetention implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ActionsArtifactAndLogRetentionResponse` API schema.
 class ActionsArtifactAndLogRetentionResponse implements SdkJsonModel {
   /// The number of days checks, workflow runs, commit statuses, artifacts, and logs are retained
   final int days;

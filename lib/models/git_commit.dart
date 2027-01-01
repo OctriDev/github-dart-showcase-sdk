@@ -3,7 +3,6 @@
 
 part of 'git.dart';
 
-// git domain models
 /// Identifying information for the git-user
 class GitCommitAuthor implements SdkJsonModel {
   /// Timestamp of the commit
@@ -78,11 +77,9 @@ class GitCommitCommitter implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `tree` wire field.
 class GitCommitTree implements SdkJsonModel {
   /// SHA for the commit
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const GitCommitTree({required this.sha, required this.url});
@@ -106,17 +103,11 @@ class GitCommitTree implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `verification` wire field.
 class GitCommitVerification implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `verified` wire field.
   final bool verified;
-  /// Required `string` value serialized in the `reason` wire field.
   final String reason;
-  /// Required `string` value serialized in the `signature` wire field.
   final String? signature;
-  /// Required `string` value serialized in the `payload` wire field.
   final String? payload;
-  /// Required `string` value serialized in the `verified_at` wire field.
   final String? verifiedAt;
 
   const GitCommitVerification({
@@ -167,13 +158,10 @@ class GitCommitVerification implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `parents[]` wire field.
 class GitCommitParentsItem implements SdkJsonModel {
   /// SHA for the commit
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
 
   const GitCommitParentsItem({required this.sha, required this.url, required this.htmlUrl});
@@ -208,9 +196,7 @@ class GitCommitParentsItem implements SdkJsonModel {
 class GitCommit implements SdkJsonModel {
   /// SHA for the commit
   final String sha;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
   /// Identifying information for the git-user
   final GitCommitAuthor author;
@@ -218,13 +204,9 @@ class GitCommit implements SdkJsonModel {
   final GitCommitCommitter committer;
   /// Message describing the purpose of the commit
   final String message;
-  /// Required object value serialized in the `tree` wire field.
   final GitCommitTree tree;
-  /// Required array value serialized in the `parents` wire field.
   final List<GitCommitParentsItem> parents;
-  /// Required object value serialized in the `verification` wire field.
   final GitCommitVerification verification;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
 
   const GitCommit({

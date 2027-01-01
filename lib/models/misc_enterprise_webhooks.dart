@@ -3,30 +3,24 @@
 
 part of 'misc.dart';
 
-// misc domain models
 /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
 /// on an enterprise account or an organization that's part of an enterprise account. For more information,
 /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
 class EnterpriseWebhooks implements SdkJsonModel {
   /// A short description of the enterprise.
   final String? description;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// The enterprise's website URL.
   final String? websiteUrl;
   /// Unique identifier of the enterprise
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// The name of the enterprise.
   final String name;
   /// The slug url identifier for the enterprise.
   final String slug;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String avatarUrl;
 
   const EnterpriseWebhooks({

@@ -3,8 +3,6 @@
 
 part of 'code_scanning_code_scanning_sarifs.dart';
 
-// code_scanning_code_scanning_sarifs domain models
-/// Typed representation of the `CodeScanningSarifsReceipt` API schema.
 class CodeScanningSarifsReceipt implements SdkJsonModel {
   /// An identifier for the upload.
   final String? id;
@@ -35,7 +33,6 @@ class CodeScanningSarifsReceipt implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CodeScanningSarifsStatus` API schema.
 class CodeScanningSarifsStatus implements SdkJsonModel {
   /// `pending` files have not yet been processed, while `complete` means results from the SARIF have been stored.
   /// `failed` files have either not been processed at all, or could only be partially processed.

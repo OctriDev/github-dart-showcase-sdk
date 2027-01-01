@@ -3,14 +3,10 @@
 
 part of 'misc.dart';
 
-// misc domain models
 /// New requested permissions, categorized by type of permission.
 class PersonalAccessTokenRequestPermissionsAdded implements SdkJsonModel {
-  /// Optional object value serialized in the `organization` wire field.
   final Map<String, String>? organization;
-  /// Optional object value serialized in the `repository` wire field.
   final Map<String, String>? repository;
-  /// Optional object value serialized in the `other` wire field.
   final Map<String, String>? other;
 
   const PersonalAccessTokenRequestPermissionsAdded({this.organization, this.repository, this.other});
@@ -55,11 +51,8 @@ class PersonalAccessTokenRequestPermissionsAdded implements SdkJsonModel {
 /// Requested permissions that elevate access for a previously approved request for access, categorized by type of
 /// permission.
 class PersonalAccessTokenRequestPermissionsUpgraded implements SdkJsonModel {
-  /// Optional object value serialized in the `organization` wire field.
   final Map<String, String>? organization;
-  /// Optional object value serialized in the `repository` wire field.
   final Map<String, String>? repository;
-  /// Optional object value serialized in the `other` wire field.
   final Map<String, String>? other;
 
   const PersonalAccessTokenRequestPermissionsUpgraded({this.organization, this.repository, this.other});
@@ -104,11 +97,8 @@ class PersonalAccessTokenRequestPermissionsUpgraded implements SdkJsonModel {
 /// Permissions requested, categorized by type of permission. This field incorporates `permissions_added` and
 /// `permissions_upgraded`.
 class PersonalAccessTokenRequestPermissionsResult implements SdkJsonModel {
-  /// Optional object value serialized in the `organization` wire field.
   final Map<String, String>? organization;
-  /// Optional object value serialized in the `repository` wire field.
   final Map<String, String>? repository;
-  /// Optional object value serialized in the `other` wire field.
   final Map<String, String>? other;
 
   const PersonalAccessTokenRequestPermissionsResult({this.organization, this.repository, this.other});
@@ -150,15 +140,12 @@ class PersonalAccessTokenRequestPermissionsResult implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `repositories[]` wire field.
 class PersonalAccessTokenRequestRepositoriesItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `full_name` wire field.
   final String fullName;
   /// Unique identifier of the repository
   final int id;
   /// The name of the repository.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// Whether the repository is private or public.
   final bool private;

@@ -3,7 +3,6 @@
 
 part of 'repos_page.dart';
 
-// repos_page domain models
 /// The configuration for GitHub Pages for a repository.
 class Page implements SdkJsonModel {
   /// The API address for accessing this Page resource.
@@ -22,13 +21,11 @@ class Page implements SdkJsonModel {
   final String? htmlUrl;
   /// The process in which the Page will be built.
   final PageBuildType? buildType;
-  /// Optional object value serialized in the `source` wire field.
   final PagesSourceHash? source;
   /// Whether the GitHub Pages site is publicly visible. If set to `true`, the site is accessible to anyone on the
   /// internet. If set to `false`, the site will only be accessible to users who have at least `read` access to the
   /// repository that published the site.
   final bool public;
-  /// Optional object value serialized in the `https_certificate` wire field.
   final PagesHttpsCertificate? httpsCertificate;
   /// Whether https is enabled on the domain
   final bool? httpsEnforced;
@@ -136,9 +133,7 @@ class Page implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `error` wire field.
 class PageBuildError implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String? message;
 
   const PageBuildError({required this.message});
@@ -161,21 +156,14 @@ class PageBuildError implements SdkJsonModel {
 
 /// Page Build
 class PageBuild implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `status` wire field.
   final String status;
-  /// Required object value serialized in the `error` wire field.
   final PageBuildError error;
   /// A GitHub user.
   final NullableSimpleUser? pusher;
-  /// Required `string` value serialized in the `commit` wire field.
   final String commit;
-  /// Required `integer` value serialized in the `duration` wire field.
   final int duration;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const PageBuild({
@@ -249,9 +237,7 @@ class PageBuild implements SdkJsonModel {
 
 /// Page Build Status
 class PageBuildStatus implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `status` wire field.
   final String status;
 
   const PageBuildStatus({required this.url, required this.status});

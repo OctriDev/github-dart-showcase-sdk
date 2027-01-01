@@ -3,10 +3,7 @@
 
 part of 'webhook_dependabot_alert_assignees_changed.dart';
 
-// webhook_dependabot_alert_assignees_changed domain models
-/// Typed representation of the `WebhookDependabotAlertAssigneesChanged` API schema.
 class WebhookDependabotAlertAssigneesChanged implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDependabotAlertAssigneesChangedAction action;
   /// A Dependabot alert.
   final DependabotAlert alert;

@@ -3,12 +3,8 @@
 
 part of 'actions_actions_policy.dart';
 
-// actions_actions_policy domain models
-/// Optional API value serialized in the `conditions` wire field.
 class ActionsPolicyOrgConditionsWithRepositoryName implements SdkJsonModel {
-  /// Required object value serialized in the `repository_name` wire field.
   final RepositoryRulesetConditionsRepositoryNameTargetRepositoryName repositoryName;
-  /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath;
 
   const ActionsPolicyOrgConditionsWithRepositoryName({required this.repositoryName, this.workflowPath});
@@ -52,11 +48,8 @@ class ActionsPolicyOrgConditionsWithRepositoryName implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `conditions` wire field.
 class ActionsPolicyOrgConditionsWithRepositoryId implements SdkJsonModel {
-  /// Required object value serialized in the `repository_id` wire field.
   final RepositoryRulesetConditionsRepositoryIdTargetRepositoryId repositoryId;
-  /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath;
 
   const ActionsPolicyOrgConditionsWithRepositoryId({required this.repositoryId, this.workflowPath});
@@ -100,11 +93,8 @@ class ActionsPolicyOrgConditionsWithRepositoryId implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `conditions` wire field.
 class ActionsPolicyOrgConditionsWithRepositoryProperty implements SdkJsonModel {
-  /// Required object value serialized in the `repository_property` wire field.
   final RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty repositoryProperty;
-  /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath;
 
   const ActionsPolicyOrgConditionsWithRepositoryProperty({required this.repositoryProperty, this.workflowPath});
@@ -155,36 +145,19 @@ sealed class ActionsPolicyOrgConditions extends SdkUnion {
   const ActionsPolicyOrgConditions();
   factory ActionsPolicyOrgConditions.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ActionsPolicyOrgConditionsWithRepositoryName.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ActionsPolicyOrgConditionsWithRepositoryNameModel(value); }
-      } catch (_) {}
-      try {
-        final value = ActionsPolicyOrgConditionsWithRepositoryId.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ActionsPolicyOrgConditionsWithRepositoryIdModel(value); }
-      } catch (_) {}
-      try {
-        final value = ActionsPolicyOrgConditionsWithRepositoryProperty.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ActionsPolicyOrgConditionsWithRepositoryPropertyModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<ActionsPolicyOrgConditions>(json, [
+        () => ActionsPolicyOrgConditionsWithRepositoryNameModel(
+          ActionsPolicyOrgConditionsWithRepositoryName.fromJson(json)
+        ),
+        () => ActionsPolicyOrgConditionsWithRepositoryIdModel(
+          ActionsPolicyOrgConditionsWithRepositoryId.fromJson(json)
+        ),
+        () => ActionsPolicyOrgConditionsWithRepositoryPropertyModel(
+          ActionsPolicyOrgConditionsWithRepositoryProperty.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ActionsPolicyOrgConditionsWithRepositoryNameModel(
-        ActionsPolicyOrgConditionsWithRepositoryName.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ActionsPolicyOrgConditionsWithRepositoryIdModel(
-        ActionsPolicyOrgConditionsWithRepositoryId.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ActionsPolicyOrgConditionsWithRepositoryPropertyModel(
-        ActionsPolicyOrgConditionsWithRepositoryProperty.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for ActionsPolicyOrgConditions");
   }
 }

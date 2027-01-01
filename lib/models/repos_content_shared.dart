@@ -3,14 +3,9 @@
 
 part of 'repos_content.dart';
 
-// repos_content domain models
-/// Required object value serialized in the `_links` wire field.
 class ContentFileLinks implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `git` wire field.
   final String? git;
-  /// Required `uri`-formatted value serialized in the `html` wire field.
   final String? html;
-  /// Required `uri`-formatted value serialized in the `self` wire field.
   final String self;
 
   const ContentFileLinks({required this.git, required this.html, required this.self});
@@ -43,33 +38,19 @@ class ContentFileLinks implements SdkJsonModel {
 
 /// Content File
 class ContentFile implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final ContentFileType type;
-  /// Required `string` value serialized in the `encoding` wire field.
   final String encoding;
-  /// Required `integer` value serialized in the `size` wire field.
   final int size;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `string` value serialized in the `content` wire field.
   final String content;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `git_url` wire field.
   final String? gitUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `uri`-formatted value serialized in the `download_url` wire field.
   final String? downloadUrl;
-  /// Required object value serialized in the `_links` wire field.
   final ContentFileLinks links;
-  /// Optional `string` value serialized in the `target` wire field.
   final String? target;
-  /// Optional `string` value serialized in the `submodule_git_url` wire field.
   final String? submoduleGitUrl;
 
   const ContentFile({

@@ -13,12 +13,10 @@ import '../types.dart';
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<PrivateRegistriesListOrgPrivateRegistriesResponse>
     privateRegistriesListOrgPrivateRegistries(ClientConfig config,
         {required String org,
@@ -38,7 +36,6 @@ Future<PrivateRegistriesListOrgPrivateRegistriesResponse>
           }))
       .data;
 }
-
 
 /// Creates a private registry configuration with an encrypted value for an organization. Encrypt your secret using
 /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "[Encrypting
@@ -67,8 +64,7 @@ Future<PrivateRegistriesListOrgPrivateRegistriesResponse>
 ///   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
 ///   using the public key retrieved from the [Get private registries public key
 ///   for an
-///   organization](https://docs.github.com/rest/private-registries/organization-c
-///   onfigurations#get-private-registries-public-key-for-an-organization)
+///   organization](https://docs.github.com/rest/private-registries/organization-configurations#get-private-registries-public-key-for-an-organization)
 ///   endpoint. Required when `auth_type` is `token` or `username_password`.
 ///   Should be omitted for OIDC auth types.
 /// [keyId] The ID of the key you used to encrypt the secret. Required when
@@ -78,9 +74,9 @@ Future<PrivateRegistriesListOrgPrivateRegistriesResponse>
 ///   organization private registry. You can only provide a list of repository IDs
 ///   when `visibility` is set to `selected`. You can manage the list of selected
 ///   repositories using the [Update a private registry for an
-///   organization](https://docs.github.com/rest/private-registries/organization-c
-///   onfigurations#update-a-private-registry-for-an-organization) endpoint. This
-///   field should be omitted if `visibility` is set to `all` or `private`.
+///   organization](https://docs.github.com/rest/private-registries/organization-configurations#update-a-private-registry-for-an-organization)
+///   endpoint. This field should be omitted if `visibility` is set to `all` or
+///   `private`.
 /// [authType] The authentication type for the private registry. Defaults to
 ///   `token` if not specified. Use `oidc_azure`, `oidc_aws`, `oidc_jfrog`,
 ///   `oidc_cloudsmith`, or `oidc_gcp` for OIDC authentication. Use `anonymous`
@@ -110,8 +106,8 @@ Future<PrivateRegistriesListOrgPrivateRegistriesResponse>
 ///   If omitted, `api.cloudsmith.io` is used by default.
 /// [workloadIdentityProvider] The full resource name of the GCP Workload
 ///   Identity Provider (e.g.
-///   `projects/&lt;NUM&gt;/locations/global/workloadIdentityPools/&lt;POOL&gt;/pr
-///   oviders/&lt;PROVIDER&gt;`). Required when `auth_type` is `oidc_gcp`.
+///   `projects/&lt;NUM&gt;/locations/global/workloadIdentityPools/&lt;POOL&gt;/providers/&lt;PROVIDER&gt;`).
+///   Required when `auth_type` is `oidc_gcp`.
 /// [serviceAccount] The GCP service account email to impersonate. Optional for
 ///   `oidc_gcp` auth type. If omitted, the federated token is used directly
 ///   (direct WIF).
@@ -191,7 +187,6 @@ Future<OrgPrivateRegistryConfigurationWithSelectedRepositories>
       .data;
 }
 
-
 /// Gets the org public key, which is needed to encrypt private registry secrets. You need to encrypt a secret before
 /// you can create or update secrets. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to
 /// use this endpoint.
@@ -201,7 +196,7 @@ Future<PrivateRegistriesGetOrgPublicKeyResponse> privateRegistriesGetOrgPublicKe
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<PrivateRegistriesGetOrgPublicKeyResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/private-registries'
-'/public-key',
+              '/public-key',
           config: config,
           operationId: 'privateRegistriesGetOrgPublicKey',
           fromJsonRaw: (value) => PrivateRegistriesGetOrgPublicKeyResponse.fromJson(value as Map<String, dynamic>),
@@ -209,7 +204,6 @@ Future<PrivateRegistriesGetOrgPublicKeyResponse> privateRegistriesGetOrgPublicKe
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Get the configuration of a single private registry defined for an organization, omitting its encrypted value. OAuth
 /// app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -223,7 +217,7 @@ Future<OrgPrivateRegistryConfiguration>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<OrgPrivateRegistryConfiguration>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/private-registries'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'privateRegistriesGetOrgPrivateRegistry',
           fromJsonRaw: (value) => OrgPrivateRegistryConfiguration.fromJson(value as Map<String, dynamic>),
@@ -231,7 +225,6 @@ Future<OrgPrivateRegistryConfiguration>
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Updates a private registry configuration with an encrypted value for an organization. Encrypt your secret using
 /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "[Encrypting
@@ -258,8 +251,7 @@ Future<OrgPrivateRegistryConfiguration>
 ///   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
 ///   using the public key retrieved from the [Get private registries public key
 ///   for an
-///   organization](https://docs.github.com/rest/private-registries/organization-c
-///   onfigurations#get-private-registries-public-key-for-an-organization)
+///   organization](https://docs.github.com/rest/private-registries/organization-configurations#get-private-registries-public-key-for-an-organization)
 ///   endpoint.
 /// [keyId] The ID of the key you used to encrypt the secret.
 /// [visibility] Which type of organization repositories have access to the
@@ -297,8 +289,8 @@ Future<OrgPrivateRegistryConfiguration>
 ///   If omitted, `api.cloudsmith.io` is used by default.
 /// [workloadIdentityProvider] The full resource name of the GCP Workload
 ///   Identity Provider (e.g.
-///   `projects/&lt;NUM&gt;/locations/global/workloadIdentityPools/&lt;POOL&gt;/pr
-///   oviders/&lt;PROVIDER&gt;`). Required when `auth_type` is `oidc_gcp`.
+///   `projects/&lt;NUM&gt;/locations/global/workloadIdentityPools/&lt;POOL&gt;/providers/&lt;PROVIDER&gt;`).
+///   Required when `auth_type` is `oidc_gcp`.
 /// [serviceAccount] The GCP service account email to impersonate. Optional for
 ///   `oidc_gcp` auth type. If omitted, the federated token is used directly
 ///   (direct WIF).
@@ -343,7 +335,7 @@ Future<void> privateRegistriesUpdateOrgPrivateRegistry(ClientConfig config,
 
   return (await sdkRequest<void>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/private-registries'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           body: {
             'registry_type': SdkUtils.optional(registryType),
@@ -381,7 +373,6 @@ Future<void> privateRegistriesUpdateOrgPrivateRegistry(ClientConfig config,
       .data;
 }
 
-
 /// Delete a private registry configuration at the organization-level. OAuth app tokens and personal access tokens
 /// (classic) need the `admin:org` scope to use this endpoint.
 ///
@@ -393,7 +384,7 @@ Future<void> privateRegistriesDeleteOrgPrivateRegistry(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/private-registries'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'privateRegistriesDeleteOrgPrivateRegistry',

@@ -3,16 +3,12 @@
 
 part of 'webhook_push.dart';
 
-// webhook_push domain models
 /// Metaproperties for Git author/committer information.
 class WebhookPushHeadCommitAuthor implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `date` wire field.
   final String? date;
-  /// Required `email`-formatted value serialized in the `email` wire field.
   final String? email;
   /// The git author's name.
   final String name;
-  /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
   const WebhookPushHeadCommitAuthor({this.date, required this.email, required this.name, this.username});
@@ -54,13 +50,10 @@ class WebhookPushHeadCommitAuthor implements SdkJsonModel {
 
 /// Metaproperties for Git author/committer information.
 class WebhookPushHeadCommitCommitter implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `date` wire field.
   final String? date;
-  /// Required `email`-formatted value serialized in the `email` wire field.
   final String? email;
   /// The git author's name.
   final String name;
-  /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
   const WebhookPushHeadCommitCommitter({this.date, required this.email, required this.name, this.username});
@@ -101,7 +94,6 @@ class WebhookPushHeadCommitCommitter implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `head_commit` wire field.
 class WebhookPushHeadCommit implements SdkJsonModel {
   /// An array of files added in the commit.
   final List<String>? added;
@@ -111,7 +103,6 @@ class WebhookPushHeadCommit implements SdkJsonModel {
   final WebhookPushHeadCommitCommitter committer;
   /// Whether this commit is distinct from any that have been pushed before.
   final bool distinct;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
   /// The commit message.
   final String message;
@@ -121,7 +112,6 @@ class WebhookPushHeadCommit implements SdkJsonModel {
   final List<String>? removed;
   /// The ISO 8601 timestamp of the commit.
   final String timestamp;
-  /// Required `string` value serialized in the `tree_id` wire field.
   final String treeId;
   /// URL that points to the commit API resource.
   final String url;
@@ -220,13 +210,10 @@ class WebhookPushHeadCommit implements SdkJsonModel {
 
 /// Metaproperties for Git author/committer information.
 class WebhookPushPusher implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `date` wire field.
   final String? date;
-  /// Optional `email`-formatted value serialized in the `email` wire field.
   final String? email;
   /// The git author's name.
   final String name;
-  /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
   const WebhookPushPusher({this.date, this.email, required this.name, this.username});
@@ -261,17 +248,11 @@ class WebhookPushPusher implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `license` wire field.
 class WebhookPushRepositoryLicense implements SdkJsonModel {
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `spdx_id` wire field.
   final String spdxId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
   const WebhookPushRepositoryLicense({

@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// The permissions granted to the fine-grained access token.
 class AppPermissions implements SdkJsonModel {
   /// The level of permission to grant the access token for GitHub Actions workflows, workflow runs, and artifacts.

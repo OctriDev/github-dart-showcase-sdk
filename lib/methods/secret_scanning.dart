@@ -18,16 +18,14 @@ import '../types.dart';
 /// [secretType] A comma-separated list of secret types to return. All default
 ///   secret patterns are returned. To return generic patterns, pass the token
 ///   name(s) in the parameter. See "[Supported secret scanning
-///   patterns](https://docs.github.com/code-security/secret-scanning/introduction
-///   /supported-secret-scanning-patterns#supported-secrets)" for a complete list
-///   of secret types.
+///   patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)"
+///   for a complete list of secret types.
 /// [excludeSecretTypes] A comma-separated list of secret types to exclude from
 ///   the results. All default secret patterns are returned except those matching
 ///   the specified types. Cannot be combined with the `secret_type` parameter.
 ///   See "[Supported secret scanning
-///   patterns](https://docs.github.com/code-security/secret-scanning/introduction
-///   /supported-secret-scanning-patterns#supported-secrets)" for a complete list
-///   of secret types.
+///   patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)"
+///   for a complete list of secret types.
 /// [excludeProviders] A comma-separated list of provider slugs to exclude from
 ///   the results. Provider slugs use lowercase with underscores (e.g.,
 ///   `github_secret_scanning`, `clojars`). You can find the provider slug in the
@@ -49,22 +47,20 @@ import '../types.dart';
 /// [direction] The direction to sort the results by.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for events
-///   before this cursor. To receive an initial cursor on your first request,
-///   include an empty "before" query string.
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for events before this cursor. To
+///   receive an initial cursor on your first request, include an empty "before"
+///   query string.
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for events after
-///   this cursor. To receive an initial cursor on your first request, include an
-///   empty "after" query string.
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for events after this cursor. To
+///   receive an initial cursor on your first request, include an empty "after"
+///   query string.
 /// [validity] A comma-separated list of validities that, when present, will
 ///   return alerts that match the validities in this list. Valid options are
 ///   `active`, `inactive`, and `unknown`.
@@ -151,7 +147,6 @@ Future<List<OrganizationSecretScanningAlert>>
       .data;
 }
 
-
 /// Lists secret scanning custom patterns for an organization. Personal access tokens (classic) need the `read:org`
 /// scope to use this endpoint.
 ///
@@ -163,17 +158,15 @@ Future<List<OrganizationSecretScanningAlert>>
 /// [sort] The property to sort the results by.
 /// [direction] The direction to sort the results by.
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SecretScanningCustomPattern>>
     secretScanningListOrgCustomPatterns(ClientConfig config,
         {required String org,
@@ -186,7 +179,7 @@ Future<List<SecretScanningCustomPattern>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SecretScanningCustomPattern>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning'
-'/custom-patterns',
+              '/custom-patterns',
           config: config,
           query: {
             'state': state,
@@ -208,7 +201,6 @@ Future<List<SecretScanningCustomPattern>>
       .data;
 }
 
-
 /// Bulk creates secret scanning custom patterns for an organization. Personal access tokens (classic) need the
 /// `write:org` scope to use this endpoint.
 ///
@@ -223,7 +215,7 @@ Future<SecretScanningBulkCreateOrgCustomPatternsResponse>
 
   return (await sdkRequest<SecretScanningBulkCreateOrgCustomPatternsResponse>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning'
-'/custom-patterns',
+              '/custom-patterns',
           config: config,
           body: {'patterns': patterns},
           operationId: 'secretScanningBulkCreateOrgCustomPatterns',
@@ -237,7 +229,6 @@ Future<SecretScanningBulkCreateOrgCustomPatternsResponse>
           }))
       .data;
 }
-
 
 /// Bulk deletes secret scanning custom patterns for an organization. Personal access tokens (classic) need the
 /// `write:org` scope to use this endpoint.
@@ -257,7 +248,7 @@ Future<void> secretScanningBulkDeleteOrgCustomPatterns(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning'
-'/custom-patterns',
+              '/custom-patterns',
           config: config,
           body: {
             'patterns': patterns,
@@ -274,7 +265,6 @@ Future<void> secretScanningBulkDeleteOrgCustomPatterns(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates a secret scanning custom pattern for an organization. Personal access tokens (classic) need the `write:org`
 /// scope to use this endpoint.
@@ -302,7 +292,7 @@ Future<SecretScanningCustomPattern>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<SecretScanningCustomPattern>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning'
-'/custom-patterns/${SdkUtils.pathSegment('pattern_id', patternId)}',
+              '/custom-patterns/${SdkUtils.pathSegment('pattern_id', patternId)}',
           config: config,
           body: {
             'custom_pattern_version': customPatternVersion,
@@ -325,7 +315,6 @@ Future<SecretScanningCustomPattern>
       .data;
 }
 
-
 /// Lists the secret scanning pattern configurations for an organization. Personal access tokens (classic) need the
 /// `read:org` scope to use this endpoint.
 ///
@@ -334,7 +323,7 @@ Future<SecretScanningPatternConfiguration> secretScanningListOrgPatternConfigs(C
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<SecretScanningPatternConfiguration>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning'
-'/pattern-configurations',
+              '/pattern-configurations',
           config: config,
           operationId: 'secretScanningListOrgPatternConfigs',
           fromJsonRaw: (value) => SecretScanningPatternConfiguration.fromJson(value as Map<String, dynamic>),
@@ -345,7 +334,6 @@ Future<SecretScanningPatternConfiguration> secretScanningListOrgPatternConfigs(C
           }))
       .data;
 }
-
 
 /// Updates the secret scanning pattern configurations for an organization. Personal access tokens (classic) need the
 /// `write:org` scope to use this endpoint.
@@ -365,7 +353,7 @@ Future<SecretScanningUpdateOrgPatternConfigsResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<SecretScanningUpdateOrgPatternConfigsResponse>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning'
-'/pattern-configurations',
+              '/pattern-configurations',
           config: config,
           body: {
             'pattern_config_version': SdkUtils.optional(patternConfigVersion),
@@ -385,7 +373,6 @@ Future<SecretScanningUpdateOrgPatternConfigsResponse>
       .data;
 }
 
-
 /// Lists secret scanning alerts for an eligible repository, from newest to oldest. The authenticated user must be an
 /// administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
 /// tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this
@@ -399,16 +386,14 @@ Future<SecretScanningUpdateOrgPatternConfigsResponse>
 /// [secretType] A comma-separated list of secret types to return. All default
 ///   secret patterns are returned. To return generic patterns, pass the token
 ///   name(s) in the parameter. See "[Supported secret scanning
-///   patterns](https://docs.github.com/code-security/secret-scanning/introduction
-///   /supported-secret-scanning-patterns#supported-secrets)" for a complete list
-///   of secret types.
+///   patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)"
+///   for a complete list of secret types.
 /// [excludeSecretTypes] A comma-separated list of secret types to exclude from
 ///   the results. All default secret patterns are returned except those matching
 ///   the specified types. Cannot be combined with the `secret_type` parameter.
 ///   See "[Supported secret scanning
-///   patterns](https://docs.github.com/code-security/secret-scanning/introduction
-///   /supported-secret-scanning-patterns#supported-secrets)" for a complete list
-///   of secret types.
+///   patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)"
+///   for a complete list of secret types.
 /// [excludeProviders] A comma-separated list of provider slugs to exclude from
 ///   the results. Provider slugs use lowercase with underscores (e.g.,
 ///   `github_secret_scanning`, `clojars`). You can find the provider slug in the
@@ -430,22 +415,20 @@ Future<SecretScanningUpdateOrgPatternConfigsResponse>
 /// [direction] The direction to sort the results by.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for events
-///   before this cursor. To receive an initial cursor on your first request,
-///   include an empty "before" query string.
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for events before this cursor. To
+///   receive an initial cursor on your first request, include an empty "before"
+///   query string.
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for events after
-///   this cursor. To receive an initial cursor on your first request, include an
-///   empty "after" query string.
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for events after this cursor. To
+///   receive an initial cursor on your first request, include an empty "after"
+///   query string.
 /// [validity] A comma-separated list of validities that, when present, will
 ///   return alerts that match the validities in this list. Valid options are
 ///   `active`, `inactive`, and `unknown`.
@@ -498,7 +481,7 @@ Future<List<SecretScanningAlert>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SecretScanningAlert>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/alerts',
+              '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/alerts',
           config: config,
           query: {
             'state': state,
@@ -531,7 +514,6 @@ Future<List<SecretScanningAlert>>
       .data;
 }
 
-
 /// Gets a single secret scanning alert detected in an eligible repository. The authenticated user must be an
 /// administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
 /// tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this
@@ -555,8 +537,8 @@ Future<SecretScanningAlertWithMetadata>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<SecretScanningAlertWithMetadata>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}',
           config: config,
           query: {'hide_secret': hideSecret},
           operationId: 'secretScanningGetAlert',
@@ -565,7 +547,6 @@ Future<SecretScanningAlertWithMetadata>
           errors: {'503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Updates the status of a secret scanning alert in an eligible repository. You can also use this endpoint to assign or
 /// unassign an alert to a user who has write access to the repository. The authenticated user must be an administrator
@@ -603,8 +584,8 @@ Future<SecretScanningAlertWithMetadata>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<SecretScanningAlertWithMetadata>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}',
           config: config,
           body: {
             'state': SdkUtils.optional(state),
@@ -620,7 +601,6 @@ Future<SecretScanningAlertWithMetadata>
       .data;
 }
 
-
 /// Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must be an
 /// administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
 /// tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this
@@ -635,12 +615,10 @@ Future<SecretScanningAlertWithMetadata>
 ///   /repos/{owner}/{repo}/code-scanning/alerts` operation.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SecretScanningLocation>>
     secretScanningListLocationsForAlert(ClientConfig config,
         {required String owner,
@@ -651,8 +629,8 @@ Future<List<SecretScanningLocation>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SecretScanningLocation>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}/locations',
+              '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}/locations',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'secretScanningListLocationsForAlert',
@@ -663,7 +641,6 @@ Future<List<SecretScanningLocation>>
           errors: {'503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Lists secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens (classic) need
 /// the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the
@@ -679,17 +656,15 @@ Future<List<SecretScanningLocation>>
 /// [sort] The property to sort the results by.
 /// [direction] The direction to sort the results by.
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SecretScanningCustomPattern>>
     secretScanningListRepoCustomPatterns(ClientConfig config,
         {required String owner,
@@ -703,8 +678,8 @@ Future<List<SecretScanningCustomPattern>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SecretScanningCustomPattern>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
-'/custom-patterns',
+              '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
+              '/custom-patterns',
           config: config,
           query: {
             'state': state,
@@ -726,7 +701,6 @@ Future<List<SecretScanningCustomPattern>>
       .data;
 }
 
-
 /// Bulk creates secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens (classic)
 /// need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can
 /// use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
@@ -746,8 +720,8 @@ Future<SecretScanningBulkCreateRepoCustomPatternsResponse>
 
   return (await sdkRequest<SecretScanningBulkCreateRepoCustomPatternsResponse>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
-'/custom-patterns',
+              '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
+              '/custom-patterns',
           config: config,
           body: {'patterns': patterns},
           operationId: 'secretScanningBulkCreateRepoCustomPatterns',
@@ -761,7 +735,6 @@ Future<SecretScanningBulkCreateRepoCustomPatternsResponse>
           }))
       .data;
 }
-
 
 /// Bulk deletes secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens (classic)
 /// need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can
@@ -786,8 +759,8 @@ Future<void> secretScanningBulkDeleteRepoCustomPatterns(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
-'/custom-patterns',
+              '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
+              '/custom-patterns',
           config: config,
           body: {
             'patterns': patterns,
@@ -804,7 +777,6 @@ Future<void> secretScanningBulkDeleteRepoCustomPatterns(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates a secret scanning custom pattern for a repository. OAuth app tokens and personal access tokens (classic)
 /// need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can
@@ -837,8 +809,8 @@ Future<SecretScanningCustomPattern>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<SecretScanningCustomPattern>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
-'/custom-patterns/${SdkUtils.pathSegment('pattern_id', patternId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
+              '/custom-patterns/${SdkUtils.pathSegment('pattern_id', patternId)}',
           config: config,
           body: {
             'custom_pattern_version': customPatternVersion,
@@ -861,7 +833,6 @@ Future<SecretScanningCustomPattern>
       .data;
 }
 
-
 /// Creates a bypass for a previously push protected secret. The authenticated user must be the original author of the
 /// committed secret. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
 ///
@@ -880,8 +851,8 @@ Future<SecretScanningPushProtectionBypass>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<SecretScanningPushProtectionBypass>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
-'/push-protection-bypasses',
+              '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
+              '/push-protection-bypasses',
           config: config,
           body: {'reason': reason, 'placeholder_id': placeholderId},
           operationId: 'secretScanningCreatePushProtectionBypass',
@@ -890,7 +861,6 @@ Future<SecretScanningPushProtectionBypass>
           errors: {'503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Lists the latest default incremental and backfill scans by type for a repository. &gt; [!NOTE] &gt; This endpoint
 /// requires [GitHub Advanced
@@ -908,7 +878,7 @@ Future<SecretScanningScanHistory>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<SecretScanningScanHistory>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/scan-history',
+              '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/scan-history',
           config: config,
           operationId: 'secretScanningGetScanHistory',
           fromJsonRaw: (value) => SecretScanningScanHistory.fromJson(value as Map<String, dynamic>),

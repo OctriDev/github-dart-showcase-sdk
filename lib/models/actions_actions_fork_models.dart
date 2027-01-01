@@ -3,8 +3,6 @@
 
 part of 'actions_actions_fork.dart';
 
-// actions_actions_fork domain models
-/// Typed representation of the `ActionsForkPrContributorApproval` API schema.
 class ActionsForkPrContributorApproval implements SdkJsonModel {
   /// The policy that controls when fork PR workflows require approval from a maintainer.
   final ActionsForkPrContributorApprovalApprovalPolicy approvalPolicy;
@@ -40,7 +38,6 @@ class ActionsForkPrContributorApproval implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ActionsForkPrWorkflowsPrivateRepos` API schema.
 class ActionsForkPrWorkflowsPrivateRepos implements SdkJsonModel {
   /// Whether workflows triggered by pull requests from forks are allowed to run on private repositories.
   final bool runWorkflowsFromForkPullRequests;
@@ -119,7 +116,6 @@ class ActionsForkPrWorkflowsPrivateRepos implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ActionsForkPrWorkflowsPrivateReposRequest` API schema.
 class ActionsForkPrWorkflowsPrivateReposRequest implements SdkJsonModel {
   /// Whether workflows triggered by pull requests from forks are allowed to run on private repositories.
   final bool runWorkflowsFromForkPullRequests;

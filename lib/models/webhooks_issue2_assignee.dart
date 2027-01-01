@@ -3,52 +3,28 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
-/// Optional object value serialized in the `assignee` wire field.
 class WebhooksIssue2Assignee implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhooksIssue2AssigneeType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhooksIssue2Assignee({
@@ -210,51 +186,28 @@ class WebhooksIssue2Assignee implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `creator` wire field.
 class WebhooksIssue2MilestoneCreator implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhooksIssue2MilestoneCreatorType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhooksIssue2MilestoneCreator({
@@ -414,5 +367,146 @@ class WebhooksIssue2MilestoneCreator implements SdkJsonModel {
     if (type case final value?) 'type': value.toJson(),
     if (url case final value?) 'url': value,
     if (userViewType case final value?) 'user_view_type': value,
+  };
+}
+
+/// A collection of related issues and pull requests.
+class WebhooksIssue2Milestone implements SdkJsonModel {
+  final String? closedAt;
+  final int closedIssues;
+  final String createdAt;
+  final WebhooksIssue2MilestoneCreator? creator;
+  final String? description;
+  final String? dueOn;
+  final String htmlUrl;
+  final int id;
+  final String labelsUrl;
+  final String nodeId;
+  /// The number of the milestone.
+  final int number;
+  final int openIssues;
+  /// The state of the milestone.
+  final WebhooksIssue2MilestoneState state;
+  /// The title of the milestone.
+  final String title;
+  final String updatedAt;
+  final String url;
+
+  const WebhooksIssue2Milestone({
+    required this.closedAt,
+    required this.closedIssues,
+    required this.createdAt,
+    required this.creator,
+    required this.description,
+    required this.dueOn,
+    required this.htmlUrl,
+    required this.id,
+    required this.labelsUrl,
+    required this.nodeId,
+    required this.number,
+    required this.openIssues,
+    required this.state,
+    required this.title,
+    required this.updatedAt,
+    required this.url,
+  });
+
+  WebhooksIssue2Milestone Function({
+    String? closedAt,
+    int closedIssues,
+    String createdAt,
+    WebhooksIssue2MilestoneCreator? creator,
+    String? description,
+    String? dueOn,
+    String htmlUrl,
+    int id,
+    String labelsUrl,
+    String nodeId,
+    int number,
+    int openIssues,
+    WebhooksIssue2MilestoneState state,
+    String title,
+    String updatedAt,
+    String url,
+  }) get copyWith => _copyWith;
+
+  WebhooksIssue2Milestone _copyWith({
+    Object? closedAt = sdkOmittedValue,
+    Object? closedIssues = sdkOmittedValue,
+    Object? createdAt = sdkOmittedValue,
+    Object? creator = sdkOmittedValue,
+    Object? description = sdkOmittedValue,
+    Object? dueOn = sdkOmittedValue,
+    Object? htmlUrl = sdkOmittedValue,
+    Object? id = sdkOmittedValue,
+    Object? labelsUrl = sdkOmittedValue,
+    Object? nodeId = sdkOmittedValue,
+    Object? number = sdkOmittedValue,
+    Object? openIssues = sdkOmittedValue,
+    Object? state = sdkOmittedValue,
+    Object? title = sdkOmittedValue,
+    Object? updatedAt = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+  }) => WebhooksIssue2Milestone(
+    closedAt: identical(closedAt, sdkOmittedValue) ? this.closedAt : closedAt as String?,
+    closedIssues: identical(closedIssues, sdkOmittedValue) ? this.closedIssues : closedIssues as int,
+    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
+    creator: identical(creator, sdkOmittedValue) ? this.creator : creator as WebhooksIssue2MilestoneCreator?,
+    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
+    dueOn: identical(dueOn, sdkOmittedValue) ? this.dueOn : dueOn as String?,
+    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
+    id: identical(id, sdkOmittedValue) ? this.id : id as int,
+    labelsUrl: identical(labelsUrl, sdkOmittedValue) ? this.labelsUrl : labelsUrl as String,
+    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+    number: identical(number, sdkOmittedValue) ? this.number : number as int,
+    openIssues: identical(openIssues, sdkOmittedValue) ? this.openIssues : openIssues as int,
+    state: identical(state, sdkOmittedValue) ? this.state : state as WebhooksIssue2MilestoneState,
+    title: identical(title, sdkOmittedValue) ? this.title : title as String,
+    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String,
+  );
+
+  factory WebhooksIssue2Milestone.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksIssue2Milestone(
+    closedAt: json['closed_at'] as String?,
+    closedIssues: sdkRequired<int>((json['closed_issues'] as num?)?.toInt(), 'closed_issues'),
+    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+    creator: json['creator'] != null
+      ? WebhooksIssue2MilestoneCreator.fromJson(json['creator'] as Map<String, dynamic>)
+      : null,
+    description: json['description'] as String?,
+    dueOn: json['due_on'] as String?,
+    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+    labelsUrl: sdkRequired<String>(json['labels_url'] as String?, 'labels_url'),
+    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+    openIssues: sdkRequired<int>((json['open_issues'] as num?)?.toInt(), 'open_issues'),
+    state: sdkRequired<WebhooksIssue2MilestoneState>(
+      json['state'] != null ? WebhooksIssue2MilestoneState.fromJson(json['state'] as String) : null,
+      'state',
+    ),
+    title: sdkRequired<String>(json['title'] as String?, 'title'),
+    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+    url: sdkRequired<String>(json['url'] as String?, 'url'),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'closed_at': closedAt,
+    'closed_issues': closedIssues,
+    'created_at': createdAt,
+    'creator': creator?.toJson(),
+    'description': description,
+    'due_on': dueOn,
+    'html_url': htmlUrl,
+    'id': id,
+    'labels_url': labelsUrl,
+    'node_id': nodeId,
+    'number': number,
+    'open_issues': openIssues,
+    'state': state.toJson(),
+    'title': title,
+    'updated_at': updatedAt,
+    'url': url,
   };
 }

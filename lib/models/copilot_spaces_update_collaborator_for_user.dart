@@ -3,7 +3,6 @@
 
 part of 'copilot_spaces.dart';
 
-// copilot_spaces domain models
 final class CopilotSpacesUpdateCollaboratorForUserActorType {
 
   final String value;

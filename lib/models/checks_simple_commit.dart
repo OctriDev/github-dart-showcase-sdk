@@ -3,7 +3,6 @@
 
 part of 'checks.dart';
 
-// checks domain models
 /// Information about the Git author
 class SimpleCommitAuthor implements SdkJsonModel {
   /// Name of the commit's author

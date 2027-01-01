@@ -3,7 +3,6 @@
 
 part of 'codespaces.dart';
 
-// codespaces domain models
 /// A description of the machine powering a codespace.
 class CodespaceMachine implements SdkJsonModel {
   /// The name of the machine.

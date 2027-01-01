@@ -349,6 +349,7 @@ class TeamsNamespace {
   /// name](https://docs.github.com/rest/teams/teams#get-a-team-by-name) endpoint.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<TeamFull> getLegacy(
       {required int teamId, RequestOptions? requestOptions}) async {
     return teams_methods.teamsGetLegacy(_config, teamId: teamId, requestOptions: requestOptions);
@@ -361,6 +362,7 @@ class TeamsNamespace {
   /// parent teams cannot be `secret`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<TeamFull> updateLegacy(
       {required int teamId,
       required String name,
@@ -392,6 +394,7 @@ class TeamsNamespace {
   /// delete all of its child teams as well.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> deleteLegacy(
       {required int teamId, RequestOptions? requestOptions}) async {
     return teams_methods.teamsDeleteLegacy(_config, teamId: teamId, requestOptions: requestOptions);
@@ -405,6 +408,7 @@ class TeamsNamespace {
   /// member, the `login` field in the return hash will be `null`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<List<OrganizationInvitation>> listPendingInvitationsLegacy(
       {required int teamId,
       int? perPage,
@@ -427,6 +431,7 @@ class TeamsNamespace {
   /// membership (`false`).
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<List<TeamMember>> listMembersLegacy(
       {required int teamId,
       TeamsListMembersLegacyRole? role,
@@ -449,6 +454,7 @@ class TeamsNamespace {
   /// authenticated user.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> getMemberLegacy(
       {required int teamId,
       required String username,
@@ -478,6 +484,7 @@ class TeamsNamespace {
   /// "[HTTP method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> addMemberLegacy(
       {required int teamId,
       required String username,
@@ -505,6 +512,7 @@ class TeamsNamespace {
   /// GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> removeMemberLegacy(
       {required int teamId,
       required String username,
@@ -526,6 +534,7 @@ class TeamsNamespace {
   /// a team](https://docs.github.com/rest/teams/teams#create-a-team).
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<TeamMembership> getMembershipForUserLegacy(
       {required int teamId,
       required String username,
@@ -559,6 +568,7 @@ class TeamsNamespace {
   /// membership of a team…
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<TeamMembership> addOrUpdateMembershipForUserLegacy(
       {required int teamId,
       required String username,
@@ -589,6 +599,7 @@ class TeamsNamespace {
   /// GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> removeMembershipForUserLegacy(
       {required int teamId,
       required String username,
@@ -606,6 +617,7 @@ class TeamsNamespace {
   /// repositories](https://docs.github.com/rest/teams/teams#list-team-repositories) endpoint.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<List<MinimalRepository>> listReposLegacy(
       {required int teamId,
       int? perPage,
@@ -629,6 +641,7 @@ class TeamsNamespace {
   /// `Accept` header:
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<TeamRepository> checkPermissionsForRepoLegacy(
       {required int teamId,
       required String owner,
@@ -655,6 +668,7 @@ class TeamsNamespace {
   /// method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> addOrUpdateRepoPermissionsLegacy(
       {required int teamId,
       required String owner,
@@ -679,6 +693,7 @@ class TeamsNamespace {
   /// and must be able to see the team. NOTE: This does not delete the repository, it just removes it from the team.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> removeRepoLegacy(
       {required int teamId,
       required String owner,
@@ -698,6 +713,7 @@ class TeamsNamespace {
   /// teams`](https://docs.github.com/rest/teams/teams#list-child-teams) endpoint.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<List<Team>> listChildLegacy(
       {required int teamId,
       int? perPage,

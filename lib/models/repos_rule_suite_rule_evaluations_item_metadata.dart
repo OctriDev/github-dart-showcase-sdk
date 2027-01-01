@@ -3,32 +3,16 @@
 
 part of 'repos_rule.dart';
 
-// repos_rule domain models
 sealed class RuleSuiteRuleEvaluationsItemMetadata extends SdkUnion {
   const RuleSuiteRuleEvaluationsItemMetadata();
   factory RuleSuiteRuleEvaluationsItemMetadata.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = RuleSuitePullRequest.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RuleSuiteRuleEvaluationsItemMetadataPullRequest(value); }
-      } catch (_) {}
-      try {
-        final value = RuleSuiteRequiredStatusChecks.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RuleSuiteRuleEvaluationsItemMetadataRequiredStatusChecks(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<RuleSuiteRuleEvaluationsItemMetadata>(json, [
+        () => RuleSuiteRuleEvaluationsItemMetadataPullRequest(RuleSuitePullRequest.fromJson(json)),
+        () => RuleSuiteRuleEvaluationsItemMetadataRequiredStatusChecks(RuleSuiteRequiredStatusChecks.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return RuleSuiteRuleEvaluationsItemMetadataPullRequest(
-        RuleSuitePullRequest.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RuleSuiteRuleEvaluationsItemMetadataRequiredStatusChecks(
-        RuleSuiteRequiredStatusChecks.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["rule_type"] is String && !const {
         "pull_request",

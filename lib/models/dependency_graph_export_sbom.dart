@@ -3,8 +3,6 @@
 
 part of 'dependency_graph.dart';
 
-// dependency_graph domain models
-/// Required object value serialized in the `creationInfo` wire field.
 class DependencyGraphSpdxSbomSbomCreationInfo implements SdkJsonModel {
   /// The date and time the SPDX document was created.
   final String created;
@@ -36,7 +34,6 @@ class DependencyGraphSpdxSbomSbomCreationInfo implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `externalRefs[]` wire field.
 class DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem implements SdkJsonModel {
   /// The category of reference to an external resource this reference refers to.
   final String referenceCategory;
@@ -85,7 +82,6 @@ class DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem implements SdkJson
   };
 }
 
-/// Required object value serialized in the `packages[]` wire field.
 class DependencyGraphSpdxSbomSbomPackagesItem implements SdkJsonModel {
   /// A unique SPDX identifier for the package.
   final String? spdxid;
@@ -109,7 +105,6 @@ class DependencyGraphSpdxSbomSbomPackagesItem implements SdkJsonModel {
   final String? supplier;
   /// The copyright holders of the package, and any dates present with those notices, if available.
   final String? copyrightText;
-  /// Optional array value serialized in the `externalRefs` wire field.
   final List<DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem>? externalRefs;
 
   const DependencyGraphSpdxSbomSbomPackagesItem({
@@ -202,7 +197,6 @@ class DependencyGraphSpdxSbomSbomPackagesItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `relationships[]` wire field.
 class DependencyGraphSpdxSbomSbomRelationshipsItem implements SdkJsonModel {
   /// The type of relationship between the two SPDX elements.
   final String? relationshipType;
@@ -254,7 +248,6 @@ class DependencyGraphSpdxSbomSbomRelationshipsItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `sbom` wire field.
 class DependencyGraphSpdxSbomSbom implements SdkJsonModel {
   /// The SPDX identifier for the SPDX document.
   final String spdxid;
@@ -262,7 +255,6 @@ class DependencyGraphSpdxSbomSbom implements SdkJsonModel {
   final String spdxVersion;
   /// An optional comment about the SPDX document.
   final String? comment;
-  /// Required object value serialized in the `creationInfo` wire field.
   final DependencyGraphSpdxSbomSbomCreationInfo creationInfo;
   /// The name of the SPDX document.
   final String name;
@@ -270,9 +262,7 @@ class DependencyGraphSpdxSbomSbom implements SdkJsonModel {
   final String dataLicense;
   /// The namespace for the SPDX document.
   final String documentNamespace;
-  /// Required array value serialized in the `packages` wire field.
   final List<DependencyGraphSpdxSbomSbomPackagesItem> packages;
-  /// Optional array value serialized in the `relationships` wire field.
   final List<DependencyGraphSpdxSbomSbomRelationshipsItem>? relationships;
 
   const DependencyGraphSpdxSbomSbom({
@@ -365,7 +355,6 @@ class DependencyGraphSpdxSbomSbom implements SdkJsonModel {
 
 /// A schema for the SPDX JSON format returned by the Dependency Graph.
 class DependencyGraphSpdxSbom implements SdkJsonModel {
-  /// Required object value serialized in the `sbom` wire field.
   final DependencyGraphSpdxSbomSbom sbom;
 
   const DependencyGraphSpdxSbom({required this.sbom});

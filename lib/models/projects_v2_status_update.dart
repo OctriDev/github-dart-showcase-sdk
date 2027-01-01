@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 /// An status update belonging to a project
 class ProjectsV2StatusUpdate implements SdkJsonModel {
   /// The unique identifier of the status update.

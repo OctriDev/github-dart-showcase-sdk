@@ -3,8 +3,6 @@
 
 part of 'webhook_team_add.dart';
 
-// webhook_team_add domain models
-/// Typed representation of the `WebhookTeamAdd` API schema.
 class WebhookTeamAdd implements SdkJsonModel {
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

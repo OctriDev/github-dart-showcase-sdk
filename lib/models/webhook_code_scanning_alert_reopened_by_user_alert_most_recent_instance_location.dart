@@ -3,18 +3,11 @@
 
 part of 'webhook_code_scanning_alert_reopened_by_user.dart';
 
-// webhook_code_scanning_alert_reopened_by_user domain models
-/// Optional object value serialized in the `location` wire field.
 class WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceLocation implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `end_column` wire field.
   final int? endColumn;
-  /// Optional `integer` value serialized in the `end_line` wire field.
   final int? endLine;
-  /// Optional `string` value serialized in the `path` wire field.
   final String? path;
-  /// Optional `integer` value serialized in the `start_column` wire field.
   final int? startColumn;
-  /// Optional `integer` value serialized in the `start_line` wire field.
   final int? startLine;
 
   const WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceLocation({
@@ -66,9 +59,7 @@ class WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceLocation impl
   };
 }
 
-/// Optional object value serialized in the `message` wire field.
 class WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceMessage implements SdkJsonModel {
-  /// Optional `string` value serialized in the `text` wire field.
   final String? text;
 
   const WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceMessage({this.text});
@@ -94,23 +85,18 @@ class WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceMessage imple
   };
 }
 
-/// Optional object value serialized in the `most_recent_instance` wire field.
 class WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstance implements SdkJsonModel {
   /// Identifies the configuration under which the analysis was executed. For example, in GitHub Actions this includes
   /// the workflow filename and job name.
   final String analysisKey;
   /// Identifies the configuration under which the analysis was executed.
   final String? category;
-  /// Optional array value serialized in the `classifications` wire field.
   final List<String>? classifications;
-  /// Optional `string` value serialized in the `commit_sha` wire field.
   final String? commitSha;
   /// Identifies the variable values associated with the environment in which the analysis that generated this alert
   /// instance was performed, such as the language that was analyzed.
   final String environment;
-  /// Optional object value serialized in the `location` wire field.
   final WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceLocation? location;
-  /// Optional object value serialized in the `message` wire field.
   final WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceMessage? message;
   /// The full Git reference, formatted as `refs/heads/&lt;branch name&gt;`.
   final String ref;
@@ -211,7 +197,6 @@ class WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstance implements S
   };
 }
 
-/// Required object value serialized in the `rule` wire field.
 class WebhookCodeScanningAlertReopenedByUserAlertRule implements SdkJsonModel {
   /// A short description of the rule used to detect the alert.
   final String description;
@@ -262,7 +247,6 @@ class WebhookCodeScanningAlertReopenedByUserAlertRule implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `tool` wire field.
 class WebhookCodeScanningAlertReopenedByUserAlertTool implements SdkJsonModel {
   /// The name of the tool used to generate the code scanning analysis alert.
   final String name;
@@ -296,13 +280,11 @@ class WebhookCodeScanningAlertReopenedByUserAlertTool implements SdkJsonModel {
 
 /// The code scanning alert involved in the event.
 class WebhookCodeScanningAlertReopenedByUserAlert implements SdkJsonModel {
-  /// Optional array value serialized in the `assignees` wire field.
   final List<SimpleUser>? assignees;
   /// The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ.`
   final String createdAt;
   /// The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final dynamic dismissedAt;
-  /// Required API value serialized in the `dismissed_by` wire field.
   final dynamic dismissedBy;
   /// The dismissal comment associated with the dismissal of the alert.
   final String? dismissedComment;
@@ -313,18 +295,14 @@ class WebhookCodeScanningAlertReopenedByUserAlert implements SdkJsonModel {
   final dynamic fixedAt;
   /// The GitHub URL of the alert resource.
   final String htmlUrl;
-  /// Optional object value serialized in the `most_recent_instance` wire field.
   final WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstance? mostRecentInstance;
   /// The code scanning alert number.
   final int number;
-  /// Required object value serialized in the `rule` wire field.
   final WebhookCodeScanningAlertReopenedByUserAlertRule rule;
   /// State of a code scanning alert. Events for alerts found outside the default branch will return a `null` value
   /// until they are dismissed or fixed.
   final WebhookCodeScanningAlertReopenedByUserAlertState? state;
-  /// Required object value serialized in the `tool` wire field.
   final WebhookCodeScanningAlertReopenedByUserAlertTool tool;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookCodeScanningAlertReopenedByUserAlert({

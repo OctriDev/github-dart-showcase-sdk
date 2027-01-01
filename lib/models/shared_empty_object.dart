@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// An object without any properties.
 class EmptyObject implements SdkJsonModel {
 

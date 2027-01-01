@@ -3,10 +3,7 @@
 
 part of 'webhook_deployment_protection_rule_requested.dart';
 
-// webhook_deployment_protection_rule_requested domain models
-/// Typed representation of the `WebhookDeploymentProtectionRuleRequested` API schema.
 class WebhookDeploymentProtectionRuleRequested implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `action` wire field.
   final WebhookDeploymentProtectionRuleRequestedAction? action;
   /// The name of the environment that has the deployment protection rule.
   final String? environment;
@@ -22,7 +19,6 @@ class WebhookDeploymentProtectionRuleRequested implements SdkJsonModel {
   final String? deploymentCallbackUrl;
   /// A request for a specific ref(branch,sha,tag) to be deployed
   final NullableDeployment? deployment;
-  /// Optional array value serialized in the `pull_requests` wire field.
   final List<PullRequest>? pullRequests;
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.

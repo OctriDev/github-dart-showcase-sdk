@@ -3,22 +3,15 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Typed representation of the `PullRequestEvent` API schema.
 class PullRequestEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `action` wire field.
   final String action;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
-  /// Required object value serialized in the `pull_request` wire field.
   final PullRequestMinimal pullRequest;
   /// A GitHub user.
   final SimpleUser? assignee;
-  /// Optional array value serialized in the `assignees` wire field.
   final List<SimpleUser>? assignees;
   /// Color-coded labels help you categorize and filter your issues (just like labels in Gmail).
   final Label? label;
-  /// Optional array value serialized in the `labels` wire field.
   final List<Label>? labels;
 
   const PullRequestEvent({

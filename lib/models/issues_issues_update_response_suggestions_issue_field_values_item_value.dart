@@ -3,7 +3,6 @@
 
 part of 'issues_issues.dart';
 
-// issues_issues domain models
 sealed class IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue extends SdkUnion {
   const IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue();
   factory IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue.fromJson(Object? json) {

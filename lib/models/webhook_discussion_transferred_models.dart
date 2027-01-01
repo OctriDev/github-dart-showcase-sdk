@@ -3,8 +3,6 @@
 
 part of 'webhook_discussion_transferred.dart';
 
-// webhook_discussion_transferred domain models
-/// Required object value serialized in the `changes` wire field.
 class WebhookDiscussionTransferredChanges implements SdkJsonModel {
   /// A Discussion in a repository.
   final Discussion newDiscussion;
@@ -48,11 +46,8 @@ class WebhookDiscussionTransferredChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookDiscussionTransferred` API schema.
 class WebhookDiscussionTransferred implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDiscussionTransferredAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhookDiscussionTransferredChanges changes;
   /// A Discussion in a repository.
   final Discussion discussion;

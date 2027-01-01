@@ -3,8 +3,6 @@
 
 part of 'webhook_gollum.dart';
 
-// webhook_gollum domain models
-/// Required object value serialized in the `pages[]` wire field.
 class WebhookGollumPagesItem implements SdkJsonModel {
   /// The action that was performed on the page. Can be `created` or `edited`.
   final WebhookGollumPagesItemAction action;
@@ -14,7 +12,6 @@ class WebhookGollumPagesItem implements SdkJsonModel {
   final String pageName;
   /// The latest commit SHA of the page.
   final String sha;
-  /// Required `string` value serialized in the `summary` wire field.
   final String? summary;
   /// The current page title.
   final String title;
@@ -76,7 +73,6 @@ class WebhookGollumPagesItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookGollum` API schema.
 class WebhookGollum implements SdkJsonModel {
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

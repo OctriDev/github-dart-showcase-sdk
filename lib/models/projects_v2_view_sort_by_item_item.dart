@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 sealed class ProjectsV2ViewSortByItemItem extends SdkUnion {
   const ProjectsV2ViewSortByItemItem();
   factory ProjectsV2ViewSortByItemItem.fromJson(Object? json) {

@@ -3,7 +3,6 @@
 
 part of 'webhook_pull_request_auto_merge_disabled_pull_request_head_repo_pushed_at.dart';
 
-// webhook_pull_request_auto_merge_disabled_pull_request_head_repo_pushed_at domain models
 sealed class WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoPushedAt extends SdkUnion {
   const WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoPushedAt();
   factory WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoPushedAt.fromJson(Object? json) {

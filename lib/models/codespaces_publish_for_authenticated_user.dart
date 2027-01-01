@@ -3,7 +3,6 @@
 
 part of 'codespaces.dart';
 
-// codespaces domain models
 /// Details about the codespace's git repository.
 class CodespaceWithFullRepositoryGitStatus implements SdkJsonModel {
   /// The number of commits the local repository is ahead of the remote.
@@ -72,7 +71,6 @@ class CodespaceWithFullRepositoryGitStatus implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `runtime_constraints` wire field.
 class CodespaceWithFullRepositoryRuntimeConstraints implements SdkJsonModel {
   /// The privacy settings a user can select from when forwarding a port.
   final List<String>? allowedPortPrivacySettings;
@@ -105,7 +103,6 @@ class CodespaceWithFullRepositoryRuntimeConstraints implements SdkJsonModel {
 
 /// A codespace.
 class CodespaceWithFullRepository implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
   /// Automatically generated name of this codespace.
   final String name;
@@ -125,9 +122,7 @@ class CodespaceWithFullRepository implements SdkJsonModel {
   final String? devcontainerPath;
   /// Whether the codespace was created from a prebuild.
   final bool? prebuild;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// Last known time this codespace was started.
   final String lastUsedAt;
@@ -153,9 +148,7 @@ class CodespaceWithFullRepository implements SdkJsonModel {
   final String? publishUrl;
   /// API URL for the Pull Request associated with this codespace, if any.
   final String? pullsUrl;
-  /// Required array value serialized in the `recent_folders` wire field.
   final List<String> recentFolders;
-  /// Optional object value serialized in the `runtime_constraints` wire field.
   final CodespaceWithFullRepositoryRuntimeConstraints? runtimeConstraints;
   /// Whether or not a codespace has a pending async operation. This would mean that the codespace is temporarily
   /// unavailable. The only thing that you can do with a codespace in this state is delete it.

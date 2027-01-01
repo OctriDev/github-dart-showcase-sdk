@@ -13,12 +13,10 @@ import '../types.dart';
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<HostedComputeListNetworkConfigurationsForOrgResponse>
     hostedComputeListNetworkConfigurationsForOrg(ClientConfig config,
         {required String org,
@@ -27,7 +25,7 @@ Future<HostedComputeListNetworkConfigurationsForOrgResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<HostedComputeListNetworkConfigurationsForOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/network-configurations',
+              '/network-configurations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'hostedComputeListNetworkConfigurationsForOrg',
@@ -35,7 +33,6 @@ Future<HostedComputeListNetworkConfigurationsForOrgResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Creates a hosted compute network configuration for an organization. OAuth app tokens and personal access tokens
 /// (classic) need the `write:network_configurations` scope to use this endpoint.
@@ -70,7 +67,7 @@ Future<NetworkConfiguration>
 
   return (await sdkRequest<NetworkConfiguration>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/network-configurations',
+              '/network-configurations',
           config: config,
           body: {
             'name': name,
@@ -85,7 +82,6 @@ Future<NetworkConfiguration>
       .data;
 }
 
-
 /// Gets a hosted compute network configuration configured in an organization. OAuth app tokens and personal access
 /// tokens (classic) need the `read:network_configurations` scope to use this endpoint.
 ///
@@ -99,15 +95,14 @@ Future<NetworkConfiguration>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<NetworkConfiguration>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/network-configurations'
-'/${SdkUtils.pathSegment('network_configuration_id', networkConfigurationId)}',
+              '/network-configurations'
+              '/${SdkUtils.pathSegment('network_configuration_id', networkConfigurationId)}',
           config: config,
           operationId: 'hostedComputeGetNetworkConfigurationForOrg',
           fromJsonRaw: (value) => NetworkConfiguration.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Updates a hosted compute network configuration for an organization. OAuth app tokens and personal access tokens
 /// (classic) need the `write:network_configurations` scope to use this endpoint.
@@ -147,8 +142,8 @@ Future<NetworkConfiguration>
 
   return (await sdkRequest<NetworkConfiguration>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/network-configurations'
-'/${SdkUtils.pathSegment('network_configuration_id', networkConfigurationId)}',
+              '/network-configurations'
+              '/${SdkUtils.pathSegment('network_configuration_id', networkConfigurationId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -163,7 +158,6 @@ Future<NetworkConfiguration>
       .data;
 }
 
-
 /// Deletes a hosted compute network configuration from an organization. OAuth app tokens and personal access tokens
 /// (classic) need the `write:network_configurations` scope to use this endpoint.
 ///
@@ -176,15 +170,14 @@ Future<void> hostedComputeDeleteNetworkConfigurationFromOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings'
-'/network-configurations'
-'/${SdkUtils.pathSegment('network_configuration_id', networkConfigurationId)}',
+              '/network-configurations'
+              '/${SdkUtils.pathSegment('network_configuration_id', networkConfigurationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'hostedComputeDeleteNetworkConfigurationFromOrg',
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a hosted compute network settings resource configured for an organization. OAuth app tokens and personal access
 /// tokens (classic) need the `read:network_configurations` scope to use this endpoint.
@@ -199,7 +192,7 @@ Future<NetworkSettings>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<NetworkSettings>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/settings/network-settings'
-'/${SdkUtils.pathSegment('network_settings_id', networkSettingsId)}',
+              '/${SdkUtils.pathSegment('network_settings_id', networkSettingsId)}',
           config: config,
           operationId: 'hostedComputeGetNetworkSettingsForOrg',
           fromJsonRaw: (value) => NetworkSettings.fromJson(value as Map<String, dynamic>),

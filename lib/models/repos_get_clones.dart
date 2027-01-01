@@ -3,14 +3,10 @@
 
 part of 'repos.dart';
 
-// repos domain models
 /// Clone Traffic
 class CloneTraffic implements SdkJsonModel {
-  /// Required `integer` value serialized in the `count` wire field.
   final int count;
-  /// Required `integer` value serialized in the `uniques` wire field.
   final int uniques;
-  /// Required array value serialized in the `clones` wire field.
   final List<Traffic> clones;
 
   const CloneTraffic({required this.count, required this.uniques, required this.clones});

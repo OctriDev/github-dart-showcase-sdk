@@ -3,100 +3,55 @@
 
 part of 'webhook_workflow_run_in_progress.dart';
 
-// webhook_workflow_run_in_progress domain models
-/// Required object value serialized in the `repository` wire field.
 class WebhookWorkflowRunInProgressWorkflowRunRepository implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `archive_url` wire field.
   final String archiveUrl;
-  /// Required `uri-template`-formatted value serialized in the `assignees_url` wire field.
   final String assigneesUrl;
-  /// Required `uri-template`-formatted value serialized in the `blobs_url` wire field.
   final String blobsUrl;
-  /// Required `uri-template`-formatted value serialized in the `branches_url` wire field.
   final String branchesUrl;
-  /// Required `uri-template`-formatted value serialized in the `collaborators_url` wire field.
   final String collaboratorsUrl;
-  /// Required `uri-template`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Required `uri-template`-formatted value serialized in the `commits_url` wire field.
   final String commitsUrl;
-  /// Required `uri-template`-formatted value serialized in the `compare_url` wire field.
   final String compareUrl;
-  /// Required `uri-template`-formatted value serialized in the `contents_url` wire field.
   final String contentsUrl;
-  /// Required `uri`-formatted value serialized in the `contributors_url` wire field.
   final String contributorsUrl;
-  /// Required `uri`-formatted value serialized in the `deployments_url` wire field.
   final String deploymentsUrl;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `uri`-formatted value serialized in the `downloads_url` wire field.
   final String downloadsUrl;
-  /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `boolean` value serialized in the `fork` wire field.
   final bool fork;
-  /// Required `uri`-formatted value serialized in the `forks_url` wire field.
   final String forksUrl;
-  /// Required `string` value serialized in the `full_name` wire field.
   final String fullName;
-  /// Required `uri-template`-formatted value serialized in the `git_commits_url` wire field.
   final String gitCommitsUrl;
-  /// Required `uri-template`-formatted value serialized in the `git_refs_url` wire field.
   final String gitRefsUrl;
-  /// Required `uri-template`-formatted value serialized in the `git_tags_url` wire field.
   final String gitTagsUrl;
-  /// Required `uri`-formatted value serialized in the `hooks_url` wire field.
   final String hooksUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// Unique identifier of the repository
   final int id;
-  /// Required `uri-template`-formatted value serialized in the `issue_comment_url` wire field.
   final String issueCommentUrl;
-  /// Required `uri-template`-formatted value serialized in the `issue_events_url` wire field.
   final String issueEventsUrl;
-  /// Required `uri-template`-formatted value serialized in the `issues_url` wire field.
   final String issuesUrl;
-  /// Required `uri-template`-formatted value serialized in the `keys_url` wire field.
   final String keysUrl;
-  /// Required `uri-template`-formatted value serialized in the `labels_url` wire field.
   final String labelsUrl;
-  /// Required `uri`-formatted value serialized in the `languages_url` wire field.
   final String languagesUrl;
-  /// Required `uri`-formatted value serialized in the `merges_url` wire field.
   final String mergesUrl;
-  /// Required `uri-template`-formatted value serialized in the `milestones_url` wire field.
   final String milestonesUrl;
   /// The name of the repository.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri-template`-formatted value serialized in the `notifications_url` wire field.
   final String notificationsUrl;
-  /// Required object value serialized in the `owner` wire field.
   final WebhookWorkflowRunInProgressWorkflowRunRepositoryOwner? owner;
   /// Whether the repository is private or public.
   final bool private;
-  /// Required `uri-template`-formatted value serialized in the `pulls_url` wire field.
   final String pullsUrl;
-  /// Required `uri-template`-formatted value serialized in the `releases_url` wire field.
   final String releasesUrl;
-  /// Required `uri`-formatted value serialized in the `stargazers_url` wire field.
   final String stargazersUrl;
-  /// Required `uri-template`-formatted value serialized in the `statuses_url` wire field.
   final String statusesUrl;
-  /// Required `uri`-formatted value serialized in the `subscribers_url` wire field.
   final String subscribersUrl;
-  /// Required `uri`-formatted value serialized in the `subscription_url` wire field.
   final String subscriptionUrl;
-  /// Required `uri`-formatted value serialized in the `tags_url` wire field.
   final String tagsUrl;
-  /// Required `uri`-formatted value serialized in the `teams_url` wire field.
   final String teamsUrl;
-  /// Required `uri-template`-formatted value serialized in the `trees_url` wire field.
   final String treesUrl;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookWorkflowRunInProgressWorkflowRunRepository({

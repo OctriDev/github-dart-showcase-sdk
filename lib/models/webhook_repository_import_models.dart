@@ -3,8 +3,6 @@
 
 part of 'webhook_repository_import.dart';
 
-// webhook_repository_import domain models
-/// Typed representation of the `WebhookRepositoryImport` API schema.
 class WebhookRepositoryImport implements SdkJsonModel {
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -23,7 +21,6 @@ class WebhookRepositoryImport implements SdkJsonModel {
   final RepositoryWebhooks repository;
   /// A GitHub user.
   final SimpleUser sender;
-  /// Required enumerated value serialized in the `status` wire field.
   final WebhookRepositoryImportStatus status;
 
   const WebhookRepositoryImport({

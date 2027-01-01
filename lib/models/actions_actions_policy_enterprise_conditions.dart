@@ -3,14 +3,10 @@
 
 part of 'actions_actions_policy.dart';
 
-// actions_actions_policy domain models
 /// Conditions to target organizations by name and repositories by name
 class ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName implements SdkJsonModel {
-  /// Required object value serialized in the `organization_name` wire field.
   final EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName organizationName;
-  /// Required object value serialized in the `repository_name` wire field.
   final RepositoryRulesetConditionsRepositoryNameTargetRepositoryName repositoryName;
-  /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath;
 
   const ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName({
@@ -73,11 +69,8 @@ class ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName impleme
 
 /// Conditions to target organizations by name and repositories by property
 class ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty implements SdkJsonModel {
-  /// Required object value serialized in the `organization_name` wire field.
   final EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName organizationName;
-  /// Required object value serialized in the `repository_property` wire field.
   final RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty repositoryProperty;
-  /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath;
 
   const ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty({
@@ -143,11 +136,8 @@ class ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty imp
 
 /// Conditions to target organizations by id and repositories by name
 class ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName implements SdkJsonModel {
-  /// Required object value serialized in the `organization_id` wire field.
   final EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId organizationId;
-  /// Required object value serialized in the `repository_name` wire field.
   final RepositoryRulesetConditionsRepositoryNameTargetRepositoryName repositoryName;
-  /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath;
 
   const ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName({
@@ -210,11 +200,8 @@ class ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName implement
 
 /// Conditions to target organizations by id and repositories by property
 class ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty implements SdkJsonModel {
-  /// Required object value serialized in the `organization_id` wire field.
   final EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId organizationId;
-  /// Required object value serialized in the `repository_property` wire field.
   final RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty repositoryProperty;
-  /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath;
 
   const ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty({
@@ -280,11 +267,8 @@ class ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty imple
 
 /// Conditions to target organizations by property and repositories by name
 class ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryName implements SdkJsonModel {
-  /// Required object value serialized in the `organization_property` wire field.
   final EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty organizationProperty;
-  /// Required object value serialized in the `repository_name` wire field.
   final RepositoryRulesetConditionsRepositoryNameTargetRepositoryName repositoryName;
-  /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath;
 
   const ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryName({
@@ -350,11 +334,8 @@ class ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryName imp
 
 /// Conditions to target organizations by property and repositories by property
 class ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProperty implements SdkJsonModel {
-  /// Required object value serialized in the `organization_property` wire field.
   final EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty organizationProperty;
-  /// Required object value serialized in the `repository_property` wire field.
   final RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty repositoryProperty;
-  /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyWorkflowPathConditionWorkflowPath? workflowPath;
 
   const ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProperty({
@@ -425,73 +406,28 @@ sealed class ActionsPolicyEnterpriseConditions extends SdkUnion {
   const ActionsPolicyEnterpriseConditions();
   factory ActionsPolicyEnterpriseConditions.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryNameModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryPropertyModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryNameModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryPropertyModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryName.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryNameModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProperty.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryPropertyModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<ActionsPolicyEnterpriseConditions>(json, [
+        () => ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryNameModel(
+          ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName.fromJson(json)
+        ),
+        () => ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryPropertyModel(
+          ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty.fromJson(json)
+        ),
+        () => ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryNameModel(
+          ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName.fromJson(json)
+        ),
+        () => ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryPropertyModel(
+          ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty.fromJson(json)
+        ),
+        () => ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryNameModel(
+          ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryName.fromJson(json)
+        ),
+        () => ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryPropertyModel(
+          ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProperty.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryNameModel(
-        ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryPropertyModel(
-        ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryNameModel(
-        ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryPropertyModel(
-        ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryNameModel(
-        ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryName.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryPropertyModel(
-        ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProperty.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for ActionsPolicyEnterpriseConditions");
   }
 }

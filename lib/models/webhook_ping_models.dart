@@ -3,12 +3,9 @@
 
 part of 'webhook_ping.dart';
 
-// webhook_ping domain models
-/// Required object value serialized in the `config` wire field.
 class WebhookPingHookConfig implements SdkJsonModel {
   /// The media type used to serialize the payloads. Supported values include `json` and `form`. The default is `form`.
   final String? contentType;
-  /// Optional API value serialized in the `insecure_ssl` wire field.
   final WebhookConfigInsecureSsl? insecureSsl;
   /// If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for [delivery signature
   /// headers](https://docs.github.com/webhooks/event-payloads/#delivery-headers).
@@ -60,29 +57,20 @@ class WebhookPingHook implements SdkJsonModel {
   /// Only included for GitHub Apps. When you register a new GitHub App, GitHub sends a ping event to the webhook URL
   /// you specified during registration. The GitHub App ID sent in this field is required for authenticating an app.
   final int? appId;
-  /// Required object value serialized in the `config` wire field.
   final WebhookPingHookConfig config;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Optional `uri`-formatted value serialized in the `deliveries_url` wire field.
   final String? deliveriesUrl;
   /// Determines what events the hook is triggered for. Default: ['push'].
   final List<String> events;
   /// Unique identifier of the webhook.
   final int id;
-  /// Optional object value serialized in the `last_response` wire field.
   final HookResponse? lastResponse;
   /// The type of webhook. The only valid value is 'web'.
   final WebhookPingHookName name;
-  /// Optional `uri`-formatted value serialized in the `ping_url` wire field.
   final String? pingUrl;
-  /// Optional `uri`-formatted value serialized in the `test_url` wire field.
   final String? testUrl;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
   const WebhookPingHook({
@@ -195,7 +183,6 @@ class WebhookPingHook implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookPing` API schema.
 class WebhookPing implements SdkJsonModel {
   /// The webhook that is being pinged
   final WebhookPingHook? hook;

@@ -3,28 +3,16 @@
 
 part of 'webhook_discussion_category_changed.dart';
 
-// webhook_discussion_category_changed domain models
-/// Required object value serialized in the `from` wire field.
 class WebhookDiscussionCategoryChangedChangesCategoryFrom implements SdkJsonModel {
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `description` wire field.
   final String description;
-  /// Required `string` value serialized in the `emoji` wire field.
   final String emoji;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `boolean` value serialized in the `is_answerable` wire field.
   final bool isAnswerable;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Required `integer` value serialized in the `repository_id` wire field.
   final int repositoryId;
-  /// Required `string` value serialized in the `slug` wire field.
   final String slug;
-  /// Required `string` value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const WebhookDiscussionCategoryChangedChangesCategoryFrom({
@@ -106,9 +94,7 @@ class WebhookDiscussionCategoryChangedChangesCategoryFrom implements SdkJsonMode
   };
 }
 
-/// Required object value serialized in the `category` wire field.
 class WebhookDiscussionCategoryChangedChangesCategory implements SdkJsonModel {
-  /// Required object value serialized in the `from` wire field.
   final WebhookDiscussionCategoryChangedChangesCategoryFrom from;
 
   const WebhookDiscussionCategoryChangedChangesCategory({required this.from});
@@ -139,9 +125,7 @@ class WebhookDiscussionCategoryChangedChangesCategory implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `changes` wire field.
 class WebhookDiscussionCategoryChangedChanges implements SdkJsonModel {
-  /// Required object value serialized in the `category` wire field.
   final WebhookDiscussionCategoryChangedChangesCategory category;
 
   const WebhookDiscussionCategoryChangedChanges({required this.category});
@@ -175,11 +159,8 @@ class WebhookDiscussionCategoryChangedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookDiscussionCategoryChanged` API schema.
 class WebhookDiscussionCategoryChanged implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDiscussionCategoryChangedAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhookDiscussionCategoryChangedChanges changes;
   /// A Discussion in a repository.
   final Discussion discussion;

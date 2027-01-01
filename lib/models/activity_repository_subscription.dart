@@ -3,20 +3,15 @@
 
 part of 'activity.dart';
 
-// activity domain models
 /// Repository invitations let you manage who you collaborate with.
 class RepositorySubscription implements SdkJsonModel {
   /// Determines if notifications should be received from this repository.
   final bool subscribed;
   /// Determines if all notifications should be blocked from this repository.
   final bool ignored;
-  /// Required `string` value serialized in the `reason` wire field.
   final String? reason;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `repository_url` wire field.
   final String repositoryUrl;
 
   const RepositorySubscription({

@@ -3,38 +3,27 @@
 
 part of 'nullable_deployment.dart';
 
-// nullable_deployment domain models
 /// A request for a specific ref(branch,sha,tag) to be deployed
 class NullableDeployment implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
   /// Unique identifier of the deployment
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
   /// The ref to deploy. This can be a branch, tag, or sha.
   final String ref;
   /// Parameter to specify a task to execute
   final String task;
-  /// Required API value serialized in the `payload` wire field.
   final NullableDeploymentPayload payload;
-  /// Optional `string` value serialized in the `original_environment` wire field.
   final String? originalEnvironment;
   /// Name for the target deployment environment.
   final String environment;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// A GitHub user.
   final NullableSimpleUser? creator;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
   final String statusesUrl;
-  /// Required `uri`-formatted value serialized in the `repository_url` wire field.
   final String repositoryUrl;
   /// Specifies if the given environment is will no longer exist at some point in the future. Default: false.
   final bool? transientEnvironment;

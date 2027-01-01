@@ -3,100 +3,52 @@
 
 part of 'webhook_deployment_review_approved.dart';
 
-// webhook_deployment_review_approved domain models
-/// Optional object value serialized in the `head_repository` wire field.
 class WebhookDeploymentReviewApprovedWorkflowRunHeadRepository implements SdkJsonModel {
-  /// Optional `string` value serialized in the `archive_url` wire field.
   final String? archiveUrl;
-  /// Optional `string` value serialized in the `assignees_url` wire field.
   final String? assigneesUrl;
-  /// Optional `string` value serialized in the `blobs_url` wire field.
   final String? blobsUrl;
-  /// Optional `string` value serialized in the `branches_url` wire field.
   final String? branchesUrl;
-  /// Optional `string` value serialized in the `collaborators_url` wire field.
   final String? collaboratorsUrl;
-  /// Optional `string` value serialized in the `comments_url` wire field.
   final String? commentsUrl;
-  /// Optional `string` value serialized in the `commits_url` wire field.
   final String? commitsUrl;
-  /// Optional `string` value serialized in the `compare_url` wire field.
   final String? compareUrl;
-  /// Optional `string` value serialized in the `contents_url` wire field.
   final String? contentsUrl;
-  /// Optional `string` value serialized in the `contributors_url` wire field.
   final String? contributorsUrl;
-  /// Optional `string` value serialized in the `deployments_url` wire field.
   final String? deploymentsUrl;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `downloads_url` wire field.
   final String? downloadsUrl;
-  /// Optional `string` value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `boolean` value serialized in the `fork` wire field.
   final bool? fork;
-  /// Optional `string` value serialized in the `forks_url` wire field.
   final String? forksUrl;
-  /// Optional `string` value serialized in the `full_name` wire field.
   final String? fullName;
-  /// Optional `string` value serialized in the `git_commits_url` wire field.
   final String? gitCommitsUrl;
-  /// Optional `string` value serialized in the `git_refs_url` wire field.
   final String? gitRefsUrl;
-  /// Optional `string` value serialized in the `git_tags_url` wire field.
   final String? gitTagsUrl;
-  /// Optional `string` value serialized in the `hooks_url` wire field.
   final String? hooksUrl;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `issue_comment_url` wire field.
   final String? issueCommentUrl;
-  /// Optional `string` value serialized in the `issue_events_url` wire field.
   final String? issueEventsUrl;
-  /// Optional `string` value serialized in the `issues_url` wire field.
   final String? issuesUrl;
-  /// Optional `string` value serialized in the `keys_url` wire field.
   final String? keysUrl;
-  /// Optional `string` value serialized in the `labels_url` wire field.
   final String? labelsUrl;
-  /// Optional `string` value serialized in the `languages_url` wire field.
   final String? languagesUrl;
-  /// Optional `string` value serialized in the `merges_url` wire field.
   final String? mergesUrl;
-  /// Optional `string` value serialized in the `milestones_url` wire field.
   final String? milestonesUrl;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `string` value serialized in the `notifications_url` wire field.
   final String? notificationsUrl;
-  /// Optional object value serialized in the `owner` wire field.
   final WebhookDeploymentReviewApprovedWorkflowRunHeadRepositoryOwner? owner;
-  /// Optional `boolean` value serialized in the `private` wire field.
   final bool? private;
-  /// Optional `string` value serialized in the `pulls_url` wire field.
   final String? pullsUrl;
-  /// Optional `string` value serialized in the `releases_url` wire field.
   final String? releasesUrl;
-  /// Optional `string` value serialized in the `stargazers_url` wire field.
   final String? stargazersUrl;
-  /// Optional `string` value serialized in the `statuses_url` wire field.
   final String? statusesUrl;
-  /// Optional `string` value serialized in the `subscribers_url` wire field.
   final String? subscribersUrl;
-  /// Optional `string` value serialized in the `subscription_url` wire field.
   final String? subscriptionUrl;
-  /// Optional `string` value serialized in the `tags_url` wire field.
   final String? tagsUrl;
-  /// Optional `string` value serialized in the `teams_url` wire field.
   final String? teamsUrl;
-  /// Optional `string` value serialized in the `trees_url` wire field.
   final String? treesUrl;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
 
   const WebhookDeploymentReviewApprovedWorkflowRunHeadRepository({
@@ -402,5 +354,168 @@ class WebhookDeploymentReviewApprovedWorkflowRunHeadRepository implements SdkJso
     if (teamsUrl case final value?) 'teams_url': value,
     if (treesUrl case final value?) 'trees_url': value,
     if (url case final value?) 'url': value,
+  };
+}
+
+class WebhookDeploymentReviewApprovedWorkflowRunRepositoryOwner implements SdkJsonModel {
+  final String? avatarUrl;
+  final String? eventsUrl;
+  final String? followersUrl;
+  final String? followingUrl;
+  final String? gistsUrl;
+  final String? gravatarId;
+  final String? htmlUrl;
+  final int? id;
+  final String? login;
+  final String? nodeId;
+  final String? organizationsUrl;
+  final String? receivedEventsUrl;
+  final String? reposUrl;
+  final bool? siteAdmin;
+  final String? starredUrl;
+  final String? subscriptionsUrl;
+  final String? type;
+  final String? url;
+  final String? userViewType;
+
+  const WebhookDeploymentReviewApprovedWorkflowRunRepositoryOwner({
+    this.avatarUrl,
+    this.eventsUrl,
+    this.followersUrl,
+    this.followingUrl,
+    this.gistsUrl,
+    this.gravatarId,
+    this.htmlUrl,
+    this.id,
+    this.login,
+    this.nodeId,
+    this.organizationsUrl,
+    this.receivedEventsUrl,
+    this.reposUrl,
+    this.siteAdmin,
+    this.starredUrl,
+    this.subscriptionsUrl,
+    this.type,
+    this.url,
+    this.userViewType,
+  });
+
+  WebhookDeploymentReviewApprovedWorkflowRunRepositoryOwner Function({
+    String? avatarUrl,
+    String? eventsUrl,
+    String? followersUrl,
+    String? followingUrl,
+    String? gistsUrl,
+    String? gravatarId,
+    String? htmlUrl,
+    int? id,
+    String? login,
+    String? nodeId,
+    String? organizationsUrl,
+    String? receivedEventsUrl,
+    String? reposUrl,
+    bool? siteAdmin,
+    String? starredUrl,
+    String? subscriptionsUrl,
+    String? type,
+    String? url,
+    String? userViewType,
+  }) get copyWith => _copyWith;
+
+  WebhookDeploymentReviewApprovedWorkflowRunRepositoryOwner _copyWith({
+    Object? avatarUrl = sdkOmittedValue,
+    Object? eventsUrl = sdkOmittedValue,
+    Object? followersUrl = sdkOmittedValue,
+    Object? followingUrl = sdkOmittedValue,
+    Object? gistsUrl = sdkOmittedValue,
+    Object? gravatarId = sdkOmittedValue,
+    Object? htmlUrl = sdkOmittedValue,
+    Object? id = sdkOmittedValue,
+    Object? login = sdkOmittedValue,
+    Object? nodeId = sdkOmittedValue,
+    Object? organizationsUrl = sdkOmittedValue,
+    Object? receivedEventsUrl = sdkOmittedValue,
+    Object? reposUrl = sdkOmittedValue,
+    Object? siteAdmin = sdkOmittedValue,
+    Object? starredUrl = sdkOmittedValue,
+    Object? subscriptionsUrl = sdkOmittedValue,
+    Object? type = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+    Object? userViewType = sdkOmittedValue,
+  }) => WebhookDeploymentReviewApprovedWorkflowRunRepositoryOwner(
+    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
+    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
+    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
+    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
+    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
+    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
+    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
+    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
+    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
+    organizationsUrl: identical(
+      organizationsUrl,
+      sdkOmittedValue,
+    ) ? this.organizationsUrl : organizationsUrl as String?,
+    receivedEventsUrl: identical(
+      receivedEventsUrl,
+      sdkOmittedValue,
+    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
+    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
+    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
+    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
+    subscriptionsUrl: identical(
+      subscriptionsUrl,
+      sdkOmittedValue,
+    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
+    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
+  );
+
+  factory WebhookDeploymentReviewApprovedWorkflowRunRepositoryOwner.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookDeploymentReviewApprovedWorkflowRunRepositoryOwner(
+    avatarUrl: json['avatar_url'] as String?,
+    eventsUrl: json['events_url'] as String?,
+    followersUrl: json['followers_url'] as String?,
+    followingUrl: json['following_url'] as String?,
+    gistsUrl: json['gists_url'] as String?,
+    gravatarId: json['gravatar_id'] as String?,
+    htmlUrl: json['html_url'] as String?,
+    id: (json['id'] as num?)?.toInt(),
+    login: json['login'] as String?,
+    nodeId: json['node_id'] as String?,
+    organizationsUrl: json['organizations_url'] as String?,
+    receivedEventsUrl: json['received_events_url'] as String?,
+    reposUrl: json['repos_url'] as String?,
+    siteAdmin: json['site_admin'] as bool?,
+    starredUrl: json['starred_url'] as String?,
+    subscriptionsUrl: json['subscriptions_url'] as String?,
+    type: json['type'] as String?,
+    url: json['url'] as String?,
+    userViewType: json['user_view_type'] as String?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (avatarUrl case final value?) 'avatar_url': value,
+    if (eventsUrl case final value?) 'events_url': value,
+    if (followersUrl case final value?) 'followers_url': value,
+    if (followingUrl case final value?) 'following_url': value,
+    if (gistsUrl case final value?) 'gists_url': value,
+    if (gravatarId case final value?) 'gravatar_id': value,
+    if (htmlUrl case final value?) 'html_url': value,
+    if (id case final value?) 'id': value,
+    if (login case final value?) 'login': value,
+    if (nodeId case final value?) 'node_id': value,
+    if (organizationsUrl case final value?) 'organizations_url': value,
+    if (receivedEventsUrl case final value?) 'received_events_url': value,
+    if (reposUrl case final value?) 'repos_url': value,
+    if (siteAdmin case final value?) 'site_admin': value,
+    if (starredUrl case final value?) 'starred_url': value,
+    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+    if (type case final value?) 'type': value,
+    if (url case final value?) 'url': value,
+    if (userViewType case final value?) 'user_view_type': value,
   };
 }

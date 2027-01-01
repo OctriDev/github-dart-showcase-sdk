@@ -3,7 +3,6 @@
 
 part of 'actions.dart';
 
-// actions domain models
 /// Provides details of Public IP for a GitHub-hosted larger runners
 class PublicIp implements SdkJsonModel {
   /// Whether public IP is enabled.

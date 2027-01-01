@@ -3,29 +3,20 @@
 
 part of 'checks.dart';
 
-// checks domain models
 /// A suite of checks performed on the code of a given code change
 class CheckSuite implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `head_branch` wire field.
   final String? headBranch;
   /// The SHA of the head commit that is being checked.
   final String headSha;
   /// The phase of the lifecycle that the check suite is currently in. Statuses of waiting, requested, and pending are
   /// reserved for GitHub Actions check suites.
   final CheckSuiteStatus? status;
-  /// Required enumerated value serialized in the `conclusion` wire field.
   final CheckSuiteConclusion? conclusion;
-  /// Required `string` value serialized in the `url` wire field.
   final String? url;
-  /// Required `string` value serialized in the `before` wire field.
   final String? before;
-  /// Required `string` value serialized in the `after` wire field.
   final String? after;
-  /// Required array value serialized in the `pull_requests` wire field.
   final List<PullRequestMinimal>? pullRequests;
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
@@ -33,19 +24,13 @@ class CheckSuite implements SdkJsonModel {
   final NullableIntegration? app;
   /// Minimal Repository
   final MinimalRepository repository;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
   /// A commit.
   final SimpleCommit headCommit;
-  /// Required `integer` value serialized in the `latest_check_runs_count` wire field.
   final int latestCheckRunsCount;
-  /// Required `string` value serialized in the `check_runs_url` wire field.
   final String checkRunsUrl;
-  /// Optional `boolean` value serialized in the `rerequestable` wire field.
   final bool? rerequestable;
-  /// Optional `boolean` value serialized in the `runs_rerequestable` wire field.
   final bool? runsRerequestable;
 
   const CheckSuite({

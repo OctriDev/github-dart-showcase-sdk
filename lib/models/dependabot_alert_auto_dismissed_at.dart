@@ -3,5 +3,4 @@
 
 part of 'dependabot.dart';
 
-// dependabot domain models
 // AlertAutoDismissedAt = String

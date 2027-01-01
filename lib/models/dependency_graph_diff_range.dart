@@ -3,7 +3,6 @@
 
 part of 'dependency_graph.dart';
 
-// dependency_graph domain models
 class DependencyGraphDiffItemVulnerabilitiesItem implements SdkJsonModel {
   final String severity;
   final String advisoryGhsaId;

@@ -3,12 +3,9 @@
 
 part of 'projects.dart';
 
-// projects domain models
 /// The iteration title, in raw text and HTML formats.
 class ProjectsV2IterationSettingsTitle implements SdkJsonModel {
-  /// Required `string` value serialized in the `raw` wire field.
   final String raw;
-  /// Required `string` value serialized in the `html` wire field.
   final String html;
 
   const ProjectsV2IterationSettingsTitle({required this.raw, required this.html});

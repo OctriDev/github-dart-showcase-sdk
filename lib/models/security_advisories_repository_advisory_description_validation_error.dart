@@ -3,22 +3,15 @@
 
 part of 'security_advisories.dart';
 
-// security_advisories domain models
-/// Required object value serialized in the `errors[]` wire field.
 class RepositoryAdvisoryDescriptionValidationErrorErrorsItem implements SdkJsonModel {
-  /// Optional `string` value serialized in the `resource` wire field.
   final String? resource;
-  /// Optional `string` value serialized in the `field` wire field.
   final String? field;
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
   /// A machine-readable identifier for the problem. `missing_section`, `empty_section`, `unchecked_required_option`,
   /// and `sections_out_of_order` come from validating the description against the repository's report template; other
   /// codes are shared with other validation failures on this endpoint.
   final String code;
-  /// Optional `integer` value serialized in the `index` wire field.
   final int? index;
-  /// Optional API value serialized in the `value` wire field.
   final RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue? value;
   /// The report template section the violation concerns.
   final String? section;
@@ -99,11 +92,8 @@ class RepositoryAdvisoryDescriptionValidationErrorErrorsItem implements SdkJsonM
 
 /// The description does not answer the repository's report template.
 class RepositoryAdvisoryDescriptionValidationError implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `documentation_url` wire field.
   final String documentationUrl;
-  /// Optional array value serialized in the `errors` wire field.
   final List<RepositoryAdvisoryDescriptionValidationErrorErrorsItem>? errors;
 
   const RepositoryAdvisoryDescriptionValidationError({

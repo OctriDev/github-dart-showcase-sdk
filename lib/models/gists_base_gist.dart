@@ -3,7 +3,6 @@
 
 part of 'gists.dart';
 
-// gists domain models
 class BaseGistFilesValue implements SdkJsonModel {
   final String? filename;
   final String? type;
@@ -62,47 +61,28 @@ class BaseGistFilesValue implements SdkJsonModel {
 
 /// Base Gist
 class BaseGist implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `forks_url` wire field.
   final String forksUrl;
-  /// Required `uri`-formatted value serialized in the `commits_url` wire field.
   final String commitsUrl;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `git_pull_url` wire field.
   final String gitPullUrl;
-  /// Required `uri`-formatted value serialized in the `git_push_url` wire field.
   final String gitPushUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required object value serialized in the `files` wire field.
   final Map<String, BaseGistFilesValue> files;
-  /// Required `boolean` value serialized in the `public` wire field.
   final bool public;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `integer` value serialized in the `comments` wire field.
   final int comments;
-  /// Optional `boolean` value serialized in the `comments_enabled` wire field.
   final bool? commentsEnabled;
   /// A GitHub user.
   final NullableSimpleUser? user;
-  /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
   /// A GitHub user.
   final SimpleUser? owner;
-  /// Optional `boolean` value serialized in the `truncated` wire field.
   final bool? truncated;
-  /// Optional array value serialized in the `forks` wire field.
   final List<dynamic>? forks;
-  /// Optional array value serialized in the `history` wire field.
   final List<dynamic>? history;
 
   const BaseGist({

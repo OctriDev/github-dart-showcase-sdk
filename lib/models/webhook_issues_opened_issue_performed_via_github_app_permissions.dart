@@ -3,76 +3,41 @@
 
 part of 'webhook_issues_opened.dart';
 
-// webhook_issues_opened domain models
 /// The set of permissions for the GitHub app
 class WebhookIssuesOpenedIssuePerformedViaGithubAppPermissions implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `actions` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsActions? actions;
-  /// Optional enumerated value serialized in the `administration` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsAdministration? administration;
-  /// Optional enumerated value serialized in the `checks` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsChecks? checks;
-  /// Optional enumerated value serialized in the `content_references` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsContentReferences? contentReferences;
-  /// Optional enumerated value serialized in the `contents` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsContents? contents;
-  /// Optional enumerated value serialized in the `deployments` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsDeployments? deployments;
-  /// Optional enumerated value serialized in the `discussions` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsDiscussions? discussions;
-  /// Optional enumerated value serialized in the `emails` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsEmails? emails;
-  /// Optional enumerated value serialized in the `environments` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsEnvironments? environments;
-  /// Optional enumerated value serialized in the `issues` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsIssues? issues;
-  /// Optional enumerated value serialized in the `keys` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsKeys? keys;
-  /// Optional enumerated value serialized in the `members` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsMembers? members;
-  /// Optional enumerated value serialized in the `metadata` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsMetadata? metadata;
-  /// Optional enumerated value serialized in the `organization_administration` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationAdministration? organizationAdministration;
-  /// Optional enumerated value serialized in the `organization_hooks` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationHooks? organizationHooks;
-  /// Optional enumerated value serialized in the `organization_packages` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationPackages? organizationPackages;
-  /// Optional enumerated value serialized in the `organization_plan` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationPlan? organizationPlan;
-  /// Optional enumerated value serialized in the `organization_projects` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationProjects? organizationProjects;
-  /// Optional enumerated value serialized in the `organization_secrets` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationSecrets? organizationSecrets;
-  /// Optional enumerated value serialized in the `organization_self_hosted_runners` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunners? organizationSelfHostedRunners;
-  /// Optional enumerated value serialized in the `organization_user_blocking` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationUserBlocking? organizationUserBlocking;
-  /// Optional enumerated value serialized in the `packages` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsPackages? packages;
-  /// Optional enumerated value serialized in the `pages` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsPages? pages;
-  /// Optional enumerated value serialized in the `pull_requests` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsPullRequests? pullRequests;
-  /// Optional enumerated value serialized in the `repository_hooks` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsRepositoryHooks? repositoryHooks;
-  /// Optional enumerated value serialized in the `repository_projects` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsRepositoryProjects? repositoryProjects;
-  /// Optional enumerated value serialized in the `secret_scanning_alerts` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSecretScanningAlerts? secretScanningAlerts;
-  /// Optional enumerated value serialized in the `secrets` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSecrets? secrets;
-  /// Optional enumerated value serialized in the `security_events` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSecurityEvents? securityEvents;
-  /// Optional enumerated value serialized in the `security_scanning_alert` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSecurityScanningAlert? securityScanningAlert;
-  /// Optional enumerated value serialized in the `single_file` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSingleFile? singleFile;
-  /// Optional enumerated value serialized in the `statuses` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsStatuses? statuses;
-  /// Optional enumerated value serialized in the `vulnerability_alerts` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsVulnerabilityAlerts? vulnerabilityAlerts;
-  /// Optional enumerated value serialized in the `workflows` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsWorkflows? workflows;
 
   const WebhookIssuesOpenedIssuePerformedViaGithubAppPermissions({
@@ -500,29 +465,22 @@ class WebhookIssuesOpenedIssuePerformedViaGithubAppPermissions implements SdkJso
 /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are
 /// first class actors within GitHub.
 class WebhookIssuesOpenedIssuePerformedViaGithubApp implements SdkJsonModel {
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// The list of events for the GitHub app
   final List<WebhookIssuesOpenedIssuePerformedViaGithubAppEventsItem>? events;
-  /// Required `uri`-formatted value serialized in the `external_url` wire field.
   final String? externalUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// Unique identifier of the GitHub app
   final int? id;
   /// The name of the GitHub app
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required object value serialized in the `owner` wire field.
   final WebhookIssuesOpenedIssuePerformedViaGithubAppOwner? owner;
   /// The set of permissions for the GitHub app
   final WebhookIssuesOpenedIssuePerformedViaGithubAppPermissions? permissions;
   /// The slug name of the GitHub app
   final String? slug;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const WebhookIssuesOpenedIssuePerformedViaGithubApp({
@@ -628,5 +586,55 @@ class WebhookIssuesOpenedIssuePerformedViaGithubApp implements SdkJsonModel {
     if (permissions case final value?) 'permissions': value.toJson(),
     if (slug case final value?) 'slug': value,
     'updated_at': updatedAt,
+  };
+}
+
+class WebhookIssuesOpenedIssuePullRequest implements SdkJsonModel {
+  final String? diffUrl;
+  final String? htmlUrl;
+  final String? mergedAt;
+  final String? patchUrl;
+  final String? url;
+
+  const WebhookIssuesOpenedIssuePullRequest({this.diffUrl, this.htmlUrl, this.mergedAt, this.patchUrl, this.url});
+
+  WebhookIssuesOpenedIssuePullRequest Function({
+    String? diffUrl,
+    String? htmlUrl,
+    String? mergedAt,
+    String? patchUrl,
+    String? url,
+  }) get copyWith => _copyWith;
+
+  WebhookIssuesOpenedIssuePullRequest _copyWith({
+    Object? diffUrl = sdkOmittedValue,
+    Object? htmlUrl = sdkOmittedValue,
+    Object? mergedAt = sdkOmittedValue,
+    Object? patchUrl = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+  }) => WebhookIssuesOpenedIssuePullRequest(
+    diffUrl: identical(diffUrl, sdkOmittedValue) ? this.diffUrl : diffUrl as String?,
+    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
+    mergedAt: identical(mergedAt, sdkOmittedValue) ? this.mergedAt : mergedAt as String?,
+    patchUrl: identical(patchUrl, sdkOmittedValue) ? this.patchUrl : patchUrl as String?,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+  );
+
+  factory WebhookIssuesOpenedIssuePullRequest.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookIssuesOpenedIssuePullRequest(
+    diffUrl: json['diff_url'] as String?,
+    htmlUrl: json['html_url'] as String?,
+    mergedAt: json['merged_at'] as String?,
+    patchUrl: json['patch_url'] as String?,
+    url: json['url'] as String?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (diffUrl case final value?) 'diff_url': value,
+    if (htmlUrl case final value?) 'html_url': value,
+    if (mergedAt case final value?) 'merged_at': value,
+    if (patchUrl case final value?) 'patch_url': value,
+    if (url case final value?) 'url': value,
   };
 }

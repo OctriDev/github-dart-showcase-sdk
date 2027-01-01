@@ -3,7 +3,6 @@
 
 part of 'shared_webhook.dart';
 
-// shared_webhook domain models
 /// Configuration object of the webhook
 class WebhookConfig implements SdkJsonModel {
   /// The URL to which the payloads will be delivered.
@@ -13,7 +12,6 @@ class WebhookConfig implements SdkJsonModel {
   /// If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for [delivery signature
   /// headers](https://docs.github.com/webhooks/event-payloads/#delivery-headers).
   final String? secret;
-  /// Optional API value serialized in the `insecure_ssl` wire field.
   final WebhookConfigInsecureSsl? insecureSsl;
 
   const WebhookConfig({this.url, this.contentType, this.secret, this.insecureSsl});

@@ -3,50 +3,33 @@
 
 part of 'shared_installation.dart';
 
-// shared_installation domain models
 /// Installation
 class Installation implements SdkJsonModel {
   /// The ID of the installation.
   final int id;
-  /// Required API value serialized in the `account` wire field.
   final InstallationAccount? account;
   /// Describe whether all repositories have been selected or there's a selection involved
   final InstallationRepositorySelection repositorySelection;
-  /// Required `uri`-formatted value serialized in the `access_tokens_url` wire field.
   final String accessTokensUrl;
-  /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
   final String repositoriesUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `app_id` wire field.
   final int appId;
-  /// Optional `string` value serialized in the `client_id` wire field.
   final String? clientId;
   /// The ID of the user or organization this token is being scoped to.
   final int targetId;
-  /// Required `string` value serialized in the `target_type` wire field.
   final String targetType;
   /// The permissions granted to the fine-grained access token.
   final AppPermissions permissions;
-  /// Required array value serialized in the `events` wire field.
   final List<String> events;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `string` value serialized in the `single_file_name` wire field.
   final String? singleFileName;
-  /// Optional `boolean` value serialized in the `has_multiple_single_files` wire field.
   final bool? hasMultipleSingleFiles;
-  /// Optional array value serialized in the `single_file_paths` wire field.
   final List<String>? singleFilePaths;
-  /// Required `string` value serialized in the `app_slug` wire field.
   final String appSlug;
   /// A GitHub user.
   final NullableSimpleUser? suspendedBy;
-  /// Required `date-time`-formatted value serialized in the `suspended_at` wire field.
   final String? suspendedAt;
-  /// Optional `string` value serialized in the `contact_email` wire field.
   final String? contactEmail;
 
   const Installation({
@@ -216,17 +199,12 @@ sealed class InstallationAccount extends SdkUnion {
   const InstallationAccount();
   factory InstallationAccount.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = SimpleUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InstallationAccountSimpleUser(value); }
-      } catch (_) {}
-      try {
-        final value = Enterprise.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InstallationAccountEnterprise(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<InstallationAccount>(json, [
+        () => InstallationAccountSimpleUser(SimpleUser.fromJson(json)),
+        () => InstallationAccountEnterprise(Enterprise.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return InstallationAccountSimpleUser(SimpleUser.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return InstallationAccountEnterprise(Enterprise.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     throw FormatException("No variant matched for InstallationAccount");
   }
 }

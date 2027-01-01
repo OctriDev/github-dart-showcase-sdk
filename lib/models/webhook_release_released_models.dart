@@ -3,10 +3,7 @@
 
 part of 'webhook_release_released.dart';
 
-// webhook_release_released domain models
-/// Typed representation of the `WebhookReleaseReleased` API schema.
 class WebhookReleaseReleased implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookReleaseReleasedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

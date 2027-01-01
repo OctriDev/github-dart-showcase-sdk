@@ -3,10 +3,7 @@
 
 part of 'webhook_issues_pinned.dart';
 
-// webhook_issues_pinned domain models
-/// Typed representation of the `WebhookIssuesPinned` API schema.
 class WebhookIssuesPinned implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookIssuesPinnedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

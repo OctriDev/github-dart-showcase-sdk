@@ -3,7 +3,6 @@
 
 part of 'actions_actions_hosted.dart';
 
-// actions_actions_hosted domain models
 /// Provides details of static public IP limits for GitHub-hosted Hosted Runners
 class ActionsHostedRunnerLimitsPublicIps implements SdkJsonModel {
   /// The maximum number of static public IP addresses that can be used for Hosted Runners.
@@ -36,7 +35,6 @@ class ActionsHostedRunnerLimitsPublicIps implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ActionsHostedRunnerLimits` API schema.
 class ActionsHostedRunnerLimits implements SdkJsonModel {
   /// Provides details of static public IP limits for GitHub-hosted Hosted Runners
   final ActionsHostedRunnerLimitsPublicIps publicIps;

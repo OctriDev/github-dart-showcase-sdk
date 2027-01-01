@@ -3,20 +3,13 @@
 
 part of 'shared_nullable.dart';
 
-// shared_nullable domain models
 /// License Simple
 class NullableLicenseSimple implements SdkJsonModel {
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Required `string` value serialized in the `spdx_id` wire field.
   final String? spdxId;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
 
   const NullableLicenseSimple({

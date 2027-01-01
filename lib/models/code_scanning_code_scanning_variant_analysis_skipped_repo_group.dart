@@ -3,8 +3,6 @@
 
 part of 'code_scanning_code_scanning_variant.dart';
 
-// code_scanning_code_scanning_variant domain models
-/// Typed representation of the `CodeScanningVariantAnalysisSkippedRepoGroup` API schema.
 class CodeScanningVariantAnalysisSkippedRepoGroup implements SdkJsonModel {
   /// The total number of repositories that were skipped for this reason.
   final int repositoryCount;

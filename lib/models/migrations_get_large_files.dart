@@ -3,16 +3,11 @@
 
 part of 'migrations.dart';
 
-// migrations domain models
 /// Porter Large File
 class PorterLargeFile implements SdkJsonModel {
-  /// Required `string` value serialized in the `ref_name` wire field.
   final String refName;
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `string` value serialized in the `oid` wire field.
   final String oid;
-  /// Required `integer` value serialized in the `size` wire field.
   final int size;
 
   const PorterLargeFile({required this.refName, required this.path, required this.oid, required this.size});

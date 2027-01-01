@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleMaxFileSizeParameters implements SdkJsonModel {
   /// The maximum file size allowed in megabytes. This limit does not apply to Git Large File Storage (Git LFS).
   final int maxFileSize;
@@ -32,9 +30,7 @@ class RepositoryRuleMaxFileSizeParameters implements SdkJsonModel {
 
 /// Prevent commits with individual files that exceed the specified limit from being pushed to the commit graph.
 class RepositoryRuleMaxFileSize implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleMaxFileSizeType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleMaxFileSizeParameters? parameters;
 
   const RepositoryRuleMaxFileSize({required this.type, this.parameters});

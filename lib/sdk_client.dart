@@ -211,7 +211,7 @@ Future<SdkResponse<T>> sdkRequest<T>(
   } else if (_formFields(body) case final fields?
       when contentType.startsWith('multipart/form-data')) {
     final boundary =
-        '----InterfacerFormBoundary${rng.nextInt(1 << 31)}${DateTime.now().microsecondsSinceEpoch}';
+        'octri-${rng.nextInt(1 << 31)}${DateTime.now().microsecondsSinceEpoch}';
     bodyBytes = _encodeMultipart(fields, boundary);
     contentType = 'multipart/form-data; boundary=$boundary';
   } else if (body is List<int>) {
@@ -235,6 +235,7 @@ Future<SdkResponse<T>> sdkRequest<T>(
     _addOperationHeaders(headers, extraHeaders);
     if (options != null) headers.addAll(options.headers);
     if (foreign) headers = _withoutCredentialHeaders(headers);
+    _applyDefaultHeaders(headers);
     // A request without a body carries no Content-Type either.
     if (bodyString != null || bodyBytes != null) {
       headers['content-type'] = contentType;
@@ -444,8 +445,6 @@ SdkResponse<T> _withData<T>(List<SdkResponse<Object?>> responses, T data) {
 void _recordRawResponse(SdkResponse<Object?> response) =>
     (Zone.current[_rawResponseKey] as List<SdkResponse<Object?>>?)
         ?.add(response);
-
-
 
 /// Fires the error logger (when configured) and returns the error unchanged so
 /// terminal failures can be wrapped inline at each throw site. Delivery is
@@ -849,6 +848,14 @@ String? _resolveIdempotencyKey(
   return idem.enabled && idem.methods.contains(method)
       ? _generateIdempotencyKey(rng)
       : null;
+}
+
+/// Adds the headers that no operation, auth or option set.
+void _applyDefaultHeaders(Map<String, String> headers) {
+  final present = headers.keys.map((name) => name.toLowerCase()).toSet();
+  if (!present.contains('user-agent')) {
+    headers['User-Agent'] = 'octridev_github/1.1.4';
+  }
 }
 
 Map<String, String> _authHeadersFor(ClientConfig cfg, Map<String, String> resolved) {
@@ -2191,8 +2198,6 @@ Future<_AuthResolved> _resolveAuth(ClientConfig cfg, String operationId) async {
   return _AuthResolved(headers, query);
 }
 
-
-
 bool _shouldRetry(String method, int statusCode, List<int> retryOn) {
   if (!retryOn.contains(statusCode)) return false;
   if (_idempotentMethods.contains(method)) return true;
@@ -2233,8 +2238,6 @@ Future<void> _sleepBackoff(
   if (delay > retry.maxBackoff) delay = retry.maxBackoff;
   await Future<void>.delayed(delay);
 }
-
-
 
 /// One Server-Sent Event yielded by [sdkStream]. [data] is JSON-decoded when
 /// the payload looks like JSON ({...} or [...]) and stays a raw string
@@ -2305,7 +2308,7 @@ Stream<SdkStreamEvent> sdkStream(
       when contentType.startsWith('multipart/form-data')) {
     final rng = Random();
     final boundary =
-        '----InterfacerFormBoundary${rng.nextInt(1 << 31)}${DateTime.now().microsecondsSinceEpoch}';
+        'octri-${rng.nextInt(1 << 31)}${DateTime.now().microsecondsSinceEpoch}';
     outBytes = _encodeMultipart(fields, boundary);
     contentType = 'multipart/form-data; boundary=$boundary';
   } else if (body is List<int>) {
@@ -2318,6 +2321,7 @@ Stream<SdkStreamEvent> sdkStream(
   _addOperationHeaders(headers, extraHeaders);
   if (options != null) headers.addAll(options.headers);
   if (foreign) headers = _withoutCredentialHeaders(headers);
+  _applyDefaultHeaders(headers);
   headers['Accept'] = streamMediaType;
   if (body != null && !identical(body, sdkOmittedValue)) {
     headers['content-type'] = contentType;

@@ -29,7 +29,6 @@ Future<UsersGetAuthenticatedResponse> usersGetAuthenticated(ClientConfig config,
       .data;
 }
 
-
 /// **Note:** If your email is set to private and you send an `email` parameter as part of this request to update your
 /// profile, your privacy settings are still enforced: the email address will not be displayed on your public profile or
 /// via the API.
@@ -76,17 +75,14 @@ Future<PrivateUser> usersUpdateAuthenticated(ClientConfig config,
       .data;
 }
 
-
 /// List the users you've blocked on your personal account.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SimpleUser>> usersListBlockedByAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SimpleUser>>('GET', '/user/blocks',
@@ -104,7 +100,6 @@ Future<List<SimpleUser>> usersListBlockedByAuthenticatedUser(ClientConfig config
           }))
       .data;
 }
-
 
 /// Returns a 204 if the given user is blocked by the authenticated user. Returns a 404 if the given user is not blocked
 /// by the authenticated user, or if the given user account has been identified as spam by GitHub.
@@ -126,7 +121,6 @@ Future<void> usersCheckBlocked(ClientConfig config,
       .data;
 }
 
-
 /// Blocks the given user and returns a 204. If the authenticated user cannot block the given user a 422 is returned.
 ///
 /// [username] The handle for the GitHub user account.
@@ -146,7 +140,6 @@ Future<void> usersBlock(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Removes a user from the authenticated user's block list. Use `username` to identify the account to unblock; the
 /// request returns no content when the removal succeeds.
@@ -170,7 +163,6 @@ Future<void> usersUnblock(ClientConfig config,
       .data;
 }
 
-
 /// Sets the visibility for your primary email addresses.
 ///
 /// [visibility] Denotes whether an email is publicly visible.
@@ -193,18 +185,15 @@ Future<List<Email>>
       .data;
 }
 
-
 /// Lists all of your email addresses, and specifies which one is visible to the public. OAuth app tokens and personal
 /// access tokens (classic) need the `user:email` scope to use this endpoint.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<Email>> usersListEmailsForAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Email>>('GET', '/user/emails',
@@ -220,7 +209,6 @@ Future<List<Email>> usersListEmailsForAuthenticatedUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Adds one or more email addresses to the authenticated user's account. Supply at least one address in `emails`; the
 /// request can also be a direct email string or array instead of an object. OAuth app tokens and personal access tokens
@@ -245,7 +233,6 @@ Future<List<Email>> usersAddEmailForAuthenticatedUser(ClientConfig config,
       .data;
 }
 
-
 /// Removes one or more email addresses from the authenticated user's account. Supply at least one address in `emails`;
 /// the request can also be a direct email string or array instead of an object. OAuth app tokens and personal access
 /// tokens (classic) need the `user` scope.
@@ -269,17 +256,14 @@ Future<void> usersDeleteEmailForAuthenticatedUser(ClientConfig config,
       .data;
 }
 
-
 /// Lists the people following the authenticated user.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SimpleUser>> usersListFollowersForAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SimpleUser>>('GET', '/user/followers',
@@ -297,17 +281,14 @@ Future<List<SimpleUser>> usersListFollowersForAuthenticatedUser(ClientConfig con
       .data;
 }
 
-
 /// Lists the people who the authenticated user follows.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SimpleUser>> usersListFollowedByAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SimpleUser>>('GET', '/user/following',
@@ -324,7 +305,6 @@ Future<List<SimpleUser>> usersListFollowedByAuthenticatedUser(ClientConfig confi
           }))
       .data;
 }
-
 
 /// Verifies whether the authenticated user follows a specified GitHub user account. Use `username` to identify the
 /// account whose follow status you want to check; the response distinguishes followed from not followed.
@@ -345,7 +325,6 @@ Future<void> usersCheckPersonIsFollowedByAuthenticated(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see
 /// "[HTTP verbs](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)." OAuth app tokens
@@ -369,7 +348,6 @@ Future<void> usersFollow(ClientConfig config,
       .data;
 }
 
-
 /// OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this endpoint.
 ///
 /// [username] The handle for the GitHub user account.
@@ -389,18 +367,15 @@ Future<void> usersUnfollow(ClientConfig config,
       .data;
 }
 
-
 /// Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need the `read:gpg_key`
 /// scope to use this endpoint.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<GpgKey>> usersListGpgKeysForAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<GpgKey>>('GET', '/user/gpg_keys',
@@ -416,7 +391,6 @@ Future<List<GpgKey>> usersListGpgKeysForAuthenticatedUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Adds a GPG key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens (classic)
 /// need the `write:gpg_key` scope to use this endpoint.
@@ -445,7 +419,6 @@ Future<GpgKey> usersCreateGpgKeyForAuthenticatedUser(ClientConfig config,
       .data;
 }
 
-
 /// View extended details for a single GPG key. OAuth app tokens and personal access tokens (classic) need the
 /// `read:gpg_key` scope to use this endpoint.
 ///
@@ -465,7 +438,6 @@ Future<GpgKey> usersGetGpgKeyForAuthenticatedUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Removes a GPG key from the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `admin:gpg_key` scope to use this endpoint.
@@ -488,18 +460,15 @@ Future<void> usersDeleteGpgKeyForAuthenticatedUser(ClientConfig config,
       .data;
 }
 
-
 /// Lists the public SSH keys for the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `read:public_key` scope to use this endpoint.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<Key>> usersListPublicSshKeysForAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Key>>('GET', '/user/keys',
@@ -515,7 +484,6 @@ Future<List<Key>> usersListPublicSshKeysForAuthenticatedUser(ClientConfig config
           }))
       .data;
 }
-
 
 /// Adds a public SSH key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `write:public_key` scope to use this endpoint.
@@ -543,7 +511,6 @@ Future<Key> usersCreatePublicSshKeyForAuthenticatedUser(ClientConfig config,
       .data;
 }
 
-
 /// View extended details for a single public SSH key. OAuth app tokens and personal access tokens (classic) need the
 /// `read:public_key` scope to use this endpoint.
 ///
@@ -563,7 +530,6 @@ Future<Key> usersGetPublicSshKeyForAuthenticatedUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Removes a public SSH key from the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `admin:public_key` scope to use this endpoint.
@@ -585,7 +551,6 @@ Future<void> usersDeletePublicSshKeyForAuthenticatedUser(ClientConfig config,
       .data;
 }
 
-
 /// Lists your publicly visible email address, which you can set with the [Set primary email visibility for the
 /// authenticated
 /// user](https://docs.github.com/rest/users/emails#set-primary-email-visibility-for-the-authenticated-user) endpoint.
@@ -593,12 +558,10 @@ Future<void> usersDeletePublicSshKeyForAuthenticatedUser(ClientConfig config,
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<Email>> usersListPublicEmailsForAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Email>>('GET', '/user/public_emails',
@@ -615,19 +578,16 @@ Future<List<Email>> usersListPublicEmailsForAuthenticatedUser(ClientConfig confi
       .data;
 }
 
-
 /// Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to paginate the results.
 ///
 /// Lists all of your social accounts.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SocialAccount>> usersListSocialAccountsForAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SocialAccount>>('GET', '/user/social_accounts',
@@ -645,7 +605,6 @@ Future<List<SocialAccount>> usersListSocialAccountsForAuthenticatedUser(ClientCo
           }))
       .data;
 }
-
 
 /// Add one or more social accounts to the authenticated user's profile. OAuth app tokens and personal access tokens
 /// (classic) need the `user` scope to use this endpoint.
@@ -670,7 +629,6 @@ Future<List<SocialAccount>> usersAddSocialAccountForAuthenticatedUser(ClientConf
       .data;
 }
 
-
 /// Deletes one or more social accounts from the authenticated user's profile. OAuth app tokens and personal access
 /// tokens (classic) need the `user` scope to use this endpoint.
 ///
@@ -692,18 +650,15 @@ Future<void> usersDeleteSocialAccountForAuthenticatedUser(ClientConfig config,
       .data;
 }
 
-
 /// Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `read:ssh_signing_key` scope to use this endpoint.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SshSigningKey>> usersListSshSigningKeysForAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SshSigningKey>>('GET', '/user/ssh_signing_keys',
@@ -722,14 +677,12 @@ Future<List<SshSigningKey>> usersListSshSigningKeysForAuthenticatedUser(ClientCo
       .data;
 }
 
-
 /// Creates an SSH signing key for the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `write:ssh_signing_key` scope to use this endpoint.
 ///
 /// [key] The public SSH key to add to your GitHub account. For more
 ///   information, see "[Checking for existing SSH
-///   keys](https://docs.github.com/authentication/connecting-to-github-with-ssh/c
-///   hecking-for-existing-ssh-keys)."
+///   keys](https://docs.github.com/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys)."
 /// [title] A descriptive name for the new key.
 Future<SshSigningKey>
     usersCreateSshSigningKeyForAuthenticatedUser(ClientConfig config,
@@ -757,7 +710,6 @@ Future<SshSigningKey>
       .data;
 }
 
-
 /// Gets extended details for an SSH signing key. OAuth app tokens and personal access tokens (classic) need the
 /// `read:ssh_signing_key` scope to use this endpoint.
 ///
@@ -766,7 +718,7 @@ Future<SshSigningKey> usersGetSshSigningKeyForAuthenticatedUser(ClientConfig con
     {required int sshSigningKeyId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<SshSigningKey>('GET',
           '/user/ssh_signing_keys'
-'/${SdkUtils.pathSegment('ssh_signing_key_id', sshSigningKeyId)}',
+              '/${SdkUtils.pathSegment('ssh_signing_key_id', sshSigningKeyId)}',
           config: config,
           operationId: 'usersGetSshSigningKeyForAuthenticatedUser',
           fromJsonRaw: (value) => SshSigningKey.fromJson(value as Map<String, dynamic>),
@@ -779,7 +731,6 @@ Future<SshSigningKey> usersGetSshSigningKeyForAuthenticatedUser(ClientConfig con
       .data;
 }
 
-
 /// Deletes an SSH signing key from the authenticated user's GitHub account. OAuth app tokens and personal access tokens
 /// (classic) need the `admin:ssh_signing_key` scope to use this endpoint.
 ///
@@ -788,7 +739,7 @@ Future<void> usersDeleteSshSigningKeyForAuthenticatedUser(ClientConfig config,
     {required int sshSigningKeyId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/user/ssh_signing_keys'
-'/${SdkUtils.pathSegment('ssh_signing_key_id', sshSigningKeyId)}',
+              '/${SdkUtils.pathSegment('ssh_signing_key_id', sshSigningKeyId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'usersDeleteSshSigningKeyForAuthenticatedUser',
@@ -800,7 +751,6 @@ Future<void> usersDeleteSshSigningKeyForAuthenticatedUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Provides publicly available information about someone with a GitHub account. This method takes their durable user
 /// `ID` instead of their `login`, which can change over time. If you are requesting information about an [Enterprise
@@ -830,7 +780,6 @@ Future<UsersGetByIdResponse> usersGetById(ClientConfig config,
       .data;
 }
 
-
 /// Lists all users, in the order that they signed up on GitHub. This list includes personal user accounts and
 /// organization accounts. Note: Pagination is powered exclusively by the `since` parameter. Use the [Link
 /// header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers) to get the URL for
@@ -839,8 +788,7 @@ Future<UsersGetByIdResponse> usersGetById(ClientConfig config,
 /// [since] A user ID. Only return users with an ID greater than this ID.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SimpleUser>> usersList(ClientConfig config,
     {int? since, int? perPage, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SimpleUser>>('GET', '/users',
@@ -853,7 +801,6 @@ Future<List<SimpleUser>> usersList(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Provides publicly available information about someone with a GitHub account. If the specified user has a [private
 /// profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), the `followers`
@@ -888,7 +835,6 @@ Future<UsersGetByUsernameResponse> usersGetByUsername(ClientConfig config,
       .data;
 }
 
-
 /// List a collection of artifact attestations associated with any entry in a list of subject digests owned by a user.
 /// The collection of attestations returned by this endpoint is filtered according to the authenticated user's
 /// permissions; if the authenticated user cannot read a repository, the attestations associated with that repository
@@ -904,20 +850,17 @@ Future<UsersGetByUsernameResponse> usersGetByUsername(ClientConfig config,
 /// [subjectDigests] List of subject digests to fetch attestations for.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [predicateType] Optional filter for fetching attestations with a given
 ///   predicate type. This option accepts `provenance`, `sbom`, `release`, or
 ///   freeform text for custom predicate types.
@@ -934,7 +877,7 @@ Future<UsersListAttestationsBulkResponse>
 
   return (await sdkRequest<UsersListAttestationsBulkResponse>('POST',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
-'/bulk-list',
+              '/bulk-list',
           config: config,
           query: {'per_page': perPage, 'before': before, 'after': after},
           body: {
@@ -946,7 +889,6 @@ Future<UsersListAttestationsBulkResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes artifact attestations for a user in bulk, identifying them by subject digest or unique attestation ID.
 /// Provide either `subject_digests` or `attestation_ids`, but not both; the selected list must contain between 1 and
@@ -961,7 +903,7 @@ Future<void> usersDeleteAttestationsBulk(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
-'/delete-request',
+              '/delete-request',
           config: config,
           body: body,
           decoder: SdkResponseDecoder.empty,
@@ -970,7 +912,6 @@ Future<void> usersDeleteAttestationsBulk(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Deletes artifact attestations associated with a subject digest for a GitHub user account. Use `username` and
 /// `subject_digest` to identify the account and the attestation subject; a successful response confirms the deletion.
@@ -985,7 +926,7 @@ Future<void> usersDeleteAttestationsBySubjectDigest(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
-'/digest/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
+              '/digest/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'usersDeleteAttestationsBySubjectDigest',
@@ -993,7 +934,6 @@ Future<void> usersDeleteAttestationsBySubjectDigest(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Delete an artifact attestation by unique ID that is associated with a repository owned by a user.
 ///
@@ -1005,7 +945,7 @@ Future<void> usersDeleteAttestationsById(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
-'/${SdkUtils.pathSegment('attestation_id', attestationId)}',
+              '/${SdkUtils.pathSegment('attestation_id', attestationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'usersDeleteAttestationsById',
@@ -1016,7 +956,6 @@ Future<void> usersDeleteAttestationsById(ClientConfig config,
           }))
       .data;
 }
-
 
 /// List a collection of artifact attestations with a given subject digest that are associated with repositories owned
 /// by a user. The collection of attestations returned by this endpoint is filtered according to the authenticated
@@ -1033,20 +972,17 @@ Future<void> usersDeleteAttestationsById(ClientConfig config,
 /// [subjectDigest] Subject Digest
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [predicateType] Optional filter for fetching attestations with a given
 ///   predicate type. This option accepts `provenance`, `sbom`, `release`, or
 ///   freeform text for custom predicate types.
@@ -1060,7 +996,7 @@ Future<UsersListAttestationsResponse> usersListAttestations(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<UsersListAttestationsResponse>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
-'/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
+              '/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
           config: config,
           query: {
             'per_page': perPage,
@@ -1075,7 +1011,6 @@ Future<UsersListAttestationsResponse> usersListAttestations(ClientConfig config,
       .data;
 }
 
-
 /// Lists the people following the specified user. If the specified user has a [private
 /// profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), this endpoint
 /// returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
@@ -1084,12 +1019,10 @@ Future<UsersListAttestationsResponse> usersListAttestations(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SimpleUser>> usersListFollowersForUser(ClientConfig config,
     {required String username,
     int? perPage,
@@ -1107,7 +1040,6 @@ Future<List<SimpleUser>> usersListFollowersForUser(ClientConfig config,
       .data;
 }
 
-
 /// Lists the people who the specified user follows. If the specified user has a [private
 /// profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), this endpoint
 /// returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
@@ -1116,12 +1048,10 @@ Future<List<SimpleUser>> usersListFollowersForUser(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SimpleUser>> usersListFollowingForUser(ClientConfig config,
     {required String username,
     int? perPage,
@@ -1139,7 +1069,6 @@ Future<List<SimpleUser>> usersListFollowingForUser(ClientConfig config,
       .data;
 }
 
-
 /// Checks whether one GitHub user follows another user. Use `username` and `target_user` to identify the follower and
 /// the account being checked.
 ///
@@ -1150,7 +1079,7 @@ Future<void> usersCheckFollowingForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/following'
-'/${SdkUtils.pathSegment('target_user', targetUser)}',
+              '/${SdkUtils.pathSegment('target_user', targetUser)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'usersCheckFollowingForUser',
@@ -1158,18 +1087,15 @@ Future<void> usersCheckFollowingForUser(ClientConfig config,
       .data;
 }
 
-
 /// Lists the GPG keys for a user. This information is accessible by anyone.
 ///
 /// [username] The handle for the GitHub user account.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<GpgKey>> usersListGpgKeysForUser(ClientConfig config,
     {required String username,
     int? perPage,
@@ -1184,7 +1110,6 @@ Future<List<GpgKey>> usersListGpgKeysForUser(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Provides hovercard information. You can find out more about someone in relation to their pull requests, issues,
 /// repositories, and organizations. The `subject_type` and `subject_id` parameters provide context for the person's
@@ -1218,18 +1143,15 @@ Future<Hovercard> usersGetContextForUser(ClientConfig config,
       .data;
 }
 
-
 /// Lists the _verified_ public SSH keys for a user. This is accessible by anyone.
 ///
 /// [username] The handle for the GitHub user account.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<KeySimple>> usersListPublicKeysForUser(ClientConfig config,
     {required String username,
     int? perPage,
@@ -1247,18 +1169,15 @@ Future<List<KeySimple>> usersListPublicKeysForUser(ClientConfig config,
       .data;
 }
 
-
 /// Lists social media accounts for a user. This endpoint is accessible by anyone.
 ///
 /// [username] The handle for the GitHub user account.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SocialAccount>> usersListSocialAccountsForUser(ClientConfig config,
     {required String username,
     int? perPage,
@@ -1276,18 +1195,15 @@ Future<List<SocialAccount>> usersListSocialAccountsForUser(ClientConfig config,
       .data;
 }
 
-
 /// Lists the SSH signing keys for a user. This operation is accessible by anyone.
 ///
 /// [username] The handle for the GitHub user account.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<SshSigningKey>> usersListSshSigningKeysForUser(ClientConfig config,
     {required String username,
     int? perPage,
@@ -1295,7 +1211,7 @@ Future<List<SshSigningKey>> usersListSshSigningKeysForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SshSigningKey>>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}'
-'/ssh_signing_keys',
+              '/ssh_signing_keys',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListSshSigningKeysForUser',

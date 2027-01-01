@@ -3,14 +3,9 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `SubIssuesSummary` API schema.
 class SubIssuesSummary implements SdkJsonModel {
-  /// Required `integer` value serialized in the `total` wire field.
   final int total;
-  /// Required `integer` value serialized in the `completed` wire field.
   final int completed;
-  /// Required `integer` value serialized in the `percent_completed` wire field.
   final int percentCompleted;
 
   const SubIssuesSummary({required this.total, required this.completed, required this.percentCompleted});

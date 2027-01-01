@@ -3,52 +3,28 @@
 
 part of 'webhook_organization_member_invited.dart';
 
-// webhook_organization_member_invited domain models
-/// Required object value serialized in the `inviter` wire field.
 class WebhookOrganizationMemberInvitedInvitationInviter implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookOrganizationMemberInvitedInvitationInviterType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookOrganizationMemberInvitedInvitationInviter({
@@ -215,29 +191,17 @@ class WebhookOrganizationMemberInvitedInvitationInviter implements SdkJsonModel 
 
 /// The invitation for the user or email if the action is `member_invited`.
 class WebhookOrganizationMemberInvitedInvitation implements SdkJsonModel {
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `email` wire field.
   final String? email;
-  /// Required `date-time`-formatted value serialized in the `failed_at` wire field.
   final String? failedAt;
-  /// Required `string` value serialized in the `failed_reason` wire field.
   final String? failedReason;
-  /// Required `number` value serialized in the `id` wire field.
   final double id;
-  /// Required `uri`-formatted value serialized in the `invitation_teams_url` wire field.
   final String invitationTeamsUrl;
-  /// Required object value serialized in the `inviter` wire field.
   final WebhookOrganizationMemberInvitedInvitationInviter? inviter;
-  /// Required `string` value serialized in the `login` wire field.
   final String? login;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `role` wire field.
   final String role;
-  /// Required `number` value serialized in the `team_count` wire field.
   final double teamCount;
-  /// Optional `string` value serialized in the `invitation_source` wire field.
   final String? invitationSource;
 
   const WebhookOrganizationMemberInvitedInvitation({
@@ -342,9 +306,7 @@ class WebhookOrganizationMemberInvitedInvitation implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookOrganizationMemberInvited` API schema.
 class WebhookOrganizationMemberInvited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookOrganizationMemberInvitedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -365,7 +327,6 @@ class WebhookOrganizationMemberInvited implements SdkJsonModel {
   final RepositoryWebhooks? repository;
   /// A GitHub user.
   final SimpleUser sender;
-  /// Optional object value serialized in the `user` wire field.
   final WebhooksUser? user;
 
   const WebhookOrganizationMemberInvited({

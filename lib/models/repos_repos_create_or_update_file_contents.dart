@@ -3,30 +3,18 @@
 
 part of 'repos_repos.dart';
 
-// repos_repos domain models
 sealed class ReposCreateOrUpdateFileContentsConflictError extends SdkUnion {
   const ReposCreateOrUpdateFileContentsConflictError();
   factory ReposCreateOrUpdateFileContentsConflictError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BasicError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReposCreateOrUpdateFileContentsConflictErrorBasic(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleViolationError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<ReposCreateOrUpdateFileContentsConflictError>(json, [
+        () => ReposCreateOrUpdateFileContentsConflictErrorBasic(BasicError.fromJson(json)),
+        () => ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation(
+          RepositoryRuleViolationError.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ReposCreateOrUpdateFileContentsConflictErrorBasic(BasicError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation(
-        RepositoryRuleViolationError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for ReposCreateOrUpdateFileContentsConflictError");
   }
 }

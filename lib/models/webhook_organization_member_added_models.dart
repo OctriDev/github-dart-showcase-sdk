@@ -3,10 +3,7 @@
 
 part of 'webhook_organization_member_added.dart';
 
-// webhook_organization_member_added domain models
-/// Typed representation of the `WebhookOrganizationMemberAdded` API schema.
 class WebhookOrganizationMemberAdded implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookOrganizationMemberAddedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

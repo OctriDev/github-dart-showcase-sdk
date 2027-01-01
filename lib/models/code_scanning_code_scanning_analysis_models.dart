@@ -3,8 +3,6 @@
 
 part of 'code_scanning_code_scanning_analysis.dart';
 
-// code_scanning_code_scanning_analysis domain models
-/// Typed representation of the `CodeScanningAnalysis` API schema.
 class CodeScanningAnalysis implements SdkJsonModel {
   /// The Git reference, formatted as `refs/pull/&lt;number&gt;/merge`, `refs/pull/&lt;number&gt;/head`,
   /// `refs/heads/&lt;branch name&gt;` or simply `&lt;branch name&gt;`.
@@ -19,7 +17,6 @@ class CodeScanningAnalysis implements SdkJsonModel {
   /// Identifies the configuration under which the analysis was executed. Used to distinguish between multiple analyses
   /// for the same tool and commit, but performed on different languages or different parts of the code.
   final String? category;
-  /// Required `string` value serialized in the `error` wire field.
   final String error;
   /// The time that the analysis was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String createdAt;
@@ -33,9 +30,7 @@ class CodeScanningAnalysis implements SdkJsonModel {
   final String url;
   /// An identifier for the upload.
   final String sarifId;
-  /// Required object value serialized in the `tool` wire field.
   final CodeScanningAnalysisTool tool;
-  /// Required `boolean` value serialized in the `deletable` wire field.
   final bool deletable;
   /// Warning generated when processing the analysis
   final String warning;
@@ -200,7 +195,6 @@ class CodeScanningAnalysisDeletion implements SdkJsonModel {
 
 // CodeScanningAnalysisSarifId = String
 
-/// Typed representation of the `CodeScanningAnalysisTool` API schema.
 class CodeScanningAnalysisTool implements SdkJsonModel {
   /// The name of the tool used to generate the code scanning analysis.
   final String? name;

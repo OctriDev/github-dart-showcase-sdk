@@ -3,24 +3,16 @@
 
 part of 'issues_issue.dart';
 
-// issues_issue domain models
 /// Issue Event
 class IssueEvent implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
   /// A GitHub user.
   final NullableSimpleUser? actor;
-  /// Required `string` value serialized in the `event` wire field.
   final String event;
-  /// Required `string` value serialized in the `commit_id` wire field.
   final String? commitId;
-  /// Required `string` value serialized in the `commit_url` wire field.
   final String? commitUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final NullableIssue? issue;
@@ -36,7 +28,6 @@ class IssueEvent implements SdkJsonModel {
   final NullableSimpleUser? requestedReviewer;
   /// Groups of organization members that gives permissions on specified repositories.
   final Team? requestedTeam;
-  /// Optional object value serialized in the `dismissed_review` wire field.
   final IssueEventDismissedReview? dismissedReview;
   /// Issue Event Milestone
   final IssueEventMilestone? milestone;
@@ -63,7 +54,6 @@ class IssueEvent implements SdkJsonModel {
   final NullableIssueEventIntent? intent;
   /// How the author is associated with the repository.
   final AuthorAssociation? authorAssociation;
-  /// Optional `string` value serialized in the `lock_reason` wire field.
   final String? lockReason;
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps

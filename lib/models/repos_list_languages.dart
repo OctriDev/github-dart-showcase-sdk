@@ -3,7 +3,6 @@
 
 part of 'repos.dart';
 
-// repos domain models
 /// Language
 class Language {
   final Map<String, int> value;

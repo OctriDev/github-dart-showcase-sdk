@@ -3,12 +3,8 @@
 
 part of 'webhook_secret_scanning_alert_created.dart';
 
-// webhook_secret_scanning_alert_created domain models
-/// Typed representation of the `WebhookSecretScanningAlertCreated` API schema.
 class WebhookSecretScanningAlertCreated implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookSecretScanningAlertCreatedAction action;
-  /// Required object value serialized in the `alert` wire field.
   final SecretScanningAlertWebhook alert;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

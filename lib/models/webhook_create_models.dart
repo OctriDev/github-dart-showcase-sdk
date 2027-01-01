@@ -3,8 +3,6 @@
 
 part of 'webhook_create.dart';
 
-// webhook_create domain models
-/// Typed representation of the `WebhookCreate` API schema.
 class WebhookCreate implements SdkJsonModel {
   /// The repository's current description.
   final String? description;

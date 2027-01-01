@@ -3,10 +3,7 @@
 
 part of 'webhook_check_run_completed.dart';
 
-// webhook_check_run_completed domain models
-/// Typed representation of the `WebhookCheckRunCompleted` API schema.
 class WebhookCheckRunCompleted implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `action` wire field.
   final WebhookCheckRunCompletedAction? action;
   /// A check performed on the code of a given code change
   final CheckRunWithSimpleCheckSuite checkRun;

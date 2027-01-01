@@ -3,7 +3,6 @@
 
 part of 'search.dart';
 
-// search domain models
 final class SearchIssuesAndPullRequestsSearchType {
 
   final String value;

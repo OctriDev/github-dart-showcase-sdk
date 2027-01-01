@@ -3,52 +3,29 @@
 
 part of 'shared_nullable.dart';
 
-// shared_nullable domain models
 /// A GitHub user.
 class NullableSimpleUser implements SdkJsonModel {
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String avatarUrl;
-  /// Required `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `followers_url` wire field.
   final String followersUrl;
-  /// Required `string` value serialized in the `following_url` wire field.
   final String followingUrl;
-  /// Required `string` value serialized in the `gists_url` wire field.
   final String gistsUrl;
-  /// Required `string` value serialized in the `starred_url` wire field.
   final String starredUrl;
-  /// Required `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String subscriptionsUrl;
-  /// Required `uri`-formatted value serialized in the `organizations_url` wire field.
   final String organizationsUrl;
-  /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
-  /// Required `string` value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `uri`-formatted value serialized in the `received_events_url` wire field.
   final String receivedEventsUrl;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `boolean` value serialized in the `site_admin` wire field.
   final bool siteAdmin;
-  /// Optional `string` value serialized in the `starred_at` wire field.
   final String? starredAt;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const NullableSimpleUser({

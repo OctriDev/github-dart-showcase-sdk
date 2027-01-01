@@ -3,8 +3,6 @@
 
 part of 'actions_review.dart';
 
-// actions_review domain models
-/// Typed representation of the `ReviewCustomGatesCommentRequired` API schema.
 class ReviewCustomGatesCommentRequired implements SdkJsonModel {
   /// The name of the environment to approve or reject.
   final String environmentName;
@@ -36,7 +34,6 @@ class ReviewCustomGatesCommentRequired implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReviewCustomGatesStateRequired` API schema.
 class ReviewCustomGatesStateRequired implements SdkJsonModel {
   /// The name of the environment to approve or reject.
   final String environmentName;

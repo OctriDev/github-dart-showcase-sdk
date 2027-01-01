@@ -203,22 +203,15 @@ class AppsCreateFromManifestResponse implements SdkJsonModel {
   final int id;
   /// The slug name of the GitHub app
   final String? slug;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   final String clientId;
-  /// Required API value serialized in the `owner` wire field.
   final IntegrationOwner owner;
   /// The name of the GitHub app
   final String name;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `uri`-formatted value serialized in the `external_url` wire field.
   final String externalUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// The set of permissions for the GitHub app
   final IntegrationPermissions permissions;

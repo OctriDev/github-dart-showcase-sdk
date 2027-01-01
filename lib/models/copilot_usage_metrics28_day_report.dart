@@ -3,7 +3,6 @@
 
 part of 'copilot.dart';
 
-// copilot domain models
 /// Links to download the latest Copilot usage metrics report for an enterprise/organization.
 class CopilotUsageMetrics28DayReport implements SdkJsonModel {
   /// The URLs to download the latest Copilot usage metrics report for the enterprise/organization.

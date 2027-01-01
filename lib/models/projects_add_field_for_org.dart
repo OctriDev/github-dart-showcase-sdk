@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 class ProjectsAddFieldForOrgBodyWithIssueFieldId implements SdkJsonModel {
   /// The ID of the IssueField to create the field for.
   final int issueFieldId;
@@ -198,43 +197,16 @@ sealed class ProjectsAddFieldForOrgBody extends SdkUnion {
   const ProjectsAddFieldForOrgBody();
   factory ProjectsAddFieldForOrgBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ProjectsAddFieldForOrgBodyWithIssueFieldId.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsAddFieldForOrgBodyWithIssueId(value); }
-      } catch (_) {}
-      try {
-        final value = ProjectsAddFieldForOrgBodyWithDataTypeText.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsAddFieldForOrgBodyWithDataTypeTextModel(value); }
-      } catch (_) {}
-      try {
-        final value = ProjectsAddFieldForOrgBodySingleSelect.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsAddFieldForOrgBodySingleSelectModel(value); }
-      } catch (_) {}
-      try {
-        final value = ProjectsAddFieldForOrgBodyIteration.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsAddFieldForOrgBodyIterationModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ProjectsAddFieldForOrgBody>(json, [
+        () => ProjectsAddFieldForOrgBodyWithIssueId(ProjectsAddFieldForOrgBodyWithIssueFieldId.fromJson(json)),
+        () => ProjectsAddFieldForOrgBodyWithDataTypeTextModel(
+          ProjectsAddFieldForOrgBodyWithDataTypeText.fromJson(json)
+        ),
+        () => ProjectsAddFieldForOrgBodySingleSelectModel(ProjectsAddFieldForOrgBodySingleSelect.fromJson(json)),
+        () => ProjectsAddFieldForOrgBodyIterationModel(ProjectsAddFieldForOrgBodyIteration.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ProjectsAddFieldForOrgBodyWithIssueId(
-        ProjectsAddFieldForOrgBodyWithIssueFieldId.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ProjectsAddFieldForOrgBodyWithDataTypeTextModel(
-        ProjectsAddFieldForOrgBodyWithDataTypeText.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ProjectsAddFieldForOrgBodySingleSelectModel(
-        ProjectsAddFieldForOrgBodySingleSelect.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ProjectsAddFieldForOrgBodyIterationModel(
-        ProjectsAddFieldForOrgBodyIteration.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for ProjectsAddFieldForOrgBody");
   }
 }

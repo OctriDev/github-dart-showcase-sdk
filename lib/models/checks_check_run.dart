@@ -3,18 +3,11 @@
 
 part of 'checks.dart';
 
-// checks domain models
-/// Required object value serialized in the `output` wire field.
 class CheckRunOutput implements SdkJsonModel {
-  /// Required `string` value serialized in the `title` wire field.
   final String? title;
-  /// Required `string` value serialized in the `summary` wire field.
   final String? summary;
-  /// Required `string` value serialized in the `text` wire field.
   final String? text;
-  /// Required `integer` value serialized in the `annotations_count` wire field.
   final int annotationsCount;
-  /// Required `uri`-formatted value serialized in the `annotations_url` wire field.
   final String annotationsUrl;
 
   const CheckRunOutput({
@@ -65,9 +58,7 @@ class CheckRunOutput implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `check_suite` wire field.
 class CheckRunCheckSuite implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
 
   const CheckRunCheckSuite({required this.id});
@@ -94,30 +85,20 @@ class CheckRun implements SdkJsonModel {
   final int id;
   /// The SHA of the commit that is being checked.
   final String headSha;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `external_id` wire field.
   final String? externalId;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `string` value serialized in the `details_url` wire field.
   final String? detailsUrl;
   /// The phase of the lifecycle that the check is currently in. Statuses of waiting, requested, and pending are
   /// reserved for GitHub Actions check runs.
   final CheckRunStatus status;
-  /// Required enumerated value serialized in the `conclusion` wire field.
   final CheckRunConclusion? conclusion;
-  /// Required `date-time`-formatted value serialized in the `started_at` wire field.
   final String? startedAt;
-  /// Required `date-time`-formatted value serialized in the `completed_at` wire field.
   final String? completedAt;
-  /// Required object value serialized in the `output` wire field.
   final CheckRunOutput output;
   /// The name of the check.
   final String name;
-  /// Required object value serialized in the `check_suite` wire field.
   final CheckRunCheckSuite? checkSuite;
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps

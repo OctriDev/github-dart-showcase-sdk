@@ -3,7 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_bulk.dart';
 
-// secret_scanning_secret_scanning_bulk domain models
 class SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorValidationErrorsValue implements SdkJsonModel {
   /// List of validation errors for this pattern.
   final List<SecretScanningCustomPatternValidationError>? errors;
@@ -36,7 +35,6 @@ class SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorValidatio
   };
 }
 
-/// Typed representation of the `SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError` API schema.
 class SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError implements SdkJsonModel {
   /// A summary message describing the error.
   final String? message;
@@ -117,7 +115,6 @@ class SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityErrorValidati
   };
 }
 
-/// Typed representation of the `SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError` API schema.
 class SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError implements SdkJsonModel {
   /// A summary message describing the error.
   final String? message;

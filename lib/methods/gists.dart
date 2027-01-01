@@ -14,12 +14,10 @@ import '../types.dart';
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<BaseGist>> gistsList(ClientConfig config,
     {String? since,
     int? perPage,
@@ -40,7 +38,6 @@ Future<List<BaseGist>> gistsList(ClientConfig config,
           errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Creates a new gist containing one or more files. Supply file names and their `content` in `files`; `public` defaults
 /// to false when omitted. Avoid names that match Gist’s automatic `gistfile` numbering pattern.
@@ -73,7 +70,6 @@ Future<GistSimple> gistsCreate(ClientConfig config,
       .data;
 }
 
-
 /// List public gists sorted by most recently updated to least recently updated. Note: With
 /// [pagination](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api), you can fetch up to 3000 gists.
 /// For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100 gists per page.
@@ -83,12 +79,10 @@ Future<GistSimple> gistsCreate(ClientConfig config,
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<BaseGist>> gistsListPublic(ClientConfig config,
     {String? since,
     int? perPage,
@@ -113,7 +107,6 @@ Future<List<BaseGist>> gistsListPublic(ClientConfig config,
       .data;
 }
 
-
 /// Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page` with
 /// `per_page` to paginate the results.
 ///
@@ -124,12 +117,10 @@ Future<List<BaseGist>> gistsListPublic(ClientConfig config,
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<BaseGist>> gistsListStarred(ClientConfig config,
     {String? since,
     int? perPage,
@@ -154,7 +145,6 @@ Future<List<BaseGist>> gistsListStarred(ClientConfig config,
       .data;
 }
 
-
 /// Gets a specified gist. This endpoint supports the following custom media types. For more information, see "[Media
 /// types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)." -
 /// **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass any specific
@@ -175,7 +165,6 @@ Future<GistSimple> gistsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Allows you to update a gist's description and to update, delete, or rename gist files. Files from the previous
 /// version of the gist that aren't explicitly changed during an edit are unchanged. At least one of `description` or
@@ -213,7 +202,6 @@ Future<GistSimple> gistsUpdate(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a specific gist. Use `gist_id` to identify the gist you want to remove; the operation returns no response
 /// body when deletion completes.
 ///
@@ -233,7 +221,6 @@ Future<void> gistsDelete(ClientConfig config,
       .data;
 }
 
-
 /// Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
 /// "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)." -
 /// **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass any specific
@@ -242,12 +229,10 @@ Future<void> gistsDelete(ClientConfig config,
 /// [gistId] The unique identifier of the gist.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<GistComment>> gistsListComments(ClientConfig config,
     {required String gistId,
     int? perPage,
@@ -268,7 +253,6 @@ Future<List<GistComment>> gistsListComments(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a comment on a gist. This endpoint supports the following custom media types. For more information, see
 /// "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)." -
@@ -297,7 +281,6 @@ Future<GistComment> gistsCreateComment(ClientConfig config,
       .data;
 }
 
-
 /// Gets a comment on a gist. This endpoint supports the following custom media types. For more information, see "[Media
 /// types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)." -
 /// **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass any specific
@@ -311,7 +294,7 @@ Future<GistComment> gistsGetComment(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GistComment>('GET',
           '/gists/${SdkUtils.pathSegment('gist_id', gistId)}/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}',
+              '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           operationId: 'gistsGetComment',
           fromJsonRaw: (value) => GistComment.fromJson(value as Map<String, dynamic>),
@@ -322,7 +305,6 @@ Future<GistComment> gistsGetComment(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates a comment on a gist. This endpoint supports the following custom media types. For more information, see
 /// "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)." -
@@ -341,7 +323,7 @@ Future<GistComment> gistsUpdateComment(ClientConfig config,
 
   return (await sdkRequest<GistComment>('PATCH',
           '/gists/${SdkUtils.pathSegment('gist_id', gistId)}/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}',
+              '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           body: {'body': body},
           operationId: 'gistsUpdateComment',
@@ -350,7 +332,6 @@ Future<GistComment> gistsUpdateComment(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Removes a specific comment from a gist. Use `gist_id` and `comment_id` to identify the gist-comment pair; the
 /// operation returns no content when the comment is deleted.
@@ -363,7 +344,7 @@ Future<void> gistsDeleteComment(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/gists/${SdkUtils.pathSegment('gist_id', gistId)}/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}',
+              '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'gistsDeleteComment',
@@ -375,19 +356,16 @@ Future<void> gistsDeleteComment(ClientConfig config,
       .data;
 }
 
-
 /// Lists commits in a gist, including each commit's version, author, timestamp, and change counts. Use `page` and
 /// `per_page` to paginate the results.
 ///
 /// [gistId] The unique identifier of the gist.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<GistCommit>> gistsListCommits(ClientConfig config,
     {required String gistId,
     int? perPage,
@@ -409,18 +387,15 @@ Future<List<GistCommit>> gistsListCommits(ClientConfig config,
       .data;
 }
 
-
 /// Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
 ///
 /// [gistId] The unique identifier of the gist.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<GistSimple>> gistsListForks(ClientConfig config,
     {required String gistId,
     int? perPage,
@@ -442,7 +417,6 @@ Future<List<GistSimple>> gistsListForks(ClientConfig config,
       .data;
 }
 
-
 /// Creates a fork of a gist for the authenticated user. Supply the gist identifier to select the gist to fork; the
 /// response contains the created fork.
 ///
@@ -463,7 +437,6 @@ Future<BaseGist> gistsFork(ClientConfig config,
       .data;
 }
 
-
 /// Checks whether the authenticated user has starred a gist. Use `gist_id` to identify the gist; a 204 response
 /// indicates that it is starred.
 ///
@@ -479,7 +452,6 @@ Future<void> gistsCheckIsStarred(ClientConfig config,
           errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see
 /// "[HTTP method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
@@ -500,7 +472,6 @@ Future<void> gistsStar(ClientConfig config,
       .data;
 }
 
-
 /// Removes the authenticated user's star from a gist. Supply `gist_id` to identify the gist whose star you want to
 /// remove; the operation returns no content.
 ///
@@ -520,7 +491,6 @@ Future<void> gistsUnstar(ClientConfig config,
       .data;
 }
 
-
 /// Retrieves a specified revision of a gist. Supply `gist_id` and `sha` to identify the gist and revision; the
 /// `application/vnd.github.raw+json` media type returns the raw Markdown and is the default when you do not specify a
 /// media type.
@@ -537,7 +507,7 @@ Future<GistSimple> gistsGetRevision(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GistSimple>('GET',
           '/gists/${SdkUtils.pathSegment('gist_id', gistId)}'
-'/${SdkUtils.pathSegment('sha', sha)}',
+              '/${SdkUtils.pathSegment('sha', sha)}',
           config: config,
           operationId: 'gistsGetRevision',
           fromJsonRaw: (value) => GistSimple.fromJson(value as Map<String, dynamic>),
@@ -550,7 +520,6 @@ Future<GistSimple> gistsGetRevision(ClientConfig config,
       .data;
 }
 
-
 /// Lists public gists for the specified user. Use `since` to filter by last-updated time, and use `page` and `per_page`
 /// to paginate the results. `per_page` accepts up to 100 results per page.
 ///
@@ -562,12 +531,10 @@ Future<GistSimple> gistsGetRevision(ClientConfig config,
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<BaseGist>> gistsListForUser(ClientConfig config,
     {required String username,
     String? since,

@@ -3,7 +3,6 @@
 
 part of 'orgs.dart';
 
-// orgs domain models
 /// Check immutable releases settings for an organization.
 class ImmutableReleasesOrganizationSettings implements SdkJsonModel {
   /// The policy that controls how immutable releases are enforced in the organization.

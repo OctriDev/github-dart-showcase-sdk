@@ -3,10 +3,17 @@
 
 part of 'actions_actions_policy.dart';
 
-// actions_actions_policy domain models
 sealed class ActionsPolicyConditions extends SdkUnion {
   const ActionsPolicyConditions();
   factory ActionsPolicyConditions.fromJson(Object? json) {
+    if (json is Map<String, dynamic>) {
+      final closest = sdkClosestMember<ActionsPolicyConditions>(json, [
+        () => ActionsPolicyConditionsRepo(ActionsPolicyRepoConditions.fromJson(json)),
+        () => ActionsPolicyConditionsOrg(ActionsPolicyOrgConditions.fromJson(json)),
+        () => ActionsPolicyConditionsEnterprise(ActionsPolicyEnterpriseConditions.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
+    }
     try { return ActionsPolicyConditionsRepo(ActionsPolicyRepoConditions.fromJson(json)); } catch (_) {}
     try { return ActionsPolicyConditionsOrg(ActionsPolicyOrgConditions.fromJson(json)); } catch (_) {}
     try { return ActionsPolicyConditionsEnterprise(ActionsPolicyEnterpriseConditions.fromJson(json)); } catch (_) {}

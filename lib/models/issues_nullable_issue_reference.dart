@@ -3,7 +3,6 @@
 
 part of 'issues_nullable.dart';
 
-// issues_nullable domain models
 /// The type of the referenced issue.
 class NullableIssueReferenceIssueType implements SdkJsonModel {
   /// The unique identifier of the issue type.

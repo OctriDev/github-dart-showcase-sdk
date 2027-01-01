@@ -3,30 +3,18 @@
 
 part of 'actions_workflow.dart';
 
-// actions_workflow domain models
 /// A GitHub Actions workflow
 class Workflow implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required enumerated value serialized in the `state` wire field.
   final WorkflowState state;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `string` value serialized in the `badge_url` wire field.
   final String badgeUrl;
-  /// Optional `date-time`-formatted value serialized in the `deleted_at` wire field.
   final String? deletedAt;
 
   const Workflow({
@@ -122,13 +110,11 @@ class WorkflowRun implements SdkJsonModel {
   final int id;
   /// The name of the workflow run.
   final String? name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// The ID of the associated check suite.
   final int? checkSuiteId;
   /// The node ID of the associated check suite.
   final String? checkSuiteNodeId;
-  /// Required `string` value serialized in the `head_branch` wire field.
   final String? headBranch;
   /// The SHA of the head commit that points to the version of the workflow being run.
   final String headSha;
@@ -138,26 +124,19 @@ class WorkflowRun implements SdkJsonModel {
   final int runNumber;
   /// Attempt number of the run, 1 for first attempt and higher if the workflow was re-run.
   final int? runAttempt;
-  /// Optional array value serialized in the `referenced_workflows` wire field.
   final List<ReferencedWorkflow>? referencedWorkflows;
-  /// Required `string` value serialized in the `event` wire field.
   final String event;
-  /// Required `string` value serialized in the `status` wire field.
   final String? status;
-  /// Required `string` value serialized in the `conclusion` wire field.
   final String? conclusion;
   /// The ID of the parent workflow.
   final int workflowId;
   /// The URL to the workflow run.
   final String url;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// Pull requests that are open with a `head_sha` or `head_branch` that matches the workflow run. The returned pull
   /// requests do not necessarily indicate pull requests that triggered the run.
   final List<PullRequestMinimal>? pullRequests;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// A GitHub user.
   final SimpleUser? actor;
@@ -187,7 +166,6 @@ class WorkflowRun implements SdkJsonModel {
   final MinimalRepository repository;
   /// Minimal Repository
   final MinimalRepository headRepository;
-  /// Optional `integer` value serialized in the `head_repository_id` wire field.
   final int? headRepositoryId;
   /// The event-specific title associated with the run or the run-name if set, or the value of `run-name` if it is set
   /// in the workflow.

@@ -3,7 +3,6 @@
 
 part of 'issues_issue.dart';
 
-// issues_issue domain models
 /// The type of issue.
 class IssueTypeWebhook implements SdkJsonModel {
   /// The unique identifier of the issue type.

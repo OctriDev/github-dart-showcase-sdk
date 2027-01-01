@@ -3,7 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// An actor allowed to dismiss pull request reviews
 class RepositoryRuleParamsActor implements SdkJsonModel {
   /// ID of the actor that can dismiss reviews.

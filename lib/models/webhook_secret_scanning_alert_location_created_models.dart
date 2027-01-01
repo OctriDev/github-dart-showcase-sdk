@@ -3,19 +3,14 @@
 
 part of 'webhook_secret_scanning_alert_location_created.dart';
 
-// webhook_secret_scanning_alert_location_created domain models
-/// Typed representation of the `WebhookSecretScanningAlertLocationCreated` API schema.
 class WebhookSecretScanningAlertLocationCreated implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `action` wire field.
   final WebhookSecretScanningAlertLocationCreatedAction? action;
-  /// Required object value serialized in the `alert` wire field.
   final SecretScanningAlertWebhook alert;
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
-  /// Required object value serialized in the `location` wire field.
   final SecretScanningLocation location;
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.

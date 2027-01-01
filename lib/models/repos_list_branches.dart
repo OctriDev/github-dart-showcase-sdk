@@ -3,12 +3,8 @@
 
 part of 'repos.dart';
 
-// repos domain models
-/// Required object value serialized in the `commit` wire field.
 class ShortBranchCommit implements SdkJsonModel {
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const ShortBranchCommit({required this.sha, required this.url});
@@ -34,15 +30,11 @@ class ShortBranchCommit implements SdkJsonModel {
 
 /// Short Branch
 class ShortBranch implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required object value serialized in the `commit` wire field.
   final ShortBranchCommit commit;
-  /// Required `boolean` value serialized in the `protected` wire field.
   final bool protected;
   /// Branch Protection
   final BranchProtection? protection;
-  /// Optional `uri`-formatted value serialized in the `protection_url` wire field.
   final String? protectionUrl;
 
   const ShortBranch({

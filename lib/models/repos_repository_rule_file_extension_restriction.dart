@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleFileExtensionRestrictionParameters implements SdkJsonModel {
   /// The file extensions that are restricted from being pushed to the commit graph.
   final List<String> restrictedFileExtensions;
@@ -40,9 +38,7 @@ class RepositoryRuleFileExtensionRestrictionParameters implements SdkJsonModel {
 
 /// Prevent commits that include files with specified file extensions from being pushed to the commit graph.
 class RepositoryRuleFileExtensionRestriction implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleFileExtensionRestrictionType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleFileExtensionRestrictionParameters? parameters;
 
   const RepositoryRuleFileExtensionRestriction({required this.type, this.parameters});

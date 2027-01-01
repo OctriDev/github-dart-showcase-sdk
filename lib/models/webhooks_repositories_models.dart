@@ -3,16 +3,12 @@
 
 part of 'webhooks_repositories.dart';
 
-// webhooks_repositories domain models
-/// Required object value serialized in the `repositories[]` wire field.
 class WebhooksRepositoriesItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `full_name` wire field.
   final String fullName;
   /// Unique identifier of the repository
   final int id;
   /// The name of the repository.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// Whether the repository is private or public.
   final bool private;
@@ -67,15 +63,12 @@ class WebhooksRepositoriesItem implements SdkJsonModel {
 
 // WebhooksRepositories = List<WebhooksRepositoriesItem>
 
-/// Required object value serialized in the `repositories_added[]` wire field.
 class WebhooksRepositoriesAddedItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `full_name` wire field.
   final String fullName;
   /// Unique identifier of the repository
   final int id;
   /// The name of the repository.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// Whether the repository is private or public.
   final bool private;

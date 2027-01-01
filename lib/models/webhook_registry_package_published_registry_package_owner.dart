@@ -3,46 +3,25 @@
 
 part of 'webhook_registry_package_published.dart';
 
-// webhook_registry_package_published domain models
-/// Required object value serialized in the `owner` wire field.
 class WebhookRegistryPackagePublishedRegistryPackageOwner implements SdkJsonModel {
-  /// Required `string` value serialized in the `avatar_url` wire field.
   final String avatarUrl;
-  /// Required `string` value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `string` value serialized in the `followers_url` wire field.
   final String followersUrl;
-  /// Required `string` value serialized in the `following_url` wire field.
   final String followingUrl;
-  /// Required `string` value serialized in the `gists_url` wire field.
   final String gistsUrl;
-  /// Required `string` value serialized in the `gravatar_id` wire field.
   final String gravatarId;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `organizations_url` wire field.
   final String organizationsUrl;
-  /// Required `string` value serialized in the `received_events_url` wire field.
   final String receivedEventsUrl;
-  /// Required `string` value serialized in the `repos_url` wire field.
   final String reposUrl;
-  /// Required `boolean` value serialized in the `site_admin` wire field.
   final bool siteAdmin;
-  /// Required `string` value serialized in the `starred_url` wire field.
   final String starredUrl;
-  /// Required `string` value serialized in the `subscriptions_url` wire field.
   final String subscriptionsUrl;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookRegistryPackagePublishedRegistryPackageOwner({
@@ -181,45 +160,25 @@ class WebhookRegistryPackagePublishedRegistryPackageOwner implements SdkJsonMode
   };
 }
 
-/// Optional object value serialized in the `author` wire field.
 class WebhookRegistryPackagePublishedRegistryPackagePackageVersionAuthor implements SdkJsonModel {
-  /// Required `string` value serialized in the `avatar_url` wire field.
   final String avatarUrl;
-  /// Required `string` value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `string` value serialized in the `followers_url` wire field.
   final String followersUrl;
-  /// Required `string` value serialized in the `following_url` wire field.
   final String followingUrl;
-  /// Required `string` value serialized in the `gists_url` wire field.
   final String gistsUrl;
-  /// Required `string` value serialized in the `gravatar_id` wire field.
   final String gravatarId;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `organizations_url` wire field.
   final String organizationsUrl;
-  /// Required `string` value serialized in the `received_events_url` wire field.
   final String receivedEventsUrl;
-  /// Required `string` value serialized in the `repos_url` wire field.
   final String reposUrl;
-  /// Required `boolean` value serialized in the `site_admin` wire field.
   final bool siteAdmin;
-  /// Required `string` value serialized in the `starred_url` wire field.
   final String starredUrl;
-  /// Required `string` value serialized in the `subscriptions_url` wire field.
   final String subscriptionsUrl;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookRegistryPackagePublishedRegistryPackagePackageVersionAuthor({
@@ -358,11 +317,8 @@ class WebhookRegistryPackagePublishedRegistryPackagePackageVersionAuthor impleme
   };
 }
 
-/// Optional object value serialized in the `tag` wire field.
 class WebhookRegistryPackagePublishedRegistryPackagePackageVersionContainerMetadataTag implements SdkJsonModel {
-  /// Optional `string` value serialized in the `digest` wire field.
   final String? digest;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
 
   const WebhookRegistryPackagePublishedRegistryPackagePackageVersionContainerMetadataTag({this.digest, this.name});
@@ -393,13 +349,9 @@ class WebhookRegistryPackagePublishedRegistryPackagePackageVersionContainerMetad
   };
 }
 
-/// Optional object value serialized in the `container_metadata` wire field.
 class WebhookRegistryPackagePublishedRegistryPackagePackageVersionContainerMetadata implements SdkJsonModel {
-  /// Optional object value serialized in the `labels` wire field.
   final Map<String, dynamic>? labels;
-  /// Optional object value serialized in the `manifest` wire field.
   final Map<String, dynamic>? manifest;
-  /// Optional object value serialized in the `tag` wire field.
   final WebhookRegistryPackagePublishedRegistryPackagePackageVersionContainerMetadataTag? tag;
 
   const WebhookRegistryPackagePublishedRegistryPackagePackageVersionContainerMetadata({

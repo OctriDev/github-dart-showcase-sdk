@@ -3,10 +3,7 @@
 
 part of 'webhook_pull_request_review_comment_created.dart';
 
-// webhook_pull_request_review_comment_created domain models
-/// Required object value serialized in the `html` wire field.
 class WebhookPullRequestReviewCommentCreatedCommentLinksHtml implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestReviewCommentCreatedCommentLinksHtml({required this.href});
@@ -30,9 +27,7 @@ class WebhookPullRequestReviewCommentCreatedCommentLinksHtml implements SdkJsonM
   };
 }
 
-/// Required object value serialized in the `pull_request` wire field.
 class WebhookPullRequestReviewCommentCreatedCommentLinksPullRequest implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestReviewCommentCreatedCommentLinksPullRequest({required this.href});
@@ -56,9 +51,7 @@ class WebhookPullRequestReviewCommentCreatedCommentLinksPullRequest implements S
   };
 }
 
-/// Required object value serialized in the `self` wire field.
 class WebhookPullRequestReviewCommentCreatedCommentLinksSelf implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestReviewCommentCreatedCommentLinksSelf({required this.href});
@@ -82,13 +75,9 @@ class WebhookPullRequestReviewCommentCreatedCommentLinksSelf implements SdkJsonM
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class WebhookPullRequestReviewCommentCreatedCommentLinks implements SdkJsonModel {
-  /// Required object value serialized in the `html` wire field.
   final WebhookPullRequestReviewCommentCreatedCommentLinksHtml html;
-  /// Required object value serialized in the `pull_request` wire field.
   final WebhookPullRequestReviewCommentCreatedCommentLinksPullRequest pullRequest;
-  /// Required object value serialized in the `self` wire field.
   final WebhookPullRequestReviewCommentCreatedCommentLinksSelf self;
 
   const WebhookPullRequestReviewCommentCreatedCommentLinks({
@@ -146,27 +135,16 @@ class WebhookPullRequestReviewCommentCreatedCommentLinks implements SdkJsonModel
   };
 }
 
-/// Required object value serialized in the `reactions` wire field.
 class WebhookPullRequestReviewCommentCreatedCommentReactions implements SdkJsonModel {
-  /// Required `integer` value serialized in the `+1` wire field.
   final int plus1;
-  /// Required `integer` value serialized in the `-1` wire field.
   final int minus1;
-  /// Required `integer` value serialized in the `confused` wire field.
   final int confused;
-  /// Required `integer` value serialized in the `eyes` wire field.
   final int eyes;
-  /// Required `integer` value serialized in the `heart` wire field.
   final int heart;
-  /// Required `integer` value serialized in the `hooray` wire field.
   final int hooray;
-  /// Required `integer` value serialized in the `laugh` wire field.
   final int laugh;
-  /// Required `integer` value serialized in the `rocket` wire field.
   final int rocket;
-  /// Required `integer` value serialized in the `total_count` wire field.
   final int totalCount;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookPullRequestReviewCommentCreatedCommentReactions({
@@ -245,5 +223,191 @@ class WebhookPullRequestReviewCommentCreatedCommentReactions implements SdkJsonM
     'rocket': rocket,
     'total_count': totalCount,
     'url': url,
+  };
+}
+
+class WebhookPullRequestReviewCommentCreatedCommentUser implements SdkJsonModel {
+  final String? avatarUrl;
+  final bool? deleted;
+  final String? email;
+  final String? eventsUrl;
+  final String? followersUrl;
+  final String? followingUrl;
+  final String? gistsUrl;
+  final String? gravatarId;
+  final String? htmlUrl;
+  final int id;
+  final String login;
+  final String? name;
+  final String? nodeId;
+  final String? organizationsUrl;
+  final String? receivedEventsUrl;
+  final String? reposUrl;
+  final bool? siteAdmin;
+  final String? starredUrl;
+  final String? subscriptionsUrl;
+  final WebhookPullRequestReviewCommentCreatedCommentUserType? type;
+  final String? url;
+  final String? userViewType;
+
+  const WebhookPullRequestReviewCommentCreatedCommentUser({
+    this.avatarUrl,
+    this.deleted,
+    this.email,
+    this.eventsUrl,
+    this.followersUrl,
+    this.followingUrl,
+    this.gistsUrl,
+    this.gravatarId,
+    this.htmlUrl,
+    required this.id,
+    required this.login,
+    this.name,
+    this.nodeId,
+    this.organizationsUrl,
+    this.receivedEventsUrl,
+    this.reposUrl,
+    this.siteAdmin,
+    this.starredUrl,
+    this.subscriptionsUrl,
+    this.type,
+    this.url,
+    this.userViewType,
+  });
+
+  WebhookPullRequestReviewCommentCreatedCommentUser Function({
+    String? avatarUrl,
+    bool? deleted,
+    String? email,
+    String? eventsUrl,
+    String? followersUrl,
+    String? followingUrl,
+    String? gistsUrl,
+    String? gravatarId,
+    String? htmlUrl,
+    int id,
+    String login,
+    String? name,
+    String? nodeId,
+    String? organizationsUrl,
+    String? receivedEventsUrl,
+    String? reposUrl,
+    bool? siteAdmin,
+    String? starredUrl,
+    String? subscriptionsUrl,
+    WebhookPullRequestReviewCommentCreatedCommentUserType? type,
+    String? url,
+    String? userViewType,
+  }) get copyWith => _copyWith;
+
+  WebhookPullRequestReviewCommentCreatedCommentUser _copyWith({
+    Object? avatarUrl = sdkOmittedValue,
+    Object? deleted = sdkOmittedValue,
+    Object? email = sdkOmittedValue,
+    Object? eventsUrl = sdkOmittedValue,
+    Object? followersUrl = sdkOmittedValue,
+    Object? followingUrl = sdkOmittedValue,
+    Object? gistsUrl = sdkOmittedValue,
+    Object? gravatarId = sdkOmittedValue,
+    Object? htmlUrl = sdkOmittedValue,
+    Object? id = sdkOmittedValue,
+    Object? login = sdkOmittedValue,
+    Object? name = sdkOmittedValue,
+    Object? nodeId = sdkOmittedValue,
+    Object? organizationsUrl = sdkOmittedValue,
+    Object? receivedEventsUrl = sdkOmittedValue,
+    Object? reposUrl = sdkOmittedValue,
+    Object? siteAdmin = sdkOmittedValue,
+    Object? starredUrl = sdkOmittedValue,
+    Object? subscriptionsUrl = sdkOmittedValue,
+    Object? type = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+    Object? userViewType = sdkOmittedValue,
+  }) => WebhookPullRequestReviewCommentCreatedCommentUser(
+    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
+    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
+    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
+    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
+    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
+    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
+    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
+    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
+    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
+    id: identical(id, sdkOmittedValue) ? this.id : id as int,
+    login: identical(login, sdkOmittedValue) ? this.login : login as String,
+    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
+    organizationsUrl: identical(
+      organizationsUrl,
+      sdkOmittedValue,
+    ) ? this.organizationsUrl : organizationsUrl as String?,
+    receivedEventsUrl: identical(
+      receivedEventsUrl,
+      sdkOmittedValue,
+    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
+    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
+    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
+    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
+    subscriptionsUrl: identical(
+      subscriptionsUrl,
+      sdkOmittedValue,
+    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
+    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookPullRequestReviewCommentCreatedCommentUserType?,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
+  );
+
+  factory WebhookPullRequestReviewCommentCreatedCommentUser.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookPullRequestReviewCommentCreatedCommentUser(
+    avatarUrl: json['avatar_url'] as String?,
+    deleted: json['deleted'] as bool?,
+    email: json['email'] as String?,
+    eventsUrl: json['events_url'] as String?,
+    followersUrl: json['followers_url'] as String?,
+    followingUrl: json['following_url'] as String?,
+    gistsUrl: json['gists_url'] as String?,
+    gravatarId: json['gravatar_id'] as String?,
+    htmlUrl: json['html_url'] as String?,
+    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+    login: sdkRequired<String>(json['login'] as String?, 'login'),
+    name: json['name'] as String?,
+    nodeId: json['node_id'] as String?,
+    organizationsUrl: json['organizations_url'] as String?,
+    receivedEventsUrl: json['received_events_url'] as String?,
+    reposUrl: json['repos_url'] as String?,
+    siteAdmin: json['site_admin'] as bool?,
+    starredUrl: json['starred_url'] as String?,
+    subscriptionsUrl: json['subscriptions_url'] as String?,
+    type: json['type'] != null
+      ? WebhookPullRequestReviewCommentCreatedCommentUserType.fromJson(json['type'] as String)
+      : null,
+    url: json['url'] as String?,
+    userViewType: json['user_view_type'] as String?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (avatarUrl case final value?) 'avatar_url': value,
+    if (deleted case final value?) 'deleted': value,
+    if (email case final value?) 'email': value,
+    if (eventsUrl case final value?) 'events_url': value,
+    if (followersUrl case final value?) 'followers_url': value,
+    if (followingUrl case final value?) 'following_url': value,
+    if (gistsUrl case final value?) 'gists_url': value,
+    if (gravatarId case final value?) 'gravatar_id': value,
+    if (htmlUrl case final value?) 'html_url': value,
+    'id': id,
+    'login': login,
+    if (name case final value?) 'name': value,
+    if (nodeId case final value?) 'node_id': value,
+    if (organizationsUrl case final value?) 'organizations_url': value,
+    if (receivedEventsUrl case final value?) 'received_events_url': value,
+    if (reposUrl case final value?) 'repos_url': value,
+    if (siteAdmin case final value?) 'site_admin': value,
+    if (starredUrl case final value?) 'starred_url': value,
+    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+    if (type case final value?) 'type': value.toJson(),
+    if (url case final value?) 'url': value,
+    if (userViewType case final value?) 'user_view_type': value,
   };
 }

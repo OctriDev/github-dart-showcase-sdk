@@ -3,7 +3,6 @@
 
 part of 'repos_check.dart';
 
-// repos_check domain models
 /// Check Dependabot security updates
 class CheckAutomatedSecurityFixes implements SdkJsonModel {
   /// Whether Dependabot security updates are enabled for the repository.

@@ -27,6 +27,7 @@ class CodespacesNamespace {
   /// need the `admin:org` scope to use this endpoint.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> setCodespacesAccess(
       {required String org,
       required CodespacesSetCodespacesAccessRequestBodyVisibility visibility,
@@ -48,6 +49,7 @@ class CodespacesNamespace {
   /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> setCodespacesAccessUsers(
       {required String org,
       required List<String> selectedUsernames,
@@ -67,6 +69,7 @@ class CodespacesNamespace {
   /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> deleteCodespacesAccessUsers(
       {required String org,
       required List<String> selectedUsernames,

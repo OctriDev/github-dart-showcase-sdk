@@ -3,10 +3,7 @@
 
 part of 'webhook_issue_relates_to_added.dart';
 
-// webhook_issue_relates_to_added domain models
-/// Typed representation of the `WebhookIssueRelatesToAdded` API schema.
 class WebhookIssueRelatesToAdded implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookIssueRelatesToAddedAction action;
   /// The ID of the issue the relationship was added to.
   final double? issueId;

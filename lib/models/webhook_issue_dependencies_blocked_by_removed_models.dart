@@ -3,10 +3,7 @@
 
 part of 'webhook_issue_dependencies_blocked_by_removed.dart';
 
-// webhook_issue_dependencies_blocked_by_removed domain models
-/// Typed representation of the `WebhookIssueDependenciesBlockedByRemoved` API schema.
 class WebhookIssueDependenciesBlockedByRemoved implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookIssueDependenciesBlockedByRemovedAction action;
   /// The ID of the blocked issue.
   final double? blockedIssueId;

@@ -3,7 +3,6 @@
 
 part of 'issues_issues.dart';
 
-// issues_issues domain models
 /// The issue type with optional metadata.
 class IssuesUpdateRequestTypeObject implements SdkJsonModel {
   /// The name of the issue type to associate with this issue, or `null` to remove the current issue type.

@@ -3,10 +3,7 @@
 
 part of 'webhook_projects_v2_status_update_deleted.dart';
 
-// webhook_projects_v2_status_update_deleted domain models
-/// Typed representation of the `WebhookProjectsV2StatusUpdateDeleted` API schema.
 class WebhookProjectsV2StatusUpdateDeleted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectsV2StatusUpdateDeletedAction action;
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,

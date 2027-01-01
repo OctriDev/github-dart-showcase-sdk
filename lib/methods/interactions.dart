@@ -22,7 +22,6 @@ Future<InteractionsGetRestrictionsForOrgResponse> interactionsGetRestrictionsFor
       .data;
 }
 
-
 /// Temporarily restricts interactions to a certain type of GitHub user in any public repository in the given
 /// organization. You must be an organization owner to set these restrictions. Setting the interaction limit at the
 /// organization level will overwrite any interaction limits that are set for individual repositories owned by the
@@ -49,7 +48,6 @@ Future<InteractionLimitResponse>
       .data;
 }
 
-
 /// Removes all interaction restrictions from public repositories in the given organization. You must be an organization
 /// owner to remove restrictions.
 ///
@@ -65,7 +63,6 @@ Future<void> interactionsRemoveRestrictionsForOrg(ClientConfig config,
       .data;
 }
 
-
 /// Gets the pull request creation cap configuration for an organization. The cap limits the total number of open pull
 /// requests a user can have across all public repositories in the organization at one time. Only users with admin
 /// access to the organization can view the cap configuration.
@@ -76,7 +73,7 @@ Future<InteractionsGetPullRequestCreationCapForOrgResponse> interactionsGetPullR
       {required String org, RequestOptions? requestOptions}) async {
     return (await sdkRequest<InteractionsGetPullRequestCreationCapForOrgResponse>('GET',
             '/orgs/${SdkUtils.pathSegment('org', org)}/interaction-limits/pulls'
-  '/creation-cap',
+                '/creation-cap',
             config: config,
             operationId: 'interactionsGetPullRequestCreationCapForOrg',
             fromJsonRaw: (value) => InteractionsGetPullRequestCreationCapForOrgResponse.fromJson(value as Map<String, dynamic>),
@@ -88,7 +85,6 @@ Future<InteractionsGetPullRequestCreationCapForOrgResponse> interactionsGetPullR
             }))
         .data;
   }
-
 
 /// Updates the pull request creation cap for an organization. The cap limits the total number of open pull requests a
 /// user can have across all public repositories in the organization at one time. Only users with admin access to the
@@ -113,7 +109,7 @@ Future<InteractionsUpdatePullRequestCreationCapForOrgResponse>
 
   return (await sdkRequest<InteractionsUpdatePullRequestCreationCapForOrgResponse>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/interaction-limits/pulls'
-'/creation-cap',
+              '/creation-cap',
           config: config,
           body: {
             'enabled': enabled,
@@ -132,7 +128,6 @@ Future<InteractionsUpdatePullRequestCreationCapForOrgResponse>
       .data;
 }
 
-
 /// Shows which type of GitHub user can interact with this repository and when the restriction expires. If there are no
 /// restrictions, you will see an empty response.
 ///
@@ -146,14 +141,13 @@ Future<InteractionsGetRestrictionsForRepoResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<InteractionsGetRestrictionsForRepoResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/interaction-limits',
+              '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits',
           config: config,
           operationId: 'interactionsGetRestrictionsForRepo',
           fromJsonRaw: (value) => InteractionsGetRestrictionsForRepoResponse.fromJson(value),
           options: requestOptions))
       .data;
 }
-
 
 /// Temporarily restricts interactions to a certain type of GitHub user within the given repository. You must have owner
 /// or admin access to set these restrictions. If an interaction limit is set for the user or organization that owns
@@ -175,7 +169,7 @@ Future<InteractionLimitResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<InteractionLimitResponse>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/interaction-limits',
+              '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits',
           config: config,
           body: {'limit': limit, 'expiry': SdkUtils.optional(expiry)},
           operationId: 'interactionsSetRestrictionsForRepo',
@@ -183,7 +177,6 @@ Future<InteractionLimitResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Removes all interaction restrictions from the given repository. You must have owner or admin access to remove
 /// restrictions. If the interaction limit is set for the user or organization that owns this repository, you will
@@ -199,14 +192,13 @@ Future<void> interactionsRemoveRestrictionsForRepo(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/interaction-limits',
+              '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'interactionsRemoveRestrictionsForRepo',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the users that are on the pull request creation cap bypass list for a repository. Users on this list can
 /// create pull requests regardless of any configured pull request creation cap. Only users with maintainer permissions
@@ -222,8 +214,8 @@ Future<List<SimpleUser>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SimpleUser>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
-'/bypass-list',
+              '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
+              '/bypass-list',
           config: config,
           operationId: 'interactionsGetPullRequestBypassListForRepo',
           fromJsonRaw: (value) => (value as List).map(
@@ -236,7 +228,6 @@ Future<List<SimpleUser>>
           }))
       .data;
 }
-
 
 /// Adds users to the pull request creation cap bypass list for a repository. Users on this list can create pull
 /// requests regardless of any configured pull request creation cap. Only users with maintainer permissions can modify
@@ -254,8 +245,8 @@ Future<void> interactionsSetPullRequestBypassListForRepo(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
-'/bypass-list',
+              '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
+              '/bypass-list',
           config: config,
           body: {'users': users},
           decoder: SdkResponseDecoder.empty,
@@ -268,7 +259,6 @@ Future<void> interactionsSetPullRequestBypassListForRepo(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Removes users from the pull request creation cap bypass list for a repository. Removed users will be subject to any
 /// configured pull request creation cap. Only users with maintainer permissions can modify the bypass list. You can
@@ -285,8 +275,8 @@ Future<void> interactionsRemovePullRequestBypassListForRepo(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
-'/bypass-list',
+              '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
+              '/bypass-list',
           config: config,
           body: {'users': users},
           decoder: SdkResponseDecoder.empty,
@@ -299,7 +289,6 @@ Future<void> interactionsRemovePullRequestBypassListForRepo(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Gets the pull request creation cap configuration for a repository. The cap limits the number of open pull requests a
 /// user can have at one time. Only users with admin access to the repository can view the cap configuration.
@@ -314,8 +303,8 @@ Future<InteractionsGetPullRequestCreationCapForRepoResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<InteractionsGetPullRequestCreationCapForRepoResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
-'/creation-cap',
+              '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
+              '/creation-cap',
           config: config,
           operationId: 'interactionsGetPullRequestCreationCapForRepo',
           fromJsonRaw: (value) => InteractionsGetPullRequestCreationCapForRepoResponse.fromJson(value as Map<String, dynamic>),
@@ -327,7 +316,6 @@ Future<InteractionsGetPullRequestCreationCapForRepoResponse>
           }))
       .data;
 }
-
 
 /// Updates the pull request creation cap for a repository. The cap limits the number of open pull requests a user can
 /// have at one time. Only users with admin access to the repository can configure the cap.
@@ -354,8 +342,8 @@ Future<InteractionsUpdatePullRequestCreationCapForRepoResponse>
 
   return (await sdkRequest<InteractionsUpdatePullRequestCreationCapForRepoResponse>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
-'/creation-cap',
+              '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
+              '/creation-cap',
           config: config,
           body: {
             'enabled': enabled,
@@ -374,7 +362,6 @@ Future<InteractionsUpdatePullRequestCreationCapForRepoResponse>
       .data;
 }
 
-
 /// Shows which type of GitHub user can interact with your public repositories and when the restriction expires.
 Future<InteractionsGetRestrictionsForAuthenticatedUserResponse> interactionsGetRestrictionsForAuthenticatedUser(
   ClientConfig config,
@@ -387,7 +374,6 @@ Future<InteractionsGetRestrictionsForAuthenticatedUserResponse> interactionsGetR
             options: requestOptions))
         .data;
   }
-
 
 /// Temporarily restricts which type of GitHub user can interact with your public repositories. Setting the interaction
 /// limit at the user level will overwrite any interaction limits that are set for individual repositories owned by the
@@ -411,7 +397,6 @@ Future<InteractionLimitResponse>
           errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Removes any interaction restrictions from your public repositories.
 Future<void> interactionsRemoveRestrictionsForAuthenticatedUser(ClientConfig config,

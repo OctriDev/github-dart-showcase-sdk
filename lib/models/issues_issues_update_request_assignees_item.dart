@@ -3,7 +3,6 @@
 
 part of 'issues_issues.dart';
 
-// issues_issues domain models
 class IssuesUpdateRequestAssigneesItemObject implements SdkJsonModel {
   final String? login;
   /// Optional reasoning for selecting this assignee.

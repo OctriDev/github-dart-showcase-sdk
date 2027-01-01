@@ -3,7 +3,6 @@
 
 part of 'webhook_ping_form_encoded.dart';
 
-// webhook_ping_form_encoded domain models
 /// The webhooks ping payload encoded with URL encoding.
 class WebhookPingFormEncoded implements SdkJsonModel {
   /// A URL-encoded string of the ping JSON payload. The decoded payload is a JSON object.

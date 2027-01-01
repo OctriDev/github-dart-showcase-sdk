@@ -3,8 +3,6 @@
 
 part of 'repos_rule.dart';
 
-// repos_rule domain models
-/// Optional object value serialized in the `rule_source` wire field.
 class RuleSuiteRuleEvaluationsItemRuleSource implements SdkJsonModel {
   /// The type of rule source.
   final String? type;
@@ -42,9 +40,7 @@ class RuleSuiteRuleEvaluationsItemRuleSource implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `rule_evaluations[]` wire field.
 class RuleSuiteRuleEvaluationsItem implements SdkJsonModel {
-  /// Optional object value serialized in the `rule_source` wire field.
   final RuleSuiteRuleEvaluationsItemRuleSource? ruleSource;
   /// The enforcement level of this rule source.
   final RuleSuiteRuleEvaluationsItemEnforcement? enforcement;
@@ -140,7 +136,6 @@ class RuleSuite implements SdkJsonModel {
   final int? repositoryId;
   /// The name of the repository without the `.git` extension.
   final String? repositoryName;
-  /// Optional `date-time`-formatted value serialized in the `pushed_at` wire field.
   final String? pushedAt;
   /// The result of the rule evaluations for rules with the `active` enforcement status.
   final RuleSuiteResult? result;

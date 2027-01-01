@@ -3,30 +3,22 @@
 
 part of 'shared_nullable.dart';
 
-// shared_nullable domain models
 /// Comments provide a way for people to collaborate on an issue.
 class NullableIssueComment implements SdkJsonModel {
   /// Unique identifier of the issue comment
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// URL for the issue comment
   final String url;
   /// Contents of the issue comment
   final String? body;
-  /// Optional `string` value serialized in the `body_text` wire field.
   final String? bodyText;
-  /// Optional `string` value serialized in the `body_html` wire field.
   final String? bodyHtml;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// A GitHub user.
   final NullableSimpleUser? user;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `issue_url` wire field.
   final String issueUrl;
   /// How the author is associated with the repository.
   final AuthorAssociation? authorAssociation;
@@ -34,7 +26,6 @@ class NullableIssueComment implements SdkJsonModel {
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final NullableIntegration? performedViaGithubApp;
-  /// Optional object value serialized in the `reactions` wire field.
   final ReactionRollup? reactions;
   /// Context around who pinned an issue comment and when it was pinned.
   final NullablePinnedIssueComment? pin;

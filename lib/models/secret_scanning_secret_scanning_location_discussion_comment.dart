@@ -3,7 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_location.dart';
 
-// secret_scanning_secret_scanning_location domain models
 /// Represents a 'discussion_comment' secret scanning location type. This location type shows that a secret was detected
 /// in a comment on a discussion.
 class SecretScanningLocationDiscussionComment implements SdkJsonModel {

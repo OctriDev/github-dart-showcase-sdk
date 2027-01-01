@@ -3,13 +3,10 @@
 
 part of 'secret_scanning_secret_scanning_location.dart';
 
-// secret_scanning_secret_scanning_location domain models
-/// Typed representation of the `SecretScanningLocation` API schema.
 class SecretScanningLocation implements SdkJsonModel {
   /// The location type. Because secrets may be found in different types of resources (ie. code, comments, issues, pull
   /// requests, discussions), this field identifies the type of resource where the secret was found.
   final SecretScanningLocationType? type;
-  /// Optional API value serialized in the `details` wire field.
   final SecretScanningLocationDetails? details;
 
   const SecretScanningLocation({this.type, this.details});
@@ -43,124 +40,25 @@ sealed class SecretScanningLocationDetails extends SdkUnion {
   const SecretScanningLocationDetails();
   factory SecretScanningLocationDetails.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = SecretScanningLocationCommit.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SecretScanningLocationDetailsCommit(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationWikiCommit.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SecretScanningLocationDetailsWikiCommit(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationIssueTitle.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SecretScanningLocationDetailsIssueTitle(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationIssueBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SecretScanningLocationDetailsIssueBody(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationIssueComment.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SecretScanningLocationDetailsIssueComment(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationDiscussionTitle.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SecretScanningLocationDetailsDiscussionTitle(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationDiscussionBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SecretScanningLocationDetailsDiscussionBody(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationDiscussionComment.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SecretScanningLocationDetailsDiscussionComment(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationPullRequestTitle.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SecretScanningLocationDetailsPullRequestTitle(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationPullRequestBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SecretScanningLocationDetailsPullRequestBody(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationPullRequestComment.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SecretScanningLocationDetailsPullRequestComment(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationPullRequestReview.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SecretScanningLocationDetailsPullRequestReview(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationPullRequestReviewComment.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return SecretScanningLocationDetailsPullRequestReviewComment(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<SecretScanningLocationDetails>(json, [
+        () => SecretScanningLocationDetailsCommit(SecretScanningLocationCommit.fromJson(json)),
+        () => SecretScanningLocationDetailsWikiCommit(SecretScanningLocationWikiCommit.fromJson(json)),
+        () => SecretScanningLocationDetailsIssueTitle(SecretScanningLocationIssueTitle.fromJson(json)),
+        () => SecretScanningLocationDetailsIssueBody(SecretScanningLocationIssueBody.fromJson(json)),
+        () => SecretScanningLocationDetailsIssueComment(SecretScanningLocationIssueComment.fromJson(json)),
+        () => SecretScanningLocationDetailsDiscussionTitle(SecretScanningLocationDiscussionTitle.fromJson(json)),
+        () => SecretScanningLocationDetailsDiscussionBody(SecretScanningLocationDiscussionBody.fromJson(json)),
+        () => SecretScanningLocationDetailsDiscussionComment(SecretScanningLocationDiscussionComment.fromJson(json)),
+        () => SecretScanningLocationDetailsPullRequestTitle(SecretScanningLocationPullRequestTitle.fromJson(json)),
+        () => SecretScanningLocationDetailsPullRequestBody(SecretScanningLocationPullRequestBody.fromJson(json)),
+        () => SecretScanningLocationDetailsPullRequestComment(SecretScanningLocationPullRequestComment.fromJson(json)),
+        () => SecretScanningLocationDetailsPullRequestReview(SecretScanningLocationPullRequestReview.fromJson(json)),
+        () => SecretScanningLocationDetailsPullRequestReviewComment(
+          SecretScanningLocationPullRequestReviewComment.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return SecretScanningLocationDetailsCommit(SecretScanningLocationCommit.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return SecretScanningLocationDetailsWikiCommit(
-        SecretScanningLocationWikiCommit.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return SecretScanningLocationDetailsIssueTitle(
-        SecretScanningLocationIssueTitle.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return SecretScanningLocationDetailsIssueBody(
-        SecretScanningLocationIssueBody.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return SecretScanningLocationDetailsIssueComment(
-        SecretScanningLocationIssueComment.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return SecretScanningLocationDetailsDiscussionTitle(
-        SecretScanningLocationDiscussionTitle.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return SecretScanningLocationDetailsDiscussionBody(
-        SecretScanningLocationDiscussionBody.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return SecretScanningLocationDetailsDiscussionComment(
-        SecretScanningLocationDiscussionComment.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return SecretScanningLocationDetailsPullRequestTitle(
-        SecretScanningLocationPullRequestTitle.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return SecretScanningLocationDetailsPullRequestBody(
-        SecretScanningLocationPullRequestBody.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return SecretScanningLocationDetailsPullRequestComment(
-        SecretScanningLocationPullRequestComment.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return SecretScanningLocationDetailsPullRequestReview(
-        SecretScanningLocationPullRequestReview.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return SecretScanningLocationDetailsPullRequestReviewComment(
-        SecretScanningLocationPullRequestReviewComment.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for SecretScanningLocationDetails");
   }
 }

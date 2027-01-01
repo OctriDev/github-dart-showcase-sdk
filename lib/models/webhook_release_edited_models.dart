@@ -3,8 +3,6 @@
 
 part of 'webhook_release_edited.dart';
 
-// webhook_release_edited domain models
-/// Optional object value serialized in the `body` wire field.
 class WebhookReleaseEditedChangesBody implements SdkJsonModel {
   /// The previous version of the body if the action was `edited`.
   final String from;
@@ -28,7 +26,6 @@ class WebhookReleaseEditedChangesBody implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `name` wire field.
 class WebhookReleaseEditedChangesName implements SdkJsonModel {
   /// The previous version of the name if the action was `edited`.
   final String from;
@@ -52,7 +49,6 @@ class WebhookReleaseEditedChangesName implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `tag_name` wire field.
 class WebhookReleaseEditedChangesTagName implements SdkJsonModel {
   /// The previous version of the tag_name if the action was `edited`.
   final String from;
@@ -76,7 +72,6 @@ class WebhookReleaseEditedChangesTagName implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `make_latest` wire field.
 class WebhookReleaseEditedChangesMakeLatest implements SdkJsonModel {
   /// Whether this release was explicitly `edited` to be the latest.
   final bool to;
@@ -102,15 +97,10 @@ class WebhookReleaseEditedChangesMakeLatest implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `changes` wire field.
 class WebhookReleaseEditedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `body` wire field.
   final WebhookReleaseEditedChangesBody? body;
-  /// Optional object value serialized in the `name` wire field.
   final WebhookReleaseEditedChangesName? name;
-  /// Optional object value serialized in the `tag_name` wire field.
   final WebhookReleaseEditedChangesTagName? tagName;
-  /// Optional object value serialized in the `make_latest` wire field.
   final WebhookReleaseEditedChangesMakeLatest? makeLatest;
 
   const WebhookReleaseEditedChanges({this.body, this.name, this.tagName, this.makeLatest});
@@ -157,11 +147,8 @@ class WebhookReleaseEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookReleaseEdited` API schema.
 class WebhookReleaseEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookReleaseEditedAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhookReleaseEditedChanges changes;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

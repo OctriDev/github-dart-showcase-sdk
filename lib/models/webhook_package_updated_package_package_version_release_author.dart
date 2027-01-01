@@ -3,52 +3,28 @@
 
 part of 'webhook_package_updated.dart';
 
-// webhook_package_updated domain models
-/// Required object value serialized in the `author` wire field.
 class WebhookPackageUpdatedPackagePackageVersionReleaseAuthor implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookPackageUpdatedPackagePackageVersionReleaseAuthorType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookPackageUpdatedPackagePackageVersionReleaseAuthor({
@@ -216,29 +192,17 @@ class WebhookPackageUpdatedPackagePackageVersionReleaseAuthor implements SdkJson
   };
 }
 
-/// Optional object value serialized in the `release` wire field.
 class WebhookPackageUpdatedPackagePackageVersionRelease implements SdkJsonModel {
-  /// Required object value serialized in the `author` wire field.
   final WebhookPackageUpdatedPackagePackageVersionReleaseAuthor? author;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `boolean` value serialized in the `draft` wire field.
   final bool draft;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `boolean` value serialized in the `prerelease` wire field.
   final bool prerelease;
-  /// Required `string` value serialized in the `published_at` wire field.
   final String publishedAt;
-  /// Required `string` value serialized in the `tag_name` wire field.
   final String tagName;
-  /// Required `string` value serialized in the `target_commitish` wire field.
   final String targetCommitish;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookPackageUpdatedPackagePackageVersionRelease({
@@ -331,9 +295,7 @@ class WebhookPackageUpdatedPackagePackageVersionRelease implements SdkJsonModel 
   };
 }
 
-/// Required object value serialized in the `docker_metadata[]` wire field.
 class WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem implements SdkJsonModel {
-  /// Optional array value serialized in the `tags` wire field.
   final List<String>? tags;
 
   const WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem({this.tags});
@@ -357,29 +319,17 @@ class WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem implements Sd
   };
 }
 
-/// Required object value serialized in the `package_files[]` wire field.
 class WebhookPackageUpdatedPackagePackageVersionPackageFilesItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `content_type` wire field.
   final String contentType;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `uri`-formatted value serialized in the `download_url` wire field.
   final String downloadUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `md5` wire field.
   final String? md5;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `sha1` wire field.
   final String? sha1;
-  /// Required `string` value serialized in the `sha256` wire field.
   final String sha256;
-  /// Required `integer` value serialized in the `size` wire field.
   final int size;
-  /// Required `string` value serialized in the `state` wire field.
   final String state;
-  /// Required `string` value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const WebhookPackageUpdatedPackagePackageVersionPackageFilesItem({

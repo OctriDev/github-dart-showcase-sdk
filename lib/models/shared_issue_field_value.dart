@@ -3,7 +3,6 @@
 
 part of 'shared_issue.dart';
 
-// shared_issue domain models
 /// Details about the selected option (only present for single_select fields)
 class IssueFieldValueSingleSelectOption implements SdkJsonModel {
   /// Unique identifier for the option.
@@ -42,7 +41,6 @@ class IssueFieldValueSingleSelectOption implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `multi_select_options[]` wire field.
 class IssueFieldValueMultiSelectOptionsItem implements SdkJsonModel {
   /// Unique identifier for the option.
   final int id;
@@ -86,7 +84,6 @@ class IssueFieldValue implements SdkJsonModel {
   final int issueFieldId;
   /// The human-readable name of the issue field.
   final String? issueFieldName;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// The data type of the issue field
   final IssueFieldValueDataType dataType;

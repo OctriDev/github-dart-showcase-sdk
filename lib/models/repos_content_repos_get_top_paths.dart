@@ -3,16 +3,11 @@
 
 part of 'repos_content.dart';
 
-// repos_content domain models
 /// Content Traffic
 class ContentTraffic implements SdkJsonModel {
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
-  /// Required `integer` value serialized in the `count` wire field.
   final int count;
-  /// Required `integer` value serialized in the `uniques` wire field.
   final int uniques;
 
   const ContentTraffic({required this.path, required this.title, required this.count, required this.uniques});

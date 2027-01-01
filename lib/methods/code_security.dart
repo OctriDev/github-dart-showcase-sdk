@@ -14,20 +14,17 @@ import '../types.dart';
 /// [enterprise] The slug version of the enterprise name.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<CodeSecurityConfiguration>>
     codeSecurityGetConfigurationsForEnterprise(ClientConfig config,
         {required String enterprise,
@@ -37,7 +34,7 @@ Future<List<CodeSecurityConfiguration>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CodeSecurityConfiguration>>('GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/code-security/configurations',
+              '/code-security/configurations',
           config: config,
           query: {'per_page': perPage, 'before': before, 'after': after},
           operationId: 'codeSecurityGetConfigurationsForEnterprise',
@@ -51,7 +48,6 @@ Future<List<CodeSecurityConfiguration>>
           }))
       .data;
 }
-
 
 /// Creates a code security configuration in an enterprise. The authenticated user must be an administrator of the
 /// enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
@@ -134,7 +130,7 @@ Future<CodeSecurityConfiguration>
 
   return (await sdkRequest<CodeSecurityConfiguration>('POST',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/code-security/configurations',
+              '/code-security/configurations',
           config: config,
           body: {
             'name': name,
@@ -173,7 +169,6 @@ Future<CodeSecurityConfiguration>
       .data;
 }
 
-
 /// Lists the default code security configurations for an enterprise. The authenticated user must be an administrator of
 /// the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
 /// `read:enterprise` scope to use this endpoint.
@@ -184,7 +179,7 @@ Future<List<CodeSecurityDefaultConfigurationsItem>> codeSecurityGetDefaultConfig
       {required String enterprise, RequestOptions? requestOptions}) async {
     return (await sdkRequest<List<CodeSecurityDefaultConfigurationsItem>>('GET',
             '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-  '/code-security/configurations/defaults',
+                '/code-security/configurations/defaults',
             config: config,
             operationId: 'codeSecurityGetDefaultConfigurationsForEnterprise',
             fromJsonRaw: (value) => (value as List).map(
@@ -193,7 +188,6 @@ Future<List<CodeSecurityDefaultConfigurationsItem>> codeSecurityGetDefaultConfig
             options: requestOptions))
         .data;
   }
-
 
 /// Gets a code security configuration available in an enterprise. The authenticated user must be an administrator of
 /// the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
@@ -208,8 +202,8 @@ Future<CodeSecurityConfiguration>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeSecurityConfiguration>('GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/code-security/configurations'
-'/${SdkUtils.pathSegment('configuration_id', configurationId)}',
+              '/code-security/configurations'
+              '/${SdkUtils.pathSegment('configuration_id', configurationId)}',
           config: config,
           operationId: 'codeSecurityGetSingleConfigurationForEnterprise',
           fromJsonRaw: (value) => CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
@@ -220,7 +214,6 @@ Future<CodeSecurityConfiguration>
           }))
       .data;
 }
-
 
 /// Updates a code security configuration in an enterprise. The authenticated user must be an administrator of the
 /// enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
@@ -305,8 +298,8 @@ Future<CodeSecurityConfiguration>
 
   return (await sdkRequest<CodeSecurityConfiguration>('PATCH',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/code-security/configurations'
-'/${SdkUtils.pathSegment('configuration_id', configurationId)}',
+              '/code-security/configurations'
+              '/${SdkUtils.pathSegment('configuration_id', configurationId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -346,7 +339,6 @@ Future<CodeSecurityConfiguration>
       .data;
 }
 
-
 /// Deletes a code security configuration from an enterprise. Repositories attached to the configuration will retain
 /// their settings but will no longer be associated with the configuration. The authenticated user must be an
 /// administrator for the enterprise to use this endpoint. OAuth app tokens and personal access tokens (classic) need
@@ -360,8 +352,8 @@ Future<void> codeSecurityDeleteConfigurationForEnterprise(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/code-security/configurations'
-'/${SdkUtils.pathSegment('configuration_id', configurationId)}',
+              '/code-security/configurations'
+              '/${SdkUtils.pathSegment('configuration_id', configurationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codeSecurityDeleteConfigurationForEnterprise',
@@ -374,7 +366,6 @@ Future<void> codeSecurityDeleteConfigurationForEnterprise(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Attaches an enterprise code security configuration to repositories. If the repositories specified are already
 /// attached to a configuration, they will be re-attached to the provided configuration. If insufficient GHAS licenses
@@ -393,8 +384,8 @@ Future<Map<String, dynamic>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/code-security/configurations'
-'/${SdkUtils.pathSegment('configuration_id', configurationId)}/attach',
+              '/code-security/configurations'
+              '/${SdkUtils.pathSegment('configuration_id', configurationId)}/attach',
           config: config,
           body: {'scope': scope},
           operationId: 'codeSecurityAttachEnterpriseConfiguration',
@@ -408,7 +399,6 @@ Future<Map<String, dynamic>>
           }))
       .data;
 }
-
 
 /// Sets a code security configuration as a default to be applied to new repositories in your enterprise. This
 /// configuration will be applied by default to the matching repository type when created, but only for organizations
@@ -428,9 +418,9 @@ Future<CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse>('PUT',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/code-security/configurations'
-'/${SdkUtils.pathSegment('configuration_id', configurationId)}'
-'/defaults',
+              '/code-security/configurations'
+              '/${SdkUtils.pathSegment('configuration_id', configurationId)}'
+              '/defaults',
           config: config,
           body: {
             'default_for_new_repos': SdkUtils.optional(defaultForNewRepos)
@@ -446,7 +436,6 @@ Future<CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse>
       .data;
 }
 
-
 /// Lists the repositories associated with an enterprise code security configuration in an organization. The
 /// authenticated user must be an administrator of the enterprise in order to use this endpoint. OAuth app tokens and
 /// personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
@@ -455,20 +444,17 @@ Future<CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse>
 /// [configurationId] The unique identifier of the code security configuration.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [status] A comma-separated list of statuses. If specified, only repositories
 ///   with these attachment statuses will be returned. Can be: `all`, `attached`,
 ///   `attaching`, `removed`, `enforced`, `failed`, `updating`,
@@ -484,9 +470,9 @@ Future<List<CodeSecurityConfigurationRepositories>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CodeSecurityConfigurationRepositories>>('GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/code-security/configurations'
-'/${SdkUtils.pathSegment('configuration_id', configurationId)}'
-'/repositories',
+              '/code-security/configurations'
+              '/${SdkUtils.pathSegment('configuration_id', configurationId)}'
+              '/repositories',
           config: config,
           query: {
             'per_page': perPage,
@@ -507,7 +493,6 @@ Future<List<CodeSecurityConfigurationRepositories>>
       .data;
 }
 
-
 /// Lists all code security configurations available in an organization. The authenticated user must be an administrator
 /// or security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
 /// need the `read:org` scope to use this endpoint.
@@ -516,20 +501,17 @@ Future<List<CodeSecurityConfigurationRepositories>>
 /// [targetType] The target type of the code security configuration
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<CodeSecurityConfiguration>>
     codeSecurityGetConfigurationsForOrg(ClientConfig config,
         {required String org,
@@ -540,7 +522,7 @@ Future<List<CodeSecurityConfiguration>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CodeSecurityConfiguration>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
-'/configurations',
+              '/configurations',
           config: config,
           query: {
             'target_type': targetType,
@@ -559,7 +541,6 @@ Future<List<CodeSecurityConfiguration>>
           }))
       .data;
 }
-
 
 /// Creates a code security configuration in an organization. The authenticated user must be an administrator or
 /// security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
@@ -651,7 +632,7 @@ Future<CodeSecurityConfiguration>
 
   return (await sdkRequest<CodeSecurityConfiguration>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
-'/configurations',
+              '/configurations',
           config: config,
           body: {
             'name': name,
@@ -693,7 +674,6 @@ Future<CodeSecurityConfiguration>
       .data;
 }
 
-
 /// Lists the default code security configurations for an organization. The authenticated user must be an administrator
 /// or security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
 /// need the `read:org` scope to use this endpoint.
@@ -703,7 +683,7 @@ Future<List<CodeSecurityDefaultConfigurationsItem>> codeSecurityGetDefaultConfig
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CodeSecurityDefaultConfigurationsItem>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
-'/configurations/defaults',
+              '/configurations/defaults',
           config: config,
           operationId: 'codeSecurityGetDefaultConfigurations',
           fromJsonRaw: (value) => (value as List).map(
@@ -716,7 +696,6 @@ Future<List<CodeSecurityDefaultConfigurationsItem>> codeSecurityGetDefaultConfig
           }))
       .data;
 }
-
 
 /// Detach code security configuration(s) from a set of repositories. Repositories will retain their settings but will
 /// no longer be associated with the configuration. The authenticated user must be an administrator or security manager
@@ -738,7 +717,7 @@ Future<void> codeSecurityDetachConfiguration(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
-'/configurations/detach',
+              '/configurations/detach',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -753,7 +732,6 @@ Future<void> codeSecurityDetachConfiguration(ClientConfig config,
       .data;
 }
 
-
 /// Gets a code security configuration available in an organization. The authenticated user must be an administrator or
 /// security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
 /// need the `write:org` scope to use this endpoint.
@@ -767,8 +745,8 @@ Future<CodeSecurityConfiguration>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeSecurityConfiguration>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
-'/configurations'
-'/${SdkUtils.pathSegment('configuration_id', configurationId)}',
+              '/configurations'
+              '/${SdkUtils.pathSegment('configuration_id', configurationId)}',
           config: config,
           operationId: 'codeSecurityGetConfiguration',
           fromJsonRaw: (value) => CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
@@ -779,7 +757,6 @@ Future<CodeSecurityConfiguration>
           }))
       .data;
 }
-
 
 /// Updates a code security configuration in an organization. The authenticated user must be an administrator or
 /// security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
@@ -873,8 +850,8 @@ Future<CodeSecurityConfiguration>
 
   return (await sdkRequest<CodeSecurityConfiguration>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
-'/configurations'
-'/${SdkUtils.pathSegment('configuration_id', configurationId)}',
+              '/configurations'
+              '/${SdkUtils.pathSegment('configuration_id', configurationId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -917,7 +894,6 @@ Future<CodeSecurityConfiguration>
       .data;
 }
 
-
 /// Deletes the desired code security configuration from an organization. Repositories attached to the configuration
 /// will retain their settings but will no longer be associated with the configuration. The authenticated user must be
 /// an administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal access
@@ -931,8 +907,8 @@ Future<void> codeSecurityDeleteConfiguration(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
-'/configurations'
-'/${SdkUtils.pathSegment('configuration_id', configurationId)}',
+              '/configurations'
+              '/${SdkUtils.pathSegment('configuration_id', configurationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codeSecurityDeleteConfiguration',
@@ -945,7 +921,6 @@ Future<void> codeSecurityDeleteConfiguration(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Attach a code security configuration to a set of repositories. If the repositories specified are already attached to
 /// a configuration, they will be re-attached to the provided configuration. If insufficient GHAS licenses are available
@@ -976,8 +951,8 @@ Future<Map<String, dynamic>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
-'/configurations'
-'/${SdkUtils.pathSegment('configuration_id', configurationId)}/attach',
+              '/configurations'
+              '/${SdkUtils.pathSegment('configuration_id', configurationId)}/attach',
           config: config,
           body: {
             'scope': scope,
@@ -995,7 +970,6 @@ Future<Map<String, dynamic>>
           }))
       .data;
 }
-
 
 /// Sets a code security configuration as a default to be applied to new repositories in your organization. This
 /// configuration will be applied to the matching repository type (all, none, public, private and internal) by default
@@ -1019,9 +993,9 @@ Future<CodeSecuritySetConfigurationAsDefaultResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeSecuritySetConfigurationAsDefaultResponse>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
-'/configurations'
-'/${SdkUtils.pathSegment('configuration_id', configurationId)}'
-'/defaults',
+              '/configurations'
+              '/${SdkUtils.pathSegment('configuration_id', configurationId)}'
+              '/defaults',
           config: config,
           body: {
             'default_for_new_repos': SdkUtils.optional(defaultForNewRepos)
@@ -1037,7 +1011,6 @@ Future<CodeSecuritySetConfigurationAsDefaultResponse>
       .data;
 }
 
-
 /// Lists the repositories associated with a code security configuration in an organization. The authenticated user must
 /// be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
 /// access tokens (classic) need the `read:org` scope to use this endpoint.
@@ -1046,20 +1019,17 @@ Future<CodeSecuritySetConfigurationAsDefaultResponse>
 /// [configurationId] The unique identifier of the code security configuration.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [status] A comma-separated list of statuses. If specified, only repositories
 ///   with these attachment statuses will be returned. Can be: `all`, `attached`,
 ///   `attaching`, `detached`, `removed`, `enforced`, `failed`, `updating`,
@@ -1075,9 +1045,9 @@ Future<List<CodeSecurityConfigurationRepositories>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CodeSecurityConfigurationRepositories>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
-'/configurations'
-'/${SdkUtils.pathSegment('configuration_id', configurationId)}'
-'/repositories',
+              '/configurations'
+              '/${SdkUtils.pathSegment('configuration_id', configurationId)}'
+              '/repositories',
           config: config,
           query: {
             'per_page': perPage,
@@ -1099,7 +1069,6 @@ Future<List<CodeSecurityConfigurationRepositories>>
       .data;
 }
 
-
 /// Get the code security configuration that manages a repository's code security settings. The authenticated user must
 /// be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
 /// access tokens (classic) need the `repo` scope to use this endpoint.
@@ -1114,7 +1083,7 @@ Future<CodeSecurityConfigurationForRepository>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeSecurityConfigurationForRepository>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-security-configuration',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-security-configuration',
           config: config,
           operationId: 'codeSecurityGetConfigurationForRepository',
           fromJsonRaw: (value) => CodeSecurityConfigurationForRepository.fromJson(value as Map<String, dynamic>),

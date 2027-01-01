@@ -3,20 +3,12 @@
 
 part of 'pulls.dart';
 
-// pulls domain models
-/// Required object value serialized in the `errors[]` wire field.
 class PullRequestStacksCreateUnprocessableEntityErrorErrorsItem implements SdkJsonModel {
-  /// Optional `string` value serialized in the `resource` wire field.
   final String? resource;
-  /// Optional `string` value serialized in the `field` wire field.
   final String? field;
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Required `string` value serialized in the `code` wire field.
   final String code;
-  /// Optional `integer` value serialized in the `index` wire field.
   final int? index;
-  /// Optional API value serialized in the `value` wire field.
   final PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue? value;
 
   const PullRequestStacksCreateUnprocessableEntityErrorErrorsItem({
@@ -81,11 +73,8 @@ class PullRequestStacksCreateUnprocessableEntityErrorErrorsItem implements SdkJs
 
 /// Validation Error
 class PullRequestStacksCreateUnprocessableEntityError implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `documentation_url` wire field.
   final String documentationUrl;
-  /// Optional array value serialized in the `errors` wire field.
   final List<PullRequestStacksCreateUnprocessableEntityErrorErrorsItem>? errors;
 
   const PullRequestStacksCreateUnprocessableEntityError({

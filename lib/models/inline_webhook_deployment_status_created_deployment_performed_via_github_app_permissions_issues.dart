@@ -4,7 +4,31 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Optional enumerated value serialized in the `issues` wire field.
+final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments {
+
+  final String value;
+
+  const WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments._(this.value);
+
+  factory WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments.fromJson(String value) =>
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments._(value);
+
+  static const read = WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments._('read');
+  static const write = WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments._('write');
+
+  String toJson() => value;
+
+  @override String toString() => value.toString();
+
+  @override
+  bool operator ==(Object other) =>
+    other is WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments
+      && other.value == value;
+
+  @override int get hashCode => value.hashCode;
+
+}
+
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsIssues {
 
   final String value;
@@ -29,7 +53,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `keys` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsKeys {
 
   final String value;
@@ -54,7 +77,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `members` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMembers {
 
   final String value;
@@ -79,7 +101,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `metadata` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMetadata {
 
   final String value;
@@ -104,7 +125,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `organization_administration` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration {
 
   final String value;
@@ -130,7 +150,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `organization_hooks` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks {
 
   final String value;
@@ -156,7 +175,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `organization_packages` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages {
 
   final String value;
@@ -182,7 +200,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `organization_plan` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan {
 
   final String value;
@@ -208,7 +225,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `organization_projects` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects {
 
   final String value;
@@ -234,7 +250,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `organization_secrets` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets {
 
   final String value;
@@ -260,7 +275,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `organization_self_hosted_runners` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners {
 
   final String value;
@@ -286,7 +300,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `organization_user_blocking` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking {
 
   final String value;
@@ -307,31 +320,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
   bool operator ==(Object other) =>
     other is WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking
       && other.value == value;
-
-  @override int get hashCode => value.hashCode;
-
-}
-
-/// Optional enumerated value serialized in the `packages` wire field.
-final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages {
-
-  final String value;
-
-  const WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages._(this.value);
-
-  factory WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages.fromJson(String value) =>
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages._(value);
-
-  static const read = WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages._('read');
-  static const write = WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages._('write');
-
-  String toJson() => value;
-
-  @override String toString() => value.toString();
-
-  @override
-  bool operator ==(Object other) =>
-    other is WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages && other.value == value;
 
   @override int get hashCode => value.hashCode;
 

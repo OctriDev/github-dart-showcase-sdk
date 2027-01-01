@@ -3,34 +3,20 @@
 
 part of 'apps.dart';
 
-// apps domain models
 /// Marketplace Listing Plan
 class MarketplaceListingPlan implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `accounts_url` wire field.
   final String accountsUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `description` wire field.
   final String description;
-  /// Required `integer` value serialized in the `monthly_price_in_cents` wire field.
   final int monthlyPriceInCents;
-  /// Required `integer` value serialized in the `yearly_price_in_cents` wire field.
   final int yearlyPriceInCents;
-  /// Required enumerated value serialized in the `price_model` wire field.
   final MarketplaceListingPlanPriceModel priceModel;
-  /// Required `boolean` value serialized in the `has_free_trial` wire field.
   final bool hasFreeTrial;
-  /// Required `string` value serialized in the `unit_name` wire field.
   final String? unitName;
-  /// Required `string` value serialized in the `state` wire field.
   final String state;
-  /// Required array value serialized in the `bullets` wire field.
   final List<String> bullets;
 
   const MarketplaceListingPlan({

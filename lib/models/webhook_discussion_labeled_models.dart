@@ -3,10 +3,7 @@
 
 part of 'webhook_discussion_labeled.dart';
 
-// webhook_discussion_labeled domain models
-/// Typed representation of the `WebhookDiscussionLabeled` API schema.
 class WebhookDiscussionLabeled implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDiscussionLabeledAction action;
   /// A Discussion in a repository.
   final Discussion discussion;
@@ -19,7 +16,6 @@ class WebhookDiscussionLabeled implements SdkJsonModel {
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
-  /// Required object value serialized in the `label` wire field.
   final WebhooksLabel label;
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.

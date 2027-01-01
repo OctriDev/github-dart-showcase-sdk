@@ -3,18 +3,14 @@
 
 part of 'shared_organization.dart';
 
-// shared_organization domain models
 /// Secrets for GitHub Actions for an organization.
 class OrganizationActionsSecret implements SdkJsonModel {
   /// The name of the secret.
   final String name;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// Visibility of a secret
   final OrganizationActionsSecretVisibility visibility;
-  /// Optional `uri`-formatted value serialized in the `selected_repositories_url` wire field.
   final String? selectedRepositoriesUrl;
 
   const OrganizationActionsSecret({
@@ -86,7 +82,6 @@ class OrganizationActionsVariable implements SdkJsonModel {
   final String updatedAt;
   /// Visibility of a variable
   final OrganizationActionsVariableVisibility visibility;
-  /// Optional `uri`-formatted value serialized in the `selected_repositories_url` wire field.
   final String? selectedRepositoriesUrl;
 
   const OrganizationActionsVariable({
@@ -154,29 +149,18 @@ class OrganizationActionsVariable implements SdkJsonModel {
 
 /// Organization Invitation
 class OrganizationInvitation implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String? login;
-  /// Required `string` value serialized in the `email` wire field.
   final String? email;
-  /// Required `string` value serialized in the `role` wire field.
   final String role;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Optional `string` value serialized in the `failed_at` wire field.
   final String? failedAt;
-  /// Optional `string` value serialized in the `failed_reason` wire field.
   final String? failedReason;
   /// A GitHub user.
   final SimpleUser inviter;
-  /// Required `integer` value serialized in the `team_count` wire field.
   final int teamCount;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `invitation_teams_url` wire field.
   final String invitationTeamsUrl;
-  /// Optional `string` value serialized in the `invitation_source` wire field.
   final String? invitationSource;
 
   const OrganizationInvitation({
@@ -280,29 +264,17 @@ class OrganizationInvitation implements SdkJsonModel {
 
 /// A GitHub organization.
 class OrganizationSimple implements SdkJsonModel {
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
-  /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `string` value serialized in the `hooks_url` wire field.
   final String hooksUrl;
-  /// Required `string` value serialized in the `issues_url` wire field.
   final String issuesUrl;
-  /// Required `string` value serialized in the `members_url` wire field.
   final String membersUrl;
-  /// Required `string` value serialized in the `public_members_url` wire field.
   final String publicMembersUrl;
-  /// Required `string` value serialized in the `avatar_url` wire field.
   final String avatarUrl;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
 
   const OrganizationSimple({

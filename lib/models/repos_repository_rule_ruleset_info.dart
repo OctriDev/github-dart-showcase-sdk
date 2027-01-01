@@ -3,7 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// User-defined metadata to store domain-specific information limited to 8 keys with scalar values.
 class RepositoryRuleRulesetInfo implements SdkJsonModel {
   /// The type of source for the ruleset that includes this rule.

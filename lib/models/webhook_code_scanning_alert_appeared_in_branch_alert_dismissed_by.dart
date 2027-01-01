@@ -3,52 +3,28 @@
 
 part of 'webhook_code_scanning_alert_appeared_in_branch.dart';
 
-// webhook_code_scanning_alert_appeared_in_branch domain models
-/// Required object value serialized in the `dismissed_by` wire field.
 class WebhookCodeScanningAlertAppearedInBranchAlertDismissedBy implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookCodeScanningAlertAppearedInBranchAlertDismissedByType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookCodeScanningAlertAppearedInBranchAlertDismissedBy({
@@ -216,17 +192,11 @@ class WebhookCodeScanningAlertAppearedInBranchAlertDismissedBy implements SdkJso
   };
 }
 
-/// Optional object value serialized in the `location` wire field.
 class WebhookCodeScanningAlertAppearedInBranchAlertMostRecentInstanceLocation implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `end_column` wire field.
   final int? endColumn;
-  /// Optional `integer` value serialized in the `end_line` wire field.
   final int? endLine;
-  /// Optional `string` value serialized in the `path` wire field.
   final String? path;
-  /// Optional `integer` value serialized in the `start_column` wire field.
   final int? startColumn;
-  /// Optional `integer` value serialized in the `start_line` wire field.
   final int? startLine;
 
   const WebhookCodeScanningAlertAppearedInBranchAlertMostRecentInstanceLocation({
@@ -278,9 +248,7 @@ class WebhookCodeScanningAlertAppearedInBranchAlertMostRecentInstanceLocation im
   };
 }
 
-/// Optional object value serialized in the `message` wire field.
 class WebhookCodeScanningAlertAppearedInBranchAlertMostRecentInstanceMessage implements SdkJsonModel {
-  /// Optional `string` value serialized in the `text` wire field.
   final String? text;
 
   const WebhookCodeScanningAlertAppearedInBranchAlertMostRecentInstanceMessage({this.text});
@@ -306,23 +274,18 @@ class WebhookCodeScanningAlertAppearedInBranchAlertMostRecentInstanceMessage imp
   };
 }
 
-/// Optional object value serialized in the `most_recent_instance` wire field.
 class WebhookCodeScanningAlertAppearedInBranchAlertMostRecentInstance implements SdkJsonModel {
   /// Identifies the configuration under which the analysis was executed. For example, in GitHub Actions this includes
   /// the workflow filename and job name.
   final String analysisKey;
   /// Identifies the configuration under which the analysis was executed.
   final String? category;
-  /// Optional array value serialized in the `classifications` wire field.
   final List<String>? classifications;
-  /// Optional `string` value serialized in the `commit_sha` wire field.
   final String? commitSha;
   /// Identifies the variable values associated with the environment in which the analysis that generated this alert
   /// instance was performed, such as the language that was analyzed.
   final String environment;
-  /// Optional object value serialized in the `location` wire field.
   final WebhookCodeScanningAlertAppearedInBranchAlertMostRecentInstanceLocation? location;
-  /// Optional object value serialized in the `message` wire field.
   final WebhookCodeScanningAlertAppearedInBranchAlertMostRecentInstanceMessage? message;
   /// The full Git reference, formatted as `refs/heads/&lt;branch name&gt;`.
   final String ref;
@@ -424,7 +387,6 @@ class WebhookCodeScanningAlertAppearedInBranchAlertMostRecentInstance implements
   };
 }
 
-/// Required object value serialized in the `rule` wire field.
 class WebhookCodeScanningAlertAppearedInBranchAlertRule implements SdkJsonModel {
   /// A short description of the rule used to detect the alert.
   final String description;
@@ -472,5 +434,36 @@ class WebhookCodeScanningAlertAppearedInBranchAlertRule implements SdkJsonModel 
     'description': description,
     'id': id,
     'severity': severity?.toJson(),
+  };
+}
+
+class WebhookCodeScanningAlertAppearedInBranchAlertTool implements SdkJsonModel {
+  /// The name of the tool used to generate the code scanning analysis alert.
+  final String name;
+  /// The version of the tool used to detect the alert.
+  final String? version;
+
+  const WebhookCodeScanningAlertAppearedInBranchAlertTool({required this.name, required this.version});
+
+  WebhookCodeScanningAlertAppearedInBranchAlertTool Function({String name, String? version}) get copyWith => _copyWith;
+
+  WebhookCodeScanningAlertAppearedInBranchAlertTool _copyWith({
+    Object? name = sdkOmittedValue,
+    Object? version = sdkOmittedValue,
+  }) => WebhookCodeScanningAlertAppearedInBranchAlertTool(
+    name: identical(name, sdkOmittedValue) ? this.name : name as String,
+    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
+  );
+
+  factory WebhookCodeScanningAlertAppearedInBranchAlertTool.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookCodeScanningAlertAppearedInBranchAlertTool(
+    name: sdkRequired<String>(json['name'] as String?, 'name'),
+    version: json['version'] as String?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'version': version,
   };
 }

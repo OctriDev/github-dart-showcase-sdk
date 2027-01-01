@@ -3,12 +3,9 @@
 
 part of 'issues_issue.dart';
 
-// issues_issue domain models
 /// Issue Event Rename
 class IssueEventRename implements SdkJsonModel {
-  /// Required `string` value serialized in the `from` wire field.
   final String from;
-  /// Required `string` value serialized in the `to` wire field.
   final String to;
 
   const IssueEventRename({required this.from, required this.to});

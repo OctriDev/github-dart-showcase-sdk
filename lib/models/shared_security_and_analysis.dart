@@ -3,29 +3,19 @@
 
 part of 'shared_security.dart';
 
-// shared_security domain models
-/// Typed representation of the `SecurityAndAnalysis` API schema.
 class SecurityAndAnalysis implements SdkJsonModel {
   /// Enable or disable GitHub Advanced Security for the repository.
   /// For standalone Code Scanning or Secret Protection products, this parameter cannot be used.
   final SecurityAndAnalysisAdvancedSecurity? advancedSecurity;
-  /// Optional object value serialized in the `code_security` wire field.
   final SecurityAndAnalysisCodeSecurity? codeSecurity;
   /// Enable or disable Dependabot security updates for the repository.
   final SecurityAndAnalysisDependabotSecurityUpdates? dependabotSecurityUpdates;
-  /// Optional object value serialized in the `secret_scanning` wire field.
   final SecurityAndAnalysisSecretScanning? secretScanning;
-  /// Optional object value serialized in the `secret_scanning_push_protection` wire field.
   final SecurityAndAnalysisSecretScanningPushProtection? secretScanningPushProtection;
-  /// Optional object value serialized in the `secret_scanning_non_provider_patterns` wire field.
   final SecurityAndAnalysisSecretScanningNonProviderPatterns? secretScanningNonProviderPatterns;
-  /// Optional object value serialized in the `secret_scanning_ai_detection` wire field.
   final SecurityAndAnalysisSecretScanningAiDetection? secretScanningAiDetection;
-  /// Optional object value serialized in the `secret_scanning_delegated_alert_dismissal` wire field.
   final SecurityAndAnalysisSecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal;
-  /// Optional object value serialized in the `secret_scanning_delegated_bypass` wire field.
   final SecurityAndAnalysisSecretScanningDelegatedBypass? secretScanningDelegatedBypass;
-  /// Optional object value serialized in the `secret_scanning_delegated_bypass_options` wire field.
   final SecurityAndAnalysisSecretScanningDelegatedBypassOptions? secretScanningDelegatedBypassOptions;
 
   const SecurityAndAnalysis({

@@ -3,28 +3,18 @@
 
 part of 'orgs.dart';
 
-// orgs domain models
 /// Artifact Metadata Deployment Record
 class ArtifactDeploymentRecord implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `digest` wire field.
   final String? digest;
-  /// Optional `string` value serialized in the `logical_environment` wire field.
   final String? logicalEnvironment;
-  /// Optional `string` value serialized in the `physical_environment` wire field.
   final String? physicalEnvironment;
-  /// Optional `string` value serialized in the `cluster` wire field.
   final String? cluster;
-  /// Optional `string` value serialized in the `deployment_name` wire field.
   final String? deploymentName;
-  /// Optional object value serialized in the `tags` wire field.
   final Map<String, String>? tags;
   /// A list of runtime risks associated with the deployment.
   final List<ArtifactDeploymentRecordRuntimeRisksItem>? runtimeRisks;
-  /// Optional `string` value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `string` value serialized in the `updated_at` wire field.
   final String? updatedAt;
   /// The ID of the provenance attestation associated with the deployment record.
   final int? attestationId;
@@ -126,7 +116,6 @@ class ArtifactDeploymentRecord implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `options[]` wire field.
 class IssueFieldOptionsItem implements SdkJsonModel {
   /// The unique identifier of the option.
   final int id;

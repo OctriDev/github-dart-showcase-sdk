@@ -3,18 +3,14 @@
 
 part of 'reactions.dart';
 
-// reactions domain models
 /// Reactions to conversations provide a way to help people express their feelings more simply and effectively.
 class Reaction implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// A GitHub user.
   final NullableSimpleUser? user;
   /// The reaction to use
   final ReactionContent content;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
 
   const Reaction({

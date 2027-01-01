@@ -3,30 +3,22 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
-/// Optional object value serialized in the `parent` wire field.
 class WebhooksTeamParent implements SdkJsonModel {
   /// Description of the team
   final String? description;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// Unique identifier of the team
   final int id;
-  /// Required `uri-template`-formatted value serialized in the `members_url` wire field.
   final String membersUrl;
   /// Name of the team
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// Permission that the team will have for its repositories
   final String permission;
-  /// Required enumerated value serialized in the `privacy` wire field.
   final WebhooksTeamParentPrivacy privacy;
   /// Whether team members will receive notifications when their team is @mentioned
   final WebhooksTeamParentNotificationSetting notificationSetting;
-  /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
   final String repositoriesUrl;
-  /// Required `string` value serialized in the `slug` wire field.
   final String slug;
   /// URL for the team
   final String url;
@@ -161,31 +153,22 @@ class WebhooksTeamParent implements SdkJsonModel {
 
 /// Groups of organization members that gives permissions on specified repositories.
 class WebhooksTeam implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
   /// Description of the team
   final String? description;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
   /// Unique identifier of the team
   final int id;
-  /// Optional `uri-template`-formatted value serialized in the `members_url` wire field.
   final String? membersUrl;
   /// Name of the team
   final String name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional object value serialized in the `parent` wire field.
   final WebhooksTeamParent? parent;
   /// Permission that the team will have for its repositories
   final String? permission;
-  /// Optional enumerated value serialized in the `privacy` wire field.
   final WebhooksTeamPrivacy? privacy;
-  /// Optional enumerated value serialized in the `notification_setting` wire field.
   final WebhooksTeamNotificationSetting? notificationSetting;
-  /// Optional `uri`-formatted value serialized in the `repositories_url` wire field.
   final String? repositoriesUrl;
-  /// Optional `string` value serialized in the `slug` wire field.
   final String? slug;
   /// URL for the team
   final String? url;

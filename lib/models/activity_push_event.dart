@@ -3,18 +3,11 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Typed representation of the `PushEvent` API schema.
 class PushEvent implements SdkJsonModel {
-  /// Required `integer` value serialized in the `repository_id` wire field.
   final int repositoryId;
-  /// Required `integer` value serialized in the `push_id` wire field.
   final int pushId;
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
-  /// Required `string` value serialized in the `head` wire field.
   final String head;
-  /// Required `string` value serialized in the `before` wire field.
   final String before;
 
   const PushEvent({

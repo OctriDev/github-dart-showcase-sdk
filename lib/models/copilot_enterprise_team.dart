@@ -3,34 +3,22 @@
 
 part of 'copilot.dart';
 
-// copilot domain models
 /// Group of enterprise owners and/or members
 class EnterpriseTeam implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `string` value serialized in the `slug` wire field.
   final String slug;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
   /// Retired: this field will not be returned with GHEC enterprise teams.
   final String? syncToOrganizations;
-  /// Optional `string` value serialized in the `organization_selection_type` wire field.
   final String? organizationSelectionType;
-  /// Required `string` value serialized in the `group_id` wire field.
   final String? groupId;
   /// Retired: this field will not be returned with GHEC enterprise teams.
   final String? groupName;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `string` value serialized in the `members_url` wire field.
   final String membersUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// Whether team members will receive notifications when the team is mentioned.
   final EnterpriseTeamNotificationSetting? notificationSetting;

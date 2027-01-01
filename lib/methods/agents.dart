@@ -15,12 +15,10 @@ import '../types.dart';
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<AgentsListOrgSecretsResponse> agentsListOrgSecrets(ClientConfig config,
     {required String org,
     int? perPage,
@@ -35,7 +33,6 @@ Future<AgentsListOrgSecretsResponse> agentsListOrgSecrets(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
 /// update secrets. Authenticated users must have collaborator access to a repository to create, update, or read
@@ -54,7 +51,6 @@ Future<ActionsPublicKey> agentsGetOrgPublicKey(ClientConfig config,
       .data;
 }
 
-
 /// Gets a single organization secret without revealing its encrypted value. The authenticated user must have
 /// collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal access tokens
 /// (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal
@@ -68,14 +64,13 @@ Future<OrganizationActionsSecret> agentsGetOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<OrganizationActionsSecret>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'agentsGetOrgSecret',
           fromJsonRaw: (value) => OrganizationActionsSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates or updates an organization secret with an encrypted value. Encrypt your secret using
 /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "[Encrypting
@@ -89,8 +84,8 @@ Future<OrganizationActionsSecret> agentsGetOrgSecret(ClientConfig config,
 /// [encryptedValue] Value for your secret, encrypted with
 ///   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
 ///   using the public key retrieved from the [Get an organization public
-///   key](https://docs.github.com/rest/agents/secrets#get-an-organization-public-
-///   key) endpoint.
+///   key](https://docs.github.com/rest/agents/secrets#get-an-organization-public-key)
+///   endpoint.
 /// [keyId] ID of the key you used to encrypt the secret.
 /// [visibility] Which type of organization repositories have access to the
 ///   organization secret. `selected` means only the repositories specified by
@@ -99,14 +94,12 @@ Future<OrganizationActionsSecret> agentsGetOrgSecret(ClientConfig config,
 ///   organization secret. You can only provide a list of repository ids when the
 ///   `visibility` is set to `selected`. You can manage the list of selected
 ///   repositories using the [List selected repositories for an organization
-///   secret](https://docs.github.com/rest/agents/secrets#list-selected-repositori
-///   es-for-an-organization-secret), [Set selected repositories for an
-///   organization
-///   secret](https://docs.github.com/rest/agents/secrets#set-selected-repositorie
-///   s-for-an-organization-secret), and [Remove selected repository from an
-///   organization
-///   secret](https://docs.github.com/rest/agents/secrets#remove-selected-reposito
-///   ry-from-an-organization-secret) endpoints.
+///   secret](https://docs.github.com/rest/agents/secrets#list-selected-repositories-for-an-organization-secret),
+///   [Set selected repositories for an organization
+///   secret](https://docs.github.com/rest/agents/secrets#set-selected-repositories-for-an-organization-secret),
+///   and [Remove selected repository from an organization
+///   secret](https://docs.github.com/rest/agents/secrets#remove-selected-repository-from-an-organization-secret)
+///   endpoints.
 Future<Map<String, dynamic>> agentsCreateOrUpdateOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
@@ -123,7 +116,7 @@ Future<Map<String, dynamic>> agentsCreateOrUpdateOrgSecret(ClientConfig config,
 
   return (await sdkRequest<Map<String, dynamic>>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           body: {
             'encrypted_value': encryptedValue,
@@ -136,7 +129,6 @@ Future<Map<String, dynamic>> agentsCreateOrUpdateOrgSecret(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a secret in an organization using the secret name. Authenticated users must have collaborator access to a
 /// repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the
@@ -151,14 +143,13 @@ Future<void> agentsDeleteOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'agentsDeleteOrgSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
 /// `selected`. Authenticated users must have collaborator access to a repository to create, update, or read secrets.
@@ -169,12 +160,10 @@ Future<void> agentsDeleteOrgSecret(ClientConfig config,
 /// [secretName] The name of the secret.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<AgentsListSelectedReposForOrgSecretResponse>
     agentsListSelectedReposForOrgSecret(ClientConfig config,
         {required String org,
@@ -184,7 +173,7 @@ Future<AgentsListSelectedReposForOrgSecretResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentsListSelectedReposForOrgSecretResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'agentsListSelectedReposForOrgSecret',
@@ -192,7 +181,6 @@ Future<AgentsListSelectedReposForOrgSecretResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Replaces all repositories for an organization secret when the `visibility` for repository access is set to
 /// `selected`. The visibility is set when you [Create or update an organization
@@ -207,11 +195,10 @@ Future<AgentsListSelectedReposForOrgSecretResponse>
 ///   organization secret. You can only provide a list of repository ids when the
 ///   `visibility` is set to `selected`. You can add and remove individual
 ///   repositories using the [Add selected repository to an organization
-///   secret](https://docs.github.com/rest/agents/secrets#add-selected-repository-
-///   to-an-organization-secret) and [Remove selected repository from an
-///   organization
-///   secret](https://docs.github.com/rest/agents/secrets#remove-selected-reposito
-///   ry-from-an-organization-secret) endpoints.
+///   secret](https://docs.github.com/rest/agents/secrets#add-selected-repository-to-an-organization-secret)
+///   and [Remove selected repository from an organization
+///   secret](https://docs.github.com/rest/agents/secrets#remove-selected-repository-from-an-organization-secret)
+///   endpoints.
 Future<void> agentsSetSelectedReposForOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
@@ -219,7 +206,7 @@ Future<void> agentsSetSelectedReposForOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -227,7 +214,6 @@ Future<void> agentsSetSelectedReposForOrgSecret(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Adds a repository to an organization secret's selected repository list. Use this operation when the secret's
 /// `visibility` is set to `selected`; the authenticated user must have collaborator access to the repository. OAuth
@@ -250,15 +236,14 @@ Future<void> agentsAddSelectedRepoToOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'agentsAddSelectedRepoToOrgSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// Removes a repository from an organization secret's selected repository list. Use this operation when the secret's
 /// `visibility` is set to `selected`; the authenticated user must have collaborator access to the repository. OAuth app
@@ -281,15 +266,14 @@ Future<void> agentsRemoveSelectedRepoFromOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'agentsRemoveSelectedRepoFromOrgSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all agent variables available in an organization. Returned variables include their values. Authenticated users
 /// must have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal
@@ -299,12 +283,10 @@ Future<void> agentsRemoveSelectedRepoFromOrgSecret(ClientConfig config,
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 30). For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<AgentsListOrgVariablesResponse>
     agentsListOrgVariables(ClientConfig config,
         {required String org,
@@ -320,7 +302,6 @@ Future<AgentsListOrgVariablesResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Creates an organization agent variable that you can reference in a GitHub Actions workflow. Authenticated users must
 /// have collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access
@@ -358,7 +339,6 @@ Future<Map<String, dynamic>> agentsCreateOrgVariable(ClientConfig config,
       .data;
 }
 
-
 /// Gets a specific agent variable in an organization. The authenticated user must have collaborator access to a
 /// repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
 /// `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
@@ -372,14 +352,13 @@ Future<OrganizationActionsVariable> agentsGetOrgVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<OrganizationActionsVariable>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'agentsGetOrgVariable',
           fromJsonRaw: (value) => OrganizationActionsVariable.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Updates an organization agent variable that you can reference in a GitHub Actions workflow. Authenticated users must
 /// have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal access
@@ -406,7 +385,7 @@ Future<void> agentsUpdateOrgVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name_2),
@@ -419,7 +398,6 @@ Future<void> agentsUpdateOrgVariable(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes an organization agent variable using the variable name. Authenticated users must have collaborator access to
 /// a repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
@@ -434,14 +412,13 @@ Future<void> agentsDeleteOrgVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'agentsDeleteOrgVariable',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all repositories that can access an organization agent variable that is available to selected repositories.
 /// Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
@@ -452,12 +429,10 @@ Future<void> agentsDeleteOrgVariable(ClientConfig config,
 /// [name] The name of the variable.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<AgentsListSelectedReposForOrgVariableResponse>
     agentsListSelectedReposForOrgVariable(ClientConfig config,
         {required String org,
@@ -467,7 +442,7 @@ Future<AgentsListSelectedReposForOrgVariableResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentsListSelectedReposForOrgVariableResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
-'/${SdkUtils.pathSegment('name', name)}/repositories',
+              '/${SdkUtils.pathSegment('name', name)}/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'agentsListSelectedReposForOrgVariable',
@@ -475,7 +450,6 @@ Future<AgentsListSelectedReposForOrgVariableResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Replaces all repositories for an organization agent variable that is available to selected repositories.
 /// Organization variables that are available to selected repositories have their `visibility` field set to `selected`.
@@ -494,7 +468,7 @@ Future<void> agentsSetSelectedReposForOrgVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
-'/${SdkUtils.pathSegment('name', name)}/repositories',
+              '/${SdkUtils.pathSegment('name', name)}/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -502,7 +476,6 @@ Future<void> agentsSetSelectedReposForOrgVariable(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Adds a repository to an organization agent variable's selected repository access list. Use this operation when the
 /// variable's `visibility` is set to `selected`. The authenticated user needs collaborator access to the repository,
@@ -524,15 +497,14 @@ Future<void> agentsAddSelectedRepoToOrgVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
-'/${SdkUtils.pathSegment('name', name)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('name', name)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'agentsAddSelectedRepoToOrgVariable',
           options: requestOptions))
       .data;
 }
-
 
 /// Removes a repository from an organization agent variable's selected repository access list. Use this operation when
 /// the variable's `visibility` is set to `selected`. The authenticated user needs collaborator access to the
@@ -554,15 +526,14 @@ Future<void> agentsRemoveSelectedRepoFromOrgVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
-'/${SdkUtils.pathSegment('name', name)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('name', name)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'agentsRemoveSelectedRepoFromOrgVariable',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
 /// users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
@@ -573,12 +544,10 @@ Future<void> agentsRemoveSelectedRepoFromOrgVariable(ClientConfig config,
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<AgentsListRepoOrganizationSecretsResponse>
     agentsListRepoOrganizationSecrets(ClientConfig config,
         {required String owner,
@@ -588,7 +557,7 @@ Future<AgentsListRepoOrganizationSecretsResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentsListRepoOrganizationSecretsResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/agents/organization-secrets',
+              '/${SdkUtils.pathSegment('repo', repo)}/agents/organization-secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'agentsListRepoOrganizationSecrets',
@@ -596,7 +565,6 @@ Future<AgentsListRepoOrganizationSecretsResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all organization variables shared with a repository. Authenticated users must have collaborator access to a
 /// repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the
@@ -607,12 +575,10 @@ Future<AgentsListRepoOrganizationSecretsResponse>
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 30). For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<AgentsListRepoOrganizationVariablesResponse>
     agentsListRepoOrganizationVariables(ClientConfig config,
         {required String owner,
@@ -622,7 +588,7 @@ Future<AgentsListRepoOrganizationVariablesResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentsListRepoOrganizationVariablesResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/agents/organization-variables',
+              '/${SdkUtils.pathSegment('repo', repo)}/agents/organization-variables',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'agentsListRepoOrganizationVariables',
@@ -630,7 +596,6 @@ Future<AgentsListRepoOrganizationVariablesResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all secrets available in a repository without revealing their encrypted values. Authenticated users must have
 /// collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access tokens
@@ -641,12 +606,10 @@ Future<AgentsListRepoOrganizationVariablesResponse>
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<AgentsListRepoSecretsResponse> agentsListRepoSecrets(ClientConfig config,
     {required String owner,
     required String repo,
@@ -655,7 +618,7 @@ Future<AgentsListRepoSecretsResponse> agentsListRepoSecrets(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentsListRepoSecretsResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/agents/secrets',
+              '/${SdkUtils.pathSegment('repo', repo)}/agents/secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'agentsListRepoSecrets',
@@ -663,7 +626,6 @@ Future<AgentsListRepoSecretsResponse> agentsListRepoSecrets(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
 /// update secrets. Anyone with read access to the repository can use this endpoint. If the repository is private, OAuth
@@ -678,14 +640,13 @@ Future<ActionsPublicKey> agentsGetRepoPublicKey(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsPublicKey>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/agents/secrets/public-key',
+              '/${SdkUtils.pathSegment('repo', repo)}/agents/secrets/public-key',
           config: config,
           operationId: 'agentsGetRepoPublicKey',
           fromJsonRaw: (value) => ActionsPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a single repository secret without revealing its encrypted value. The authenticated user must have collaborator
 /// access to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
@@ -702,15 +663,14 @@ Future<ActionsSecret> agentsGetRepoSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsSecret>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/agents/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/agents/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'agentsGetRepoSecret',
           fromJsonRaw: (value) => ActionsSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates or updates a repository secret with an encrypted value. Encrypt your secret using
 /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "[Encrypting
@@ -725,8 +685,8 @@ Future<ActionsSecret> agentsGetRepoSecret(ClientConfig config,
 /// [encryptedValue] Value for your secret, encrypted with
 ///   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
 ///   using the public key retrieved from the [Get a repository public
-///   key](https://docs.github.com/rest/agents/secrets#get-a-repository-public-key
-///   ) endpoint.
+///   key](https://docs.github.com/rest/agents/secrets#get-a-repository-public-key)
+///   endpoint.
 /// [keyId] ID of the key you used to encrypt the secret.
 Future<Map<String, dynamic>> agentsCreateOrUpdateRepoSecret(ClientConfig config,
     {required String owner,
@@ -743,8 +703,8 @@ Future<Map<String, dynamic>> agentsCreateOrUpdateRepoSecret(ClientConfig config,
 
   return (await sdkRequest<Map<String, dynamic>>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/agents/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/agents/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           body: {'encrypted_value': encryptedValue, 'key_id': keyId},
           operationId: 'agentsCreateOrUpdateRepoSecret',
@@ -752,7 +712,6 @@ Future<Map<String, dynamic>> agentsCreateOrUpdateRepoSecret(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a secret in a repository using the secret name. Authenticated users must have collaborator access to a
 /// repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
@@ -769,15 +728,14 @@ Future<void> agentsDeleteRepoSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/agents/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/agents/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'agentsDeleteRepoSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists all repository variables. Authenticated users must have collaborator access to a repository to create, update,
 /// or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -787,12 +745,10 @@ Future<void> agentsDeleteRepoSecret(ClientConfig config,
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 30). For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<AgentsListRepoVariablesResponse>
     agentsListRepoVariables(ClientConfig config,
         {required String owner,
@@ -802,7 +758,7 @@ Future<AgentsListRepoVariablesResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentsListRepoVariablesResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/agents/variables',
+              '/${SdkUtils.pathSegment('repo', repo)}/agents/variables',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'agentsListRepoVariables',
@@ -810,7 +766,6 @@ Future<AgentsListRepoVariablesResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Creates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
 /// collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access tokens
@@ -829,7 +784,7 @@ Future<Map<String, dynamic>> agentsCreateRepoVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/agents/variables',
+              '/${SdkUtils.pathSegment('repo', repo)}/agents/variables',
           config: config,
           body: {'name': name, 'value': value_},
           operationId: 'agentsCreateRepoVariable',
@@ -837,7 +792,6 @@ Future<Map<String, dynamic>> agentsCreateRepoVariable(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a specific variable in a repository. The authenticated user must have collaborator access to the repository to
 /// use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -853,15 +807,14 @@ Future<ActionsVariable> agentsGetRepoVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsVariable>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/agents/variables'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/agents/variables'
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'agentsGetRepoVariable',
           fromJsonRaw: (value) => ActionsVariable.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Updates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
 /// collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal access
@@ -882,8 +835,8 @@ Future<void> agentsUpdateRepoVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/agents/variables'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/agents/variables'
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name_2),
@@ -894,7 +847,6 @@ Future<void> agentsUpdateRepoVariable(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a repository variable using the variable name. Authenticated users must have collaborator access to a
 /// repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the `repo`
@@ -911,8 +863,8 @@ Future<void> agentsDeleteRepoVariable(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/agents/variables'
-'/${SdkUtils.pathSegment('name', name)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/agents/variables'
+              '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'agentsDeleteRepoVariable',

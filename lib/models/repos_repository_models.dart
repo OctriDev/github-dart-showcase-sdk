@@ -3,12 +3,9 @@
 
 part of 'repos_repository.dart';
 
-// repos_repository domain models
 /// Repository Collaborator Permission
 class RepositoryCollaboratorPermission implements SdkJsonModel {
-  /// Required `string` value serialized in the `permission` wire field.
   final String permission;
-  /// Required `string` value serialized in the `role_name` wire field.
   final String roleName;
   /// Collaborator
   final NullableCollaborator? user;
@@ -89,15 +86,12 @@ class RepositoryInvitation implements SdkJsonModel {
   final NullableSimpleUser? inviter;
   /// The permission associated with the invitation.
   final RepositoryInvitationPermissions permissions;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
   /// Whether or not the invitation has expired
   final bool? expired;
   /// URL for the repository invitation
   final String url;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
 
   const RepositoryInvitation({

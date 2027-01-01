@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleMergeQueueParameters implements SdkJsonModel {
   /// Maximum time for a required status check to report a conclusion. After this much time has elapsed, checks that
   /// have not reported a conclusion will be assumed to have failed
@@ -125,9 +123,7 @@ class RepositoryRuleMergeQueueParameters implements SdkJsonModel {
 
 /// Merges must be performed via a merge queue.
 class RepositoryRuleMergeQueue implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleMergeQueueType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleMergeQueueParameters? parameters;
 
   const RepositoryRuleMergeQueue({required this.type, this.parameters});

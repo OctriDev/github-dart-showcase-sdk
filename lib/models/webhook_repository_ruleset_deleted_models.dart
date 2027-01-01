@@ -3,10 +3,7 @@
 
 part of 'webhook_repository_ruleset_deleted.dart';
 
-// webhook_repository_ruleset_deleted domain models
-/// Typed representation of the `WebhookRepositoryRulesetDeleted` API schema.
 class WebhookRepositoryRulesetDeleted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookRepositoryRulesetDeletedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

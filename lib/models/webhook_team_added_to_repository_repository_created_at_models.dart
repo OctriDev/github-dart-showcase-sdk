@@ -3,7 +3,6 @@
 
 part of 'webhook_team_added_to_repository_repository_created_at.dart';
 
-// webhook_team_added_to_repository_repository_created_at domain models
 sealed class WebhookTeamAddedToRepositoryRepositoryCreatedAt extends SdkUnion {
   const WebhookTeamAddedToRepositoryRepositoryCreatedAt();
   factory WebhookTeamAddedToRepositoryRepositoryCreatedAt.fromJson(Object? json) {

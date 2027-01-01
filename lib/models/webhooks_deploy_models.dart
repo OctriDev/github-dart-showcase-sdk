@@ -3,28 +3,17 @@
 
 part of 'webhooks_deploy.dart';
 
-// webhooks_deploy domain models
 /// The [`deploy key`](https://docs.github.com/rest/deploy-keys/deploy-keys#get-a-deploy-key) resource.
 class WebhooksDeployKey implements SdkJsonModel {
-  /// Optional `string` value serialized in the `added_by` wire field.
   final String? addedBy;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Optional `string` value serialized in the `last_used` wire field.
   final String? lastUsed;
-  /// Required `boolean` value serialized in the `read_only` wire field.
   final bool readOnly;
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `boolean` value serialized in the `verified` wire field.
   final bool verified;
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const WebhooksDeployKey({

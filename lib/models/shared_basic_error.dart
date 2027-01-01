@@ -3,16 +3,11 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// Basic Error
 class BasicError implements SdkJsonModel {
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Optional `string` value serialized in the `documentation_url` wire field.
   final String? documentationUrl;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `status` wire field.
   final String? status;
 
   const BasicError({this.message, this.documentationUrl, this.url, this.status});

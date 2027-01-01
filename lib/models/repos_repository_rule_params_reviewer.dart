@@ -3,7 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// A required reviewing team
 class RepositoryRuleParamsReviewer implements SdkJsonModel {
   /// ID of the reviewer which must review changes to matching files.

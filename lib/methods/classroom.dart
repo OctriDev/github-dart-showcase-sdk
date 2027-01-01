@@ -15,6 +15,7 @@ import '../types.dart';
 /// [assignmentId] The unique identifier of the classroom assignment.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> classroomGetAnAssignment(ClientConfig config,
     {required int assignmentId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
@@ -27,7 +28,6 @@ Future<void> classroomGetAnAssignment(ClientConfig config,
       .data;
 }
 
-
 /// Lists accepted assignments for a classroom assignment. This operation is closing down and will be removed on August
 /// 28, 2026. Use the `assignment_id` path parameter to select the assignment whose accepted assignments you want to
 /// retrieve.
@@ -38,11 +38,12 @@ Future<void> classroomGetAnAssignment(ClientConfig config,
 /// [assignmentId] The unique identifier of the classroom assignment.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> classroomListAcceptedAssignmentsForAnAssignment(ClientConfig config,
     {required int assignmentId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
           '/assignments/${SdkUtils.pathSegment('assignment_id', assignmentId)}'
-'/accepted_assignments',
+              '/accepted_assignments',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'classroomListAcceptedAssignmentsForAnAssignment',
@@ -50,7 +51,6 @@ Future<void> classroomListAcceptedAssignmentsForAnAssignment(ClientConfig config
           errors: {'410': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Retrieves grades for a classroom assignment. Supply the `assignment_id` to identify the assignment whose grades you
 /// need. This operation is no longer available as of August 28, 2026.
@@ -61,11 +61,12 @@ Future<void> classroomListAcceptedAssignmentsForAnAssignment(ClientConfig config
 /// [assignmentId] The unique identifier of the classroom assignment.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> classroomGetAssignmentGrades(ClientConfig config,
     {required int assignmentId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
           '/assignments/${SdkUtils.pathSegment('assignment_id', assignmentId)}'
-'/grades',
+              '/grades',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'classroomGetAssignmentGrades',
@@ -74,13 +75,13 @@ Future<void> classroomGetAssignmentGrades(ClientConfig config,
       .data;
 }
 
-
 /// Lists classrooms. This operation is no longer available as of August 28, 2026.
 ///
 /// &gt; [!WARNING] &gt; **Closed notice:** This operation is no longer available as of August 28, 2026. &gt; For more
 /// information, see the [GitHub Classroom sunset notice](https://gh.io/classroom-sunset).
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> classroomListClassrooms(ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET', '/classrooms',
@@ -92,7 +93,6 @@ Future<void> classroomListClassrooms(ClientConfig config,
       .data;
 }
 
-
 /// Retrieves a classroom by its unique identifier. Supply `classroom_id` to identify the classroom you want to
 /// retrieve. This operation is no longer available as of August 28, 2026.
 ///
@@ -102,6 +102,7 @@ Future<void> classroomListClassrooms(ClientConfig config,
 /// [classroomId] The unique identifier of the classroom.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> classroomGetAClassroom(ClientConfig config,
     {required int classroomId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
@@ -114,7 +115,6 @@ Future<void> classroomGetAClassroom(ClientConfig config,
       .data;
 }
 
-
 /// Lists assignments for a classroom. Supply `classroom_id` to identify the classroom whose assignments you want to
 /// retrieve. This operation is no longer available as of August 28, 2026.
 ///
@@ -124,11 +124,12 @@ Future<void> classroomGetAClassroom(ClientConfig config,
 /// [classroomId] The unique identifier of the classroom.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> classroomListAssignmentsForAClassroom(ClientConfig config,
     {required int classroomId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
           '/classrooms/${SdkUtils.pathSegment('classroom_id', classroomId)}'
-'/assignments',
+              '/assignments',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'classroomListAssignmentsForAClassroom',

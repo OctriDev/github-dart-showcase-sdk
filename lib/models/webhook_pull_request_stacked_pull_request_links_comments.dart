@@ -3,10 +3,7 @@
 
 part of 'webhook_pull_request_stacked.dart';
 
-// webhook_pull_request_stacked domain models
-/// Required object value serialized in the `comments` wire field.
 class WebhookPullRequestStackedPullRequestLinksComments implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestStackedPullRequestLinksComments({required this.href});
@@ -30,9 +27,7 @@ class WebhookPullRequestStackedPullRequestLinksComments implements SdkJsonModel 
   };
 }
 
-/// Required object value serialized in the `commits` wire field.
 class WebhookPullRequestStackedPullRequestLinksCommits implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestStackedPullRequestLinksCommits({required this.href});
@@ -56,9 +51,7 @@ class WebhookPullRequestStackedPullRequestLinksCommits implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `html` wire field.
 class WebhookPullRequestStackedPullRequestLinksHtml implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestStackedPullRequestLinksHtml({required this.href});
@@ -82,9 +75,7 @@ class WebhookPullRequestStackedPullRequestLinksHtml implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `issue` wire field.
 class WebhookPullRequestStackedPullRequestLinksIssue implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestStackedPullRequestLinksIssue({required this.href});
@@ -108,9 +99,7 @@ class WebhookPullRequestStackedPullRequestLinksIssue implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `review_comment` wire field.
 class WebhookPullRequestStackedPullRequestLinksReviewComment implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestStackedPullRequestLinksReviewComment({required this.href});
@@ -134,9 +123,7 @@ class WebhookPullRequestStackedPullRequestLinksReviewComment implements SdkJsonM
   };
 }
 
-/// Required object value serialized in the `review_comments` wire field.
 class WebhookPullRequestStackedPullRequestLinksReviewComments implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestStackedPullRequestLinksReviewComments({required this.href});
@@ -160,9 +147,7 @@ class WebhookPullRequestStackedPullRequestLinksReviewComments implements SdkJson
   };
 }
 
-/// Required object value serialized in the `self` wire field.
 class WebhookPullRequestStackedPullRequestLinksSelf implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestStackedPullRequestLinksSelf({required this.href});
@@ -186,9 +171,7 @@ class WebhookPullRequestStackedPullRequestLinksSelf implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `statuses` wire field.
 class WebhookPullRequestStackedPullRequestLinksStatuses implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestStackedPullRequestLinksStatuses({required this.href});
@@ -212,23 +195,14 @@ class WebhookPullRequestStackedPullRequestLinksStatuses implements SdkJsonModel 
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class WebhookPullRequestStackedPullRequestLinks implements SdkJsonModel {
-  /// Required object value serialized in the `comments` wire field.
   final WebhookPullRequestStackedPullRequestLinksComments comments;
-  /// Required object value serialized in the `commits` wire field.
   final WebhookPullRequestStackedPullRequestLinksCommits commits;
-  /// Required object value serialized in the `html` wire field.
   final WebhookPullRequestStackedPullRequestLinksHtml html;
-  /// Required object value serialized in the `issue` wire field.
   final WebhookPullRequestStackedPullRequestLinksIssue issue;
-  /// Required object value serialized in the `review_comment` wire field.
   final WebhookPullRequestStackedPullRequestLinksReviewComment reviewComment;
-  /// Required object value serialized in the `review_comments` wire field.
   final WebhookPullRequestStackedPullRequestLinksReviewComments reviewComments;
-  /// Required object value serialized in the `self` wire field.
   final WebhookPullRequestStackedPullRequestLinksSelf self;
-  /// Required object value serialized in the `statuses` wire field.
   final WebhookPullRequestStackedPullRequestLinksStatuses statuses;
 
   const WebhookPullRequestStackedPullRequestLinks({

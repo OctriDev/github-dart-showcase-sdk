@@ -3,24 +3,16 @@
 
 part of 'copilot.dart';
 
-// copilot domain models
 sealed class CopilotSeatDetailsAssigningTeam extends SdkUnion {
   const CopilotSeatDetailsAssigningTeam();
   factory CopilotSeatDetailsAssigningTeam.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = Team.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CopilotSeatDetailsAssigningTeamTeam(value); }
-      } catch (_) {}
-      try {
-        final value = EnterpriseTeam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CopilotSeatDetailsAssigningTeamEnterprise(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<CopilotSeatDetailsAssigningTeam>(json, [
+        () => CopilotSeatDetailsAssigningTeamTeam(Team.fromJson(json)),
+        () => CopilotSeatDetailsAssigningTeamEnterprise(EnterpriseTeam.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return CopilotSeatDetailsAssigningTeamTeam(Team.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return CopilotSeatDetailsAssigningTeamEnterprise(EnterpriseTeam.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for CopilotSeatDetailsAssigningTeam");
   }
 }

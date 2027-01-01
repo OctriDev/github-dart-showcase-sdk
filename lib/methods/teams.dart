@@ -11,16 +11,13 @@ import '../types.dart';
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [teamType] Filter team results by their type. For more information, see
 ///   "[What kind of team should I
-///   use?](https://docs.github.com/enterprise-cloud@latest/admin/concepts/enterpr
-///   ise-fundamentals/teams-in-an-enterprise#what-kind-of-team-should-i-use)"
+///   use?](https://docs.github.com/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/teams-in-an-enterprise#what-kind-of-team-should-i-use)"
 Future<List<Team>> teamsList(ClientConfig config,
     {required String org,
     int? perPage,
@@ -37,7 +34,6 @@ Future<List<Team>> teamsList(ClientConfig config,
           errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// To create a team, the authenticated user must be a member or owner of `{org}`. By default, organization members can
 /// create teams. Organization owners can limit team creation to organization owners. For more information, see
@@ -105,7 +101,6 @@ Future<TeamFull> teamsCreate(ClientConfig config,
       .data;
 }
 
-
 /// Gets a team using the team's `slug`. To create the `slug`, GitHub replaces special characters in the `name` string,
 /// changes all words to lowercase, and replaces spaces with a `-` separator. For example, `"My TEam Näme"` would become
 /// `my-team-name`. &gt; [!NOTE] &gt; You can also specify a team by `org_id` and `team_id` using the route `GET
@@ -119,7 +114,7 @@ Future<TeamFull> teamsGetByName(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<TeamFull>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}',
           config: config,
           operationId: 'teamsGetByName',
           fromJsonRaw: (value) => TeamFull.fromJson(value as Map<String, dynamic>),
@@ -127,7 +122,6 @@ Future<TeamFull> teamsGetByName(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// To edit a team, the authenticated user must either be an organization owner or a team maintainer. &gt; [!NOTE] &gt;
 /// You can also specify a team by `org_id` and `team_id` using the route `PATCH
@@ -167,7 +161,7 @@ Future<TeamFull> teamsUpdateInOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<TeamFull>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -189,7 +183,6 @@ Future<TeamFull> teamsUpdateInOrg(ClientConfig config,
       .data;
 }
 
-
 /// To delete a team, the authenticated user must be an organization owner or team maintainer. If you are an
 /// organization owner, deleting a parent team will delete all of its child teams as well. &gt; [!NOTE] &gt; You can
 /// also specify a team by `org_id` and `team_id` using the route `DELETE /organizations/{org_id}/team/{team_id}`.
@@ -202,14 +195,13 @@ Future<void> teamsDeleteInOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'teamsDeleteInOrg',
           options: requestOptions))
       .data;
 }
-
 
 /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
 /// following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee is
@@ -220,12 +212,10 @@ Future<void> teamsDeleteInOrg(ClientConfig config,
 /// [teamSlug] The slug of the team name.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<OrganizationInvitation>>
     teamsListPendingInvitationsInOrg(ClientConfig config,
         {required String org,
@@ -235,7 +225,7 @@ Future<List<OrganizationInvitation>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<OrganizationInvitation>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}/invitations',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}/invitations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'teamsListPendingInvitationsInOrg',
@@ -245,7 +235,6 @@ Future<List<OrganizationInvitation>>
           options: requestOptions))
       .data;
 }
-
 
 /// Team members will include the members of child teams. Each member includes their `role` on the team (`member` or
 /// `maintainer`) and an `inherited` flag indicating whether the membership is inherited from a child team (`true`) or
@@ -259,12 +248,10 @@ Future<List<OrganizationInvitation>>
 /// [role] Filters members returned by their role in the team.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<TeamMember>> teamsListMembersInOrg(ClientConfig config,
     {required String org,
     required String teamSlug,
@@ -274,7 +261,7 @@ Future<List<TeamMember>> teamsListMembersInOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<TeamMember>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}/members',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}/members',
           config: config,
           query: {'role': role, 'per_page': perPage, 'page': page},
           operationId: 'teamsListMembersInOrg',
@@ -284,7 +271,6 @@ Future<List<TeamMember>> teamsListMembersInOrg(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Team members will include the members of child teams. To get a user's membership with a team, the team must be
 /// visible to the authenticated user. &gt; [!NOTE] &gt; You can also specify a team by `org_id` and `team_id` using the
@@ -303,15 +289,14 @@ Future<TeamMembership> teamsGetMembershipForUserInOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<TeamMembership>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}/memberships'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}/memberships'
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           operationId: 'teamsGetMembershipForUserInOrg',
           fromJsonRaw: (value) => TeamMembership.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Adds an organization member to a team. An authenticated organization owner or team maintainer can add organization
 /// members to a team. Team synchronization is available for organizations using GitHub Enterprise Cloud. For more
@@ -344,8 +329,8 @@ Future<TeamMembership>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<TeamMembership>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}/memberships'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}/memberships'
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           body: {'role': SdkUtils.optional(role)},
           operationId: 'teamsAddOrUpdateMembershipForUserInOrg',
@@ -353,7 +338,6 @@ Future<TeamMembership>
           options: requestOptions))
       .data;
 }
-
 
 /// To remove a membership between a user and a team, the authenticated user must have 'admin' permissions to the team
 /// or be an owner of the organization that the team is associated with. Removing team membership does not delete the
@@ -379,15 +363,14 @@ Future<void> teamsRemoveMembershipForUserInOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}/memberships'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}/memberships'
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'teamsRemoveMembershipForUserInOrg',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists a team's repositories visible to the authenticated user. OAuth app tokens and personal access tokens (classic)
 /// need the `read:org` or `repo` scope to use this endpoint. &gt; [!NOTE] &gt; You can also specify a team by `org_id`
@@ -397,12 +380,10 @@ Future<void> teamsRemoveMembershipForUserInOrg(ClientConfig config,
 /// [teamSlug] The slug of the team name.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<MinimalRepository>> teamsListReposInOrg(ClientConfig config,
     {required String org,
     required String teamSlug,
@@ -411,7 +392,7 @@ Future<List<MinimalRepository>> teamsListReposInOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<MinimalRepository>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}/repos',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}/repos',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'teamsListReposInOrg',
@@ -421,7 +402,6 @@ Future<List<MinimalRepository>> teamsListReposInOrg(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Checks whether a team has `admin`, `push`, `maintain`, `triage`, or `pull` permission for a repository. Repositories
 /// inherited through a parent team will also be checked. You can also get information about the specified repository,
@@ -446,16 +426,15 @@ Future<TeamRepository> teamsCheckPermissionsForRepoInOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<TeamRepository>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}/repos'
-'/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}/repos'
+              '/${SdkUtils.pathSegment('owner', owner)}'
+              '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
           operationId: 'teamsCheckPermissionsForRepoInOrg',
           fromJsonRaw: (value) => TeamRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// To add a repository to a team or update the team's permission on a repository, the authenticated user must have
 /// admin access to the repository, and must be able to see the team. The repository must be owned by the organization,
@@ -488,9 +467,9 @@ Future<void> teamsAddOrUpdateRepoPermissionsInOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}/repos'
-'/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}/repos'
+              '/${SdkUtils.pathSegment('owner', owner)}'
+              '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
           body: {'permission': SdkUtils.optional(permission)},
           decoder: SdkResponseDecoder.empty,
@@ -498,7 +477,6 @@ Future<void> teamsAddOrUpdateRepoPermissionsInOrg(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// If the authenticated user is an organization owner or a team maintainer, they can remove any repositories from the
 /// team. To remove a repository from a team as an organization member, the authenticated user must have admin access to
@@ -519,16 +497,15 @@ Future<void> teamsRemoveRepoInOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}/repos'
-'/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}/repos'
+              '/${SdkUtils.pathSegment('owner', owner)}'
+              '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'teamsRemoveRepoInOrg',
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the child teams of the team specified by `{team_slug}`. &gt; [!NOTE] &gt; You can also specify a team by
 /// `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/teams`.
@@ -537,12 +514,10 @@ Future<void> teamsRemoveRepoInOrg(ClientConfig config,
 /// [teamSlug] The slug of the team name.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<Team>> teamsListChildInOrg(ClientConfig config,
     {required String org,
     required String teamSlug,
@@ -551,7 +526,7 @@ Future<List<Team>> teamsListChildInOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Team>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
-'/${SdkUtils.pathSegment('team_slug', teamSlug)}/teams',
+              '/${SdkUtils.pathSegment('team_slug', teamSlug)}/teams',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'teamsListChildInOrg',
@@ -560,7 +535,6 @@ Future<List<Team>> teamsListChildInOrg(ClientConfig config,
       .data;
 }
 
-
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the [Get a team by
 /// name](https://docs.github.com/rest/teams/teams#get-a-team-by-name) endpoint.
@@ -568,6 +542,7 @@ Future<List<Team>> teamsListChildInOrg(ClientConfig config,
 /// [teamId] The unique identifier of the team.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<TeamFull> teamsGetLegacy(ClientConfig config,
     {required int teamId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<TeamFull>(
@@ -579,7 +554,6 @@ Future<TeamFull> teamsGetLegacy(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the new [Update a
@@ -608,6 +582,7 @@ Future<TeamFull> teamsGetLegacy(ClientConfig config,
 ///   `parent_team_id` is also provided.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<TeamFull> teamsUpdateLegacy(ClientConfig config,
     {required int teamId,
     required String name,
@@ -641,7 +616,6 @@ Future<TeamFull> teamsUpdateLegacy(ClientConfig config,
       .data;
 }
 
-
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the new [Delete a
 /// team](https://docs.github.com/rest/teams/teams#delete-a-team) endpoint. To delete a team, the authenticated user
@@ -651,6 +625,7 @@ Future<TeamFull> teamsUpdateLegacy(ClientConfig config,
 /// [teamId] The unique identifier of the team.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> teamsDeleteLegacy(ClientConfig config,
     {required int teamId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>(
@@ -666,7 +641,6 @@ Future<void> teamsDeleteLegacy(ClientConfig config,
       .data;
 }
 
-
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the new [`List pending team
 /// invitations`](https://docs.github.com/rest/teams/members#list-pending-team-invitations) endpoint. The return hash
@@ -677,14 +651,13 @@ Future<void> teamsDeleteLegacy(ClientConfig config,
 /// [teamId] The unique identifier of the team.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<List<OrganizationInvitation>>
     teamsListPendingInvitationsLegacy(ClientConfig config,
         {required int teamId,
@@ -703,7 +676,6 @@ Future<List<OrganizationInvitation>>
       .data;
 }
 
-
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the new [`List team
 /// members`](https://docs.github.com/rest/teams/members#list-team-members) endpoint. Team members will include the
@@ -714,14 +686,13 @@ Future<List<OrganizationInvitation>>
 /// [role] Filters members returned by their role in the team.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<List<TeamMember>> teamsListMembersLegacy(ClientConfig config,
     {required int teamId,
     TeamsListMembersLegacyRole? role,
@@ -741,7 +712,6 @@ Future<List<TeamMember>> teamsListMembersLegacy(ClientConfig config,
       .data;
 }
 
-
 /// The "Get team member" endpoint (described below) is closing down. We recommend using the [Get team membership for a
 /// user](https://docs.github.com/rest/teams/members#get-team-membership-for-a-user) endpoint instead. It allows you to
 /// get both active and pending memberships. To list members in a team, the team must be visible to the authenticated
@@ -751,20 +721,20 @@ Future<List<TeamMember>> teamsListMembersLegacy(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> teamsGetMemberLegacy(ClientConfig config,
     {required int teamId,
     required String username,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/members'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'teamsGetMemberLegacy',
           options: requestOptions))
       .data;
 }
-
 
 /// The "Add team member" endpoint (described below) is closing down. We recommend using the [Add or update team
 /// membership for a user](https://docs.github.com/rest/teams/members#add-or-update-team-membership-for-a-user) endpoint
@@ -786,13 +756,14 @@ Future<void> teamsGetMemberLegacy(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> teamsAddMemberLegacy(ClientConfig config,
     {required int teamId,
     required String username,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/members'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'teamsAddMemberLegacy',
@@ -800,7 +771,6 @@ Future<void> teamsAddMemberLegacy(ClientConfig config,
           errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// The "Remove team member" endpoint (described below) is closing down. We recommend using the [Remove team membership
 /// for a user](https://docs.github.com/rest/teams/members#remove-team-membership-for-a-user) endpoint instead. It
@@ -820,20 +790,20 @@ Future<void> teamsAddMemberLegacy(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> teamsRemoveMemberLegacy(ClientConfig config,
     {required int teamId,
     required String username,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/members'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'teamsRemoveMemberLegacy',
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the new [Get team membership for a
@@ -847,13 +817,14 @@ Future<void> teamsRemoveMemberLegacy(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<TeamMembership> teamsGetMembershipForUserLegacy(ClientConfig config,
     {required int teamId,
     required String username,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<TeamMembership>('GET',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/memberships'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           operationId: 'teamsGetMembershipForUserLegacy',
           fromJsonRaw: (value) => TeamMembership.fromJson(value as Map<String, dynamic>),
@@ -861,7 +832,6 @@ Future<TeamMembership> teamsGetMembershipForUserLegacy(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the new [Add or update team membership for a
@@ -888,6 +858,7 @@ Future<TeamMembership> teamsGetMembershipForUserLegacy(ClientConfig config,
 /// [role] The role that this user should have in the team.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<TeamMembership>
     teamsAddOrUpdateMembershipForUserLegacy(ClientConfig config,
         {required int teamId,
@@ -896,7 +867,7 @@ Future<TeamMembership>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<TeamMembership>('PUT',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/memberships'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           body: {'role': SdkUtils.optional(role)},
           operationId: 'teamsAddOrUpdateMembershipForUserLegacy',
@@ -905,7 +876,6 @@ Future<TeamMembership>
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the new [Remove team membership for a
@@ -926,20 +896,20 @@ Future<TeamMembership>
 /// [username] The handle for the GitHub user account.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> teamsRemoveMembershipForUserLegacy(ClientConfig config,
     {required int teamId,
     required String username,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/memberships'
-'/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'teamsRemoveMembershipForUserLegacy',
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the new [List team
@@ -948,14 +918,13 @@ Future<void> teamsRemoveMembershipForUserLegacy(ClientConfig config,
 /// [teamId] The unique identifier of the team.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<List<MinimalRepository>> teamsListReposLegacy(ClientConfig config,
     {required int teamId,
     int? perPage,
@@ -974,7 +943,6 @@ Future<List<MinimalRepository>> teamsListReposLegacy(ClientConfig config,
       .data;
 }
 
-
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the new [Check team permissions for a
 /// repository](https://docs.github.com/rest/teams/teams#check-team-permissions-for-a-repository) endpoint. &gt; [!NOTE]
@@ -989,6 +957,7 @@ Future<List<MinimalRepository>> teamsListReposLegacy(ClientConfig config,
 ///   not case sensitive.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<TeamRepository> teamsCheckPermissionsForRepoLegacy(ClientConfig config,
     {required int teamId,
     required String owner,
@@ -996,15 +965,14 @@ Future<TeamRepository> teamsCheckPermissionsForRepoLegacy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<TeamRepository>('GET',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/repos'
-'/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}',
+              '/${SdkUtils.pathSegment('owner', owner)}'
+              '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
           operationId: 'teamsCheckPermissionsForRepoLegacy',
           fromJsonRaw: (value) => TeamRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the new "[Add or update team repository
@@ -1025,6 +993,7 @@ Future<TeamRepository> teamsCheckPermissionsForRepoLegacy(ClientConfig config,
 ///   determine what permission to grant the team on this repository.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> teamsAddOrUpdateRepoPermissionsLegacy(ClientConfig config,
     {required int teamId,
     required String owner,
@@ -1033,8 +1002,8 @@ Future<void> teamsAddOrUpdateRepoPermissionsLegacy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/repos'
-'/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}',
+              '/${SdkUtils.pathSegment('owner', owner)}'
+              '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
           body: {'permission': SdkUtils.optional(permission)},
           decoder: SdkResponseDecoder.empty,
@@ -1046,7 +1015,6 @@ Future<void> teamsAddOrUpdateRepoPermissionsLegacy(ClientConfig config,
           }))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the new [Remove a repository from a
@@ -1061,6 +1029,7 @@ Future<void> teamsAddOrUpdateRepoPermissionsLegacy(ClientConfig config,
 ///   not case sensitive.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> teamsRemoveRepoLegacy(ClientConfig config,
     {required int teamId,
     required String owner,
@@ -1068,15 +1037,14 @@ Future<void> teamsRemoveRepoLegacy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/repos'
-'/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}',
+              '/${SdkUtils.pathSegment('owner', owner)}'
+              '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'teamsRemoveRepoLegacy',
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!WARNING] &gt; **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
 /// the Teams API. We recommend migrating your existing code to use the new [`List child
@@ -1085,14 +1053,13 @@ Future<void> teamsRemoveRepoLegacy(ClientConfig config,
 /// [teamId] The unique identifier of the team.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<List<Team>> teamsListChildLegacy(ClientConfig config,
     {required int teamId,
     int? perPage,
@@ -1113,7 +1080,6 @@ Future<List<Team>> teamsListChildLegacy(ClientConfig config,
       .data;
 }
 
-
 /// List all of the teams across all of the organizations to which the authenticated user belongs. OAuth app tokens and
 /// personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this endpoint. When using a
 /// fine-grained personal access token, the resource owner of the token must be a single organization, and the response
@@ -1121,12 +1087,10 @@ Future<List<Team>> teamsListChildLegacy(ClientConfig config,
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<TeamFull>> teamsListForAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<TeamFull>>('GET', '/user/teams',

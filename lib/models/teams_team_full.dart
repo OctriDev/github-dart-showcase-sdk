@@ -3,22 +3,17 @@
 
 part of 'teams.dart';
 
-// teams domain models
 /// Groups of organization members that gives permissions on specified repositories.
 class TeamFull implements SdkJsonModel {
   /// Unique identifier of the team
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// URL for the team
   final String url;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// Name of the team
   final String name;
-  /// Required `string` value serialized in the `slug` wire field.
   final String slug;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// The level of privacy this team should have
   final TeamFullPrivacy? privacy;
@@ -26,19 +21,13 @@ class TeamFull implements SdkJsonModel {
   final TeamFullNotificationSetting? notificationSetting;
   /// Permission that the team will have for its repositories
   final String permission;
-  /// Required `string` value serialized in the `members_url` wire field.
   final String membersUrl;
-  /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
   final String repositoriesUrl;
   /// Groups of organization members that gives permissions on specified repositories.
   final NullableTeamSimple? parent;
-  /// Required `integer` value serialized in the `members_count` wire field.
   final int membersCount;
-  /// Required `integer` value serialized in the `repos_count` wire field.
   final int reposCount;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// Team Organization
   final TeamOrganization organization;

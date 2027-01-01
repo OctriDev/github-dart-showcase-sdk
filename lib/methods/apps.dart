@@ -23,7 +23,6 @@ Future<Integration> appsGetAuthenticated(ClientConfig config,
       .data;
 }
 
-
 /// Creates a GitHub App from a manifest to complete the GitHub App Manifest flow. Use the temporary `code` to retrieve
 /// the app details and credentials, including its `id`, `pem`, and `webhook_secret`.
 ///
@@ -46,7 +45,6 @@ Future<AppsCreateFromManifestResponse> appsCreateFromManifest(ClientConfig confi
       .data;
 }
 
-
 /// Returns the webhook configuration for a GitHub App. For more information about configuring a webhook for your app,
 /// see "Creating a GitHub App." You must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -60,7 +58,6 @@ Future<WebhookConfig> appsGetWebhookConfigForApp(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Updates the webhook configuration for a GitHub App, including its payload URL and delivery settings. Supply `url` as
 /// a URI; `content_type` defaults to `form`, and `insecure_ssl` defaults to `0`. Authenticate with a GitHub App JWT to
@@ -101,15 +98,13 @@ Future<WebhookConfig> appsUpdateWebhookConfigForApp(ClientConfig config,
       .data;
 }
 
-
 /// Returns a list of webhook deliveries for the webhook configured for a GitHub App. You must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
 /// to access this endpoint.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [cursor] Used for pagination: the starting delivery from which the page of
 ///   deliveries is fetched. Refer to the `link` header for the next and previous
 ///   page cursors.
@@ -139,7 +134,6 @@ Future<List<HookDeliveryItem>> appsListWebhookDeliveries(ClientConfig config,
       .data;
 }
 
-
 /// Retrieves a delivery for a webhook configured for a GitHub App. Use `delivery_id` to identify the delivery whose
 /// request, response, and delivery status you need to inspect. Authenticate with a GitHub App JWT to access this
 /// endpoint.
@@ -151,7 +145,7 @@ Future<HookDelivery> appsGetWebhookDelivery(ClientConfig config,
     {required int deliveryId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<HookDelivery>('GET',
           '/app/hook/deliveries'
-'/${SdkUtils.pathSegment('delivery_id', deliveryId)}',
+              '/${SdkUtils.pathSegment('delivery_id', deliveryId)}',
           config: config,
           operationId: 'appsGetWebhookDelivery',
           fromJsonRaw: (value) => HookDelivery.fromJson(value as Map<String, dynamic>),
@@ -163,7 +157,6 @@ Future<HookDelivery> appsGetWebhookDelivery(ClientConfig config,
       .data;
 }
 
-
 /// Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App. Supply `delivery_id` to
 /// identify the delivery to attempt again. Authenticate with a GitHub App JWT to access this endpoint.
 ///
@@ -174,7 +167,7 @@ Future<Map<String, dynamic>> appsRedeliverWebhookDelivery(ClientConfig config,
     {required int deliveryId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/app/hook/deliveries'
-'/${SdkUtils.pathSegment('delivery_id', deliveryId)}/attempts',
+              '/${SdkUtils.pathSegment('delivery_id', deliveryId)}/attempts',
           config: config,
           operationId: 'appsRedeliverWebhookDelivery',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
@@ -186,17 +179,14 @@ Future<Map<String, dynamic>> appsRedeliverWebhookDelivery(ClientConfig config,
       .data;
 }
 
-
 /// Lists all the pending installation requests for the authenticated GitHub App.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<IntegrationInstallationRequest>> appsListInstallationRequestsForAuthenticatedApp(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<IntegrationInstallationRequest>>(
@@ -212,7 +202,6 @@ Future<List<IntegrationInstallationRequest>> appsListInstallationRequestsForAuth
       .data;
 }
 
-
 /// Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
 /// timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
 /// permissions; authenticate with a GitHub App JWT to access this endpoint.
@@ -223,12 +212,10 @@ Future<List<IntegrationInstallationRequest>> appsListInstallationRequestsForAuth
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [since] Only show results that were last updated after the given time. This
 ///   is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
@@ -258,7 +245,6 @@ Future<List<Installation>> appsListInstallations(ClientConfig config,
       .data;
 }
 
-
 /// Enables an authenticated GitHub App to find an installation's information using the installation id. You must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
 /// to access this endpoint.
@@ -268,7 +254,7 @@ Future<Installation> appsGetInstallation(ClientConfig config,
     {required int installationId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<Installation>('GET',
           '/app/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}',
           config: config,
           operationId: 'appsGetInstallation',
           fromJsonRaw: (value) => Installation.fromJson(value as Map<String, dynamic>),
@@ -276,7 +262,6 @@ Future<Installation> appsGetInstallation(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to temporarily suspend an
 /// app's access to your account's resources, then we recommend the "[Suspend an app
@@ -289,7 +274,7 @@ Future<void> appsDeleteInstallation(ClientConfig config,
     {required int installationId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/app/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsDeleteInstallation',
@@ -297,7 +282,6 @@ Future<void> appsDeleteInstallation(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Creates an installation access token that enables a GitHub App to make authenticated API requests for the app's
 /// installation on an organization or individual account. Installation tokens expire one hour from the time you create
@@ -331,8 +315,8 @@ Future<InstallationToken> appsCreateInstallationAccessToken(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<InstallationToken>('POST',
           '/app/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}'
-'/access_tokens',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}'
+              '/access_tokens',
           config: config,
           body: {
             'repositories': SdkUtils.optional(repositories),
@@ -351,7 +335,6 @@ Future<InstallationToken> appsCreateInstallationAccessToken(ClientConfig config,
       .data;
 }
 
-
 /// Suspends a GitHub App on a user, organization, or enterprise account, which blocks the app from accessing the
 /// account's resources. When a GitHub App is suspended, the app's access to the GitHub API or webhook events is blocked
 /// for that account. You must use a
@@ -363,8 +346,8 @@ Future<void> appsSuspendInstallation(ClientConfig config,
     {required int installationId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/app/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}'
-'/suspended',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}'
+              '/suspended',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsSuspendInstallation',
@@ -372,7 +355,6 @@ Future<void> appsSuspendInstallation(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Removes a GitHub App installation suspension. You must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -383,8 +365,8 @@ Future<void> appsUnsuspendInstallation(ClientConfig config,
     {required int installationId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/app/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}'
-'/suspended',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}'
+              '/suspended',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsUnsuspendInstallation',
@@ -392,7 +374,6 @@ Future<void> appsUnsuspendInstallation(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// OAuth and GitHub application owners can revoke a grant for their application and a specific user. You must provide a
 /// valid OAuth `access_token` as an input parameter and the grant for the token's owner will be deleted. Deleting an
@@ -416,7 +397,6 @@ Future<void> appsDeleteAuthorization(ClientConfig config,
           errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// OAuth applications and GitHub applications with OAuth authorizations can use this API method for checking OAuth
 /// token validity without exceeding the normal rate limits for failed login attempts. Authentication works differently
@@ -442,7 +422,6 @@ Future<Authorization> appsCheckToken(ClientConfig config,
       .data;
 }
 
-
 /// OAuth applications and GitHub applications with OAuth authorizations can use this API method to reset a valid OAuth
 /// token without end-user involvement. Applications must save the "token" property in the response because changes take
 /// effect immediately. Invalid tokens will return `404 NOT FOUND`.
@@ -464,7 +443,6 @@ Future<Authorization> appsResetToken(ClientConfig config,
       .data;
 }
 
-
 /// OAuth or GitHub application owners can revoke a single token for an OAuth application or a GitHub application with
 /// an OAuth authorization.
 ///
@@ -484,7 +462,6 @@ Future<void> appsDeleteToken(ClientConfig config,
           errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Use a non-scoped user access token to create a repository-scoped and/or permission-scoped user access token. You can
 /// specify which repositories the token can access and which permissions are granted to the token. Invalid tokens will
@@ -512,7 +489,7 @@ Future<Authorization> appsScopeToken(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Authorization>('POST',
           '/applications/${SdkUtils.pathSegment('client_id', clientId)}/token'
-'/scoped',
+              '/scoped',
           config: config,
           body: {
             'access_token': accessToken,
@@ -534,7 +511,6 @@ Future<Authorization> appsScopeToken(ClientConfig config,
       .data;
 }
 
-
 /// Retrieves a GitHub App by its URL-friendly slug. Use the `app_slug` path parameter shown in the app's settings URL
 /// to identify the app.
 ///
@@ -555,17 +531,14 @@ Future<Integration> appsGetBySlug(ClientConfig config,
       .data;
 }
 
-
 /// List repositories that an app installation can access.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<AppsListReposAccessibleToInstallationResponse> appsListReposAccessibleToInstallation(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsListReposAccessibleToInstallationResponse>(
@@ -582,7 +555,6 @@ Future<AppsListReposAccessibleToInstallationResponse> appsListReposAccessibleToI
       .data;
 }
 
-
 /// Revokes the installation token you're using to authenticate as an installation and access this endpoint. Once an
 /// installation token is revoked, the token is invalidated and cannot be used. Other endpoints that require the revoked
 /// installation token must have a new installation token to work. You can create a new token using the "[Create an
@@ -598,7 +570,6 @@ Future<void> appsRevokeInstallationAccessToken(ClientConfig config,
       .data;
 }
 
-
 /// Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub App.
 /// When someone submits a plan change that won't be processed until the end of their billing cycle, you will also see
 /// the upcoming pending change. GitHub Apps must use a
@@ -612,7 +583,7 @@ Future<MarketplacePurchase> appsGetSubscriptionPlanForAccount(ClientConfig confi
     {required int accountId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<MarketplacePurchase>('GET',
           '/marketplace_listing/accounts'
-'/${SdkUtils.pathSegment('account_id', accountId)}',
+              '/${SdkUtils.pathSegment('account_id', accountId)}',
           config: config,
           operationId: 'appsGetSubscriptionPlanForAccount',
           fromJsonRaw: (value) => MarketplacePurchase.fromJson(value as Map<String, dynamic>),
@@ -624,7 +595,6 @@ Future<MarketplacePurchase> appsGetSubscriptionPlanForAccount(ClientConfig confi
       .data;
 }
 
-
 /// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
 /// to access this endpoint. OAuth apps must use [basic
@@ -633,12 +603,10 @@ Future<MarketplacePurchase> appsGetSubscriptionPlanForAccount(ClientConfig confi
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<MarketplaceListingPlan>> appsListPlans(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<MarketplaceListingPlan>>(
@@ -657,7 +625,6 @@ Future<List<MarketplaceListingPlan>> appsListPlans(ClientConfig config,
       .data;
 }
 
-
 /// Returns user and organization accounts associated with the specified plan, including free plans. For per-seat
 /// pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased. When
 /// someone submits a plan change that won't be processed until the end of their billing cycle, you will also see the
@@ -673,12 +640,10 @@ Future<List<MarketplaceListingPlan>> appsListPlans(ClientConfig config,
 ///   without the `sort` parameter.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<MarketplacePurchase>> appsListAccountsForPlan(ClientConfig config,
     {required int planId,
     AppsListAccountsForPlanSort? sort,
@@ -688,7 +653,7 @@ Future<List<MarketplacePurchase>> appsListAccountsForPlan(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<MarketplacePurchase>>('GET',
           '/marketplace_listing/plans'
-'/${SdkUtils.pathSegment('plan_id', planId)}/accounts',
+              '/${SdkUtils.pathSegment('plan_id', planId)}/accounts',
           config: config,
           query: {
             'sort': sort,
@@ -709,7 +674,6 @@ Future<List<MarketplacePurchase>> appsListAccountsForPlan(ClientConfig config,
       .data;
 }
 
-
 /// Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub App.
 /// When someone submits a plan change that won't be processed until the end of their billing cycle, you will also see
 /// the upcoming pending change. GitHub Apps must use a
@@ -723,7 +687,7 @@ Future<MarketplacePurchase> appsGetSubscriptionPlanForAccountStubbed(ClientConfi
     {required int accountId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<MarketplacePurchase>('GET',
           '/marketplace_listing/stubbed/accounts'
-'/${SdkUtils.pathSegment('account_id', accountId)}',
+              '/${SdkUtils.pathSegment('account_id', accountId)}',
           config: config,
           operationId: 'appsGetSubscriptionPlanForAccountStubbed',
           fromJsonRaw: (value) => MarketplacePurchase.fromJson(value as Map<String, dynamic>),
@@ -731,7 +695,6 @@ Future<MarketplacePurchase> appsGetSubscriptionPlanForAccountStubbed(ClientConfi
           errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -741,12 +704,10 @@ Future<MarketplacePurchase> appsGetSubscriptionPlanForAccountStubbed(ClientConfi
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<MarketplaceListingPlan>> appsListPlansStubbed(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<MarketplaceListingPlan>>(
@@ -761,7 +722,6 @@ Future<List<MarketplaceListingPlan>> appsListPlansStubbed(ClientConfig config,
           errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Returns repository and organization accounts associated with the specified plan, including free plans. For per-seat
 /// pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased. When
@@ -778,12 +738,10 @@ Future<List<MarketplaceListingPlan>> appsListPlansStubbed(ClientConfig config,
 ///   without the `sort` parameter.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<MarketplacePurchase>>
     appsListAccountsForPlanStubbed(ClientConfig config,
         {required int planId,
@@ -794,7 +752,7 @@ Future<List<MarketplacePurchase>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<MarketplacePurchase>>('GET',
           '/marketplace_listing/stubbed/plans'
-'/${SdkUtils.pathSegment('plan_id', planId)}/accounts',
+              '/${SdkUtils.pathSegment('plan_id', planId)}/accounts',
           config: config,
           query: {
             'sort': sort,
@@ -810,7 +768,6 @@ Future<List<MarketplacePurchase>>
           errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Enables an authenticated GitHub App to find the organization's installation information. You must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -828,7 +785,6 @@ Future<Installation> appsGetOrgInstallation(ClientConfig config,
       .data;
 }
 
-
 /// Enables an authenticated GitHub App to find the repository's installation information. The installation's account
 /// type will be either an organization or a user account, depending which account the repository belongs to. You must
 /// use a
@@ -844,7 +800,7 @@ Future<Installation> appsGetRepoInstallation(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Installation>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/installation',
+              '/${SdkUtils.pathSegment('repo', repo)}/installation',
           config: config,
           operationId: 'appsGetRepoInstallation',
           fromJsonRaw: (value) => Installation.fromJson(value as Map<String, dynamic>),
@@ -856,7 +812,6 @@ Future<Installation> appsGetRepoInstallation(ClientConfig config,
       .data;
 }
 
-
 /// Lists installations of your GitHub App that the authenticated user has explicit permission (`:read`, `:write`, or
 /// `:admin`) to access. The authenticated user has explicit permission to access repositories they own, repositories
 /// where they are a collaborator, and repositories that they can access through an organization membership. You can
@@ -864,12 +819,10 @@ Future<Installation> appsGetRepoInstallation(ClientConfig config,
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<AppsListInstallationsForAuthenticatedUserResponse> appsListInstallationsForAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsListInstallationsForAuthenticatedUserResponse>(
@@ -886,7 +839,6 @@ Future<AppsListInstallationsForAuthenticatedUserResponse> appsListInstallationsF
       .data;
 }
 
-
 /// List repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access for
 /// an installation. The authenticated user has explicit permission to access repositories they own, repositories where
 /// they are a collaborator, and repositories that they can access through an organization membership. The access the
@@ -895,12 +847,10 @@ Future<AppsListInstallationsForAuthenticatedUserResponse> appsListInstallationsF
 /// [installationId] The unique identifier of the installation.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<AppsListInstallationReposForAuthenticatedUserResponse>
     appsListInstallationReposForAuthenticatedUser(ClientConfig config,
         {required int installationId,
@@ -909,8 +859,8 @@ Future<AppsListInstallationReposForAuthenticatedUserResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsListInstallationReposForAuthenticatedUserResponse>('GET',
           '/user/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}'
-'/repositories',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}'
+              '/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListInstallationReposForAuthenticatedUser',
@@ -923,7 +873,6 @@ Future<AppsListInstallationReposForAuthenticatedUserResponse>
       .data;
 }
 
-
 /// Add a single repository to an installation. The authenticated user must have admin access to the repository.
 ///
 /// [installationId] The unique identifier of the installation.
@@ -934,8 +883,8 @@ Future<void> appsAddRepoToInstallationForAuthenticatedUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/user/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}'
-'/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}'
+              '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsAddRepoToInstallationForAuthenticatedUser',
@@ -946,7 +895,6 @@ Future<void> appsAddRepoToInstallationForAuthenticatedUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Remove a single repository from an installation. The authenticated user must have admin access to the repository.
 /// The installation must have the `repository_selection` of `selected`. To use a PAT (classic) with this endpoint, the
@@ -961,8 +909,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/user/installations'
-'/${SdkUtils.pathSegment('installation_id', installationId)}'
-'/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('installation_id', installationId)}'
+              '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsRemoveRepoFromInstallationForAuthenticatedUser',
@@ -974,17 +922,14 @@ Future<void>
       .data;
 }
 
-
 /// Lists the active subscriptions for the authenticated user.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<UserMarketplacePurchase>> appsListSubscriptionsForAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<UserMarketplacePurchase>>(
@@ -1003,17 +948,14 @@ Future<List<UserMarketplacePurchase>> appsListSubscriptionsForAuthenticatedUser(
       .data;
 }
 
-
 /// Lists the active subscriptions for the authenticated user.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<UserMarketplacePurchase>> appsListSubscriptionsForAuthenticatedUserStubbed(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<UserMarketplacePurchase>>(
@@ -1028,7 +970,6 @@ Future<List<UserMarketplacePurchase>> appsListSubscriptionsForAuthenticatedUserS
           errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Enables an authenticated GitHub App to find the user’s installation information. You must use a
 /// [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)

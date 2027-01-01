@@ -3,7 +3,6 @@
 
 part of 'agent_tasks.dart';
 
-// agent_tasks domain models
 /// A single validation error
 class AgentTasksListTasksUnprocessableEntityErrorErrorsItem implements SdkJsonModel {
   /// Machine-readable error code

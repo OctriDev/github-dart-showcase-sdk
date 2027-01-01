@@ -3,5 +3,4 @@
 
 part of 'secret_scanning_secret_scanning.dart';
 
-// secret_scanning_secret_scanning domain models
 // SecretScanningRowVersion = String

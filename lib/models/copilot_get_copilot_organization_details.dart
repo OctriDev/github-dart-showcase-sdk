@@ -3,7 +3,6 @@
 
 part of 'copilot.dart';
 
-// copilot domain models
 /// Information about the seat breakdown and policies set for an organization with a Copilot Business or Copilot
 /// Enterprise subscription.
 class CopilotOrganizationDetails implements SdkJsonModel {

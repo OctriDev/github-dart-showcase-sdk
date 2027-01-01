@@ -3,7 +3,6 @@
 
 part of 'activity.dart';
 
-// activity domain models
 final class ActivityListReposStarredByAuthenticatedUserSort {
 
   final String value;

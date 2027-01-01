@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// How the author is associated with the repository.
 final class AuthorAssociation {
 

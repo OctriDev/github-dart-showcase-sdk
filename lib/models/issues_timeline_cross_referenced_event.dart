@@ -3,10 +3,7 @@
 
 part of 'issues_timeline.dart';
 
-// issues_timeline domain models
-/// Required object value serialized in the `source` wire field.
 class TimelineCrossReferencedEventSource implements SdkJsonModel {
-  /// Optional `string` value serialized in the `type` wire field.
   final String? type;
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final Issue? issue;
@@ -38,15 +35,11 @@ class TimelineCrossReferencedEventSource implements SdkJsonModel {
 
 /// Timeline Cross Referenced Event
 class TimelineCrossReferencedEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `event` wire field.
   final String event;
   /// A GitHub user.
   final SimpleUser? actor;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required object value serialized in the `source` wire field.
   final TimelineCrossReferencedEventSource source;
 
   const TimelineCrossReferencedEvent({

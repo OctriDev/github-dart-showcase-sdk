@@ -3,18 +3,11 @@
 
 part of 'webhook_code_scanning_alert_reopened.dart';
 
-// webhook_code_scanning_alert_reopened domain models
-/// Optional object value serialized in the `location` wire field.
 class WebhookCodeScanningAlertReopenedAlertMostRecentInstanceLocation implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `end_column` wire field.
   final int? endColumn;
-  /// Optional `integer` value serialized in the `end_line` wire field.
   final int? endLine;
-  /// Optional `string` value serialized in the `path` wire field.
   final String? path;
-  /// Optional `integer` value serialized in the `start_column` wire field.
   final int? startColumn;
-  /// Optional `integer` value serialized in the `start_line` wire field.
   final int? startLine;
 
   const WebhookCodeScanningAlertReopenedAlertMostRecentInstanceLocation({
@@ -66,9 +59,7 @@ class WebhookCodeScanningAlertReopenedAlertMostRecentInstanceLocation implements
   };
 }
 
-/// Optional object value serialized in the `message` wire field.
 class WebhookCodeScanningAlertReopenedAlertMostRecentInstanceMessage implements SdkJsonModel {
-  /// Optional `string` value serialized in the `text` wire field.
   final String? text;
 
   const WebhookCodeScanningAlertReopenedAlertMostRecentInstanceMessage({this.text});
@@ -92,23 +83,18 @@ class WebhookCodeScanningAlertReopenedAlertMostRecentInstanceMessage implements 
   };
 }
 
-/// Optional object value serialized in the `most_recent_instance` wire field.
 class WebhookCodeScanningAlertReopenedAlertMostRecentInstance implements SdkJsonModel {
   /// Identifies the configuration under which the analysis was executed. For example, in GitHub Actions this includes
   /// the workflow filename and job name.
   final String analysisKey;
   /// Identifies the configuration under which the analysis was executed.
   final String? category;
-  /// Optional array value serialized in the `classifications` wire field.
   final List<String>? classifications;
-  /// Optional `string` value serialized in the `commit_sha` wire field.
   final String? commitSha;
   /// Identifies the variable values associated with the environment in which the analysis that generated this alert
   /// instance was performed, such as the language that was analyzed.
   final String environment;
-  /// Optional object value serialized in the `location` wire field.
   final WebhookCodeScanningAlertReopenedAlertMostRecentInstanceLocation? location;
-  /// Optional object value serialized in the `message` wire field.
   final WebhookCodeScanningAlertReopenedAlertMostRecentInstanceMessage? message;
   /// The full Git reference, formatted as `refs/heads/&lt;branch name&gt;`.
   final String ref;
@@ -209,23 +195,18 @@ class WebhookCodeScanningAlertReopenedAlertMostRecentInstance implements SdkJson
   };
 }
 
-/// Required object value serialized in the `rule` wire field.
 class WebhookCodeScanningAlertReopenedAlertRule implements SdkJsonModel {
   /// A short description of the rule used to detect the alert.
   final String description;
-  /// Optional `string` value serialized in the `full_description` wire field.
   final String? fullDescription;
-  /// Optional `string` value serialized in the `help` wire field.
   final String? help;
   /// A link to the documentation for the rule used to detect the alert.
   final String? helpUri;
   /// A unique identifier for the rule used to detect the alert.
   final String id;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
   /// The severity of the alert.
   final WebhookCodeScanningAlertReopenedAlertRuleSeverity? severity;
-  /// Optional array value serialized in the `tags` wire field.
   final List<String>? tags;
 
   const WebhookCodeScanningAlertReopenedAlertRule({
@@ -300,9 +281,7 @@ class WebhookCodeScanningAlertReopenedAlertRule implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `tool` wire field.
 class WebhookCodeScanningAlertReopenedAlertTool implements SdkJsonModel {
-  /// Optional `string` value serialized in the `guid` wire field.
   final String? guid;
   /// The name of the tool used to generate the code scanning analysis alert.
   final String name;
@@ -339,5 +318,178 @@ class WebhookCodeScanningAlertReopenedAlertTool implements SdkJsonModel {
     if (guid case final value?) 'guid': value,
     'name': name,
     'version': version,
+  };
+}
+
+/// The code scanning alert involved in the event.
+class WebhookCodeScanningAlertReopenedAlert implements SdkJsonModel {
+  final List<SimpleUser>? assignees;
+  /// The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ.`
+  final String createdAt;
+  /// The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+  final String? dismissedAt;
+  final Map<String, dynamic>? dismissedBy;
+  /// The dismissal comment associated with the dismissal of the alert.
+  final String? dismissedComment;
+  /// The reason for dismissing or closing the alert. Can be one of: `false positive`, `won't fix`, `used in tests`, and
+  /// `mitigated`.
+  final String? dismissedReason;
+  /// The time that the alert was fixed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+  final dynamic fixedAt;
+  /// The GitHub URL of the alert resource.
+  final String htmlUrl;
+  final String? instancesUrl;
+  final WebhookCodeScanningAlertReopenedAlertMostRecentInstance? mostRecentInstance;
+  /// The code scanning alert number.
+  final int number;
+  final WebhookCodeScanningAlertReopenedAlertRule rule;
+  /// State of a code scanning alert. Events for alerts found outside the default branch will return a `null` value
+  /// until they are dismissed or fixed.
+  final WebhookCodeScanningAlertReopenedAlertState? state;
+  final WebhookCodeScanningAlertReopenedAlertTool tool;
+  final String? updatedAt;
+  final String url;
+  final dynamic dismissalApprovedBy;
+
+  const WebhookCodeScanningAlertReopenedAlert({
+    this.assignees,
+    required this.createdAt,
+    required this.dismissedAt,
+    required this.dismissedBy,
+    this.dismissedComment,
+    required this.dismissedReason,
+    this.fixedAt,
+    required this.htmlUrl,
+    this.instancesUrl,
+    this.mostRecentInstance,
+    required this.number,
+    required this.rule,
+    required this.state,
+    required this.tool,
+    this.updatedAt,
+    required this.url,
+    this.dismissalApprovedBy,
+  });
+
+  WebhookCodeScanningAlertReopenedAlert Function({
+    List<SimpleUser>? assignees,
+    String createdAt,
+    String? dismissedAt,
+    Map<String, dynamic>? dismissedBy,
+    String? dismissedComment,
+    String? dismissedReason,
+    dynamic fixedAt,
+    String htmlUrl,
+    String? instancesUrl,
+    WebhookCodeScanningAlertReopenedAlertMostRecentInstance? mostRecentInstance,
+    int number,
+    WebhookCodeScanningAlertReopenedAlertRule rule,
+    WebhookCodeScanningAlertReopenedAlertState? state,
+    WebhookCodeScanningAlertReopenedAlertTool tool,
+    String? updatedAt,
+    String url,
+    dynamic dismissalApprovedBy,
+  }) get copyWith => _copyWith;
+
+  WebhookCodeScanningAlertReopenedAlert _copyWith({
+    Object? assignees = sdkOmittedValue,
+    Object? createdAt = sdkOmittedValue,
+    Object? dismissedAt = sdkOmittedValue,
+    Object? dismissedBy = sdkOmittedValue,
+    Object? dismissedComment = sdkOmittedValue,
+    Object? dismissedReason = sdkOmittedValue,
+    Object? fixedAt = sdkOmittedValue,
+    Object? htmlUrl = sdkOmittedValue,
+    Object? instancesUrl = sdkOmittedValue,
+    Object? mostRecentInstance = sdkOmittedValue,
+    Object? number = sdkOmittedValue,
+    Object? rule = sdkOmittedValue,
+    Object? state = sdkOmittedValue,
+    Object? tool = sdkOmittedValue,
+    Object? updatedAt = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+    Object? dismissalApprovedBy = sdkOmittedValue,
+  }) => WebhookCodeScanningAlertReopenedAlert(
+    assignees: identical(assignees, sdkOmittedValue) ? this.assignees : assignees as List<SimpleUser>?,
+    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
+    dismissedAt: identical(dismissedAt, sdkOmittedValue) ? this.dismissedAt : dismissedAt as String?,
+    dismissedBy: identical(dismissedBy, sdkOmittedValue) ? this.dismissedBy : dismissedBy as Map<String, dynamic>?,
+    dismissedComment: identical(
+      dismissedComment,
+      sdkOmittedValue,
+    ) ? this.dismissedComment : dismissedComment as String?,
+    dismissedReason: identical(dismissedReason, sdkOmittedValue) ? this.dismissedReason : dismissedReason as String?,
+    fixedAt: identical(fixedAt, sdkOmittedValue) ? this.fixedAt : fixedAt as dynamic,
+    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
+    instancesUrl: identical(instancesUrl, sdkOmittedValue) ? this.instancesUrl : instancesUrl as String?,
+    mostRecentInstance: identical(
+      mostRecentInstance,
+      sdkOmittedValue,
+    ) ? this.mostRecentInstance : mostRecentInstance as WebhookCodeScanningAlertReopenedAlertMostRecentInstance?,
+    number: identical(number, sdkOmittedValue) ? this.number : number as int,
+    rule: identical(rule, sdkOmittedValue) ? this.rule : rule as WebhookCodeScanningAlertReopenedAlertRule,
+    state: identical(state, sdkOmittedValue) ? this.state : state as WebhookCodeScanningAlertReopenedAlertState?,
+    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as WebhookCodeScanningAlertReopenedAlertTool,
+    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String,
+    dismissalApprovedBy: identical(
+      dismissalApprovedBy,
+      sdkOmittedValue,
+    ) ? this.dismissalApprovedBy : dismissalApprovedBy as dynamic,
+  );
+
+  factory WebhookCodeScanningAlertReopenedAlert.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookCodeScanningAlertReopenedAlert(
+    assignees: (json['assignees'] as List?)?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>)).toList(),
+    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+    dismissedAt: json['dismissed_at'] as String?,
+    dismissedBy: json['dismissed_by'] == null ? null : json['dismissed_by'] as Map<String, dynamic>,
+    dismissedComment: json['dismissed_comment'] as String?,
+    dismissedReason: json['dismissed_reason'] as String?,
+    fixedAt: json['fixed_at'],
+    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+    instancesUrl: json['instances_url'] as String?,
+    mostRecentInstance: json['most_recent_instance'] != null
+      ? WebhookCodeScanningAlertReopenedAlertMostRecentInstance.fromJson(
+      json['most_recent_instance'] as Map<String, dynamic>
+    ) : null,
+    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+    rule: sdkRequired<WebhookCodeScanningAlertReopenedAlertRule>(
+      json['rule'] != null
+        ? WebhookCodeScanningAlertReopenedAlertRule.fromJson(json['rule'] as Map<String, dynamic>)
+        : null,
+      'rule',
+    ),
+    state: json['state'] != null ? WebhookCodeScanningAlertReopenedAlertState.fromJson(json['state'] as String) : null,
+    tool: sdkRequired<WebhookCodeScanningAlertReopenedAlertTool>(
+      json['tool'] != null
+        ? WebhookCodeScanningAlertReopenedAlertTool.fromJson(json['tool'] as Map<String, dynamic>)
+        : null,
+      'tool',
+    ),
+    updatedAt: json['updated_at'] as String?,
+    url: sdkRequired<String>(json['url'] as String?, 'url'),
+    dismissalApprovedBy: json['dismissal_approved_by'],
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (assignees case final value?) 'assignees': value.map((item) => item.toJson()).toList(),
+    'created_at': createdAt,
+    'dismissed_at': dismissedAt,
+    'dismissed_by': dismissedBy,
+    if (dismissedComment case final value?) 'dismissed_comment': value,
+    'dismissed_reason': dismissedReason,
+    if (fixedAt case final value?) 'fixed_at': value,
+    'html_url': htmlUrl,
+    if (instancesUrl case final value?) 'instances_url': value,
+    if (mostRecentInstance case final value?) 'most_recent_instance': value.toJson(),
+    'number': number,
+    'rule': rule.toJson(),
+    'state': state?.toJson(),
+    'tool': tool.toJson(),
+    if (updatedAt case final value?) 'updated_at': value,
+    'url': url,
+    if (dismissalApprovedBy case final value?) 'dismissal_approved_by': value,
   };
 }

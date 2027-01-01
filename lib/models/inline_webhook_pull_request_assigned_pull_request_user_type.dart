@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAssignedPullRequestUserType {
 
   final String value;
@@ -30,7 +29,6 @@ final class WebhookPullRequestAssignedPullRequestUserType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAssignedPullRequestRequestedReviewersItemUserType {
 
   final String value;
@@ -57,7 +55,6 @@ final class WebhookPullRequestAssignedPullRequestRequestedReviewersItemUserType 
 
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAssignedPullRequestRequestedReviewersItemTeamParentPrivacy {
 
   final String value;
@@ -83,7 +80,6 @@ final class WebhookPullRequestAssignedPullRequestRequestedReviewersItemTeamParen
 
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAssignedPullRequestRequestedReviewersItemTeamPrivacy {
 
   final String value;
@@ -109,7 +105,6 @@ final class WebhookPullRequestAssignedPullRequestRequestedReviewersItemTeamPriva
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookPullRequestAutoMergeDisabledAction {
 
   final String value;
@@ -132,7 +127,6 @@ final class WebhookPullRequestAutoMergeDisabledAction {
 
 }
 
-/// Required enumerated value serialized in the `active_lock_reason` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestActiveLockReason {
 
   final String value;
@@ -159,7 +153,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestActiveLockReason {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestAssigneeType {
 
   final String value;
@@ -185,7 +178,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestAssigneeType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestAssigneesItemType {
 
   final String value;
@@ -243,7 +235,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestAuthorAssociation {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestAutoMergeEnabledByType {
 
   final String value;

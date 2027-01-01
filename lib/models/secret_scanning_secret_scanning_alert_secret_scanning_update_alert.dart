@@ -3,7 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_alert.dart';
 
-// secret_scanning_secret_scanning_alert domain models
 // SecretScanningAlertAssignee = String
 
 // SecretScanningAlertResolutionComment = String

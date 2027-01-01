@@ -3,7 +3,6 @@
 
 part of 'actions_actions_hosted.dart';
 
-// actions_actions_hosted domain models
 /// A Github-hosted hosted runner.
 class ActionsHostedRunner implements SdkJsonModel {
   /// The unique identifier of the hosted runner.

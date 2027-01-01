@@ -3,36 +3,22 @@
 
 part of 'webhook_projects_v2_item_edited_changes_with_field_value_field_value_from.dart';
 
-// webhook_projects_v2_item_edited_changes_with_field_value_field_value_from domain models
 sealed class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom extends SdkUnion {
   const WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom();
   factory WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom.fromJson(Object? json) {
     if (json is String) { return WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFromString(json); }
     if (json is num) { return WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFromInt(json.toInt()); }
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ProjectsV2SingleSelectOption.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFromSingleSelectOption(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ProjectsV2IterationSetting.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFromIterationSetting(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom>(json, [
+        () => WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFromSingleSelectOption(
+          ProjectsV2SingleSelectOption.fromJson(json)
+        ),
+        () => WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFromIterationSetting(
+          ProjectsV2IterationSetting.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFromSingleSelectOption(
-        ProjectsV2SingleSelectOption.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFromIterationSetting(
-        ProjectsV2IterationSetting.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom");
   }
 }

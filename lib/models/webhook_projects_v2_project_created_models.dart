@@ -3,10 +3,8 @@
 
 part of 'webhook_projects_v2_project_created.dart';
 
-// webhook_projects_v2_project_created domain models
 /// A project was created
 class WebhookProjectsV2ProjectCreated implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectsV2ProjectCreatedAction action;
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,

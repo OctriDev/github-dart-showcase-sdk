@@ -3,7 +3,6 @@
 
 part of 'code_quality.dart';
 
-// code_quality domain models
 /// Code quality finding
 class CodeQualityFinding implements SdkJsonModel {
   /// The finding number.

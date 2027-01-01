@@ -3,5 +3,4 @@
 
 part of 'repos.dart';
 
-// repos domain models
 // PreventSelfReview = bool

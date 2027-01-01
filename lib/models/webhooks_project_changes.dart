@@ -3,12 +3,8 @@
 
 part of 'webhooks_project.dart';
 
-// webhooks_project domain models
-/// Optional object value serialized in the `archived_at` wire field.
 class WebhooksProjectChangesArchivedAt implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `from` wire field.
   final String? from;
-  /// Optional `date-time`-formatted value serialized in the `to` wire field.
   final String? to;
 
   const WebhooksProjectChangesArchivedAt({this.from, this.to});
@@ -36,9 +32,7 @@ class WebhooksProjectChangesArchivedAt implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhooksProjectChanges` API schema.
 class WebhooksProjectChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `archived_at` wire field.
   final WebhooksProjectChangesArchivedAt? archivedAt;
 
   const WebhooksProjectChanges({this.archivedAt});

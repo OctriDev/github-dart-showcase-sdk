@@ -3,7 +3,6 @@
 
 part of 'webhook_issues_field_added.dart';
 
-// webhook_issues_field_added domain models
 /// The issue field whose value was set or updated on the issue.
 class WebhookIssuesFieldAddedIssueField implements SdkJsonModel {
   /// The unique identifier of the issue field.
@@ -56,13 +55,9 @@ class WebhookIssuesFieldAddedIssueField implements SdkJsonModel {
 
 /// The selected option details. Present for single_select field types.
 class WebhookIssuesFieldAddedIssueFieldValueOption implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `color` wire field.
   final String? color;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
 
   const WebhookIssuesFieldAddedIssueFieldValueOption({this.id, this.name, this.color, this.description});
@@ -103,15 +98,10 @@ class WebhookIssuesFieldAddedIssueFieldValueOption implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `options[]` wire field.
 class WebhookIssuesFieldAddedIssueFieldValueOptionsItem implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `color` wire field.
   final String? color;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
 
   const WebhookIssuesFieldAddedIssueFieldValueOptionsItem({this.id, this.name, this.color, this.description});
@@ -232,13 +222,9 @@ class WebhookIssuesFieldAddedIssueFieldValue implements SdkJsonModel {
 
 /// The previously selected option details. Present for single_select field types.
 class WebhookIssuesFieldAddedChangesIssueFieldValueFromOption implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `color` wire field.
   final String? color;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
 
   const WebhookIssuesFieldAddedChangesIssueFieldValueFromOption({this.id, this.name, this.color, this.description});
@@ -279,15 +265,10 @@ class WebhookIssuesFieldAddedChangesIssueFieldValueFromOption implements SdkJson
   };
 }
 
-/// Required object value serialized in the `options[]` wire field.
 class WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `color` wire field.
   final String? color;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
 
   const WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem({
@@ -415,5 +396,38 @@ class WebhookIssuesFieldAddedChangesIssueFieldValueFrom implements SdkJsonModel 
     if (option case final value?) 'option': value.toJson(),
     if (valueIds case final value?) 'value_ids': value,
     if (options case final value?) 'options': value.map((item) => item.toJson()).toList(),
+  };
+}
+
+/// The previous issue field value data.
+class WebhookIssuesFieldAddedChangesIssueFieldValue implements SdkJsonModel {
+  /// The previous value of the issue field before the update.
+  final WebhookIssuesFieldAddedChangesIssueFieldValueFrom from;
+
+  const WebhookIssuesFieldAddedChangesIssueFieldValue({required this.from});
+
+  WebhookIssuesFieldAddedChangesIssueFieldValue Function({
+    WebhookIssuesFieldAddedChangesIssueFieldValueFrom from
+  }) get copyWith => _copyWith;
+
+  WebhookIssuesFieldAddedChangesIssueFieldValue _copyWith(
+    {Object? from = sdkOmittedValue}
+  ) => WebhookIssuesFieldAddedChangesIssueFieldValue(
+    from: identical(from, sdkOmittedValue) ? this.from : from as WebhookIssuesFieldAddedChangesIssueFieldValueFrom,
+  );
+
+  factory WebhookIssuesFieldAddedChangesIssueFieldValue.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookIssuesFieldAddedChangesIssueFieldValue(
+    from: sdkRequired<WebhookIssuesFieldAddedChangesIssueFieldValueFrom>(
+      json['from'] != null
+        ? WebhookIssuesFieldAddedChangesIssueFieldValueFrom.fromJson(json['from'] as Map<String, dynamic>)
+        : null,
+      'from',
+    ),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'from': from.toJson(),
   };
 }

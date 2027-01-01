@@ -3,7 +3,6 @@
 
 part of 'code_quality.dart';
 
-// code_quality domain models
 /// Configuration for code quality setup.
 class CodeQualitySetup implements SdkJsonModel {
   /// Code quality setup has been configured or not.

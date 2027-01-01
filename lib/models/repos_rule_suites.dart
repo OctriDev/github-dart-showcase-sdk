@@ -3,7 +3,6 @@
 
 part of 'repos_rule.dart';
 
-// repos_rule domain models
 class RuleSuitesItem implements SdkJsonModel {
   /// The unique identifier of the rule insight.
   final int? id;

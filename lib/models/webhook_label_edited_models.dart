@@ -3,8 +3,6 @@
 
 part of 'webhook_label_edited.dart';
 
-// webhook_label_edited domain models
-/// Optional object value serialized in the `color` wire field.
 class WebhookLabelEditedChangesColor implements SdkJsonModel {
   /// The previous version of the color if the action was `edited`.
   final String from;
@@ -28,7 +26,6 @@ class WebhookLabelEditedChangesColor implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `description` wire field.
 class WebhookLabelEditedChangesDescription implements SdkJsonModel {
   /// The previous version of the description if the action was `edited`.
   final String from;
@@ -54,7 +51,6 @@ class WebhookLabelEditedChangesDescription implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `name` wire field.
 class WebhookLabelEditedChangesName implements SdkJsonModel {
   /// The previous version of the name if the action was `edited`.
   final String from;
@@ -80,11 +76,8 @@ class WebhookLabelEditedChangesName implements SdkJsonModel {
 
 /// The changes to the label if the action was `edited`.
 class WebhookLabelEditedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `color` wire field.
   final WebhookLabelEditedChangesColor? color;
-  /// Optional object value serialized in the `description` wire field.
   final WebhookLabelEditedChangesDescription? description;
-  /// Optional object value serialized in the `name` wire field.
   final WebhookLabelEditedChangesName? name;
 
   const WebhookLabelEditedChanges({this.color, this.description, this.name});
@@ -126,9 +119,7 @@ class WebhookLabelEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookLabelEdited` API schema.
 class WebhookLabelEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookLabelEditedAction action;
   /// The changes to the label if the action was `edited`.
   final WebhookLabelEditedChanges? changes;
@@ -141,7 +132,6 @@ class WebhookLabelEdited implements SdkJsonModel {
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
-  /// Required object value serialized in the `label` wire field.
   final WebhooksLabel label;
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.

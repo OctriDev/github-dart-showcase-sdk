@@ -3,7 +3,6 @@
 
 part of 'copilot.dart';
 
-// copilot domain models
 class CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch implements SdkJsonModel {
   final List<String> ifAnyMatch;
 
@@ -67,29 +66,16 @@ sealed class CopilotSetCopilotContentExclusionForOrganizationBodyValueItem exten
   factory CopilotSetCopilotContentExclusionForOrganizationBodyValueItem.fromJson(Object? json) {
     if (json is String) { return CopilotSetCopilotContentExclusionForOrganizationBodyValueItemString(json); }
     if (json is Map<String, dynamic>) {
-      try {
-        final value = CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatchModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatchModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<CopilotSetCopilotContentExclusionForOrganizationBodyValueItem>(json, [
+        () => CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatchModel(
+          CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch.fromJson(json)
+        ),
+        () => CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatchModel(
+          CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatchModel(
-        CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatchModel(
-        CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for CopilotSetCopilotContentExclusionForOrganizationBodyValueItem");
   }
 }

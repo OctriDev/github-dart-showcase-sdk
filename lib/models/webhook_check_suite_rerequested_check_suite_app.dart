@@ -3,20 +3,15 @@
 
 part of 'webhook_check_suite_rerequested.dart';
 
-// webhook_check_suite_rerequested domain models
 /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
 /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are
 /// first class actors within GitHub.
 class WebhookCheckSuiteRerequestedCheckSuiteApp implements SdkJsonModel {
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// The list of events for the GitHub app
   final List<WebhookCheckSuiteRerequestedCheckSuiteAppEventsItem>? events;
-  /// Required `uri`-formatted value serialized in the `external_url` wire field.
   final String? externalUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// Unique identifier of the GitHub app
   final int? id;
@@ -24,15 +19,12 @@ class WebhookCheckSuiteRerequestedCheckSuiteApp implements SdkJsonModel {
   final String? clientId;
   /// The name of the GitHub app
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required object value serialized in the `owner` wire field.
   final WebhookCheckSuiteRerequestedCheckSuiteAppOwner? owner;
   /// The set of permissions for the GitHub app
   final WebhookCheckSuiteRerequestedCheckSuiteAppPermissions? permissions;
   /// The slug name of the GitHub app
   final String? slug;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const WebhookCheckSuiteRerequestedCheckSuiteApp({
@@ -146,13 +138,10 @@ class WebhookCheckSuiteRerequestedCheckSuiteApp implements SdkJsonModel {
 
 /// Metaproperties for Git author/committer information.
 class WebhookCheckSuiteRerequestedCheckSuiteHeadCommitAuthor implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `date` wire field.
   final String? date;
-  /// Required `email`-formatted value serialized in the `email` wire field.
   final String? email;
   /// The git author's name.
   final String name;
-  /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
   const WebhookCheckSuiteRerequestedCheckSuiteHeadCommitAuthor({
@@ -200,13 +189,10 @@ class WebhookCheckSuiteRerequestedCheckSuiteHeadCommitAuthor implements SdkJsonM
 
 /// Metaproperties for Git author/committer information.
 class WebhookCheckSuiteRerequestedCheckSuiteHeadCommitCommitter implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `date` wire field.
   final String? date;
-  /// Required `email`-formatted value serialized in the `email` wire field.
   final String? email;
   /// The git author's name.
   final String name;
-  /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
   const WebhookCheckSuiteRerequestedCheckSuiteHeadCommitCommitter({
@@ -252,19 +238,14 @@ class WebhookCheckSuiteRerequestedCheckSuiteHeadCommitCommitter implements SdkJs
   };
 }
 
-/// Required object value serialized in the `head_commit` wire field.
 class WebhookCheckSuiteRerequestedCheckSuiteHeadCommit implements SdkJsonModel {
   /// Metaproperties for Git author/committer information.
   final WebhookCheckSuiteRerequestedCheckSuiteHeadCommitAuthor author;
   /// Metaproperties for Git author/committer information.
   final WebhookCheckSuiteRerequestedCheckSuiteHeadCommitCommitter committer;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `timestamp` wire field.
   final String timestamp;
-  /// Required `string` value serialized in the `tree_id` wire field.
   final String treeId;
 
   const WebhookCheckSuiteRerequestedCheckSuiteHeadCommit({
@@ -338,13 +319,9 @@ class WebhookCheckSuiteRerequestedCheckSuiteHeadCommit implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `repo` wire field.
 class WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBaseRepo implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBaseRepo({
@@ -384,13 +361,9 @@ class WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBaseRepo implements 
   };
 }
 
-/// Required object value serialized in the `base` wire field.
 class WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBase implements SdkJsonModel {
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
-  /// Required object value serialized in the `repo` wire field.
   final WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBaseRepo repo;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
 
   const WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBase({
@@ -435,5 +408,47 @@ class WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBase implements SdkJ
     'ref': ref,
     'repo': repo.toJson(),
     'sha': sha,
+  };
+}
+
+class WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo implements SdkJsonModel {
+  final int id;
+  final String name;
+  final String url;
+
+  const WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo({
+    required this.id,
+    required this.name,
+    required this.url,
+  });
+
+  WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo Function({
+    int id,
+    String name,
+    String url,
+  }) get copyWith => _copyWith;
+
+  WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo _copyWith({
+    Object? id = sdkOmittedValue,
+    Object? name = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+  }) => WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo(
+    id: identical(id, sdkOmittedValue) ? this.id : id as int,
+    name: identical(name, sdkOmittedValue) ? this.name : name as String,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String,
+  );
+
+  factory WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo(
+    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+    name: sdkRequired<String>(json['name'] as String?, 'name'),
+    url: sdkRequired<String>(json['url'] as String?, 'url'),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'url': url,
   };
 }

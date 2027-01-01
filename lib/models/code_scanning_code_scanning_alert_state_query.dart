@@ -3,7 +3,6 @@
 
 part of 'code_scanning_code_scanning_alert.dart';
 
-// code_scanning_code_scanning_alert domain models
 /// State of a code scanning alert.
 final class CodeScanningAlertStateQuery {
 

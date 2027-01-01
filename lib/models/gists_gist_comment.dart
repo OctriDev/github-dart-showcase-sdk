@@ -3,22 +3,16 @@
 
 part of 'gists.dart';
 
-// gists domain models
 /// A comment made to a gist.
 class GistComment implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
   /// The comment text.
   final String body;
   /// A GitHub user.
   final NullableSimpleUser? user;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;

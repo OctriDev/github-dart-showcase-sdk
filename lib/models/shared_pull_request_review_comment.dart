@@ -3,10 +3,7 @@
 
 part of 'shared_pull.dart';
 
-// shared_pull domain models
-/// Required object value serialized in the `self` wire field.
 class PullRequestReviewCommentLinksSelf implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `href` wire field.
   final String href;
 
   const PullRequestReviewCommentLinksSelf({required this.href});
@@ -28,9 +25,7 @@ class PullRequestReviewCommentLinksSelf implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `html` wire field.
 class PullRequestReviewCommentLinksHtml implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `href` wire field.
   final String href;
 
   const PullRequestReviewCommentLinksHtml({required this.href});
@@ -52,9 +47,7 @@ class PullRequestReviewCommentLinksHtml implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `pull_request` wire field.
 class PullRequestReviewCommentLinksPullRequest implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `href` wire field.
   final String href;
 
   const PullRequestReviewCommentLinksPullRequest({required this.href});
@@ -78,13 +71,9 @@ class PullRequestReviewCommentLinksPullRequest implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class PullRequestReviewCommentLinks implements SdkJsonModel {
-  /// Required object value serialized in the `self` wire field.
   final PullRequestReviewCommentLinksSelf self;
-  /// Required object value serialized in the `html` wire field.
   final PullRequestReviewCommentLinksHtml html;
-  /// Required object value serialized in the `pull_request` wire field.
   final PullRequestReviewCommentLinksPullRequest pullRequest;
 
   const PullRequestReviewCommentLinks({required this.self, required this.html, required this.pullRequest});
@@ -163,9 +152,7 @@ class PullRequestReviewComment implements SdkJsonModel {
   final NullableSimpleUser? user;
   /// The text of the comment.
   final String body;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// HTML URL for the pull request review comment.
   final String htmlUrl;
@@ -173,7 +160,6 @@ class PullRequestReviewComment implements SdkJsonModel {
   final String pullRequestUrl;
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;
-  /// Required object value serialized in the `_links` wire field.
   final PullRequestReviewCommentLinks links;
   /// The first line of the range for a multi-line comment.
   final int? startLine;
@@ -189,11 +175,8 @@ class PullRequestReviewComment implements SdkJsonModel {
   final PullRequestReviewCommentSide? side;
   /// The level at which the comment is targeted, can be a diff line or a file.
   final PullRequestReviewCommentSubjectType? subjectType;
-  /// Optional object value serialized in the `reactions` wire field.
   final ReactionRollup? reactions;
-  /// Optional `string` value serialized in the `body_html` wire field.
   final String? bodyHtml;
-  /// Optional `string` value serialized in the `body_text` wire field.
   final String? bodyText;
 
   const PullRequestReviewComment({

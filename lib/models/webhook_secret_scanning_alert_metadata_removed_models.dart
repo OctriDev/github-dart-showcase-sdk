@@ -3,12 +3,8 @@
 
 part of 'webhook_secret_scanning_alert_metadata_removed.dart';
 
-// webhook_secret_scanning_alert_metadata_removed domain models
-/// Typed representation of the `WebhookSecretScanningAlertMetadataRemoved` API schema.
 class WebhookSecretScanningAlertMetadataRemoved implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookSecretScanningAlertMetadataRemovedAction action;
-  /// Required object value serialized in the `alert` wire field.
   final SecretScanningAlertWebhook alert;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

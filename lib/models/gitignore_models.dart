@@ -3,12 +3,9 @@
 
 part of 'gitignore.dart';
 
-// gitignore domain models
 /// Gitignore Template
 class GitignoreTemplate implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `source` wire field.
   final String source;
 
   const GitignoreTemplate({required this.name, required this.source});

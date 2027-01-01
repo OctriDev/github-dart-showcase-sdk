@@ -5,21 +5,14 @@ part of 'inline.dart';
 
 // Inline operation models
 class IssuesUpdateResponse implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// URL for the issue
   final String url;
-  /// Required `uri`-formatted value serialized in the `repository_url` wire field.
   final String repositoryUrl;
-  /// Required `string` value serialized in the `labels_url` wire field.
   final String labelsUrl;
-  /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// Number uniquely identifying the issue within its repository
   final int number;
@@ -39,33 +32,21 @@ class IssuesUpdateResponse implements SdkJsonModel {
   final List<IssueLabelsItem> labels;
   /// A GitHub user.
   final NullableSimpleUser? assignee;
-  /// Optional array value serialized in the `assignees` wire field.
   final List<SimpleUser>? assignees;
   /// A collection of related issues and pull requests.
   final NullableMilestone? milestone;
-  /// Required `boolean` value serialized in the `locked` wire field.
   final bool locked;
-  /// Optional `string` value serialized in the `active_lock_reason` wire field.
   final String? activeLockReason;
-  /// Required `integer` value serialized in the `comments` wire field.
   final int comments;
-  /// Optional object value serialized in the `pull_request` wire field.
   final IssuePullRequest? pullRequest;
-  /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
   final String? closedAt;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Optional `boolean` value serialized in the `draft` wire field.
   final bool? draft;
   /// A GitHub user.
   final NullableSimpleUser? closedBy;
-  /// Optional `string` value serialized in the `body_html` wire field.
   final String? bodyHtml;
-  /// Optional `string` value serialized in the `body_text` wire field.
   final String? bodyText;
-  /// Optional `uri`-formatted value serialized in the `timeline_url` wire field.
   final String? timelineUrl;
   /// The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
   final IssueType? type;
@@ -77,17 +58,13 @@ class IssuesUpdateResponse implements SdkJsonModel {
   final NullableIntegration? performedViaGithubApp;
   /// How the author is associated with the repository.
   final AuthorAssociation? authorAssociation;
-  /// Optional object value serialized in the `reactions` wire field.
   final ReactionRollup? reactions;
-  /// Optional object value serialized in the `sub_issues_summary` wire field.
   final SubIssuesSummary? subIssuesSummary;
   /// URL to get the parent issue of this issue, if it is a sub-issue
   final String? parentIssueUrl;
   /// Comments provide a way for people to collaborate on an issue.
   final NullableIssueComment? pinnedComment;
-  /// Optional object value serialized in the `issue_dependencies_summary` wire field.
   final IssueDependenciesSummary? issueDependenciesSummary;
-  /// Optional array value serialized in the `issue_field_values` wire field.
   final List<IssueFieldValue>? issueFieldValues;
   /// Pending suggestions for each suggestible field (`type`,
   /// `issue_field_values`, `labels`, `assignees`, `state`) the
@@ -477,5 +454,30 @@ class IssuesCreateCommentRequestBody implements SdkJsonModel {
   @override
   Map<String, dynamic> toJson() => {
     'body': body,
+  };
+}
+
+class IssuesAddBlockedByDependencyRequestBody implements SdkJsonModel {
+  /// The id of the issue that blocks the current issue
+  final int issueId;
+
+  const IssuesAddBlockedByDependencyRequestBody({required this.issueId});
+
+  IssuesAddBlockedByDependencyRequestBody Function({int issueId}) get copyWith => _copyWith;
+
+  IssuesAddBlockedByDependencyRequestBody _copyWith(
+    {Object? issueId = sdkOmittedValue}
+  ) => IssuesAddBlockedByDependencyRequestBody(
+    issueId: identical(issueId, sdkOmittedValue) ? this.issueId : issueId as int,
+  );
+
+  factory IssuesAddBlockedByDependencyRequestBody.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(IssuesAddBlockedByDependencyRequestBody(
+    issueId: sdkRequired<int>((json['issue_id'] as num?)?.toInt(), 'issue_id'),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'issue_id': issueId,
   };
 }

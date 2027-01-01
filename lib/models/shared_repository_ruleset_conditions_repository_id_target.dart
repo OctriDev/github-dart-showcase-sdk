@@ -3,8 +3,6 @@
 
 part of 'shared_repository.dart';
 
-// shared_repository domain models
-/// Required object value serialized in the `repository_id` wire field.
 class RepositoryRulesetConditionsRepositoryIdTargetRepositoryId implements SdkJsonModel {
   /// The repository IDs that the ruleset applies to. One of these IDs must match for the condition to pass.
   final List<int>? repositoryIds;
@@ -34,7 +32,6 @@ class RepositoryRulesetConditionsRepositoryIdTargetRepositoryId implements SdkJs
 
 /// Parameters for a repository ID condition
 class RepositoryRulesetConditionsRepositoryIdTarget implements SdkJsonModel {
-  /// Required object value serialized in the `repository_id` wire field.
   final RepositoryRulesetConditionsRepositoryIdTargetRepositoryId repositoryId;
 
   const RepositoryRulesetConditionsRepositoryIdTarget({required this.repositoryId});

@@ -3,10 +3,7 @@
 
 part of 'webhook_pull_request_labeled.dart';
 
-// webhook_pull_request_labeled domain models
-/// Typed representation of the `WebhookPullRequestLabeled` API schema.
 class WebhookPullRequestLabeled implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookPullRequestLabeledAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -17,14 +14,12 @@ class WebhookPullRequestLabeled implements SdkJsonModel {
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
-  /// Optional object value serialized in the `label` wire field.
   final WebhooksLabel? label;
   /// The pull request number.
   final int number;
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
-  /// Required object value serialized in the `pull_request` wire field.
   final WebhookPullRequestLabeledPullRequest pullRequest;
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.

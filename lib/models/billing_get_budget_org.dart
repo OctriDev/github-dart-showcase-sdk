@@ -3,8 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Required object value serialized in the `budget_alerting` wire field.
 class GetBudgetBudgetAlerting implements SdkJsonModel {
   /// Whether alerts are enabled for this budget. Present but not applicable for user-scope as alerting is always
   /// disabled for them.
@@ -40,7 +38,6 @@ class GetBudgetBudgetAlerting implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GetBudget` API schema.
 class GetBudget implements SdkJsonModel {
   /// ID of the budget.
   final String id;
@@ -58,7 +55,6 @@ class GetBudget implements SdkJsonModel {
   final String budgetProductSku;
   /// The type of pricing for the budget
   final GetBudgetBudgetType budgetType;
-  /// Required object value serialized in the `budget_alerting` wire field.
   final GetBudgetBudgetAlerting budgetAlerting;
   /// The current usage amount counted toward the budget. How usage is calculated may vary by budget type.
   final double? consumedAmount;

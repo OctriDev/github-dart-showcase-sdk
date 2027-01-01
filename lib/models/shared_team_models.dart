@@ -3,18 +3,11 @@
 
 part of 'shared_team.dart';
 
-// shared_team domain models
-/// Optional object value serialized in the `permissions` wire field.
 class TeamPermissions implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `pull` wire field.
   final bool pull;
-  /// Required `boolean` value serialized in the `triage` wire field.
   final bool triage;
-  /// Required `boolean` value serialized in the `push` wire field.
   final bool push;
-  /// Required `boolean` value serialized in the `maintain` wire field.
   final bool maintain;
-  /// Required `boolean` value serialized in the `admin` wire field.
   final bool admin;
 
   const TeamPermissions({
@@ -61,31 +54,18 @@ class TeamPermissions implements SdkJsonModel {
 
 /// Groups of organization members that gives permissions on specified repositories.
 class Team implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `slug` wire field.
   final String slug;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `privacy` wire field.
   final String? privacy;
-  /// Optional `string` value serialized in the `notification_setting` wire field.
   final String? notificationSetting;
-  /// Required `string` value serialized in the `permission` wire field.
   final String permission;
-  /// Optional object value serialized in the `permissions` wire field.
   final TeamPermissions? permissions;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `string` value serialized in the `members_url` wire field.
   final String membersUrl;
-  /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
   final String repositoriesUrl;
   /// The ownership type of the team
   final TeamType type;
@@ -235,11 +215,9 @@ class Team implements SdkJsonModel {
 class TeamSimple implements SdkJsonModel {
   /// Unique identifier of the team
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// URL for the team
   final String url;
-  /// Required `string` value serialized in the `members_url` wire field.
   final String membersUrl;
   /// Name of the team
   final String name;
@@ -251,11 +229,8 @@ class TeamSimple implements SdkJsonModel {
   final String? privacy;
   /// The notification setting the team has set
   final String? notificationSetting;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
   final String repositoriesUrl;
-  /// Required `string` value serialized in the `slug` wire field.
   final String slug;
   /// Distinguished Name (DN) that team maps to within LDAP environment
   final String? ldapDn;

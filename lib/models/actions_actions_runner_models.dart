@@ -3,8 +3,6 @@
 
 part of 'actions_actions_runner.dart';
 
-// actions_actions_runner domain models
-/// Typed representation of the `ActionsRunnerJitconfig` API schema.
 class ActionsRunnerJitconfig implements SdkJsonModel {
   /// A self hosted runner
   final Runner runner;
@@ -38,11 +36,8 @@ class ActionsRunnerJitconfig implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ActionsRunnerLabels` API schema.
 class ActionsRunnerLabels implements SdkJsonModel {
-  /// Required `integer` value serialized in the `total_count` wire field.
   final int totalCount;
-  /// Required array value serialized in the `labels` wire field.
   final List<RunnerLabel> labels;
 
   const ActionsRunnerLabels({required this.totalCount, required this.labels});
@@ -72,11 +67,8 @@ class ActionsRunnerLabels implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ActionsRunnerLabelsReadonly` API schema.
 class ActionsRunnerLabelsReadonly implements SdkJsonModel {
-  /// Required `integer` value serialized in the `total_count` wire field.
   final int totalCount;
-  /// Required array value serialized in the `labels` wire field.
   final List<RunnerLabel> labels;
 
   const ActionsRunnerLabelsReadonly({required this.totalCount, required this.labels});

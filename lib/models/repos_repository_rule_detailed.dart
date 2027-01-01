@@ -3,9 +3,7 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 class RepositoryRuleDetailedCreation implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCreationType type;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -66,9 +64,7 @@ class RepositoryRuleDetailedCreation implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedUpdate implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleUpdateType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleUpdateParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -140,7 +136,6 @@ class RepositoryRuleDetailedUpdate implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedDeletion implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleDeletionType type;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -201,7 +196,6 @@ class RepositoryRuleDetailedDeletion implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedRequiredLinearHistory implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleRequiredLinearHistoryType type;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -262,9 +256,7 @@ class RepositoryRuleDetailedRequiredLinearHistory implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedMergeQueue implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleMergeQueueType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleMergeQueueParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -336,9 +328,7 @@ class RepositoryRuleDetailedMergeQueue implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedRequiredDeployments implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleRequiredDeploymentsType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleRequiredDeploymentsParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -410,7 +400,6 @@ class RepositoryRuleDetailedRequiredDeployments implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedRequiredSignatures implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleRequiredSignaturesType type;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;

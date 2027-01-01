@@ -3,14 +3,10 @@
 
 part of 'git.dart';
 
-// git domain models
 /// Metaproperties for Git author/committer information.
 class GitUser implements SdkJsonModel {
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `date-time`-formatted value serialized in the `date` wire field.
   final String? date;
 
   const GitUser({this.name, this.email, this.date});

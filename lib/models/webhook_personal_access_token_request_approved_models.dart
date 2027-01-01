@@ -3,10 +3,7 @@
 
 part of 'webhook_personal_access_token_request_approved.dart';
 
-// webhook_personal_access_token_request_approved domain models
-/// Typed representation of the `WebhookPersonalAccessTokenRequestApproved` API schema.
 class WebhookPersonalAccessTokenRequestApproved implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookPersonalAccessTokenRequestApprovedAction action;
   /// Details of a Personal Access Token Request.
   final PersonalAccessTokenRequest personalAccessTokenRequest;

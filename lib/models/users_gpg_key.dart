@@ -3,12 +3,8 @@
 
 part of 'users.dart';
 
-// users domain models
-/// Required object value serialized in the `emails[]` wire field.
 class GpgKeyEmailsItem implements SdkJsonModel {
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `boolean` value serialized in the `verified` wire field.
   final bool? verified;
 
   const GpgKeyEmailsItem({this.email, this.verified});
@@ -32,11 +28,8 @@ class GpgKeyEmailsItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `emails[]` wire field.
 class GpgKeySubkeysItemEmailsItem implements SdkJsonModel {
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `boolean` value serialized in the `verified` wire field.
   final bool? verified;
 
   const GpgKeySubkeysItemEmailsItem({this.email, this.verified});
@@ -63,35 +56,20 @@ class GpgKeySubkeysItemEmailsItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `subkeys[]` wire field.
 class GpgKeySubkeysItem implements SdkJsonModel {
-  /// Optional `int64`-formatted value serialized in the `id` wire field.
   final int? id;
-  /// Optional `integer` value serialized in the `primary_key_id` wire field.
   final int? primaryKeyId;
-  /// Optional `string` value serialized in the `key_id` wire field.
   final String? keyId;
-  /// Optional `string` value serialized in the `public_key` wire field.
   final String? publicKey;
-  /// Optional array value serialized in the `emails` wire field.
   final List<GpgKeySubkeysItemEmailsItem>? emails;
-  /// Optional array value serialized in the `subkeys` wire field.
   final List<dynamic>? subkeys;
-  /// Optional `boolean` value serialized in the `can_sign` wire field.
   final bool? canSign;
-  /// Optional `boolean` value serialized in the `can_encrypt_comms` wire field.
   final bool? canEncryptComms;
-  /// Optional `boolean` value serialized in the `can_encrypt_storage` wire field.
   final bool? canEncryptStorage;
-  /// Optional `boolean` value serialized in the `can_certify` wire field.
   final bool? canCertify;
-  /// Optional `string` value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `string` value serialized in the `expires_at` wire field.
   final String? expiresAt;
-  /// Optional `string` value serialized in the `raw_key` wire field.
   final String? rawKey;
-  /// Optional `boolean` value serialized in the `revoked` wire field.
   final bool? revoked;
 
   const GpgKeySubkeysItem({
@@ -203,35 +181,20 @@ class GpgKeySubkeysItem implements SdkJsonModel {
 
 /// A unique encryption key
 class GpgKey implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Required `integer` value serialized in the `primary_key_id` wire field.
   final int? primaryKeyId;
-  /// Required `string` value serialized in the `key_id` wire field.
   final String keyId;
-  /// Required `string` value serialized in the `public_key` wire field.
   final String publicKey;
-  /// Required array value serialized in the `emails` wire field.
   final List<GpgKeyEmailsItem> emails;
-  /// Required array value serialized in the `subkeys` wire field.
   final List<GpgKeySubkeysItem> subkeys;
-  /// Required `boolean` value serialized in the `can_sign` wire field.
   final bool canSign;
-  /// Required `boolean` value serialized in the `can_encrypt_comms` wire field.
   final bool canEncryptComms;
-  /// Required `boolean` value serialized in the `can_encrypt_storage` wire field.
   final bool canEncryptStorage;
-  /// Required `boolean` value serialized in the `can_certify` wire field.
   final bool canCertify;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `expires_at` wire field.
   final String? expiresAt;
-  /// Required `boolean` value serialized in the `revoked` wire field.
   final bool revoked;
-  /// Required `string` value serialized in the `raw_key` wire field.
   final String? rawKey;
 
   const GpgKey({

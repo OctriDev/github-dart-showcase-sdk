@@ -3,16 +3,11 @@
 
 part of 'users.dart';
 
-// users domain models
 /// A public SSH key used to sign Git commits
 class SshSigningKey implements SdkJsonModel {
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
 
   const SshSigningKey({required this.key, required this.id, required this.title, required this.createdAt});

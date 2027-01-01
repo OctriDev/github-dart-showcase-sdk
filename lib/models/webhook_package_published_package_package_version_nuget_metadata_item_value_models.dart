@@ -3,16 +3,10 @@
 
 part of 'webhook_package_published_package_package_version_nuget_metadata_item_value.dart';
 
-// webhook_package_published_package_package_version_nuget_metadata_item_value domain models
-/// Optional object value serialized in the `value` wire field.
 class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject implements SdkJsonModel {
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `branch` wire field.
   final String? branch;
-  /// Optional `string` value serialized in the `commit` wire field.
   final String? commit;
-  /// Optional `string` value serialized in the `type` wire field.
   final String? type;
 
   const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject({

@@ -3,7 +3,6 @@
 
 part of 'issues_issue.dart';
 
-// issues_issue domain models
 sealed class IssueSuggestionTargetValue extends SdkUnion {
   const IssueSuggestionTargetValue();
   factory IssueSuggestionTargetValue.fromJson(Object? json) {

@@ -3,7 +3,6 @@
 
 part of 'shared_issue.dart';
 
-// shared_issue domain models
 /// The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
 class IssueType implements SdkJsonModel {
   /// The unique identifier of the issue type.

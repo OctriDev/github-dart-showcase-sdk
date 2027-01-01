@@ -3,8 +3,6 @@
 
 part of 'code_scanning_code_scanning_autofix.dart';
 
-// code_scanning_code_scanning_autofix domain models
-/// Typed representation of the `CodeScanningAutofix` API schema.
 class CodeScanningAutofix implements SdkJsonModel {
   /// The status of an autofix.
   final CodeScanningAutofixStatus status;
@@ -80,7 +78,6 @@ class CodeScanningAutofixCommits implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CodeScanningAutofixCommitsResponse` API schema.
 class CodeScanningAutofixCommitsResponse implements SdkJsonModel {
   /// The Git reference of target branch for the commit. For more information, see "[Git
   /// References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.

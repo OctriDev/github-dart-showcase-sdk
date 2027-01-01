@@ -3,7 +3,6 @@
 
 part of 'activity.dart';
 
-// activity domain models
 sealed class ActivityListReposStarredByUserResponse extends SdkUnion {
   const ActivityListReposStarredByUserResponse();
   factory ActivityListReposStarredByUserResponse.fromJson(Object? json) {

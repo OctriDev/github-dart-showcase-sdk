@@ -3,106 +3,111 @@
 
 part of 'teams.dart';
 
-// teams domain models
+class TeamOrganizationPlan implements SdkJsonModel {
+  final String name;
+  final int space;
+  final int privateRepos;
+  final int? filledSeats;
+  final int? seats;
+
+  const TeamOrganizationPlan({
+    required this.name,
+    required this.space,
+    required this.privateRepos,
+    this.filledSeats,
+    this.seats,
+  });
+
+  TeamOrganizationPlan Function({
+    String name,
+    int space,
+    int privateRepos,
+    int? filledSeats,
+    int? seats,
+  }) get copyWith => _copyWith;
+
+  TeamOrganizationPlan _copyWith({
+    Object? name = sdkOmittedValue,
+    Object? space = sdkOmittedValue,
+    Object? privateRepos = sdkOmittedValue,
+    Object? filledSeats = sdkOmittedValue,
+    Object? seats = sdkOmittedValue,
+  }) => TeamOrganizationPlan(
+    name: identical(name, sdkOmittedValue) ? this.name : name as String,
+    space: identical(space, sdkOmittedValue) ? this.space : space as int,
+    privateRepos: identical(privateRepos, sdkOmittedValue) ? this.privateRepos : privateRepos as int,
+    filledSeats: identical(filledSeats, sdkOmittedValue) ? this.filledSeats : filledSeats as int?,
+    seats: identical(seats, sdkOmittedValue) ? this.seats : seats as int?,
+  );
+
+  factory TeamOrganizationPlan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TeamOrganizationPlan(
+    name: sdkRequired<String>(json['name'] as String?, 'name'),
+    space: sdkRequired<int>((json['space'] as num?)?.toInt(), 'space'),
+    privateRepos: sdkRequired<int>((json['private_repos'] as num?)?.toInt(), 'private_repos'),
+    filledSeats: (json['filled_seats'] as num?)?.toInt(),
+    seats: (json['seats'] as num?)?.toInt(),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'space': space,
+    'private_repos': privateRepos,
+    if (filledSeats case final value?) 'filled_seats': value,
+    if (seats case final value?) 'seats': value,
+  };
+}
+
 /// Team Organization
 class TeamOrganization implements SdkJsonModel {
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
-  /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `string` value serialized in the `hooks_url` wire field.
   final String hooksUrl;
-  /// Required `string` value serialized in the `issues_url` wire field.
   final String issuesUrl;
-  /// Required `string` value serialized in the `members_url` wire field.
   final String membersUrl;
-  /// Required `string` value serialized in the `public_members_url` wire field.
   final String publicMembersUrl;
-  /// Required `string` value serialized in the `avatar_url` wire field.
   final String avatarUrl;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `company` wire field.
   final String? company;
-  /// Optional `uri`-formatted value serialized in the `blog` wire field.
   final String? blog;
-  /// Optional `string` value serialized in the `location` wire field.
   final String? location;
-  /// Optional `email`-formatted value serialized in the `email` wire field.
   final String? email;
-  /// Optional `string` value serialized in the `twitter_username` wire field.
   final String? twitterUsername;
-  /// Optional `boolean` value serialized in the `is_verified` wire field.
   final bool? isVerified;
-  /// Required `boolean` value serialized in the `has_organization_projects` wire field.
   final bool hasOrganizationProjects;
-  /// Required `boolean` value serialized in the `has_repository_projects` wire field.
   final bool hasRepositoryProjects;
-  /// Required `integer` value serialized in the `public_repos` wire field.
   final int publicRepos;
-  /// Required `integer` value serialized in the `public_gists` wire field.
   final int publicGists;
-  /// Required `integer` value serialized in the `followers` wire field.
   final int followers;
-  /// Required `integer` value serialized in the `following` wire field.
   final int following;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Optional `integer` value serialized in the `total_private_repos` wire field.
   final int? totalPrivateRepos;
-  /// Optional `integer` value serialized in the `owned_private_repos` wire field.
   final int? ownedPrivateRepos;
-  /// Optional `integer` value serialized in the `private_gists` wire field.
   final int? privateGists;
-  /// Optional `integer` value serialized in the `disk_usage` wire field.
   final int? diskUsage;
-  /// Optional `integer` value serialized in the `collaborators` wire field.
   final int? collaborators;
-  /// Optional `email`-formatted value serialized in the `billing_email` wire field.
   final String? billingEmail;
-  /// Optional object value serialized in the `plan` wire field.
   final TeamOrganizationPlan? plan;
-  /// Optional `string` value serialized in the `default_repository_permission` wire field.
   final String? defaultRepositoryPermission;
-  /// Optional `boolean` value serialized in the `members_can_create_repositories` wire field.
   final bool? membersCanCreateRepositories;
-  /// Optional `boolean` value serialized in the `two_factor_requirement_enabled` wire field.
   final bool? twoFactorRequirementEnabled;
-  /// Optional `string` value serialized in the `members_allowed_repository_creation_type` wire field.
   final String? membersAllowedRepositoryCreationType;
-  /// Optional `boolean` value serialized in the `members_can_create_public_repositories` wire field.
   final bool? membersCanCreatePublicRepositories;
-  /// Optional `boolean` value serialized in the `members_can_create_private_repositories` wire field.
   final bool? membersCanCreatePrivateRepositories;
-  /// Optional `boolean` value serialized in the `members_can_create_internal_repositories` wire field.
   final bool? membersCanCreateInternalRepositories;
-  /// Optional `boolean` value serialized in the `members_can_create_pages` wire field.
   final bool? membersCanCreatePages;
-  /// Optional `boolean` value serialized in the `members_can_create_public_pages` wire field.
   final bool? membersCanCreatePublicPages;
-  /// Optional `boolean` value serialized in the `members_can_create_private_pages` wire field.
   final bool? membersCanCreatePrivatePages;
-  /// Optional `boolean` value serialized in the `members_can_fork_private_repositories` wire field.
   final bool? membersCanForkPrivateRepositories;
-  /// Optional `boolean` value serialized in the `web_commit_signoff_required` wire field.
   final bool? webCommitSignoffRequired;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `date-time`-formatted value serialized in the `archived_at` wire field.
   final String? archivedAt;
 
   const TeamOrganization({

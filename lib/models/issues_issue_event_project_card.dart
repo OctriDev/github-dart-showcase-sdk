@@ -3,20 +3,13 @@
 
 part of 'issues_issue.dart';
 
-// issues_issue domain models
 /// Issue Event Project Card
 class IssueEventProjectCard implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `uri`-formatted value serialized in the `project_url` wire field.
   final String projectUrl;
-  /// Required `integer` value serialized in the `project_id` wire field.
   final int projectId;
-  /// Required `string` value serialized in the `column_name` wire field.
   final String columnName;
-  /// Optional `string` value serialized in the `previous_column_name` wire field.
   final String? previousColumnName;
 
   const IssueEventProjectCard({

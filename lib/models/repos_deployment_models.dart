@@ -3,12 +3,10 @@
 
 part of 'repos_deployment.dart';
 
-// repos_deployment domain models
 /// Details of a deployment branch or tag policy.
 class DeploymentBranchPolicy implements SdkJsonModel {
   /// The unique identifier of the branch or tag policy.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
   /// The name pattern that branches or tags must match in order to deploy to the environment.
   final String? name;
@@ -52,7 +50,6 @@ class DeploymentBranchPolicy implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DeploymentBranchPolicyNamePattern` API schema.
 class DeploymentBranchPolicyNamePattern implements SdkJsonModel {
   /// The name pattern that branches must match in order to deploy to the environment.
   /// Wildcard characters will not match `/`. For example, to match branches that begin with `release/` and contain an
@@ -80,7 +77,6 @@ class DeploymentBranchPolicyNamePattern implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DeploymentBranchPolicyNamePatternWithType` API schema.
 class DeploymentBranchPolicyNamePatternWithType implements SdkJsonModel {
   /// The name pattern that branches or tags must match in order to deploy to the environment.
   /// Wildcard characters will not match `/`. For example, to match branches that begin with `release/` and contain an
@@ -217,11 +213,8 @@ class DeploymentProtectionRule implements SdkJsonModel {
 
 /// The status of a deployment.
 class DeploymentStatus implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// The state of the status.
   final DeploymentStatusState state;
@@ -233,13 +226,9 @@ class DeploymentStatus implements SdkJsonModel {
   final String? environment;
   /// Closing down notice: the URL to associate with this status.
   final String targetUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `deployment_url` wire field.
   final String deploymentUrl;
-  /// Required `uri`-formatted value serialized in the `repository_url` wire field.
   final String repositoryUrl;
   /// The URL for accessing your environment.
   final String? environmentUrl;

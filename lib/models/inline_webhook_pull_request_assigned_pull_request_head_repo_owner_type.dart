@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAssignedPullRequestHeadRepoOwnerType {
 
   final String value;
@@ -113,7 +112,6 @@ final class WebhookPullRequestAssignedPullRequestHeadRepoSquashMergeCommitTitle 
 
 }
 
-/// Required enumerated value serialized in the `visibility` wire field.
 final class WebhookPullRequestAssignedPullRequestHeadRepoVisibility {
 
   final String value;
@@ -139,7 +137,6 @@ final class WebhookPullRequestAssignedPullRequestHeadRepoVisibility {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAssignedPullRequestHeadUserType {
 
   final String value;
@@ -164,7 +161,6 @@ final class WebhookPullRequestAssignedPullRequestHeadUserType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAssignedPullRequestMergedByType {
 
   final String value;
@@ -189,7 +185,6 @@ final class WebhookPullRequestAssignedPullRequestMergedByType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAssignedPullRequestMilestoneCreatorType {
 
   final String value;
@@ -241,7 +236,6 @@ final class WebhookPullRequestAssignedPullRequestMilestoneState {
 
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAssignedPullRequestRequestedTeamsItemParentPrivacy {
 
   final String value;
@@ -267,7 +261,6 @@ final class WebhookPullRequestAssignedPullRequestRequestedTeamsItemParentPrivacy
 
 }
 
-/// Optional enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAssignedPullRequestRequestedTeamsItemPrivacy {
 
   final String value;

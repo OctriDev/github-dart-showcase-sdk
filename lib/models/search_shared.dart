@@ -3,7 +3,6 @@
 
 part of 'search.dart';
 
-// search domain models
 final class SearchCommitsOrder {
 
   final String value;
@@ -25,11 +24,8 @@ final class SearchCommitsOrder {
 
 }
 
-/// Required object value serialized in the `matches[]` wire field.
 class SearchResultTextMatchesItemMatchesItem implements SdkJsonModel {
-  /// Optional `string` value serialized in the `text` wire field.
   final String? text;
-  /// Optional array value serialized in the `indices` wire field.
   final List<int>? indices;
 
   const SearchResultTextMatchesItemMatchesItem({this.text, this.indices});
@@ -57,17 +53,11 @@ class SearchResultTextMatchesItemMatchesItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `text_matches[]` wire field.
 class SearchResultTextMatchesItem implements SdkJsonModel {
-  /// Optional `string` value serialized in the `object_url` wire field.
   final String? objectUrl;
-  /// Optional `string` value serialized in the `object_type` wire field.
   final String? objectType;
-  /// Optional `string` value serialized in the `property` wire field.
   final String? property;
-  /// Optional `string` value serialized in the `fragment` wire field.
   final String? fragment;
-  /// Optional array value serialized in the `matches` wire field.
   final List<SearchResultTextMatchesItemMatchesItem>? matches;
 
   const SearchResultTextMatchesItem({this.objectUrl, this.objectType, this.property, this.fragment, this.matches});

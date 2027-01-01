@@ -3,20 +3,12 @@
 
 part of 'webhook_projects_v2_item_edited_changes.dart';
 
-// webhook_projects_v2_item_edited_changes domain models
-/// Required object value serialized in the `field_value` wire field.
 class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue implements SdkJsonModel {
-  /// Optional `string` value serialized in the `field_node_id` wire field.
   final String? fieldNodeId;
-  /// Optional `string` value serialized in the `field_type` wire field.
   final String? fieldType;
-  /// Optional `string` value serialized in the `field_name` wire field.
   final String? fieldName;
-  /// Optional `integer` value serialized in the `project_number` wire field.
   final int? projectNumber;
-  /// Optional API value serialized in the `from` wire field.
   final WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom? from;
-  /// Optional API value serialized in the `to` wire field.
   final WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo? to;
 
   const WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue({
@@ -79,9 +71,7 @@ class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue implements SdkJ
   };
 }
 
-/// Optional object value serialized in the `changes` wire field.
 class WebhookProjectsV2ItemEditedChangesWithFieldValue implements SdkJsonModel {
-  /// Required object value serialized in the `field_value` wire field.
   final WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue fieldValue;
 
   const WebhookProjectsV2ItemEditedChangesWithFieldValue({required this.fieldValue});
@@ -115,11 +105,8 @@ class WebhookProjectsV2ItemEditedChangesWithFieldValue implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `body` wire field.
 class WebhookProjectsV2ItemEditedChangesWithBodyBody implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
-  /// Optional `string` value serialized in the `to` wire field.
   final String? to;
 
   const WebhookProjectsV2ItemEditedChangesWithBodyBody({this.from, this.to});
@@ -147,9 +134,7 @@ class WebhookProjectsV2ItemEditedChangesWithBodyBody implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `changes` wire field.
 class WebhookProjectsV2ItemEditedChangesWithBody implements SdkJsonModel {
-  /// Required object value serialized in the `body` wire field.
   final WebhookProjectsV2ItemEditedChangesWithBodyBody body;
 
   const WebhookProjectsV2ItemEditedChangesWithBody({required this.body});
@@ -184,27 +169,16 @@ sealed class WebhookProjectsV2ItemEditedChanges extends SdkUnion {
   const WebhookProjectsV2ItemEditedChanges();
   factory WebhookProjectsV2ItemEditedChanges.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = WebhookProjectsV2ItemEditedChangesWithFieldValue.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return WebhookProjectsV2ItemEditedChangesWithFieldValueModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = WebhookProjectsV2ItemEditedChangesWithBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return WebhookProjectsV2ItemEditedChangesWithBodyModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<WebhookProjectsV2ItemEditedChanges>(json, [
+        () => WebhookProjectsV2ItemEditedChangesWithFieldValueModel(
+          WebhookProjectsV2ItemEditedChangesWithFieldValue.fromJson(json)
+        ),
+        () => WebhookProjectsV2ItemEditedChangesWithBodyModel(
+          WebhookProjectsV2ItemEditedChangesWithBody.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return WebhookProjectsV2ItemEditedChangesWithFieldValueModel(
-        WebhookProjectsV2ItemEditedChangesWithFieldValue.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return WebhookProjectsV2ItemEditedChangesWithBodyModel(
-        WebhookProjectsV2ItemEditedChangesWithBody.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for WebhookProjectsV2ItemEditedChanges");
   }
 }

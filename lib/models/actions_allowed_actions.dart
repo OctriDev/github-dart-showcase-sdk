@@ -3,7 +3,6 @@
 
 part of 'actions.dart';
 
-// actions domain models
 /// The permissions policy that controls the actions and reusable workflows that are allowed to run.
 final class AllowedActions {
 

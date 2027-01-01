@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleUpdateParameters implements SdkJsonModel {
   /// Branch can pull changes from its upstream repository
   final bool updateAllowsFetchAndMerge;
@@ -38,9 +36,7 @@ class RepositoryRuleUpdateParameters implements SdkJsonModel {
 
 /// Only allow users with bypass permission to update matching refs.
 class RepositoryRuleUpdate implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleUpdateType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleUpdateParameters? parameters;
 
   const RepositoryRuleUpdate({required this.type, this.parameters});

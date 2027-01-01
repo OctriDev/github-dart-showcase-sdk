@@ -1965,6 +1965,7 @@ class OrgsNamespace {
   /// instead.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<List<TeamSimple>> listSecurityManagerTeams(
       {required String org, RequestOptions? requestOptions}) async {
     return orgs_methods.orgsListSecurityManagerTeams(_config, org: org, requestOptions: requestOptions);
@@ -1975,6 +1976,7 @@ class OrgsNamespace {
   /// instead.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> addSecurityManagerTeam(
       {required String org,
       required String teamSlug,
@@ -1992,6 +1994,7 @@ class OrgsNamespace {
   /// instead.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> removeSecurityManagerTeam(
       {required String org,
       required String teamSlug,
@@ -2103,6 +2106,7 @@ class OrgsNamespace {
   /// scopes to use this endpoint.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> enableOrDisableSecurityProductOnAllOrgRepos(
       {required String org,
       required OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct securityProduct,

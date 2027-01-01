@@ -3,10 +3,7 @@
 
 part of 'webhook_project_card_created.dart';
 
-// webhook_project_card_created domain models
-/// Typed representation of the `WebhookProjectCardCreated` API schema.
 class WebhookProjectCardCreated implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectCardCreatedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -20,7 +17,6 @@ class WebhookProjectCardCreated implements SdkJsonModel {
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
-  /// Required object value serialized in the `project_card` wire field.
   final WebhooksProjectCard projectCard;
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.

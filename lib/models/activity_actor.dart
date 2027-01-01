@@ -3,20 +3,13 @@
 
 part of 'activity.dart';
 
-// activity domain models
 /// Actor
 class Actor implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `display_login` wire field.
   final String? displayLogin;
-  /// Required `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String avatarUrl;
 
   const Actor({

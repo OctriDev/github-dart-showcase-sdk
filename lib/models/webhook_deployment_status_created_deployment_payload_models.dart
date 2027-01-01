@@ -3,7 +3,6 @@
 
 part of 'webhook_deployment_status_created_deployment_payload.dart';
 
-// webhook_deployment_status_created_deployment_payload domain models
 sealed class WebhookDeploymentStatusCreatedDeploymentPayload extends SdkUnion {
   const WebhookDeploymentStatusCreatedDeploymentPayload();
   factory WebhookDeploymentStatusCreatedDeploymentPayload.fromJson(Object? json) {

@@ -3,10 +3,7 @@
 
 part of 'pulls.dart';
 
-// pulls domain models
-/// Required object value serialized in the `html` wire field.
 class PullRequestReviewLinksHtml implements SdkJsonModel {
-  /// Required `string` value serialized in the `href` wire field.
   final String href;
 
   const PullRequestReviewLinksHtml({required this.href});
@@ -27,9 +24,7 @@ class PullRequestReviewLinksHtml implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `pull_request` wire field.
 class PullRequestReviewLinksPullRequest implements SdkJsonModel {
-  /// Required `string` value serialized in the `href` wire field.
   final String href;
 
   const PullRequestReviewLinksPullRequest({required this.href});
@@ -51,11 +46,8 @@ class PullRequestReviewLinksPullRequest implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class PullRequestReviewLinks implements SdkJsonModel {
-  /// Required object value serialized in the `html` wire field.
   final PullRequestReviewLinksHtml html;
-  /// Required object value serialized in the `pull_request` wire field.
   final PullRequestReviewLinksPullRequest pullRequest;
 
   const PullRequestReviewLinks({required this.html, required this.pullRequest});
@@ -100,28 +92,20 @@ class PullRequestReviewLinks implements SdkJsonModel {
 class PullRequestReview implements SdkJsonModel {
   /// Unique identifier of the review
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// A GitHub user.
   final NullableSimpleUser? user;
   /// The text of the review.
   final String body;
-  /// Required `string` value serialized in the `state` wire field.
   final String state;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `pull_request_url` wire field.
   final String pullRequestUrl;
-  /// Required object value serialized in the `_links` wire field.
   final PullRequestReviewLinks links;
-  /// Optional `date-time`-formatted value serialized in the `submitted_at` wire field.
   final String? submittedAt;
   /// A commit SHA for the review. If the commit object was garbage collected or forcibly deleted, then it no longer
   /// exists in Git and this value will be `null`.
   final String? commitId;
-  /// Optional `string` value serialized in the `body_html` wire field.
   final String? bodyHtml;
-  /// Optional `string` value serialized in the `body_text` wire field.
   final String? bodyText;
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;

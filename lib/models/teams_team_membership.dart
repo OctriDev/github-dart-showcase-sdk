@@ -3,10 +3,8 @@
 
 part of 'teams.dart';
 
-// teams domain models
 /// Team Membership
 class TeamMembership implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
   /// The role of the user in the team.
   final TeamMembershipRole role;

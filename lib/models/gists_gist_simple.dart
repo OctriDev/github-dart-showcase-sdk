@@ -3,52 +3,31 @@
 
 part of 'gists.dart';
 
-// gists domain models
 /// Gist Simple
 class GistSimple implements SdkJsonModel {
-  /// Optional array value serialized in the `forks` wire field.
   final List<GistSimpleForksItem>? forks;
-  /// Optional array value serialized in the `history` wire field.
   final List<GistHistory>? history;
   /// Gist
   final GistSimpleForkOf? forkOf;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `forks_url` wire field.
   final String? forksUrl;
-  /// Optional `string` value serialized in the `commits_url` wire field.
   final String? commitsUrl;
-  /// Optional `string` value serialized in the `id` wire field.
   final String? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `string` value serialized in the `git_pull_url` wire field.
   final String? gitPullUrl;
-  /// Optional `string` value serialized in the `git_push_url` wire field.
   final String? gitPushUrl;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional object value serialized in the `files` wire field.
   final Map<String, GistSimpleFilesValue?>? files;
-  /// Optional `boolean` value serialized in the `public` wire field.
   final bool? public;
-  /// Optional `string` value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `string` value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `integer` value serialized in the `comments` wire field.
   final int? comments;
-  /// Optional `boolean` value serialized in the `comments_enabled` wire field.
   final bool? commentsEnabled;
-  /// Optional `string` value serialized in the `user` wire field.
   final String? user;
-  /// Optional `string` value serialized in the `comments_url` wire field.
   final String? commentsUrl;
   /// A GitHub user.
   final SimpleUser? owner;
-  /// Optional `boolean` value serialized in the `truncated` wire field.
   final bool? truncated;
 
   const GistSimple({

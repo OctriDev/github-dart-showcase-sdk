@@ -3,58 +3,31 @@
 
 part of 'webhook_package_updated.dart';
 
-// webhook_package_updated domain models
-/// Required object value serialized in the `package_version` wire field.
 class WebhookPackageUpdatedPackagePackageVersion implements SdkJsonModel {
-  /// Required object value serialized in the `author` wire field.
   final WebhookPackageUpdatedPackagePackageVersionAuthor? author;
-  /// Required `string` value serialized in the `body` wire field.
   final String body;
-  /// Required `string` value serialized in the `body_html` wire field.
   final String bodyHtml;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `description` wire field.
   final String description;
-  /// Optional array value serialized in the `docker_metadata` wire field.
   final List<WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem>? dockerMetadata;
-  /// Optional `boolean` value serialized in the `draft` wire field.
   final bool? draft;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `installation_command` wire field.
   final String installationCommand;
-  /// Optional `string` value serialized in the `manifest` wire field.
   final String? manifest;
-  /// Required array value serialized in the `metadata` wire field.
   final List<Map<String, Object?>> metadata;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required array value serialized in the `package_files` wire field.
   final List<WebhookPackageUpdatedPackagePackageVersionPackageFilesItem> packageFiles;
-  /// Optional `string` value serialized in the `package_url` wire field.
   final String? packageUrl;
-  /// Optional `boolean` value serialized in the `prerelease` wire field.
   final bool? prerelease;
-  /// Optional object value serialized in the `release` wire field.
   final WebhookPackageUpdatedPackagePackageVersionRelease? release;
-  /// Optional array value serialized in the `rubygems_metadata` wire field.
   final List<WebhookRubygemsMetadata>? rubygemsMetadata;
-  /// Optional `uri`-formatted value serialized in the `source_url` wire field.
   final String? sourceUrl;
-  /// Required `string` value serialized in the `summary` wire field.
   final String summary;
-  /// Optional `string` value serialized in the `tag_name` wire field.
   final String? tagName;
-  /// Required `string` value serialized in the `target_commitish` wire field.
   final String targetCommitish;
-  /// Required `string` value serialized in the `target_oid` wire field.
   final String targetOid;
-  /// Required `string` value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `string` value serialized in the `version` wire field.
   final String version;
 
   const WebhookPackageUpdatedPackagePackageVersion({
@@ -254,17 +227,11 @@ class WebhookPackageUpdatedPackagePackageVersion implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `registry` wire field.
 class WebhookPackageUpdatedPackageRegistry implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `about_url` wire field.
   final String aboutUrl;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `vendor` wire field.
   final String vendor;
 
   const WebhookPackageUpdatedPackageRegistry({
@@ -318,29 +285,17 @@ class WebhookPackageUpdatedPackageRegistry implements SdkJsonModel {
 
 /// Information about the package.
 class WebhookPackageUpdatedPackage implements SdkJsonModel {
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `string` value serialized in the `ecosystem` wire field.
   final String ecosystem;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `namespace` wire field.
   final String namespace;
-  /// Required object value serialized in the `owner` wire field.
   final WebhookPackageUpdatedPackageOwner? owner;
-  /// Required `string` value serialized in the `package_type` wire field.
   final String packageType;
-  /// Required object value serialized in the `package_version` wire field.
   final WebhookPackageUpdatedPackagePackageVersion packageVersion;
-  /// Required object value serialized in the `registry` wire field.
   final WebhookPackageUpdatedPackageRegistry? registry;
-  /// Required `string` value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const WebhookPackageUpdatedPackage({
@@ -435,5 +390,105 @@ class WebhookPackageUpdatedPackage implements SdkJsonModel {
     'package_version': packageVersion.toJson(),
     'registry': registry?.toJson(),
     'updated_at': updatedAt,
+  };
+}
+
+class WebhookPackageUpdated implements SdkJsonModel {
+  final WebhookPackageUpdatedAction action;
+  /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
+  /// on an enterprise account or an organization that's part of an enterprise account. For more information,
+  /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
+  final EnterpriseWebhooks? enterprise;
+  /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
+  /// for and sent to a GitHub App. For more information,
+  /// see "[Using webhooks with GitHub
+  /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
+  final SimpleInstallation? installation;
+  /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
+  /// organization, or when the event occurs from activity in a repository owned by an organization.
+  final OrganizationSimpleWebhooks? organization;
+  /// Information about the package.
+  final WebhookPackageUpdatedPackage package;
+  /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
+  /// when the event occurs from activity in a repository.
+  final RepositoryWebhooks repository;
+  /// A GitHub user.
+  final SimpleUser sender;
+
+  const WebhookPackageUpdated({
+    required this.action,
+    this.enterprise,
+    this.installation,
+    this.organization,
+    required this.package,
+    required this.repository,
+    required this.sender,
+  });
+
+  WebhookPackageUpdated Function({
+    WebhookPackageUpdatedAction action,
+    EnterpriseWebhooks? enterprise,
+    SimpleInstallation? installation,
+    OrganizationSimpleWebhooks? organization,
+    WebhookPackageUpdatedPackage package,
+    RepositoryWebhooks repository,
+    SimpleUser sender,
+  }) get copyWith => _copyWith;
+
+  WebhookPackageUpdated _copyWith({
+    Object? action = sdkOmittedValue,
+    Object? enterprise = sdkOmittedValue,
+    Object? installation = sdkOmittedValue,
+    Object? organization = sdkOmittedValue,
+    Object? package = sdkOmittedValue,
+    Object? repository = sdkOmittedValue,
+    Object? sender = sdkOmittedValue,
+  }) => WebhookPackageUpdated(
+    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookPackageUpdatedAction,
+    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
+    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
+    organization: identical(
+      organization,
+      sdkOmittedValue,
+    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
+    package: identical(package, sdkOmittedValue) ? this.package : package as WebhookPackageUpdatedPackage,
+    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
+    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
+  );
+
+  factory WebhookPackageUpdated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookPackageUpdated(
+    action: sdkRequired<WebhookPackageUpdatedAction>(
+      json['action'] != null ? WebhookPackageUpdatedAction.fromJson(json['action'] as String) : null,
+      'action',
+    ),
+    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
+      json['enterprise'] as Map<String, dynamic>
+    ) : null,
+    installation: json['installation'] != null ? SimpleInstallation.fromJson(
+      json['installation'] as Map<String, dynamic>
+    ) : null,
+    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
+      json['organization'] as Map<String, dynamic>
+    ) : null,
+    package: sdkRequired<WebhookPackageUpdatedPackage>(json['package'] != null ? WebhookPackageUpdatedPackage.fromJson(json['package'] as Map<String, dynamic>) : null, 'package'),
+    repository: sdkRequired<RepositoryWebhooks>(
+      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
+      'repository',
+    ),
+    sender: sdkRequired<SimpleUser>(
+      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
+      'sender',
+    ),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'action': action.toJson(),
+    if (enterprise case final value?) 'enterprise': value.toJson(),
+    if (installation case final value?) 'installation': value.toJson(),
+    if (organization case final value?) 'organization': value.toJson(),
+    'package': package.toJson(),
+    'repository': repository.toJson(),
+    'sender': sender.toJson(),
   };
 }

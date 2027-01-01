@@ -3,20 +3,12 @@
 
 part of 'git.dart';
 
-// git domain models
-/// Required object value serialized in the `tree[]` wire field.
 class GitTreeTreeItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `string` value serialized in the `mode` wire field.
   final String mode;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Optional `integer` value serialized in the `size` wire field.
   final int? size;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
 
   const GitTreeTreeItem({
@@ -75,11 +67,8 @@ class GitTreeTreeItem implements SdkJsonModel {
 
 /// The hierarchy between files in a Git repository.
 class GitTree implements SdkJsonModel {
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Required `boolean` value serialized in the `truncated` wire field.
   final bool truncated;
   /// Objects specifying a tree structure
   final List<GitTreeTreeItem> tree;

@@ -32,7 +32,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoSquashMergeCom
 
 }
 
-/// Required enumerated value serialized in the `visibility` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoVisibility {
 
   final String value;
@@ -58,7 +57,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoVisibility {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestHeadUserType {
 
   final String value;
@@ -84,7 +82,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestHeadUserType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestMergedByType {
 
   final String value;
@@ -110,7 +107,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestMergedByType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestMilestoneCreatorType {
 
   final String value;
@@ -161,7 +157,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestMilestoneState {
 
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestRequestedTeamsItemParentPrivacy {
 
   final String value;
@@ -187,7 +182,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestRequestedTeamsItemPare
 
 }
 
-/// Optional enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestRequestedTeamsItemPrivacy {
 
   final String value;
@@ -238,7 +232,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestState {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestUserType {
 
   final String value;
@@ -265,7 +258,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestUserType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestRequestedReviewersItemUserType {
 
   final String value;
@@ -292,7 +284,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestRequestedReviewersItem
 
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestRequestedReviewersItemTeamParentPrivacy {
 
   final String value;

@@ -3,14 +3,9 @@
 
 part of 'gists.dart';
 
-// gists domain models
-/// Optional object value serialized in the `block` wire field.
 class ForbiddenGistBlock implements SdkJsonModel {
-  /// Optional `string` value serialized in the `reason` wire field.
   final String? reason;
-  /// Optional `string` value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
 
   const ForbiddenGistBlock({this.reason, this.createdAt, this.htmlUrl});
@@ -41,13 +36,9 @@ class ForbiddenGistBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ForbiddenGist` API schema.
 class ForbiddenGist implements SdkJsonModel {
-  /// Optional object value serialized in the `block` wire field.
   final ForbiddenGistBlock? block;
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Optional `string` value serialized in the `documentation_url` wire field.
   final String? documentationUrl;
 
   const ForbiddenGist({this.block, this.message, this.documentationUrl});

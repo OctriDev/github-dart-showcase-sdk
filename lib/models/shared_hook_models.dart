@@ -3,8 +3,6 @@
 
 part of 'shared_hook.dart';
 
-// shared_hook domain models
-/// Required object value serialized in the `request` wire field.
 class HookDeliveryRequest implements SdkJsonModel {
   /// The request headers sent with the webhook delivery.
   final Map<String, Object?>? headers;
@@ -42,7 +40,6 @@ class HookDeliveryRequest implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `response` wire field.
 class HookDeliveryResponse implements SdkJsonModel {
   /// The response headers received when the delivery was made.
   final Map<String, Object?>? headers;
@@ -103,9 +100,7 @@ class HookDelivery implements SdkJsonModel {
   final String? throttledAt;
   /// The URL target of the delivery.
   final String? url;
-  /// Required object value serialized in the `request` wire field.
   final HookDeliveryRequest request;
-  /// Required object value serialized in the `response` wire field.
   final HookDeliveryResponse response;
 
   const HookDelivery({

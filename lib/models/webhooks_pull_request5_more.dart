@@ -3,106 +3,64 @@
 
 part of 'webhooks_pull_request5.dart';
 
-// webhooks_pull_request5 domain models
-/// Typed representation of the `WebhooksPullRequest5` API schema.
 class WebhooksPullRequest5 implements SdkJsonModel {
-  /// Required object value serialized in the `_links` wire field.
   final WebhooksPullRequest5Links links;
-  /// Required enumerated value serialized in the `active_lock_reason` wire field.
   final WebhooksPullRequest5ActiveLockReason? activeLockReason;
-  /// Optional `integer` value serialized in the `additions` wire field.
   final int? additions;
-  /// Required object value serialized in the `assignee` wire field.
   final WebhooksPullRequest5Assignee? assignee;
-  /// Required array value serialized in the `assignees` wire field.
   final List<WebhooksPullRequest5AssigneesItem?> assignees;
   /// How the author is associated with the repository.
   final WebhooksPullRequest5AuthorAssociation authorAssociation;
   /// The status of auto merging a pull request.
   final WebhooksPullRequest5AutoMerge? autoMerge;
-  /// Required object value serialized in the `base` wire field.
   final WebhooksPullRequest5Base base;
-  /// Required `string` value serialized in the `body` wire field.
   final String? body;
-  /// Optional `integer` value serialized in the `changed_files` wire field.
   final int? changedFiles;
-  /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
   final String? closedAt;
-  /// Optional `integer` value serialized in the `comments` wire field.
   final int? comments;
-  /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Optional `integer` value serialized in the `commits` wire field.
   final int? commits;
-  /// Required `uri`-formatted value serialized in the `commits_url` wire field.
   final String commitsUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Optional `integer` value serialized in the `deletions` wire field.
   final int? deletions;
-  /// Required `uri`-formatted value serialized in the `diff_url` wire field.
   final String diffUrl;
   /// Indicates whether or not the pull request is a draft.
   final bool draft;
-  /// Required object value serialized in the `head` wire field.
   final WebhooksPullRequest5Head head;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `uri`-formatted value serialized in the `issue_url` wire field.
   final String issueUrl;
-  /// Required array value serialized in the `labels` wire field.
   final List<WebhooksPullRequest5LabelsItem> labels;
-  /// Required `boolean` value serialized in the `locked` wire field.
   final bool locked;
   /// Indicates whether maintainers can modify the pull request.
   final bool? maintainerCanModify;
-  /// Required `string` value serialized in the `merge_commit_sha` wire field.
   final String? mergeCommitSha;
-  /// Optional `boolean` value serialized in the `mergeable` wire field.
   final bool? mergeable;
-  /// Optional `string` value serialized in the `mergeable_state` wire field.
   final String? mergeableState;
-  /// Optional `boolean` value serialized in the `merged` wire field.
   final bool? merged;
-  /// Required `date-time`-formatted value serialized in the `merged_at` wire field.
   final String? mergedAt;
-  /// Optional object value serialized in the `merged_by` wire field.
   final WebhooksPullRequest5MergedBy? mergedBy;
   /// A collection of related issues and pull requests.
   final WebhooksPullRequest5Milestone? milestone;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// Number uniquely identifying the pull request within its repository.
   final int number;
-  /// Required `uri`-formatted value serialized in the `patch_url` wire field.
   final String patchUrl;
-  /// Optional `boolean` value serialized in the `rebaseable` wire field.
   final bool? rebaseable;
-  /// Required array value serialized in the `requested_reviewers` wire field.
   final List<WebhooksPullRequest5RequestedReviewersItem?> requestedReviewers;
-  /// Required array value serialized in the `requested_teams` wire field.
   final List<WebhooksPullRequest5RequestedTeamsItem> requestedTeams;
-  /// Required `uri-template`-formatted value serialized in the `review_comment_url` wire field.
   final String reviewCommentUrl;
-  /// Optional `integer` value serialized in the `review_comments` wire field.
   final int? reviewComments;
-  /// Required `uri`-formatted value serialized in the `review_comments_url` wire field.
   final String reviewCommentsUrl;
   /// The stack information associated with a pull request.
   final PullRequestStack? stack;
   /// State of this Pull Request. Either `open` or `closed`.
   final WebhooksPullRequest5State state;
-  /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
   final String statusesUrl;
   /// The title of the pull request.
   final String title;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required object value serialized in the `user` wire field.
   final WebhooksPullRequest5User? user;
 
   const WebhooksPullRequest5({

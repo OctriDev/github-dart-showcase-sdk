@@ -14,12 +14,10 @@ import '../types.dart';
 /// [org] The organization name. The name is not case sensitive.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [direction] The direction to sort the results by.
 /// [state] If specified, only campaigns with this state will be returned.
 /// [sort] The property by which to sort the results.
@@ -52,7 +50,6 @@ Future<List<CampaignSummary>> campaignsListOrgCampaigns(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Create a campaign for an organization. The authenticated user must be an owner or security manager for the
 /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
@@ -123,7 +120,6 @@ Future<CampaignSummary> campaignsCreateCampaign(ClientConfig config,
       .data;
 }
 
-
 /// Gets a campaign for an organization. The authenticated user must be an owner or security manager for the
 /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
 /// scope to use this endpoint.
@@ -136,7 +132,7 @@ Future<CampaignSummary> campaignsGetCampaignSummary(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CampaignSummary>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/campaigns'
-'/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
+              '/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
           config: config,
           operationId: 'campaignsGetCampaignSummary',
           fromJsonRaw: (value) => CampaignSummary.fromJson(value as Map<String, dynamic>),
@@ -148,7 +144,6 @@ Future<CampaignSummary> campaignsGetCampaignSummary(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates a campaign in an organization. The authenticated user must be an owner or security manager for the
 /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
@@ -197,7 +192,7 @@ Future<CampaignSummary> campaignsUpdateCampaign(ClientConfig config,
 
   return (await sdkRequest<CampaignSummary>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/campaigns'
-'/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
+              '/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -220,7 +215,6 @@ Future<CampaignSummary> campaignsUpdateCampaign(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a campaign in an organization. The authenticated user must be an owner or security manager for the
 /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
 /// scope to use this endpoint.
@@ -233,7 +227,7 @@ Future<void> campaignsDeleteCampaign(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/campaigns'
-'/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
+              '/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'campaignsDeleteCampaign',

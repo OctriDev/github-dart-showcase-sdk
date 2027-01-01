@@ -3,7 +3,6 @@
 
 part of 'repos.dart';
 
-// repos domain models
 /// A GitHub App that is providing a custom deployment protection rule.
 class CustomDeploymentRuleApp implements SdkJsonModel {
   /// The unique identifier of the deployment protection rule integration.

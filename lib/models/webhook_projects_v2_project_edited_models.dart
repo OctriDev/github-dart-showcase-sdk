@@ -3,12 +3,8 @@
 
 part of 'webhook_projects_v2_project_edited.dart';
 
-// webhook_projects_v2_project_edited domain models
-/// Optional object value serialized in the `description` wire field.
 class WebhookProjectsV2ProjectEditedChangesDescription implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
-  /// Optional `string` value serialized in the `to` wire field.
   final String? to;
 
   const WebhookProjectsV2ProjectEditedChangesDescription({this.from, this.to});
@@ -36,11 +32,8 @@ class WebhookProjectsV2ProjectEditedChangesDescription implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `public` wire field.
 class WebhookProjectsV2ProjectEditedChangesPublic implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `from` wire field.
   final bool? from;
-  /// Optional `boolean` value serialized in the `to` wire field.
   final bool? to;
 
   const WebhookProjectsV2ProjectEditedChangesPublic({this.from, this.to});
@@ -68,11 +61,8 @@ class WebhookProjectsV2ProjectEditedChangesPublic implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `short_description` wire field.
 class WebhookProjectsV2ProjectEditedChangesShortDescription implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
-  /// Optional `string` value serialized in the `to` wire field.
   final String? to;
 
   const WebhookProjectsV2ProjectEditedChangesShortDescription({this.from, this.to});
@@ -100,11 +90,8 @@ class WebhookProjectsV2ProjectEditedChangesShortDescription implements SdkJsonMo
   };
 }
 
-/// Optional object value serialized in the `title` wire field.
 class WebhookProjectsV2ProjectEditedChangesTitle implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
-  /// Optional `string` value serialized in the `to` wire field.
   final String? to;
 
   const WebhookProjectsV2ProjectEditedChangesTitle({this.from, this.to});
@@ -132,15 +119,10 @@ class WebhookProjectsV2ProjectEditedChangesTitle implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `changes` wire field.
 class WebhookProjectsV2ProjectEditedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `description` wire field.
   final WebhookProjectsV2ProjectEditedChangesDescription? description;
-  /// Optional object value serialized in the `public` wire field.
   final WebhookProjectsV2ProjectEditedChangesPublic? public;
-  /// Optional object value serialized in the `short_description` wire field.
   final WebhookProjectsV2ProjectEditedChangesShortDescription? shortDescription;
-  /// Optional object value serialized in the `title` wire field.
   final WebhookProjectsV2ProjectEditedChangesTitle? title;
 
   const WebhookProjectsV2ProjectEditedChanges({this.description, this.public, this.shortDescription, this.title});
@@ -196,11 +178,8 @@ class WebhookProjectsV2ProjectEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookProjectsV2ProjectEdited` API schema.
 class WebhookProjectsV2ProjectEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectsV2ProjectEditedAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhookProjectsV2ProjectEditedChanges changes;
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,

@@ -3,10 +3,8 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// Only allow users with bypass permission to create matching refs.
 class RepositoryRuleCreation implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCreationType type;
 
   const RepositoryRuleCreation({required this.type});

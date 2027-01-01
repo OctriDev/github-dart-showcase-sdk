@@ -3,7 +3,6 @@
 
 part of 'dependabot.dart';
 
-// dependabot domain models
 /// A GitHub repository.
 class NullableSimpleRepository implements SdkJsonModel {
   /// A unique identifier of the repository.

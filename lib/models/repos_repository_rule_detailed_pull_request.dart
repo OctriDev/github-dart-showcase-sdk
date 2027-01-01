@@ -3,11 +3,8 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 class RepositoryRuleDetailedPullRequest implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRulePullRequestType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRulePullRequestParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -79,9 +76,7 @@ class RepositoryRuleDetailedPullRequest implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedRequiredStatusChecks implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleRequiredStatusChecksType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleRequiredStatusChecksParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -153,7 +148,6 @@ class RepositoryRuleDetailedRequiredStatusChecks implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedNonFastForward implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleNonFastForwardType type;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -214,9 +208,7 @@ class RepositoryRuleDetailedNonFastForward implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedCommitMessagePattern implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCommitMessagePatternType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCommitMessagePatternParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -288,9 +280,7 @@ class RepositoryRuleDetailedCommitMessagePattern implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedCommitAuthorEmailPattern implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCommitAuthorEmailPatternType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCommitAuthorEmailPatternParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -362,9 +352,7 @@ class RepositoryRuleDetailedCommitAuthorEmailPattern implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedCommitterEmailPattern implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCommitterEmailPatternType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCommitterEmailPatternParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -436,9 +424,7 @@ class RepositoryRuleDetailedCommitterEmailPattern implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedBranchNamePattern implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleBranchNamePatternType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleBranchNamePatternParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;

@@ -3,20 +3,13 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// Scim Error
 class ScimError implements SdkJsonModel {
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Optional `string` value serialized in the `documentation_url` wire field.
   final String? documentationUrl;
-  /// Optional `string` value serialized in the `detail` wire field.
   final String? detail;
-  /// Optional `integer` value serialized in the `status` wire field.
   final int? status;
-  /// Optional `string` value serialized in the `scimType` wire field.
   final String? scimType;
-  /// Optional array value serialized in the `schemas` wire field.
   final List<String>? schemas;
 
   const ScimError({this.message, this.documentationUrl, this.detail, this.status, this.scimType, this.schemas});

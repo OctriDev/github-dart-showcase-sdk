@@ -3,80 +3,53 @@
 
 part of 'webhook_issues_unlocked.dart';
 
-// webhook_issues_unlocked domain models
 /// The [issue](https://docs.github.com/rest/issues/issues#get-an-issue) itself.
 class WebhookIssuesUnlockedIssue implements SdkJsonModel {
-  /// Required enumerated value serialized in the `active_lock_reason` wire field.
   final WebhookIssuesUnlockedIssueActiveLockReason? activeLockReason;
-  /// Optional object value serialized in the `assignee` wire field.
   final WebhookIssuesUnlockedIssueAssignee? assignee;
-  /// Required array value serialized in the `assignees` wire field.
   final List<WebhookIssuesUnlockedIssueAssigneesItem?> assignees;
   /// How the author is associated with the repository.
   final WebhookIssuesUnlockedIssueAuthorAssociation authorAssociation;
   /// Contents of the issue
   final String? body;
-  /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
   final String? closedAt;
-  /// Required `integer` value serialized in the `comments` wire field.
   final int comments;
-  /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Optional `boolean` value serialized in the `draft` wire field.
   final bool? draft;
-  /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Optional array value serialized in the `labels` wire field.
   final List<WebhookIssuesUnlockedIssueLabelsItem?>? labels;
-  /// Required `uri-template`-formatted value serialized in the `labels_url` wire field.
   final String labelsUrl;
-  /// Required enumerated value serialized in the `locked` wire field.
   final WebhookIssuesUnlockedIssueLocked locked;
   /// A collection of related issues and pull requests.
   final WebhookIssuesUnlockedIssueMilestone? milestone;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final WebhookIssuesUnlockedIssuePerformedViaGithubApp? performedViaGithubApp;
-  /// Optional object value serialized in the `pull_request` wire field.
   final WebhookIssuesUnlockedIssuePullRequest? pullRequest;
-  /// Required object value serialized in the `reactions` wire field.
   final WebhookIssuesUnlockedIssueReactions reactions;
-  /// Required `uri`-formatted value serialized in the `repository_url` wire field.
   final String repositoryUrl;
   /// Comments provide a way for people to collaborate on an issue.
   final NullableIssueComment? pinnedComment;
-  /// Optional object value serialized in the `sub_issues_summary` wire field.
   final SubIssuesSummary? subIssuesSummary;
-  /// Optional object value serialized in the `issue_dependencies_summary` wire field.
   final IssueDependenciesSummary? issueDependenciesSummary;
-  /// Optional array value serialized in the `issue_field_values` wire field.
   final List<IssueFieldValue>? issueFieldValues;
   /// State of the issue; either 'open' or 'closed'
   final WebhookIssuesUnlockedIssueState? state;
-  /// Optional `string` value serialized in the `state_reason` wire field.
   final String? stateReason;
-  /// Optional `uri`-formatted value serialized in the `timeline_url` wire field.
   final String? timelineUrl;
   /// Title of the issue
   final String title;
   /// The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
   final IssueType? type;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// URL for the issue
   final String url;
-  /// Required object value serialized in the `user` wire field.
   final WebhookIssuesUnlockedIssueUser? user;
 
   const WebhookIssuesUnlockedIssue({
@@ -379,9 +352,7 @@ class WebhookIssuesUnlockedIssue implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookIssuesUnlocked` API schema.
 class WebhookIssuesUnlocked implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookIssuesUnlockedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

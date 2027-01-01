@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleFilePathRestrictionParameters implements SdkJsonModel {
   /// The file paths that are restricted from being pushed to the commit graph.
   final List<String> restrictedFilePaths;
@@ -39,9 +37,7 @@ class RepositoryRuleFilePathRestrictionParameters implements SdkJsonModel {
 /// Prevent commits that include changes in specified file and folder paths from being pushed to the commit graph. This
 /// includes absolute paths that contain file names.
 class RepositoryRuleFilePathRestriction implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleFilePathRestrictionType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleFilePathRestrictionParameters? parameters;
 
   const RepositoryRuleFilePathRestriction({required this.type, this.parameters});

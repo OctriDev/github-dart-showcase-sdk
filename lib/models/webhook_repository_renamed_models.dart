@@ -3,10 +3,7 @@
 
 part of 'webhook_repository_renamed.dart';
 
-// webhook_repository_renamed domain models
-/// Required object value serialized in the `name` wire field.
 class WebhookRepositoryRenamedChangesRepositoryName implements SdkJsonModel {
-  /// Required `string` value serialized in the `from` wire field.
   final String from;
 
   const WebhookRepositoryRenamedChangesRepositoryName({required this.from});
@@ -30,9 +27,7 @@ class WebhookRepositoryRenamedChangesRepositoryName implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `repository` wire field.
 class WebhookRepositoryRenamedChangesRepository implements SdkJsonModel {
-  /// Required object value serialized in the `name` wire field.
   final WebhookRepositoryRenamedChangesRepositoryName name;
 
   const WebhookRepositoryRenamedChangesRepository({required this.name});
@@ -63,9 +58,7 @@ class WebhookRepositoryRenamedChangesRepository implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `changes` wire field.
 class WebhookRepositoryRenamedChanges implements SdkJsonModel {
-  /// Required object value serialized in the `repository` wire field.
   final WebhookRepositoryRenamedChangesRepository repository;
 
   const WebhookRepositoryRenamedChanges({required this.repository});
@@ -97,11 +90,8 @@ class WebhookRepositoryRenamedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookRepositoryRenamed` API schema.
 class WebhookRepositoryRenamed implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookRepositoryRenamedAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhookRepositoryRenamedChanges changes;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

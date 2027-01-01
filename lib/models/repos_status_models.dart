@@ -3,28 +3,17 @@
 
 part of 'repos_status.dart';
 
-// repos_status domain models
 /// The status of a commit.
 class Status implements SdkJsonModel {
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `state` wire field.
   final String state;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `string` value serialized in the `target_url` wire field.
   final String? targetUrl;
-  /// Required `string` value serialized in the `context` wire field.
   final String context;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// A GitHub user.
   final NullableSimpleUser? creator;
@@ -113,11 +102,8 @@ class Status implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `checks[]` wire field.
 class StatusCheckPolicyChecksItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `context` wire field.
   final String context;
-  /// Required `integer` value serialized in the `app_id` wire field.
   final int? appId;
 
   const StatusCheckPolicyChecksItem({required this.context, required this.appId});
@@ -146,15 +132,10 @@ class StatusCheckPolicyChecksItem implements SdkJsonModel {
 
 /// Status Check Policy
 class StatusCheckPolicy implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `boolean` value serialized in the `strict` wire field.
   final bool strict;
-  /// Required array value serialized in the `contexts` wire field.
   final List<String> contexts;
-  /// Required array value serialized in the `checks` wire field.
   final List<StatusCheckPolicyChecksItem> checks;
-  /// Required `uri`-formatted value serialized in the `contexts_url` wire field.
   final String contextsUrl;
 
   const StatusCheckPolicy({

@@ -3,7 +3,6 @@
 
 part of 'code_scanning_code_scanning.dart';
 
-// code_scanning_code_scanning domain models
 /// A CodeQL database.
 class CodeScanningCodeqlDatabase implements SdkJsonModel {
   /// The ID of the CodeQL database.
@@ -109,7 +108,6 @@ class CodeScanningCodeqlDatabase implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CodeScanningOrganizationAlertItems` API schema.
 class CodeScanningOrganizationAlertItems implements SdkJsonModel {
   /// The security alert number.
   final int number;
@@ -136,17 +134,13 @@ class CodeScanningOrganizationAlertItems implements SdkJsonModel {
   final CodeScanningAlertDismissedReason? dismissedReason;
   /// The dismissal comment associated with the dismissal of the alert.
   final String? dismissedComment;
-  /// Required object value serialized in the `rule` wire field.
   final CodeScanningAlertRuleSummary rule;
-  /// Required object value serialized in the `tool` wire field.
   final CodeScanningAnalysisTool tool;
-  /// Required object value serialized in the `most_recent_instance` wire field.
   final CodeScanningAlertInstance mostRecentInstance;
   /// A GitHub repository.
   final SimpleRepository repository;
   /// A GitHub user.
   final NullableSimpleUser? dismissalApprovedBy;
-  /// Optional array value serialized in the `assignees` wire field.
   final List<SimpleUser>? assignees;
 
   const CodeScanningOrganizationAlertItems({

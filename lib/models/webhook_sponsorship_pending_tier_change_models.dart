@@ -3,12 +3,8 @@
 
 part of 'webhook_sponsorship_pending_tier_change.dart';
 
-// webhook_sponsorship_pending_tier_change domain models
-/// Typed representation of the `WebhookSponsorshipPendingTierChange` API schema.
 class WebhookSponsorshipPendingTierChange implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookSponsorshipPendingTierChangeAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhooksChanges8 changes;
   /// The `pending_cancellation` and `pending_tier_change` event types will include the date the cancellation or tier
   /// change will take effect.
@@ -30,7 +26,6 @@ class WebhookSponsorshipPendingTierChange implements SdkJsonModel {
   final RepositoryWebhooks? repository;
   /// A GitHub user.
   final SimpleUser sender;
-  /// Required object value serialized in the `sponsorship` wire field.
   final WebhooksSponsorship sponsorship;
 
   const WebhookSponsorshipPendingTierChange({

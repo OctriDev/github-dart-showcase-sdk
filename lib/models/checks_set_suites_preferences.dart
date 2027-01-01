@@ -3,12 +3,8 @@
 
 part of 'checks.dart';
 
-// checks domain models
-/// Required object value serialized in the `auto_trigger_checks[]` wire field.
 class CheckSuitePreferencePreferencesAutoTriggerChecksItem implements SdkJsonModel {
-  /// Required `integer` value serialized in the `app_id` wire field.
   final int appId;
-  /// Required `boolean` value serialized in the `setting` wire field.
   final bool setting;
 
   const CheckSuitePreferencePreferencesAutoTriggerChecksItem({required this.appId, required this.setting});
@@ -36,9 +32,7 @@ class CheckSuitePreferencePreferencesAutoTriggerChecksItem implements SdkJsonMod
   };
 }
 
-/// Required object value serialized in the `preferences` wire field.
 class CheckSuitePreferencePreferences implements SdkJsonModel {
-  /// Optional array value serialized in the `auto_trigger_checks` wire field.
   final List<CheckSuitePreferencePreferencesAutoTriggerChecksItem>? autoTriggerChecks;
 
   const CheckSuitePreferencePreferences({this.autoTriggerChecks});
@@ -71,7 +65,6 @@ class CheckSuitePreferencePreferences implements SdkJsonModel {
 
 /// Check suite configuration preferences for a repository.
 class CheckSuitePreference implements SdkJsonModel {
-  /// Required object value serialized in the `preferences` wire field.
   final CheckSuitePreferencePreferences preferences;
   /// Minimal Repository
   final MinimalRepository repository;

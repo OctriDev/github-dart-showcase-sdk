@@ -3,10 +3,7 @@
 
 part of 'webhook_issues_untyped.dart';
 
-// webhook_issues_untyped domain models
-/// Typed representation of the `WebhookIssuesUntyped` API schema.
 class WebhookIssuesUntyped implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookIssuesUntypedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

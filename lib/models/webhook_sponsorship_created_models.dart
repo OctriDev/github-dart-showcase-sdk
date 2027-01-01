@@ -3,10 +3,7 @@
 
 part of 'webhook_sponsorship_created.dart';
 
-// webhook_sponsorship_created domain models
-/// Typed representation of the `WebhookSponsorshipCreated` API schema.
 class WebhookSponsorshipCreated implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookSponsorshipCreatedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -25,7 +22,6 @@ class WebhookSponsorshipCreated implements SdkJsonModel {
   final RepositoryWebhooks? repository;
   /// A GitHub user.
   final SimpleUser sender;
-  /// Required object value serialized in the `sponsorship` wire field.
   final WebhooksSponsorship sponsorship;
 
   const WebhookSponsorshipCreated({

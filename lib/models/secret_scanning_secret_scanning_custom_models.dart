@@ -3,7 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_custom.dart';
 
-// secret_scanning_secret_scanning_custom domain models
 /// A custom pattern for secret scanning.
 class SecretScanningCustomPattern implements SdkJsonModel {
   /// The ID of the custom pattern.

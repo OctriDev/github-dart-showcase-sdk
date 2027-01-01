@@ -3,22 +3,16 @@
 
 part of 'users.dart';
 
-// users domain models
 sealed class UsersGetByIdResponse extends SdkUnion {
   const UsersGetByIdResponse();
   factory UsersGetByIdResponse.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = PrivateUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UsersGetByIdResponsePrivateUser(value); }
-      } catch (_) {}
-      try {
-        final value = PublicUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UsersGetByIdResponsePublicUser(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<UsersGetByIdResponse>(json, [
+        () => UsersGetByIdResponsePrivateUser(PrivateUser.fromJson(json)),
+        () => UsersGetByIdResponsePublicUser(PublicUser.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return UsersGetByIdResponsePrivateUser(PrivateUser.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return UsersGetByIdResponsePublicUser(PublicUser.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     if (
       json is Map<String, dynamic>
         && json["user_view_type"] is String

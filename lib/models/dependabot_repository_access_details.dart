@@ -3,12 +3,10 @@
 
 part of 'dependabot.dart';
 
-// dependabot domain models
 /// Information about repositories that Dependabot is able to access in an organization
 class DependabotRepositoryAccessDetails implements SdkJsonModel {
   /// The default repository access level for Dependabot updates.
   final DependabotRepositoryAccessDetailsDefaultLevel? defaultLevel;
-  /// Optional array value serialized in the `accessible_repositories` wire field.
   final List<NullableSimpleRepository?>? accessibleRepositories;
 
   const DependabotRepositoryAccessDetails({this.defaultLevel, this.accessibleRepositories});

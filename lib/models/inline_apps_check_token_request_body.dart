@@ -143,17 +143,11 @@ class AppsScopeTokenRequestBody implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `permissions` wire field.
 class AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `admin` wire field.
   final bool admin;
-  /// Required `boolean` value serialized in the `pull` wire field.
   final bool pull;
-  /// Optional `boolean` value serialized in the `triage` wire field.
   final bool? triage;
-  /// Required `boolean` value serialized in the `push` wire field.
   final bool push;
-  /// Optional `boolean` value serialized in the `maintain` wire field.
   final bool? maintain;
 
   const AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions({
@@ -207,9 +201,7 @@ class AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions i
 
 /// The status of the code search index for this repository
 class AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `lexical_search_ok` wire field.
   final bool? lexicalSearchOk;
-  /// Optional `string` value serialized in the `lexical_commit_sha` wire field.
   final String? lexicalCommitSha;
 
   const AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus({

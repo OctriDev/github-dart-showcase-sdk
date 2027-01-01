@@ -3,7 +3,6 @@
 
 part of 'code_security.dart';
 
-// code_security domain models
 final class CodeSecurityGetConfigurationsForOrgTargetType {
 
   final String value;

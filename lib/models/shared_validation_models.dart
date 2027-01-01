@@ -3,20 +3,12 @@
 
 part of 'shared_validation.dart';
 
-// shared_validation domain models
-/// Required object value serialized in the `errors[]` wire field.
 class ValidationErrorErrorsItem implements SdkJsonModel {
-  /// Optional `string` value serialized in the `resource` wire field.
   final String? resource;
-  /// Optional `string` value serialized in the `field` wire field.
   final String? field;
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Required `string` value serialized in the `code` wire field.
   final String code;
-  /// Optional `integer` value serialized in the `index` wire field.
   final int? index;
-  /// Optional API value serialized in the `value` wire field.
   final ValidationErrorErrorsItemValue? value;
 
   const ValidationErrorErrorsItem({
@@ -75,11 +67,8 @@ class ValidationErrorErrorsItem implements SdkJsonModel {
 
 /// Validation Error
 class ValidationError implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `documentation_url` wire field.
   final String documentationUrl;
-  /// Optional array value serialized in the `errors` wire field.
   final List<ValidationErrorErrorsItem>? errors;
 
   const ValidationError({required this.message, required this.documentationUrl, this.errors});
@@ -146,11 +135,8 @@ final class ValidationErrorErrorsItemValueList extends ValidationErrorErrorsItem
 
 /// Validation Error Simple
 class ValidationErrorSimple implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `documentation_url` wire field.
   final String documentationUrl;
-  /// Optional array value serialized in the `errors` wire field.
   final List<String>? errors;
 
   const ValidationErrorSimple({required this.message, required this.documentationUrl, this.errors});

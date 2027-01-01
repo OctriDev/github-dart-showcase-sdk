@@ -3,10 +3,7 @@
 
 part of 'webhook_repository_privatized.dart';
 
-// webhook_repository_privatized domain models
-/// Typed representation of the `WebhookRepositoryPrivatized` API schema.
 class WebhookRepositoryPrivatized implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookRepositoryPrivatizedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

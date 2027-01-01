@@ -3,34 +3,21 @@
 
 part of 'search.dart';
 
-// search domain models
 /// Code Search Result Item
 class CodeSearchResultItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `git_url` wire field.
   final String gitUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// Minimal Repository
   final MinimalRepository repository;
-  /// Required `number` value serialized in the `score` wire field.
   final double score;
-  /// Optional `integer` value serialized in the `file_size` wire field.
   final int? fileSize;
-  /// Optional `string` value serialized in the `language` wire field.
   final String? language;
-  /// Optional `date-time`-formatted value serialized in the `last_modified_at` wire field.
   final String? lastModifiedAt;
-  /// Optional array value serialized in the `line_numbers` wire field.
   final List<String>? lineNumbers;
-  /// Optional array value serialized in the `text_matches` wire field.
   final List<SearchResultTextMatchesItem>? textMatches;
 
   const CodeSearchResultItem({

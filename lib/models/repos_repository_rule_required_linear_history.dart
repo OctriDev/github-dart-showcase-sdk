@@ -3,10 +3,8 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// Prevent merge commits from being pushed to matching refs.
 class RepositoryRuleRequiredLinearHistory implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleRequiredLinearHistoryType type;
 
   const RepositoryRuleRequiredLinearHistory({required this.type});

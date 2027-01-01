@@ -3,14 +3,12 @@
 
 part of 'actions_workflow.dart';
 
-// actions_workflow domain models
 /// Response containing the workflow run ID and URLs.
 class WorkflowDispatchResponse implements SdkJsonModel {
   /// The ID of the workflow run.
   final int workflowRunId;
   /// The URL to the workflow run.
   final String runUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
 
   const WorkflowDispatchResponse({required this.workflowRunId, required this.runUrl, required this.htmlUrl});

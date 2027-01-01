@@ -3,14 +3,9 @@
 
 part of 'gists.dart';
 
-// gists domain models
-/// Required object value serialized in the `change_status` wire field.
 class GistCommitChangeStatus implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `total` wire field.
   final int? total;
-  /// Optional `integer` value serialized in the `additions` wire field.
   final int? additions;
-  /// Optional `integer` value serialized in the `deletions` wire field.
   final int? deletions;
 
   const GistCommitChangeStatus({this.total, this.additions, this.deletions});
@@ -43,15 +38,11 @@ class GistCommitChangeStatus implements SdkJsonModel {
 
 /// Gist Commit
 class GistCommit implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `version` wire field.
   final String version;
   /// A GitHub user.
   final NullableSimpleUser? user;
-  /// Required object value serialized in the `change_status` wire field.
   final GistCommitChangeStatus changeStatus;
-  /// Required `date-time`-formatted value serialized in the `committed_at` wire field.
   final String committedAt;
 
   const GistCommit({

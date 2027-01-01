@@ -3,14 +3,10 @@
 
 part of 'repos.dart';
 
-// repos domain models
 /// View Traffic
 class ViewTraffic implements SdkJsonModel {
-  /// Required `integer` value serialized in the `count` wire field.
   final int count;
-  /// Required `integer` value serialized in the `uniques` wire field.
   final int uniques;
-  /// Required array value serialized in the `views` wire field.
   final List<Traffic> views;
 
   const ViewTraffic({required this.count, required this.uniques, required this.views});

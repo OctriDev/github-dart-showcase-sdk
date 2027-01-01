@@ -3,16 +3,10 @@
 
 part of 'issues_issue.dart';
 
-// issues_issue domain models
-/// Typed representation of the `IssueEventDismissedReview` API schema.
 class IssueEventDismissedReview implements SdkJsonModel {
-  /// Required `string` value serialized in the `state` wire field.
   final String state;
-  /// Required `integer` value serialized in the `review_id` wire field.
   final int reviewId;
-  /// Required `string` value serialized in the `dismissal_message` wire field.
   final String? dismissalMessage;
-  /// Optional `string` value serialized in the `dismissal_commit_id` wire field.
   final String? dismissalCommitId;
 
   const IssueEventDismissedReview({

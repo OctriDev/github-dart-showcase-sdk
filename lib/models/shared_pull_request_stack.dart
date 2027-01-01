@@ -3,8 +3,6 @@
 
 part of 'shared_pull.dart';
 
-// shared_pull domain models
-/// Required object value serialized in the `base` wire field.
 class PullRequestStackBase implements SdkJsonModel {
   /// The base ref of the stack this pull request belongs to.
   final String ref;
@@ -37,7 +35,6 @@ class PullRequestStackBase implements SdkJsonModel {
 
 /// The stack information associated with a pull request.
 class PullRequestStack implements SdkJsonModel {
-  /// Required object value serialized in the `base` wire field.
   final PullRequestStackBase base;
   /// The total number of pull requests in the stack.
   final int? size;

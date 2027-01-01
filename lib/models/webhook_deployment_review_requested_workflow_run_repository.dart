@@ -3,100 +3,52 @@
 
 part of 'webhook_deployment_review_requested.dart';
 
-// webhook_deployment_review_requested domain models
-/// Optional object value serialized in the `repository` wire field.
 class WebhookDeploymentReviewRequestedWorkflowRunRepository implements SdkJsonModel {
-  /// Optional `string` value serialized in the `archive_url` wire field.
   final String? archiveUrl;
-  /// Optional `string` value serialized in the `assignees_url` wire field.
   final String? assigneesUrl;
-  /// Optional `string` value serialized in the `blobs_url` wire field.
   final String? blobsUrl;
-  /// Optional `string` value serialized in the `branches_url` wire field.
   final String? branchesUrl;
-  /// Optional `string` value serialized in the `collaborators_url` wire field.
   final String? collaboratorsUrl;
-  /// Optional `string` value serialized in the `comments_url` wire field.
   final String? commentsUrl;
-  /// Optional `string` value serialized in the `commits_url` wire field.
   final String? commitsUrl;
-  /// Optional `string` value serialized in the `compare_url` wire field.
   final String? compareUrl;
-  /// Optional `string` value serialized in the `contents_url` wire field.
   final String? contentsUrl;
-  /// Optional `string` value serialized in the `contributors_url` wire field.
   final String? contributorsUrl;
-  /// Optional `string` value serialized in the `deployments_url` wire field.
   final String? deploymentsUrl;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `downloads_url` wire field.
   final String? downloadsUrl;
-  /// Optional `string` value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `boolean` value serialized in the `fork` wire field.
   final bool? fork;
-  /// Optional `string` value serialized in the `forks_url` wire field.
   final String? forksUrl;
-  /// Optional `string` value serialized in the `full_name` wire field.
   final String? fullName;
-  /// Optional `string` value serialized in the `git_commits_url` wire field.
   final String? gitCommitsUrl;
-  /// Optional `string` value serialized in the `git_refs_url` wire field.
   final String? gitRefsUrl;
-  /// Optional `string` value serialized in the `git_tags_url` wire field.
   final String? gitTagsUrl;
-  /// Optional `string` value serialized in the `hooks_url` wire field.
   final String? hooksUrl;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `issue_comment_url` wire field.
   final String? issueCommentUrl;
-  /// Optional `string` value serialized in the `issue_events_url` wire field.
   final String? issueEventsUrl;
-  /// Optional `string` value serialized in the `issues_url` wire field.
   final String? issuesUrl;
-  /// Optional `string` value serialized in the `keys_url` wire field.
   final String? keysUrl;
-  /// Optional `string` value serialized in the `labels_url` wire field.
   final String? labelsUrl;
-  /// Optional `string` value serialized in the `languages_url` wire field.
   final String? languagesUrl;
-  /// Optional `string` value serialized in the `merges_url` wire field.
   final String? mergesUrl;
-  /// Optional `string` value serialized in the `milestones_url` wire field.
   final String? milestonesUrl;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `string` value serialized in the `notifications_url` wire field.
   final String? notificationsUrl;
-  /// Optional object value serialized in the `owner` wire field.
   final WebhookDeploymentReviewRequestedWorkflowRunRepositoryOwner? owner;
-  /// Optional `boolean` value serialized in the `private` wire field.
   final bool? private;
-  /// Optional `string` value serialized in the `pulls_url` wire field.
   final String? pullsUrl;
-  /// Optional `string` value serialized in the `releases_url` wire field.
   final String? releasesUrl;
-  /// Optional `string` value serialized in the `stargazers_url` wire field.
   final String? stargazersUrl;
-  /// Optional `string` value serialized in the `statuses_url` wire field.
   final String? statusesUrl;
-  /// Optional `string` value serialized in the `subscribers_url` wire field.
   final String? subscribersUrl;
-  /// Optional `string` value serialized in the `subscription_url` wire field.
   final String? subscriptionUrl;
-  /// Optional `string` value serialized in the `tags_url` wire field.
   final String? tagsUrl;
-  /// Optional `string` value serialized in the `teams_url` wire field.
   final String? teamsUrl;
-  /// Optional `string` value serialized in the `trees_url` wire field.
   final String? treesUrl;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
 
   const WebhookDeploymentReviewRequestedWorkflowRunRepository({

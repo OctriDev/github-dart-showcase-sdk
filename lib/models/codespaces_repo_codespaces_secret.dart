@@ -3,14 +3,11 @@
 
 part of 'codespaces.dart';
 
-// codespaces domain models
 /// Set repository secrets for GitHub Codespaces.
 class RepoCodespacesSecret implements SdkJsonModel {
   /// The name of the secret.
   final String name;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const RepoCodespacesSecret({required this.name, required this.createdAt, required this.updatedAt});

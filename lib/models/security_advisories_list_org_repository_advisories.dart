@@ -3,7 +3,6 @@
 
 part of 'security_advisories.dart';
 
-// security_advisories domain models
 final class SecurityAdvisoriesListOrgRepositoryAdvisoriesSort {
 
   final String value;

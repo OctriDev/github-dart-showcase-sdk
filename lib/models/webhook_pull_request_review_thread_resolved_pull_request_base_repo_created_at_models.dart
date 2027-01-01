@@ -3,7 +3,6 @@
 
 part of 'webhook_pull_request_review_thread_resolved_pull_request_base_repo_created_at.dart';
 
-// webhook_pull_request_review_thread_resolved_pull_request_base_repo_created_at domain models
 sealed class WebhookPullRequestReviewThreadResolvedPullRequestBaseRepoCreatedAt extends SdkUnion {
   const WebhookPullRequestReviewThreadResolvedPullRequestBaseRepoCreatedAt();
   factory WebhookPullRequestReviewThreadResolvedPullRequestBaseRepoCreatedAt.fromJson(Object? json) {

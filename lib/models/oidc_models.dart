@@ -3,7 +3,6 @@
 
 part of 'oidc.dart';
 
-// oidc domain models
 /// An OIDC custom property inclusion for repository properties
 class OidcCustomPropertyInclusion implements SdkJsonModel {
   /// The name of the custom property that is included in the OIDC token

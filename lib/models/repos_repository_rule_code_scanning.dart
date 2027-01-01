@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleCodeScanningParameters implements SdkJsonModel {
   /// Tools that must provide code scanning results for this rule to pass.
   final List<RepositoryRuleParamsCodeScanningTool> codeScanningTools;
@@ -43,9 +41,7 @@ class RepositoryRuleCodeScanningParameters implements SdkJsonModel {
 /// Choose which tools must provide code scanning results before the reference is updated. When configured, code
 /// scanning must be enabled and have results for both the commit and the reference being updated.
 class RepositoryRuleCodeScanning implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCodeScanningType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCodeScanningParameters? parameters;
 
   const RepositoryRuleCodeScanning({required this.type, this.parameters});

@@ -3,10 +3,7 @@
 
 part of 'webhook_sub_issues_parent_issue_removed.dart';
 
-// webhook_sub_issues_parent_issue_removed domain models
-/// Typed representation of the `WebhookSubIssuesParentIssueRemoved` API schema.
 class WebhookSubIssuesParentIssueRemoved implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookSubIssuesParentIssueRemovedAction action;
   /// The ID of the parent issue.
   final double? parentIssueId;

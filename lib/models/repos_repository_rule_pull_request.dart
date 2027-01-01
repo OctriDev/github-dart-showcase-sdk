@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRulePullRequestParameters implements SdkJsonModel {
   /// Array of allowed merge methods. Allowed values include `merge`, `squash`, and `rebase`. At least one option must
   /// be enabled.
@@ -140,9 +138,7 @@ class RepositoryRulePullRequestParameters implements SdkJsonModel {
 
 /// Require all commits be made to a non-target branch and submitted via a pull request before they can be merged.
 class RepositoryRulePullRequest implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRulePullRequestType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRulePullRequestParameters? parameters;
 
   const RepositoryRulePullRequest({required this.type, this.parameters});

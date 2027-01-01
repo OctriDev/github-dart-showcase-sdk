@@ -22,7 +22,6 @@ Future<List<CodeOfConduct>> codesOfConductGetAllCodesOfConduct(ClientConfig conf
       .data;
 }
 
-
 /// Retrieves information about a specific code of conduct. Supply the code's `key` to select the code whose details you
 /// need.
 ///

@@ -3,54 +3,32 @@
 
 part of 'webhook_workflow_job_completed.dart';
 
-// webhook_workflow_job_completed domain models
-/// Required object value serialized in the `workflow_job` wire field.
 class WebhookWorkflowJobCompletedWorkflowJob implements SdkJsonModel {
-  /// Required `string` value serialized in the `check_run_url` wire field.
   final String checkRunUrl;
-  /// Required `string` value serialized in the `completed_at` wire field.
   final String completedAt;
-  /// Required enumerated value serialized in the `conclusion` wire field.
   final WebhookWorkflowJobCompletedWorkflowJobConclusion conclusion;
   /// The time that the job created.
   final String createdAt;
-  /// Required `string` value serialized in the `head_sha` wire field.
   final String headSha;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required array value serialized in the `labels` wire field.
   final List<String?> labels;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `integer` value serialized in the `run_attempt` wire field.
   final int runAttempt;
-  /// Required `integer` value serialized in the `run_id` wire field.
   final int runId;
-  /// Required `string` value serialized in the `run_url` wire field.
   final String runUrl;
-  /// Required `number` value serialized in the `runner_group_id` wire field.
   final double? runnerGroupId;
-  /// Required `string` value serialized in the `runner_group_name` wire field.
   final String? runnerGroupName;
-  /// Required `number` value serialized in the `runner_id` wire field.
   final double? runnerId;
-  /// Required `string` value serialized in the `runner_name` wire field.
   final String? runnerName;
-  /// Required `string` value serialized in the `started_at` wire field.
   final String startedAt;
-  /// Required `string` value serialized in the `status` wire field.
   final String status;
   /// The name of the current branch.
   final String? headBranch;
   /// The name of the workflow.
   final String? workflowName;
-  /// Required array value serialized in the `steps` wire field.
   final List<Map<String, dynamic>?> steps;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
 
   const WebhookWorkflowJobCompletedWorkflowJob({
@@ -224,9 +202,7 @@ class WebhookWorkflowJobCompletedWorkflowJob implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookWorkflowJobCompleted` API schema.
 class WebhookWorkflowJobCompleted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookWorkflowJobCompletedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -245,7 +221,6 @@ class WebhookWorkflowJobCompleted implements SdkJsonModel {
   final RepositoryWebhooks repository;
   /// A GitHub user.
   final SimpleUser sender;
-  /// Required object value serialized in the `workflow_job` wire field.
   final WebhookWorkflowJobCompletedWorkflowJob workflowJob;
   /// A request for a specific ref(branch,sha,tag) to be deployed
   final Deployment? deployment;

@@ -3,7 +3,6 @@
 
 part of 'shared_commit.dart';
 
-// shared_commit domain models
 sealed class CommitAuthor extends SdkUnion {
   const CommitAuthor();
   factory CommitAuthor.fromJson(Object? json) {

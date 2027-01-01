@@ -3,12 +3,8 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
-/// Required object value serialized in the `cvss` wire field.
 class WebhooksSecurityAdvisoryCvss implements SdkJsonModel {
-  /// Required `number` value serialized in the `score` wire field.
   final double score;
-  /// Required `string` value serialized in the `vector_string` wire field.
   final String? vectorString;
 
   const WebhooksSecurityAdvisoryCvss({required this.score, required this.vectorString});
@@ -36,11 +32,8 @@ class WebhooksSecurityAdvisoryCvss implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `cwes[]` wire field.
 class WebhooksSecurityAdvisoryCwesItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `cwe_id` wire field.
   final String cweId;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
 
   const WebhooksSecurityAdvisoryCwesItem({required this.cweId, required this.name});
@@ -68,11 +61,8 @@ class WebhooksSecurityAdvisoryCwesItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `identifiers[]` wire field.
 class WebhooksSecurityAdvisoryIdentifiersItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `string` value serialized in the `value` wire field.
   final String value;
 
   const WebhooksSecurityAdvisoryIdentifiersItem({required this.type, required this.value});
@@ -100,9 +90,7 @@ class WebhooksSecurityAdvisoryIdentifiersItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `references[]` wire field.
 class WebhooksSecurityAdvisoryReferencesItem implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhooksSecurityAdvisoryReferencesItem({required this.url});
@@ -126,9 +114,7 @@ class WebhooksSecurityAdvisoryReferencesItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `first_patched_version` wire field.
 class WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion implements SdkJsonModel {
-  /// Required `string` value serialized in the `identifier` wire field.
   final String identifier;
 
   const WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion({required this.identifier});
@@ -154,11 +140,8 @@ class WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion implements 
   };
 }
 
-/// Required object value serialized in the `package` wire field.
 class WebhooksSecurityAdvisoryVulnerabilitiesItemPackage implements SdkJsonModel {
-  /// Required `string` value serialized in the `ecosystem` wire field.
   final String ecosystem;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
 
   const WebhooksSecurityAdvisoryVulnerabilitiesItemPackage({required this.ecosystem, required this.name});
@@ -189,15 +172,10 @@ class WebhooksSecurityAdvisoryVulnerabilitiesItemPackage implements SdkJsonModel
   };
 }
 
-/// Required object value serialized in the `vulnerabilities[]` wire field.
 class WebhooksSecurityAdvisoryVulnerabilitiesItem implements SdkJsonModel {
-  /// Required object value serialized in the `first_patched_version` wire field.
   final WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion? firstPatchedVersion;
-  /// Required object value serialized in the `package` wire field.
   final WebhooksSecurityAdvisoryVulnerabilitiesItemPackage package;
-  /// Required `string` value serialized in the `severity` wire field.
   final String severity;
-  /// Required `string` value serialized in the `vulnerable_version_range` wire field.
   final String vulnerableVersionRange;
 
   const WebhooksSecurityAdvisoryVulnerabilitiesItem({
@@ -259,31 +237,18 @@ class WebhooksSecurityAdvisoryVulnerabilitiesItem implements SdkJsonModel {
 
 /// The details of the security advisory, including summary, description, and severity.
 class WebhooksSecurityAdvisory implements SdkJsonModel {
-  /// Required object value serialized in the `cvss` wire field.
   final WebhooksSecurityAdvisoryCvss cvss;
-  /// Optional object value serialized in the `cvss_severities` wire field.
   final CvssSeverities? cvssSeverities;
-  /// Required array value serialized in the `cwes` wire field.
   final List<WebhooksSecurityAdvisoryCwesItem> cwes;
-  /// Required `string` value serialized in the `description` wire field.
   final String description;
-  /// Required `string` value serialized in the `ghsa_id` wire field.
   final String ghsaId;
-  /// Required array value serialized in the `identifiers` wire field.
   final List<WebhooksSecurityAdvisoryIdentifiersItem> identifiers;
-  /// Required `string` value serialized in the `published_at` wire field.
   final String publishedAt;
-  /// Required array value serialized in the `references` wire field.
   final List<WebhooksSecurityAdvisoryReferencesItem> references;
-  /// Required `string` value serialized in the `severity` wire field.
   final String severity;
-  /// Required `string` value serialized in the `summary` wire field.
   final String summary;
-  /// Required `string` value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required array value serialized in the `vulnerabilities` wire field.
   final List<WebhooksSecurityAdvisoryVulnerabilitiesItem> vulnerabilities;
-  /// Required `string` value serialized in the `withdrawn_at` wire field.
   final String? withdrawnAt;
 
   const WebhooksSecurityAdvisory({

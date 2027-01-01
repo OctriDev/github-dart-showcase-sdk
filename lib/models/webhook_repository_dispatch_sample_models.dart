@@ -3,12 +3,9 @@
 
 part of 'webhook_repository_dispatch_sample.dart';
 
-// webhook_repository_dispatch_sample domain models
-/// Typed representation of the `WebhookRepositoryDispatchSample` API schema.
 class WebhookRepositoryDispatchSample implements SdkJsonModel {
   /// The `event_type` that was specified in the `POST /repos/{owner}/{repo}/dispatches` request body.
   final String action;
-  /// Required `string` value serialized in the `branch` wire field.
   final String branch;
   /// The `client_payload` that was specified in the `POST /repos/{owner}/{repo}/dispatches` request body.
   final Map<String, Object?>? clientPayload;

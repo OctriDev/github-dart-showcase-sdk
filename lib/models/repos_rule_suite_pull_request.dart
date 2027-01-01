@@ -3,7 +3,6 @@
 
 part of 'repos_rule.dart';
 
-// repos_rule domain models
 /// The user who created the pull request.
 class RuleSuitePullRequestPullRequestUser implements SdkJsonModel {
   /// The unique identifier of the user.
@@ -217,7 +216,6 @@ class RuleSuitePullRequestPullRequestReviewsItemUser implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `reviews[]` wire field.
 class RuleSuitePullRequestPullRequestReviewsItem implements SdkJsonModel {
   /// The unique identifier of the review.
   final int? id;
@@ -333,7 +331,6 @@ class RuleSuitePullRequestPullRequest implements SdkJsonModel {
 class RuleSuitePullRequest implements SdkJsonModel {
   /// The pull request associated with the rule evaluation.
   final RuleSuitePullRequestPullRequest? pullRequest;
-  /// Optional enumerated value serialized in the `rule_type` wire field.
   final RuleSuitePullRequestRuleType? ruleType;
 
   const RuleSuitePullRequest({this.pullRequest, this.ruleType});

@@ -3,7 +3,6 @@
 
 part of 'webhook_issues_field_removed.dart';
 
-// webhook_issues_field_removed domain models
 /// The issue field whose value was cleared from the issue.
 class WebhookIssuesFieldRemovedIssueField implements SdkJsonModel {
   /// The unique identifier of the issue field.
@@ -56,13 +55,9 @@ class WebhookIssuesFieldRemovedIssueField implements SdkJsonModel {
 
 /// The selected option details. Present for single_select field types.
 class WebhookIssuesFieldRemovedIssueFieldValueOption implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `color` wire field.
   final String? color;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
 
   const WebhookIssuesFieldRemovedIssueFieldValueOption({this.id, this.name, this.color, this.description});
@@ -103,15 +98,10 @@ class WebhookIssuesFieldRemovedIssueFieldValueOption implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `options[]` wire field.
 class WebhookIssuesFieldRemovedIssueFieldValueOptionsItem implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `color` wire field.
   final String? color;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
 
   const WebhookIssuesFieldRemovedIssueFieldValueOptionsItem({this.id, this.name, this.color, this.description});
@@ -232,9 +222,7 @@ class WebhookIssuesFieldRemovedIssueFieldValue implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookIssuesFieldRemoved` API schema.
 class WebhookIssuesFieldRemoved implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookIssuesFieldRemovedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

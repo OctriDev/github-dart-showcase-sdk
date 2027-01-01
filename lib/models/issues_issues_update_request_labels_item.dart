@@ -3,7 +3,6 @@
 
 part of 'issues_issues.dart';
 
-// issues_issues domain models
 class IssuesUpdateRequestLabelsItemObject implements SdkJsonModel {
   final int? id;
   final String? name;

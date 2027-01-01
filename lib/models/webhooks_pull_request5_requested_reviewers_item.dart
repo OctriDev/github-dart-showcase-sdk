@@ -3,50 +3,27 @@
 
 part of 'webhooks_pull_request5.dart';
 
-// webhooks_pull_request5 domain models
-/// Required object value serialized in the `requested_reviewers[]` wire field.
 class WebhooksPullRequest5RequestedReviewersItemUser implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhooksPullRequest5RequestedReviewersItemUserType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
   const WebhooksPullRequest5RequestedReviewersItemUser({
@@ -205,27 +182,20 @@ class WebhooksPullRequest5RequestedReviewersItemUser implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `parent` wire field.
 class WebhooksPullRequest5RequestedReviewersItemTeamParent implements SdkJsonModel {
   /// Description of the team
   final String? description;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// Unique identifier of the team
   final int id;
-  /// Required `uri-template`-formatted value serialized in the `members_url` wire field.
   final String membersUrl;
   /// Name of the team
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// Permission that the team will have for its repositories
   final String permission;
-  /// Required enumerated value serialized in the `privacy` wire field.
   final WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacy privacy;
-  /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
   final String repositoriesUrl;
-  /// Required `string` value serialized in the `slug` wire field.
   final String slug;
   /// URL for the team
   final String url;
@@ -325,29 +295,21 @@ class WebhooksPullRequest5RequestedReviewersItemTeamParent implements SdkJsonMod
 
 /// Groups of organization members that gives permissions on specified repositories.
 class WebhooksPullRequest5RequestedReviewersItemTeam implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
   /// Description of the team
   final String? description;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
   /// Unique identifier of the team
   final int id;
-  /// Optional `uri-template`-formatted value serialized in the `members_url` wire field.
   final String? membersUrl;
   /// Name of the team
   final String name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional object value serialized in the `parent` wire field.
   final WebhooksPullRequest5RequestedReviewersItemTeamParent? parent;
   /// Permission that the team will have for its repositories
   final String? permission;
-  /// Optional enumerated value serialized in the `privacy` wire field.
   final WebhooksPullRequest5RequestedReviewersItemTeamPrivacy? privacy;
-  /// Optional `uri`-formatted value serialized in the `repositories_url` wire field.
   final String? repositoriesUrl;
-  /// Optional `string` value serialized in the `slug` wire field.
   final String? slug;
   /// URL for the team
   final String? url;
@@ -463,29 +425,28 @@ sealed class WebhooksPullRequest5RequestedReviewersItem extends SdkUnion {
   const WebhooksPullRequest5RequestedReviewersItem();
   factory WebhooksPullRequest5RequestedReviewersItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = WebhooksPullRequest5RequestedReviewersItemUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return WebhooksPullRequest5RequestedReviewersItemUserModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = WebhooksPullRequest5RequestedReviewersItemTeam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return WebhooksPullRequest5RequestedReviewersItemTeamModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<WebhooksPullRequest5RequestedReviewersItem>(json, [
+        () => WebhooksPullRequest5RequestedReviewersItemUserModel(
+          WebhooksPullRequest5RequestedReviewersItemUser.fromJson(json)
+        ),
+        () => WebhooksPullRequest5RequestedReviewersItemTeamModel(
+          WebhooksPullRequest5RequestedReviewersItemTeam.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return WebhooksPullRequest5RequestedReviewersItemUserModel(
-        WebhooksPullRequest5RequestedReviewersItemUser.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return WebhooksPullRequest5RequestedReviewersItemTeamModel(
-        WebhooksPullRequest5RequestedReviewersItemTeam.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for WebhooksPullRequest5RequestedReviewersItem");
   }
+}
+
+final class WebhooksPullRequest5RequestedReviewersItemUserModel extends WebhooksPullRequest5RequestedReviewersItem {
+  final WebhooksPullRequest5RequestedReviewersItemUser value;
+  const WebhooksPullRequest5RequestedReviewersItemUserModel(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class WebhooksPullRequest5RequestedReviewersItemTeamModel extends WebhooksPullRequest5RequestedReviewersItem {
+  final WebhooksPullRequest5RequestedReviewersItemTeam value;
+  const WebhooksPullRequest5RequestedReviewersItemTeamModel(this.value);
+  @override Object? toJson() => value.toJson();
 }

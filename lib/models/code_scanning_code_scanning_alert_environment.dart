@@ -3,5 +3,4 @@
 
 part of 'code_scanning_code_scanning_alert.dart';
 
-// code_scanning_code_scanning_alert domain models
 // CodeScanningAlertEnvironment = String

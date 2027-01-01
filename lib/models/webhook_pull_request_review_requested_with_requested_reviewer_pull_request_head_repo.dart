@@ -3,7 +3,6 @@
 
 part of 'webhook_pull_request_review_requested.dart';
 
-// webhook_pull_request_review_requested domain models
 /// A git repository
 class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepo implements SdkJsonModel {
   /// Whether to allow auto-merge for pull requests.

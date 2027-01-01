@@ -3,8 +3,6 @@
 
 part of 'actions_actions_policy.dart';
 
-// actions_actions_policy domain models
-/// Optional object value serialized in the `self` wire field.
 class ActionsPolicyLinksSelf implements SdkJsonModel {
   /// The URL of the policy
   final String? href;
@@ -27,7 +25,6 @@ class ActionsPolicyLinksSelf implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `html` wire field.
 class ActionsPolicyLinksHtml implements SdkJsonModel {
   /// The html URL of the policy
   final String? href;
@@ -50,11 +47,8 @@ class ActionsPolicyLinksHtml implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `_links` wire field.
 class ActionsPolicyLinks implements SdkJsonModel {
-  /// Optional object value serialized in the `self` wire field.
   final ActionsPolicyLinksSelf? self;
-  /// Optional object value serialized in the `html` wire field.
   final ActionsPolicyLinksHtml? html;
 
   const ActionsPolicyLinks({this.self, this.html});
@@ -99,13 +93,9 @@ class ActionsPolicy implements SdkJsonModel {
   final ActionsPolicyConditions? conditions;
   /// An array of rules within the policy
   final List<ActionsRule>? rules;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional object value serialized in the `_links` wire field.
   final ActionsPolicyLinks? links;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const ActionsPolicy({

@@ -3,7 +3,6 @@
 
 part of 'webhook_team_removed_from_repository_repository_created_at.dart';
 
-// webhook_team_removed_from_repository_repository_created_at domain models
 sealed class WebhookTeamRemovedFromRepositoryRepositoryCreatedAt extends SdkUnion {
   const WebhookTeamRemovedFromRepositoryRepositoryCreatedAt();
   factory WebhookTeamRemovedFromRepositoryRepositoryCreatedAt.fromJson(Object? json) {

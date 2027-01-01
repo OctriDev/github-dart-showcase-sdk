@@ -3,8 +3,6 @@
 
 part of 'security_advisories.dart';
 
-// security_advisories domain models
-/// Required object value serialized in the `submission` wire field.
 class RepositoryAdvisorySubmission implements SdkJsonModel {
   /// Whether a private vulnerability report was accepted by the repository's administrators.
   final bool accepted;
@@ -28,7 +26,6 @@ class RepositoryAdvisorySubmission implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `cvss` wire field.
 class RepositoryAdvisoryCvss implements SdkJsonModel {
   /// The CVSS vector.
   final String? vectorString;
@@ -59,7 +56,6 @@ class RepositoryAdvisoryCvss implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `identifiers[]` wire field.
 class RepositoryAdvisoryIdentifiersItem implements SdkJsonModel {
   /// The type of identifier.
   final RepositoryAdvisoryIdentifiersItemType type;
@@ -97,7 +93,6 @@ class RepositoryAdvisoryIdentifiersItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `cwes[]` wire field.
 class RepositoryAdvisoryCwesItem implements SdkJsonModel {
   /// The Common Weakness Enumeration (CWE) identifier.
   final String cweId;
@@ -128,7 +123,6 @@ class RepositoryAdvisoryCwesItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `credits[]` wire field.
 class RepositoryAdvisoryCreditsItem implements SdkJsonModel {
   /// The username of the user credited.
   final String? login;
@@ -180,7 +174,6 @@ class RepositoryAdvisory implements SdkJsonModel {
   final SimpleUser? author;
   /// The publisher of the advisory.
   final SimpleUser? publisher;
-  /// Required array value serialized in the `identifiers` wire field.
   final List<RepositoryAdvisoryIdentifiersItem> identifiers;
   /// The state of the advisory.
   final RepositoryAdvisoryState state;
@@ -194,21 +187,14 @@ class RepositoryAdvisory implements SdkJsonModel {
   final String? closedAt;
   /// The date and time of when the advisory was withdrawn, in ISO 8601 format.
   final String? withdrawnAt;
-  /// Required object value serialized in the `submission` wire field.
   final RepositoryAdvisorySubmission? submission;
-  /// Required array value serialized in the `vulnerabilities` wire field.
   final List<RepositoryAdvisoryVulnerability>? vulnerabilities;
-  /// Required object value serialized in the `cvss` wire field.
   final RepositoryAdvisoryCvss? cvss;
-  /// Optional object value serialized in the `cvss_severities` wire field.
   final CvssSeverities? cvssSeverities;
-  /// Required array value serialized in the `cwes` wire field.
   final List<RepositoryAdvisoryCwesItem>? cwes;
   /// A list of only the CWE IDs.
   final List<String>? cweIds;
-  /// Required array value serialized in the `credits` wire field.
   final List<RepositoryAdvisoryCreditsItem>? credits;
-  /// Required array value serialized in the `credits_detailed` wire field.
   final List<RepositoryAdvisoryCredit>? creditsDetailed;
   /// A list of users that collaborate on the advisory.
   final List<SimpleUser>? collaboratingUsers;

@@ -3,7 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_pattern.dart';
 
-// secret_scanning_secret_scanning_pattern domain models
 /// A collection of secret scanning patterns and their settings related to push protection.
 class SecretScanningPatternConfiguration implements SdkJsonModel {
   /// The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate
@@ -68,7 +67,6 @@ class SecretScanningPatternConfiguration implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SecretScanningPatternOverride` API schema.
 class SecretScanningPatternOverride implements SdkJsonModel {
   /// The ID of the pattern.
   final String? tokenType;

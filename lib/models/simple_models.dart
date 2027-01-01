@@ -3,38 +3,26 @@
 
 part of 'simple.dart';
 
-// simple domain models
 /// A suite of checks performed on the code of a given code change
 class SimpleCheckSuite implements SdkJsonModel {
-  /// Optional `string` value serialized in the `after` wire field.
   final String? after;
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final Integration? app;
-  /// Optional `string` value serialized in the `before` wire field.
   final String? before;
-  /// Optional enumerated value serialized in the `conclusion` wire field.
   final SimpleCheckSuiteConclusion? conclusion;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `string` value serialized in the `head_branch` wire field.
   final String? headBranch;
   /// The SHA of the head commit that is being checked.
   final String? headSha;
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional array value serialized in the `pull_requests` wire field.
   final List<PullRequestMinimal>? pullRequests;
   /// Minimal Repository
   final MinimalRepository? repository;
-  /// Optional enumerated value serialized in the `status` wire field.
   final SimpleCheckSuiteStatus? status;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
 
   const SimpleCheckSuite({

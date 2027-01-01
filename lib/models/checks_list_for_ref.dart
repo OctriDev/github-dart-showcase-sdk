@@ -3,7 +3,6 @@
 
 part of 'checks.dart';
 
-// checks domain models
 final class ChecksListForRefFilter {
 
   final String value;

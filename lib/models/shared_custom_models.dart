@@ -3,7 +3,6 @@
 
 part of 'shared_custom.dart';
 
-// shared_custom domain models
 /// Custom property name and associated value
 class CustomPropertyValue implements SdkJsonModel {
   /// The name of the property

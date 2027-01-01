@@ -3,10 +3,8 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// Commits pushed to matching refs must have verified signatures.
 class RepositoryRuleRequiredSignatures implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleRequiredSignaturesType type;
 
   const RepositoryRuleRequiredSignatures({required this.type});

@@ -3,34 +3,20 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Required object value serialized in the `comment` wire field.
 class CommitCommentEventComment implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `string` value serialized in the `body` wire field.
   final String? body;
-  /// Optional `string` value serialized in the `path` wire field.
   final String? path;
-  /// Optional `integer` value serialized in the `position` wire field.
   final int? position;
-  /// Optional `integer` value serialized in the `line` wire field.
   final int? line;
-  /// Optional `string` value serialized in the `commit_id` wire field.
   final String? commitId;
   /// A GitHub user.
   final NullableSimpleUser? user;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Optional object value serialized in the `reactions` wire field.
   final ReactionRollup? reactions;
 
   const CommitCommentEventComment({
@@ -129,11 +115,8 @@ class CommitCommentEventComment implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CommitCommentEvent` API schema.
 class CommitCommentEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `action` wire field.
   final String action;
-  /// Required object value serialized in the `comment` wire field.
   final CommitCommentEventComment comment;
 
   const CommitCommentEvent({required this.action, required this.comment});

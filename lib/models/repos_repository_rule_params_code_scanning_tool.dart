@@ -3,7 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// A tool that must provide code scanning results for this rule to pass.
 class RepositoryRuleParamsCodeScanningTool implements SdkJsonModel {
   /// The severity level at which code scanning results that raise alerts block a reference update. For more information

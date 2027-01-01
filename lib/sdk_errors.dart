@@ -306,9 +306,6 @@ class SdkAuthError extends SdkError {
   });
 }
 
-
-
-
 /// Envelope returned by the low-level request layer.
 /// High-level SDK methods unwrap `.data` automatically.
 class SdkResponse<T> {

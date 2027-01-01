@@ -3,50 +3,27 @@
 
 part of 'webhook_workflow_run_in_progress.dart';
 
-// webhook_workflow_run_in_progress domain models
-/// Required object value serialized in the `actor` wire field.
 class WebhookWorkflowRunInProgressWorkflowRunActor implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookWorkflowRunInProgressWorkflowRunActorType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
   const WebhookWorkflowRunInProgressWorkflowRunActor({
@@ -207,13 +184,10 @@ class WebhookWorkflowRunInProgressWorkflowRunActor implements SdkJsonModel {
 
 /// Metaproperties for Git author/committer information.
 class WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `date` wire field.
   final String? date;
-  /// Required `email`-formatted value serialized in the `email` wire field.
   final String? email;
   /// The git author's name.
   final String name;
-  /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
   const WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor({
@@ -261,13 +235,10 @@ class WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor implements SdkJson
 
 /// Metaproperties for Git author/committer information.
 class WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `date` wire field.
   final String? date;
-  /// Required `email`-formatted value serialized in the `email` wire field.
   final String? email;
   /// The git author's name.
   final String name;
-  /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
   const WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter({
@@ -313,19 +284,14 @@ class WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter implements SdkJ
   };
 }
 
-/// Required object value serialized in the `head_commit` wire field.
 class WebhookWorkflowRunInProgressWorkflowRunHeadCommit implements SdkJsonModel {
   /// Metaproperties for Git author/committer information.
   final WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor author;
   /// Metaproperties for Git author/committer information.
   final WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter committer;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `timestamp` wire field.
   final String timestamp;
-  /// Required `string` value serialized in the `tree_id` wire field.
   final String treeId;
 
   const WebhookWorkflowRunInProgressWorkflowRunHeadCommit({

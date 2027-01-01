@@ -3,18 +3,11 @@
 
 part of 'orgs_organization.dart';
 
-// orgs_organization domain models
-/// Optional object value serialized in the `plan` wire field.
 class OrganizationFullPlan implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `integer` value serialized in the `space` wire field.
   final int space;
-  /// Required `integer` value serialized in the `private_repos` wire field.
   final int privateRepos;
-  /// Optional `integer` value serialized in the `filled_seats` wire field.
   final int? filledSeats;
-  /// Optional `integer` value serialized in the `seats` wire field.
   final int? seats;
 
   const OrganizationFullPlan({

@@ -3,18 +3,11 @@
 
 part of 'shared_repository.dart';
 
-// shared_repository domain models
-/// Optional object value serialized in the `permissions` wire field.
 class RepositoryPermissions implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `admin` wire field.
   final bool admin;
-  /// Required `boolean` value serialized in the `pull` wire field.
   final bool pull;
-  /// Optional `boolean` value serialized in the `triage` wire field.
   final bool? triage;
-  /// Required `boolean` value serialized in the `push` wire field.
   final bool push;
-  /// Optional `boolean` value serialized in the `maintain` wire field.
   final bool? maintain;
 
   const RepositoryPermissions({
@@ -67,9 +60,7 @@ class RepositoryPermissions implements SdkJsonModel {
 
 /// The status of the code search index for this repository
 class RepositoryCodeSearchIndexStatus implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `lexical_search_ok` wire field.
   final bool? lexicalSearchOk;
-  /// Optional `string` value serialized in the `lexical_commit_sha` wire field.
   final String? lexicalCommitSha;
 
   const RepositoryCodeSearchIndexStatus({this.lexicalSearchOk, this.lexicalCommitSha});

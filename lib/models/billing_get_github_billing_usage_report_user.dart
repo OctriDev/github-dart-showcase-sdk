@@ -3,8 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Required object value serialized in the `usageItems[]` wire field.
 class BillingUsageReportUserUsageItemsItem implements SdkJsonModel {
   /// Date of the usage line item.
   final String date;
@@ -106,9 +104,7 @@ class BillingUsageReportUserUsageItemsItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BillingUsageReportUser` API schema.
 class BillingUsageReportUser implements SdkJsonModel {
-  /// Optional array value serialized in the `usageItems` wire field.
   final List<BillingUsageReportUserUsageItemsItem>? usageItems;
 
   const BillingUsageReportUser({this.usageItems});

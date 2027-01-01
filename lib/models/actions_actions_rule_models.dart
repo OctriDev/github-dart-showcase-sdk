@@ -3,28 +3,16 @@
 
 part of 'actions_actions_rule.dart';
 
-// actions_actions_rule domain models
 sealed class ActionsRule extends SdkUnion {
   const ActionsRule();
   factory ActionsRule.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ActionsRuleRestrictActionsActors.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ActionsRuleRestrictActors(value); }
-      } catch (_) {}
-      try {
-        final value = ActionsRuleRestrictActionEvents.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ActionsRuleRestrictActionEventsModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ActionsRule>(json, [
+        () => ActionsRuleRestrictActors(ActionsRuleRestrictActionsActors.fromJson(json)),
+        () => ActionsRuleRestrictActionEventsModel(ActionsRuleRestrictActionEvents.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ActionsRuleRestrictActors(ActionsRuleRestrictActionsActors.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ActionsRuleRestrictActionEventsModel(
-        ActionsRuleRestrictActionEvents.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "restrict_actions_actors",
@@ -91,7 +79,6 @@ class ActionsRuleParamsActor implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `parameters` wire field.
 class ActionsRuleRestrictActionEventsParameters implements SdkJsonModel {
   /// Select the events that can trigger Actions workflows.
   final List<ActionsRuleRestrictActionEventsParametersAllowedEventsItem> allowedEvents;
@@ -129,9 +116,7 @@ class ActionsRuleRestrictActionEventsParameters implements SdkJsonModel {
 
 /// Choose specific GitHub events that will trigger Actions workflows.
 class ActionsRuleRestrictActionEvents implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final ActionsRuleRestrictActionEventsType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final ActionsRuleRestrictActionEventsParameters? parameters;
 
   const ActionsRuleRestrictActionEvents({required this.type, this.parameters});
@@ -170,7 +155,6 @@ class ActionsRuleRestrictActionEvents implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `parameters` wire field.
 class ActionsRuleRestrictActionsActorsParameters implements SdkJsonModel {
   /// Select the actors who can run Actions workflows.
   final List<ActionsRuleParamsActor> allowedActors;
@@ -208,9 +192,7 @@ class ActionsRuleRestrictActionsActorsParameters implements SdkJsonModel {
 
 /// Choose specific actors that are authorized to trigger Actions workflows.
 class ActionsRuleRestrictActionsActors implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final ActionsRuleRestrictActionsActorsType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final ActionsRuleRestrictActionsActorsParameters? parameters;
 
   const ActionsRuleRestrictActionsActors({required this.type, this.parameters});

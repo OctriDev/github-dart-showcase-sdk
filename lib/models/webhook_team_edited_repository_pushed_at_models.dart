@@ -3,7 +3,6 @@
 
 part of 'webhook_team_edited_repository_pushed_at.dart';
 
-// webhook_team_edited_repository_pushed_at domain models
 sealed class WebhookTeamEditedRepositoryPushedAt extends SdkUnion {
   const WebhookTeamEditedRepositoryPushedAt();
   factory WebhookTeamEditedRepositoryPushedAt.fromJson(Object? json) {

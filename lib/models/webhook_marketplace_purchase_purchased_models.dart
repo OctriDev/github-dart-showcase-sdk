@@ -3,12 +3,8 @@
 
 part of 'webhook_marketplace_purchase_purchased.dart';
 
-// webhook_marketplace_purchase_purchased domain models
-/// Typed representation of the `WebhookMarketplacePurchasePurchased` API schema.
 class WebhookMarketplacePurchasePurchased implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookMarketplacePurchasePurchasedAction action;
-  /// Required `string` value serialized in the `effective_date` wire field.
   final String effectiveDate;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -19,12 +15,10 @@ class WebhookMarketplacePurchasePurchased implements SdkJsonModel {
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
-  /// Required object value serialized in the `marketplace_purchase` wire field.
   final WebhooksMarketplacePurchase marketplacePurchase;
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
-  /// Optional object value serialized in the `previous_marketplace_purchase` wire field.
   final WebhooksPreviousMarketplacePurchase? previousMarketplacePurchase;
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.

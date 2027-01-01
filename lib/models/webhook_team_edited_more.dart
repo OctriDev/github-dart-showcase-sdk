@@ -3,10 +3,7 @@
 
 part of 'webhook_team_edited.dart';
 
-// webhook_team_edited domain models
-/// Typed representation of the `WebhookTeamEdited` API schema.
 class WebhookTeamEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookTeamEditedAction action;
   /// The changes to the team if the action was `edited`.
   final WebhookTeamEditedChanges changes;

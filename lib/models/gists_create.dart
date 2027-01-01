@@ -3,7 +3,6 @@
 
 part of 'gists.dart';
 
-// gists domain models
 sealed class GistsCreateBodyPublic extends SdkUnion {
   const GistsCreateBodyPublic();
   factory GistsCreateBodyPublic.fromJson(Object? json) {

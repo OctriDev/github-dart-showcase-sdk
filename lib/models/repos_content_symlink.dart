@@ -3,14 +3,9 @@
 
 part of 'repos_content.dart';
 
-// repos_content domain models
-/// Required object value serialized in the `_links` wire field.
 class ContentSymlinkLinks implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `git` wire field.
   final String? git;
-  /// Required `uri`-formatted value serialized in the `html` wire field.
   final String? html;
-  /// Required `uri`-formatted value serialized in the `self` wire field.
   final String self;
 
   const ContentSymlinkLinks({required this.git, required this.html, required this.self});
@@ -43,27 +38,16 @@ class ContentSymlinkLinks implements SdkJsonModel {
 
 /// An object describing a symlink
 class ContentSymlink implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final ContentSymlinkType type;
-  /// Required `string` value serialized in the `target` wire field.
   final String target;
-  /// Required `integer` value serialized in the `size` wire field.
   final int size;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `git_url` wire field.
   final String? gitUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `uri`-formatted value serialized in the `download_url` wire field.
   final String? downloadUrl;
-  /// Required object value serialized in the `_links` wire field.
   final ContentSymlinkLinks links;
 
   const ContentSymlink({

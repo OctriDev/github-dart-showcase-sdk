@@ -3,33 +3,20 @@
 
 part of 'misc.dart';
 
-// misc domain models
 /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
 /// organization, or when the event occurs from activity in a repository owned by an organization.
 class OrganizationSimpleWebhooks implements SdkJsonModel {
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
-  /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `string` value serialized in the `hooks_url` wire field.
   final String hooksUrl;
-  /// Required `string` value serialized in the `issues_url` wire field.
   final String issuesUrl;
-  /// Required `string` value serialized in the `members_url` wire field.
   final String membersUrl;
-  /// Required `string` value serialized in the `public_members_url` wire field.
   final String publicMembersUrl;
-  /// Required `string` value serialized in the `avatar_url` wire field.
   final String avatarUrl;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
 
   const OrganizationSimpleWebhooks({

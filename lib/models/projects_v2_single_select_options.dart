@@ -3,12 +3,9 @@
 
 part of 'projects.dart';
 
-// projects domain models
 /// The display name of the option, in raw text and HTML formats.
 class ProjectsV2SingleSelectOptionsName implements SdkJsonModel {
-  /// Required `string` value serialized in the `raw` wire field.
   final String raw;
-  /// Required `string` value serialized in the `html` wire field.
   final String html;
 
   const ProjectsV2SingleSelectOptionsName({required this.raw, required this.html});
@@ -38,9 +35,7 @@ class ProjectsV2SingleSelectOptionsName implements SdkJsonModel {
 
 /// The description of the option, in raw text and HTML formats.
 class ProjectsV2SingleSelectOptionsDescription implements SdkJsonModel {
-  /// Required `string` value serialized in the `raw` wire field.
   final String raw;
-  /// Required `string` value serialized in the `html` wire field.
   final String html;
 
   const ProjectsV2SingleSelectOptionsDescription({required this.raw, required this.html});

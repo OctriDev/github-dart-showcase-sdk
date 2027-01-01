@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 /// The type of content tracked in a project item
 final class ProjectsV2ItemContentType {
 

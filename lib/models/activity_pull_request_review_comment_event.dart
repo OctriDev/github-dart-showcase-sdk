@@ -3,52 +3,28 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Required object value serialized in the `user` wire field.
 class PullRequestReviewCommentEventCommentUser implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `int64`-formatted value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `login` wire field.
   final String? login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final PullRequestReviewCommentEventCommentUserType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const PullRequestReviewCommentEventCommentUser({
@@ -211,9 +187,7 @@ class PullRequestReviewCommentEventCommentUser implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `html` wire field.
 class PullRequestReviewCommentEventCommentLinksHtml implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const PullRequestReviewCommentEventCommentLinksHtml({required this.href});
@@ -237,9 +211,7 @@ class PullRequestReviewCommentEventCommentLinksHtml implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `pull_request` wire field.
 class PullRequestReviewCommentEventCommentLinksPullRequest implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const PullRequestReviewCommentEventCommentLinksPullRequest({required this.href});
@@ -263,9 +235,7 @@ class PullRequestReviewCommentEventCommentLinksPullRequest implements SdkJsonMod
   };
 }
 
-/// Required object value serialized in the `self` wire field.
 class PullRequestReviewCommentEventCommentLinksSelf implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const PullRequestReviewCommentEventCommentLinksSelf({required this.href});
@@ -289,13 +259,9 @@ class PullRequestReviewCommentEventCommentLinksSelf implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class PullRequestReviewCommentEventCommentLinks implements SdkJsonModel {
-  /// Required object value serialized in the `html` wire field.
   final PullRequestReviewCommentEventCommentLinksHtml html;
-  /// Required object value serialized in the `pull_request` wire field.
   final PullRequestReviewCommentEventCommentLinksPullRequest pullRequest;
-  /// Required object value serialized in the `self` wire field.
   final PullRequestReviewCommentEventCommentLinksSelf self;
 
   const PullRequestReviewCommentEventCommentLinks({required this.html, required this.pullRequest, required this.self});
@@ -346,5 +312,96 @@ class PullRequestReviewCommentEventCommentLinks implements SdkJsonModel {
     'html': html.toJson(),
     'pull_request': pullRequest.toJson(),
     'self': self.toJson(),
+  };
+}
+
+class PullRequestReviewCommentEventCommentReactions implements SdkJsonModel {
+  final int? plus1;
+  final int? minus1;
+  final int? confused;
+  final int? eyes;
+  final int? heart;
+  final int? hooray;
+  final int? laugh;
+  final int? rocket;
+  final int? totalCount;
+  final String? url;
+
+  const PullRequestReviewCommentEventCommentReactions({
+    this.plus1,
+    this.minus1,
+    this.confused,
+    this.eyes,
+    this.heart,
+    this.hooray,
+    this.laugh,
+    this.rocket,
+    this.totalCount,
+    this.url,
+  });
+
+  PullRequestReviewCommentEventCommentReactions Function({
+    int? plus1,
+    int? minus1,
+    int? confused,
+    int? eyes,
+    int? heart,
+    int? hooray,
+    int? laugh,
+    int? rocket,
+    int? totalCount,
+    String? url,
+  }) get copyWith => _copyWith;
+
+  PullRequestReviewCommentEventCommentReactions _copyWith({
+    Object? plus1 = sdkOmittedValue,
+    Object? minus1 = sdkOmittedValue,
+    Object? confused = sdkOmittedValue,
+    Object? eyes = sdkOmittedValue,
+    Object? heart = sdkOmittedValue,
+    Object? hooray = sdkOmittedValue,
+    Object? laugh = sdkOmittedValue,
+    Object? rocket = sdkOmittedValue,
+    Object? totalCount = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+  }) => PullRequestReviewCommentEventCommentReactions(
+    plus1: identical(plus1, sdkOmittedValue) ? this.plus1 : plus1 as int?,
+    minus1: identical(minus1, sdkOmittedValue) ? this.minus1 : minus1 as int?,
+    confused: identical(confused, sdkOmittedValue) ? this.confused : confused as int?,
+    eyes: identical(eyes, sdkOmittedValue) ? this.eyes : eyes as int?,
+    heart: identical(heart, sdkOmittedValue) ? this.heart : heart as int?,
+    hooray: identical(hooray, sdkOmittedValue) ? this.hooray : hooray as int?,
+    laugh: identical(laugh, sdkOmittedValue) ? this.laugh : laugh as int?,
+    rocket: identical(rocket, sdkOmittedValue) ? this.rocket : rocket as int?,
+    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+  );
+
+  factory PullRequestReviewCommentEventCommentReactions.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(PullRequestReviewCommentEventCommentReactions(
+    plus1: (json['+1'] as num?)?.toInt(),
+    minus1: (json['-1'] as num?)?.toInt(),
+    confused: (json['confused'] as num?)?.toInt(),
+    eyes: (json['eyes'] as num?)?.toInt(),
+    heart: (json['heart'] as num?)?.toInt(),
+    hooray: (json['hooray'] as num?)?.toInt(),
+    laugh: (json['laugh'] as num?)?.toInt(),
+    rocket: (json['rocket'] as num?)?.toInt(),
+    totalCount: (json['total_count'] as num?)?.toInt(),
+    url: json['url'] as String?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (plus1 case final value?) '+1': value,
+    if (minus1 case final value?) '-1': value,
+    if (confused case final value?) 'confused': value,
+    if (eyes case final value?) 'eyes': value,
+    if (heart case final value?) 'heart': value,
+    if (hooray case final value?) 'hooray': value,
+    if (laugh case final value?) 'laugh': value,
+    if (rocket case final value?) 'rocket': value,
+    if (totalCount case final value?) 'total_count': value,
+    if (url case final value?) 'url': value,
   };
 }

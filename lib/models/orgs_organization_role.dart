@@ -3,7 +3,6 @@
 
 part of 'orgs_organization.dart';
 
-// orgs_organization domain models
 /// Organization roles
 class OrganizationRole implements SdkJsonModel {
   /// The unique identifier of the role.

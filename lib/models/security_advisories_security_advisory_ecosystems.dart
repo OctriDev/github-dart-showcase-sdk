@@ -3,7 +3,6 @@
 
 part of 'security_advisories.dart';
 
-// security_advisories domain models
 /// The package's language or package management ecosystem.
 final class SecurityAdvisoryEcosystems {
 

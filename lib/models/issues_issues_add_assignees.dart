@@ -3,7 +3,6 @@
 
 part of 'issues_issues.dart';
 
-// issues_issues domain models
 class IssuesAddAssigneesRequestAssigneesItemObject implements SdkJsonModel {
   /// The login of the user to assign.
   final String login;

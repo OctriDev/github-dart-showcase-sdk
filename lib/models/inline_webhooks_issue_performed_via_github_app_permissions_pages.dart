@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Optional enumerated value serialized in the `pages` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsPages {
 
   final String value;
@@ -28,7 +27,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsPages {
 
 }
 
-/// Optional enumerated value serialized in the `pull_requests` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsPullRequests {
 
   final String value;
@@ -53,7 +51,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsPullRequests {
 
 }
 
-/// Optional enumerated value serialized in the `repository_hooks` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsRepositoryHooks {
 
   final String value;
@@ -78,7 +75,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsRepositoryHooks {
 
 }
 
-/// Optional enumerated value serialized in the `repository_projects` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsRepositoryProjects {
 
   final String value;
@@ -103,7 +99,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsRepositoryProjects {
 
 }
 
-/// Optional enumerated value serialized in the `secret_scanning_alerts` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsSecretScanningAlerts {
 
   final String value;
@@ -128,7 +123,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsSecretScanningAlerts {
 
 }
 
-/// Optional enumerated value serialized in the `secrets` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsSecrets {
 
   final String value;
@@ -153,7 +147,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsSecrets {
 
 }
 
-/// Optional enumerated value serialized in the `security_events` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsSecurityEvents {
 
   final String value;
@@ -178,7 +171,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsSecurityEvents {
 
 }
 
-/// Optional enumerated value serialized in the `security_scanning_alert` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsSecurityScanningAlert {
 
   final String value;
@@ -203,7 +195,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsSecurityScanningAlert {
 
 }
 
-/// Optional enumerated value serialized in the `single_file` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsSingleFile {
 
   final String value;
@@ -228,7 +219,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsSingleFile {
 
 }
 
-/// Optional enumerated value serialized in the `statuses` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsStatuses {
 
   final String value;
@@ -253,7 +243,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsStatuses {
 
 }
 
-/// Optional enumerated value serialized in the `vulnerability_alerts` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsVulnerabilityAlerts {
 
   final String value;
@@ -278,7 +267,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsVulnerabilityAlerts {
 
 }
 
-/// Optional enumerated value serialized in the `workflows` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsWorkflows {
 
   final String value;

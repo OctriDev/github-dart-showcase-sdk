@@ -3,20 +3,12 @@
 
 part of 'webhook_workflow_job_waiting.dart';
 
-// webhook_workflow_job_waiting domain models
-/// Required object value serialized in the `steps[]` wire field.
 class WebhookWorkflowJobWaitingWorkflowJobStepsItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `completed_at` wire field.
   final String? completedAt;
-  /// Required enumerated value serialized in the `conclusion` wire field.
   final WebhookWorkflowJobWaitingWorkflowJobStepsItemConclusion? conclusion;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
-  /// Required `string` value serialized in the `started_at` wire field.
   final String? startedAt;
-  /// Required enumerated value serialized in the `status` wire field.
   final WebhookWorkflowJobWaitingWorkflowJobStepsItemStatus status;
 
   const WebhookWorkflowJobWaitingWorkflowJobStepsItem({
@@ -87,53 +79,32 @@ class WebhookWorkflowJobWaitingWorkflowJobStepsItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `workflow_job` wire field.
 class WebhookWorkflowJobWaitingWorkflowJob implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `check_run_url` wire field.
   final String checkRunUrl;
-  /// Required `string` value serialized in the `completed_at` wire field.
   final String? completedAt;
-  /// Required `string` value serialized in the `conclusion` wire field.
   final String? conclusion;
   /// The time that the job created.
   final String createdAt;
-  /// Required `string` value serialized in the `head_sha` wire field.
   final String headSha;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required array value serialized in the `labels` wire field.
   final List<String> labels;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `integer` value serialized in the `run_attempt` wire field.
   final int runAttempt;
-  /// Required `number` value serialized in the `run_id` wire field.
   final double runId;
-  /// Required `uri`-formatted value serialized in the `run_url` wire field.
   final String runUrl;
-  /// Required `integer` value serialized in the `runner_group_id` wire field.
   final int? runnerGroupId;
-  /// Required `string` value serialized in the `runner_group_name` wire field.
   final String? runnerGroupName;
-  /// Required `integer` value serialized in the `runner_id` wire field.
   final int? runnerId;
-  /// Required `string` value serialized in the `runner_name` wire field.
   final String? runnerName;
-  /// Required `date-time`-formatted value serialized in the `started_at` wire field.
   final String startedAt;
   /// The name of the current branch.
   final String? headBranch;
   /// The name of the workflow.
   final String? workflowName;
-  /// Required enumerated value serialized in the `status` wire field.
   final WebhookWorkflowJobWaitingWorkflowJobStatus status;
-  /// Required array value serialized in the `steps` wire field.
   final List<WebhookWorkflowJobWaitingWorkflowJobStepsItem> steps;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookWorkflowJobWaitingWorkflowJob({
@@ -304,9 +275,7 @@ class WebhookWorkflowJobWaitingWorkflowJob implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookWorkflowJobWaiting` API schema.
 class WebhookWorkflowJobWaiting implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookWorkflowJobWaitingAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -325,7 +294,6 @@ class WebhookWorkflowJobWaiting implements SdkJsonModel {
   final RepositoryWebhooks repository;
   /// A GitHub user.
   final SimpleUser sender;
-  /// Required object value serialized in the `workflow_job` wire field.
   final WebhookWorkflowJobWaitingWorkflowJob workflowJob;
   /// A request for a specific ref(branch,sha,tag) to be deployed
   final Deployment? deployment;

@@ -3,12 +3,10 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// Color-coded labels help you categorize and filter your issues (just like labels in Gmail).
 class Label implements SdkJsonModel {
   /// Unique identifier for the label.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// URL for the label
   final String url;

@@ -3,187 +3,101 @@
 
 part of 'packages.dart';
 
-// packages domain models
 /// Minimal Repository
 class NullableMinimalRepository implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `full_name` wire field.
   final String fullName;
   /// A GitHub user.
   final SimpleUser owner;
-  /// Required `boolean` value serialized in the `private` wire field.
   final bool private;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `boolean` value serialized in the `fork` wire field.
   final bool fork;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `archive_url` wire field.
   final String archiveUrl;
-  /// Required `string` value serialized in the `assignees_url` wire field.
   final String assigneesUrl;
-  /// Required `string` value serialized in the `blobs_url` wire field.
   final String blobsUrl;
-  /// Required `string` value serialized in the `branches_url` wire field.
   final String branchesUrl;
-  /// Required `string` value serialized in the `collaborators_url` wire field.
   final String collaboratorsUrl;
-  /// Required `string` value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Required `string` value serialized in the `commits_url` wire field.
   final String commitsUrl;
-  /// Required `string` value serialized in the `compare_url` wire field.
   final String compareUrl;
-  /// Required `string` value serialized in the `contents_url` wire field.
   final String contentsUrl;
-  /// Required `uri`-formatted value serialized in the `contributors_url` wire field.
   final String contributorsUrl;
-  /// Required `uri`-formatted value serialized in the `deployments_url` wire field.
   final String deploymentsUrl;
-  /// Required `uri`-formatted value serialized in the `downloads_url` wire field.
   final String downloadsUrl;
-  /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `uri`-formatted value serialized in the `forks_url` wire field.
   final String forksUrl;
-  /// Required `string` value serialized in the `git_commits_url` wire field.
   final String gitCommitsUrl;
-  /// Required `string` value serialized in the `git_refs_url` wire field.
   final String gitRefsUrl;
-  /// Required `string` value serialized in the `git_tags_url` wire field.
   final String gitTagsUrl;
-  /// Optional `string` value serialized in the `git_url` wire field.
   final String? gitUrl;
-  /// Required `string` value serialized in the `issue_comment_url` wire field.
   final String issueCommentUrl;
-  /// Required `string` value serialized in the `issue_events_url` wire field.
   final String issueEventsUrl;
-  /// Required `string` value serialized in the `issues_url` wire field.
   final String issuesUrl;
-  /// Required `string` value serialized in the `keys_url` wire field.
   final String keysUrl;
-  /// Required `string` value serialized in the `labels_url` wire field.
   final String labelsUrl;
-  /// Required `uri`-formatted value serialized in the `languages_url` wire field.
   final String languagesUrl;
-  /// Required `uri`-formatted value serialized in the `merges_url` wire field.
   final String mergesUrl;
-  /// Required `string` value serialized in the `milestones_url` wire field.
   final String milestonesUrl;
-  /// Required `string` value serialized in the `notifications_url` wire field.
   final String notificationsUrl;
-  /// Required `string` value serialized in the `pulls_url` wire field.
   final String pullsUrl;
-  /// Required `string` value serialized in the `releases_url` wire field.
   final String releasesUrl;
-  /// Optional `string` value serialized in the `ssh_url` wire field.
   final String? sshUrl;
-  /// Required `uri`-formatted value serialized in the `stargazers_url` wire field.
   final String stargazersUrl;
-  /// Required `string` value serialized in the `statuses_url` wire field.
   final String statusesUrl;
-  /// Required `uri`-formatted value serialized in the `subscribers_url` wire field.
   final String subscribersUrl;
-  /// Required `uri`-formatted value serialized in the `subscription_url` wire field.
   final String subscriptionUrl;
-  /// Required `uri`-formatted value serialized in the `tags_url` wire field.
   final String tagsUrl;
-  /// Required `uri`-formatted value serialized in the `teams_url` wire field.
   final String teamsUrl;
-  /// Required `string` value serialized in the `trees_url` wire field.
   final String treesUrl;
-  /// Optional `string` value serialized in the `clone_url` wire field.
   final String? cloneUrl;
-  /// Optional `string` value serialized in the `mirror_url` wire field.
   final String? mirrorUrl;
-  /// Required `uri`-formatted value serialized in the `hooks_url` wire field.
   final String hooksUrl;
-  /// Optional `string` value serialized in the `svn_url` wire field.
   final String? svnUrl;
-  /// Optional `string` value serialized in the `homepage` wire field.
   final String? homepage;
-  /// Optional `string` value serialized in the `language` wire field.
   final String? language;
-  /// Optional `integer` value serialized in the `forks_count` wire field.
   final int? forksCount;
-  /// Optional `integer` value serialized in the `stargazers_count` wire field.
   final int? stargazersCount;
-  /// Optional `integer` value serialized in the `watchers_count` wire field.
   final int? watchersCount;
   /// The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created, the
   /// size is 0.
   final int? size;
-  /// Optional `string` value serialized in the `default_branch` wire field.
   final String? defaultBranch;
-  /// Optional `integer` value serialized in the `open_issues_count` wire field.
   final int? openIssuesCount;
-  /// Optional `boolean` value serialized in the `is_template` wire field.
   final bool? isTemplate;
-  /// Optional array value serialized in the `topics` wire field.
   final List<String>? topics;
-  /// Optional `boolean` value serialized in the `has_issues` wire field.
   final bool? hasIssues;
-  /// Optional `boolean` value serialized in the `has_projects` wire field.
   final bool? hasProjects;
-  /// Optional `boolean` value serialized in the `has_wiki` wire field.
   final bool? hasWiki;
-  /// Optional `boolean` value serialized in the `has_pages` wire field.
   final bool? hasPages;
-  /// Optional `boolean` value serialized in the `has_downloads` wire field.
   final bool? hasDownloads;
-  /// Optional `boolean` value serialized in the `has_discussions` wire field.
   final bool? hasDiscussions;
-  /// Optional `boolean` value serialized in the `has_pull_requests` wire field.
   final bool? hasPullRequests;
   /// The policy controlling who can create pull requests: all or collaborators_only.
   final NullableMinimalRepositoryPullRequestCreationPolicy? pullRequestCreationPolicy;
-  /// Optional `boolean` value serialized in the `archived` wire field.
   final bool? archived;
-  /// Optional `boolean` value serialized in the `disabled` wire field.
   final bool? disabled;
-  /// Optional `string` value serialized in the `visibility` wire field.
   final String? visibility;
-  /// Optional `date-time`-formatted value serialized in the `pushed_at` wire field.
   final String? pushedAt;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Optional object value serialized in the `permissions` wire field.
   final NullableMinimalRepositoryPermissions? permissions;
-  /// Optional `string` value serialized in the `role_name` wire field.
   final String? roleName;
-  /// Optional `string` value serialized in the `temp_clone_token` wire field.
   final String? tempCloneToken;
-  /// Optional `boolean` value serialized in the `delete_branch_on_merge` wire field.
   final bool? deleteBranchOnMerge;
-  /// Optional `integer` value serialized in the `subscribers_count` wire field.
   final int? subscribersCount;
-  /// Optional `integer` value serialized in the `network_count` wire field.
   final int? networkCount;
   /// Code Of Conduct
   final CodeOfConduct? codeOfConduct;
-  /// Optional object value serialized in the `license` wire field.
   final NullableMinimalRepositoryLicense? license;
-  /// Optional `integer` value serialized in the `forks` wire field.
   final int? forks;
-  /// Optional `integer` value serialized in the `open_issues` wire field.
   final int? openIssues;
-  /// Optional `integer` value serialized in the `watchers` wire field.
   final int? watchers;
-  /// Optional `boolean` value serialized in the `allow_forking` wire field.
   final bool? allowForking;
-  /// Optional `boolean` value serialized in the `web_commit_signoff_required` wire field.
   final bool? webCommitSignoffRequired;
-  /// Optional object value serialized in the `security_and_analysis` wire field.
   final SecurityAndAnalysis? securityAndAnalysis;
   /// The custom properties that were defined for the repository. The keys are the custom property names, and the values
   /// are the corresponding custom property values.

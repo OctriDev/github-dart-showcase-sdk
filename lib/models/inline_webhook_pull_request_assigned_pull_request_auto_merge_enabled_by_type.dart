@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAssignedPullRequestAutoMergeEnabledByType {
 
   final String value;
@@ -113,7 +112,6 @@ final class WebhookPullRequestAssignedPullRequestBaseRepoMergeCommitTitle {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAssignedPullRequestBaseRepoOwnerType {
 
   final String value;
@@ -222,7 +220,6 @@ final class WebhookPullRequestAssignedPullRequestBaseRepoSquashMergeCommitTitle 
 
 }
 
-/// Required enumerated value serialized in the `visibility` wire field.
 final class WebhookPullRequestAssignedPullRequestBaseRepoVisibility {
 
   final String value;
@@ -248,7 +245,6 @@ final class WebhookPullRequestAssignedPullRequestBaseRepoVisibility {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAssignedPullRequestBaseUserType {
 
   final String value;

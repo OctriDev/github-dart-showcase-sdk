@@ -3,36 +3,23 @@
 
 part of 'shared_commit.dart';
 
-// shared_commit domain models
 /// Commit Comment
 class CommitComment implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `body` wire field.
   final String body;
-  /// Required `string` value serialized in the `path` wire field.
   final String? path;
-  /// Required `integer` value serialized in the `position` wire field.
   final int? position;
-  /// Required `integer` value serialized in the `line` wire field.
   final int? line;
-  /// Required `string` value serialized in the `commit_id` wire field.
   final String commitId;
   /// A GitHub user.
   final NullableSimpleUser? user;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;
-  /// Optional object value serialized in the `reactions` wire field.
   final ReactionRollup? reactions;
 
   const CommitComment({

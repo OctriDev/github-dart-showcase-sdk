@@ -3,7 +3,6 @@
 
 part of 'migrations.dart';
 
-// migrations domain models
 /// Allowed values that can be passed to the exclude param.
 final class MigrationsGetStatusForOrgExclude {
 

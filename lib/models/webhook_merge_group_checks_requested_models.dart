@@ -3,10 +3,7 @@
 
 part of 'webhook_merge_group_checks_requested.dart';
 
-// webhook_merge_group_checks_requested domain models
-/// Typed representation of the `WebhookMergeGroupChecksRequested` API schema.
 class WebhookMergeGroupChecksRequested implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookMergeGroupChecksRequestedAction action;
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,

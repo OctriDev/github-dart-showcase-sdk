@@ -3,28 +3,17 @@
 
 part of 'checks.dart';
 
-// checks domain models
 /// Check Annotation
 class CheckAnnotation implements SdkJsonModel {
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `integer` value serialized in the `start_line` wire field.
   final int startLine;
-  /// Required `integer` value serialized in the `end_line` wire field.
   final int endLine;
-  /// Required `integer` value serialized in the `start_column` wire field.
   final int? startColumn;
-  /// Required `integer` value serialized in the `end_column` wire field.
   final int? endColumn;
-  /// Required `string` value serialized in the `annotation_level` wire field.
   final String? annotationLevel;
-  /// Required `string` value serialized in the `title` wire field.
   final String? title;
-  /// Required `string` value serialized in the `message` wire field.
   final String? message;
-  /// Required `string` value serialized in the `raw_details` wire field.
   final String? rawDetails;
-  /// Required `string` value serialized in the `blob_href` wire field.
   final String blobHref;
 
   const CheckAnnotation({

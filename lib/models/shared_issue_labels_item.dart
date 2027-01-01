@@ -3,22 +3,13 @@
 
 part of 'shared_issue.dart';
 
-// shared_issue domain models
-/// Required object value serialized in the `labels[]` wire field.
 class IssueLabelsItemObject implements SdkJsonModel {
-  /// Optional `int64`-formatted value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `color` wire field.
   final String? color;
-  /// Optional `boolean` value serialized in the `default` wire field.
   final bool? default_;
   /// The user who archived the label, or `null` if it has not been archived.
   final SimpleUser? archivedBy;

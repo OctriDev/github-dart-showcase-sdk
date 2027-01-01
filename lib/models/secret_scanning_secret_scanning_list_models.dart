@@ -3,7 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_list.dart';
 
-// secret_scanning_secret_scanning_list domain models
 final class SecretScanningListAlertsForOrgSort {
 
   final String value;

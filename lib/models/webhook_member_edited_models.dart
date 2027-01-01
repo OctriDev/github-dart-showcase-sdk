@@ -3,8 +3,6 @@
 
 part of 'webhook_member_edited.dart';
 
-// webhook_member_edited domain models
-/// Optional object value serialized in the `old_permission` wire field.
 class WebhookMemberEditedChangesOldPermission implements SdkJsonModel {
   /// The previous permissions of the collaborator if the action was edited.
   final String from;
@@ -30,11 +28,8 @@ class WebhookMemberEditedChangesOldPermission implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `permission` wire field.
 class WebhookMemberEditedChangesPermission implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
-  /// Optional `string` value serialized in the `to` wire field.
   final String? to;
 
   const WebhookMemberEditedChangesPermission({this.from, this.to});
@@ -64,9 +59,7 @@ class WebhookMemberEditedChangesPermission implements SdkJsonModel {
 
 /// The changes to the collaborator permissions
 class WebhookMemberEditedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `old_permission` wire field.
   final WebhookMemberEditedChangesOldPermission? oldPermission;
-  /// Optional object value serialized in the `permission` wire field.
   final WebhookMemberEditedChangesPermission? permission;
 
   const WebhookMemberEditedChanges({this.oldPermission, this.permission});
@@ -106,9 +99,7 @@ class WebhookMemberEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookMemberEdited` API schema.
 class WebhookMemberEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookMemberEditedAction action;
   /// The changes to the collaborator permissions
   final WebhookMemberEditedChanges changes;
@@ -121,7 +112,6 @@ class WebhookMemberEdited implements SdkJsonModel {
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
-  /// Required object value serialized in the `member` wire field.
   final WebhooksUser? member;
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.

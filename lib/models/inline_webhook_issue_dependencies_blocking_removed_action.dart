@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookIssueDependenciesBlockingRemovedAction {
 
   final String value;
@@ -27,7 +26,6 @@ final class WebhookIssueDependenciesBlockingRemovedAction {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookIssueRelatesToAddedAction {
 
   final String value;
@@ -48,7 +46,6 @@ final class WebhookIssueRelatesToAddedAction {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookIssueRelatesToRemovedAction {
 
   final String value;
@@ -111,7 +108,6 @@ final class WebhookIssuesClosedAction {
 
 }
 
-/// Required enumerated value serialized in the `state` wire field.
 final class WebhookIssuesClosedIssueState {
 
   final String value;
@@ -133,7 +129,6 @@ final class WebhookIssuesClosedIssueState {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookIssuesDeletedAction {
 
   final String value;
@@ -154,7 +149,6 @@ final class WebhookIssuesDeletedAction {
 
 }
 
-/// Required enumerated value serialized in the `active_lock_reason` wire field.
 final class WebhookIssuesDeletedIssueActiveLockReason {
 
   final String value;
@@ -180,7 +174,6 @@ final class WebhookIssuesDeletedIssueActiveLockReason {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookIssuesDeletedIssueAssigneeType {
 
   final String value;
@@ -204,7 +197,6 @@ final class WebhookIssuesDeletedIssueAssigneeType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookIssuesDeletedIssueAssigneesItemType {
 
   final String value;
@@ -259,7 +251,6 @@ final class WebhookIssuesDeletedIssueAuthorAssociation {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookIssuesDeletedIssueMilestoneCreatorType {
 
   final String value;
@@ -279,6 +270,29 @@ final class WebhookIssuesDeletedIssueMilestoneCreatorType {
 
   @override
   bool operator ==(Object other) => other is WebhookIssuesDeletedIssueMilestoneCreatorType && other.value == value;
+
+  @override int get hashCode => value.hashCode;
+
+}
+
+/// The state of the milestone.
+final class WebhookIssuesDeletedIssueMilestoneState {
+
+  final String value;
+
+  const WebhookIssuesDeletedIssueMilestoneState._(this.value);
+
+  factory WebhookIssuesDeletedIssueMilestoneState.fromJson(String value) =>
+    WebhookIssuesDeletedIssueMilestoneState._(value);
+
+  static const open = WebhookIssuesDeletedIssueMilestoneState._('open');
+  static const closed = WebhookIssuesDeletedIssueMilestoneState._('closed');
+
+  String toJson() => value;
+
+  @override String toString() => value.toString();
+
+  @override bool operator ==(Object other) => other is WebhookIssuesDeletedIssueMilestoneState && other.value == value;
 
   @override int get hashCode => value.hashCode;
 

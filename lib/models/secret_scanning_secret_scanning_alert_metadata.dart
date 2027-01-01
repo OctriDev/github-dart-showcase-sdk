@@ -3,8 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_alert.dart';
 
-// secret_scanning_secret_scanning_alert domain models
-/// Required object value serialized in the `metadata[]` wire field.
 class SecretScanningAlertMetadataItem implements SdkJsonModel {
   /// The metadata key.
   final String key;

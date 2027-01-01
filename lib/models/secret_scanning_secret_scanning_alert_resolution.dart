@@ -3,7 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_alert.dart';
 
-// secret_scanning_secret_scanning_alert domain models
 /// **Required when the `state` is `resolved`.** The reason for resolving the alert.
 final class SecretScanningAlertResolution {
 

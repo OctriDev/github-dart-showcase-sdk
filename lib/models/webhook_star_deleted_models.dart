@@ -3,10 +3,7 @@
 
 part of 'webhook_star_deleted.dart';
 
-// webhook_star_deleted domain models
-/// Typed representation of the `WebhookStarDeleted` API schema.
 class WebhookStarDeleted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookStarDeletedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

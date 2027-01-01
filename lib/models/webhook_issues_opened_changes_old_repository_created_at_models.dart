@@ -3,7 +3,6 @@
 
 part of 'webhook_issues_opened_changes_old_repository_created_at.dart';
 
-// webhook_issues_opened_changes_old_repository_created_at domain models
 sealed class WebhookIssuesOpenedChangesOldRepositoryCreatedAt extends SdkUnion {
   const WebhookIssuesOpenedChangesOldRepositoryCreatedAt();
   factory WebhookIssuesOpenedChangesOldRepositoryCreatedAt.fromJson(Object? json) {

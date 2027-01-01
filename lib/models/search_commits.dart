@@ -3,14 +3,9 @@
 
 part of 'search.dart';
 
-// search domain models
-/// Required object value serialized in the `author` wire field.
 class CommitSearchResultItemCommitAuthor implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `email` wire field.
   final String email;
-  /// Required `date-time`-formatted value serialized in the `date` wire field.
   final String date;
 
   const CommitSearchResultItemCommitAuthor({required this.name, required this.email, required this.date});
@@ -42,11 +37,8 @@ class CommitSearchResultItemCommitAuthor implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `tree` wire field.
 class CommitSearchResultItemCommitTree implements SdkJsonModel {
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const CommitSearchResultItemCommitTree({required this.sha, required this.url});
@@ -74,21 +66,14 @@ class CommitSearchResultItemCommitTree implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `commit` wire field.
 class CommitSearchResultItemCommit implements SdkJsonModel {
-  /// Required object value serialized in the `author` wire field.
   final CommitSearchResultItemCommitAuthor author;
   /// Metaproperties for Git author/committer information.
   final NullableGitUser? committer;
-  /// Required `integer` value serialized in the `comment_count` wire field.
   final int commentCount;
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required object value serialized in the `tree` wire field.
   final CommitSearchResultItemCommitTree tree;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Optional object value serialized in the `verification` wire field.
   final Verification? verification;
 
   const CommitSearchResultItemCommit({
@@ -162,13 +147,9 @@ class CommitSearchResultItemCommit implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `parents[]` wire field.
 class CommitSearchResultItemParentsItem implements SdkJsonModel {
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `string` value serialized in the `sha` wire field.
   final String? sha;
 
   const CommitSearchResultItemParentsItem({this.url, this.htmlUrl, this.sha});
@@ -202,29 +183,20 @@ class CommitSearchResultItemParentsItem implements SdkJsonModel {
 
 /// Commit Search Result Item
 class CommitSearchResultItem implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Required object value serialized in the `commit` wire field.
   final CommitSearchResultItemCommit commit;
   /// A GitHub user.
   final NullableSimpleUser? author;
   /// Metaproperties for Git author/committer information.
   final NullableGitUser? committer;
-  /// Required array value serialized in the `parents` wire field.
   final List<CommitSearchResultItemParentsItem> parents;
   /// Minimal Repository
   final MinimalRepository repository;
-  /// Required `number` value serialized in the `score` wire field.
   final double score;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Optional array value serialized in the `text_matches` wire field.
   final List<SearchResultTextMatchesItem>? textMatches;
 
   const CommitSearchResultItem({

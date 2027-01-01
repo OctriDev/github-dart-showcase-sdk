@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleCodeQualityParameters implements SdkJsonModel {
   /// The lowest severity level at which code quality reviews need to be resolved before commits can be merged.
   final RepositoryRuleCodeQualityParametersSeverity severity;
@@ -43,9 +41,7 @@ class RepositoryRuleCodeQualityParameters implements SdkJsonModel {
 /// Choose which severity levels of code quality results should block pull request merges. When configured, a code
 /// quality analysis must be done on the pull request before the changes can be merged.
 class RepositoryRuleCodeQuality implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCodeQualityType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCodeQualityParameters? parameters;
 
   const RepositoryRuleCodeQuality({required this.type, this.parameters});

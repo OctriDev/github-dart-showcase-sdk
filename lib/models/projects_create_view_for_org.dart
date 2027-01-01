@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 sealed class ProjectsCreateViewForOrgBodySortByItemItem extends SdkUnion {
   const ProjectsCreateViewForOrgBodySortByItemItem();
   factory ProjectsCreateViewForOrgBodySortByItemItem.fromJson(Object? json) {

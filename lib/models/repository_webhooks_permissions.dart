@@ -3,18 +3,11 @@
 
 part of 'repository.dart';
 
-// repository domain models
-/// Optional object value serialized in the `permissions` wire field.
 class RepositoryWebhooksPermissions implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `admin` wire field.
   final bool admin;
-  /// Required `boolean` value serialized in the `pull` wire field.
   final bool pull;
-  /// Optional `boolean` value serialized in the `triage` wire field.
   final bool? triage;
-  /// Required `boolean` value serialized in the `push` wire field.
   final bool push;
-  /// Optional `boolean` value serialized in the `maintain` wire field.
   final bool? maintain;
 
   const RepositoryWebhooksPermissions({
@@ -66,43 +59,24 @@ class RepositoryWebhooksPermissions implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `owner` wire field.
 class RepositoryWebhooksTemplateRepositoryOwner implements SdkJsonModel {
-  /// Optional `string` value serialized in the `login` wire field.
   final String? login;
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `string` value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `string` value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `string` value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `string` value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `string` value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional `string` value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `string` value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `string` value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `string` value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `string` value serialized in the `type` wire field.
   final String? type;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
 
   const RepositoryWebhooksTemplateRepositoryOwner({
@@ -241,17 +215,11 @@ class RepositoryWebhooksTemplateRepositoryOwner implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `permissions` wire field.
 class RepositoryWebhooksTemplateRepositoryPermissions implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `admin` wire field.
   final bool? admin;
-  /// Optional `boolean` value serialized in the `maintain` wire field.
   final bool? maintain;
-  /// Optional `boolean` value serialized in the `push` wire field.
   final bool? push;
-  /// Optional `boolean` value serialized in the `triage` wire field.
   final bool? triage;
-  /// Optional `boolean` value serialized in the `pull` wire field.
   final bool? pull;
 
   const RepositoryWebhooksTemplateRepositoryPermissions({this.admin, this.maintain, this.push, this.triage, this.pull});

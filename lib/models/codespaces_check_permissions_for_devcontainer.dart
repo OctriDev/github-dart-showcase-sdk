@@ -3,7 +3,6 @@
 
 part of 'codespaces.dart';
 
-// codespaces domain models
 /// Permission check result for a given devcontainer config.
 class CodespacesPermissionsCheckForDevcontainer implements SdkJsonModel {
   /// Whether the user has accepted the permissions defined by the devcontainer config

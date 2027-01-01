@@ -3,10 +3,7 @@
 
 part of 'webhook_issue_relates_to_removed.dart';
 
-// webhook_issue_relates_to_removed domain models
-/// Typed representation of the `WebhookIssueRelatesToRemoved` API schema.
 class WebhookIssueRelatesToRemoved implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookIssueRelatesToRemovedAction action;
   /// The ID of the issue the relationship was removed from.
   final double? issueId;

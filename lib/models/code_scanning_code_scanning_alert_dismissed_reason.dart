@@ -3,7 +3,6 @@
 
 part of 'code_scanning_code_scanning_alert.dart';
 
-// code_scanning_code_scanning_alert domain models
 /// **Required when the state is dismissed.** The reason for dismissing or closing the alert.
 final class CodeScanningAlertDismissedReason {
 

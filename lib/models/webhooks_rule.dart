@@ -3,35 +3,22 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
 /// The branch protection rule. Includes a `name` and all the [branch protection
 /// settings](https://docs.github.com/github/administering-a-repository/defining-the-mergeability-of-pull-requests/about-protected-branches#about-branch-protection-settings)
 /// applied to branches that match the name. Binary settings are boolean. Multi-level configurations are one of `off`,
 /// `non_admins`, or `everyone`. Actor and build lists are arrays of strings.
 class WebhooksRule implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `admin_enforced` wire field.
   final bool adminEnforced;
-  /// Required enumerated value serialized in the `allow_deletions_enforcement_level` wire field.
   final WebhooksRuleAllowDeletionsEnforcementLevel allowDeletionsEnforcementLevel;
-  /// Required enumerated value serialized in the `allow_force_pushes_enforcement_level` wire field.
   final WebhooksRuleAllowForcePushesEnforcementLevel allowForcePushesEnforcementLevel;
-  /// Required array value serialized in the `authorized_actor_names` wire field.
   final List<String> authorizedActorNames;
-  /// Required `boolean` value serialized in the `authorized_actors_only` wire field.
   final bool authorizedActorsOnly;
-  /// Required `boolean` value serialized in the `authorized_dismissal_actors_only` wire field.
   final bool authorizedDismissalActorsOnly;
-  /// Optional `boolean` value serialized in the `create_protected` wire field.
   final bool? createProtected;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `boolean` value serialized in the `dismiss_stale_reviews_on_push` wire field.
   final bool dismissStaleReviewsOnPush;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `boolean` value serialized in the `ignore_approvals_from_contributors` wire field.
   final bool ignoreApprovalsFromContributors;
-  /// Required enumerated value serialized in the `linear_history_requirement_enforcement_level` wire field.
   final WebhooksRuleLinearHistoryRequirementEnforcementLevel linearHistoryRequirementEnforcementLevel;
   /// The enforcement level of the branch lock setting. `off` means the branch is not locked, `non_admins` means the
   /// branch is read-only for non_admins, and `everyone` means the branch is read-only for everyone.
@@ -39,33 +26,20 @@ class WebhooksRule implements SdkJsonModel {
   /// Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow users to pull
   /// changes from upstream when the branch is locked. This setting is only applicable for forks.
   final bool? lockAllowsForkSync;
-  /// Required enumerated value serialized in the `merge_queue_enforcement_level` wire field.
   final WebhooksRuleMergeQueueEnforcementLevel mergeQueueEnforcementLevel;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required enumerated value serialized in the `pull_request_reviews_enforcement_level` wire field.
   final WebhooksRulePullRequestReviewsEnforcementLevel pullRequestReviewsEnforcementLevel;
-  /// Required `integer` value serialized in the `repository_id` wire field.
   final int repositoryId;
-  /// Required `boolean` value serialized in the `require_code_owner_review` wire field.
   final bool requireCodeOwnerReview;
   /// Whether the most recent push must be approved by someone other than the person who pushed it
   final bool? requireLastPushApproval;
-  /// Required `integer` value serialized in the `required_approving_review_count` wire field.
   final int requiredApprovingReviewCount;
-  /// Required enumerated value serialized in the `required_conversation_resolution_level` wire field.
   final WebhooksRuleRequiredConversationResolutionLevel requiredConversationResolutionLevel;
-  /// Required enumerated value serialized in the `required_deployments_enforcement_level` wire field.
   final WebhooksRuleRequiredDeploymentsEnforcementLevel requiredDeploymentsEnforcementLevel;
-  /// Required array value serialized in the `required_status_checks` wire field.
   final List<String> requiredStatusChecks;
-  /// Required enumerated value serialized in the `required_status_checks_enforcement_level` wire field.
   final WebhooksRuleRequiredStatusChecksEnforcementLevel requiredStatusChecksEnforcementLevel;
-  /// Required enumerated value serialized in the `signature_requirement_enforcement_level` wire field.
   final WebhooksRuleSignatureRequirementEnforcementLevel signatureRequirementEnforcementLevel;
-  /// Required `boolean` value serialized in the `strict_required_status_checks_policy` wire field.
   final bool strictRequiredStatusChecksPolicy;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const WebhooksRule({

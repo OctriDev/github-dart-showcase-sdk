@@ -3,7 +3,6 @@
 
 part of 'shared_apps.dart';
 
-// shared_apps domain models
 final class AppsListAccountsForPlanSort {
 
   final String value;

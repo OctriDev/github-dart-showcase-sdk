@@ -3,10 +3,7 @@
 
 part of 'webhook_secret_scanning_scan_completed.dart';
 
-// webhook_secret_scanning_scan_completed domain models
-/// Typed representation of the `WebhookSecretScanningScanCompleted` API schema.
 class WebhookSecretScanningScanCompleted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookSecretScanningScanCompletedAction action;
   /// What type of scan was completed
   final WebhookSecretScanningScanCompletedType type;

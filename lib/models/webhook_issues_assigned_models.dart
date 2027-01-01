@@ -3,12 +3,9 @@
 
 part of 'webhook_issues_assigned.dart';
 
-// webhook_issues_assigned domain models
-/// Typed representation of the `WebhookIssuesAssigned` API schema.
 class WebhookIssuesAssigned implements SdkJsonModel {
   /// The action that was performed.
   final WebhookIssuesAssignedAction action;
-  /// Optional object value serialized in the `assignee` wire field.
   final WebhooksUser? assignee;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

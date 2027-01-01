@@ -3,12 +3,8 @@
 
 part of 'webhook_secret_scanning_alert_unassigned.dart';
 
-// webhook_secret_scanning_alert_unassigned domain models
-/// Typed representation of the `WebhookSecretScanningAlertUnassigned` API schema.
 class WebhookSecretScanningAlertUnassigned implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookSecretScanningAlertUnassignedAction action;
-  /// Required object value serialized in the `alert` wire field.
   final SecretScanningAlertWebhook alert;
   /// A GitHub user.
   final SimpleUser? assignee;

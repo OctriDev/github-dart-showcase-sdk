@@ -29,7 +29,7 @@ Future<CopilotUsageMetrics1DayReport>
 
   return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/copilot/metrics/reports/enterprise-1-day',
+              '/copilot/metrics/reports/enterprise-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotEnterpriseOneDayUsageMetrics',
@@ -42,7 +42,6 @@ Future<CopilotUsageMetrics1DayReport>
           }))
       .data;
 }
-
 
 /// Use this endpoint to retrieve download links for the latest 28-day enterprise Copilot usage metrics report. The
 /// report provides comprehensive usage data for Copilot features across the enterprise. The report contains aggregated
@@ -59,7 +58,7 @@ Future<CopilotUsageMetrics28DayReport> copilotCopilotEnterpriseUsageMetrics(Clie
     {required String enterprise, RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotUsageMetrics28DayReport>('GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/copilot/metrics/reports/enterprise-28-day/latest',
+              '/copilot/metrics/reports/enterprise-28-day/latest',
           config: config,
           operationId: 'copilotCopilotEnterpriseUsageMetrics',
           fromJsonRaw: (value) => CopilotUsageMetrics28DayReport.fromJson(value as Map<String, dynamic>),
@@ -71,7 +70,6 @@ Future<CopilotUsageMetrics28DayReport> copilotCopilotEnterpriseUsageMetrics(Clie
           }))
       .data;
 }
-
 
 /// Use this endpoint to retrieve download links for the Copilot enterprise repository report for a specific day. The
 /// report provides per-repository pull request metrics for Copilot across the enterprise, with one entry per
@@ -95,7 +93,7 @@ Future<CopilotUsageMetrics1DayReport>
 
   return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/copilot/metrics/reports/repos-1-day',
+              '/copilot/metrics/reports/repos-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotEnterpriseReposOneDayReport',
@@ -108,7 +106,6 @@ Future<CopilotUsageMetrics1DayReport>
           }))
       .data;
 }
-
 
 /// Use this endpoint to retrieve download links for the Copilot enterprise user-teams report for a specific day. The
 /// report provides user-team join data for Copilot across the enterprise, with one entry per user-team pair. The report
@@ -131,7 +128,7 @@ Future<CopilotUsageMetrics1DayReport>
 
   return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/copilot/metrics/reports/user-teams-1-day',
+              '/copilot/metrics/reports/user-teams-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotEnterpriseUserTeamsOneDayReport',
@@ -144,7 +141,6 @@ Future<CopilotUsageMetrics1DayReport>
           }))
       .data;
 }
-
 
 /// Use this endpoint to retrieve download links for the Copilot user usage metrics report for a specific day. The
 /// report provides detailed user-level usage data and engagement metrics for Copilot features across the enterprise.
@@ -170,7 +166,7 @@ Future<CopilotUsageMetrics1DayReport>
 
   return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/copilot/metrics/reports/users-1-day',
+              '/copilot/metrics/reports/users-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotUsersOneDayUsageMetrics',
@@ -183,7 +179,6 @@ Future<CopilotUsageMetrics1DayReport>
           }))
       .data;
 }
-
 
 /// Use this endpoint to retrieve download links for the latest 28-day enterprise users Copilot usage metrics report.
 /// The report provides detailed user-level usage data and engagement metrics for Copilot features across the
@@ -202,7 +197,7 @@ Future<CopilotUsageMetrics28DayReport> copilotCopilotUsersUsageMetrics(ClientCon
     {required String enterprise, RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotUsageMetrics28DayReport>('GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/copilot/metrics/reports/users-28-day/latest',
+              '/copilot/metrics/reports/users-28-day/latest',
           config: config,
           operationId: 'copilotCopilotUsersUsageMetrics',
           fromJsonRaw: (value) => CopilotUsageMetrics28DayReport.fromJson(value as Map<String, dynamic>),
@@ -214,7 +209,6 @@ Future<CopilotUsageMetrics28DayReport> copilotCopilotUsersUsageMetrics(ClientCon
           }))
       .data;
 }
-
 
 /// Sets the policy for Copilot cloud agent usage across an enterprise. Enterprise owners can configure whether Copilot
 /// cloud agent is enabled for all organizations, disabled for all organizations, configured by individual organization
@@ -232,7 +226,7 @@ Future<void> copilotSetEnterpriseCodingAgentPolicy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/copilot/policies/coding_agent',
+              '/copilot/policies/coding_agent',
           config: config,
           body: {'policy_state': policyState},
           decoder: SdkResponseDecoder.empty,
@@ -241,7 +235,6 @@ Future<void> copilotSetEnterpriseCodingAgentPolicy(ClientConfig config,
           errors: {'400': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Enables Copilot cloud agent for the specified organizations within the enterprise. The enterprise's coding agent
 /// policy must be set to `enabled_for_selected_orgs` before using this endpoint. Organizations can be specified by
@@ -266,7 +259,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/copilot/policies/coding_agent/organizations',
+              '/copilot/policies/coding_agent/organizations',
           config: config,
           body: {
             'organizations': SdkUtils.optional(organizations),
@@ -278,7 +271,6 @@ Future<void>
           errors: {'400': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Disables Copilot cloud agent for the specified organizations within the enterprise. The enterprise's coding agent
 /// policy must be set to `enabled_for_selected_orgs` before using this endpoint. Organizations can be specified by
@@ -303,7 +295,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-'/copilot/policies/coding_agent/organizations',
+              '/copilot/policies/coding_agent/organizations',
           config: config,
           body: {
             'organizations': SdkUtils.optional(organizations),
@@ -315,7 +307,6 @@ Future<void>
           errors: {'400': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Retrieves an organization's Copilot subscription details, including its seat breakdown and feature policies. Use
 /// `org` to identify the organization; only organization owners can view these details. OAuth app tokens and classic
@@ -347,7 +338,6 @@ Future<CopilotOrganizationDetails> copilotGetCopilotOrganizationDetails(ClientCo
       .data;
 }
 
-
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Lists all Copilot seats for which an
 /// organization with a Copilot Business or Copilot Enterprise subscription is currently being billed. Only organization
 /// owners can view assigned seats. Each seat object contains information about the assigned user's most recent Copilot
@@ -359,12 +349,10 @@ Future<CopilotOrganizationDetails> copilotGetCopilotOrganizationDetails(ClientCo
 /// [org] The organization name. The name is not case sensitive.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<CopilotListCopilotSeatsResponse>
     copilotListCopilotSeats(ClientConfig config,
         {required String org,
@@ -386,7 +374,6 @@ Future<CopilotListCopilotSeatsResponse>
           }))
       .data;
 }
-
 
 /// Creates Copilot seats for users in the specified organization teams. Supply `selected_teams` with at least one team
 /// name; the organization must have a Copilot Business or Copilot Enterprise subscription and a configured public code
@@ -418,7 +405,7 @@ Future<CopilotAddCopilotSeatsForTeamsResponse>
 
   return (await sdkRequest<CopilotAddCopilotSeatsForTeamsResponse>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/billing'
-'/selected_teams',
+              '/selected_teams',
           config: config,
           body: {'selected_teams': selectedTeams},
           operationId: 'copilotAddCopilotSeatsForTeams',
@@ -432,7 +419,6 @@ Future<CopilotAddCopilotSeatsForTeamsResponse>
           }))
       .data;
 }
-
 
 /// Triggers cancellation of Copilot seats for users in the specified organization teams by setting those seats to
 /// pending cancellation. Supply `selected_teams` with at least one team name; only organization owners can cancel seats
@@ -460,7 +446,7 @@ Future<CopilotCancelCopilotSeatAssignmentForTeamsResponse>
 
   return (await sdkRequest<CopilotCancelCopilotSeatAssignmentForTeamsResponse>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/billing'
-'/selected_teams',
+              '/selected_teams',
           config: config,
           body: {'selected_teams': selectedTeams},
           operationId: 'copilotCancelCopilotSeatAssignmentForTeams',
@@ -474,7 +460,6 @@ Future<CopilotCancelCopilotSeatAssignmentForTeamsResponse>
           }))
       .data;
 }
-
 
 /// Creates Copilot seats for organization members listed in `selected_usernames`. Submit at least one username; the
 /// organization must have a Copilot Business or Copilot Enterprise subscription, billing configured, and a suggestion
@@ -506,7 +491,7 @@ Future<CopilotAddCopilotSeatsForUsersResponse>
 
   return (await sdkRequest<CopilotAddCopilotSeatsForUsersResponse>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/billing'
-'/selected_users',
+              '/selected_users',
           config: config,
           body: {'selected_usernames': selectedUsernames},
           operationId: 'copilotAddCopilotSeatsForUsers',
@@ -520,7 +505,6 @@ Future<CopilotAddCopilotSeatsForUsersResponse>
           }))
       .data;
 }
-
 
 /// Cancels Copilot seat assignments for the organization members listed in `selected_usernames`. Their seats become
 /// pending cancellation, and members lose access at the end of the current billing cycle unless they retain access
@@ -547,7 +531,7 @@ Future<CopilotCancelCopilotSeatAssignmentForUsersResponse>
 
   return (await sdkRequest<CopilotCancelCopilotSeatAssignmentForUsersResponse>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/billing'
-'/selected_users',
+              '/selected_users',
           config: config,
           body: {'selected_usernames': selectedUsernames},
           operationId: 'copilotCancelCopilotSeatAssignmentForUsers',
@@ -562,7 +546,6 @@ Future<CopilotCancelCopilotSeatAssignmentForUsersResponse>
       .data;
 }
 
-
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Gets information about which
 /// repositories in an organization have been enabled or disabled for the Copilot cloud agent. Organization owners can
 /// configure whether Copilot cloud agent is enabled for all repositories, selected repositories, or no repositories
@@ -575,7 +558,7 @@ Future<CopilotGetCopilotCodingAgentPermissionsOrganizationResponse> copilotGetCo
       {required String org, RequestOptions? requestOptions}) async {
     return (await sdkRequest<CopilotGetCopilotCodingAgentPermissionsOrganizationResponse>('GET',
             '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
-  '/permissions',
+                '/permissions',
             config: config,
             operationId: 'copilotGetCopilotCodingAgentPermissionsOrganization',
             fromJsonRaw: (value) => CopilotGetCopilotCodingAgentPermissionsOrganizationResponse.fromJson(value as Map<String, dynamic>),
@@ -588,7 +571,6 @@ Future<CopilotGetCopilotCodingAgentPermissionsOrganizationResponse> copilotGetCo
             }))
         .data;
   }
-
 
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Sets the policy for which
 /// repositories in an organization can use Copilot cloud agent. Organization owners can configure whether Copilot cloud
@@ -605,7 +587,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
-'/permissions',
+              '/permissions',
           config: config,
           body: {'enabled_repositories': enabledRepositories},
           decoder: SdkResponseDecoder.empty,
@@ -621,7 +603,6 @@ Future<void>
       .data;
 }
 
-
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Lists the selected repositories that
 /// are enabled for Copilot cloud agent in an organization. Organization owners can use this endpoint when the coding
 /// agent repository policy is set to `selected` to see which repositories have been enabled. OAuth app tokens and
@@ -630,12 +611,10 @@ Future<void>
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse>
     copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(ClientConfig config,
         {required String org,
@@ -644,7 +623,7 @@ Future<CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
-'/permissions/repositories',
+              '/permissions/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'copilotListCopilotCodingAgentSelectedRepositoriesForOrganization',
@@ -659,7 +638,6 @@ Future<CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse>
           }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Replaces the list of selected
 /// repositories that are enabled for Copilot cloud agent in an organization. This method can only be called when the
@@ -676,7 +654,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
-'/permissions/repositories',
+              '/permissions/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -693,7 +671,6 @@ Future<void>
       .data;
 }
 
-
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Adds a repository to the list of
 /// selected repositories enabled for Copilot cloud agent in an organization. This method can only be called when the
 /// cloud agent repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
@@ -708,8 +685,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
-'/permissions/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/permissions/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'copilotEnableCopilotCodingAgentForRepositoryInOrganization',
@@ -725,7 +702,6 @@ Future<void>
       .data;
 }
 
-
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Removes a repository from the list of
 /// selected repositories enabled for Copilot cloud agent in an organization. This method can only be called when the
 /// cloud agent repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
@@ -740,8 +716,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
-'/permissions/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/permissions/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'copilotDisableCopilotCodingAgentForRepositoryInOrganization',
@@ -755,7 +731,6 @@ Future<void>
           }))
       .data;
 }
-
 
 /// Retrieves the Copilot content exclusion rules configured for an organization. Use this endpoint to view the
 /// organization's path rules; organization owners can view these details. The response does not include comments, and
@@ -789,7 +764,6 @@ Future<Map<String, dynamic>> copilotCopilotContentExclusionForOrganization(Clien
           }))
       .data;
 }
-
 
 /// Sets Copilot content exclusion rules for an organization. Submit rule keys mapped to arrays of excluded paths or
 /// conditional matching rules; duplicate keys overwrite earlier entries. Existing comments are deleted because the API
@@ -829,7 +803,6 @@ Future<CopilotSetCopilotContentExclusionForOrganizationResponse>
       .data;
 }
 
-
 /// Use this endpoint to retrieve download links for the Copilot organization usage metrics report for a specific day.
 /// The report provides comprehensive usage data for Copilot features across the organization. The report contains
 /// aggregated metrics for the specified day, including usage statistics for various Copilot features, user engagement
@@ -852,7 +825,7 @@ Future<CopilotUsageMetrics1DayReport>
 
   return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/metrics/reports'
-'/organization-1-day',
+              '/organization-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotOrganizationOneDayUsageMetrics',
@@ -865,7 +838,6 @@ Future<CopilotUsageMetrics1DayReport>
           }))
       .data;
 }
-
 
 /// Use this endpoint to retrieve download links for the latest 28-day organization Copilot usage metrics report. The
 /// report provides comprehensive usage data for Copilot features across the organization. The report contains
@@ -884,7 +856,7 @@ Future<CopilotUsageMetrics28DayReport> copilotCopilotOrganizationUsageMetrics(Cl
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotUsageMetrics28DayReport>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/metrics/reports'
-'/organization-28-day/latest',
+              '/organization-28-day/latest',
           config: config,
           operationId: 'copilotCopilotOrganizationUsageMetrics',
           fromJsonRaw: (value) => CopilotUsageMetrics28DayReport.fromJson(value as Map<String, dynamic>),
@@ -896,7 +868,6 @@ Future<CopilotUsageMetrics28DayReport> copilotCopilotOrganizationUsageMetrics(Cl
           }))
       .data;
 }
-
 
 /// Use this endpoint to retrieve download links for the Copilot organization repository report for a specific day. The
 /// report provides per-repository pull request metrics for Copilot across the organization, with one entry per
@@ -921,7 +892,7 @@ Future<CopilotUsageMetrics1DayReport>
 
   return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/metrics/reports'
-'/repos-1-day',
+              '/repos-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotOrganizationReposOneDayReport',
@@ -934,7 +905,6 @@ Future<CopilotUsageMetrics1DayReport>
           }))
       .data;
 }
-
 
 /// Use this endpoint to retrieve download links for the Copilot organization user-teams report for a specific day. The
 /// report provides user-team join data for Copilot across the organization, with one entry per user-team pair. The
@@ -959,7 +929,7 @@ Future<CopilotUsageMetrics1DayReport>
 
   return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/metrics/reports'
-'/user-teams-1-day',
+              '/user-teams-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotOrganizationUserTeamsOneDayReport',
@@ -972,7 +942,6 @@ Future<CopilotUsageMetrics1DayReport>
           }))
       .data;
 }
-
 
 /// Use this endpoint to retrieve download links for the Copilot organization user usage metrics report for a specific
 /// day. The report provides detailed user-level usage data and engagement metrics for Copilot features across the
@@ -998,7 +967,7 @@ Future<CopilotUsageMetrics1DayReport>
 
   return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/metrics/reports'
-'/users-1-day',
+              '/users-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotOrganizationUsersOneDayUsageMetrics',
@@ -1011,7 +980,6 @@ Future<CopilotUsageMetrics1DayReport>
           }))
       .data;
 }
-
 
 /// Use this endpoint to retrieve download links for the latest 28-day organization users Copilot usage metrics report.
 /// The report provides detailed user-level usage data and engagement metrics for Copilot features across the
@@ -1032,7 +1000,7 @@ Future<CopilotUsageMetrics28DayReport> copilotCopilotOrganizationUsersUsageMetri
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotUsageMetrics28DayReport>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/metrics/reports'
-'/users-28-day/latest',
+              '/users-28-day/latest',
           config: config,
           operationId: 'copilotCopilotOrganizationUsersUsageMetrics',
           fromJsonRaw: (value) => CopilotUsageMetrics28DayReport.fromJson(value as Map<String, dynamic>),
@@ -1044,7 +1012,6 @@ Future<CopilotUsageMetrics28DayReport> copilotCopilotOrganizationUsersUsageMetri
           }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Gets the GitHub Copilot seat details
 /// for a member of an organization who currently has access to GitHub Copilot. The seat object contains information
@@ -1063,7 +1030,7 @@ Future<CopilotSeatDetails>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSeatDetails>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/members'
-'/${SdkUtils.pathSegment('username', username)}/copilot',
+              '/${SdkUtils.pathSegment('username', username)}/copilot',
           config: config,
           operationId: 'copilotGetCopilotSeatDetailsForUser',
           fromJsonRaw: (value) => CopilotSeatDetails.fromJson(value as Map<String, dynamic>),
@@ -1076,7 +1043,6 @@ Future<CopilotSeatDetails>
           }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Gets the Copilot cloud agent
 /// configuration for a repository, including MCP server configuration, enabled review tools, Actions workflow approval
@@ -1093,8 +1059,8 @@ Future<CopilotGetCopilotCloudAgentConfigurationResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotGetCopilotCloudAgentConfigurationResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/copilot/cloud-agent'
-'/configuration',
+              '/${SdkUtils.pathSegment('repo', repo)}/copilot/cloud-agent'
+              '/configuration',
           config: config,
           operationId: 'copilotGetCopilotCloudAgentConfiguration',
           fromJsonRaw: (value) => CopilotGetCopilotCloudAgentConfigurationResponse.fromJson(value as Map<String, dynamic>),

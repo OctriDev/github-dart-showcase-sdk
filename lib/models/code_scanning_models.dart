@@ -3,5 +3,4 @@
 
 part of 'code_scanning.dart';
 
-// code_scanning domain models
 // AlertInstancesUrl = String

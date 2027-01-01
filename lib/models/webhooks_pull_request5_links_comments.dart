@@ -3,10 +3,7 @@
 
 part of 'webhooks_pull_request5.dart';
 
-// webhooks_pull_request5 domain models
-/// Required object value serialized in the `comments` wire field.
 class WebhooksPullRequest5LinksComments implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhooksPullRequest5LinksComments({required this.href});
@@ -28,9 +25,7 @@ class WebhooksPullRequest5LinksComments implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `commits` wire field.
 class WebhooksPullRequest5LinksCommits implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhooksPullRequest5LinksCommits({required this.href});
@@ -52,9 +47,7 @@ class WebhooksPullRequest5LinksCommits implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `html` wire field.
 class WebhooksPullRequest5LinksHtml implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhooksPullRequest5LinksHtml({required this.href});
@@ -76,9 +69,7 @@ class WebhooksPullRequest5LinksHtml implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `issue` wire field.
 class WebhooksPullRequest5LinksIssue implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhooksPullRequest5LinksIssue({required this.href});
@@ -100,9 +91,7 @@ class WebhooksPullRequest5LinksIssue implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `review_comment` wire field.
 class WebhooksPullRequest5LinksReviewComment implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhooksPullRequest5LinksReviewComment({required this.href});
@@ -126,9 +115,7 @@ class WebhooksPullRequest5LinksReviewComment implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `review_comments` wire field.
 class WebhooksPullRequest5LinksReviewComments implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhooksPullRequest5LinksReviewComments({required this.href});
@@ -152,9 +139,7 @@ class WebhooksPullRequest5LinksReviewComments implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `self` wire field.
 class WebhooksPullRequest5LinksSelf implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhooksPullRequest5LinksSelf({required this.href});
@@ -176,9 +161,7 @@ class WebhooksPullRequest5LinksSelf implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `statuses` wire field.
 class WebhooksPullRequest5LinksStatuses implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhooksPullRequest5LinksStatuses({required this.href});
@@ -200,23 +183,14 @@ class WebhooksPullRequest5LinksStatuses implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class WebhooksPullRequest5Links implements SdkJsonModel {
-  /// Required object value serialized in the `comments` wire field.
   final WebhooksPullRequest5LinksComments comments;
-  /// Required object value serialized in the `commits` wire field.
   final WebhooksPullRequest5LinksCommits commits;
-  /// Required object value serialized in the `html` wire field.
   final WebhooksPullRequest5LinksHtml html;
-  /// Required object value serialized in the `issue` wire field.
   final WebhooksPullRequest5LinksIssue issue;
-  /// Required object value serialized in the `review_comment` wire field.
   final WebhooksPullRequest5LinksReviewComment reviewComment;
-  /// Required object value serialized in the `review_comments` wire field.
   final WebhooksPullRequest5LinksReviewComments reviewComments;
-  /// Required object value serialized in the `self` wire field.
   final WebhooksPullRequest5LinksSelf self;
-  /// Required object value serialized in the `statuses` wire field.
   final WebhooksPullRequest5LinksStatuses statuses;
 
   const WebhooksPullRequest5Links({

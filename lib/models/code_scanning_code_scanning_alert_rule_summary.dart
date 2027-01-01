@@ -3,8 +3,6 @@
 
 part of 'code_scanning_code_scanning_alert.dart';
 
-// code_scanning_code_scanning_alert domain models
-/// Typed representation of the `CodeScanningAlertRuleSummary` API schema.
 class CodeScanningAlertRuleSummary implements SdkJsonModel {
   /// A unique identifier for the rule used to detect the alert.
   final String? id;

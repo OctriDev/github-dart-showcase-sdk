@@ -37,7 +37,7 @@ Future<BillingAiCreditUsageReportOrg>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BillingAiCreditUsageReportOrg>('GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
-'/ai_credit/usage',
+              '/ai_credit/usage',
           config: config,
           query: {
             'year': year,
@@ -60,7 +60,6 @@ Future<BillingAiCreditUsageReportOrg>
       .data;
 }
 
-
 /// Gets all budgets for an organization. The authenticated user must be an organization admin or billing manager. Each
 /// page returns up to 100 budgets.
 ///
@@ -82,7 +81,7 @@ Future<GetAllBudgets> billingGetAllBudgetsOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GetAllBudgets>('GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
-'/budgets',
+              '/budgets',
           config: config,
           query: {
             'page': page,
@@ -100,7 +99,6 @@ Future<GetAllBudgets> billingGetAllBudgetsOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a budget for an organization. Use `budget_scope`, `budget_amount`, and `budget_product_sku` to define what
 /// the budget covers; `user` is required when the scope is `user`, and `expires_at` is supported only for user-scoped
@@ -153,7 +151,7 @@ Future<CreateBudget> billingCreateOrganizationBudget(ClientConfig config,
 
   return (await sdkRequest<CreateBudget>('POST',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
-'/budgets',
+              '/budgets',
           config: config,
           body: {
             'budget_amount': SdkUtils.optional(budgetAmount),
@@ -180,7 +178,6 @@ Future<CreateBudget> billingCreateOrganizationBudget(ClientConfig config,
       .data;
 }
 
-
 /// Gets a budget by ID. The authenticated user must be an organization admin or billing manager.
 ///
 /// [org] The organization name. The name is not case sensitive.
@@ -191,7 +188,7 @@ Future<GetBudget> billingGetBudgetOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GetBudget>('GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
-'/budgets/${SdkUtils.pathSegment('budget_id', budgetId)}',
+              '/budgets/${SdkUtils.pathSegment('budget_id', budgetId)}',
           config: config,
           operationId: 'billingGetBudgetOrg',
           fromJsonRaw: (value) => GetBudget.fromJson(value as Map<String, dynamic>),
@@ -205,7 +202,6 @@ Future<GetBudget> billingGetBudgetOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates an existing budget for an organization. Supply the budget fields you want to change; expiration updates are
 /// supported only for existing user-scoped budgets, and setting `expires_at` to `0` removes the expiration date. The
@@ -235,7 +231,7 @@ Future<UpdateBudget> billingUpdateBudgetOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<UpdateBudget>('PATCH',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
-'/budgets/${SdkUtils.pathSegment('budget_id', budgetId)}',
+              '/budgets/${SdkUtils.pathSegment('budget_id', budgetId)}',
           config: config,
           body: {
             'budget_amount': SdkUtils.optional(budgetAmount),
@@ -257,7 +253,6 @@ Future<UpdateBudget> billingUpdateBudgetOrg(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a budget by ID for an organization. The authenticated user must be an organization admin or billing manager.
 ///
 /// [org] The organization name. The name is not case sensitive.
@@ -268,7 +263,7 @@ Future<DeleteBudget> billingDeleteBudgetOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<DeleteBudget>('DELETE',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
-'/budgets/${SdkUtils.pathSegment('budget_id', budgetId)}',
+              '/budgets/${SdkUtils.pathSegment('budget_id', budgetId)}',
           config: config,
           operationId: 'billingDeleteBudgetOrg',
           fromJsonRaw: (value) => DeleteBudget.fromJson(value as Map<String, dynamic>),
@@ -282,7 +277,6 @@ Future<DeleteBudget> billingDeleteBudgetOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Gets a report of premium request usage for an organization. To use this endpoint, you must be an administrator of an
 /// organization within an enterprise or an organization account. **Note:** Only data from the past 24 months is
@@ -314,7 +308,7 @@ Future<BillingPremiumRequestUsageReportOrg>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BillingPremiumRequestUsageReportOrg>('GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
-'/premium_request/usage',
+              '/premium_request/usage',
           config: config,
           query: {
             'year': year,
@@ -336,7 +330,6 @@ Future<BillingPremiumRequestUsageReportOrg>
           }))
       .data;
 }
-
 
 /// Gets a report of the total usage for an organization. To use this endpoint, you must be an administrator of an
 /// organization within an enterprise or an organization account. **Note:** This endpoint is only available to
@@ -362,7 +355,7 @@ Future<BillingUsageReport>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BillingUsageReport>('GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
-'/usage',
+              '/usage',
           config: config,
           query: {'year': year, 'month': month, 'day': day},
           operationId: 'billingGetGithubBillingUsageReportOrg',
@@ -376,7 +369,6 @@ Future<BillingUsageReport>
           }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Gets a summary report of usage for an
 /// organization. To use this endpoint, you must be an administrator of an organization within an enterprise or an
@@ -409,7 +401,7 @@ Future<BillingUsageSummaryReportOrg>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BillingUsageSummaryReportOrg>('GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
-'/usage/summary',
+              '/usage/summary',
           config: config,
           query: {
             'year': year,
@@ -430,7 +422,6 @@ Future<BillingUsageSummaryReportOrg>
           }))
       .data;
 }
-
 
 /// Gets a report of AI credit usage for a user. **Note:** Only data from the past 24 months is accessible via this
 /// endpoint.
@@ -459,7 +450,7 @@ Future<BillingAiCreditUsageReportUser>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BillingAiCreditUsageReportUser>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/settings'
-'/billing/ai_credit/usage',
+              '/billing/ai_credit/usage',
           config: config,
           query: {
             'year': year,
@@ -480,7 +471,6 @@ Future<BillingAiCreditUsageReportUser>
           }))
       .data;
 }
-
 
 /// Gets a report of premium request usage for a user. **Note:** Only data from the past 24 months is accessible via
 /// this endpoint.
@@ -509,7 +499,7 @@ Future<BillingPremiumRequestUsageReportUser>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BillingPremiumRequestUsageReportUser>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/settings'
-'/billing/premium_request/usage',
+              '/billing/premium_request/usage',
           config: config,
           query: {
             'year': year,
@@ -530,7 +520,6 @@ Future<BillingPremiumRequestUsageReportUser>
           }))
       .data;
 }
-
 
 /// Gets a report of the total usage for a user. **Note:** This endpoint is only available to users with access to the
 /// enhanced billing platform.
@@ -554,7 +543,7 @@ Future<BillingUsageReportUser>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BillingUsageReportUser>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/settings'
-'/billing/usage',
+              '/billing/usage',
           config: config,
           query: {'year': year, 'month': month, 'day': day},
           operationId: 'billingGetGithubBillingUsageReportUser',
@@ -568,7 +557,6 @@ Future<BillingUsageReportUser>
           }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Gets a summary report of usage for a
 /// user. **Note:** Only data from the past 24 months is accessible via this endpoint.
@@ -600,7 +588,7 @@ Future<BillingUsageSummaryReportUser>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BillingUsageSummaryReportUser>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/settings'
-'/billing/usage/summary',
+              '/billing/usage/summary',
           config: config,
           query: {
             'year': year,

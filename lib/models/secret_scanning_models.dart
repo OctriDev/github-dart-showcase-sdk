@@ -3,8 +3,6 @@
 
 part of 'secret_scanning.dart';
 
-// secret_scanning domain models
-/// Typed representation of the `OrganizationSecretScanningAlert` API schema.
 class OrganizationSecretScanningAlert implements SdkJsonModel {
   /// The security alert number.
   final int? number;

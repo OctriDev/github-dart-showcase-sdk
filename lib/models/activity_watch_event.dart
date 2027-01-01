@@ -3,10 +3,7 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Typed representation of the `WatchEvent` API schema.
 class WatchEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `action` wire field.
   final String action;
 
   const WatchEvent({required this.action});

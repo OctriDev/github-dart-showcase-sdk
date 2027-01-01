@@ -3,7 +3,6 @@
 
 part of 'copilot.dart';
 
-// copilot domain models
 /// Information about a Copilot Business seat assignment for a user, team, or organization.
 class CopilotSeatDetails implements SdkJsonModel {
   /// A GitHub user.

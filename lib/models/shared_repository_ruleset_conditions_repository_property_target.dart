@@ -3,8 +3,6 @@
 
 part of 'shared_repository.dart';
 
-// shared_repository domain models
-/// Required object value serialized in the `repository_property` wire field.
 class RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty implements SdkJsonModel {
   /// The repository properties and values to include. All of these properties must match for the condition to pass.
   final List<RepositoryRulesetConditionsRepositoryPropertySpec>? include;
@@ -51,7 +49,6 @@ class RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty impl
 
 /// Parameters for a repository property condition
 class RepositoryRulesetConditionsRepositoryPropertyTarget implements SdkJsonModel {
-  /// Required object value serialized in the `repository_property` wire field.
   final RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty repositoryProperty;
 
   const RepositoryRulesetConditionsRepositoryPropertyTarget({required this.repositoryProperty});

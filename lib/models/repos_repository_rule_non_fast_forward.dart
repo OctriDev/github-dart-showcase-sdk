@@ -3,10 +3,8 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// Prevent users with push access from force pushing to refs.
 class RepositoryRuleNonFastForward implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleNonFastForwardType type;
 
   const RepositoryRuleNonFastForward({required this.type});

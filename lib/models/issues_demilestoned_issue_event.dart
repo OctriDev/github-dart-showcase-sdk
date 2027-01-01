@@ -3,10 +3,7 @@
 
 part of 'issues.dart';
 
-// issues domain models
-/// Required object value serialized in the `milestone` wire field.
 class DemilestonedIssueEventMilestone implements SdkJsonModel {
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
 
   const DemilestonedIssueEventMilestone({required this.title});
@@ -30,27 +27,19 @@ class DemilestonedIssueEventMilestone implements SdkJsonModel {
 
 /// Demilestoned Issue Event
 class DemilestonedIssueEvent implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
   /// A GitHub user.
   final SimpleUser actor;
-  /// Required `string` value serialized in the `event` wire field.
   final String event;
-  /// Required `string` value serialized in the `commit_id` wire field.
   final String? commitId;
-  /// Required `string` value serialized in the `commit_url` wire field.
   final String? commitUrl;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final NullableIntegration? performedViaGithubApp;
-  /// Required object value serialized in the `milestone` wire field.
   final DemilestonedIssueEventMilestone milestone;
 
   const DemilestonedIssueEvent({

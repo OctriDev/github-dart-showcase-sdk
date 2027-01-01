@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleCommitMessagePatternParameters implements SdkJsonModel {
   /// How this rule appears when configuring it.
   final String? name;
@@ -68,9 +66,7 @@ class RepositoryRuleCommitMessagePatternParameters implements SdkJsonModel {
 
 /// Parameters to be used for the commit_message_pattern rule
 class RepositoryRuleCommitMessagePattern implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCommitMessagePatternType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCommitMessagePatternParameters? parameters;
 
   const RepositoryRuleCommitMessagePattern({required this.type, this.parameters});

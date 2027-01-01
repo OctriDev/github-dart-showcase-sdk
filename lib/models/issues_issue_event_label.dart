@@ -3,12 +3,9 @@
 
 part of 'issues_issue.dart';
 
-// issues_issue domain models
 /// Issue Event Label
 class IssueEventLabel implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String? name;
-  /// Required `string` value serialized in the `color` wire field.
   final String? color;
 
   const IssueEventLabel({required this.name, required this.color});

@@ -3,7 +3,6 @@
 
 part of 'codespaces.dart';
 
-// codespaces domain models
 sealed class CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem extends SdkUnion {
   const CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem();
   factory CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem.fromJson(Object? json) {

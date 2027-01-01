@@ -3,27 +3,17 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
 /// The `tier_changed` and `pending_tier_change` will include the original tier before the change or pending change. For
 /// more information, see the pending tier change payload.
 class WebhooksChanges8TierFrom implements SdkJsonModel {
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `description` wire field.
   final String description;
-  /// Optional `boolean` value serialized in the `is_custom_ammount` wire field.
   final bool? isCustomAmmount;
-  /// Optional `boolean` value serialized in the `is_custom_amount` wire field.
   final bool? isCustomAmount;
-  /// Required `boolean` value serialized in the `is_one_time` wire field.
   final bool isOneTime;
-  /// Required `integer` value serialized in the `monthly_price_in_cents` wire field.
   final int monthlyPriceInCents;
-  /// Required `integer` value serialized in the `monthly_price_in_dollars` wire field.
   final int monthlyPriceInDollars;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
 
   const WebhooksChanges8TierFrom({
@@ -107,7 +97,6 @@ class WebhooksChanges8TierFrom implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `tier` wire field.
 class WebhooksChanges8Tier implements SdkJsonModel {
   /// The `tier_changed` and `pending_tier_change` will include the original tier before the change or pending change.
   /// For more information, see the pending tier change payload.
@@ -134,9 +123,7 @@ class WebhooksChanges8Tier implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhooksChanges8` API schema.
 class WebhooksChanges8 implements SdkJsonModel {
-  /// Required object value serialized in the `tier` wire field.
   final WebhooksChanges8Tier tier;
 
   const WebhooksChanges8({required this.tier});

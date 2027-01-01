@@ -3,172 +3,91 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Required object value serialized in the `forkee` wire field.
 class ForkEventForkee implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `full_name` wire field.
   final String? fullName;
-  /// Optional `boolean` value serialized in the `private` wire field.
   final bool? private;
   /// A GitHub user.
   final SimpleUser? owner;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `boolean` value serialized in the `fork` wire field.
   final bool? fork;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `forks_url` wire field.
   final String? forksUrl;
-  /// Optional `string` value serialized in the `keys_url` wire field.
   final String? keysUrl;
-  /// Optional `string` value serialized in the `collaborators_url` wire field.
   final String? collaboratorsUrl;
-  /// Optional `string` value serialized in the `teams_url` wire field.
   final String? teamsUrl;
-  /// Optional `string` value serialized in the `hooks_url` wire field.
   final String? hooksUrl;
-  /// Optional `string` value serialized in the `issue_events_url` wire field.
   final String? issueEventsUrl;
-  /// Optional `string` value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `string` value serialized in the `assignees_url` wire field.
   final String? assigneesUrl;
-  /// Optional `string` value serialized in the `branches_url` wire field.
   final String? branchesUrl;
-  /// Optional `string` value serialized in the `tags_url` wire field.
   final String? tagsUrl;
-  /// Optional `string` value serialized in the `blobs_url` wire field.
   final String? blobsUrl;
-  /// Optional `string` value serialized in the `git_tags_url` wire field.
   final String? gitTagsUrl;
-  /// Optional `string` value serialized in the `git_refs_url` wire field.
   final String? gitRefsUrl;
-  /// Optional `string` value serialized in the `trees_url` wire field.
   final String? treesUrl;
-  /// Optional `string` value serialized in the `statuses_url` wire field.
   final String? statusesUrl;
-  /// Optional `string` value serialized in the `languages_url` wire field.
   final String? languagesUrl;
-  /// Optional `string` value serialized in the `stargazers_url` wire field.
   final String? stargazersUrl;
-  /// Optional `string` value serialized in the `contributors_url` wire field.
   final String? contributorsUrl;
-  /// Optional `string` value serialized in the `subscribers_url` wire field.
   final String? subscribersUrl;
-  /// Optional `string` value serialized in the `subscription_url` wire field.
   final String? subscriptionUrl;
-  /// Optional `string` value serialized in the `commits_url` wire field.
   final String? commitsUrl;
-  /// Optional `string` value serialized in the `git_commits_url` wire field.
   final String? gitCommitsUrl;
-  /// Optional `string` value serialized in the `comments_url` wire field.
   final String? commentsUrl;
-  /// Optional `string` value serialized in the `issue_comment_url` wire field.
   final String? issueCommentUrl;
-  /// Optional `string` value serialized in the `contents_url` wire field.
   final String? contentsUrl;
-  /// Optional `string` value serialized in the `compare_url` wire field.
   final String? compareUrl;
-  /// Optional `string` value serialized in the `merges_url` wire field.
   final String? mergesUrl;
-  /// Optional `string` value serialized in the `archive_url` wire field.
   final String? archiveUrl;
-  /// Optional `string` value serialized in the `downloads_url` wire field.
   final String? downloadsUrl;
-  /// Optional `string` value serialized in the `issues_url` wire field.
   final String? issuesUrl;
-  /// Optional `string` value serialized in the `pulls_url` wire field.
   final String? pullsUrl;
-  /// Optional `string` value serialized in the `milestones_url` wire field.
   final String? milestonesUrl;
-  /// Optional `string` value serialized in the `notifications_url` wire field.
   final String? notificationsUrl;
-  /// Optional `string` value serialized in the `labels_url` wire field.
   final String? labelsUrl;
-  /// Optional `string` value serialized in the `releases_url` wire field.
   final String? releasesUrl;
-  /// Optional `string` value serialized in the `deployments_url` wire field.
   final String? deploymentsUrl;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Optional `date-time`-formatted value serialized in the `pushed_at` wire field.
   final String? pushedAt;
-  /// Optional `string` value serialized in the `git_url` wire field.
   final String? gitUrl;
-  /// Optional `string` value serialized in the `ssh_url` wire field.
   final String? sshUrl;
-  /// Optional `string` value serialized in the `clone_url` wire field.
   final String? cloneUrl;
-  /// Optional `string` value serialized in the `svn_url` wire field.
   final String? svnUrl;
-  /// Optional `string` value serialized in the `homepage` wire field.
   final String? homepage;
-  /// Optional `integer` value serialized in the `size` wire field.
   final int? size;
-  /// Optional `integer` value serialized in the `stargazers_count` wire field.
   final int? stargazersCount;
-  /// Optional `integer` value serialized in the `watchers_count` wire field.
   final int? watchersCount;
-  /// Optional `string` value serialized in the `language` wire field.
   final String? language;
-  /// Optional `boolean` value serialized in the `has_issues` wire field.
   final bool? hasIssues;
-  /// Optional `boolean` value serialized in the `has_projects` wire field.
   final bool? hasProjects;
-  /// Optional `boolean` value serialized in the `has_downloads` wire field.
   final bool? hasDownloads;
-  /// Optional `boolean` value serialized in the `has_wiki` wire field.
   final bool? hasWiki;
-  /// Optional `boolean` value serialized in the `has_pages` wire field.
   final bool? hasPages;
-  /// Optional `boolean` value serialized in the `has_discussions` wire field.
   final bool? hasDiscussions;
-  /// Optional `boolean` value serialized in the `has_pull_requests` wire field.
   final bool? hasPullRequests;
   /// The policy controlling who can create pull requests: all or collaborators_only.
   final ForkEventForkeePullRequestCreationPolicy? pullRequestCreationPolicy;
-  /// Optional `integer` value serialized in the `forks_count` wire field.
   final int? forksCount;
-  /// Optional `string` value serialized in the `mirror_url` wire field.
   final String? mirrorUrl;
-  /// Optional `boolean` value serialized in the `archived` wire field.
   final bool? archived;
-  /// Optional `boolean` value serialized in the `disabled` wire field.
   final bool? disabled;
-  /// Optional `integer` value serialized in the `open_issues_count` wire field.
   final int? openIssuesCount;
   /// License Simple
   final NullableLicenseSimple? license;
-  /// Optional `boolean` value serialized in the `allow_forking` wire field.
   final bool? allowForking;
-  /// Optional `boolean` value serialized in the `is_template` wire field.
   final bool? isTemplate;
-  /// Optional `boolean` value serialized in the `web_commit_signoff_required` wire field.
   final bool? webCommitSignoffRequired;
-  /// Optional array value serialized in the `topics` wire field.
   final List<String>? topics;
-  /// Optional `string` value serialized in the `visibility` wire field.
   final String? visibility;
-  /// Optional `integer` value serialized in the `forks` wire field.
   final int? forks;
-  /// Optional `integer` value serialized in the `open_issues` wire field.
   final int? openIssues;
-  /// Optional `integer` value serialized in the `watchers` wire field.
   final int? watchers;
-  /// Optional `string` value serialized in the `default_branch` wire field.
   final String? defaultBranch;
-  /// Optional `boolean` value serialized in the `public` wire field.
   final bool? public;
 
   const ForkEventForkee({

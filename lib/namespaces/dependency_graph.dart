@@ -35,6 +35,7 @@ class DependencyGraphNamespace {
   /// of materials (SBOM) for a repository in SPDX JSON format.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<DependencyGraphSpdxSbom> exportSbom(
       {required String owner,
       required String repo,

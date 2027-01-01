@@ -3,12 +3,8 @@
 
 part of 'webhook_discussion_comment_deleted.dart';
 
-// webhook_discussion_comment_deleted domain models
-/// Typed representation of the `WebhookDiscussionCommentDeleted` API schema.
 class WebhookDiscussionCommentDeleted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDiscussionCommentDeletedAction action;
-  /// Required object value serialized in the `comment` wire field.
   final WebhooksComment comment;
   /// A Discussion in a repository.
   final Discussion discussion;

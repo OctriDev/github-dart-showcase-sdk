@@ -3,10 +3,7 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Typed representation of the `IssueCommentEvent` API schema.
 class IssueCommentEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `action` wire field.
   final String action;
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final Issue issue;

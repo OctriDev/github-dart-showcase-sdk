@@ -3,8 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Typed representation of the `DeleteBudget` API schema.
 class DeleteBudget implements SdkJsonModel {
   /// A message indicating the result of the deletion operation
   final String message;

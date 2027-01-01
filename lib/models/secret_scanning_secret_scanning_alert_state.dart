@@ -3,7 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_alert.dart';
 
-// secret_scanning_secret_scanning_alert domain models
 /// Sets the state of the secret scanning alert. You must provide `resolution` when you set the state to `resolved`.
 final class SecretScanningAlertState {
 

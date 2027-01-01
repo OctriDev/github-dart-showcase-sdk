@@ -3,10 +3,7 @@
 
 part of 'webhook_discussion_reopened.dart';
 
-// webhook_discussion_reopened domain models
-/// Typed representation of the `WebhookDiscussionReopened` API schema.
 class WebhookDiscussionReopened implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDiscussionReopenedAction action;
   /// A Discussion in a repository.
   final Discussion discussion;

@@ -3,16 +3,10 @@
 
 part of 'meta.dart';
 
-// meta domain models
-/// Optional object value serialized in the `ssh_key_fingerprints` wire field.
 class ApiOverviewSshKeyFingerprints implements SdkJsonModel {
-  /// Optional `string` value serialized in the `SHA256_RSA` wire field.
   final String? sha256Rsa;
-  /// Optional `string` value serialized in the `SHA256_DSA` wire field.
   final String? sha256Dsa;
-  /// Optional `string` value serialized in the `SHA256_ECDSA` wire field.
   final String? sha256Ecdsa;
-  /// Optional `string` value serialized in the `SHA256_ED25519` wire field.
   final String? sha256Ed25519;
 
   const ApiOverviewSshKeyFingerprints({this.sha256Rsa, this.sha256Dsa, this.sha256Ecdsa, this.sha256Ed25519});
@@ -53,11 +47,8 @@ class ApiOverviewSshKeyFingerprints implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `actions_inbound` wire field.
 class ApiOverviewDomainsActionsInbound implements SdkJsonModel {
-  /// Optional array value serialized in the `full_domains` wire field.
   final List<String>? fullDomains;
-  /// Optional array value serialized in the `wildcard_domains` wire field.
   final List<String>? wildcardDomains;
 
   const ApiOverviewDomainsActionsInbound({this.fullDomains, this.wildcardDomains});
@@ -91,11 +82,8 @@ class ApiOverviewDomainsActionsInbound implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `artifact_attestations` wire field.
 class ApiOverviewDomainsArtifactAttestations implements SdkJsonModel {
-  /// Optional `string` value serialized in the `trust_domain` wire field.
   final String? trustDomain;
-  /// Optional array value serialized in the `services` wire field.
   final List<String>? services;
 
   const ApiOverviewDomainsArtifactAttestations({this.trustDomain, this.services});
@@ -126,23 +114,14 @@ class ApiOverviewDomainsArtifactAttestations implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `domains` wire field.
 class ApiOverviewDomains implements SdkJsonModel {
-  /// Optional array value serialized in the `website` wire field.
   final List<String>? website;
-  /// Optional array value serialized in the `codespaces` wire field.
   final List<String>? codespaces;
-  /// Optional array value serialized in the `copilot` wire field.
   final List<String>? copilot;
-  /// Optional array value serialized in the `packages` wire field.
   final List<String>? packages;
-  /// Optional array value serialized in the `storage` wire field.
   final List<String>? storage;
-  /// Optional array value serialized in the `actions` wire field.
   final List<String>? actions;
-  /// Optional object value serialized in the `actions_inbound` wire field.
   final ApiOverviewDomainsActionsInbound? actionsInbound;
-  /// Optional object value serialized in the `artifact_attestations` wire field.
   final ApiOverviewDomainsArtifactAttestations? artifactAttestations;
 
   const ApiOverviewDomains({
@@ -223,41 +202,23 @@ class ApiOverviewDomains implements SdkJsonModel {
 
 /// Api Overview
 class ApiOverview implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `verifiable_password_authentication` wire field.
   final bool verifiablePasswordAuthentication;
-  /// Optional object value serialized in the `ssh_key_fingerprints` wire field.
   final ApiOverviewSshKeyFingerprints? sshKeyFingerprints;
-  /// Optional array value serialized in the `ssh_keys` wire field.
   final List<String>? sshKeys;
-  /// Optional array value serialized in the `hooks` wire field.
   final List<String>? hooks;
-  /// Optional array value serialized in the `github_enterprise_importer` wire field.
   final List<String>? githubEnterpriseImporter;
-  /// Optional array value serialized in the `web` wire field.
   final List<String>? web;
-  /// Optional array value serialized in the `api` wire field.
   final List<String>? api;
-  /// Optional array value serialized in the `git` wire field.
   final List<String>? git;
-  /// Optional array value serialized in the `packages` wire field.
   final List<String>? packages;
-  /// Optional array value serialized in the `pages` wire field.
   final List<String>? pages;
-  /// Optional array value serialized in the `importer` wire field.
   final List<String>? importer;
-  /// Optional array value serialized in the `actions` wire field.
   final List<String>? actions;
-  /// Optional array value serialized in the `actions_macos` wire field.
   final List<String>? actionsMacos;
-  /// Optional array value serialized in the `codespaces` wire field.
   final List<String>? codespaces;
-  /// Optional array value serialized in the `dependabot` wire field.
   final List<String>? dependabot;
-  /// Optional array value serialized in the `copilot` wire field.
   final List<String>? copilot;
-  /// Optional array value serialized in the `commit_signing_keys` wire field.
   final List<String>? commitSigningKeys;
-  /// Optional object value serialized in the `domains` wire field.
   final ApiOverviewDomains? domains;
 
   const ApiOverview({

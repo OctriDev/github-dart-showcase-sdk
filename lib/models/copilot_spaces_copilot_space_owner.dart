@@ -3,24 +3,16 @@
 
 part of 'copilot_spaces.dart';
 
-// copilot_spaces domain models
 sealed class CopilotSpaceOwner extends SdkUnion {
   const CopilotSpaceOwner();
   factory CopilotSpaceOwner.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = SimpleUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CopilotSpaceOwnerSimpleUser(value); }
-      } catch (_) {}
-      try {
-        final value = OrganizationSimple.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CopilotSpaceOwnerOrganizationSimple(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<CopilotSpaceOwner>(json, [
+        () => CopilotSpaceOwnerSimpleUser(SimpleUser.fromJson(json)),
+        () => CopilotSpaceOwnerOrganizationSimple(OrganizationSimple.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return CopilotSpaceOwnerSimpleUser(SimpleUser.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return CopilotSpaceOwnerOrganizationSimple(OrganizationSimple.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for CopilotSpaceOwner");
   }
 }

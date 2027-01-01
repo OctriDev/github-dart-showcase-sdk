@@ -3,10 +3,7 @@
 
 part of 'webhook_installation_created.dart';
 
-// webhook_installation_created domain models
-/// Typed representation of the `WebhookInstallationCreated` API schema.
 class WebhookInstallationCreated implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookInstallationCreatedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -22,7 +19,6 @@ class WebhookInstallationCreated implements SdkJsonModel {
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks? repository;
-  /// Optional object value serialized in the `requester` wire field.
   final WebhooksUser? requester;
   /// A GitHub user.
   final SimpleUser sender;

@@ -3,8 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Optional object value serialized in the `budget_alerting` wire field.
 class CreateBudgetBudgetBudgetAlerting implements SdkJsonModel {
   /// Whether alerts are enabled for this budget. Rejected for user-scope as alerting is always disabled for them.
   final bool? willAlert;
@@ -40,7 +38,6 @@ class CreateBudgetBudgetBudgetAlerting implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `budget` wire field.
 class CreateBudgetBudget implements SdkJsonModel {
   /// ID of the budget.
   final String? id;
@@ -56,7 +53,6 @@ class CreateBudgetBudget implements SdkJsonModel {
   final String? budgetProductSku;
   /// The type of pricing for the budget
   final CreateBudgetBudgetBudgetType? budgetType;
-  /// Optional object value serialized in the `budget_alerting` wire field.
   final CreateBudgetBudgetBudgetAlerting? budgetAlerting;
   /// The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted.
   /// If not provided, the budget will not expire.
@@ -156,11 +152,9 @@ class CreateBudgetBudget implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CreateBudget` API schema.
 class CreateBudget implements SdkJsonModel {
   /// A message indicating the result of the create operation
   final String message;
-  /// Required object value serialized in the `budget` wire field.
   final CreateBudgetBudget budget;
 
   const CreateBudget({required this.message, required this.budget});

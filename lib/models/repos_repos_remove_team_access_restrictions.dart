@@ -3,7 +3,6 @@
 
 part of 'repos_repos.dart';
 
-// repos_repos domain models
 class ReposRemoveTeamAccessRestrictionsBodyObject implements SdkJsonModel {
   /// The slug values for teams
   final List<String> teams;

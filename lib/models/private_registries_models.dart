@@ -3,7 +3,6 @@
 
 part of 'private_registries.dart';
 
-// private_registries domain models
 /// Private registry configuration for an organization
 class OrgPrivateRegistryConfiguration implements SdkJsonModel {
   /// The name of the private registry configuration.
@@ -54,9 +53,7 @@ class OrgPrivateRegistryConfiguration implements SdkJsonModel {
   final String? workloadIdentityProvider;
   /// The GCP service account email to impersonate. If omitted, the federated token is used directly (direct WIF).
   final String? serviceAccount;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const OrgPrivateRegistryConfiguration({
@@ -306,9 +303,7 @@ class OrgPrivateRegistryConfigurationWithSelectedRepositories implements SdkJson
   final String? workloadIdentityProvider;
   /// The GCP service account email to impersonate. If omitted, the federated token is used directly (direct WIF).
   final String? serviceAccount;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const OrgPrivateRegistryConfigurationWithSelectedRepositories({

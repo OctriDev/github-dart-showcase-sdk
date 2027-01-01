@@ -3,8 +3,6 @@
 
 part of 'webhook_secret_scanning_alert_location_created_form_encoded.dart';
 
-// webhook_secret_scanning_alert_location_created_form_encoded domain models
-/// Typed representation of the `WebhookSecretScanningAlertLocationCreatedFormEncoded` API schema.
 class WebhookSecretScanningAlertLocationCreatedFormEncoded implements SdkJsonModel {
   /// A URL-encoded string of the secret_scanning_alert_location.created JSON payload. The decoded payload is a JSON
   /// object.

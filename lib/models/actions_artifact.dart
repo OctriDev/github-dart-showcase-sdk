@@ -3,18 +3,11 @@
 
 part of 'actions.dart';
 
-// actions domain models
-/// Optional object value serialized in the `workflow_run` wire field.
 class ArtifactWorkflowRun implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `integer` value serialized in the `repository_id` wire field.
   final int? repositoryId;
-  /// Optional `integer` value serialized in the `head_repository_id` wire field.
   final int? headRepositoryId;
-  /// Optional `string` value serialized in the `head_branch` wire field.
   final String? headBranch;
-  /// Optional `string` value serialized in the `head_sha` wire field.
   final String? headSha;
 
   const ArtifactWorkflowRun({this.id, this.repositoryId, this.headRepositoryId, this.headBranch, this.headSha});
@@ -61,30 +54,22 @@ class ArtifactWorkflowRun implements SdkJsonModel {
 
 /// An artifact
 class Artifact implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// The name of the artifact.
   final String name;
   /// The size in bytes of the artifact.
   final int sizeInBytes;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `archive_download_url` wire field.
   final String archiveDownloadUrl;
   /// Whether or not the artifact has expired.
   final bool expired;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Required `date-time`-formatted value serialized in the `expires_at` wire field.
   final String? expiresAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
   /// The SHA256 digest of the artifact. This field will only be populated on artifacts uploaded with upload-artifact v4
   /// or newer. For older versions, this field will be null.
   final String? digest;
-  /// Optional object value serialized in the `workflow_run` wire field.
   final ArtifactWorkflowRun? workflowRun;
 
   const Artifact({

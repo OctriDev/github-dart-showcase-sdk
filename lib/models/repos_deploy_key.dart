@@ -3,28 +3,17 @@
 
 part of 'repos.dart';
 
-// repos domain models
 /// An SSH key granting access to a single repository.
 class DeployKey implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
-  /// Required `boolean` value serialized in the `verified` wire field.
   final bool verified;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `boolean` value serialized in the `read_only` wire field.
   final bool readOnly;
-  /// Optional `string` value serialized in the `added_by` wire field.
   final String? addedBy;
-  /// Optional `date-time`-formatted value serialized in the `last_used` wire field.
   final String? lastUsed;
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const DeployKey({

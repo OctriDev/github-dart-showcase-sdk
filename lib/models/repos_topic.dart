@@ -3,10 +3,8 @@
 
 part of 'repos.dart';
 
-// repos domain models
 /// A topic aggregates entities that are related to a subject.
 class Topic implements SdkJsonModel {
-  /// Required array value serialized in the `names` wire field.
   final List<String> names;
 
   const Topic({required this.names});

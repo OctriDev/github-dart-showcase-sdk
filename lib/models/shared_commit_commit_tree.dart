@@ -3,12 +3,8 @@
 
 part of 'shared_commit.dart';
 
-// shared_commit domain models
-/// Required object value serialized in the `tree` wire field.
 class CommitCommitTree implements SdkJsonModel {
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const CommitCommitTree({required this.sha, required this.url});
@@ -32,21 +28,15 @@ class CommitCommitTree implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `commit` wire field.
 class CommitCommit implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
   /// Metaproperties for Git author/committer information.
   final NullableGitUser? author;
   /// Metaproperties for Git author/committer information.
   final NullableGitUser? committer;
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `integer` value serialized in the `comment_count` wire field.
   final int commentCount;
-  /// Required object value serialized in the `tree` wire field.
   final CommitCommitTree tree;
-  /// Optional object value serialized in the `verification` wire field.
   final Verification? verification;
 
   const CommitCommit({
@@ -114,13 +104,9 @@ class CommitCommit implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `stats` wire field.
 class CommitStats implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `additions` wire field.
   final int? additions;
-  /// Optional `integer` value serialized in the `deletions` wire field.
   final int? deletions;
-  /// Optional `integer` value serialized in the `total` wire field.
   final int? total;
 
   const CommitStats({this.additions, this.deletions, this.total});
@@ -151,13 +137,9 @@ class CommitStats implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `parents[]` wire field.
 class CommitParentsItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
 
   const CommitParentsItem({required this.sha, required this.url, this.htmlUrl});
@@ -190,27 +172,16 @@ class CommitParentsItem implements SdkJsonModel {
 
 /// Commit
 class Commit implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Required object value serialized in the `commit` wire field.
   final CommitCommit commit;
-  /// Required API value serialized in the `author` wire field.
   final CommitAuthor? author;
-  /// Required API value serialized in the `committer` wire field.
   final CommitCommitter? committer;
-  /// Required array value serialized in the `parents` wire field.
   final List<CommitParentsItem> parents;
-  /// Optional object value serialized in the `stats` wire field.
   final CommitStats? stats;
-  /// Optional array value serialized in the `files` wire field.
   final List<DiffEntry>? files;
 
   const Commit({

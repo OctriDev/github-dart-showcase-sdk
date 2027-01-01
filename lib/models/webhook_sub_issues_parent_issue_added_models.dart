@@ -3,10 +3,7 @@
 
 part of 'webhook_sub_issues_parent_issue_added.dart';
 
-// webhook_sub_issues_parent_issue_added domain models
-/// Typed representation of the `WebhookSubIssuesParentIssueAdded` API schema.
 class WebhookSubIssuesParentIssueAdded implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookSubIssuesParentIssueAddedAction action;
   /// The ID of the parent issue.
   final double? parentIssueId;

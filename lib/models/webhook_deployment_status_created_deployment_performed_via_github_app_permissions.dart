@@ -3,76 +3,41 @@
 
 part of 'webhook_deployment_status_created.dart';
 
-// webhook_deployment_status_created domain models
 /// The set of permissions for the GitHub app
 class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `actions` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsActions? actions;
-  /// Optional enumerated value serialized in the `administration` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsAdministration? administration;
-  /// Optional enumerated value serialized in the `checks` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsChecks? checks;
-  /// Optional enumerated value serialized in the `content_references` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContentReferences? contentReferences;
-  /// Optional enumerated value serialized in the `contents` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContents? contents;
-  /// Optional enumerated value serialized in the `deployments` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDeployments? deployments;
-  /// Optional enumerated value serialized in the `discussions` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDiscussions? discussions;
-  /// Optional enumerated value serialized in the `emails` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEmails? emails;
-  /// Optional enumerated value serialized in the `environments` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments? environments;
-  /// Optional enumerated value serialized in the `issues` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsIssues? issues;
-  /// Optional enumerated value serialized in the `keys` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsKeys? keys;
-  /// Optional enumerated value serialized in the `members` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMembers? members;
-  /// Optional enumerated value serialized in the `metadata` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMetadata? metadata;
-  /// Optional enumerated value serialized in the `organization_administration` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration? organizationAdministration;
-  /// Optional enumerated value serialized in the `organization_hooks` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks? organizationHooks;
-  /// Optional enumerated value serialized in the `organization_packages` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages? organizationPackages;
-  /// Optional enumerated value serialized in the `organization_plan` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan? organizationPlan;
-  /// Optional enumerated value serialized in the `organization_projects` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects? organizationProjects;
-  /// Optional enumerated value serialized in the `organization_secrets` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets? organizationSecrets;
-  /// Optional enumerated value serialized in the `organization_self_hosted_runners` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners? organizationSelfHostedRunners;
-  /// Optional enumerated value serialized in the `organization_user_blocking` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking? organizationUserBlocking;
-  /// Optional enumerated value serialized in the `packages` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages? packages;
-  /// Optional enumerated value serialized in the `pages` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPages? pages;
-  /// Optional enumerated value serialized in the `pull_requests` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests? pullRequests;
-  /// Optional enumerated value serialized in the `repository_hooks` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks? repositoryHooks;
-  /// Optional enumerated value serialized in the `repository_projects` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects? repositoryProjects;
-  /// Optional enumerated value serialized in the `secret_scanning_alerts` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecretScanningAlerts? secretScanningAlerts;
-  /// Optional enumerated value serialized in the `secrets` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecrets? secrets;
-  /// Optional enumerated value serialized in the `security_events` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityEvents? securityEvents;
-  /// Optional enumerated value serialized in the `security_scanning_alert` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityScanningAlert? securityScanningAlert;
-  /// Optional enumerated value serialized in the `single_file` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSingleFile? singleFile;
-  /// Optional enumerated value serialized in the `statuses` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsStatuses? statuses;
-  /// Optional enumerated value serialized in the `vulnerability_alerts` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsVulnerabilityAlerts? vulnerabilityAlerts;
-  /// Optional enumerated value serialized in the `workflows` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows? workflows;
 
   const WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions({
@@ -516,29 +481,22 @@ class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions i
 /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are
 /// first class actors within GitHub.
 class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp implements SdkJsonModel {
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// The list of events for the GitHub app
   final List<WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppEventsItem>? events;
-  /// Required `uri`-formatted value serialized in the `external_url` wire field.
   final String? externalUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// Unique identifier of the GitHub app
   final int? id;
   /// The name of the GitHub app
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required object value serialized in the `owner` wire field.
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppOwner? owner;
   /// The set of permissions for the GitHub app
   final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions? permissions;
   /// The slug name of the GitHub app
   final String? slug;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp({

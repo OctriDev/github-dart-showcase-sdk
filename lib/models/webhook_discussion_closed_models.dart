@@ -3,10 +3,7 @@
 
 part of 'webhook_discussion_closed.dart';
 
-// webhook_discussion_closed domain models
-/// Typed representation of the `WebhookDiscussionClosed` API schema.
 class WebhookDiscussionClosed implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDiscussionClosedAction action;
   /// A Discussion in a repository.
   final Discussion discussion;

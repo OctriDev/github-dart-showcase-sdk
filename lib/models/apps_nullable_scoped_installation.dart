@@ -3,20 +3,14 @@
 
 part of 'apps.dart';
 
-// apps domain models
-/// Typed representation of the `NullableScopedInstallation` API schema.
 class NullableScopedInstallation implements SdkJsonModel {
   /// The permissions granted to the fine-grained access token.
   final AppPermissions permissions;
   /// Describe whether all repositories have been selected or there's a selection involved
   final NullableScopedInstallationRepositorySelection repositorySelection;
-  /// Required `string` value serialized in the `single_file_name` wire field.
   final String? singleFileName;
-  /// Optional `boolean` value serialized in the `has_multiple_single_files` wire field.
   final bool? hasMultipleSingleFiles;
-  /// Optional array value serialized in the `single_file_paths` wire field.
   final List<String>? singleFilePaths;
-  /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
   final String repositoriesUrl;
   /// A GitHub user.
   final SimpleUser account;

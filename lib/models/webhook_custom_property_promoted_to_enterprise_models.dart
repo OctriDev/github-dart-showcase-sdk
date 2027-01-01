@@ -3,10 +3,7 @@
 
 part of 'webhook_custom_property_promoted_to_enterprise.dart';
 
-// webhook_custom_property_promoted_to_enterprise domain models
-/// Typed representation of the `WebhookCustomPropertyPromotedToEnterprise` API schema.
 class WebhookCustomPropertyPromotedToEnterprise implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookCustomPropertyPromotedToEnterpriseAction action;
   /// Custom property defined on an organization
   final CustomProperty definition;

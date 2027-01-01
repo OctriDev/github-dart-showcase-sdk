@@ -3,10 +3,7 @@
 
 part of 'webhook_dependabot_alert_withdrawn.dart';
 
-// webhook_dependabot_alert_withdrawn domain models
-/// Typed representation of the `WebhookDependabotAlertWithdrawn` API schema.
 class WebhookDependabotAlertWithdrawn implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDependabotAlertWithdrawnAction action;
   /// Identifiers for a withdrawn Dependabot alert, captured before deletion so that
   /// consumers can reconcile external records. This is not a full alert representation.

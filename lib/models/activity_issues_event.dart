@@ -3,20 +3,15 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Typed representation of the `IssuesEvent` API schema.
 class IssuesEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `action` wire field.
   final String action;
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final Issue issue;
   /// A GitHub user.
   final SimpleUser? assignee;
-  /// Optional array value serialized in the `assignees` wire field.
   final List<SimpleUser>? assignees;
   /// Color-coded labels help you categorize and filter your issues (just like labels in Gmail).
   final Label? label;
-  /// Optional array value serialized in the `labels` wire field.
   final List<Label>? labels;
 
   const IssuesEvent({

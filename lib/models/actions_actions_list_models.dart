@@ -3,7 +3,6 @@
 
 part of 'actions_actions_list.dart';
 
-// actions_actions_list domain models
 final class ActionsListJobsForWorkflowRunFilter {
 
   final String value;

@@ -3,14 +3,9 @@
 
 part of 'repos.dart';
 
-// repos domain models
-/// Typed representation of the `Traffic` API schema.
 class Traffic implements SdkJsonModel {
-  /// Required `date-time`-formatted value serialized in the `timestamp` wire field.
   final String timestamp;
-  /// Required `integer` value serialized in the `uniques` wire field.
   final int uniques;
-  /// Required `integer` value serialized in the `count` wire field.
   final int count;
 
   const Traffic({required this.timestamp, required this.uniques, required this.count});

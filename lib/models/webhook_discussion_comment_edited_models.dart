@@ -3,10 +3,7 @@
 
 part of 'webhook_discussion_comment_edited.dart';
 
-// webhook_discussion_comment_edited domain models
-/// Required object value serialized in the `body` wire field.
 class WebhookDiscussionCommentEditedChangesBody implements SdkJsonModel {
-  /// Required `string` value serialized in the `from` wire field.
   final String from;
 
   const WebhookDiscussionCommentEditedChangesBody({required this.from});
@@ -30,9 +27,7 @@ class WebhookDiscussionCommentEditedChangesBody implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `changes` wire field.
 class WebhookDiscussionCommentEditedChanges implements SdkJsonModel {
-  /// Required object value serialized in the `body` wire field.
   final WebhookDiscussionCommentEditedChangesBody body;
 
   const WebhookDiscussionCommentEditedChanges({required this.body});
@@ -63,13 +58,9 @@ class WebhookDiscussionCommentEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookDiscussionCommentEdited` API schema.
 class WebhookDiscussionCommentEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDiscussionCommentEditedAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhookDiscussionCommentEditedChanges changes;
-  /// Required object value serialized in the `comment` wire field.
   final WebhooksComment comment;
   /// A Discussion in a repository.
   final Discussion discussion;

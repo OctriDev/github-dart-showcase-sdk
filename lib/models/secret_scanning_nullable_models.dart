@@ -3,155 +3,47 @@
 
 part of 'secret_scanning_nullable.dart';
 
-// secret_scanning_nullable domain models
 // NullableAlertUpdatedAt = String
 
 sealed class NullableSecretScanningFirstDetectedLocation extends SdkUnion {
   const NullableSecretScanningFirstDetectedLocation();
   factory NullableSecretScanningFirstDetectedLocation.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = SecretScanningLocationCommit.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NullableSecretScanningFirstDetectedLocationCommit(value); }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationWikiCommit.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationWikiCommit(value);
-        }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationIssueTitle.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationIssueTitle(value);
-        }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationIssueBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationIssueBody(value);
-        }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationIssueComment.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationIssueComment(value);
-        }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationDiscussionTitle.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationDiscussionTitle(value);
-        }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationDiscussionBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationDiscussionBody(value);
-        }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationDiscussionComment.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationDiscussionComment(value);
-        }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationPullRequestTitle.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationPullRequestTitle(value);
-        }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationPullRequestBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationPullRequestBody(value);
-        }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationPullRequestComment.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationPullRequestComment(value);
-        }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationPullRequestReview.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationPullRequestReview(value);
-        }
-      } catch (_) {}
-      try {
-        final value = SecretScanningLocationPullRequestReviewComment.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return NullableSecretScanningFirstDetectedLocationPullRequestReviewComment(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<NullableSecretScanningFirstDetectedLocation>(json, [
+        () => NullableSecretScanningFirstDetectedLocationCommit(SecretScanningLocationCommit.fromJson(json)),
+        () => NullableSecretScanningFirstDetectedLocationWikiCommit(SecretScanningLocationWikiCommit.fromJson(json)),
+        () => NullableSecretScanningFirstDetectedLocationIssueTitle(SecretScanningLocationIssueTitle.fromJson(json)),
+        () => NullableSecretScanningFirstDetectedLocationIssueBody(SecretScanningLocationIssueBody.fromJson(json)),
+        () => NullableSecretScanningFirstDetectedLocationIssueComment(
+          SecretScanningLocationIssueComment.fromJson(json)
+        ),
+        () => NullableSecretScanningFirstDetectedLocationDiscussionTitle(
+          SecretScanningLocationDiscussionTitle.fromJson(json)
+        ),
+        () => NullableSecretScanningFirstDetectedLocationDiscussionBody(
+          SecretScanningLocationDiscussionBody.fromJson(json)
+        ),
+        () => NullableSecretScanningFirstDetectedLocationDiscussionComment(
+          SecretScanningLocationDiscussionComment.fromJson(json)
+        ),
+        () => NullableSecretScanningFirstDetectedLocationPullRequestTitle(
+          SecretScanningLocationPullRequestTitle.fromJson(json)
+        ),
+        () => NullableSecretScanningFirstDetectedLocationPullRequestBody(
+          SecretScanningLocationPullRequestBody.fromJson(json)
+        ),
+        () => NullableSecretScanningFirstDetectedLocationPullRequestComment(
+          SecretScanningLocationPullRequestComment.fromJson(json)
+        ),
+        () => NullableSecretScanningFirstDetectedLocationPullRequestReview(
+          SecretScanningLocationPullRequestReview.fromJson(json)
+        ),
+        () => NullableSecretScanningFirstDetectedLocationPullRequestReviewComment(
+          SecretScanningLocationPullRequestReviewComment.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return NullableSecretScanningFirstDetectedLocationCommit(
-        SecretScanningLocationCommit.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return NullableSecretScanningFirstDetectedLocationWikiCommit(
-        SecretScanningLocationWikiCommit.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return NullableSecretScanningFirstDetectedLocationIssueTitle(
-        SecretScanningLocationIssueTitle.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return NullableSecretScanningFirstDetectedLocationIssueBody(
-        SecretScanningLocationIssueBody.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return NullableSecretScanningFirstDetectedLocationIssueComment(
-        SecretScanningLocationIssueComment.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return NullableSecretScanningFirstDetectedLocationDiscussionTitle(
-        SecretScanningLocationDiscussionTitle.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return NullableSecretScanningFirstDetectedLocationDiscussionBody(
-        SecretScanningLocationDiscussionBody.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return NullableSecretScanningFirstDetectedLocationDiscussionComment(
-        SecretScanningLocationDiscussionComment.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return NullableSecretScanningFirstDetectedLocationPullRequestTitle(
-        SecretScanningLocationPullRequestTitle.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return NullableSecretScanningFirstDetectedLocationPullRequestBody(
-        SecretScanningLocationPullRequestBody.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return NullableSecretScanningFirstDetectedLocationPullRequestComment(
-        SecretScanningLocationPullRequestComment.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return NullableSecretScanningFirstDetectedLocationPullRequestReview(
-        SecretScanningLocationPullRequestReview.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return NullableSecretScanningFirstDetectedLocationPullRequestReviewComment(
-        SecretScanningLocationPullRequestReviewComment.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for NullableSecretScanningFirstDetectedLocation");
   }
 }

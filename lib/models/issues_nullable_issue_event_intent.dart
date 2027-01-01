@@ -3,7 +3,6 @@
 
 part of 'issues_nullable.dart';
 
-// issues_nullable domain models
 /// The intent behind an agent's action on an issue, including the rationale and confidence. Present (and `null` when
 /// the event carried no agent intent) on supported event types while the issue suggestions feature is enabled for the
 /// repository; the property is omitted entirely when the feature is disabled or the event type does not support intent.

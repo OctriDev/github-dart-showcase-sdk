@@ -3,14 +3,10 @@
 
 part of 'issues_timeline.dart';
 
-// issues_timeline domain models
 /// Timeline Line Commented Event
 class TimelineLineCommentedEvent implements SdkJsonModel {
-  /// Optional `string` value serialized in the `event` wire field.
   final String? event;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional array value serialized in the `comments` wire field.
   final List<PullRequestReviewComment>? comments;
 
   const TimelineLineCommentedEvent({this.event, this.nodeId, this.comments});

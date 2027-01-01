@@ -3,18 +3,11 @@
 
 part of 'misc.dart';
 
-// misc domain models
-/// Required object value serialized in the `output` wire field.
 class CheckRunWithSimpleCheckSuiteOutput implements SdkJsonModel {
-  /// Required `integer` value serialized in the `annotations_count` wire field.
   final int annotationsCount;
-  /// Required `uri`-formatted value serialized in the `annotations_url` wire field.
   final String annotationsUrl;
-  /// Required `string` value serialized in the `summary` wire field.
   final String? summary;
-  /// Required `string` value serialized in the `text` wire field.
   final String? text;
-  /// Required `string` value serialized in the `title` wire field.
   final String? title;
 
   const CheckRunWithSimpleCheckSuiteOutput({
@@ -74,35 +67,25 @@ class CheckRunWithSimpleCheckSuite implements SdkJsonModel {
   final Integration? app;
   /// A suite of checks performed on the code of a given code change
   final SimpleCheckSuite checkSuite;
-  /// Required `date-time`-formatted value serialized in the `completed_at` wire field.
   final String? completedAt;
-  /// Required enumerated value serialized in the `conclusion` wire field.
   final CheckRunWithSimpleCheckSuiteConclusion? conclusion;
   /// A deployment created as the result of an Actions check run from a workflow that references an environment
   final DeploymentSimple? deployment;
-  /// Required `string` value serialized in the `details_url` wire field.
   final String detailsUrl;
-  /// Required `string` value serialized in the `external_id` wire field.
   final String externalId;
   /// The SHA of the commit that is being checked.
   final String headSha;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// The id of the check.
   final int id;
   /// The name of the check.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required object value serialized in the `output` wire field.
   final CheckRunWithSimpleCheckSuiteOutput output;
-  /// Required array value serialized in the `pull_requests` wire field.
   final List<PullRequestMinimal> pullRequests;
-  /// Required `date-time`-formatted value serialized in the `started_at` wire field.
   final String startedAt;
   /// The phase of the lifecycle that the check is currently in.
   final CheckRunWithSimpleCheckSuiteStatus status;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
 
   const CheckRunWithSimpleCheckSuite({

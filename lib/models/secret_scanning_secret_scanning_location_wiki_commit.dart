@@ -3,7 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_location.dart';
 
-// secret_scanning_secret_scanning_location domain models
 /// Represents a 'wiki_commit' secret scanning location type. This location type shows that a secret was detected inside
 /// a commit to a repository wiki.
 class SecretScanningLocationWikiCommit implements SdkJsonModel {

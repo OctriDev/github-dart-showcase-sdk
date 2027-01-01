@@ -3,8 +3,6 @@
 
 part of 'webhook_public.dart';
 
-// webhook_public domain models
-/// Typed representation of the `WebhookPublic` API schema.
 class WebhookPublic implements SdkJsonModel {
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

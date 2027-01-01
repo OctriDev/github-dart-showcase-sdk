@@ -3,16 +3,12 @@
 
 part of 'webhook_installation_repositories_removed.dart';
 
-// webhook_installation_repositories_removed domain models
-/// Required object value serialized in the `repositories_removed[]` wire field.
 class WebhookInstallationRepositoriesRemovedRepositoriesRemovedItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `full_name` wire field.
   final String fullName;
   /// Unique identifier of the repository
   final int id;
   /// The name of the repository.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// Whether the repository is private or public.
   final bool private;
@@ -66,9 +62,7 @@ class WebhookInstallationRepositoriesRemovedRepositoriesRemovedItem implements S
   };
 }
 
-/// Typed representation of the `WebhookInstallationRepositoriesRemoved` API schema.
 class WebhookInstallationRepositoriesRemoved implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookInstallationRepositoriesRemovedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -89,7 +83,6 @@ class WebhookInstallationRepositoriesRemoved implements SdkJsonModel {
   final RepositoryWebhooks? repository;
   /// Describe whether all repositories have been selected or there's a selection involved
   final WebhooksRepositorySelection repositorySelection;
-  /// Required object value serialized in the `requester` wire field.
   final WebhooksUser? requester;
   /// A GitHub user.
   final SimpleUser sender;

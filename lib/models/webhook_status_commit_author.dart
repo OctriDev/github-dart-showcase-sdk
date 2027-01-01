@@ -3,50 +3,27 @@
 
 part of 'webhook_status.dart';
 
-// webhook_status domain models
-/// Required object value serialized in the `author` wire field.
 class WebhookStatusCommitAuthor implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `login` wire field.
   final String? login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookStatusCommitAuthorType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
   const WebhookStatusCommitAuthor({
@@ -202,15 +179,10 @@ class WebhookStatusCommitAuthor implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `author` wire field.
 class WebhookStatusCommitCommitAuthor implements SdkJsonModel {
-  /// Required `string` value serialized in the `date` wire field.
   final String date;
-  /// Required `string` value serialized in the `email` wire field.
   final String email;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
   const WebhookStatusCommitCommitAuthor({required this.date, required this.email, required this.name, this.username});
@@ -251,15 +223,10 @@ class WebhookStatusCommitCommitAuthor implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `committer` wire field.
 class WebhookStatusCommitCommitCommitter implements SdkJsonModel {
-  /// Required `string` value serialized in the `date` wire field.
   final String date;
-  /// Required `string` value serialized in the `email` wire field.
   final String email;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
   const WebhookStatusCommitCommitCommitter({
@@ -305,11 +272,8 @@ class WebhookStatusCommitCommitCommitter implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `tree` wire field.
 class WebhookStatusCommitCommitTree implements SdkJsonModel {
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookStatusCommitCommitTree({required this.sha, required this.url});
@@ -337,17 +301,11 @@ class WebhookStatusCommitCommitTree implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `verification` wire field.
 class WebhookStatusCommitCommitVerification implements SdkJsonModel {
-  /// Required `string` value serialized in the `payload` wire field.
   final String? payload;
-  /// Required enumerated value serialized in the `reason` wire field.
   final WebhookStatusCommitCommitVerificationReason reason;
-  /// Required `string` value serialized in the `signature` wire field.
   final String? signature;
-  /// Required `boolean` value serialized in the `verified` wire field.
   final bool verified;
-  /// Required `string` value serialized in the `verified_at` wire field.
   final String? verifiedAt;
 
   const WebhookStatusCommitCommitVerification({
@@ -399,5 +357,93 @@ class WebhookStatusCommitCommitVerification implements SdkJsonModel {
     'signature': signature,
     'verified': verified,
     'verified_at': verifiedAt,
+  };
+}
+
+class WebhookStatusCommitCommit implements SdkJsonModel {
+  final WebhookStatusCommitCommitAuthor author;
+  final int commentCount;
+  final WebhookStatusCommitCommitCommitter committer;
+  final String message;
+  final WebhookStatusCommitCommitTree tree;
+  final String url;
+  final WebhookStatusCommitCommitVerification verification;
+
+  const WebhookStatusCommitCommit({
+    required this.author,
+    required this.commentCount,
+    required this.committer,
+    required this.message,
+    required this.tree,
+    required this.url,
+    required this.verification,
+  });
+
+  WebhookStatusCommitCommit Function({
+    WebhookStatusCommitCommitAuthor author,
+    int commentCount,
+    WebhookStatusCommitCommitCommitter committer,
+    String message,
+    WebhookStatusCommitCommitTree tree,
+    String url,
+    WebhookStatusCommitCommitVerification verification,
+  }) get copyWith => _copyWith;
+
+  WebhookStatusCommitCommit _copyWith({
+    Object? author = sdkOmittedValue,
+    Object? commentCount = sdkOmittedValue,
+    Object? committer = sdkOmittedValue,
+    Object? message = sdkOmittedValue,
+    Object? tree = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+    Object? verification = sdkOmittedValue,
+  }) => WebhookStatusCommitCommit(
+    author: identical(author, sdkOmittedValue) ? this.author : author as WebhookStatusCommitCommitAuthor,
+    commentCount: identical(commentCount, sdkOmittedValue) ? this.commentCount : commentCount as int,
+    committer: identical(committer, sdkOmittedValue) ? this.committer : committer as WebhookStatusCommitCommitCommitter,
+    message: identical(message, sdkOmittedValue) ? this.message : message as String,
+    tree: identical(tree, sdkOmittedValue) ? this.tree : tree as WebhookStatusCommitCommitTree,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String,
+    verification: identical(
+      verification,
+      sdkOmittedValue,
+    ) ? this.verification : verification as WebhookStatusCommitCommitVerification,
+  );
+
+  factory WebhookStatusCommitCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookStatusCommitCommit(
+    author: sdkRequired<WebhookStatusCommitCommitAuthor>(
+      json['author'] != null ? WebhookStatusCommitCommitAuthor.fromJson(json['author'] as Map<String, dynamic>) : null,
+      'author',
+    ),
+    commentCount: sdkRequired<int>((json['comment_count'] as num?)?.toInt(), 'comment_count'),
+    committer: sdkRequired<WebhookStatusCommitCommitCommitter>(
+      json['committer'] != null ? WebhookStatusCommitCommitCommitter.fromJson(
+        json['committer'] as Map<String, dynamic>
+      ) : null,
+      'committer',
+    ),
+    message: sdkRequired<String>(json['message'] as String?, 'message'),
+    tree: sdkRequired<WebhookStatusCommitCommitTree>(
+      json['tree'] != null ? WebhookStatusCommitCommitTree.fromJson(json['tree'] as Map<String, dynamic>) : null,
+      'tree',
+    ),
+    url: sdkRequired<String>(json['url'] as String?, 'url'),
+    verification: sdkRequired<WebhookStatusCommitCommitVerification>(
+      json['verification'] != null ? WebhookStatusCommitCommitVerification.fromJson(
+        json['verification'] as Map<String, dynamic>
+      ) : null,
+      'verification',
+    ),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'author': author.toJson(),
+    'comment_count': commentCount,
+    'committer': committer.toJson(),
+    'message': message,
+    'tree': tree.toJson(),
+    'url': url,
+    'verification': verification.toJson(),
   };
 }

@@ -3,10 +3,7 @@
 
 part of 'webhook_custom_property_updated.dart';
 
-// webhook_custom_property_updated domain models
-/// Typed representation of the `WebhookCustomPropertyUpdated` API schema.
 class WebhookCustomPropertyUpdated implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookCustomPropertyUpdatedAction action;
   /// Custom property defined on an organization
   final CustomProperty definition;

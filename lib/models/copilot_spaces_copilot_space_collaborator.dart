@@ -3,51 +3,28 @@
 
 part of 'copilot_spaces.dart';
 
-// copilot_spaces domain models
 class CopilotSpaceCollaboratorUser implements SdkJsonModel {
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String avatarUrl;
-  /// Required `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `followers_url` wire field.
   final String followersUrl;
-  /// Required `string` value serialized in the `following_url` wire field.
   final String followingUrl;
-  /// Required `string` value serialized in the `gists_url` wire field.
   final String gistsUrl;
-  /// Required `string` value serialized in the `starred_url` wire field.
   final String starredUrl;
-  /// Required `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String subscriptionsUrl;
-  /// Required `uri`-formatted value serialized in the `organizations_url` wire field.
   final String organizationsUrl;
-  /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
-  /// Required `string` value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `uri`-formatted value serialized in the `received_events_url` wire field.
   final String receivedEventsUrl;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `boolean` value serialized in the `site_admin` wire field.
   final bool siteAdmin;
-  /// Optional `string` value serialized in the `starred_at` wire field.
   final String? starredAt;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
   /// The collaborator actor type.
   final CopilotSpaceCollaboratorUserActorType actorType;
@@ -383,21 +360,12 @@ sealed class CopilotSpaceCollaborator extends SdkUnion {
   const CopilotSpaceCollaborator();
   factory CopilotSpaceCollaborator.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = CopilotSpaceCollaboratorUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CopilotSpaceCollaboratorUserModel(value); }
-      } catch (_) {}
-      try {
-        final value = CopilotSpaceCollaboratorTeam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CopilotSpaceCollaboratorTeamModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<CopilotSpaceCollaborator>(json, [
+        () => CopilotSpaceCollaboratorUserModel(CopilotSpaceCollaboratorUser.fromJson(json)),
+        () => CopilotSpaceCollaboratorTeamModel(CopilotSpaceCollaboratorTeam.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return CopilotSpaceCollaboratorUserModel(CopilotSpaceCollaboratorUser.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return CopilotSpaceCollaboratorTeamModel(CopilotSpaceCollaboratorTeam.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for CopilotSpaceCollaborator");
   }
 }

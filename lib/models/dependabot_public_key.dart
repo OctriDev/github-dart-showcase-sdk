@@ -3,7 +3,6 @@
 
 part of 'dependabot.dart';
 
-// dependabot domain models
 /// The public key used for setting Dependabot Secrets.
 class DependabotPublicKey implements SdkJsonModel {
   /// The identifier for the key.

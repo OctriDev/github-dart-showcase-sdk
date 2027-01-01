@@ -3,16 +3,10 @@
 
 part of 'search.dart';
 
-// search domain models
-/// Optional object value serialized in the `topic_relation` wire field.
 class TopicSearchResultItemRelatedItemTopicRelation implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `integer` value serialized in the `topic_id` wire field.
   final int? topicId;
-  /// Optional `string` value serialized in the `relation_type` wire field.
   final String? relationType;
 
   const TopicSearchResultItemRelatedItemTopicRelation({this.id, this.name, this.topicId, this.relationType});
@@ -53,9 +47,7 @@ class TopicSearchResultItemRelatedItemTopicRelation implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `related[]` wire field.
 class TopicSearchResultItemRelatedItem implements SdkJsonModel {
-  /// Optional object value serialized in the `topic_relation` wire field.
   final TopicSearchResultItemRelatedItemTopicRelation? topicRelation;
 
   const TopicSearchResultItemRelatedItem({this.topicRelation});
@@ -86,15 +78,10 @@ class TopicSearchResultItemRelatedItem implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `topic_relation` wire field.
 class TopicSearchResultItemAliasesItemTopicRelation implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `integer` value serialized in the `topic_id` wire field.
   final int? topicId;
-  /// Optional `string` value serialized in the `relation_type` wire field.
   final String? relationType;
 
   const TopicSearchResultItemAliasesItemTopicRelation({this.id, this.name, this.topicId, this.relationType});
@@ -135,9 +122,7 @@ class TopicSearchResultItemAliasesItemTopicRelation implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `aliases[]` wire field.
 class TopicSearchResultItemAliasesItem implements SdkJsonModel {
-  /// Optional object value serialized in the `topic_relation` wire field.
   final TopicSearchResultItemAliasesItemTopicRelation? topicRelation;
 
   const TopicSearchResultItemAliasesItem({this.topicRelation});
@@ -170,37 +155,21 @@ class TopicSearchResultItemAliasesItem implements SdkJsonModel {
 
 /// Topic Search Result Item
 class TopicSearchResultItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `display_name` wire field.
   final String? displayName;
-  /// Required `string` value serialized in the `short_description` wire field.
   final String? shortDescription;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `string` value serialized in the `created_by` wire field.
   final String? createdBy;
-  /// Required `string` value serialized in the `released` wire field.
   final String? released;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `boolean` value serialized in the `featured` wire field.
   final bool featured;
-  /// Required `boolean` value serialized in the `curated` wire field.
   final bool curated;
-  /// Required `number` value serialized in the `score` wire field.
   final double score;
-  /// Optional `integer` value serialized in the `repository_count` wire field.
   final int? repositoryCount;
-  /// Optional `uri`-formatted value serialized in the `logo_url` wire field.
   final String? logoUrl;
-  /// Optional array value serialized in the `text_matches` wire field.
   final List<SearchResultTextMatchesItem>? textMatches;
-  /// Optional array value serialized in the `related` wire field.
   final List<TopicSearchResultItemRelatedItem>? related;
-  /// Optional array value serialized in the `aliases` wire field.
   final List<TopicSearchResultItemAliasesItem>? aliases;
 
   const TopicSearchResultItem({

@@ -46,7 +46,7 @@ Keep credentials outside source control. The quickstart reads them from the envi
 ## Client behavior
 
 - Base URL: `https://api.github.com`.
-- Transport: dart:io HttpClient.
+- Transport: dart:io HttpClient. It does not run in a browser, so not in Flutter for the web either.
 - Timeout: 30,000 ms per attempt.
 - Retries: up to 3 attempts for status codes `408`, `425`, `429`, `500`, `502`, `503`, `504`, with 500–8,000 ms backoff. Only `GET`, `HEAD`, `PUT`, `DELETE` and `OPTIONS` requests retry on every listed status; other methods, such as `POST` and `PATCH`, retry only on `429` and `503`.
 - Idempotency: enabled for `POST`, `PATCH` using `Idempotency-Key`.
@@ -56,7 +56,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Handle an error
 
@@ -89,7 +89,7 @@ await client.securityAdvisories.getGlobalAdvisory(ghsaId: 'ghsa-1', requestOptio
 An argument you leave out is not sent, so the API keeps what it has. `nullFields` names the fields to clear, as the API calls them.
 
 ```dart
-await client.codeSecurity.updateEnterpriseConfiguration(enterprise: 'enterprise', configurationId: 1, requestOptions: const RequestOptions(nullFields: {'code_scanning_default_setup_options'}));
+await client.actions.updateSelfHostedRunnerGroupForOrg(org: 'org', runnerGroupId: 1, name: 'Example Name', requestOptions: const RequestOptions(nullFields: {'network_configuration_id'}));
 ```
 
 ## Errors and response metadata
@@ -115,14 +115,12 @@ When the API declares a model for an error response, the SDK decodes the body in
 
 Wrap any call in `withRawResponse` to read the response it came from: status,
 headers, request id, and the body as received, beside the decoded `data`.
-With a `pets` resource, for example:
 
 ```dart
-final response = await withRawResponse(() => client.pets.list());
+final response = await withRawResponse(() => client.securityAdvisories.getGlobalAdvisory(ghsaId: 'ghsa-1'));
 print(response.statusCode);
 print(response.headers['content-type']);
 print(response.body);
-final pets = response.data;
 ```
 
 Every model also keeps the body it was decoded from. `toJson()` returns the

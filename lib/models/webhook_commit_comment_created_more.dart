@@ -3,8 +3,6 @@
 
 part of 'webhook_commit_comment_created.dart';
 
-// webhook_commit_comment_created domain models
-/// Typed representation of the `WebhookCommitCommentCreated` API schema.
 class WebhookCommitCommentCreated implements SdkJsonModel {
   /// The action performed. Can be `created`.
   final WebhookCommitCommentCreatedAction action;

@@ -3,14 +3,9 @@
 
 part of 'apps.dart';
 
-// apps domain models
-/// Required object value serialized in the `app` wire field.
 class AuthorizationApp implements SdkJsonModel {
-  /// Required `string` value serialized in the `client_id` wire field.
   final String clientId;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const AuthorizationApp({required this.clientId, required this.name, required this.url});
@@ -43,35 +38,22 @@ class AuthorizationApp implements SdkJsonModel {
 
 /// The authorization for an OAuth app, GitHub App, or a Personal Access Token.
 class Authorization implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
   /// A list of scopes that this authorization is in.
   final List<String>? scopes;
-  /// Required `string` value serialized in the `token` wire field.
   final String token;
-  /// Required `string` value serialized in the `token_last_eight` wire field.
   final String? tokenLastEight;
-  /// Required `string` value serialized in the `hashed_token` wire field.
   final String? hashedToken;
-  /// Required object value serialized in the `app` wire field.
   final AuthorizationApp app;
-  /// Required `string` value serialized in the `note` wire field.
   final String? note;
-  /// Required `uri`-formatted value serialized in the `note_url` wire field.
   final String? noteUrl;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `fingerprint` wire field.
   final String? fingerprint;
   /// A GitHub user.
   final NullableSimpleUser? user;
-  /// Optional object value serialized in the `installation` wire field.
   final NullableScopedInstallation? installation;
-  /// Required `date-time`-formatted value serialized in the `expires_at` wire field.
   final String? expiresAt;
 
   const Authorization({

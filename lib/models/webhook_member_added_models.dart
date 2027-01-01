@@ -3,13 +3,11 @@
 
 part of 'webhook_member_added.dart';
 
-// webhook_member_added domain models
 /// This field is included for legacy purposes; use the `role_name` field instead. The `maintain`
 /// role is mapped to `write` and the `triage` role is mapped to `read`. To determine the role
 /// assigned to the collaborator, use the `role_name` field instead, which will provide the full
 /// role name, including custom roles.
 class WebhookMemberAddedChangesPermission implements SdkJsonModel {
-  /// Required enumerated value serialized in the `to` wire field.
   final WebhookMemberAddedChangesPermissionTo to;
 
   const WebhookMemberAddedChangesPermission({required this.to});
@@ -36,7 +34,6 @@ class WebhookMemberAddedChangesPermission implements SdkJsonModel {
 
 /// The role assigned to the collaborator.
 class WebhookMemberAddedChangesRoleName implements SdkJsonModel {
-  /// Required `string` value serialized in the `to` wire field.
   final String to;
 
   const WebhookMemberAddedChangesRoleName({required this.to});
@@ -58,7 +55,6 @@ class WebhookMemberAddedChangesRoleName implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `changes` wire field.
 class WebhookMemberAddedChanges implements SdkJsonModel {
   /// This field is included for legacy purposes; use the `role_name` field instead. The `maintain`
   /// role is mapped to `write` and the `triage` role is mapped to `read`. To determine the role
@@ -102,11 +98,8 @@ class WebhookMemberAddedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookMemberAdded` API schema.
 class WebhookMemberAdded implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookMemberAddedAction action;
-  /// Optional object value serialized in the `changes` wire field.
   final WebhookMemberAddedChanges? changes;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -117,7 +110,6 @@ class WebhookMemberAdded implements SdkJsonModel {
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
-  /// Required object value serialized in the `member` wire field.
   final WebhooksUser? member;
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.

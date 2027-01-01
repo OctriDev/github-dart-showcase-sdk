@@ -3,7 +3,6 @@
 
 part of 'webhook_pull_request_review_requested.dart';
 
-// webhook_pull_request_review_requested domain models
 class WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestAssigneesItem implements SdkJsonModel {
   final String? avatarUrl;
   final bool? deleted;

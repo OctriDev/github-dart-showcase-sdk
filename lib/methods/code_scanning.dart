@@ -29,7 +29,6 @@ Future<CodeScanningAiScanOrgSettings> codeScanningGetAiScanEnablementForOrg(Clie
       .data;
 }
 
-
 /// Updates the AI Scan setting stored on an organization. The organization respects the enterprise policy, so enabling
 /// is rejected when the enterprise disallows AI Scan. OAuth app tokens and personal access tokens (classic) need the
 /// `admin:org`, `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org` or `repo`;
@@ -60,7 +59,6 @@ Future<CodeScanningAiScanOrgSettings>
       .data;
 }
 
-
 /// Lists code scanning alerts for the default branch for all eligible repositories in an organization. Eligible
 /// repositories are repositories that are owned by organizations that you own or for which you are a security manager.
 /// For more information, see "[Managing security managers in your
@@ -78,25 +76,21 @@ Future<CodeScanningAiScanOrgSettings>
 ///   their analysis data. You can specify the tool by using either `tool_guid` or
 ///   `tool_name`, but not both.
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [direction] The direction to sort the results by.
 /// [state] If specified, only code scanning alerts with this state will be
 ///   returned.
@@ -149,7 +143,6 @@ Future<List<CodeScanningOrganizationAlertItems>>
       .data;
 }
 
-
 /// Gets whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need the
 /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
 /// this endpoint with only public repositories.
@@ -164,7 +157,7 @@ Future<CodeScanningAiScanEnablement>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningAiScanEnablement>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/ai-scan',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/ai-scan',
           config: config,
           operationId: 'codeScanningGetAiScanEnablement',
           fromJsonRaw: (value) => CodeScanningAiScanEnablement.fromJson(value as Map<String, dynamic>),
@@ -175,7 +168,6 @@ Future<CodeScanningAiScanEnablement>
           }))
       .data;
 }
-
 
 /// Updates whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need the
 /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
@@ -193,7 +185,7 @@ Future<CodeScanningAiScanEnablement>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningAiScanEnablement>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/ai-scan',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/ai-scan',
           config: config,
           body: {'pr_scan': SdkUtils.optional(prScan)},
           operationId: 'codeScanningUpdateAiScanEnablement',
@@ -206,7 +198,6 @@ Future<CodeScanningAiScanEnablement>
           }))
       .data;
 }
-
 
 /// Lists code scanning alerts. The response includes a `most_recent_instance` object. This provides details of the most
 /// recent instance of this alert for the default branch (or for the specified Git reference if you used `ref` in the
@@ -226,12 +217,10 @@ Future<CodeScanningAiScanEnablement>
 ///   `tool_name`, but not both.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [ref] The Git reference for the results you want to list. The `ref` for a
 ///   branch can be formatted either as `refs/heads/&lt;branch name&gt;` or simply
 ///   `&lt;branch name&gt;`. To reference a pull request use
@@ -239,17 +228,15 @@ Future<CodeScanningAiScanEnablement>
 /// [pr] The number of the pull request for the results you want to list.
 /// [direction] The direction to sort the results by.
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [sort] The property by which to sort the results.
 /// [state] If specified, only code scanning alerts with this state will be
 ///   returned.
@@ -278,7 +265,7 @@ Future<List<CodeScanningAlertItems>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CodeScanningAlertItems>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts',
           config: config,
           query: {
             'tool_name': toolName,
@@ -308,7 +295,6 @@ Future<List<CodeScanningAlertItems>>
       .data;
 }
 
-
 /// Gets a single code scanning alert. OAuth app tokens and personal access tokens (classic) need the `security_events`
 /// scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
 /// only public repositories.
@@ -327,8 +313,8 @@ Future<CodeScanningAlert> codeScanningGetAlert(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningAlert>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}',
           config: config,
           operationId: 'codeScanningGetAlert',
           fromJsonRaw: (value) => CodeScanningAlert.fromJson(value as Map<String, dynamic>),
@@ -340,7 +326,6 @@ Future<CodeScanningAlert> codeScanningGetAlert(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates the status of a single code scanning alert. OAuth app tokens and personal access tokens (classic) need the
 /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
@@ -378,8 +363,8 @@ Future<CodeScanningAlert> codeScanningUpdateAlert(ClientConfig config,
 
   return (await sdkRequest<CodeScanningAlert>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}',
           config: config,
           body: {
             'state': SdkUtils.optional(state),
@@ -400,7 +385,6 @@ Future<CodeScanningAlert> codeScanningUpdateAlert(ClientConfig config,
       .data;
 }
 
-
 /// Gets the status and description of an autofix for a code scanning alert on the repository's default branch. OAuth
 /// app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with private
 /// or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
@@ -419,8 +403,8 @@ Future<CodeScanningAutofix> codeScanningGetAutofix(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningAutofix>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}/autofix',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}/autofix',
           config: config,
           operationId: 'codeScanningGetAutofix',
           fromJsonRaw: (value) => CodeScanningAutofix.fromJson(value as Map<String, dynamic>),
@@ -433,7 +417,6 @@ Future<CodeScanningAutofix> codeScanningGetAutofix(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates an autofix for a code scanning alert using the repository's default branch. If an autofix already exists,
 /// the response returns it; if one is being generated, the response confirms the request was accepted. OAuth app tokens
@@ -460,8 +443,8 @@ Future<CodeScanningAutofix> codeScanningCreateAutofix(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningAutofix>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}/autofix',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}/autofix',
           config: config,
           operationId: 'codeScanningCreateAutofix',
           fromJsonRaw: (value) => CodeScanningAutofix.fromJson(value as Map<String, dynamic>),
@@ -474,7 +457,6 @@ Future<CodeScanningAutofix> codeScanningCreateAutofix(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Commits an autofix for a code scanning alert from the repository's default branch. If an autofix is committed as a
 /// result of this request, then this endpoint will return a 201 Created response. OAuth app tokens and personal access
@@ -503,9 +485,9 @@ Future<CodeScanningAutofixCommitsResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningAutofixCommitsResponse>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}/autofix'
-'/commits',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}/autofix'
+              '/commits',
           config: config,
           body: {
             'target_ref': SdkUtils.optional(targetRef),
@@ -523,7 +505,6 @@ Future<CodeScanningAutofixCommitsResponse>
       .data;
 }
 
-
 /// Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens (classic) need
 /// the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
 /// use this endpoint with only public repositories.
@@ -537,12 +518,10 @@ Future<CodeScanningAutofixCommitsResponse>
 ///   /repos/{owner}/{repo}/code-scanning/alerts` operation.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [ref] The Git reference for the results you want to list. The `ref` for a
 ///   branch can be formatted either as `refs/heads/&lt;branch name&gt;` or simply
 ///   `&lt;branch name&gt;`. To reference a pull request use
@@ -560,8 +539,8 @@ Future<List<CodeScanningAlertInstanceList>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CodeScanningAlertInstanceList>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
-'/${SdkUtils.pathSegment('alert_number', alertNumber)}/instances',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/alerts'
+              '/${SdkUtils.pathSegment('alert_number', alertNumber)}/instances',
           config: config,
           query: {'page': page, 'per_page': perPage, 'ref': ref, 'pr': pr},
           operationId: 'codeScanningListAlertInstances',
@@ -576,7 +555,6 @@ Future<List<CodeScanningAlertInstanceList>>
           }))
       .data;
 }
-
 
 /// Lists the details of all code scanning analyses for a repository, starting with the most recent. The response is
 /// paginated and you can use the `page` and `per_page` parameters to list the analyses you're interested in. By default
@@ -600,12 +578,10 @@ Future<List<CodeScanningAlertInstanceList>>
 ///   `tool_name`, but not both.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [pr] The number of the pull request for the results you want to list.
 /// [ref] The Git reference for the analyses you want to list. The `ref` for a
 ///   branch can be formatted either as `refs/heads/&lt;branch name&gt;` or simply
@@ -630,7 +606,7 @@ Future<List<CodeScanningAnalysis>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CodeScanningAnalysis>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/analyses',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/analyses',
           config: config,
           query: {
             'tool_name': toolName,
@@ -655,7 +631,6 @@ Future<List<CodeScanningAnalysis>>
           }))
       .data;
 }
-
 
 /// Gets a specified code scanning analysis for a repository. The default JSON response contains fields that describe
 /// the analysis. This includes the Git reference and commit SHA to which the analysis relates, the datetime of the
@@ -682,8 +657,8 @@ Future<CodeScanningAnalysis> codeScanningGetAnalysis(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningAnalysis>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/analyses'
-'/${SdkUtils.pathSegment('analysis_id', analysisId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/analyses'
+              '/${SdkUtils.pathSegment('analysis_id', analysisId)}',
           config: config,
           operationId: 'codeScanningGetAnalysis',
           fromJsonRaw: (value) => CodeScanningAnalysis.fromJson(value as Map<String, dynamic>),
@@ -696,7 +671,6 @@ Future<CodeScanningAnalysis> codeScanningGetAnalysis(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Deletes a specified code scanning analysis from a repository. You can delete one analysis at a time. To delete a
 /// series of analyses, start with the most recent analysis and work backwards. Conceptually, the process is similar to
@@ -736,8 +710,8 @@ Future<CodeScanningAnalysisDeletion>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningAnalysisDeletion>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/analyses'
-'/${SdkUtils.pathSegment('analysis_id', analysisId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/analyses'
+              '/${SdkUtils.pathSegment('analysis_id', analysisId)}',
           config: config,
           query: {'confirm_delete': confirmDelete},
           operationId: 'codeScanningDeleteAnalysis',
@@ -751,7 +725,6 @@ Future<CodeScanningAnalysisDeletion>
           }))
       .data;
 }
-
 
 /// Lists the CodeQL databases that are available in a repository. OAuth app tokens and personal access tokens (classic)
 /// need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
@@ -767,8 +740,8 @@ Future<List<CodeScanningCodeqlDatabase>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CodeScanningCodeqlDatabase>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
-'/databases',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
+              '/databases',
           config: config,
           operationId: 'codeScanningListCodeqlDatabases',
           fromJsonRaw: (value) => (value as List).map(
@@ -782,7 +755,6 @@ Future<List<CodeScanningCodeqlDatabase>>
           }))
       .data;
 }
-
 
 /// Gets a CodeQL database for a language in a repository. By default this endpoint returns JSON metadata about the
 /// CodeQL database. To download the CodeQL database binary content, set the `Accept` header of the request to
@@ -804,8 +776,8 @@ Future<CodeScanningCodeqlDatabase>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningCodeqlDatabase>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
-'/databases/${SdkUtils.pathSegment('language', language)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
+              '/databases/${SdkUtils.pathSegment('language', language)}',
           config: config,
           operationId: 'codeScanningGetCodeqlDatabase',
           fromJsonRaw: (value) => CodeScanningCodeqlDatabase.fromJson(value as Map<String, dynamic>),
@@ -817,7 +789,6 @@ Future<CodeScanningCodeqlDatabase>
           }))
       .data;
 }
-
 
 /// Deletes a CodeQL database for a language in a repository. OAuth app tokens and personal access tokens (classic) need
 /// the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
@@ -834,8 +805,8 @@ Future<void> codeScanningDeleteCodeqlDatabase(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
-'/databases/${SdkUtils.pathSegment('language', language)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
+              '/databases/${SdkUtils.pathSegment('language', language)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codeScanningDeleteCodeqlDatabase',
@@ -847,7 +818,6 @@ Future<void> codeScanningDeleteCodeqlDatabase(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a new CodeQL variant analysis, which will run a CodeQL query against one or more repositories. Get started
 /// by learning more about [running CodeQL queries at scale with Multi-Repository Variant
@@ -890,8 +860,8 @@ Future<CodeScanningVariantAnalysis>
 
   return (await sdkRequest<CodeScanningVariantAnalysis>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
-'/variant-analyses',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
+              '/variant-analyses',
           config: config,
           body: {
             'language': language,
@@ -911,7 +881,6 @@ Future<CodeScanningVariantAnalysis>
       .data;
 }
 
-
 /// Gets the summary of a CodeQL variant analysis. OAuth app tokens and personal access tokens (classic) need the
 /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
 /// this endpoint with only public repositories.
@@ -928,9 +897,9 @@ Future<CodeScanningVariantAnalysis>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningVariantAnalysis>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
-'/variant-analyses'
-'/${SdkUtils.pathSegment('codeql_variant_analysis_id', codeqlVariantAnalysisId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
+              '/variant-analyses'
+              '/${SdkUtils.pathSegment('codeql_variant_analysis_id', codeqlVariantAnalysisId)}',
           config: config,
           operationId: 'codeScanningGetVariantAnalysis',
           fromJsonRaw: (value) => CodeScanningVariantAnalysis.fromJson(value as Map<String, dynamic>),
@@ -941,7 +910,6 @@ Future<CodeScanningVariantAnalysis>
           }))
       .data;
 }
-
 
 /// Gets the analysis status of a repository in a CodeQL variant analysis. OAuth app tokens and personal access tokens
 /// (classic) need the `security_events` scope to use this endpoint with private or public repositories, or the
@@ -963,11 +931,11 @@ Future<CodeScanningVariantAnalysisRepoTask>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningVariantAnalysisRepoTask>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
-'/variant-analyses'
-'/${SdkUtils.pathSegment('codeql_variant_analysis_id', codeqlVariantAnalysisId)}'
-'/repos/${SdkUtils.pathSegment('repo_owner', repoOwner)}'
-'/${SdkUtils.pathSegment('repo_name', repoName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/codeql'
+              '/variant-analyses'
+              '/${SdkUtils.pathSegment('codeql_variant_analysis_id', codeqlVariantAnalysisId)}'
+              '/repos/${SdkUtils.pathSegment('repo_owner', repoOwner)}'
+              '/${SdkUtils.pathSegment('repo_name', repoName)}',
           config: config,
           operationId: 'codeScanningGetVariantAnalysisRepoTask',
           fromJsonRaw: (value) => CodeScanningVariantAnalysisRepoTask.fromJson(value as Map<String, dynamic>),
@@ -978,7 +946,6 @@ Future<CodeScanningVariantAnalysisRepoTask>
           }))
       .data;
 }
-
 
 /// Gets a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need the
 /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
@@ -994,7 +961,7 @@ Future<CodeScanningDefaultSetup>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningDefaultSetup>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/default-setup',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/default-setup',
           config: config,
           operationId: 'codeScanningGetDefaultSetup',
           fromJsonRaw: (value) => CodeScanningDefaultSetup.fromJson(value as Map<String, dynamic>),
@@ -1006,7 +973,6 @@ Future<CodeScanningDefaultSetup>
           }))
       .data;
 }
-
 
 /// Updates a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need the
 /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
@@ -1036,7 +1002,7 @@ Future<Map<String, dynamic>> codeScanningUpdateDefaultSetup(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/default-setup',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/default-setup',
           config: config,
           body: {
             'state': SdkUtils.optional(state),
@@ -1058,7 +1024,6 @@ Future<Map<String, dynamic>> codeScanningUpdateDefaultSetup(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Uploads SARIF data containing the results of a code scanning analysis to make the results available in a repository.
 /// For troubleshooting information, see "[Troubleshooting SARIF
@@ -1092,8 +1057,7 @@ Future<Map<String, dynamic>> codeScanningUpdateDefaultSetup(ClientConfig config,
 ///   [`gzip`](http://www.gnu.org/software/gzip/manual/gzip.html) and then
 ///   translate the contents of the file into a Base64 encoding string. For more
 ///   information, see "[SARIF support for code
-///   scanning](https://docs.github.com/code-security/secure-coding/sarif-support-
-///   for-code-scanning)."
+///   scanning](https://docs.github.com/code-security/secure-coding/sarif-support-for-code-scanning)."
 /// [checkoutUri] The base directory used in the analysis, as it appears in the
 ///   SARIF file. This property is used to convert file paths from absolute to
 ///   relative, so that alerts can be mapped to their correct location in the
@@ -1133,7 +1097,7 @@ Future<CodeScanningSarifsReceipt> codeScanningUploadSarif(ClientConfig config,
 
   return (await sdkRequest<CodeScanningSarifsReceipt>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/sarifs',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/sarifs',
           config: config,
           body: {
             'commit_sha': commitSha,
@@ -1155,7 +1119,6 @@ Future<CodeScanningSarifsReceipt> codeScanningUploadSarif(ClientConfig config,
       .data;
 }
 
-
 /// Gets information about a SARIF upload, including the status and the URL of the analysis that was uploaded so that
 /// you can retrieve details of the analysis. For more information, see "Get a code scanning analysis for a repository."
 /// OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with
@@ -1172,8 +1135,8 @@ Future<CodeScanningSarifsStatus> codeScanningGetSarif(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeScanningSarifsStatus>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-scanning/sarifs'
-'/${SdkUtils.pathSegment('sarif_id', sarifId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-scanning/sarifs'
+              '/${SdkUtils.pathSegment('sarif_id', sarifId)}',
           config: config,
           operationId: 'codeScanningGetSarif',
           fromJsonRaw: (value) => CodeScanningSarifsStatus.fromJson(value as Map<String, dynamic>),

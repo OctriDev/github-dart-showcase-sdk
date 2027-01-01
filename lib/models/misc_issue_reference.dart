@@ -3,7 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
 /// The type of the referenced issue.
 class IssueReferenceIssueType implements SdkJsonModel {
   /// The unique identifier of the issue type.

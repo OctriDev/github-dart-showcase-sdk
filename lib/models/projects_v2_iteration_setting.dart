@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 /// An iteration setting for an iteration field
 class ProjectsV2IterationSetting implements SdkJsonModel {
   /// The unique identifier of the iteration setting.

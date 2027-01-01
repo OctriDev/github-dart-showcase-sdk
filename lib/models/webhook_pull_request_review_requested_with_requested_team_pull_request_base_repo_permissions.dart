@@ -3,7 +3,6 @@
 
 part of 'webhook_pull_request_review_requested.dart';
 
-// webhook_pull_request_review_requested domain models
 class WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoPermissions implements SdkJsonModel {
   final bool admin;
   final bool? maintain;

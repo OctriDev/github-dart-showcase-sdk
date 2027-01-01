@@ -3,18 +3,12 @@
 
 part of 'code_scanning_code_scanning_alert.dart';
 
-// code_scanning_code_scanning_alert domain models
 /// Describe a region within a file for the alert.
 class CodeScanningAlertLocation implements SdkJsonModel {
-  /// Optional `string` value serialized in the `path` wire field.
   final String? path;
-  /// Optional `integer` value serialized in the `start_line` wire field.
   final int? startLine;
-  /// Optional `integer` value serialized in the `end_line` wire field.
   final int? endLine;
-  /// Optional `integer` value serialized in the `start_column` wire field.
   final int? startColumn;
-  /// Optional `integer` value serialized in the `end_column` wire field.
   final int? endColumn;
 
   const CodeScanningAlertLocation({this.path, this.startLine, this.endLine, this.startColumn, this.endColumn});

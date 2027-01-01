@@ -3,16 +3,11 @@
 
 part of 'users.dart';
 
-// users domain models
 /// Key Simple
 class KeySimple implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `last_used` wire field.
   final String? lastUsed;
 
   const KeySimple({required this.id, required this.key, this.createdAt, this.lastUsed});

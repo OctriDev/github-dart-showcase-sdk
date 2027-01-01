@@ -3,8 +3,6 @@
 
 part of 'code_scanning_code_scanning_variant.dart';
 
-// code_scanning_code_scanning_variant domain models
-/// Typed representation of the `CodeScanningVariantAnalysisRepoTask` API schema.
 class CodeScanningVariantAnalysisRepoTask implements SdkJsonModel {
   /// A GitHub repository.
   final SimpleRepository repository;

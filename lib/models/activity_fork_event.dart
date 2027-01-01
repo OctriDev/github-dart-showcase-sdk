@@ -3,12 +3,8 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Typed representation of the `ForkEvent` API schema.
 class ForkEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `action` wire field.
   final String action;
-  /// Required object value serialized in the `forkee` wire field.
   final ForkEventForkee forkee;
 
   const ForkEvent({required this.action, required this.forkee});

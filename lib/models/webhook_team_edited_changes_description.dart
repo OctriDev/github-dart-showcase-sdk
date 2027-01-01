@@ -3,8 +3,6 @@
 
 part of 'webhook_team_edited.dart';
 
-// webhook_team_edited domain models
-/// Optional object value serialized in the `description` wire field.
 class WebhookTeamEditedChangesDescription implements SdkJsonModel {
   /// The previous version of the description if the action was `edited`.
   final String from;
@@ -30,7 +28,6 @@ class WebhookTeamEditedChangesDescription implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `name` wire field.
 class WebhookTeamEditedChangesName implements SdkJsonModel {
   /// The previous version of the name if the action was `edited`.
   final String from;
@@ -54,7 +51,6 @@ class WebhookTeamEditedChangesName implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `privacy` wire field.
 class WebhookTeamEditedChangesPrivacy implements SdkJsonModel {
   /// The previous version of the team's privacy if the action was `edited`.
   final String from;
@@ -78,7 +74,6 @@ class WebhookTeamEditedChangesPrivacy implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `notification_setting` wire field.
 class WebhookTeamEditedChangesNotificationSetting implements SdkJsonModel {
   /// The previous version of the team's notification setting if the action was `edited`.
   final String from;
@@ -104,7 +99,6 @@ class WebhookTeamEditedChangesNotificationSetting implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `from` wire field.
 class WebhookTeamEditedChangesRepositoryPermissionsFrom implements SdkJsonModel {
   /// The previous version of the team member's `admin` permission on a repository, if the action was `edited`.
   final bool? admin;
@@ -146,9 +140,7 @@ class WebhookTeamEditedChangesRepositoryPermissionsFrom implements SdkJsonModel 
   };
 }
 
-/// Required object value serialized in the `permissions` wire field.
 class WebhookTeamEditedChangesRepositoryPermissions implements SdkJsonModel {
-  /// Required object value serialized in the `from` wire field.
   final WebhookTeamEditedChangesRepositoryPermissionsFrom from;
 
   const WebhookTeamEditedChangesRepositoryPermissions({required this.from});
@@ -179,9 +171,7 @@ class WebhookTeamEditedChangesRepositoryPermissions implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `repository` wire field.
 class WebhookTeamEditedChangesRepository implements SdkJsonModel {
-  /// Required object value serialized in the `permissions` wire field.
   final WebhookTeamEditedChangesRepositoryPermissions permissions;
 
   const WebhookTeamEditedChangesRepository({required this.permissions});
@@ -217,15 +207,10 @@ class WebhookTeamEditedChangesRepository implements SdkJsonModel {
 
 /// The changes to the team if the action was `edited`.
 class WebhookTeamEditedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `description` wire field.
   final WebhookTeamEditedChangesDescription? description;
-  /// Optional object value serialized in the `name` wire field.
   final WebhookTeamEditedChangesName? name;
-  /// Optional object value serialized in the `privacy` wire field.
   final WebhookTeamEditedChangesPrivacy? privacy;
-  /// Optional object value serialized in the `notification_setting` wire field.
   final WebhookTeamEditedChangesNotificationSetting? notificationSetting;
-  /// Optional object value serialized in the `repository` wire field.
   final WebhookTeamEditedChangesRepository? repository;
 
   const WebhookTeamEditedChanges({
@@ -293,17 +278,11 @@ class WebhookTeamEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `license` wire field.
 class WebhookTeamEditedRepositoryLicense implements SdkJsonModel {
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `spdx_id` wire field.
   final String spdxId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
   const WebhookTeamEditedRepositoryLicense({

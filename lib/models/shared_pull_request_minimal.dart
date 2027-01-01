@@ -3,14 +3,9 @@
 
 part of 'shared_pull.dart';
 
-// shared_pull domain models
-/// Required object value serialized in the `repo` wire field.
 class PullRequestMinimalHeadRepo implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
 
   const PullRequestMinimalHeadRepo({required this.id, required this.url, required this.name});
@@ -41,13 +36,9 @@ class PullRequestMinimalHeadRepo implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `head` wire field.
 class PullRequestMinimalHead implements SdkJsonModel {
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required object value serialized in the `repo` wire field.
   final PullRequestMinimalHeadRepo repo;
 
   const PullRequestMinimalHead({required this.ref, required this.sha, required this.repo});
@@ -81,13 +72,9 @@ class PullRequestMinimalHead implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `repo` wire field.
 class PullRequestMinimalBaseRepo implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
 
   const PullRequestMinimalBaseRepo({required this.id, required this.url, required this.name});
@@ -118,13 +105,9 @@ class PullRequestMinimalBaseRepo implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `base` wire field.
 class PullRequestMinimalBase implements SdkJsonModel {
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required object value serialized in the `repo` wire field.
   final PullRequestMinimalBaseRepo repo;
 
   const PullRequestMinimalBase({required this.ref, required this.sha, required this.repo});
@@ -158,17 +141,11 @@ class PullRequestMinimalBase implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PullRequestMinimal` API schema.
 class PullRequestMinimal implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required object value serialized in the `head` wire field.
   final PullRequestMinimalHead head;
-  /// Required object value serialized in the `base` wire field.
   final PullRequestMinimalBase base;
 
   const PullRequestMinimal({

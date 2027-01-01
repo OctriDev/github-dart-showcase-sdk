@@ -3,18 +3,12 @@
 
 part of 'shared_code.dart';
 
-// shared_code domain models
 /// Code Of Conduct
 class CodeOfConduct implements SdkJsonModel {
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Optional `string` value serialized in the `body` wire field.
   final String? body;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
 
   const CodeOfConduct({required this.key, required this.name, required this.url, this.body, required this.htmlUrl});
@@ -61,13 +55,9 @@ class CodeOfConduct implements SdkJsonModel {
 
 /// Code of Conduct Simple
 class CodeOfConductSimple implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
 
   const CodeOfConductSimple({required this.url, required this.key, required this.name, required this.htmlUrl});

@@ -3,12 +3,8 @@
 
 part of 'webhook_org_block_unblocked.dart';
 
-// webhook_org_block_unblocked domain models
-/// Typed representation of the `WebhookOrgBlockUnblocked` API schema.
 class WebhookOrgBlockUnblocked implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookOrgBlockUnblockedAction action;
-  /// Required object value serialized in the `blocked_user` wire field.
   final WebhooksUser? blockedUser;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

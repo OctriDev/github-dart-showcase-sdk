@@ -3,7 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
 final class BillingGetAllBudgetsOrgScope {
 
   final String value;
@@ -29,7 +28,6 @@ final class BillingGetAllBudgetsOrgScope {
 
 }
 
-/// Required object value serialized in the `budget_alerting` wire field.
 class BudgetBudgetAlerting implements SdkJsonModel {
   /// Whether alerts are enabled for this budget. Ignored for user-scope as alerting is disabled for them.
   final bool willAlert;
@@ -66,7 +64,6 @@ class BudgetBudgetAlerting implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Budget` API schema.
 class Budget implements SdkJsonModel {
   /// The unique identifier for the budget
   final String id;
@@ -86,7 +83,6 @@ class Budget implements SdkJsonModel {
   final double? consumedAmount;
   /// A single product or sku to apply the budget to.
   final String budgetProductSku;
-  /// Required object value serialized in the `budget_alerting` wire field.
   final BudgetBudgetAlerting budgetAlerting;
   /// The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted.
   /// If not provided, the budget will not expire.
@@ -235,7 +231,6 @@ class GetAllBudgetsEffectiveBudget implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GetAllBudgets` API schema.
 class GetAllBudgets implements SdkJsonModel {
   /// Array of budget objects for the enterprise
   final List<Budget> budgets;

@@ -3,7 +3,6 @@
 
 part of 'repos_repos.dart';
 
-// repos_repos domain models
 final class ReposListForAuthenticatedUserDirection {
 
   final String value;

@@ -3,10 +3,7 @@
 
 part of 'webhook_pull_request_reopened.dart';
 
-// webhook_pull_request_reopened domain models
-/// Typed representation of the `WebhookPullRequestReopened` API schema.
 class WebhookPullRequestReopened implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookPullRequestReopenedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -22,7 +19,6 @@ class WebhookPullRequestReopened implements SdkJsonModel {
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
-  /// Required API value serialized in the `pull_request` wire field.
   final PullRequestWebhook pullRequest;
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.

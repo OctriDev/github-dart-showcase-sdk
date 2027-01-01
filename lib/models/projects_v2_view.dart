@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 /// A view inside a projects v2 project
 class ProjectsV2View implements SdkJsonModel {
   /// The unique identifier of the view.

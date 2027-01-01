@@ -3,7 +3,6 @@
 
 part of 'copilot.dart';
 
-// copilot domain models
 /// List all Copilot Content Exclusion rules for an organization.
 class CopilotOrganizationContentExclusionDetails {
   final Map<String, List<String>> value;

@@ -3,7 +3,6 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
 /// Describe whether all repositories have been selected or there's a selection involved
 final class WebhooksRepositorySelection {
 

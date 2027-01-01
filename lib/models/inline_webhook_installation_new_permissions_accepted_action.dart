@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookInstallationNewPermissionsAcceptedAction {
 
   final String value;
@@ -27,7 +26,6 @@ final class WebhookInstallationNewPermissionsAcceptedAction {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookInstallationRepositoriesAddedAction {
 
   final String value;
@@ -50,7 +48,6 @@ final class WebhookInstallationRepositoriesAddedAction {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookInstallationRepositoriesRemovedAction {
 
   final String value;
@@ -73,7 +70,6 @@ final class WebhookInstallationRepositoriesRemovedAction {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookInstallationSuspendAction {
 
   final String value;
@@ -94,7 +90,6 @@ final class WebhookInstallationSuspendAction {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookInstallationTargetRenamedAction {
 
   final String value;
@@ -116,7 +111,6 @@ final class WebhookInstallationTargetRenamedAction {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookInstallationUnsuspendAction {
 
   final String value;
@@ -137,7 +131,6 @@ final class WebhookInstallationUnsuspendAction {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookIssueCommentCreatedAction {
 
   final String value;
@@ -188,7 +181,6 @@ final class WebhookIssueCommentCreatedCommentAuthorAssociation {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookIssueCommentCreatedCommentUserType {
 
   final String value;
@@ -213,7 +205,6 @@ final class WebhookIssueCommentCreatedCommentUserType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookIssueCommentCreatedIssueAssigneeType {
 
   final String value;
@@ -261,7 +252,6 @@ final class WebhookIssueCommentCreatedIssueState {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookIssueCommentDeletedAction {
 
   final String value;
@@ -282,7 +272,6 @@ final class WebhookIssueCommentDeletedAction {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookIssueCommentDeletedIssueAssigneeType {
 
   final String value;

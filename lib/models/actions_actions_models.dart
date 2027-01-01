@@ -3,7 +3,6 @@
 
 part of 'actions_actions.dart';
 
-// actions_actions domain models
 // ActionsCanApprovePullRequestReviews = bool
 
 /// The default workflow permissions granted to the GITHUB_TOKEN when running workflows.
@@ -30,7 +29,6 @@ final class ActionsDefaultWorkflowPermissions {
 
 // ActionsEnabled = bool
 
-/// Typed representation of the `ActionsOrganizationPermissions` API schema.
 class ActionsOrganizationPermissions implements SdkJsonModel {
   /// The policy that controls the repositories in the organization that are allowed to run GitHub Actions.
   final EnabledRepositories enabledRepositories;
@@ -114,7 +112,6 @@ class ActionsOrganizationPermissions implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ActionsRepositoryPermissions` API schema.
 class ActionsRepositoryPermissions implements SdkJsonModel {
   /// Whether GitHub Actions is enabled on the repository.
   final bool enabled;
@@ -182,25 +179,12 @@ sealed class ActionsReviewCustomGatesForRunBody extends SdkUnion {
   const ActionsReviewCustomGatesForRunBody();
   factory ActionsReviewCustomGatesForRunBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ReviewCustomGatesCommentRequired.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ActionsReviewCustomGatesForRunBodyCommentRequired(value); }
-      } catch (_) {}
-      try {
-        final value = ReviewCustomGatesStateRequired.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ActionsReviewCustomGatesForRunBodyStateRequired(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ActionsReviewCustomGatesForRunBody>(json, [
+        () => ActionsReviewCustomGatesForRunBodyCommentRequired(ReviewCustomGatesCommentRequired.fromJson(json)),
+        () => ActionsReviewCustomGatesForRunBodyStateRequired(ReviewCustomGatesStateRequired.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ActionsReviewCustomGatesForRunBodyCommentRequired(
-        ReviewCustomGatesCommentRequired.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ActionsReviewCustomGatesForRunBodyStateRequired(
-        ReviewCustomGatesStateRequired.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for ActionsReviewCustomGatesForRunBody");
   }
 }
@@ -217,7 +201,6 @@ final class ActionsReviewCustomGatesForRunBodyStateRequired extends ActionsRevie
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `ActionsSetDefaultWorkflowPermissions` API schema.
 class ActionsSetDefaultWorkflowPermissions implements SdkJsonModel {
   /// The default workflow permissions granted to the GITHUB_TOKEN when running workflows.
   final ActionsDefaultWorkflowPermissions? defaultWorkflowPermissions;
@@ -261,7 +244,6 @@ class ActionsSetDefaultWorkflowPermissions implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ActionsWorkflowAccessToRepository` API schema.
 class ActionsWorkflowAccessToRepository implements SdkJsonModel {
   /// Defines the level of access that workflows outside of the repository have to actions and reusable workflows within
   /// the

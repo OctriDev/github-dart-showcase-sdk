@@ -3,10 +3,7 @@
 
 part of 'webhook_milestone_closed.dart';
 
-// webhook_milestone_closed domain models
-/// Typed representation of the `WebhookMilestoneClosed` API schema.
 class WebhookMilestoneClosed implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookMilestoneClosedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

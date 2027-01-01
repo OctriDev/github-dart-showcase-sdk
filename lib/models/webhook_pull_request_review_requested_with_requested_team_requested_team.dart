@@ -3,7 +3,6 @@
 
 part of 'webhook_pull_request_review_requested.dart';
 
-// webhook_pull_request_review_requested domain models
 /// Groups of organization members that gives permissions on specified repositories.
 class WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam implements SdkJsonModel {
   final bool? deleted;
@@ -273,25 +272,16 @@ sealed class WebhookPullRequestReviewRequested extends SdkUnion {
   const WebhookPullRequestReviewRequested();
   factory WebhookPullRequestReviewRequested.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = WebhookPullRequestReviewRequestedWithRequestedReviewer.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return WebhookPullRequestReviewRequestedWithReviewer(value); }
-      } catch (_) {}
-      try {
-        final value = WebhookPullRequestReviewRequestedWithRequestedTeam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return WebhookPullRequestReviewRequestedWithTeam(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<WebhookPullRequestReviewRequested>(json, [
+        () => WebhookPullRequestReviewRequestedWithReviewer(
+          WebhookPullRequestReviewRequestedWithRequestedReviewer.fromJson(json)
+        ),
+        () => WebhookPullRequestReviewRequestedWithTeam(
+          WebhookPullRequestReviewRequestedWithRequestedTeam.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return WebhookPullRequestReviewRequestedWithReviewer(
-        WebhookPullRequestReviewRequestedWithRequestedReviewer.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return WebhookPullRequestReviewRequestedWithTeam(
-        WebhookPullRequestReviewRequestedWithRequestedTeam.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for WebhookPullRequestReviewRequested");
   }
 }

@@ -15,21 +15,18 @@ import '../types.dart';
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [direction] The direction to sort the results by.
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [state] If specified, only code quality findings with this state will be
 ///   returned.
 Future<List<CodeQualityFinding>>
@@ -44,7 +41,7 @@ Future<List<CodeQualityFinding>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CodeQualityFinding>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-quality/findings',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-quality/findings',
           config: config,
           query: {
             'per_page': perPage,
@@ -66,7 +63,6 @@ Future<List<CodeQualityFinding>>
       .data;
 }
 
-
 /// Gets a single code quality finding. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
 /// use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
 /// public repositories.
@@ -82,8 +78,8 @@ Future<CodeQualityFinding> codeQualityGetFinding(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeQualityFinding>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-quality/findings'
-'/${SdkUtils.pathSegment('finding_number', findingNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-quality/findings'
+              '/${SdkUtils.pathSegment('finding_number', findingNumber)}',
           config: config,
           operationId: 'codeQualityGetFinding',
           fromJsonRaw: (value) => CodeQualityFinding.fromJson(value as Map<String, dynamic>),
@@ -95,7 +91,6 @@ Future<CodeQualityFinding> codeQualityGetFinding(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Gets a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo` scope
 /// to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
@@ -110,7 +105,7 @@ Future<CodeQualitySetup> codeQualityGetSetup(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodeQualitySetup>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-quality/setup',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-quality/setup',
           config: config,
           operationId: 'codeQualityGetSetup',
           fromJsonRaw: (value) => CodeQualitySetup.fromJson(value as Map<String, dynamic>),
@@ -122,7 +117,6 @@ Future<CodeQualitySetup> codeQualityGetSetup(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo`
 /// scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
@@ -148,7 +142,7 @@ Future<Map<String, dynamic>> codeQualityUpdateSetup(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/code-quality/setup',
+              '/${SdkUtils.pathSegment('repo', repo)}/code-quality/setup',
           config: config,
           body: {
             'state': SdkUtils.optional(state),

@@ -3,10 +3,7 @@
 
 part of 'webhook_github_app_authorization_revoked.dart';
 
-// webhook_github_app_authorization_revoked domain models
-/// Typed representation of the `WebhookGithubAppAuthorizationRevoked` API schema.
 class WebhookGithubAppAuthorizationRevoked implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookGithubAppAuthorizationRevokedAction action;
   /// A GitHub user.
   final SimpleUser sender;

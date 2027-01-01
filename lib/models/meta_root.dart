@@ -3,74 +3,39 @@
 
 part of 'meta.dart';
 
-// meta domain models
-/// Typed representation of the `Root` API schema.
 class Root implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `current_user_url` wire field.
   final String currentUserUrl;
-  /// Required `uri-template`-formatted value serialized in the `current_user_authorizations_html_url` wire field.
   final String currentUserAuthorizationsHtmlUrl;
-  /// Required `uri-template`-formatted value serialized in the `authorizations_url` wire field.
   final String authorizationsUrl;
-  /// Required `uri-template`-formatted value serialized in the `code_search_url` wire field.
   final String codeSearchUrl;
-  /// Required `uri-template`-formatted value serialized in the `commit_search_url` wire field.
   final String commitSearchUrl;
-  /// Required `uri-template`-formatted value serialized in the `emails_url` wire field.
   final String emailsUrl;
-  /// Required `uri-template`-formatted value serialized in the `emojis_url` wire field.
   final String emojisUrl;
-  /// Required `uri-template`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `uri-template`-formatted value serialized in the `feeds_url` wire field.
   final String feedsUrl;
-  /// Required `uri-template`-formatted value serialized in the `followers_url` wire field.
   final String followersUrl;
-  /// Required `uri-template`-formatted value serialized in the `following_url` wire field.
   final String followingUrl;
-  /// Required `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String gistsUrl;
-  /// Optional `uri-template`-formatted value serialized in the `hub_url` wire field.
   final String? hubUrl;
-  /// Required `uri-template`-formatted value serialized in the `issue_search_url` wire field.
   final String issueSearchUrl;
-  /// Required `uri-template`-formatted value serialized in the `issues_url` wire field.
   final String issuesUrl;
-  /// Required `uri-template`-formatted value serialized in the `keys_url` wire field.
   final String keysUrl;
-  /// Required `uri-template`-formatted value serialized in the `label_search_url` wire field.
   final String labelSearchUrl;
-  /// Required `uri-template`-formatted value serialized in the `notifications_url` wire field.
   final String notificationsUrl;
-  /// Required `uri-template`-formatted value serialized in the `organization_url` wire field.
   final String organizationUrl;
-  /// Required `uri-template`-formatted value serialized in the `organization_repositories_url` wire field.
   final String organizationRepositoriesUrl;
-  /// Required `uri-template`-formatted value serialized in the `organization_teams_url` wire field.
   final String organizationTeamsUrl;
-  /// Required `uri-template`-formatted value serialized in the `public_gists_url` wire field.
   final String publicGistsUrl;
-  /// Required `uri-template`-formatted value serialized in the `rate_limit_url` wire field.
   final String rateLimitUrl;
-  /// Required `uri-template`-formatted value serialized in the `repository_url` wire field.
   final String repositoryUrl;
-  /// Required `uri-template`-formatted value serialized in the `repository_search_url` wire field.
   final String repositorySearchUrl;
-  /// Required `uri-template`-formatted value serialized in the `current_user_repositories_url` wire field.
   final String currentUserRepositoriesUrl;
-  /// Required `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String starredUrl;
-  /// Required `uri-template`-formatted value serialized in the `starred_gists_url` wire field.
   final String starredGistsUrl;
-  /// Optional `uri-template`-formatted value serialized in the `topic_search_url` wire field.
   final String? topicSearchUrl;
-  /// Required `uri-template`-formatted value serialized in the `user_url` wire field.
   final String userUrl;
-  /// Required `uri-template`-formatted value serialized in the `user_organizations_url` wire field.
   final String userOrganizationsUrl;
-  /// Required `uri-template`-formatted value serialized in the `user_repositories_url` wire field.
   final String userRepositoriesUrl;
-  /// Required `uri-template`-formatted value serialized in the `user_search_url` wire field.
   final String userSearchUrl;
 
   const Root({

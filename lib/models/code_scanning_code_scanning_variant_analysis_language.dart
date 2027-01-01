@@ -3,7 +3,6 @@
 
 part of 'code_scanning_code_scanning_variant.dart';
 
-// code_scanning_code_scanning_variant domain models
 /// The language targeted by the CodeQL query
 final class CodeScanningVariantAnalysisLanguage {
 

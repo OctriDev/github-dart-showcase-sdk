@@ -3,7 +3,6 @@
 
 part of 'agent_tasks.dart';
 
-// agent_tasks domain models
 /// A GitHub resource (pull request, issue, etc.)
 class AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithId implements SdkJsonModel {
   /// GitHub resource ID
@@ -78,29 +77,16 @@ sealed class AgentTasksCreateTaskInRepoResponseArtifactsItemData extends SdkUnio
   const AgentTasksCreateTaskInRepoResponseArtifactsItemData();
   factory AgentTasksCreateTaskInRepoResponseArtifactsItemData.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithId.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithIdModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithHeadRef.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithHeadRefModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<AgentTasksCreateTaskInRepoResponseArtifactsItemData>(json, [
+        () => AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithIdModel(
+          AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithId.fromJson(json)
+        ),
+        () => AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithHeadRefModel(
+          AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithHeadRef.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithIdModel(
-        AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithId.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithHeadRefModel(
-        AgentTasksCreateTaskInRepoResponseArtifactsItemDataWithHeadRef.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for AgentTasksCreateTaskInRepoResponseArtifactsItemData");
   }
 }

@@ -3,22 +3,15 @@
 
 part of 'repos.dart';
 
-// repos domain models
-/// Required object value serialized in the `files` wire field.
 class CommunityProfileFiles implements SdkJsonModel {
   /// Code of Conduct Simple
   final NullableCodeOfConductSimple? codeOfConduct;
-  /// Required object value serialized in the `code_of_conduct_file` wire field.
   final NullableCommunityHealthFile? codeOfConductFile;
   /// License Simple
   final NullableLicenseSimple? license;
-  /// Required object value serialized in the `contributing` wire field.
   final NullableCommunityHealthFile? contributing;
-  /// Required object value serialized in the `readme` wire field.
   final NullableCommunityHealthFile? readme;
-  /// Required object value serialized in the `issue_template` wire field.
   final NullableCommunityHealthFile? issueTemplate;
-  /// Required object value serialized in the `pull_request_template` wire field.
   final NullableCommunityHealthFile? pullRequestTemplate;
 
   const CommunityProfileFiles({
@@ -110,17 +103,11 @@ class CommunityProfileFiles implements SdkJsonModel {
 
 /// Community Profile
 class CommunityProfile implements SdkJsonModel {
-  /// Required `integer` value serialized in the `health_percentage` wire field.
   final int healthPercentage;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `string` value serialized in the `documentation` wire field.
   final String? documentation;
-  /// Required object value serialized in the `files` wire field.
   final CommunityProfileFiles files;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Optional `boolean` value serialized in the `content_reports_enabled` wire field.
   final bool? contentReportsEnabled;
 
   const CommunityProfile({

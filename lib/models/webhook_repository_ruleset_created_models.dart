@@ -3,10 +3,7 @@
 
 part of 'webhook_repository_ruleset_created.dart';
 
-// webhook_repository_ruleset_created domain models
-/// Typed representation of the `WebhookRepositoryRulesetCreated` API schema.
 class WebhookRepositoryRulesetCreated implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookRepositoryRulesetCreatedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

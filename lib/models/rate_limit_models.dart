@@ -3,16 +3,10 @@
 
 part of 'rate_limit.dart';
 
-// rate_limit domain models
-/// Typed representation of the `RateLimit` API schema.
 class RateLimit implements SdkJsonModel {
-  /// Required `integer` value serialized in the `limit` wire field.
   final int limit;
-  /// Required `integer` value serialized in the `remaining` wire field.
   final int remaining;
-  /// Required `integer` value serialized in the `reset` wire field.
   final int reset;
-  /// Required `integer` value serialized in the `used` wire field.
   final int used;
 
   const RateLimit({required this.limit, required this.remaining, required this.reset, required this.used});
@@ -47,31 +41,18 @@ class RateLimit implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `resources` wire field.
 class RateLimitOverviewResources implements SdkJsonModel {
-  /// Required object value serialized in the `core` wire field.
   final RateLimit core;
-  /// Optional object value serialized in the `graphql` wire field.
   final RateLimit? graphql;
-  /// Required object value serialized in the `search` wire field.
   final RateLimit search;
-  /// Optional object value serialized in the `code_search` wire field.
   final RateLimit? codeSearch;
-  /// Optional object value serialized in the `source_import` wire field.
   final RateLimit? sourceImport;
-  /// Optional object value serialized in the `integration_manifest` wire field.
   final RateLimit? integrationManifest;
-  /// Optional object value serialized in the `actions_runner_registration` wire field.
   final RateLimit? actionsRunnerRegistration;
-  /// Optional object value serialized in the `scim` wire field.
   final RateLimit? scim;
-  /// Optional object value serialized in the `dependency_snapshots` wire field.
   final RateLimit? dependencySnapshots;
-  /// Optional object value serialized in the `dependency_sbom` wire field.
   final RateLimit? dependencySbom;
-  /// Optional object value serialized in the `code_scanning_autofix` wire field.
   final RateLimit? codeScanningAutofix;
-  /// Optional object value serialized in the `copilot_usage_records` wire field.
   final RateLimit? copilotUsageRecords;
 
   const RateLimitOverviewResources({
@@ -204,9 +185,7 @@ class RateLimitOverviewResources implements SdkJsonModel {
 /// without authentication use the requesting IP address. API requests routed through
 /// either an API hostname or a web hostname can count against the same applicable limit.
 class RateLimitOverview implements SdkJsonModel {
-  /// Required object value serialized in the `resources` wire field.
   final RateLimitOverviewResources resources;
-  /// Required object value serialized in the `rate` wire field.
   final RateLimit rate;
 
   const RateLimitOverview({required this.resources, required this.rate});

@@ -3,7 +3,6 @@
 
 part of 'apps.dart';
 
-// apps domain models
 final class AppsListAccountsForPlanDirection {
 
   final String value;

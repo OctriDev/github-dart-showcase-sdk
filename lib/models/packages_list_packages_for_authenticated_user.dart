@@ -3,7 +3,6 @@
 
 part of 'packages.dart';
 
-// packages domain models
 final class PackagesListPackagesForAuthenticatedUserPackageType {
 
   final String value;

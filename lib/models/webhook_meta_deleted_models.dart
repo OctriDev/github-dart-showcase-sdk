@@ -3,16 +3,10 @@
 
 part of 'webhook_meta_deleted.dart';
 
-// webhook_meta_deleted domain models
-/// Required object value serialized in the `config` wire field.
 class WebhookMetaDeletedHookConfig implements SdkJsonModel {
-  /// Required enumerated value serialized in the `content_type` wire field.
   final WebhookMetaDeletedHookConfigContentType contentType;
-  /// Required `string` value serialized in the `insecure_ssl` wire field.
   final String insecureSsl;
-  /// Optional `string` value serialized in the `secret` wire field.
   final String? secret;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookMetaDeletedHookConfig({
@@ -69,21 +63,13 @@ class WebhookMetaDeletedHookConfig implements SdkJsonModel {
 /// The deleted webhook. This will contain different keys based on the type of webhook it is: repository, organization,
 /// business, app, or GitHub Marketplace.
 class WebhookMetaDeletedHook implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `active` wire field.
   final bool active;
-  /// Required object value serialized in the `config` wire field.
   final WebhookMetaDeletedHookConfig config;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required array value serialized in the `events` wire field.
   final List<WebhookMetaDeletedHookEventsItem> events;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `string` value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const WebhookMetaDeletedHook({
@@ -158,9 +144,7 @@ class WebhookMetaDeletedHook implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookMetaDeleted` API schema.
 class WebhookMetaDeleted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookMetaDeletedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

@@ -3,7 +3,6 @@
 
 part of 'activity.dart';
 
-// activity domain models
 sealed class EventPayload extends SdkUnion {
   const EventPayload();
   factory EventPayload.fromJson(Object? json) {

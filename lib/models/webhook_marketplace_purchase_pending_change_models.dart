@@ -3,18 +3,11 @@
 
 part of 'webhook_marketplace_purchase_pending_change.dart';
 
-// webhook_marketplace_purchase_pending_change domain models
-/// Required object value serialized in the `account` wire field.
 class WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchaseAccount implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `organization_billing_email` wire field.
   final String? organizationBillingEmail;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
 
   const WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchaseAccount({
@@ -69,25 +62,15 @@ class WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchaseAccount 
   };
 }
 
-/// Required object value serialized in the `plan` wire field.
 class WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlan implements SdkJsonModel {
-  /// Required array value serialized in the `bullets` wire field.
   final List<String> bullets;
-  /// Required `string` value serialized in the `description` wire field.
   final String description;
-  /// Required `boolean` value serialized in the `has_free_trial` wire field.
   final bool hasFreeTrial;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `integer` value serialized in the `monthly_price_in_cents` wire field.
   final int monthlyPriceInCents;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required enumerated value serialized in the `price_model` wire field.
   final WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlanPriceModel priceModel;
-  /// Required `string` value serialized in the `unit_name` wire field.
   final String? unitName;
-  /// Required `integer` value serialized in the `yearly_price_in_cents` wire field.
   final int yearlyPriceInCents;
 
   const WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlan({
@@ -179,21 +162,13 @@ class WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlan imp
   };
 }
 
-/// Optional object value serialized in the `previous_marketplace_purchase` wire field.
 class WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchase implements SdkJsonModel {
-  /// Required object value serialized in the `account` wire field.
   final WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchaseAccount account;
-  /// Required `string` value serialized in the `billing_cycle` wire field.
   final String billingCycle;
-  /// Required `string` value serialized in the `free_trial_ends_on` wire field.
   final String? freeTrialEndsOn;
-  /// Optional `string` value serialized in the `next_billing_date` wire field.
   final String? nextBillingDate;
-  /// Required `boolean` value serialized in the `on_free_trial` wire field.
   final bool onFreeTrial;
-  /// Required object value serialized in the `plan` wire field.
   final WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlan plan;
-  /// Required `integer` value serialized in the `unit_count` wire field.
   final int unitCount;
 
   const WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchase({
@@ -273,11 +248,8 @@ class WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchase impleme
   };
 }
 
-/// Typed representation of the `WebhookMarketplacePurchasePendingChange` API schema.
 class WebhookMarketplacePurchasePendingChange implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookMarketplacePurchasePendingChangeAction action;
-  /// Required `string` value serialized in the `effective_date` wire field.
   final String effectiveDate;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -288,12 +260,10 @@ class WebhookMarketplacePurchasePendingChange implements SdkJsonModel {
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
-  /// Required object value serialized in the `marketplace_purchase` wire field.
   final WebhooksMarketplacePurchase marketplacePurchase;
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
-  /// Optional object value serialized in the `previous_marketplace_purchase` wire field.
   final WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchase? previousMarketplacePurchase;
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.

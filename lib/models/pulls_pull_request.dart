@@ -3,76 +3,48 @@
 
 part of 'pulls.dart';
 
-// pulls domain models
 /// Pull requests let you tell others about changes you've pushed to a repository on GitHub. Once a pull request is
 /// sent, interested parties can review the set of changes, discuss potential modifications, and even push follow-up
 /// commits if necessary.
 class PullRequest implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `diff_url` wire field.
   final String diffUrl;
-  /// Required `uri`-formatted value serialized in the `patch_url` wire field.
   final String patchUrl;
-  /// Required `uri`-formatted value serialized in the `issue_url` wire field.
   final String issueUrl;
-  /// Required `uri`-formatted value serialized in the `commits_url` wire field.
   final String commitsUrl;
-  /// Required `uri`-formatted value serialized in the `review_comments_url` wire field.
   final String reviewCommentsUrl;
-  /// Required `string` value serialized in the `review_comment_url` wire field.
   final String reviewCommentUrl;
-  /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
   final String statusesUrl;
   /// Number uniquely identifying the pull request within its repository.
   final int number;
   /// State of this Pull Request. Either `open` or `closed`.
   final PullRequestState state;
-  /// Required `boolean` value serialized in the `locked` wire field.
   final bool locked;
   /// The title of the pull request.
   final String title;
   /// A GitHub user.
   final SimpleUser user;
-  /// Required `string` value serialized in the `body` wire field.
   final String? body;
-  /// Required array value serialized in the `labels` wire field.
   final List<PullRequestLabelsItem> labels;
   /// A collection of related issues and pull requests.
   final NullableMilestone? milestone;
-  /// Optional `string` value serialized in the `active_lock_reason` wire field.
   final String? activeLockReason;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
   final String? closedAt;
-  /// Required `date-time`-formatted value serialized in the `merged_at` wire field.
   final String? mergedAt;
-  /// Required `string` value serialized in the `merge_commit_sha` wire field.
   final String? mergeCommitSha;
   /// A GitHub user.
   final NullableSimpleUser? assignee;
-  /// Optional array value serialized in the `assignees` wire field.
   final List<SimpleUser>? assignees;
-  /// Optional array value serialized in the `requested_reviewers` wire field.
   final List<SimpleUser>? requestedReviewers;
-  /// Optional array value serialized in the `requested_teams` wire field.
   final List<TeamSimple>? requestedTeams;
-  /// Required object value serialized in the `head` wire field.
   final PullRequestHead head;
-  /// Required object value serialized in the `base` wire field.
   final PullRequestBase base;
-  /// Required object value serialized in the `_links` wire field.
   final PullRequestLinks links;
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;
@@ -82,29 +54,19 @@ class PullRequest implements SdkJsonModel {
   final PullRequestStack? stack;
   /// Indicates whether or not the pull request is a draft.
   final bool? draft;
-  /// Required `boolean` value serialized in the `merged` wire field.
   final bool merged;
-  /// Required `boolean` value serialized in the `mergeable` wire field.
   final bool? mergeable;
-  /// Optional `boolean` value serialized in the `rebaseable` wire field.
   final bool? rebaseable;
-  /// Required `string` value serialized in the `mergeable_state` wire field.
   final String mergeableState;
   /// A GitHub user.
   final NullableSimpleUser? mergedBy;
-  /// Required `integer` value serialized in the `comments` wire field.
   final int comments;
-  /// Required `integer` value serialized in the `review_comments` wire field.
   final int reviewComments;
   /// Indicates whether maintainers can modify the pull request.
   final bool maintainerCanModify;
-  /// Required `integer` value serialized in the `commits` wire field.
   final int commits;
-  /// Required `integer` value serialized in the `additions` wire field.
   final int additions;
-  /// Required `integer` value serialized in the `deletions` wire field.
   final int deletions;
-  /// Required `integer` value serialized in the `changed_files` wire field.
   final int changedFiles;
 
   const PullRequest({

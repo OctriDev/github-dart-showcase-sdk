@@ -3,16 +3,13 @@
 
 part of 'shared_nullable.dart';
 
-// shared_nullable domain models
 /// Groups of organization members that gives permissions on specified repositories.
 class NullableTeamSimple implements SdkJsonModel {
   /// Unique identifier of the team
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// URL for the team
   final String url;
-  /// Required `string` value serialized in the `members_url` wire field.
   final String membersUrl;
   /// Name of the team
   final String name;
@@ -24,11 +21,8 @@ class NullableTeamSimple implements SdkJsonModel {
   final String? privacy;
   /// The notification setting the team has set
   final String? notificationSetting;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
   final String repositoriesUrl;
-  /// Required `string` value serialized in the `slug` wire field.
   final String slug;
   /// Distinguished Name (DN) that team maps to within LDAP environment
   final String? ldapDn;

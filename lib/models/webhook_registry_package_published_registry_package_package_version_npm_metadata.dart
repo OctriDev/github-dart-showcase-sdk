@@ -3,82 +3,43 @@
 
 part of 'webhook_registry_package_published.dart';
 
-// webhook_registry_package_published domain models
-/// Optional object value serialized in the `npm_metadata` wire field.
 class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadata implements SdkJsonModel {
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `version` wire field.
   final String? version;
-  /// Optional `string` value serialized in the `npm_user` wire field.
   final String? npmUser;
-  /// Optional API value serialized in the `author` wire field.
   final WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataAuthor? author;
-  /// Optional API value serialized in the `bugs` wire field.
   final WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs? bugs;
-  /// Optional object value serialized in the `dependencies` wire field.
   final Map<String, dynamic>? dependencies;
-  /// Optional object value serialized in the `dev_dependencies` wire field.
   final Map<String, dynamic>? devDependencies;
-  /// Optional object value serialized in the `peer_dependencies` wire field.
   final Map<String, dynamic>? peerDependencies;
-  /// Optional object value serialized in the `optional_dependencies` wire field.
   final Map<String, dynamic>? optionalDependencies;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional API value serialized in the `dist` wire field.
   final WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDist? dist;
-  /// Optional `string` value serialized in the `git_head` wire field.
   final String? gitHead;
-  /// Optional `string` value serialized in the `homepage` wire field.
   final String? homepage;
-  /// Optional `string` value serialized in the `license` wire field.
   final String? license;
-  /// Optional `string` value serialized in the `main` wire field.
   final String? main;
-  /// Optional API value serialized in the `repository` wire field.
   final WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository? repository;
-  /// Optional object value serialized in the `scripts` wire field.
   final Map<String, dynamic>? scripts;
-  /// Optional `string` value serialized in the `id` wire field.
   final String? id;
-  /// Optional `string` value serialized in the `node_version` wire field.
   final String? nodeVersion;
-  /// Optional `string` value serialized in the `npm_version` wire field.
   final String? npmVersion;
-  /// Optional `boolean` value serialized in the `has_shrinkwrap` wire field.
   final bool? hasShrinkwrap;
-  /// Optional array value serialized in the `maintainers` wire field.
   final List<String>? maintainers;
-  /// Optional array value serialized in the `contributors` wire field.
   final List<String>? contributors;
-  /// Optional object value serialized in the `engines` wire field.
   final Map<String, dynamic>? engines;
-  /// Optional array value serialized in the `keywords` wire field.
   final List<String>? keywords;
-  /// Optional array value serialized in the `files` wire field.
   final List<String>? files;
-  /// Optional object value serialized in the `bin` wire field.
   final Map<String, dynamic>? bin;
-  /// Optional object value serialized in the `man` wire field.
   final Map<String, dynamic>? man;
-  /// Optional API value serialized in the `directories` wire field.
   final WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories? directories;
-  /// Optional array value serialized in the `os` wire field.
   final List<String>? os;
-  /// Optional array value serialized in the `cpu` wire field.
   final List<String>? cpu;
-  /// Optional `string` value serialized in the `readme` wire field.
   final String? readme;
-  /// Optional `string` value serialized in the `installation_command` wire field.
   final String? installationCommand;
-  /// Optional `integer` value serialized in the `release_id` wire field.
   final int? releaseId;
-  /// Optional `string` value serialized in the `commit_oid` wire field.
   final String? commitOid;
-  /// Optional `boolean` value serialized in the `published_via_actions` wire field.
   final bool? publishedViaActions;
-  /// Optional `integer` value serialized in the `deleted_by_id` wire field.
   final int? deletedById;
 
   const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadata({
@@ -365,5 +326,168 @@ class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadata im
     if (commitOid case final value?) 'commit_oid': value,
     if (publishedViaActions case final value?) 'published_via_actions': value,
     if (deletedById case final value?) 'deleted_by_id': value,
+  };
+}
+
+class WebhookRegistryPackagePublishedRegistryPackagePackageVersionReleaseAuthor implements SdkJsonModel {
+  final String? avatarUrl;
+  final String? eventsUrl;
+  final String? followersUrl;
+  final String? followingUrl;
+  final String? gistsUrl;
+  final String? gravatarId;
+  final String? htmlUrl;
+  final int? id;
+  final String? login;
+  final String? nodeId;
+  final String? organizationsUrl;
+  final String? receivedEventsUrl;
+  final String? reposUrl;
+  final bool? siteAdmin;
+  final String? starredUrl;
+  final String? subscriptionsUrl;
+  final String? type;
+  final String? url;
+  final String? userViewType;
+
+  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionReleaseAuthor({
+    this.avatarUrl,
+    this.eventsUrl,
+    this.followersUrl,
+    this.followingUrl,
+    this.gistsUrl,
+    this.gravatarId,
+    this.htmlUrl,
+    this.id,
+    this.login,
+    this.nodeId,
+    this.organizationsUrl,
+    this.receivedEventsUrl,
+    this.reposUrl,
+    this.siteAdmin,
+    this.starredUrl,
+    this.subscriptionsUrl,
+    this.type,
+    this.url,
+    this.userViewType,
+  });
+
+  WebhookRegistryPackagePublishedRegistryPackagePackageVersionReleaseAuthor Function({
+    String? avatarUrl,
+    String? eventsUrl,
+    String? followersUrl,
+    String? followingUrl,
+    String? gistsUrl,
+    String? gravatarId,
+    String? htmlUrl,
+    int? id,
+    String? login,
+    String? nodeId,
+    String? organizationsUrl,
+    String? receivedEventsUrl,
+    String? reposUrl,
+    bool? siteAdmin,
+    String? starredUrl,
+    String? subscriptionsUrl,
+    String? type,
+    String? url,
+    String? userViewType,
+  }) get copyWith => _copyWith;
+
+  WebhookRegistryPackagePublishedRegistryPackagePackageVersionReleaseAuthor _copyWith({
+    Object? avatarUrl = sdkOmittedValue,
+    Object? eventsUrl = sdkOmittedValue,
+    Object? followersUrl = sdkOmittedValue,
+    Object? followingUrl = sdkOmittedValue,
+    Object? gistsUrl = sdkOmittedValue,
+    Object? gravatarId = sdkOmittedValue,
+    Object? htmlUrl = sdkOmittedValue,
+    Object? id = sdkOmittedValue,
+    Object? login = sdkOmittedValue,
+    Object? nodeId = sdkOmittedValue,
+    Object? organizationsUrl = sdkOmittedValue,
+    Object? receivedEventsUrl = sdkOmittedValue,
+    Object? reposUrl = sdkOmittedValue,
+    Object? siteAdmin = sdkOmittedValue,
+    Object? starredUrl = sdkOmittedValue,
+    Object? subscriptionsUrl = sdkOmittedValue,
+    Object? type = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+    Object? userViewType = sdkOmittedValue,
+  }) => WebhookRegistryPackagePublishedRegistryPackagePackageVersionReleaseAuthor(
+    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
+    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
+    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
+    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
+    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
+    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
+    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
+    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
+    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
+    organizationsUrl: identical(
+      organizationsUrl,
+      sdkOmittedValue,
+    ) ? this.organizationsUrl : organizationsUrl as String?,
+    receivedEventsUrl: identical(
+      receivedEventsUrl,
+      sdkOmittedValue,
+    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
+    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
+    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
+    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
+    subscriptionsUrl: identical(
+      subscriptionsUrl,
+      sdkOmittedValue,
+    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
+    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
+  );
+
+  factory WebhookRegistryPackagePublishedRegistryPackagePackageVersionReleaseAuthor.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookRegistryPackagePublishedRegistryPackagePackageVersionReleaseAuthor(
+    avatarUrl: json['avatar_url'] as String?,
+    eventsUrl: json['events_url'] as String?,
+    followersUrl: json['followers_url'] as String?,
+    followingUrl: json['following_url'] as String?,
+    gistsUrl: json['gists_url'] as String?,
+    gravatarId: json['gravatar_id'] as String?,
+    htmlUrl: json['html_url'] as String?,
+    id: (json['id'] as num?)?.toInt(),
+    login: json['login'] as String?,
+    nodeId: json['node_id'] as String?,
+    organizationsUrl: json['organizations_url'] as String?,
+    receivedEventsUrl: json['received_events_url'] as String?,
+    reposUrl: json['repos_url'] as String?,
+    siteAdmin: json['site_admin'] as bool?,
+    starredUrl: json['starred_url'] as String?,
+    subscriptionsUrl: json['subscriptions_url'] as String?,
+    type: json['type'] as String?,
+    url: json['url'] as String?,
+    userViewType: json['user_view_type'] as String?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (avatarUrl case final value?) 'avatar_url': value,
+    if (eventsUrl case final value?) 'events_url': value,
+    if (followersUrl case final value?) 'followers_url': value,
+    if (followingUrl case final value?) 'following_url': value,
+    if (gistsUrl case final value?) 'gists_url': value,
+    if (gravatarId case final value?) 'gravatar_id': value,
+    if (htmlUrl case final value?) 'html_url': value,
+    if (id case final value?) 'id': value,
+    if (login case final value?) 'login': value,
+    if (nodeId case final value?) 'node_id': value,
+    if (organizationsUrl case final value?) 'organizations_url': value,
+    if (receivedEventsUrl case final value?) 'received_events_url': value,
+    if (reposUrl case final value?) 'repos_url': value,
+    if (siteAdmin case final value?) 'site_admin': value,
+    if (starredUrl case final value?) 'starred_url': value,
+    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+    if (type case final value?) 'type': value,
+    if (url case final value?) 'url': value,
+    if (userViewType case final value?) 'user_view_type': value,
   };
 }

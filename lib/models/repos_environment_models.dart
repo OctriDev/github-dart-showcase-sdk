@@ -3,18 +3,14 @@
 
 part of 'repos_environment.dart';
 
-// repos_environment domain models
 /// Details of a deployment environment
 class Environment implements SdkJsonModel {
   /// The id of the environment.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// The name of the environment.
   final String name;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// The time that the environment was created, in ISO 8601 format.
   final String createdAt;
@@ -107,13 +103,9 @@ class Environment implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `protection_rules[]` wire field.
 class EnvironmentProtectionRulesItemWithWaitTimer implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
   /// The amount of time to delay a job after the job is initially triggered. The time (in minutes) must be an integer
   /// between 0 and 43,200 (30 days).
@@ -162,11 +154,9 @@ class EnvironmentProtectionRulesItemWithWaitTimer implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `reviewers[]` wire field.
 class EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItem implements SdkJsonModel {
   /// The type of reviewer.
   final DeploymentReviewerType? type;
-  /// Optional API value serialized in the `reviewer` wire field.
   final EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer? reviewer;
 
   const EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItem({this.type, this.reviewer});
@@ -202,15 +192,11 @@ class EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItem implement
   };
 }
 
-/// Required object value serialized in the `protection_rules[]` wire field.
 class EnvironmentProtectionRulesItemWithPreventSelfReview implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// Whether deployments to this environment can be approved by the user who created the deployment.
   final bool? preventSelfReview;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
   /// The people or teams that may approve jobs that reference the environment. You can list up to six users or teams as
   /// reviewers. The reviewers must have at least read access to the repository. Only one of the required reviewers
@@ -274,13 +260,9 @@ class EnvironmentProtectionRulesItemWithPreventSelfReview implements SdkJsonMode
   };
 }
 
-/// Required object value serialized in the `protection_rules[]` wire field.
 class EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
 
   const EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview({
@@ -324,38 +306,19 @@ sealed class EnvironmentProtectionRulesItem extends SdkUnion {
   const EnvironmentProtectionRulesItem();
   factory EnvironmentProtectionRulesItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = EnvironmentProtectionRulesItemWithWaitTimer.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EnvironmentProtectionRulesItemWithWaitTimerModel(value); }
-      } catch (_) {}
-      try {
-        final value = EnvironmentProtectionRulesItemWithPreventSelfReview.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return EnvironmentProtectionRulesItemWithPreventSelfReviewModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReviewModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<EnvironmentProtectionRulesItem>(json, [
+        () => EnvironmentProtectionRulesItemWithWaitTimerModel(
+          EnvironmentProtectionRulesItemWithWaitTimer.fromJson(json)
+        ),
+        () => EnvironmentProtectionRulesItemWithPreventSelfReviewModel(
+          EnvironmentProtectionRulesItemWithPreventSelfReview.fromJson(json)
+        ),
+        () => EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReviewModel(
+          EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return EnvironmentProtectionRulesItemWithWaitTimerModel(
-        EnvironmentProtectionRulesItemWithWaitTimer.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return EnvironmentProtectionRulesItemWithPreventSelfReviewModel(
-        EnvironmentProtectionRulesItemWithPreventSelfReview.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReviewModel(
-        EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for EnvironmentProtectionRulesItem");
   }
 }
@@ -383,29 +346,12 @@ sealed class EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemRev
   const EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer();
   factory EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = SimpleUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewerSimpleUser(value);
-        }
-      } catch (_) {}
-      try {
-        final value = Team.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewerTeam(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer>(json, [
+        () => EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewerSimpleUser(SimpleUser.fromJson(json)),
+        () => EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewerTeam(Team.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewerSimpleUser(
-        SimpleUser.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewerTeam(
-        Team.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException(
       "No variant matched for EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer"
     );

@@ -3,14 +3,10 @@
 
 part of 'webhook_discussion_unanswered.dart';
 
-// webhook_discussion_unanswered domain models
-/// Typed representation of the `WebhookDiscussionUnanswered` API schema.
 class WebhookDiscussionUnanswered implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDiscussionUnansweredAction action;
   /// A Discussion in a repository.
   final Discussion discussion;
-  /// Required object value serialized in the `old_answer` wire field.
   final WebhooksAnswer oldAnswer;
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.

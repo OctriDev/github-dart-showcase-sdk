@@ -3,20 +3,12 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Required object value serialized in the `pages[]` wire field.
 class GollumEventPagesItem implements SdkJsonModel {
-  /// Optional `string` value serialized in the `page_name` wire field.
   final String? pageName;
-  /// Optional `string` value serialized in the `title` wire field.
   final String? title;
-  /// Optional `string` value serialized in the `summary` wire field.
   final String? summary;
-  /// Optional `string` value serialized in the `action` wire field.
   final String? action;
-  /// Optional `string` value serialized in the `sha` wire field.
   final String? sha;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
 
   const GollumEventPagesItem({this.pageName, this.title, this.summary, this.action, this.sha, this.htmlUrl});
@@ -66,9 +58,7 @@ class GollumEventPagesItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GollumEvent` API schema.
 class GollumEvent implements SdkJsonModel {
-  /// Required array value serialized in the `pages` wire field.
   final List<GollumEventPagesItem> pages;
 
   const GollumEvent({required this.pages});

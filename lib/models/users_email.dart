@@ -3,16 +3,11 @@
 
 part of 'users.dart';
 
-// users domain models
 /// Email
 class Email implements SdkJsonModel {
-  /// Required `email`-formatted value serialized in the `email` wire field.
   final String email;
-  /// Required `boolean` value serialized in the `primary` wire field.
   final bool primary;
-  /// Required `boolean` value serialized in the `verified` wire field.
   final bool verified;
-  /// Required `string` value serialized in the `visibility` wire field.
   final String? visibility;
 
   const Email({required this.email, required this.primary, required this.verified, required this.visibility});

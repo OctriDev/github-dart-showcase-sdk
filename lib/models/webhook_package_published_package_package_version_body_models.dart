@@ -3,7 +3,6 @@
 
 part of 'webhook_package_published_package_package_version_body.dart';
 
-// webhook_package_published_package_package_version_body domain models
 sealed class WebhookPackagePublishedPackagePackageVersionBody extends SdkUnion {
   const WebhookPackagePublishedPackagePackageVersionBody();
   factory WebhookPackagePublishedPackagePackageVersionBody.fromJson(Object? json) {

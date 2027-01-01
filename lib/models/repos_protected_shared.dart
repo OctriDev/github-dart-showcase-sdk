@@ -3,12 +3,9 @@
 
 part of 'repos_protected.dart';
 
-// repos_protected domain models
 /// Protected Branch Admin Enforced
 class ProtectedBranchAdminEnforced implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
 
   const ProtectedBranchAdminEnforced({required this.url, required this.enabled});
@@ -36,7 +33,6 @@ class ProtectedBranchAdminEnforced implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `dismissal_restrictions` wire field.
 class ProtectedBranchPullRequestReviewDismissalRestrictions implements SdkJsonModel {
   /// The list of users with review dismissal access.
   final List<SimpleUser>? users;
@@ -44,11 +40,8 @@ class ProtectedBranchPullRequestReviewDismissalRestrictions implements SdkJsonMo
   final List<Team>? teams;
   /// The list of apps with review dismissal access.
   final List<Integration?>? apps;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `users_url` wire field.
   final String? usersUrl;
-  /// Optional `string` value serialized in the `teams_url` wire field.
   final String? teamsUrl;
 
   const ProtectedBranchPullRequestReviewDismissalRestrictions({
@@ -154,17 +147,12 @@ class ProtectedBranchPullRequestReviewBypassPullRequestAllowances implements Sdk
 
 /// Protected Branch Pull Request Review
 class ProtectedBranchPullRequestReview implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional object value serialized in the `dismissal_restrictions` wire field.
   final ProtectedBranchPullRequestReviewDismissalRestrictions? dismissalRestrictions;
   /// Allow specific users, teams, or apps to bypass pull request requirements.
   final ProtectedBranchPullRequestReviewBypassPullRequestAllowances? bypassPullRequestAllowances;
-  /// Required `boolean` value serialized in the `dismiss_stale_reviews` wire field.
   final bool dismissStaleReviews;
-  /// Required `boolean` value serialized in the `require_code_owner_reviews` wire field.
   final bool requireCodeOwnerReviews;
-  /// Optional `integer` value serialized in the `required_approving_review_count` wire field.
   final int? requiredApprovingReviewCount;
   /// Whether the most recent push must be approved by someone other than the person who pushed it.
   final bool? requireLastPushApproval;
@@ -259,11 +247,8 @@ class ProtectedBranchPullRequestReview implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `checks[]` wire field.
 class ProtectedBranchRequiredStatusCheckChecksItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `context` wire field.
   final String context;
-  /// Required `integer` value serialized in the `app_id` wire field.
   final int? appId;
 
   const ProtectedBranchRequiredStatusCheckChecksItem({required this.context, required this.appId});
@@ -293,17 +278,11 @@ class ProtectedBranchRequiredStatusCheckChecksItem implements SdkJsonModel {
 
 /// Protected Branch Required Status Check
 class ProtectedBranchRequiredStatusCheck implements SdkJsonModel {
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `enforcement_level` wire field.
   final String? enforcementLevel;
-  /// Required array value serialized in the `contexts` wire field.
   final List<String> contexts;
-  /// Required array value serialized in the `checks` wire field.
   final List<ProtectedBranchRequiredStatusCheckChecksItem> checks;
-  /// Optional `string` value serialized in the `contexts_url` wire field.
   final String? contextsUrl;
-  /// Optional `boolean` value serialized in the `strict` wire field.
   final bool? strict;
 
   const ProtectedBranchRequiredStatusCheck({

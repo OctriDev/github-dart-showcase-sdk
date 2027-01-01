@@ -3,11 +3,8 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 class RepositoryRuleDetailedFilePathRestriction implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleFilePathRestrictionType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleFilePathRestrictionParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -79,9 +76,7 @@ class RepositoryRuleDetailedFilePathRestriction implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedMaxFilePathLength implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleMaxFilePathLengthType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleMaxFilePathLengthParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -153,9 +148,7 @@ class RepositoryRuleDetailedMaxFilePathLength implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedFileExtensionRestriction implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleFileExtensionRestrictionType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleFileExtensionRestrictionParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -227,9 +220,7 @@ class RepositoryRuleDetailedFileExtensionRestriction implements SdkJsonModel {
 }
 
 class RepositoryRuleDetailedMaxFileSize implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleMaxFileSizeType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleMaxFileSizeParameters? parameters;
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
@@ -304,232 +295,49 @@ sealed class RepositoryRuleDetailed extends SdkUnion {
   const RepositoryRuleDetailed();
   factory RepositoryRuleDetailed.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = RepositoryRuleDetailedCreation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedCreationModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedUpdate.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedUpdateModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedDeletion.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedDeletionModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedRequiredLinearHistory.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedRequiredLinearHistoryModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedMergeQueue.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedMergeQueueModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedRequiredDeployments.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedRequiredDeploymentsModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedRequiredSignatures.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedRequiredSignaturesModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedPullRequest.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedPullRequestModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedRequiredStatusChecks.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedRequiredStatusChecksModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedNonFastForward.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedNonFastForwardModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedCommitMessagePattern.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedCommitMessagePatternModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedCommitAuthorEmailPattern.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RepositoryRuleDetailedCommitAuthorEmailPatternModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedCommitterEmailPattern.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedCommitterEmailPatternModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedBranchNamePattern.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedBranchNamePatternModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedTagNamePattern.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedTagNamePatternModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedWorkflows.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedWorkflowsModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedCodeScanning.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedCodeScanningModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedCodeQuality.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedCodeQualityModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedCodeCoverage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedCodeCoverageModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedCopilotCodeReview.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedCopilotCodeReviewModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedLicenseComplianceScanning.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RepositoryRuleDetailedLicenseComplianceScanningModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedFilePathRestriction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedFilePathRestrictionModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedMaxFilePathLength.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedMaxFilePathLengthModel(value); }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedFileExtensionRestriction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RepositoryRuleDetailedFileExtensionRestrictionModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = RepositoryRuleDetailedMaxFileSize.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RepositoryRuleDetailedMaxFileSizeModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<RepositoryRuleDetailed>(json, [
+        () => RepositoryRuleDetailedCreationModel(RepositoryRuleDetailedCreation.fromJson(json)),
+        () => RepositoryRuleDetailedUpdateModel(RepositoryRuleDetailedUpdate.fromJson(json)),
+        () => RepositoryRuleDetailedDeletionModel(RepositoryRuleDetailedDeletion.fromJson(json)),
+        () => RepositoryRuleDetailedRequiredLinearHistoryModel(
+          RepositoryRuleDetailedRequiredLinearHistory.fromJson(json)
+        ),
+        () => RepositoryRuleDetailedMergeQueueModel(RepositoryRuleDetailedMergeQueue.fromJson(json)),
+        () => RepositoryRuleDetailedRequiredDeploymentsModel(RepositoryRuleDetailedRequiredDeployments.fromJson(json)),
+        () => RepositoryRuleDetailedRequiredSignaturesModel(RepositoryRuleDetailedRequiredSignatures.fromJson(json)),
+        () => RepositoryRuleDetailedPullRequestModel(RepositoryRuleDetailedPullRequest.fromJson(json)),
+        () => RepositoryRuleDetailedRequiredStatusChecksModel(
+          RepositoryRuleDetailedRequiredStatusChecks.fromJson(json)
+        ),
+        () => RepositoryRuleDetailedNonFastForwardModel(RepositoryRuleDetailedNonFastForward.fromJson(json)),
+        () => RepositoryRuleDetailedCommitMessagePatternModel(
+          RepositoryRuleDetailedCommitMessagePattern.fromJson(json)
+        ),
+        () => RepositoryRuleDetailedCommitAuthorEmailPatternModel(
+          RepositoryRuleDetailedCommitAuthorEmailPattern.fromJson(json)
+        ),
+        () => RepositoryRuleDetailedCommitterEmailPatternModel(
+          RepositoryRuleDetailedCommitterEmailPattern.fromJson(json)
+        ),
+        () => RepositoryRuleDetailedBranchNamePatternModel(RepositoryRuleDetailedBranchNamePattern.fromJson(json)),
+        () => RepositoryRuleDetailedTagNamePatternModel(RepositoryRuleDetailedTagNamePattern.fromJson(json)),
+        () => RepositoryRuleDetailedWorkflowsModel(RepositoryRuleDetailedWorkflows.fromJson(json)),
+        () => RepositoryRuleDetailedCodeScanningModel(RepositoryRuleDetailedCodeScanning.fromJson(json)),
+        () => RepositoryRuleDetailedCodeQualityModel(RepositoryRuleDetailedCodeQuality.fromJson(json)),
+        () => RepositoryRuleDetailedCodeCoverageModel(RepositoryRuleDetailedCodeCoverage.fromJson(json)),
+        () => RepositoryRuleDetailedCopilotCodeReviewModel(RepositoryRuleDetailedCopilotCodeReview.fromJson(json)),
+        () => RepositoryRuleDetailedLicenseComplianceScanningModel(
+          RepositoryRuleDetailedLicenseComplianceScanning.fromJson(json)
+        ),
+        () => RepositoryRuleDetailedFilePathRestrictionModel(RepositoryRuleDetailedFilePathRestriction.fromJson(json)),
+        () => RepositoryRuleDetailedMaxFilePathLengthModel(RepositoryRuleDetailedMaxFilePathLength.fromJson(json)),
+        () => RepositoryRuleDetailedFileExtensionRestrictionModel(
+          RepositoryRuleDetailedFileExtensionRestriction.fromJson(json)
+        ),
+        () => RepositoryRuleDetailedMaxFileSizeModel(RepositoryRuleDetailedMaxFileSize.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return RepositoryRuleDetailedCreationModel(RepositoryRuleDetailedCreation.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedUpdateModel(RepositoryRuleDetailedUpdate.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedDeletionModel(RepositoryRuleDetailedDeletion.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedRequiredLinearHistoryModel(
-        RepositoryRuleDetailedRequiredLinearHistory.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedMergeQueueModel(
-        RepositoryRuleDetailedMergeQueue.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedRequiredDeploymentsModel(
-        RepositoryRuleDetailedRequiredDeployments.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedRequiredSignaturesModel(
-        RepositoryRuleDetailedRequiredSignatures.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedPullRequestModel(
-        RepositoryRuleDetailedPullRequest.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedRequiredStatusChecksModel(
-        RepositoryRuleDetailedRequiredStatusChecks.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedNonFastForwardModel(
-        RepositoryRuleDetailedNonFastForward.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedCommitMessagePatternModel(
-        RepositoryRuleDetailedCommitMessagePattern.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedCommitAuthorEmailPatternModel(
-        RepositoryRuleDetailedCommitAuthorEmailPattern.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedCommitterEmailPatternModel(
-        RepositoryRuleDetailedCommitterEmailPattern.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedBranchNamePatternModel(
-        RepositoryRuleDetailedBranchNamePattern.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedTagNamePatternModel(
-        RepositoryRuleDetailedTagNamePattern.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedWorkflowsModel(
-        RepositoryRuleDetailedWorkflows.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedCodeScanningModel(
-        RepositoryRuleDetailedCodeScanning.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedCodeQualityModel(
-        RepositoryRuleDetailedCodeQuality.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedCodeCoverageModel(
-        RepositoryRuleDetailedCodeCoverage.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedCopilotCodeReviewModel(
-        RepositoryRuleDetailedCopilotCodeReview.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedLicenseComplianceScanningModel(
-        RepositoryRuleDetailedLicenseComplianceScanning.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedFilePathRestrictionModel(
-        RepositoryRuleDetailedFilePathRestriction.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedMaxFilePathLengthModel(
-        RepositoryRuleDetailedMaxFilePathLength.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedFileExtensionRestrictionModel(
-        RepositoryRuleDetailedFileExtensionRestriction.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RepositoryRuleDetailedMaxFileSizeModel(
-        RepositoryRuleDetailedMaxFileSize.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for RepositoryRuleDetailed");
   }
 }
@@ -591,5 +399,29 @@ final class RepositoryRuleDetailedRequiredStatusChecksModel extends RepositoryRu
 final class RepositoryRuleDetailedNonFastForwardModel extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedNonFastForward value;
   const RepositoryRuleDetailedNonFastForwardModel(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class RepositoryRuleDetailedCommitMessagePatternModel extends RepositoryRuleDetailed {
+  final RepositoryRuleDetailedCommitMessagePattern value;
+  const RepositoryRuleDetailedCommitMessagePatternModel(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class RepositoryRuleDetailedCommitAuthorEmailPatternModel extends RepositoryRuleDetailed {
+  final RepositoryRuleDetailedCommitAuthorEmailPattern value;
+  const RepositoryRuleDetailedCommitAuthorEmailPatternModel(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class RepositoryRuleDetailedCommitterEmailPatternModel extends RepositoryRuleDetailed {
+  final RepositoryRuleDetailedCommitterEmailPattern value;
+  const RepositoryRuleDetailedCommitterEmailPatternModel(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class RepositoryRuleDetailedBranchNamePatternModel extends RepositoryRuleDetailed {
+  final RepositoryRuleDetailedBranchNamePattern value;
+  const RepositoryRuleDetailedBranchNamePatternModel(this.value);
   @override Object? toJson() => value.toJson();
 }

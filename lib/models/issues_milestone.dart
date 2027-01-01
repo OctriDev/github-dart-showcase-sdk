@@ -3,18 +3,12 @@
 
 part of 'issues.dart';
 
-// issues domain models
 /// A collection of related issues and pull requests.
 class Milestone implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `labels_url` wire field.
   final String labelsUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// The number of the milestone.
   final int number;
@@ -22,21 +16,14 @@ class Milestone implements SdkJsonModel {
   final MilestoneState state;
   /// The title of the milestone.
   final String title;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// A GitHub user.
   final NullableSimpleUser? creator;
-  /// Required `integer` value serialized in the `open_issues` wire field.
   final int openIssues;
-  /// Required `integer` value serialized in the `closed_issues` wire field.
   final int closedIssues;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
   final String? closedAt;
-  /// Required `date-time`-formatted value serialized in the `due_on` wire field.
   final String? dueOn;
 
   const Milestone({

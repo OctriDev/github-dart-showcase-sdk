@@ -36,12 +36,10 @@ import '../types.dart';
 ///   `created` or sort is not specified, otherwise `asc`.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<PullRequestSimple>> pullsList(ClientConfig config,
     {required String owner,
     required String repo,
@@ -55,7 +53,7 @@ Future<List<PullRequestSimple>> pullsList(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<PullRequestSimple>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls',
           config: config,
           query: {
             'state': state,
@@ -74,7 +72,6 @@ Future<List<PullRequestSimple>> pullsList(ClientConfig config,
           errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations, GitHub
 /// Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and GitHub
@@ -115,11 +112,11 @@ Future<List<PullRequestSimple>> pullsList(ClientConfig config,
 ///   repositories are owned by the same organization.
 /// [body] The contents of the pull request.
 /// [maintainerCanModify] Indicates whether [maintainers can
-///   modify](https://docs.github.com/articles/allowing-changes-to-a-pull-request-
-///   branch-created-from-a-fork/) the pull request.
+///   modify](https://docs.github.com/articles/allowing-changes-to-a-pull-request-branch-created-from-a-fork/)
+///   the pull request.
 /// [draft] Indicates whether the pull request is a draft. See "[Draft Pull
-///   Requests](https://docs.github.com/articles/about-pull-requests#draft-pull-re
-///   quests)" in the GitHub Help documentation to learn more.
+///   Requests](https://docs.github.com/articles/about-pull-requests#draft-pull-requests)"
+///   in the GitHub Help documentation to learn more.
 /// [issue] An issue in the repository to convert to a pull request. The issue
 ///   title, body, and comments will become the title, body, and comments on the
 ///   new pull request. Required unless `title` is specified.
@@ -137,7 +134,7 @@ Future<PullRequest> pullsCreate(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequest>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls',
           config: config,
           body: {
             'head': head,
@@ -158,7 +155,6 @@ Future<PullRequest> pullsCreate(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
 /// `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment body
@@ -183,12 +179,10 @@ Future<PullRequest> pullsCreate(ClientConfig config,
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<PullRequestReviewComment>>
     pullsListReviewCommentsForRepo(ClientConfig config,
         {required String owner,
@@ -205,7 +199,7 @@ Future<List<PullRequestReviewComment>>
 
   return (await sdkRequest<List<PullRequestReviewComment>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls/comments',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments',
           config: config,
           query: {
             'sort': sort,
@@ -221,7 +215,6 @@ Future<List<PullRequestReviewComment>>
           options: requestOptions))
       .data;
 }
-
 
 /// Provides details for a specified review comment. This endpoint supports the following custom media types. For more
 /// information, see "[Media
@@ -244,8 +237,8 @@ Future<PullRequestReviewComment> pullsGetReviewComment(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestReviewComment>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           operationId: 'pullsGetReviewComment',
           fromJsonRaw: (value) => PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
@@ -253,7 +246,6 @@ Future<PullRequestReviewComment> pullsGetReviewComment(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Edits the content of a specified review comment. This endpoint supports the following custom media types. For more
 /// information, see "[Media
@@ -278,8 +270,8 @@ Future<PullRequestReviewComment> pullsUpdateReviewComment(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestReviewComment>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           body: {'body': body},
           operationId: 'pullsUpdateReviewComment',
@@ -287,7 +279,6 @@ Future<PullRequestReviewComment> pullsUpdateReviewComment(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a review comment from a pull request in a repository. Supply `owner` and `repo` to identify the repository
 /// and `comment_id` to select the comment. A 204 response confirms deletion without returning a response body.
@@ -305,8 +296,8 @@ Future<void> pullsDeleteReviewComment(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'pullsDeleteReviewComment',
@@ -314,7 +305,6 @@ Future<void> pullsDeleteReviewComment(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations, GitHub
 /// Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and GitHub
@@ -348,8 +338,8 @@ Future<PullRequest> pullsGet(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequest>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}',
           config: config,
           operationId: 'pullsGet',
           fromJsonRaw: (value) => PullRequest.fromJson(value as Map<String, dynamic>),
@@ -363,7 +353,6 @@ Future<PullRequest> pullsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations, GitHub
 /// Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and GitHub
@@ -392,8 +381,8 @@ Future<PullRequest> pullsGet(ClientConfig config,
 ///   be an existing branch on the current repository. You cannot update the base
 ///   branch on a pull request to point to another repository.
 /// [maintainerCanModify] Indicates whether [maintainers can
-///   modify](https://docs.github.com/articles/allowing-changes-to-a-pull-request-
-///   branch-created-from-a-fork/) the pull request.
+///   modify](https://docs.github.com/articles/allowing-changes-to-a-pull-request-branch-created-from-a-fork/)
+///   the pull request.
 Future<PullRequest> pullsUpdate(ClientConfig config,
     {required String owner,
     required String repo,
@@ -406,8 +395,8 @@ Future<PullRequest> pullsUpdate(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequest>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}',
           config: config,
           body: {
             'title': SdkUtils.optional(title),
@@ -425,7 +414,6 @@ Future<PullRequest> pullsUpdate(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists all review comments for a specified pull request. By default, review comments are in ascending order by ID.
 /// This endpoint supports the following custom media types. For more information, see "[Media
@@ -448,12 +436,10 @@ Future<PullRequest> pullsUpdate(ClientConfig config,
 ///   `YYYY-MM-DDTHH:MM:SSZ`.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<PullRequestReviewComment>>
     pullsListReviewComments(ClientConfig config,
         {required String owner,
@@ -471,8 +457,8 @@ Future<List<PullRequestReviewComment>>
 
   return (await sdkRequest<List<PullRequestReviewComment>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments',
           config: config,
           query: {
             'sort': sort,
@@ -488,7 +474,6 @@ Future<List<PullRequestReviewComment>>
           options: requestOptions))
       .data;
 }
-
 
 /// Creates a review comment on the diff of a specified pull request. To add a regular comment to a pull request
 /// timeline, see "[Create an issue comment](https://docs.github.com/rest/issues/comments#create-an-issue-comment)." If
@@ -533,8 +518,8 @@ Future<List<PullRequestReviewComment>>
 ///   lines that appear in white and are shown for context. For a multi-line
 ///   comment, side represents whether the last line of the comment range is a
 ///   deletion or addition. For more information, see "[Diff view
-///   options](https://docs.github.com/articles/about-comparing-branches-in-pull-r
-///   equests#diff-view-options)" in the GitHub Help documentation.
+///   options](https://docs.github.com/articles/about-comparing-branches-in-pull-requests#diff-view-options)"
+///   in the GitHub Help documentation.
 /// [line] **Required unless using `subject_type:file`**. The line of the blob
 ///   in the pull request diff that the comment applies to. For a multi-line
 ///   comment, the last line of the range that your comment applies to.
@@ -542,15 +527,15 @@ Future<List<PullRequestReviewComment>>
 ///   `in_reply_to`**. The `start_line` is the first line in the pull request diff
 ///   that your multi-line comment applies to. To learn more about multi-line
 ///   comments, see "[Commenting on a pull
-///   request](https://docs.github.com/articles/commenting-on-a-pull-request#addin
-///   g-line-comments-to-a-pull-request)" in the GitHub Help documentation.
+///   request](https://docs.github.com/articles/commenting-on-a-pull-request#adding-line-comments-to-a-pull-request)"
+///   in the GitHub Help documentation.
 /// [startSide] **Required when using multi-line comments unless using
 ///   `in_reply_to`**. The `start_side` is the starting side of the diff that the
 ///   comment applies to. Can be `LEFT` or `RIGHT`. To learn more about multi-line
 ///   comments, see "[Commenting on a pull
-///   request](https://docs.github.com/articles/commenting-on-a-pull-request#addin
-///   g-line-comments-to-a-pull-request)" in the GitHub Help documentation. See
-///   `side` in this table for additional context.
+///   request](https://docs.github.com/articles/commenting-on-a-pull-request#adding-line-comments-to-a-pull-request)"
+///   in the GitHub Help documentation. See `side` in this table for additional
+///   context.
 /// [inReplyTo] The ID of the review comment to reply to. To find the ID of a
 ///   review comment with "List review comments on a pull request". When
 ///   specified, all parameters other than `body` in the request body are ignored.
@@ -572,8 +557,8 @@ Future<PullRequestReviewComment> pullsCreateReviewComment(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestReviewComment>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments',
           config: config,
           body: {
             'body': body,
@@ -596,7 +581,6 @@ Future<PullRequestReviewComment> pullsCreateReviewComment(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID of the review comment
 /// you are replying to. This must be the ID of a _top-level review comment_, not a reply to that comment. Replies to
@@ -632,9 +616,9 @@ Future<PullRequestReviewComment>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestReviewComment>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments'
-'/${SdkUtils.pathSegment('comment_id', commentId)}/replies',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments'
+              '/${SdkUtils.pathSegment('comment_id', commentId)}/replies',
           config: config,
           body: {'body': body},
           operationId: 'pullsCreateReplyForReviewComment',
@@ -643,7 +627,6 @@ Future<PullRequestReviewComment>
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
 /// than 250 commits, use the [List commits](https://docs.github.com/rest/commits/commits#list-commits) endpoint. This
@@ -662,12 +645,10 @@ Future<PullRequestReviewComment>
 /// [pullNumber] The number that identifies the pull request.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<Commit>> pullsListCommits(ClientConfig config,
     {required String owner,
     required String repo,
@@ -677,8 +658,8 @@ Future<List<Commit>> pullsListCommits(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Commit>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/commits',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/commits',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'pullsListCommits',
@@ -686,7 +667,6 @@ Future<List<Commit>> pullsListCommits(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Lists the files in a specified pull request. &gt; [!NOTE] &gt; Responses include a maximum of 3000 files. The
 /// paginated response returns 30 files per page by default. This endpoint supports the following custom media types.
@@ -705,12 +685,10 @@ Future<List<Commit>> pullsListCommits(ClientConfig config,
 /// [pullNumber] The number that identifies the pull request.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<DiffEntry>> pullsListFiles(ClientConfig config,
     {required String owner,
     required String repo,
@@ -720,8 +698,8 @@ Future<List<DiffEntry>> pullsListFiles(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<DiffEntry>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/files',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/files',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'pullsListFiles',
@@ -737,7 +715,6 @@ Future<List<DiffEntry>> pullsListFiles(ClientConfig config,
       .data;
 }
 
-
 /// Checks if a pull request has been merged into the base branch. The HTTP status of the response indicates whether or
 /// not the pull request has been merged; the response body is empty.
 ///
@@ -752,15 +729,14 @@ Future<void> pullsCheckIfMerged(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'pullsCheckIfMerged',
           options: requestOptions))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; We recommend using the [asynchronous merge
 /// API](https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously) instead. This endpoint does not
@@ -792,8 +768,8 @@ Future<PullRequestMergeResult> pullsMerge(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestMergeResult>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge',
           config: config,
           body: {
             'commit_title': SdkUtils.optional(commitTitle),
@@ -813,7 +789,6 @@ Future<PullRequestMergeResult> pullsMerge(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Merges a pull request into the base branch in the background or adds it to a merge queue. Background processing
 /// allows certain types of errors to be retried and reduces the risk of timeouts for complex merges. This is the
@@ -862,8 +837,8 @@ Future<PullRequestMergeAsyncResult> pullsMergeAsync(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestMergeAsyncResult>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge-async',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge-async',
           config: config,
           body: {
             'commit_title': SdkUtils.optional(commitTitle),
@@ -885,7 +860,6 @@ Future<PullRequestMergeAsyncResult> pullsMergeAsync(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Fetches the current result of an asynchronous merge request, identified by the UUID that was returned when the merge
 /// was requested. While the request's status is `pending`, the response includes the UUID, merge method, merge action,
@@ -914,9 +888,9 @@ Future<PullRequestMergeAsyncResult>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestMergeAsyncResult>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge-async'
-'/${SdkUtils.pathSegment('uuid', uuid)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge-async'
+              '/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'pullsGetMergeAsyncResult',
           fromJsonRaw: (value) => PullRequestMergeAsyncResult.fromJson(value as Map<String, dynamic>),
@@ -927,7 +901,6 @@ Future<PullRequestMergeAsyncResult>
           }))
       .data;
 }
-
 
 /// Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a review,
 /// they are no longer considered a requested reviewer. Their review will instead be returned by the [List reviews for a
@@ -945,16 +918,15 @@ Future<PullRequestReviewRequest>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestReviewRequest>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}'
-'/requested_reviewers',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}'
+              '/requested_reviewers',
           config: config,
           operationId: 'pullsListRequestedReviewers',
           fromJsonRaw: (value) => PullRequestReviewRequest.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Requests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
 /// [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
@@ -979,9 +951,9 @@ Future<PullRequestSimple> pullsRequestReviewers(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestSimple>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}'
-'/requested_reviewers',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}'
+              '/requested_reviewers',
           config: config,
           body: {
             'reviewers': SdkUtils.optional(reviewers),
@@ -996,7 +968,6 @@ Future<PullRequestSimple> pullsRequestReviewers(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Removes review requests from a pull request for a given set of users and/or teams.
 ///
@@ -1015,9 +986,9 @@ Future<PullRequestSimple> pullsRemoveRequestedReviewers(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestSimple>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}'
-'/requested_reviewers',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}'
+              '/requested_reviewers',
           config: config,
           body: {
             'reviewers': reviewers,
@@ -1029,7 +1000,6 @@ Future<PullRequestSimple> pullsRemoveRequestedReviewers(ClientConfig config,
           errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
 /// [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
@@ -1054,9 +1024,9 @@ Future<PullRequestSimple> pullsRerequestReviewers(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestSimple>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}'
-'/requested_reviewers/rerequest',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}'
+              '/requested_reviewers/rerequest',
           config: config,
           body: {
             'reviewers': SdkUtils.optional(reviewers),
@@ -1068,7 +1038,6 @@ Future<PullRequestSimple> pullsRerequestReviewers(ClientConfig config,
           errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Lists all reviews for a specified pull request. The list of reviews returns in chronological order. This endpoint
 /// supports the following custom media types. For more information, see "[Media
@@ -1086,12 +1055,10 @@ Future<PullRequestSimple> pullsRerequestReviewers(ClientConfig config,
 /// [pullNumber] The number that identifies the pull request.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<PullRequestReview>> pullsListReviews(ClientConfig config,
     {required String owner,
     required String repo,
@@ -1101,8 +1068,8 @@ Future<List<PullRequestReview>> pullsListReviews(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<PullRequestReview>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'pullsListReviews',
@@ -1112,7 +1079,6 @@ Future<List<PullRequestReview>> pullsListReviews(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Creates a review on a specified pull request. This endpoint triggers
 /// [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
@@ -1150,8 +1116,8 @@ Future<List<PullRequestReview>> pullsListReviews(ClientConfig config,
 ///   `APPROVE`, `REQUEST_CHANGES`, or `COMMENT`. By leaving this blank, you set
 ///   the review action state to `PENDING`, which means you will need to [submit
 ///   the pull request
-///   review](https://docs.github.com/rest/pulls/reviews#submit-a-review-for-a-pul
-///   l-request) when you are ready.
+///   review](https://docs.github.com/rest/pulls/reviews#submit-a-review-for-a-pull-request)
+///   when you are ready.
 /// [comments] Use the following table to specify the location, destination, and
 ///   contents of the draft review comment.
 Future<PullRequestReview> pullsCreateReview(ClientConfig config,
@@ -1165,8 +1131,8 @@ Future<PullRequestReview> pullsCreateReview(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestReview>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews',
           config: config,
           body: {
             'commit_id': SdkUtils.optional(commitId),
@@ -1183,7 +1149,6 @@ Future<PullRequestReview> pullsCreateReview(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieves a pull request review by its ID. This endpoint supports the following custom media types. For more
 /// information, see "[Media
@@ -1208,9 +1173,9 @@ Future<PullRequestReview> pullsGetReview(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestReview>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
-'/${SdkUtils.pathSegment('review_id', reviewId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
+              '/${SdkUtils.pathSegment('review_id', reviewId)}',
           config: config,
           operationId: 'pullsGetReview',
           fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
@@ -1218,7 +1183,6 @@ Future<PullRequestReview> pullsGetReview(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Updates the contents of a specified review summary comment. This endpoint supports the following custom media types.
 /// For more information, see "[Media
@@ -1245,9 +1209,9 @@ Future<PullRequestReview> pullsUpdateReview(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestReview>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
-'/${SdkUtils.pathSegment('review_id', reviewId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
+              '/${SdkUtils.pathSegment('review_id', reviewId)}',
           config: config,
           body: {'body': body},
           operationId: 'pullsUpdateReview',
@@ -1256,7 +1220,6 @@ Future<PullRequestReview> pullsUpdateReview(ClientConfig config,
           errors: {'422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Deletes a pull request review that has not been submitted. Submitted reviews cannot be deleted. This endpoint
 /// supports the following custom media types. For more information, see "[Media
@@ -1281,9 +1244,9 @@ Future<PullRequestReview> pullsDeletePendingReview(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestReview>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
-'/${SdkUtils.pathSegment('review_id', reviewId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
+              '/${SdkUtils.pathSegment('review_id', reviewId)}',
           config: config,
           operationId: 'pullsDeletePendingReview',
           fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
@@ -1294,7 +1257,6 @@ Future<PullRequestReview> pullsDeletePendingReview(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists comments for a specific pull request review. This endpoint supports the following custom media types. For more
 /// information, see "[Media
@@ -1313,12 +1275,10 @@ Future<PullRequestReview> pullsDeletePendingReview(ClientConfig config,
 /// [reviewId] The unique identifier of the review.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<ReviewComment>> pullsListCommentsForReview(ClientConfig config,
     {required String owner,
     required String repo,
@@ -1329,9 +1289,9 @@ Future<List<ReviewComment>> pullsListCommentsForReview(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<ReviewComment>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
-'/${SdkUtils.pathSegment('review_id', reviewId)}/comments',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
+              '/${SdkUtils.pathSegment('review_id', reviewId)}/comments',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'pullsListCommentsForReview',
@@ -1342,7 +1302,6 @@ Future<List<ReviewComment>> pullsListCommentsForReview(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Submits a dismissal for a specified review on a pull request in a repository. Provide the required `message`;
 /// `event` can only be `DISMISS` and is optional. For protected branches, you must be a repository administrator or be
@@ -1376,9 +1335,9 @@ Future<PullRequestReview> pullsDismissReview(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestReview>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
-'/${SdkUtils.pathSegment('review_id', reviewId)}/dismissals',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
+              '/${SdkUtils.pathSegment('review_id', reviewId)}/dismissals',
           config: config,
           body: {'message': message, 'event': SdkUtils.optional(event)},
           operationId: 'pullsDismissReview',
@@ -1390,7 +1349,6 @@ Future<PullRequestReview> pullsDismissReview(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Submits a pending review for a pull request. For more information about creating a pending review for a pull
 /// request, see "[Create a review for a pull
@@ -1425,9 +1383,9 @@ Future<PullRequestReview> pullsSubmitReview(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestReview>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
-'/${SdkUtils.pathSegment('review_id', reviewId)}/events',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
+              '/${SdkUtils.pathSegment('review_id', reviewId)}/events',
           config: config,
           body: {'event': event, 'body': SdkUtils.optional(body)},
           operationId: 'pullsSubmitReview',
@@ -1440,7 +1398,6 @@ Future<PullRequestReview> pullsSubmitReview(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates the pull request branch with the latest upstream changes by merging HEAD from the base branch into the pull
 /// request branch. Note: If making a request on behalf of a GitHub App you must also have permissions to write the
@@ -1465,8 +1422,8 @@ Future<PullsUpdateBranchResponse> pullsUpdateBranch(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullsUpdateBranchResponse>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/update-branch',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/update-branch',
           config: config,
           body: {'expected_head_sha': SdkUtils.optional(expectedHeadSha)},
           operationId: 'pullsUpdateBranch',
@@ -1478,7 +1435,6 @@ Future<PullsUpdateBranchResponse> pullsUpdateBranch(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
 /// request, and use `page` and `per_page` to paginate the results.
@@ -1492,12 +1448,10 @@ Future<PullsUpdateBranchResponse> pullsUpdateBranch(ClientConfig config,
 ///   number.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<PullRequestStackMinimal>> pullRequestStacksList(ClientConfig config,
     {required String owner,
     required String repo,
@@ -1507,7 +1461,7 @@ Future<List<PullRequestStackMinimal>> pullRequestStacksList(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<PullRequestStackMinimal>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stacks',
+              '/${SdkUtils.pathSegment('repo', repo)}/stacks',
           config: config,
           query: {
             'pull_request': pullRequest,
@@ -1525,7 +1479,6 @@ Future<List<PullRequestStackMinimal>> pullRequestStacksList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a stack from an ordered list of pull request numbers. Provide the pull request numbers from the bottom of
 /// the stack to the top. Each pull request's base ref must match the previous pull request's head ref.
@@ -1545,7 +1498,7 @@ Future<PullRequestStacksCreateResponse>
 
   return (await sdkRequest<PullRequestStacksCreateResponse>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stacks',
+              '/${SdkUtils.pathSegment('repo', repo)}/stacks',
           config: config,
           body: {'pull_requests': pullRequests},
           operationId: 'pullRequestStacksCreate',
@@ -1557,7 +1510,6 @@ Future<PullRequestStacksCreateResponse>
           }))
       .data;
 }
-
 
 /// Gets a pull request stack by providing its stack number.
 ///
@@ -1572,8 +1524,8 @@ Future<PullRequestStacksGetResponse> pullRequestStacksGet(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestStacksGetResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stacks'
-'/${SdkUtils.pathSegment('stack_number', stackNumber)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/stacks'
+              '/${SdkUtils.pathSegment('stack_number', stackNumber)}',
           config: config,
           operationId: 'pullRequestStacksGet',
           fromJsonRaw: (value) => PullRequestStacksGetResponse.fromJson(value as Map<String, dynamic>),
@@ -1581,7 +1533,6 @@ Future<PullRequestStacksGetResponse> pullRequestStacksGet(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Appends an ordered list of pull request numbers onto the top of an existing stack. Provide only the pull requests
 /// you want to add, from the current top of the stack upward. The first new pull request's base ref must match the
@@ -1603,8 +1554,8 @@ Future<PullRequestStacksAddResponse> pullRequestStacksAdd(ClientConfig config,
 
   return (await sdkRequest<PullRequestStacksAddResponse>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stacks'
-'/${SdkUtils.pathSegment('stack_number', stackNumber)}/add',
+              '/${SdkUtils.pathSegment('repo', repo)}/stacks'
+              '/${SdkUtils.pathSegment('stack_number', stackNumber)}/add',
           config: config,
           body: {'pull_requests': pullRequests},
           operationId: 'pullRequestStacksAdd',
@@ -1617,7 +1568,6 @@ Future<PullRequestStacksAddResponse> pullRequestStacksAdd(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for example, those that are
 /// queued for merge) are left in place. When pull requests remain in the stack, the updated stack is returned with a
@@ -1635,8 +1585,8 @@ Future<PullRequestStacksUnstackResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<PullRequestStacksUnstackResponse>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/stacks'
-'/${SdkUtils.pathSegment('stack_number', stackNumber)}/unstack',
+              '/${SdkUtils.pathSegment('repo', repo)}/stacks'
+              '/${SdkUtils.pathSegment('stack_number', stackNumber)}/unstack',
           config: config,
           operationId: 'pullRequestStacksUnstack',
           fromJsonRaw: (value) => PullRequestStacksUnstackResponse.fromJson(value as Map<String, dynamic>),

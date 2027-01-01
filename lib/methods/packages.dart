@@ -28,7 +28,6 @@ Future<List<Package>> packagesListDockerMigrationConflictingPackagesForOrganizat
       .data;
 }
 
-
 /// Lists packages in an organization readable by the user. OAuth app tokens and personal access tokens (classic) need
 /// the `read:packages` scope to use this endpoint. For more information, see "[About permissions for GitHub
 /// Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
@@ -46,17 +45,13 @@ Future<List<Package>> packagesListDockerMigrationConflictingPackagesForOrganizat
 ///   permissions. For other ecosystems `internal` is synonymous with `private`.
 ///   For the list of GitHub Packages registries that support granular
 ///   permissions, see "[About permissions for GitHub
-///   Packages](https://docs.github.com/packages/learn-github-packages/about-permi
-///   ssions-for-github-packages#granular-permissions-for-userorganization-scoped-
-///   packages)."
+///   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<Package>> packagesListPackagesForOrganization(ClientConfig config,
     {required String org,
     required PackagesListPackagesForOrganizationPackageType packageType,
@@ -85,7 +80,6 @@ Future<List<Package>> packagesListPackagesForOrganization(ClientConfig config,
       .data;
 }
 
-
 /// Gets a specific package in an organization. OAuth app tokens and personal access tokens (classic) need the
 /// `read:packages` scope to use this endpoint. For more information, see "[About permissions for GitHub
 /// Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
@@ -105,15 +99,14 @@ Future<Package> packagesGetPackageForOrganization(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Package>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}',
           config: config,
           operationId: 'packagesGetPackageForOrganization',
           fromJsonRaw: (value) => Package.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes an entire package in an organization. You cannot delete a public package if any version of the package has
 /// more than 5,000 downloads. In this scenario, contact GitHub support for further assistance. The authenticated user
@@ -140,8 +133,8 @@ Future<void> packagesDeletePackageForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'packagesDeletePackageForOrg',
@@ -153,7 +146,6 @@ Future<void> packagesDeletePackageForOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Restores an entire package in an organization. You can restore a deleted package under the following conditions: -
 /// The package was deleted within the last 30 days. - The same package namespace and version is still available and not
@@ -185,8 +177,8 @@ Future<void> packagesRestorePackageForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/restore',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}/restore',
           config: config,
           query: {'token': token},
           decoder: SdkResponseDecoder.empty,
@@ -199,7 +191,6 @@ Future<void> packagesRestorePackageForOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists package versions for a package owned by an organization. OAuth app tokens and personal access tokens (classic)
 /// need the `read:packages` scope to use this endpoint. For more information, see "[About permissions for GitHub
@@ -215,12 +206,10 @@ Future<void> packagesRestorePackageForOrg(ClientConfig config,
 /// [org] The organization name. The name is not case sensitive.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [state] The state of the package, either active or deleted.
 Future<List<PackageVersion>>
     packagesGetAllPackageVersionsForPackageOwnedByOrg(ClientConfig config,
@@ -233,8 +222,8 @@ Future<List<PackageVersion>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<PackageVersion>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/versions',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}/versions',
           config: config,
           query: {'page': page, 'per_page': perPage, 'state': state},
           operationId: 'packagesGetAllPackageVersionsForPackageOwnedByOrg',
@@ -249,7 +238,6 @@ Future<List<PackageVersion>>
           }))
       .data;
 }
-
 
 /// Gets a specific package version in an organization. OAuth app tokens and personal access tokens (classic) need the
 /// `read:packages` scope to use this endpoint. For more information, see "[About permissions for GitHub
@@ -273,16 +261,15 @@ Future<PackageVersion>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<PackageVersion>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/versions'
-'/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
+              '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
           config: config,
           operationId: 'packagesGetPackageVersionForOrganization',
           fromJsonRaw: (value) => PackageVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a specific package version in an organization. If the package is public and the package version has more
 /// than 5,000 downloads, you cannot delete the package version. In this scenario, contact GitHub support for further
@@ -311,9 +298,9 @@ Future<void> packagesDeletePackageVersionForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/versions'
-'/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
+              '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'packagesDeletePackageVersionForOrg',
@@ -325,7 +312,6 @@ Future<void> packagesDeletePackageVersionForOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Restores a specific package version in an organization. You can restore a deleted package under the following
 /// conditions: - The package was deleted within the last 30 days. - The same package namespace and version is still
@@ -357,10 +343,10 @@ Future<void> packagesRestorePackageVersionForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/versions'
-'/${SdkUtils.pathSegment('package_version_id', packageVersionId)}'
-'/restore',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
+              '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}'
+              '/restore',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'packagesRestorePackageVersionForOrg',
@@ -372,7 +358,6 @@ Future<void> packagesRestorePackageVersionForOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists all packages that are owned by the authenticated user within the user's namespace, and that encountered a
 /// conflict during a Docker migration. OAuth app tokens and personal access tokens (classic) need the `read:packages`
@@ -388,7 +373,6 @@ Future<List<Package>> packagesListDockerMigrationConflictingPackagesForAuthentic
           options: requestOptions))
       .data;
 }
-
 
 /// Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens and personal access
 /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "[About permissions
@@ -407,17 +391,13 @@ Future<List<Package>> packagesListDockerMigrationConflictingPackagesForAuthentic
 ///   permissions. For other ecosystems `internal` is synonymous with `private`.
 ///   For the list of GitHub Packages registries that support granular
 ///   permissions, see "[About permissions for GitHub
-///   Packages](https://docs.github.com/packages/learn-github-packages/about-permi
-///   ssions-for-github-packages#granular-permissions-for-userorganization-scoped-
-///   packages)."
+///   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<Package>>
     packagesListPackagesForAuthenticatedUser(ClientConfig config,
         {required PackagesListPackagesForAuthenticatedUserPackageType packageType,
@@ -441,7 +421,6 @@ Future<List<Package>>
       .data;
 }
 
-
 /// Gets a specific package for a package owned by the authenticated user. OAuth app tokens and personal access tokens
 /// (classic) need the `read:packages` scope to use this endpoint. For more information, see "[About permissions for
 /// GitHub
@@ -460,14 +439,13 @@ Future<Package> packagesGetPackageForAuthenticatedUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Package>('GET',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}',
+              '/${SdkUtils.pathSegment('package_name', packageName)}',
           config: config,
           operationId: 'packagesGetPackageForAuthenticatedUser',
           fromJsonRaw: (value) => Package.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a package owned by the authenticated user. You cannot delete a public package if any version of the package
 /// has more than 5,000 downloads. In this scenario, contact GitHub support for further assistance. OAuth app tokens and
@@ -488,7 +466,7 @@ Future<void> packagesDeletePackageForAuthenticatedUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}',
+              '/${SdkUtils.pathSegment('package_name', packageName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'packagesDeletePackageForAuthenticatedUser',
@@ -500,7 +478,6 @@ Future<void> packagesDeletePackageForAuthenticatedUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Restores a package owned by the authenticated user. You can restore a deleted package under the following
 /// conditions: - The package was deleted within the last 30 days. - The same package namespace and version is still
@@ -526,7 +503,7 @@ Future<void> packagesRestorePackageForAuthenticatedUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/restore',
+              '/${SdkUtils.pathSegment('package_name', packageName)}/restore',
           config: config,
           query: {'token': token},
           decoder: SdkResponseDecoder.empty,
@@ -539,7 +516,6 @@ Future<void> packagesRestorePackageForAuthenticatedUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists package versions for a package owned by the authenticated user. OAuth app tokens and personal access tokens
 /// (classic) need the `read:packages` scope to use this endpoint. For more information, see "[About permissions for
@@ -555,12 +531,10 @@ Future<void> packagesRestorePackageForAuthenticatedUser(ClientConfig config,
 /// [packageName] The name of the package.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [state] The state of the package, either active or deleted.
 Future<List<PackageVersion>>
     packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(ClientConfig config,
@@ -572,7 +546,7 @@ Future<List<PackageVersion>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<PackageVersion>>('GET',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/versions',
+              '/${SdkUtils.pathSegment('package_name', packageName)}/versions',
           config: config,
           query: {'page': page, 'per_page': perPage, 'state': state},
           operationId: 'packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser',
@@ -587,7 +561,6 @@ Future<List<PackageVersion>>
           }))
       .data;
 }
-
 
 /// Gets a specific package version for a package owned by the authenticated user. OAuth app tokens and personal access
 /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "[About permissions
@@ -610,15 +583,14 @@ Future<PackageVersion>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<PackageVersion>('GET',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/versions'
-'/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
+              '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
+              '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
           config: config,
           operationId: 'packagesGetPackageVersionForAuthenticatedUser',
           fromJsonRaw: (value) => PackageVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a specific package version for a package owned by the authenticated user. If the package is public and the
 /// package version has more than 5,000 downloads, you cannot delete the package version. In this scenario, contact
@@ -643,8 +615,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/versions'
-'/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
+              '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
+              '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'packagesDeletePackageVersionForAuthenticatedUser',
@@ -656,7 +628,6 @@ Future<void>
           }))
       .data;
 }
-
 
 /// Restores a package version owned by the authenticated user. You can restore a deleted package version under the
 /// following conditions: - The package was deleted within the last 30 days. - The same package namespace and version is
@@ -683,9 +654,9 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/versions'
-'/${SdkUtils.pathSegment('package_version_id', packageVersionId)}'
-'/restore',
+              '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
+              '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}'
+              '/restore',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'packagesRestorePackageVersionForAuthenticatedUser',
@@ -698,7 +669,6 @@ Future<void>
       .data;
 }
 
-
 /// Lists all packages that are in a specific user's namespace, that the requesting user has access to, and that
 /// encountered a conflict during Docker migration. OAuth app tokens and personal access tokens (classic) need the
 /// `read:packages` scope to use this endpoint.
@@ -708,7 +678,7 @@ Future<List<Package>> packagesListDockerMigrationConflictingPackagesForUser(Clie
     {required String username, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Package>>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/docker'
-'/conflicts',
+              '/conflicts',
           config: config,
           operationId: 'packagesListDockerMigrationConflictingPackagesForUser',
           fromJsonRaw: (value) => (value as List).map(
@@ -721,7 +691,6 @@ Future<List<Package>> packagesListDockerMigrationConflictingPackagesForUser(Clie
           }))
       .data;
 }
-
 
 /// Lists all packages in a user's namespace for which the requesting user has access. OAuth app tokens and personal
 /// access tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "[About
@@ -741,17 +710,13 @@ Future<List<Package>> packagesListDockerMigrationConflictingPackagesForUser(Clie
 ///   permissions. For other ecosystems `internal` is synonymous with `private`.
 ///   For the list of GitHub Packages registries that support granular
 ///   permissions, see "[About permissions for GitHub
-///   Packages](https://docs.github.com/packages/learn-github-packages/about-permi
-///   ssions-for-github-packages#granular-permissions-for-userorganization-scoped-
-///   packages)."
+///   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<Package>> packagesListPackagesForUser(ClientConfig config,
     {required String username,
     required PackagesListPackagesForUserPackageType packageType,
@@ -780,7 +745,6 @@ Future<List<Package>> packagesListPackagesForUser(ClientConfig config,
       .data;
 }
 
-
 /// Gets a specific package metadata for a public package owned by a user. OAuth app tokens and personal access tokens
 /// (classic) need the `read:packages` scope to use this endpoint. For more information, see "[About permissions for
 /// GitHub
@@ -801,15 +765,14 @@ Future<Package> packagesGetPackageForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Package>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}',
           config: config,
           operationId: 'packagesGetPackageForUser',
           fromJsonRaw: (value) => Package.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes an entire package for a user. You cannot delete a public package if any version of the package has more than
 /// 5,000 downloads. In this scenario, contact GitHub support for further assistance. If the `package_type` belongs to a
@@ -835,8 +798,8 @@ Future<void> packagesDeletePackageForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'packagesDeletePackageForUser',
@@ -848,7 +811,6 @@ Future<void> packagesDeletePackageForUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Restores an entire package for a user. You can restore a deleted package under the following conditions: - The
 /// package was deleted within the last 30 days. - The same package namespace and version is still available and not
@@ -879,8 +841,8 @@ Future<void> packagesRestorePackageForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/restore',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}/restore',
           config: config,
           query: {'token': token},
           decoder: SdkResponseDecoder.empty,
@@ -893,7 +855,6 @@ Future<void> packagesRestorePackageForUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists package versions for a public package owned by a specified user. OAuth app tokens and personal access tokens
 /// (classic) need the `read:packages` scope to use this endpoint. For more information, see "[About permissions for
@@ -916,8 +877,8 @@ Future<List<PackageVersion>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<PackageVersion>>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/versions',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}/versions',
           config: config,
           operationId: 'packagesGetAllPackageVersionsForPackageOwnedByUser',
           fromJsonRaw: (value) => (value as List).map(
@@ -931,7 +892,6 @@ Future<List<PackageVersion>>
           }))
       .data;
 }
-
 
 /// Gets a specific package version for a public package owned by a specified user. OAuth app tokens and personal access
 /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "[About permissions
@@ -955,16 +915,15 @@ Future<PackageVersion> packagesGetPackageVersionForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PackageVersion>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/versions'
-'/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
+              '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
           config: config,
           operationId: 'packagesGetPackageVersionForUser',
           fromJsonRaw: (value) => PackageVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a specific package version for a user. If the package is public and the package version has more than 5,000
 /// downloads, you cannot delete the package version. In this scenario, contact GitHub support for further assistance.
@@ -993,9 +952,9 @@ Future<void> packagesDeletePackageVersionForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/versions'
-'/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
+              '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'packagesDeletePackageVersionForUser',
@@ -1007,7 +966,6 @@ Future<void> packagesDeletePackageVersionForUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Restores a specific package version for a user. You can restore a deleted package under the following conditions: -
 /// The package was deleted within the last 30 days. - The same package namespace and version is still available and not
@@ -1038,10 +996,10 @@ Future<void> packagesRestorePackageVersionForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
-'/${SdkUtils.pathSegment('package_type', packageType)}'
-'/${SdkUtils.pathSegment('package_name', packageName)}/versions'
-'/${SdkUtils.pathSegment('package_version_id', packageVersionId)}'
-'/restore',
+              '/${SdkUtils.pathSegment('package_type', packageType)}'
+              '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
+              '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}'
+              '/restore',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'packagesRestorePackageVersionForUser',

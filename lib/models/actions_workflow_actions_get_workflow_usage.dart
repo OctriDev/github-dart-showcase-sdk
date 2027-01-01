@@ -3,10 +3,7 @@
 
 part of 'actions_workflow.dart';
 
-// actions_workflow domain models
-/// Optional object value serialized in the `UBUNTU` wire field.
 class WorkflowUsageBillableUBUNTU implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `total_ms` wire field.
   final int? totalMs;
 
   const WorkflowUsageBillableUBUNTU({this.totalMs});
@@ -27,9 +24,7 @@ class WorkflowUsageBillableUBUNTU implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `MACOS` wire field.
 class WorkflowUsageBillableMACOS implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `total_ms` wire field.
   final int? totalMs;
 
   const WorkflowUsageBillableMACOS({this.totalMs});
@@ -50,9 +45,7 @@ class WorkflowUsageBillableMACOS implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `WINDOWS` wire field.
 class WorkflowUsageBillableWINDOWS implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `total_ms` wire field.
   final int? totalMs;
 
   const WorkflowUsageBillableWINDOWS({this.totalMs});
@@ -74,13 +67,9 @@ class WorkflowUsageBillableWINDOWS implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `billable` wire field.
 class WorkflowUsageBillable implements SdkJsonModel {
-  /// Optional object value serialized in the `UBUNTU` wire field.
   final WorkflowUsageBillableUBUNTU? ubuntu;
-  /// Optional object value serialized in the `MACOS` wire field.
   final WorkflowUsageBillableMACOS? macos;
-  /// Optional object value serialized in the `WINDOWS` wire field.
   final WorkflowUsageBillableWINDOWS? windows;
 
   const WorkflowUsageBillable({this.ubuntu, this.macos, this.windows});
@@ -121,7 +110,6 @@ class WorkflowUsageBillable implements SdkJsonModel {
 
 /// Workflow Usage
 class WorkflowUsage implements SdkJsonModel {
-  /// Required object value serialized in the `billable` wire field.
   final WorkflowUsageBillable billable;
 
   const WorkflowUsage({required this.billable});

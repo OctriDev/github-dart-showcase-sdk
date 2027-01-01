@@ -3,10 +3,7 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Typed representation of the `MemberEvent` API schema.
 class MemberEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `action` wire field.
   final String action;
   /// A GitHub user.
   final SimpleUser member;

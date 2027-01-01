@@ -3,7 +3,6 @@
 
 part of 'actions_nullable.dart';
 
-// actions_nullable domain models
 /// Provides details of a hosted runner image
 class NullableActionsHostedRunnerPoolImage implements SdkJsonModel {
   /// The ID of the image. Use this ID for the `image` parameter when creating a new larger runner.

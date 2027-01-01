@@ -3,8 +3,6 @@
 
 part of 'webhook_issues_transferred.dart';
 
-// webhook_issues_transferred domain models
-/// Required object value serialized in the `changes` wire field.
 class WebhookIssuesTransferredChanges implements SdkJsonModel {
   /// The [issue](https://docs.github.com/rest/issues/issues#get-an-issue) itself.
   final WebhookIssuesTransferredChangesNewIssue newIssue;
@@ -55,11 +53,8 @@ class WebhookIssuesTransferredChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookIssuesTransferred` API schema.
 class WebhookIssuesTransferred implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookIssuesTransferredAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhookIssuesTransferredChanges changes;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

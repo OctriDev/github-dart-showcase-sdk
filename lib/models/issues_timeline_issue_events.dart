@@ -3,269 +3,49 @@
 
 part of 'issues_timeline.dart';
 
-// issues_timeline domain models
 sealed class TimelineIssueEvents extends SdkUnion {
   const TimelineIssueEvents();
   factory TimelineIssueEvents.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = LabeledIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsLabeledEvent(value); }
-      } catch (_) {}
-      try {
-        final value = UnlabeledIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsUnlabeledEvent(value); }
-      } catch (_) {}
-      try {
-        final value = MilestonedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsMilestonedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = DemilestonedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsDemilestonedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = RenamedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsRenamedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = ReviewRequestedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsReviewRequestedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = ReviewRequestRemovedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsReviewRequestRemovedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = ReviewDismissedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsReviewDismissedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = LockedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsLockedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = AddedToProjectIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsAddedToProjectEvent(value); }
-      } catch (_) {}
-      try {
-        final value = MovedColumnInProjectIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsMovedColumnInProjectEvent(value); }
-      } catch (_) {}
-      try {
-        final value = RemovedFromProjectIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsRemovedFromProjectEvent(value); }
-      } catch (_) {}
-      try {
-        final value = ConvertedNoteToIssueIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsConvertedNoteToEvent(value); }
-      } catch (_) {}
-      try {
-        final value = TimelineCommentEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsCommentEvent(value); }
-      } catch (_) {}
-      try {
-        final value = TimelineCrossReferencedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsCrossReferencedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = TimelineCommittedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsCommittedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = TimelineReviewedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsReviewedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = TimelineLineCommentedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsLineCommentedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = TimelineCommitCommentedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsCommitCommentedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = TimelineAssignedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsAssignedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = TimelineUnassignedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsUnassignedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = StateChangeIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsStateChangeEvent(value); }
-      } catch (_) {}
-      try {
-        final value = IssueTypeAddedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsTypeAddedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = IssueTypeRemovedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsTypeRemovedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = IssueTypeChangedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsTypeChangedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = SubIssueAddedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsSubAddedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = SubIssueRemovedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsSubRemovedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = ParentIssueAddedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsParentAddedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = ParentIssueRemovedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsParentRemovedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = BlockedByAddedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsBlockedByAddedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = BlockedByRemovedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsBlockedByRemovedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = BlockingAddedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsBlockingAddedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = BlockingRemovedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsBlockingRemovedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = TimelineConnectedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsConnectedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = TimelineDisconnectedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TimelineIssueEventsDisconnectedEvent(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<TimelineIssueEvents>(json, [
+        () => TimelineIssueEventsLabeledEvent(LabeledIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsUnlabeledEvent(UnlabeledIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsMilestonedEvent(MilestonedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsDemilestonedEvent(DemilestonedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsRenamedEvent(RenamedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsReviewRequestedEvent(ReviewRequestedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsReviewRequestRemovedEvent(ReviewRequestRemovedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsReviewDismissedEvent(ReviewDismissedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsLockedEvent(LockedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsAddedToProjectEvent(AddedToProjectIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsMovedColumnInProjectEvent(MovedColumnInProjectIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsRemovedFromProjectEvent(RemovedFromProjectIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsConvertedNoteToEvent(ConvertedNoteToIssueIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsCommentEvent(TimelineCommentEvent.fromJson(json)),
+        () => TimelineIssueEventsCrossReferencedEvent(TimelineCrossReferencedEvent.fromJson(json)),
+        () => TimelineIssueEventsCommittedEvent(TimelineCommittedEvent.fromJson(json)),
+        () => TimelineIssueEventsReviewedEvent(TimelineReviewedEvent.fromJson(json)),
+        () => TimelineIssueEventsLineCommentedEvent(TimelineLineCommentedEvent.fromJson(json)),
+        () => TimelineIssueEventsCommitCommentedEvent(TimelineCommitCommentedEvent.fromJson(json)),
+        () => TimelineIssueEventsAssignedEvent(TimelineAssignedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsUnassignedEvent(TimelineUnassignedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsStateChangeEvent(StateChangeIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsTypeAddedEvent(IssueTypeAddedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsTypeRemovedEvent(IssueTypeRemovedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsTypeChangedEvent(IssueTypeChangedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsSubAddedEvent(SubIssueAddedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsSubRemovedEvent(SubIssueRemovedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsParentAddedEvent(ParentIssueAddedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsParentRemovedEvent(ParentIssueRemovedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsBlockedByAddedEvent(BlockedByAddedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsBlockedByRemovedEvent(BlockedByRemovedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsBlockingAddedEvent(BlockingAddedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsBlockingRemovedEvent(BlockingRemovedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsConnectedEvent(TimelineConnectedEvent.fromJson(json)),
+        () => TimelineIssueEventsDisconnectedEvent(TimelineDisconnectedEvent.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return TimelineIssueEventsLabeledEvent(LabeledIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsUnlabeledEvent(UnlabeledIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsMilestonedEvent(MilestonedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsDemilestonedEvent(DemilestonedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsRenamedEvent(RenamedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsReviewRequestedEvent(ReviewRequestedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsReviewRequestRemovedEvent(
-        ReviewRequestRemovedIssueEvent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsReviewDismissedEvent(ReviewDismissedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return TimelineIssueEventsLockedEvent(LockedIssueEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return TimelineIssueEventsAddedToProjectEvent(AddedToProjectIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsMovedColumnInProjectEvent(
-        MovedColumnInProjectIssueEvent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsRemovedFromProjectEvent(
-        RemovedFromProjectIssueEvent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsConvertedNoteToEvent(
-        ConvertedNoteToIssueIssueEvent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsCommentEvent(TimelineCommentEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsCrossReferencedEvent(
-        TimelineCrossReferencedEvent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsCommittedEvent(TimelineCommittedEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsReviewedEvent(TimelineReviewedEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsLineCommentedEvent(TimelineLineCommentedEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsCommitCommentedEvent(
-        TimelineCommitCommentedEvent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsAssignedEvent(TimelineAssignedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsUnassignedEvent(TimelineUnassignedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsStateChangeEvent(StateChangeIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsTypeAddedEvent(IssueTypeAddedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsTypeRemovedEvent(IssueTypeRemovedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsTypeChangedEvent(IssueTypeChangedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsSubAddedEvent(SubIssueAddedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsSubRemovedEvent(SubIssueRemovedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsParentAddedEvent(ParentIssueAddedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsParentRemovedEvent(ParentIssueRemovedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsBlockedByAddedEvent(BlockedByAddedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsBlockedByRemovedEvent(
-        BlockedByRemovedIssueEvent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsBlockingAddedEvent(BlockingAddedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsBlockingRemovedEvent(BlockingRemovedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsConnectedEvent(TimelineConnectedEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return TimelineIssueEventsDisconnectedEvent(TimelineDisconnectedEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for TimelineIssueEvents");
   }
 }
@@ -453,5 +233,29 @@ final class TimelineIssueEventsBlockedByAddedEvent extends TimelineIssueEvents {
 final class TimelineIssueEventsBlockedByRemovedEvent extends TimelineIssueEvents {
   final BlockedByRemovedIssueEvent value;
   const TimelineIssueEventsBlockedByRemovedEvent(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class TimelineIssueEventsBlockingAddedEvent extends TimelineIssueEvents {
+  final BlockingAddedIssueEvent value;
+  const TimelineIssueEventsBlockingAddedEvent(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class TimelineIssueEventsBlockingRemovedEvent extends TimelineIssueEvents {
+  final BlockingRemovedIssueEvent value;
+  const TimelineIssueEventsBlockingRemovedEvent(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class TimelineIssueEventsConnectedEvent extends TimelineIssueEvents {
+  final TimelineConnectedEvent value;
+  const TimelineIssueEventsConnectedEvent(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class TimelineIssueEventsDisconnectedEvent extends TimelineIssueEvents {
+  final TimelineDisconnectedEvent value;
+  const TimelineIssueEventsDisconnectedEvent(this.value);
   @override Object? toJson() => value.toJson();
 }

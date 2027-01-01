@@ -3,12 +3,8 @@
 
 part of 'webhook_projects_v2_status_update_edited.dart';
 
-// webhook_projects_v2_status_update_edited domain models
-/// Optional object value serialized in the `body` wire field.
 class WebhookProjectsV2StatusUpdateEditedChangesBody implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
-  /// Optional `string` value serialized in the `to` wire field.
   final String? to;
 
   const WebhookProjectsV2StatusUpdateEditedChangesBody({this.from, this.to});
@@ -36,11 +32,8 @@ class WebhookProjectsV2StatusUpdateEditedChangesBody implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `status` wire field.
 class WebhookProjectsV2StatusUpdateEditedChangesStatus implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `from` wire field.
   final WebhookProjectsV2StatusUpdateEditedChangesStatusFrom? from;
-  /// Optional enumerated value serialized in the `to` wire field.
   final WebhookProjectsV2StatusUpdateEditedChangesStatusTo? to;
 
   const WebhookProjectsV2StatusUpdateEditedChangesStatus({this.from, this.to});
@@ -73,11 +66,8 @@ class WebhookProjectsV2StatusUpdateEditedChangesStatus implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `start_date` wire field.
 class WebhookProjectsV2StatusUpdateEditedChangesStartDate implements SdkJsonModel {
-  /// Optional `date`-formatted value serialized in the `from` wire field.
   final String? from;
-  /// Optional `date`-formatted value serialized in the `to` wire field.
   final String? to;
 
   const WebhookProjectsV2StatusUpdateEditedChangesStartDate({this.from, this.to});
@@ -105,11 +95,8 @@ class WebhookProjectsV2StatusUpdateEditedChangesStartDate implements SdkJsonMode
   };
 }
 
-/// Optional object value serialized in the `target_date` wire field.
 class WebhookProjectsV2StatusUpdateEditedChangesTargetDate implements SdkJsonModel {
-  /// Optional `date`-formatted value serialized in the `from` wire field.
   final String? from;
-  /// Optional `date`-formatted value serialized in the `to` wire field.
   final String? to;
 
   const WebhookProjectsV2StatusUpdateEditedChangesTargetDate({this.from, this.to});
@@ -137,15 +124,10 @@ class WebhookProjectsV2StatusUpdateEditedChangesTargetDate implements SdkJsonMod
   };
 }
 
-/// Optional object value serialized in the `changes` wire field.
 class WebhookProjectsV2StatusUpdateEditedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `body` wire field.
   final WebhookProjectsV2StatusUpdateEditedChangesBody? body;
-  /// Optional object value serialized in the `status` wire field.
   final WebhookProjectsV2StatusUpdateEditedChangesStatus? status;
-  /// Optional object value serialized in the `start_date` wire field.
   final WebhookProjectsV2StatusUpdateEditedChangesStartDate? startDate;
-  /// Optional object value serialized in the `target_date` wire field.
   final WebhookProjectsV2StatusUpdateEditedChangesTargetDate? targetDate;
 
   const WebhookProjectsV2StatusUpdateEditedChanges({this.body, this.status, this.startDate, this.targetDate});
@@ -203,11 +185,8 @@ class WebhookProjectsV2StatusUpdateEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookProjectsV2StatusUpdateEdited` API schema.
 class WebhookProjectsV2StatusUpdateEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectsV2StatusUpdateEditedAction action;
-  /// Optional object value serialized in the `changes` wire field.
   final WebhookProjectsV2StatusUpdateEditedChanges? changes;
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,

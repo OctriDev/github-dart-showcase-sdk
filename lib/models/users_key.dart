@@ -3,24 +3,15 @@
 
 part of 'users.dart';
 
-// users domain models
 /// Key
 class Key implements SdkJsonModel {
-  /// Required `string` value serialized in the `key` wire field.
   final String key;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `boolean` value serialized in the `verified` wire field.
   final bool verified;
-  /// Required `boolean` value serialized in the `read_only` wire field.
   final bool readOnly;
-  /// Optional `date-time`-formatted value serialized in the `last_used` wire field.
   final String? lastUsed;
 
   const Key({

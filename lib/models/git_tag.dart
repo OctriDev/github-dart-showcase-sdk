@@ -3,14 +3,9 @@
 
 part of 'git.dart';
 
-// git domain models
-/// Required object value serialized in the `tagger` wire field.
 class GitTagTagger implements SdkJsonModel {
-  /// Required `string` value serialized in the `date` wire field.
   final String date;
-  /// Required `string` value serialized in the `email` wire field.
   final String email;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
 
   const GitTagTagger({required this.date, required this.email, required this.name});
@@ -41,13 +36,9 @@ class GitTagTagger implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `object` wire field.
 class GitTagObject implements SdkJsonModel {
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const GitTagObject({required this.sha, required this.type, required this.url});
@@ -80,21 +71,16 @@ class GitTagObject implements SdkJsonModel {
 
 /// Metadata for a Git tag
 class GitTag implements SdkJsonModel {
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// Name of the tag
   final String tag;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
   /// URL for the tag
   final String url;
   /// Message describing the purpose of the tag
   final String message;
-  /// Required object value serialized in the `tagger` wire field.
   final GitTagTagger tagger;
-  /// Required object value serialized in the `object` wire field.
   final GitTagObject object;
-  /// Optional object value serialized in the `verification` wire field.
   final Verification? verification;
 
   const GitTag({

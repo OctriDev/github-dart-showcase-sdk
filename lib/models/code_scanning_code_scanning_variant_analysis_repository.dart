@@ -3,7 +3,6 @@
 
 part of 'code_scanning_code_scanning_variant.dart';
 
-// code_scanning_code_scanning_variant domain models
 /// Repository Identifier
 class CodeScanningVariantAnalysisRepository implements SdkJsonModel {
   /// A unique identifier of the repository.
@@ -14,9 +13,7 @@ class CodeScanningVariantAnalysisRepository implements SdkJsonModel {
   final String fullName;
   /// Whether the repository is private.
   final bool private;
-  /// Required `integer` value serialized in the `stargazers_count` wire field.
   final int stargazersCount;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const CodeScanningVariantAnalysisRepository({

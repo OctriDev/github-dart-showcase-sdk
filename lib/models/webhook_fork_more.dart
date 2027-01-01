@@ -3,7 +3,6 @@
 
 part of 'webhook_fork.dart';
 
-// webhook_fork domain models
 /// A user forks a repository.
 class WebhookFork implements SdkJsonModel {
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

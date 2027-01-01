@@ -3,10 +3,7 @@
 
 part of 'webhook_page_build.dart';
 
-// webhook_page_build domain models
-/// Required object value serialized in the `error` wire field.
 class WebhookPageBuildBuildError implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String? message;
 
   const WebhookPageBuildBuildError({required this.message});
@@ -27,51 +24,28 @@ class WebhookPageBuildBuildError implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `pusher` wire field.
 class WebhookPageBuildBuildPusher implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookPageBuildBuildPusherType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookPageBuildBuildPusher({
@@ -235,21 +209,13 @@ class WebhookPageBuildBuildPusher implements SdkJsonModel {
 
 /// The [List GitHub Pages builds](https://docs.github.com/rest/pages/pages#list-github-pages-builds) itself.
 class WebhookPageBuildBuild implements SdkJsonModel {
-  /// Required `string` value serialized in the `commit` wire field.
   final String? commit;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `integer` value serialized in the `duration` wire field.
   final int duration;
-  /// Required object value serialized in the `error` wire field.
   final WebhookPageBuildBuildError error;
-  /// Required object value serialized in the `pusher` wire field.
   final WebhookPageBuildBuildPusher? pusher;
-  /// Required `string` value serialized in the `status` wire field.
   final String status;
-  /// Required `string` value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhookPageBuildBuild({
@@ -323,7 +289,6 @@ class WebhookPageBuildBuild implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookPageBuild` API schema.
 class WebhookPageBuild implements SdkJsonModel {
   /// The [List GitHub Pages builds](https://docs.github.com/rest/pages/pages#list-github-pages-builds) itself.
   final WebhookPageBuildBuild build;
@@ -331,7 +296,6 @@ class WebhookPageBuild implements SdkJsonModel {
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,

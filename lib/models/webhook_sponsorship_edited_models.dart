@@ -3,8 +3,6 @@
 
 part of 'webhook_sponsorship_edited.dart';
 
-// webhook_sponsorship_edited domain models
-/// Optional object value serialized in the `privacy_level` wire field.
 class WebhookSponsorshipEditedChangesPrivacyLevel implements SdkJsonModel {
   /// The `edited` event types include the details about the change when someone edits a sponsorship to change the
   /// privacy.
@@ -31,9 +29,7 @@ class WebhookSponsorshipEditedChangesPrivacyLevel implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `changes` wire field.
 class WebhookSponsorshipEditedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `privacy_level` wire field.
   final WebhookSponsorshipEditedChangesPrivacyLevel? privacyLevel;
 
   const WebhookSponsorshipEditedChanges({this.privacyLevel});
@@ -64,11 +60,8 @@ class WebhookSponsorshipEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookSponsorshipEdited` API schema.
 class WebhookSponsorshipEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookSponsorshipEditedAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhookSponsorshipEditedChanges changes;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -87,7 +80,6 @@ class WebhookSponsorshipEdited implements SdkJsonModel {
   final RepositoryWebhooks? repository;
   /// A GitHub user.
   final SimpleUser sender;
-  /// Required object value serialized in the `sponsorship` wire field.
   final WebhooksSponsorship sponsorship;
 
   const WebhookSponsorshipEdited({

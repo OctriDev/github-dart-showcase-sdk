@@ -3,7 +3,6 @@
 
 part of 'repository_rule_params.dart';
 
-// repository_rule_params domain models
 /// Require a fresh authentication before a pull request can be merged.
 class RepositoryRuleParamsProofOfPresence implements SdkJsonModel {
   /// The level of authentication required before a pull request can be merged.

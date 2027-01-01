@@ -3,7 +3,6 @@
 
 part of 'search.dart';
 
-// search domain models
 final class SearchUsersSort {
 
   final String value;
@@ -28,75 +27,40 @@ final class SearchUsersSort {
 
 /// User Search Result Item
 class UserSearchResultItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String avatarUrl;
-  /// Required `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `followers_url` wire field.
   final String followersUrl;
-  /// Required `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String subscriptionsUrl;
-  /// Required `uri`-formatted value serialized in the `organizations_url` wire field.
   final String organizationsUrl;
-  /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
-  /// Required `uri`-formatted value serialized in the `received_events_url` wire field.
   final String receivedEventsUrl;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `number` value serialized in the `score` wire field.
   final double score;
-  /// Required `string` value serialized in the `following_url` wire field.
   final String followingUrl;
-  /// Required `string` value serialized in the `gists_url` wire field.
   final String gistsUrl;
-  /// Required `string` value serialized in the `starred_url` wire field.
   final String starredUrl;
-  /// Required `string` value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Optional `integer` value serialized in the `public_repos` wire field.
   final int? publicRepos;
-  /// Optional `integer` value serialized in the `public_gists` wire field.
   final int? publicGists;
-  /// Optional `integer` value serialized in the `followers` wire field.
   final int? followers;
-  /// Optional `integer` value serialized in the `following` wire field.
   final int? following;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `bio` wire field.
   final String? bio;
-  /// Optional `email`-formatted value serialized in the `email` wire field.
   final String? email;
-  /// Optional `string` value serialized in the `location` wire field.
   final String? location;
-  /// Required `boolean` value serialized in the `site_admin` wire field.
   final bool siteAdmin;
-  /// Optional `boolean` value serialized in the `hireable` wire field.
   final bool? hireable;
-  /// Optional array value serialized in the `text_matches` wire field.
   final List<SearchResultTextMatchesItem>? textMatches;
-  /// Optional `string` value serialized in the `blog` wire field.
   final String? blog;
-  /// Optional `string` value serialized in the `company` wire field.
   final String? company;
-  /// Optional `date-time`-formatted value serialized in the `suspended_at` wire field.
   final String? suspendedAt;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const UserSearchResultItem({

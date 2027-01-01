@@ -3,10 +3,7 @@
 
 part of 'webhook_pull_request_edited.dart';
 
-// webhook_pull_request_edited domain models
-/// Required object value serialized in the `ref` wire field.
 class WebhookPullRequestEditedChangesBaseRef implements SdkJsonModel {
-  /// Required `string` value serialized in the `from` wire field.
   final String from;
 
   const WebhookPullRequestEditedChangesBaseRef({required this.from});
@@ -30,9 +27,7 @@ class WebhookPullRequestEditedChangesBaseRef implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `sha` wire field.
 class WebhookPullRequestEditedChangesBaseSha implements SdkJsonModel {
-  /// Required `string` value serialized in the `from` wire field.
   final String from;
 
   const WebhookPullRequestEditedChangesBaseSha({required this.from});
@@ -56,11 +51,8 @@ class WebhookPullRequestEditedChangesBaseSha implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `base` wire field.
 class WebhookPullRequestEditedChangesBase implements SdkJsonModel {
-  /// Required object value serialized in the `ref` wire field.
   final WebhookPullRequestEditedChangesBaseRef ref;
-  /// Required object value serialized in the `sha` wire field.
   final WebhookPullRequestEditedChangesBaseSha sha;
 
   const WebhookPullRequestEditedChangesBase({required this.ref, required this.sha});
@@ -97,7 +89,6 @@ class WebhookPullRequestEditedChangesBase implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `body` wire field.
 class WebhookPullRequestEditedChangesBody implements SdkJsonModel {
   /// The previous version of the body if the action was `edited`.
   final String from;
@@ -123,7 +114,6 @@ class WebhookPullRequestEditedChangesBody implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `title` wire field.
 class WebhookPullRequestEditedChangesTitle implements SdkJsonModel {
   /// The previous version of the title if the action was `edited`.
   final String from;
@@ -151,11 +141,8 @@ class WebhookPullRequestEditedChangesTitle implements SdkJsonModel {
 
 /// The changes to the comment if the action was `edited`.
 class WebhookPullRequestEditedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `base` wire field.
   final WebhookPullRequestEditedChangesBase? base;
-  /// Optional object value serialized in the `body` wire field.
   final WebhookPullRequestEditedChangesBody? body;
-  /// Optional object value serialized in the `title` wire field.
   final WebhookPullRequestEditedChangesTitle? title;
 
   const WebhookPullRequestEditedChanges({this.base, this.body, this.title});
@@ -197,9 +184,7 @@ class WebhookPullRequestEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookPullRequestEdited` API schema.
 class WebhookPullRequestEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookPullRequestEditedAction action;
   /// The changes to the comment if the action was `edited`.
   final WebhookPullRequestEditedChanges changes;
@@ -217,7 +202,6 @@ class WebhookPullRequestEdited implements SdkJsonModel {
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
-  /// Required API value serialized in the `pull_request` wire field.
   final PullRequestWebhook pullRequest;
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.

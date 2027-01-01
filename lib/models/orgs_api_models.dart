@@ -3,7 +3,6 @@
 
 part of 'orgs_api.dart';
 
-// orgs_api domain models
 final class ApiInsightsGetRouteStatsByActorActorType {
 
   final String value;

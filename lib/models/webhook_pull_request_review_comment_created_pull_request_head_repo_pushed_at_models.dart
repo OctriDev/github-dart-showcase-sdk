@@ -3,7 +3,6 @@
 
 part of 'webhook_pull_request_review_comment_created_pull_request_head_repo_pushed_at.dart';
 
-// webhook_pull_request_review_comment_created_pull_request_head_repo_pushed_at domain models
 sealed class WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPushedAt extends SdkUnion {
   const WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPushedAt();
   factory WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoPushedAt.fromJson(Object? json) {

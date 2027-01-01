@@ -3,7 +3,6 @@
 
 part of 'issues_issues.dart';
 
-// issues_issues domain models
 sealed class IssuesUpdateBodyMilestone extends SdkUnion {
   const IssuesUpdateBodyMilestone();
   factory IssuesUpdateBodyMilestone.fromJson(Object? json) {

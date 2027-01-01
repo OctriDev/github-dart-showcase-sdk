@@ -3,7 +3,6 @@
 
 part of 'orgs_organization.dart';
 
-// orgs_organization domain models
 /// The GitHub App installation that was registered.
 class OrganizationExternalPropertyInstallationInstallation implements SdkJsonModel {
   /// The unique identifier of the GitHub App installation.

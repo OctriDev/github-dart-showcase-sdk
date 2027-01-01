@@ -3,7 +3,6 @@
 
 part of 'webhooks_code_scanning.dart';
 
-// webhooks_code_scanning domain models
 // WebhooksCodeScanningCommitOid = String
 
 // WebhooksCodeScanningRef = String

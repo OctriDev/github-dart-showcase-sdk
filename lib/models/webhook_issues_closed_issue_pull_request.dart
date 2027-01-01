@@ -3,18 +3,11 @@
 
 part of 'webhook_issues_closed.dart';
 
-// webhook_issues_closed domain models
-/// Optional object value serialized in the `pull_request` wire field.
 class WebhookIssuesClosedIssuePullRequest implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `diff_url` wire field.
   final String? diffUrl;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `date-time`-formatted value serialized in the `merged_at` wire field.
   final String? mergedAt;
-  /// Optional `uri`-formatted value serialized in the `patch_url` wire field.
   final String? patchUrl;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
   const WebhookIssuesClosedIssuePullRequest({this.diffUrl, this.htmlUrl, this.mergedAt, this.patchUrl, this.url});
@@ -60,27 +53,16 @@ class WebhookIssuesClosedIssuePullRequest implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `reactions` wire field.
 class WebhookIssuesClosedIssueReactions implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `+1` wire field.
   final int? plus1;
-  /// Optional `integer` value serialized in the `-1` wire field.
   final int? minus1;
-  /// Optional `integer` value serialized in the `confused` wire field.
   final int? confused;
-  /// Optional `integer` value serialized in the `eyes` wire field.
   final int? eyes;
-  /// Optional `integer` value serialized in the `heart` wire field.
   final int? heart;
-  /// Optional `integer` value serialized in the `hooray` wire field.
   final int? hooray;
-  /// Optional `integer` value serialized in the `laugh` wire field.
   final int? laugh;
-  /// Optional `integer` value serialized in the `rocket` wire field.
   final int? rocket;
-  /// Optional `integer` value serialized in the `total_count` wire field.
   final int? totalCount;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
 
   const WebhookIssuesClosedIssueReactions({
@@ -162,45 +144,25 @@ class WebhookIssuesClosedIssueReactions implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `user` wire field.
 class WebhookIssuesClosedIssueUser implements SdkJsonModel {
-  /// Optional `string` value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `string` value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `string` value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `string` value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `string` value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `int64`-formatted value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `login` wire field.
   final String? login;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `string` value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `string` value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `string` value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `string` value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `string` value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional `string` value serialized in the `type` wire field.
   final String? type;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookIssuesClosedIssueUser({

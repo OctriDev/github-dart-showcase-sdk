@@ -3,24 +3,18 @@
 
 part of 'webhooks_label.dart';
 
-// webhooks_label domain models
-/// Typed representation of the `WebhooksLabel` API schema.
 class WebhooksLabel implements SdkJsonModel {
   /// 6-character hex code, without the leading #, identifying the color
   final String color;
-  /// Required `boolean` value serialized in the `default` wire field.
   final bool default_;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// Timestamp indicating when the label was archived, or `null` if it has not been archived.
   final String? archivedAt;
   /// The user who archived the label, or `null` if it has not been archived.
   final SimpleUser? archivedBy;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
   /// The name of the label.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// URL for the label
   final String url;
@@ -97,23 +91,18 @@ class WebhooksLabel implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhooksLabelArchived` API schema.
 class WebhooksLabelArchived implements SdkJsonModel {
   /// 6-character hex code, without the leading #, identifying the color
   final String color;
-  /// Required `boolean` value serialized in the `default` wire field.
   final bool default_;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// Timestamp indicating when the label was archived.
   final String archivedAt;
   /// The user who archived the label.
   final SimpleUser archivedBy;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
   /// The name of the label.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// URL for the label
   final String url;
@@ -193,23 +182,18 @@ class WebhooksLabelArchived implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhooksLabelUnarchived` API schema.
 class WebhooksLabelUnarchived implements SdkJsonModel {
   /// 6-character hex code, without the leading #, identifying the color
   final String color;
-  /// Required `boolean` value serialized in the `default` wire field.
   final bool default_;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// Timestamp indicating when the label was archived. This is `null` after the label is unarchived.
   final String? archivedAt;
   /// The user who archived the label. This is `null` after the label is unarchived.
   final SimpleUser? archivedBy;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
   /// The name of the label.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// URL for the label
   final String url;

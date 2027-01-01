@@ -3,8 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_push.dart';
 
-// secret_scanning_secret_scanning_push domain models
-/// Typed representation of the `SecretScanningPushProtectionBypass` API schema.
 class SecretScanningPushProtectionBypass implements SdkJsonModel {
   /// The reason for bypassing push protection.
   final SecretScanningPushProtectionBypassReason? reason;

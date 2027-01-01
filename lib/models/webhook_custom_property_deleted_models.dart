@@ -3,8 +3,6 @@
 
 part of 'webhook_custom_property_deleted.dart';
 
-// webhook_custom_property_deleted domain models
-/// Required object value serialized in the `definition` wire field.
 class WebhookCustomPropertyDeletedDefinition implements SdkJsonModel {
   /// The name of the property that was deleted.
   final String propertyName;
@@ -30,11 +28,8 @@ class WebhookCustomPropertyDeletedDefinition implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookCustomPropertyDeleted` API schema.
 class WebhookCustomPropertyDeleted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookCustomPropertyDeletedAction action;
-  /// Required object value serialized in the `definition` wire field.
   final WebhookCustomPropertyDeletedDefinition definition;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

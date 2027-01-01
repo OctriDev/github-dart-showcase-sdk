@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Required enumerated value serialized in the `events[]` wire field.
 final class WebhooksIssuePerformedViaGithubAppEventsItem {
 
   final String value;
@@ -73,7 +72,6 @@ final class WebhooksIssuePerformedViaGithubAppEventsItem {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhooksIssuePerformedViaGithubAppOwnerType {
 
   final String value;
@@ -98,7 +96,6 @@ final class WebhooksIssuePerformedViaGithubAppOwnerType {
 
 }
 
-/// Optional enumerated value serialized in the `actions` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsActions {
 
   final String value;
@@ -123,7 +120,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsActions {
 
 }
 
-/// Optional enumerated value serialized in the `administration` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsAdministration {
 
   final String value;
@@ -148,7 +144,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsAdministration {
 
 }
 
-/// Optional enumerated value serialized in the `checks` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsChecks {
 
   final String value;
@@ -173,7 +168,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsChecks {
 
 }
 
-/// Optional enumerated value serialized in the `content_references` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsContentReferences {
 
   final String value;
@@ -198,7 +192,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsContentReferences {
 
 }
 
-/// Optional enumerated value serialized in the `contents` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsContents {
 
   final String value;
@@ -223,7 +216,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsContents {
 
 }
 
-/// Optional enumerated value serialized in the `deployments` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsDeployments {
 
   final String value;
@@ -248,7 +240,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsDeployments {
 
 }
 
-/// Optional enumerated value serialized in the `discussions` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsDiscussions {
 
   final String value;
@@ -273,7 +264,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsDiscussions {
 
 }
 
-/// Optional enumerated value serialized in the `emails` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsEmails {
 
   final String value;
@@ -298,7 +288,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsEmails {
 
 }
 
-/// Optional enumerated value serialized in the `environments` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsEnvironments {
 
   final String value;

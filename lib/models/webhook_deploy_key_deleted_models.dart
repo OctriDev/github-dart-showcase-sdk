@@ -3,10 +3,7 @@
 
 part of 'webhook_deploy_key_deleted.dart';
 
-// webhook_deploy_key_deleted domain models
-/// Typed representation of the `WebhookDeployKeyDeleted` API schema.
 class WebhookDeployKeyDeleted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDeployKeyDeletedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

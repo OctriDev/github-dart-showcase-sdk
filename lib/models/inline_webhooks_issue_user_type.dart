@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhooksIssueUserType {
 
   final String value;
@@ -28,7 +27,6 @@ final class WebhooksIssueUserType {
 
 }
 
-/// Required enumerated value serialized in the `active_lock_reason` wire field.
 final class WebhooksIssue2ActiveLockReason {
 
   final String value;
@@ -52,7 +50,6 @@ final class WebhooksIssue2ActiveLockReason {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhooksIssue2AssigneeType {
 
   final String value;
@@ -75,7 +72,6 @@ final class WebhooksIssue2AssigneeType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhooksIssue2AssigneesItemType {
 
   final String value;
@@ -126,7 +122,6 @@ final class WebhooksIssue2AuthorAssociation {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhooksIssue2MilestoneCreatorType {
 
   final String value;
@@ -171,7 +166,6 @@ final class WebhooksIssue2MilestoneState {
 
 }
 
-/// Required enumerated value serialized in the `events[]` wire field.
 final class WebhooksIssue2PerformedViaGithubAppEventsItem {
 
   final String value;
@@ -239,7 +233,6 @@ final class WebhooksIssue2PerformedViaGithubAppEventsItem {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhooksIssue2PerformedViaGithubAppOwnerType {
 
   final String value;
@@ -264,7 +257,6 @@ final class WebhooksIssue2PerformedViaGithubAppOwnerType {
 
 }
 
-/// Optional enumerated value serialized in the `actions` wire field.
 final class WebhooksIssue2PerformedViaGithubAppPermissionsActions {
 
   final String value;
@@ -284,6 +276,30 @@ final class WebhooksIssue2PerformedViaGithubAppPermissionsActions {
   @override
   bool operator ==(Object other) =>
     other is WebhooksIssue2PerformedViaGithubAppPermissionsActions && other.value == value;
+
+  @override int get hashCode => value.hashCode;
+
+}
+
+final class WebhooksIssue2PerformedViaGithubAppPermissionsAdministration {
+
+  final String value;
+
+  const WebhooksIssue2PerformedViaGithubAppPermissionsAdministration._(this.value);
+
+  factory WebhooksIssue2PerformedViaGithubAppPermissionsAdministration.fromJson(String value) =>
+    WebhooksIssue2PerformedViaGithubAppPermissionsAdministration._(value);
+
+  static const read = WebhooksIssue2PerformedViaGithubAppPermissionsAdministration._('read');
+  static const write = WebhooksIssue2PerformedViaGithubAppPermissionsAdministration._('write');
+
+  String toJson() => value;
+
+  @override String toString() => value.toString();
+
+  @override
+  bool operator ==(Object other) =>
+    other is WebhooksIssue2PerformedViaGithubAppPermissionsAdministration && other.value == value;
 
   @override int get hashCode => value.hashCode;
 

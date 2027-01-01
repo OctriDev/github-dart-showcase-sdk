@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestMergedByType {
 
   final String value;
@@ -30,7 +29,6 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestMergedByType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType {
 
   final String value;
@@ -82,7 +80,6 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState {
 
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy {
 
   final String value;
@@ -108,7 +105,6 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParen
 
 }
 
-/// Optional enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy {
 
   final String value;
@@ -158,7 +154,6 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestState {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestUserType {
 
   final String value;
@@ -185,7 +180,6 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestUserType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemUserType {
 
   final String value;
@@ -212,7 +206,6 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemU
 
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamParentPrivacy {
 
   final String value;
@@ -239,7 +232,6 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemT
 
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemTeamPrivacy {
 
   final String value;
@@ -265,7 +257,6 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItemT
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookPullRequestClosedAction {
 
   final String value;
@@ -286,7 +277,6 @@ final class WebhookPullRequestClosedAction {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookPullRequestConvertedToDraftAction {
 
   final String value;
@@ -303,6 +293,26 @@ final class WebhookPullRequestConvertedToDraftAction {
   @override String toString() => value.toString();
 
   @override bool operator ==(Object other) => other is WebhookPullRequestConvertedToDraftAction && other.value == value;
+
+  @override int get hashCode => value.hashCode;
+
+}
+
+final class WebhookPullRequestDemilestonedAction {
+
+  final String value;
+
+  const WebhookPullRequestDemilestonedAction._(this.value);
+
+  factory WebhookPullRequestDemilestonedAction.fromJson(String value) => WebhookPullRequestDemilestonedAction._(value);
+
+  static const demilestoned = WebhookPullRequestDemilestonedAction._('demilestoned');
+
+  String toJson() => value;
+
+  @override String toString() => value.toString();
+
+  @override bool operator ==(Object other) => other is WebhookPullRequestDemilestonedAction && other.value == value;
 
   @override int get hashCode => value.hashCode;
 

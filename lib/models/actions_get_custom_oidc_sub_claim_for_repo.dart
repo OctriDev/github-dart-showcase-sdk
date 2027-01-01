@@ -3,7 +3,6 @@
 
 part of 'actions.dart';
 
-// actions domain models
 /// Actions OIDC subject customization for a repository
 class OidcCustomSubRepo implements SdkJsonModel {
   /// Whether to use the default template or not. If `true`, the `include_claim_keys` field is ignored.

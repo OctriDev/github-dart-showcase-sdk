@@ -3,7 +3,6 @@
 
 part of 'webhook_issues_field_added_changes_issue_field_value_from_value.dart';
 
-// webhook_issues_field_added_changes_issue_field_value_from_value domain models
 sealed class WebhookIssuesFieldAddedChangesIssueFieldValueFromValue extends SdkUnion {
   const WebhookIssuesFieldAddedChangesIssueFieldValueFromValue();
   factory WebhookIssuesFieldAddedChangesIssueFieldValueFromValue.fromJson(Object? json) {

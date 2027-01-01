@@ -3,5 +3,4 @@
 
 part of 'teams.dart';
 
-// teams domain models
 // LdapDn = String

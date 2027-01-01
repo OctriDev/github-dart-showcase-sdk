@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleCommitterEmailPatternParameters implements SdkJsonModel {
   /// How this rule appears when configuring it.
   final String? name;
@@ -68,9 +66,7 @@ class RepositoryRuleCommitterEmailPatternParameters implements SdkJsonModel {
 
 /// Parameters to be used for the committer_email_pattern rule
 class RepositoryRuleCommitterEmailPattern implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCommitterEmailPatternType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCommitterEmailPatternParameters? parameters;
 
   const RepositoryRuleCommitterEmailPattern({required this.type, this.parameters});

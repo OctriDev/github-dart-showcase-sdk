@@ -3,7 +3,6 @@
 
 part of 'campaigns.dart';
 
-// campaigns domain models
 final class CampaignsListOrgCampaignsSort {
 
   final String value;
@@ -49,7 +48,6 @@ final class CampaignState {
 
 }
 
-/// Optional object value serialized in the `alert_stats` wire field.
 class CampaignSummaryAlertStats implements SdkJsonModel {
   /// The number of open alerts
   final int openCount;
@@ -113,7 +111,6 @@ class CampaignSummary implements SdkJsonModel {
   final CampaignState state;
   /// The contact link of the campaign.
   final String? contactLink;
-  /// Optional object value serialized in the `alert_stats` wire field.
   final CampaignSummaryAlertStats? alertStats;
 
   const CampaignSummary({

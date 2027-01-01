@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 /// An item belonging to a project
 class ProjectsV2Item implements SdkJsonModel {
   /// The unique identifier of the project item.

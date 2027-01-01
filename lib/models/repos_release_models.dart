@@ -3,32 +3,21 @@
 
 part of 'repos_release.dart';
 
-// repos_release domain models
 /// A release.
 class Release implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `assets_url` wire field.
   final String assetsUrl;
-  /// Required `string` value serialized in the `upload_url` wire field.
   final String uploadUrl;
-  /// Required `uri`-formatted value serialized in the `tarball_url` wire field.
   final String? tarballUrl;
-  /// Required `uri`-formatted value serialized in the `zipball_url` wire field.
   final String? zipballUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// The name of the tag.
   final String tagName;
   /// Specifies the commitish value that determines where the Git tag is created from.
   final String targetCommitish;
-  /// Required `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `body` wire field.
   final String? body;
   /// true to create a draft (unpublished) release, false to create a published one.
   final bool draft;
@@ -36,25 +25,17 @@ class Release implements SdkJsonModel {
   final bool prerelease;
   /// Whether or not the release is immutable.
   final bool? immutable;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `published_at` wire field.
   final String? publishedAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
   /// A GitHub user.
   final SimpleUser author;
-  /// Required array value serialized in the `assets` wire field.
   final List<ReleaseAsset> assets;
-  /// Optional `string` value serialized in the `body_html` wire field.
   final String? bodyHtml;
-  /// Optional `string` value serialized in the `body_text` wire field.
   final String? bodyText;
-  /// Optional `integer` value serialized in the `mentions_count` wire field.
   final int? mentionsCount;
   /// The URL of the release discussion.
   final String? discussionUrl;
-  /// Optional object value serialized in the `reactions` wire field.
   final ReactionRollup? reactions;
 
   const Release({

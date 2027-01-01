@@ -3,7 +3,6 @@
 
 part of 'copilot_spaces.dart';
 
-// copilot_spaces domain models
 /// A resource attached to a Copilot Space.
 class CopilotSpaceResource implements SdkJsonModel {
   /// The unique identifier of the resource.

@@ -3,7 +3,6 @@
 
 part of 'users.dart';
 
-// users domain models
 class UsersDeleteAttestationsBulkBodyWithSubjectDigests implements SdkJsonModel {
   /// List of subject digests associated with the artifact attestations to delete.
   final List<String> subjectDigests;
@@ -64,29 +63,16 @@ sealed class UsersDeleteAttestationsBulkBody extends SdkUnion {
   const UsersDeleteAttestationsBulkBody();
   factory UsersDeleteAttestationsBulkBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = UsersDeleteAttestationsBulkBodyWithSubjectDigests.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return UsersDeleteAttestationsBulkBodyWithSubjectDigestsModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = UsersDeleteAttestationsBulkBodyWithAttestationIds.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return UsersDeleteAttestationsBulkBodyWithAttestationIdsModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<UsersDeleteAttestationsBulkBody>(json, [
+        () => UsersDeleteAttestationsBulkBodyWithSubjectDigestsModel(
+          UsersDeleteAttestationsBulkBodyWithSubjectDigests.fromJson(json)
+        ),
+        () => UsersDeleteAttestationsBulkBodyWithAttestationIdsModel(
+          UsersDeleteAttestationsBulkBodyWithAttestationIds.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return UsersDeleteAttestationsBulkBodyWithSubjectDigestsModel(
-        UsersDeleteAttestationsBulkBodyWithSubjectDigests.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return UsersDeleteAttestationsBulkBodyWithAttestationIdsModel(
-        UsersDeleteAttestationsBulkBodyWithAttestationIds.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for UsersDeleteAttestationsBulkBody");
   }
 }

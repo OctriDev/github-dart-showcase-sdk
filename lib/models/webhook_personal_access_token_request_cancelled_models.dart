@@ -3,10 +3,7 @@
 
 part of 'webhook_personal_access_token_request_cancelled.dart';
 
-// webhook_personal_access_token_request_cancelled domain models
-/// Typed representation of the `WebhookPersonalAccessTokenRequestCancelled` API schema.
 class WebhookPersonalAccessTokenRequestCancelled implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookPersonalAccessTokenRequestCancelledAction action;
   /// Details of a Personal Access Token Request.
   final PersonalAccessTokenRequest personalAccessTokenRequest;

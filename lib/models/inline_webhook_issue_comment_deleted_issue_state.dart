@@ -26,7 +26,6 @@ final class WebhookIssueCommentDeletedIssueState {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookIssueCommentEditedAction {
 
   final String value;
@@ -47,7 +46,6 @@ final class WebhookIssueCommentEditedAction {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookIssueCommentEditedIssueAssigneeType {
 
   final String value;
@@ -95,7 +93,6 @@ final class WebhookIssueCommentEditedIssueState {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookIssueCommentPinnedAction {
 
   final String value;
@@ -116,7 +113,6 @@ final class WebhookIssueCommentPinnedAction {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookIssueCommentPinnedIssueAssigneeType {
 
   final String value;
@@ -164,7 +160,6 @@ final class WebhookIssueCommentPinnedIssueState {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookIssueCommentUnpinnedAction {
 
   final String value;
@@ -185,7 +180,6 @@ final class WebhookIssueCommentUnpinnedAction {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookIssueCommentUnpinnedIssueAssigneeType {
 
   final String value;
@@ -234,7 +228,6 @@ final class WebhookIssueCommentUnpinnedIssueState {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookIssueDependenciesBlockedByAddedAction {
 
   final String value;
@@ -257,7 +250,6 @@ final class WebhookIssueDependenciesBlockedByAddedAction {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookIssueDependenciesBlockedByRemovedAction {
 
   final String value;
@@ -280,7 +272,6 @@ final class WebhookIssueDependenciesBlockedByRemovedAction {
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookIssueDependenciesBlockingAddedAction {
 
   final String value;

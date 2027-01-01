@@ -3,7 +3,6 @@
 
 part of 'webhook_pull_request_review_request_removed.dart';
 
-// webhook_pull_request_review_request_removed domain models
 /// Groups of organization members that gives permissions on specified repositories.
 class WebhookPullRequestReviewRequestRemovedWithRequestedTeamRequestedTeam implements SdkJsonModel {
   final bool? deleted;
@@ -276,29 +275,16 @@ sealed class WebhookPullRequestReviewRequestRemoved extends SdkUnion {
   const WebhookPullRequestReviewRequestRemoved();
   factory WebhookPullRequestReviewRequestRemoved.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = WebhookPullRequestReviewRequestRemovedWithRequestedReviewer.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return WebhookPullRequestReviewRequestRemovedWithRequestedReviewerModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = WebhookPullRequestReviewRequestRemovedWithRequestedTeam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return WebhookPullRequestReviewRequestRemovedWithRequestedTeamModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<WebhookPullRequestReviewRequestRemoved>(json, [
+        () => WebhookPullRequestReviewRequestRemovedWithRequestedReviewerModel(
+          WebhookPullRequestReviewRequestRemovedWithRequestedReviewer.fromJson(json)
+        ),
+        () => WebhookPullRequestReviewRequestRemovedWithRequestedTeamModel(
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeam.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return WebhookPullRequestReviewRequestRemovedWithRequestedReviewerModel(
-        WebhookPullRequestReviewRequestRemovedWithRequestedReviewer.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return WebhookPullRequestReviewRequestRemovedWithRequestedTeamModel(
-        WebhookPullRequestReviewRequestRemovedWithRequestedTeam.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for WebhookPullRequestReviewRequestRemoved");
   }
 }

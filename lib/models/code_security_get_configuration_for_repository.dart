@@ -3,7 +3,6 @@
 
 part of 'code_security.dart';
 
-// code_security domain models
 /// Code security configuration associated with a repository and attachment status
 class CodeSecurityConfigurationForRepository implements SdkJsonModel {
   /// The attachment status of the code security configuration on the repository.

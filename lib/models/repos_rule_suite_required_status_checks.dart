@@ -3,7 +3,6 @@
 
 part of 'repos_rule.dart';
 
-// repos_rule domain models
 /// The GitHub App associated with the status check.
 class RuleSuiteRequiredStatusChecksChecksItemApp implements SdkJsonModel {
   /// The unique identifier of the GitHub App.
@@ -42,7 +41,6 @@ class RuleSuiteRequiredStatusChecksChecksItemApp implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `checks[]` wire field.
 class RuleSuiteRequiredStatusChecksChecksItem implements SdkJsonModel {
   /// The unique identifier of the status check.
   final int? id;
@@ -104,7 +102,6 @@ class RuleSuiteRequiredStatusChecksChecksItem implements SdkJsonModel {
 class RuleSuiteRequiredStatusChecks implements SdkJsonModel {
   /// The status checks associated with the rule evaluation.
   final List<RuleSuiteRequiredStatusChecksChecksItem>? checks;
-  /// Optional enumerated value serialized in the `rule_type` wire field.
   final RuleSuiteRequiredStatusChecksRuleType? ruleType;
 
   const RuleSuiteRequiredStatusChecks({this.checks, this.ruleType});

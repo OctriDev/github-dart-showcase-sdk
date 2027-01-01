@@ -3,12 +3,8 @@
 
 part of 'repos.dart';
 
-// repos domain models
-/// Typed representation of the `ParticipationStats` API schema.
 class ParticipationStats implements SdkJsonModel {
-  /// Required array value serialized in the `all` wire field.
   final List<int> all;
-  /// Required array value serialized in the `owner` wire field.
   final List<int> owner;
 
   const ParticipationStats({required this.all, required this.owner});

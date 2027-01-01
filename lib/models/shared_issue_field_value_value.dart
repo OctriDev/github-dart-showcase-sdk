@@ -3,7 +3,6 @@
 
 part of 'shared_issue.dart';
 
-// shared_issue domain models
 sealed class IssueFieldValueValue extends SdkUnion {
   const IssueFieldValueValue();
   factory IssueFieldValueValue.fromJson(Object? json) {

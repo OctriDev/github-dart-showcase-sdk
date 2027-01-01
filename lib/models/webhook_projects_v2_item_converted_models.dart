@@ -3,12 +3,8 @@
 
 part of 'webhook_projects_v2_item_converted.dart';
 
-// webhook_projects_v2_item_converted domain models
-/// Optional object value serialized in the `content_type` wire field.
 class WebhookProjectsV2ItemConvertedChangesContentType implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
-  /// Optional `string` value serialized in the `to` wire field.
   final String? to;
 
   const WebhookProjectsV2ItemConvertedChangesContentType({this.from, this.to});
@@ -36,9 +32,7 @@ class WebhookProjectsV2ItemConvertedChangesContentType implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `changes` wire field.
 class WebhookProjectsV2ItemConvertedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `content_type` wire field.
   final WebhookProjectsV2ItemConvertedChangesContentType? contentType;
 
   const WebhookProjectsV2ItemConvertedChanges({this.contentType});
@@ -69,11 +63,8 @@ class WebhookProjectsV2ItemConvertedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookProjectsV2ItemConverted` API schema.
 class WebhookProjectsV2ItemConverted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectsV2ItemConvertedAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhookProjectsV2ItemConvertedChanges changes;
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,

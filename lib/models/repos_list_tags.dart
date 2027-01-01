@@ -3,12 +3,8 @@
 
 part of 'repos.dart';
 
-// repos domain models
-/// Required object value serialized in the `commit` wire field.
 class TagCommit implements SdkJsonModel {
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const TagCommit({required this.sha, required this.url});
@@ -34,15 +30,10 @@ class TagCommit implements SdkJsonModel {
 
 /// Tag
 class Tag implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required object value serialized in the `commit` wire field.
   final TagCommit commit;
-  /// Required `uri`-formatted value serialized in the `zipball_url` wire field.
   final String zipballUrl;
-  /// Required `uri`-formatted value serialized in the `tarball_url` wire field.
   final String tarballUrl;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
 
   const Tag({

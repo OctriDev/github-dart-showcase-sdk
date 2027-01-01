@@ -3,52 +3,29 @@
 
 part of 'repos_contributor.dart';
 
-// repos_contributor domain models
 /// Contributor
 class Contributor implements SdkJsonModel {
-  /// Optional `string` value serialized in the `login` wire field.
   final String? login;
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `string` value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `string` value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `string` value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Required `integer` value serialized in the `contributions` wire field.
   final int contributions;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const Contributor({
@@ -210,15 +187,10 @@ class Contributor implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `weeks[]` wire field.
 class ContributorActivityWeeksItem implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `w` wire field.
   final int? w;
-  /// Optional `integer` value serialized in the `a` wire field.
   final int? a;
-  /// Optional `integer` value serialized in the `d` wire field.
   final int? d;
-  /// Optional `integer` value serialized in the `c` wire field.
   final int? c;
 
   const ContributorActivityWeeksItem({this.w, this.a, this.d, this.c});
@@ -258,9 +230,7 @@ class ContributorActivityWeeksItem implements SdkJsonModel {
 class ContributorActivity implements SdkJsonModel {
   /// A GitHub user.
   final NullableSimpleUser? author;
-  /// Required `integer` value serialized in the `total` wire field.
   final int total;
-  /// Required array value serialized in the `weeks` wire field.
   final List<ContributorActivityWeeksItem> weeks;
 
   const ContributorActivity({required this.author, required this.total, required this.weeks});

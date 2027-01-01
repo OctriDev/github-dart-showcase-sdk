@@ -3,8 +3,6 @@
 
 part of 'repos.dart';
 
-// repos domain models
-/// Required object value serialized in the `errors[]` wire field.
 class CodeownersErrorsErrorsItem implements SdkJsonModel {
   /// The line number where this errors occurs.
   final int line;
@@ -84,7 +82,6 @@ class CodeownersErrorsErrorsItem implements SdkJsonModel {
 
 /// A list of errors found in a repo's CODEOWNERS file
 class CodeownersErrors implements SdkJsonModel {
-  /// Required array value serialized in the `errors` wire field.
   final List<CodeownersErrorsErrorsItem> errors;
 
   const CodeownersErrors({required this.errors});

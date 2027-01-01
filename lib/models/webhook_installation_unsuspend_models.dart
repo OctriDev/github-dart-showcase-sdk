@@ -3,10 +3,7 @@
 
 part of 'webhook_installation_unsuspend.dart';
 
-// webhook_installation_unsuspend domain models
-/// Typed representation of the `WebhookInstallationUnsuspend` API schema.
 class WebhookInstallationUnsuspend implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookInstallationUnsuspendAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -22,7 +19,6 @@ class WebhookInstallationUnsuspend implements SdkJsonModel {
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks? repository;
-  /// Optional API value serialized in the `requester` wire field.
   final dynamic requester;
   /// A GitHub user.
   final SimpleUser sender;

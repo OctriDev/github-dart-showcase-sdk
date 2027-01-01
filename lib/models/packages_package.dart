@@ -3,30 +3,23 @@
 
 part of 'packages.dart';
 
-// packages domain models
 /// A software package
 class Package implements SdkJsonModel {
   /// Unique identifier of the package.
   final int id;
   /// The name of the package.
   final String name;
-  /// Required enumerated value serialized in the `package_type` wire field.
   final PackagePackageType packageType;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// The number of versions of the package.
   final int versionCount;
-  /// Required enumerated value serialized in the `visibility` wire field.
   final PackageVisibility visibility;
   /// A GitHub user.
   final NullableSimpleUser? owner;
   /// Minimal Repository
   final NullableMinimalRepository? repository;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const Package({

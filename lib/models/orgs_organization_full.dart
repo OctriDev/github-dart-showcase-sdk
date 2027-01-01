@@ -3,119 +3,65 @@
 
 part of 'orgs_organization.dart';
 
-// orgs_organization domain models
 /// Organization Full
 class OrganizationFull implements SdkJsonModel {
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
-  /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `string` value serialized in the `hooks_url` wire field.
   final String hooksUrl;
-  /// Required `string` value serialized in the `issues_url` wire field.
   final String issuesUrl;
-  /// Required `string` value serialized in the `members_url` wire field.
   final String membersUrl;
-  /// Required `string` value serialized in the `public_members_url` wire field.
   final String publicMembersUrl;
-  /// Required `string` value serialized in the `avatar_url` wire field.
   final String avatarUrl;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `company` wire field.
   final String? company;
-  /// Optional `uri`-formatted value serialized in the `blog` wire field.
   final String? blog;
-  /// Optional `string` value serialized in the `location` wire field.
   final String? location;
-  /// Optional `email`-formatted value serialized in the `email` wire field.
   final String? email;
-  /// Optional `string` value serialized in the `twitter_username` wire field.
   final String? twitterUsername;
-  /// Optional `boolean` value serialized in the `is_verified` wire field.
   final bool? isVerified;
-  /// Required `boolean` value serialized in the `has_organization_projects` wire field.
   final bool hasOrganizationProjects;
-  /// Required `boolean` value serialized in the `has_repository_projects` wire field.
   final bool hasRepositoryProjects;
-  /// Required `integer` value serialized in the `public_repos` wire field.
   final int publicRepos;
-  /// Required `integer` value serialized in the `public_gists` wire field.
   final int publicGists;
-  /// Required `integer` value serialized in the `followers` wire field.
   final int followers;
-  /// Required `integer` value serialized in the `following` wire field.
   final int following;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Optional `integer` value serialized in the `total_private_repos` wire field.
   final int? totalPrivateRepos;
-  /// Optional `integer` value serialized in the `owned_private_repos` wire field.
   final int? ownedPrivateRepos;
-  /// Optional `integer` value serialized in the `private_gists` wire field.
   final int? privateGists;
-  /// Optional `integer` value serialized in the `disk_usage` wire field.
   final int? diskUsage;
   /// The number of collaborators on private repositories.
   /// This field may be null if the number of private repositories is over 50,000.
   final int? collaborators;
-  /// Optional `email`-formatted value serialized in the `billing_email` wire field.
   final String? billingEmail;
-  /// Optional object value serialized in the `plan` wire field.
   final OrganizationFullPlan? plan;
-  /// Optional `string` value serialized in the `default_repository_permission` wire field.
   final String? defaultRepositoryPermission;
   /// The default branch for repositories created in this organization.
   final String? defaultRepositoryBranch;
-  /// Optional `boolean` value serialized in the `members_can_create_repositories` wire field.
   final bool? membersCanCreateRepositories;
-  /// Optional `boolean` value serialized in the `two_factor_requirement_enabled` wire field.
   final bool? twoFactorRequirementEnabled;
-  /// Optional `string` value serialized in the `members_allowed_repository_creation_type` wire field.
   final String? membersAllowedRepositoryCreationType;
-  /// Optional `boolean` value serialized in the `members_can_create_public_repositories` wire field.
   final bool? membersCanCreatePublicRepositories;
-  /// Optional `boolean` value serialized in the `members_can_create_private_repositories` wire field.
   final bool? membersCanCreatePrivateRepositories;
-  /// Optional `boolean` value serialized in the `members_can_create_internal_repositories` wire field.
   final bool? membersCanCreateInternalRepositories;
-  /// Optional `boolean` value serialized in the `members_can_create_pages` wire field.
   final bool? membersCanCreatePages;
-  /// Optional `boolean` value serialized in the `members_can_create_public_pages` wire field.
   final bool? membersCanCreatePublicPages;
-  /// Optional `boolean` value serialized in the `members_can_create_private_pages` wire field.
   final bool? membersCanCreatePrivatePages;
-  /// Optional `boolean` value serialized in the `members_can_delete_repositories` wire field.
   final bool? membersCanDeleteRepositories;
-  /// Optional `boolean` value serialized in the `members_can_change_repo_visibility` wire field.
   final bool? membersCanChangeRepoVisibility;
-  /// Optional `boolean` value serialized in the `members_can_invite_outside_collaborators` wire field.
   final bool? membersCanInviteOutsideCollaborators;
-  /// Optional `boolean` value serialized in the `members_can_delete_issues` wire field.
   final bool? membersCanDeleteIssues;
-  /// Optional `boolean` value serialized in the `display_commenter_full_name_setting_enabled` wire field.
   final bool? displayCommenterFullNameSettingEnabled;
-  /// Optional `boolean` value serialized in the `readers_can_create_discussions` wire field.
   final bool? readersCanCreateDiscussions;
-  /// Optional `boolean` value serialized in the `members_can_create_teams` wire field.
   final bool? membersCanCreateTeams;
-  /// Optional `boolean` value serialized in the `members_can_view_dependency_insights` wire field.
   final bool? membersCanViewDependencyInsights;
-  /// Optional `boolean` value serialized in the `members_can_fork_private_repositories` wire field.
   final bool? membersCanForkPrivateRepositories;
-  /// Optional `boolean` value serialized in the `web_commit_signoff_required` wire field.
   final bool? webCommitSignoffRequired;
   /// **Endpoint closing down notice.** Please use [code security
   /// configurations](https://docs.github.com/rest/code-security/configurations) instead.
@@ -157,11 +103,8 @@ class OrganizationFull implements SdkJsonModel {
   final bool? secretScanningPushProtectionCustomLinkEnabled;
   /// An optional URL string to display to contributors who are blocked from pushing a secret.
   final String? secretScanningPushProtectionCustomLink;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `date-time`-formatted value serialized in the `archived_at` wire field.
   final String? archivedAt;
   /// Controls whether or not deploy keys may be added and used for repositories in the organization.
   final bool? deployKeysEnabledForRepositories;

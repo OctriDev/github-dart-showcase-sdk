@@ -3,188 +3,40 @@
 
 part of 'issues_issue.dart';
 
-// issues_issue domain models
 sealed class IssueEventForIssue extends SdkUnion {
   const IssueEventForIssue();
   factory IssueEventForIssue.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = LabeledIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueLabeled(value); }
-      } catch (_) {}
-      try {
-        final value = UnlabeledIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueUnlabeled(value); }
-      } catch (_) {}
-      try {
-        final value = AssignedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueAssigned(value); }
-      } catch (_) {}
-      try {
-        final value = UnassignedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueUnassigned(value); }
-      } catch (_) {}
-      try {
-        final value = MilestonedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueMilestoned(value); }
-      } catch (_) {}
-      try {
-        final value = DemilestonedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueDemilestoned(value); }
-      } catch (_) {}
-      try {
-        final value = RenamedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueRenamed(value); }
-      } catch (_) {}
-      try {
-        final value = ReviewRequestedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueReviewRequested(value); }
-      } catch (_) {}
-      try {
-        final value = ReviewRequestRemovedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueReviewRequestRemoved(value); }
-      } catch (_) {}
-      try {
-        final value = ReviewDismissedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueReviewDismissed(value); }
-      } catch (_) {}
-      try {
-        final value = LockedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueLocked(value); }
-      } catch (_) {}
-      try {
-        final value = AddedToProjectIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueAddedToProject(value); }
-      } catch (_) {}
-      try {
-        final value = MovedColumnInProjectIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueMovedColumnInProject(value); }
-      } catch (_) {}
-      try {
-        final value = RemovedFromProjectIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueRemovedFromProject(value); }
-      } catch (_) {}
-      try {
-        final value = ConvertedNoteToIssueIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueConvertedNoteTo(value); }
-      } catch (_) {}
-      try {
-        final value = IssueTypeAddedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueTypeAdded(value); }
-      } catch (_) {}
-      try {
-        final value = IssueTypeRemovedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueTypeRemoved(value); }
-      } catch (_) {}
-      try {
-        final value = IssueTypeChangedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueTypeChanged(value); }
-      } catch (_) {}
-      try {
-        final value = SubIssueAddedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueSubAdded(value); }
-      } catch (_) {}
-      try {
-        final value = SubIssueRemovedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueSubRemoved(value); }
-      } catch (_) {}
-      try {
-        final value = ParentIssueAddedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueParentAdded(value); }
-      } catch (_) {}
-      try {
-        final value = ParentIssueRemovedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueParentRemoved(value); }
-      } catch (_) {}
-      try {
-        final value = BlockedByAddedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueBlockedByAdded(value); }
-      } catch (_) {}
-      try {
-        final value = BlockedByRemovedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueBlockedByRemoved(value); }
-      } catch (_) {}
-      try {
-        final value = BlockingAddedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueBlockingAdded(value); }
-      } catch (_) {}
-      try {
-        final value = BlockingRemovedIssueEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssueEventForIssueBlockingRemoved(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<IssueEventForIssue>(json, [
+        () => IssueEventForIssueLabeled(LabeledIssueEvent.fromJson(json)),
+        () => IssueEventForIssueUnlabeled(UnlabeledIssueEvent.fromJson(json)),
+        () => IssueEventForIssueAssigned(AssignedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueUnassigned(UnassignedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueMilestoned(MilestonedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueDemilestoned(DemilestonedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueRenamed(RenamedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueReviewRequested(ReviewRequestedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueReviewRequestRemoved(ReviewRequestRemovedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueReviewDismissed(ReviewDismissedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueLocked(LockedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueAddedToProject(AddedToProjectIssueEvent.fromJson(json)),
+        () => IssueEventForIssueMovedColumnInProject(MovedColumnInProjectIssueEvent.fromJson(json)),
+        () => IssueEventForIssueRemovedFromProject(RemovedFromProjectIssueEvent.fromJson(json)),
+        () => IssueEventForIssueConvertedNoteTo(ConvertedNoteToIssueIssueEvent.fromJson(json)),
+        () => IssueEventForIssueTypeAdded(IssueTypeAddedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueTypeRemoved(IssueTypeRemovedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueTypeChanged(IssueTypeChangedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueSubAdded(SubIssueAddedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueSubRemoved(SubIssueRemovedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueParentAdded(ParentIssueAddedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueParentRemoved(ParentIssueRemovedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueBlockedByAdded(BlockedByAddedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueBlockedByRemoved(BlockedByRemovedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueBlockingAdded(BlockingAddedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueBlockingRemoved(BlockingRemovedIssueEvent.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return IssueEventForIssueLabeled(LabeledIssueEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return IssueEventForIssueUnlabeled(UnlabeledIssueEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return IssueEventForIssueAssigned(AssignedIssueEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return IssueEventForIssueUnassigned(UnassignedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueMilestoned(MilestonedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueDemilestoned(DemilestonedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return IssueEventForIssueRenamed(RenamedIssueEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return IssueEventForIssueReviewRequested(ReviewRequestedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueReviewRequestRemoved(
-        ReviewRequestRemovedIssueEvent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return IssueEventForIssueReviewDismissed(ReviewDismissedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return IssueEventForIssueLocked(LockedIssueEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return IssueEventForIssueAddedToProject(AddedToProjectIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueMovedColumnInProject(
-        MovedColumnInProjectIssueEvent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return IssueEventForIssueRemovedFromProject(RemovedFromProjectIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueConvertedNoteTo(ConvertedNoteToIssueIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueTypeAdded(IssueTypeAddedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueTypeRemoved(IssueTypeRemovedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueTypeChanged(IssueTypeChangedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueSubAdded(SubIssueAddedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueSubRemoved(SubIssueRemovedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueParentAdded(ParentIssueAddedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueParentRemoved(ParentIssueRemovedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueBlockedByAdded(BlockedByAddedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueBlockedByRemoved(BlockedByRemovedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueBlockingAdded(BlockingAddedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IssueEventForIssueBlockingRemoved(BlockingRemovedIssueEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for IssueEventForIssue");
   }
 }

@@ -3,7 +3,6 @@
 
 part of 'codespaces.dart';
 
-// codespaces domain models
 /// The public key used for setting user Codespaces' Secrets.
 class CodespacesUserPublicKey implements SdkJsonModel {
   /// The identifier for the key.

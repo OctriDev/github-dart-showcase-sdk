@@ -17,13 +17,11 @@ import '../types.dart';
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100).
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor.
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor.
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor.
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor.
 Future<CopilotSpacesListForOrgResponse>
     copilotSpacesListForOrg(ClientConfig config,
         {required String org,
@@ -48,7 +46,6 @@ Future<CopilotSpacesListForOrgResponse>
           }))
       .data;
 }
-
 
 /// Creates a new Copilot Space owned by an organization. The authenticated user must have permissions to create spaces
 /// in the organization. Organization members with appropriate permissions can create Copilot Spaces to be shared within
@@ -100,7 +97,6 @@ Future<CopilotSpace> copilotSpacesCreateForOrg(ClientConfig config,
       .data;
 }
 
-
 /// Gets details about a specific Copilot Space owned by an organization. The authenticated user must have read access
 /// to the Space. Internal Spaces require the authenticated user to be a member of the organization or have been granted
 /// read permissions. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this
@@ -116,7 +112,7 @@ Future<CopilotSpace> copilotSpacesGetForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpace>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}',
           config: config,
           operationId: 'copilotSpacesGetForOrg',
           fromJsonRaw: (value) => CopilotSpace.fromJson(value as Map<String, dynamic>),
@@ -127,7 +123,6 @@ Future<CopilotSpace> copilotSpacesGetForOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates a Copilot Space owned by an organization. The authenticated user must have permissions to update spaces in
 /// the organization. Organization members with appropriate permissions can update Copilot Spaces owned by their
@@ -162,7 +157,7 @@ Future<CopilotSpace> copilotSpacesUpdateForOrg(ClientConfig config,
 
   return (await sdkRequest<CopilotSpace>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -182,7 +177,6 @@ Future<CopilotSpace> copilotSpacesUpdateForOrg(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a Copilot Space owned by an organization. The authenticated user must have permissions to delete spaces in
 /// the organization. **Warning:** This action is permanent and cannot be undone. Deleting a Copilot Space will remove
 /// all associated resources and configurations. Organization members with appropriate permissions can delete Copilot
@@ -199,7 +193,7 @@ Future<void> copilotSpacesDeleteForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'copilotSpacesDeleteForOrg',
@@ -210,7 +204,6 @@ Future<void> copilotSpacesDeleteForOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists all collaborators for a specific Copilot Space owned by an organization. The authenticated user must have
 /// appropriate permissions to view collaborators. Each collaborator entry specifies which user or team has access to
@@ -229,7 +222,7 @@ Future<CopilotSpacesListCollaboratorsForOrgResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpacesListCollaboratorsForOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators',
           config: config,
           operationId: 'copilotSpacesListCollaboratorsForOrg',
           fromJsonRaw: (value) => CopilotSpacesListCollaboratorsForOrgResponse.fromJson(value as Map<String, dynamic>),
@@ -240,7 +233,6 @@ Future<CopilotSpacesListCollaboratorsForOrgResponse>
           }))
       .data;
 }
-
 
 /// Adds a collaborator (user or team) to a specific Copilot Space owned by an organization. The authenticated user must
 /// have appropriate permissions to manage collaborators. **Note:** When adding users as collaborators, they must
@@ -265,7 +257,7 @@ Future<CopilotSpaceCollaborator>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpaceCollaborator>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators',
           config: config,
           body: {
             'actor_type': actorType,
@@ -282,7 +274,6 @@ Future<CopilotSpaceCollaborator>
           }))
       .data;
 }
-
 
 /// Updates the role of a collaborator for a specific Copilot Space owned by an organization. The authenticated user
 /// must have appropriate permissions to manage collaborators. OAuth app tokens and personal access tokens (classic)
@@ -307,9 +298,9 @@ Future<CopilotSpaceCollaborator>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpaceCollaborator>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators'
-'/${SdkUtils.pathSegment('actor_type', actorType)}'
-'/${SdkUtils.pathSegment('actor_identifier', actorIdentifier)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators'
+              '/${SdkUtils.pathSegment('actor_type', actorType)}'
+              '/${SdkUtils.pathSegment('actor_identifier', actorIdentifier)}',
           config: config,
           body: {'role': role},
           operationId: 'copilotSpacesUpdateCollaboratorForOrg',
@@ -322,7 +313,6 @@ Future<CopilotSpaceCollaborator>
           }))
       .data;
 }
-
 
 /// Removes a collaborator from a specific Copilot Space owned by an organization. The authenticated user must have
 /// appropriate permissions to manage collaborators. OAuth app tokens and personal access tokens (classic) need the
@@ -343,9 +333,9 @@ Future<void> copilotSpacesRemoveCollaboratorForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators'
-'/${SdkUtils.pathSegment('actor_type', actorType)}'
-'/${SdkUtils.pathSegment('actor_identifier', actorIdentifier)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators'
+              '/${SdkUtils.pathSegment('actor_type', actorType)}'
+              '/${SdkUtils.pathSegment('actor_identifier', actorIdentifier)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'copilotSpacesRemoveCollaboratorForOrg',
@@ -356,7 +346,6 @@ Future<void> copilotSpacesRemoveCollaboratorForOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists all resources attached to a specific Copilot Space owned by an organization. The authenticated user must have
 /// appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the `read:org`
@@ -373,7 +362,7 @@ Future<CopilotSpacesListResourcesForOrgResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpacesListResourcesForOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources',
           config: config,
           operationId: 'copilotSpacesListResourcesForOrg',
           fromJsonRaw: (value) => CopilotSpacesListResourcesForOrgResponse.fromJson(value as Map<String, dynamic>),
@@ -384,7 +373,6 @@ Future<CopilotSpacesListResourcesForOrgResponse>
           }))
       .data;
 }
-
 
 /// Creates a new resource in a specific Copilot Space owned by an organization. The authenticated user must have write
 /// permissions on the space. The following resource types are supported: `repository`, `github_file`, `free_text`,
@@ -408,7 +396,7 @@ Future<CopilotSpaceResource>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpaceResource>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources',
           config: config,
           body: {'resource_type': resourceType, 'metadata': metadata},
           operationId: 'copilotSpacesCreateResourceForOrg',
@@ -421,7 +409,6 @@ Future<CopilotSpaceResource>
           }))
       .data;
 }
-
 
 /// Gets a specific resource attached to a Copilot Space owned by an organization. The authenticated user must have
 /// appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the `read:org`
@@ -439,8 +426,8 @@ Future<CopilotSpaceResource> copilotSpacesGetResourceForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpaceResource>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
-'/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
+              '/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
           config: config,
           operationId: 'copilotSpacesGetResourceForOrg',
           fromJsonRaw: (value) => CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
@@ -451,7 +438,6 @@ Future<CopilotSpaceResource> copilotSpacesGetResourceForOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates the metadata of a resource in a specific Copilot Space owned by an organization. The authenticated user must
 /// have write permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:org`
@@ -472,8 +458,8 @@ Future<CopilotSpaceResource>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpaceResource>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
-'/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
+              '/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
           config: config,
           body: {'metadata': SdkUtils.optional(metadata)},
           operationId: 'copilotSpacesUpdateResourceForOrg',
@@ -486,7 +472,6 @@ Future<CopilotSpaceResource>
           }))
       .data;
 }
-
 
 /// Deletes a resource from a specific Copilot Space owned by an organization. The authenticated user must have write
 /// permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use
@@ -504,8 +489,8 @@ Future<void> copilotSpacesDeleteResourceForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
-'/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
+              '/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'copilotSpacesDeleteResourceForOrg',
@@ -517,7 +502,6 @@ Future<void> copilotSpacesDeleteResourceForOrg(ClientConfig config,
       .data;
 }
 
-
 /// Lists Copilot Spaces owned by a user. The authenticated user must have read access to the user's Copilot Spaces.
 /// Only Spaces that are readable by the authenticated user are returned. This includes the user's own spaces, and
 /// public user spaces when accessing another user's spaces. OAuth app tokens and personal access tokens (classic) need
@@ -526,13 +510,11 @@ Future<void> copilotSpacesDeleteResourceForOrg(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 /// [perPage] The number of results per page (max 100).
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor.
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor.
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor.
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor.
 Future<CopilotSpacesListForUserResponse>
     copilotSpacesListForUser(ClientConfig config,
         {required String username,
@@ -557,7 +539,6 @@ Future<CopilotSpacesListForUserResponse>
           }))
       .data;
 }
-
 
 /// Creates a new Copilot Space owned by a user. Only the authenticated user can create spaces for their own account.
 /// Users can create personal Copilot Spaces for their individual use. OAuth app tokens and personal access tokens
@@ -605,7 +586,6 @@ Future<CopilotSpace> copilotSpacesCreateForUser(ClientConfig config,
       .data;
 }
 
-
 /// Gets details about a specific Copilot Space owned by a user. The authenticated user must have read access to the
 /// Space. Private user spaces require the authenticated user to be the owner of the space. Public user spaces are
 /// accessible to any authenticated user. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
@@ -619,7 +599,7 @@ Future<CopilotSpace> copilotSpacesGetForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpace>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}',
           config: config,
           operationId: 'copilotSpacesGetForUser',
           fromJsonRaw: (value) => CopilotSpace.fromJson(value as Map<String, dynamic>),
@@ -630,7 +610,6 @@ Future<CopilotSpace> copilotSpacesGetForUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates a Copilot Space owned by a user. Only the authenticated user can update spaces for their own account. Users
 /// can update their personal Copilot Spaces. OAuth app tokens and personal access tokens (classic) need the `read:user`
@@ -661,7 +640,7 @@ Future<CopilotSpace> copilotSpacesUpdateForUser(ClientConfig config,
 
   return (await sdkRequest<CopilotSpace>('PUT',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -681,7 +660,6 @@ Future<CopilotSpace> copilotSpacesUpdateForUser(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a Copilot Space owned by a user. The authenticated user must be the owner of the space. **Warning:** This
 /// action is permanent and cannot be undone. Deleting a space will remove all associated resources and configurations.
 /// OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
@@ -694,7 +672,7 @@ Future<void> copilotSpacesDeleteForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'copilotSpacesDeleteForUser',
@@ -705,7 +683,6 @@ Future<void> copilotSpacesDeleteForUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists all collaborators for a specific Copilot Space owned by a user. The authenticated user must be the owner of
 /// the space or have admin access to the space. Each collaborator entry specifies which user has access to the space
@@ -722,7 +699,7 @@ Future<CopilotSpacesListCollaboratorsForUserResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpacesListCollaboratorsForUserResponse>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators',
           config: config,
           operationId: 'copilotSpacesListCollaboratorsForUser',
           fromJsonRaw: (value) => CopilotSpacesListCollaboratorsForUserResponse.fromJson(value as Map<String, dynamic>),
@@ -733,7 +710,6 @@ Future<CopilotSpacesListCollaboratorsForUserResponse>
           }))
       .data;
 }
-
 
 /// Adds a collaborator to a specific Copilot Space owned by a user. The authenticated user must be the owner of the
 /// space or have admin access to the space. Team collaborators are not supported for user-owned Copilot Spaces. OAuth
@@ -756,7 +732,7 @@ Future<CopilotSpaceCollaborator>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpaceCollaborator>('POST',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators',
           config: config,
           body: {
             'actor_type': actorType,
@@ -773,7 +749,6 @@ Future<CopilotSpaceCollaborator>
           }))
       .data;
 }
-
 
 /// Updates the role of a collaborator for a specific Copilot Space owned by a user. The authenticated user must be the
 /// owner of the space or have admin access to the space. OAuth app tokens and personal access tokens (classic) need the
@@ -797,9 +772,9 @@ Future<CopilotSpaceCollaborator>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpaceCollaborator>('PUT',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators'
-'/${SdkUtils.pathSegment('actor_type', actorType)}'
-'/${SdkUtils.pathSegment('actor_identifier', actorIdentifier)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators'
+              '/${SdkUtils.pathSegment('actor_type', actorType)}'
+              '/${SdkUtils.pathSegment('actor_identifier', actorIdentifier)}',
           config: config,
           body: {'role': role},
           operationId: 'copilotSpacesUpdateCollaboratorForUser',
@@ -812,7 +787,6 @@ Future<CopilotSpaceCollaborator>
           }))
       .data;
 }
-
 
 /// Removes a collaborator from a specific Copilot Space owned by a user. The authenticated user must be the owner of
 /// the space or have admin access to the space. OAuth app tokens and personal access tokens (classic) need the `user`
@@ -832,9 +806,9 @@ Future<void> copilotSpacesRemoveCollaboratorForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators'
-'/${SdkUtils.pathSegment('actor_type', actorType)}'
-'/${SdkUtils.pathSegment('actor_identifier', actorIdentifier)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators'
+              '/${SdkUtils.pathSegment('actor_type', actorType)}'
+              '/${SdkUtils.pathSegment('actor_identifier', actorIdentifier)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'copilotSpacesRemoveCollaboratorForUser',
@@ -845,7 +819,6 @@ Future<void> copilotSpacesRemoveCollaboratorForUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists all resources attached to a specific Copilot Space owned by a user. The authenticated user must have
 /// appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
@@ -860,7 +833,7 @@ Future<CopilotSpacesListResourcesForUserResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpacesListResourcesForUserResponse>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources',
           config: config,
           operationId: 'copilotSpacesListResourcesForUser',
           fromJsonRaw: (value) => CopilotSpacesListResourcesForUserResponse.fromJson(value as Map<String, dynamic>),
@@ -871,7 +844,6 @@ Future<CopilotSpacesListResourcesForUserResponse>
           }))
       .data;
 }
-
 
 /// Creates a new resource in a specific Copilot Space owned by a user. The authenticated user must have write
 /// permissions on the space. The following resource types are supported: `repository`, `github_file`, `free_text`,
@@ -893,7 +865,7 @@ Future<CopilotSpaceResource>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpaceResource>('POST',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources',
           config: config,
           body: {'resource_type': resourceType, 'metadata': metadata},
           operationId: 'copilotSpacesCreateResourceForUser',
@@ -906,7 +878,6 @@ Future<CopilotSpaceResource>
           }))
       .data;
 }
-
 
 /// Gets a specific resource attached to a Copilot Space owned by a user. The authenticated user must have appropriate
 /// permissions to view the space. OAuth app tokens and personal access tokens (classic) need the `read:user` scope to
@@ -923,8 +894,8 @@ Future<CopilotSpaceResource>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpaceResource>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
-'/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
+              '/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
           config: config,
           operationId: 'copilotSpacesGetResourceForUser',
           fromJsonRaw: (value) => CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
@@ -935,7 +906,6 @@ Future<CopilotSpaceResource>
           }))
       .data;
 }
-
 
 /// Updates the metadata of a resource in a specific Copilot Space owned by a user. The authenticated user must have
 /// write permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:user` scope to
@@ -954,8 +924,8 @@ Future<CopilotSpaceResource>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotSpaceResource>('PUT',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
-'/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
+              '/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
           config: config,
           body: {'metadata': SdkUtils.optional(metadata)},
           operationId: 'copilotSpacesUpdateResourceForUser',
@@ -968,7 +938,6 @@ Future<CopilotSpaceResource>
           }))
       .data;
 }
-
 
 /// Deletes a resource from a specific Copilot Space owned by a user. The authenticated user must have write permissions
 /// on the space. OAuth app tokens and personal access tokens (classic) need the `write:user` scope to use this
@@ -984,8 +953,8 @@ Future<void> copilotSpacesDeleteResourceForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
-'/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
-'/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
+              '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
+              '/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'copilotSpacesDeleteResourceForUser',

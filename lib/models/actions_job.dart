@@ -3,8 +3,6 @@
 
 part of 'actions.dart';
 
-// actions domain models
-/// Required object value serialized in the `steps[]` wire field.
 class JobStepsItem implements SdkJsonModel {
   /// The phase of the lifecycle that the job is currently in.
   final JobStepsItemStatus status;
@@ -12,7 +10,6 @@ class JobStepsItem implements SdkJsonModel {
   final String? conclusion;
   /// The name of the job.
   final String name;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
   /// The time that the step started, in ISO 8601 format.
   final String? startedAt;
@@ -82,17 +79,13 @@ class Job implements SdkJsonModel {
   final int id;
   /// The id of the associated workflow run.
   final int runId;
-  /// Required `string` value serialized in the `run_url` wire field.
   final String runUrl;
   /// Attempt number of the associated workflow run, 1 for first attempt and higher if the workflow was re-run.
   final int? runAttempt;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// The SHA of the commit that is being run.
   final String headSha;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
   /// The phase of the lifecycle that the job is currently in.
   final JobStatus status;
@@ -108,7 +101,6 @@ class Job implements SdkJsonModel {
   final String name;
   /// Steps in this job.
   final List<JobStepsItem>? steps;
-  /// Required `string` value serialized in the `check_run_url` wire field.
   final String checkRunUrl;
   /// Labels for the workflow job. Specified by the "runs_on" attribute in the action's workflow file.
   final List<String> labels;

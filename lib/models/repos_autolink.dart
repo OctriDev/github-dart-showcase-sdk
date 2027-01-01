@@ -3,10 +3,8 @@
 
 part of 'repos.dart';
 
-// repos domain models
 /// An autolink reference.
 class Autolink implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
   /// The prefix of a key that is linkified.
   final String keyPrefix;
@@ -15,7 +13,6 @@ class Autolink implements SdkJsonModel {
   /// Whether this autolink reference matches alphanumeric characters. If false, this autolink reference only matches
   /// numeric characters.
   final bool isAlphanumeric;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const Autolink({

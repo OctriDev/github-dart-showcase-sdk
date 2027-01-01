@@ -3,7 +3,6 @@
 
 part of 'dependabot.dart';
 
-// dependabot domain models
 final class DependabotListAlertsForEnterpriseScope {
 
   final String value;

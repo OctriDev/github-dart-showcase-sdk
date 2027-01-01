@@ -3,26 +3,17 @@
 
 part of 'webhooks_project.dart';
 
-// webhooks_project domain models
-/// Typed representation of the `WebhooksProjectColumn` API schema.
 class WebhooksProjectColumn implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `after_id` wire field.
   final int? afterId;
-  /// Required `uri`-formatted value serialized in the `cards_url` wire field.
   final String cardsUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
   /// The unique identifier of the project column
   final int id;
   /// Name of the project column
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `project_url` wire field.
   final String projectUrl;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhooksProjectColumn({

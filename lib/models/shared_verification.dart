@@ -3,18 +3,11 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `Verification` API schema.
 class Verification implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `verified` wire field.
   final bool verified;
-  /// Required `string` value serialized in the `reason` wire field.
   final String reason;
-  /// Required `string` value serialized in the `payload` wire field.
   final String? payload;
-  /// Required `string` value serialized in the `signature` wire field.
   final String? signature;
-  /// Required `string` value serialized in the `verified_at` wire field.
   final String? verifiedAt;
 
   const Verification({

@@ -3,8 +3,6 @@
 
 part of 'code_scanning_code_scanning_alert.dart';
 
-// code_scanning_code_scanning_alert domain models
-/// Typed representation of the `CodeScanningAlert` API schema.
 class CodeScanningAlert implements SdkJsonModel {
   /// The security alert number.
   final int number;
@@ -31,15 +29,11 @@ class CodeScanningAlert implements SdkJsonModel {
   final CodeScanningAlertDismissedReason? dismissedReason;
   /// The dismissal comment associated with the dismissal of the alert.
   final String? dismissedComment;
-  /// Required object value serialized in the `rule` wire field.
   final CodeScanningAlertRule rule;
-  /// Required object value serialized in the `tool` wire field.
   final CodeScanningAnalysisTool tool;
-  /// Required object value serialized in the `most_recent_instance` wire field.
   final CodeScanningAlertInstance mostRecentInstance;
   /// A GitHub user.
   final NullableSimpleUser? dismissalApprovedBy;
-  /// Optional array value serialized in the `assignees` wire field.
   final List<SimpleUser>? assignees;
   /// Pull requests linked to this alert.
   final List<PullRequestSimple>? linkedPullRequests;

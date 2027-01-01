@@ -3,14 +3,9 @@
 
 part of 'repos_content.dart';
 
-// repos_content domain models
-/// Required object value serialized in the `_links` wire field.
 class ContentTreeLinks implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `git` wire field.
   final String? git;
-  /// Required `uri`-formatted value serialized in the `html` wire field.
   final String? html;
-  /// Required `uri`-formatted value serialized in the `self` wire field.
   final String self;
 
   const ContentTreeLinks({required this.git, required this.html, required this.self});
@@ -41,13 +36,9 @@ class ContentTreeLinks implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class ContentTreeEntriesItemLinks implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `git` wire field.
   final String? git;
-  /// Required `uri`-formatted value serialized in the `html` wire field.
   final String? html;
-  /// Required `uri`-formatted value serialized in the `self` wire field.
   final String self;
 
   const ContentTreeEntriesItemLinks({required this.git, required this.html, required this.self});
@@ -78,27 +69,16 @@ class ContentTreeEntriesItemLinks implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `entries[]` wire field.
 class ContentTreeEntriesItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `integer` value serialized in the `size` wire field.
   final int size;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `git_url` wire field.
   final String? gitUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `uri`-formatted value serialized in the `download_url` wire field.
   final String? downloadUrl;
-  /// Required object value serialized in the `_links` wire field.
   final ContentTreeEntriesItemLinks links;
 
   const ContentTreeEntriesItem({
@@ -184,31 +164,18 @@ class ContentTreeEntriesItem implements SdkJsonModel {
 
 /// Content Tree
 class ContentTree implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `integer` value serialized in the `size` wire field.
   final int size;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Optional `string` value serialized in the `content` wire field.
   final String? content;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `git_url` wire field.
   final String? gitUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `uri`-formatted value serialized in the `download_url` wire field.
   final String? downloadUrl;
-  /// Optional array value serialized in the `entries` wire field.
   final List<ContentTreeEntriesItem>? entries;
-  /// Optional `string` value serialized in the `encoding` wire field.
   final String? encoding;
-  /// Required object value serialized in the `_links` wire field.
   final ContentTreeLinks links;
 
   const ContentTree({

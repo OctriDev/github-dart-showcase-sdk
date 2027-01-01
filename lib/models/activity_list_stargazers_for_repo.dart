@@ -3,7 +3,6 @@
 
 part of 'activity.dart';
 
-// activity domain models
 sealed class ActivityListStargazersForRepoResponse extends SdkUnion {
   const ActivityListStargazersForRepoResponse();
   factory ActivityListStargazersForRepoResponse.fromJson(Object? json) {
@@ -39,7 +38,6 @@ final class ActivityListStargazersForRepoResponseListStargazer extends ActivityL
 
 /// Stargazer
 class Stargazer implements SdkJsonModel {
-  /// Required `date-time`-formatted value serialized in the `starred_at` wire field.
   final String starredAt;
   /// A GitHub user.
   final NullableSimpleUser? user;

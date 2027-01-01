@@ -3,7 +3,6 @@
 
 part of 'code_scanning_code_scanning_default.dart';
 
-// code_scanning_code_scanning_default domain models
 /// Configuration for code scanning default setup.
 class CodeScanningDefaultSetup implements SdkJsonModel {
   /// Code scanning default setup has been configured or not.

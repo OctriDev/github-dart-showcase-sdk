@@ -3,10 +3,8 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// Only allow users with bypass permissions to delete matching refs.
 class RepositoryRuleDeletion implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleDeletionType type;
 
   const RepositoryRuleDeletion({required this.type});

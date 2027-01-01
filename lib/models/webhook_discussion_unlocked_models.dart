@@ -3,10 +3,7 @@
 
 part of 'webhook_discussion_unlocked.dart';
 
-// webhook_discussion_unlocked domain models
-/// Typed representation of the `WebhookDiscussionUnlocked` API schema.
 class WebhookDiscussionUnlocked implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDiscussionUnlockedAction action;
   /// A Discussion in a repository.
   final Discussion discussion;

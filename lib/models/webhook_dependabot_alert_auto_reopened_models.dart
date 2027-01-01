@@ -3,10 +3,7 @@
 
 part of 'webhook_dependabot_alert_auto_reopened.dart';
 
-// webhook_dependabot_alert_auto_reopened domain models
-/// Typed representation of the `WebhookDependabotAlertAutoReopened` API schema.
 class WebhookDependabotAlertAutoReopened implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDependabotAlertAutoReopenedAction action;
   /// A Dependabot alert.
   final DependabotAlert alert;

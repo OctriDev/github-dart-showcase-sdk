@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleMaxFilePathLengthParameters implements SdkJsonModel {
   /// The maximum amount of characters allowed in file paths.
   final int maxFilePathLength;
@@ -36,9 +34,7 @@ class RepositoryRuleMaxFilePathLengthParameters implements SdkJsonModel {
 /// Prevent commits that include file paths that exceed the specified character limit from being pushed to the commit
 /// graph.
 class RepositoryRuleMaxFilePathLength implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleMaxFilePathLengthType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleMaxFilePathLengthParameters? parameters;
 
   const RepositoryRuleMaxFilePathLength({required this.type, this.parameters});

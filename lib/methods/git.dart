@@ -23,7 +23,7 @@ Future<ShortBlob> gitCreateBlob(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ShortBlob>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/blobs',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/blobs',
           config: config,
           body: {'content': content, 'encoding': SdkUtils.optional(encoding)},
           operationId: 'gitCreateBlob',
@@ -37,7 +37,6 @@ Future<ShortBlob> gitCreateBlob(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieves a Git blob from a repository using its file SHA. The JSON response encodes `content` as Base64; request
 /// `application/vnd.github.raw+json` for raw blob data instead. Blobs can be up to 100 megabytes.
@@ -59,8 +58,8 @@ Future<Blob> gitGetBlob(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Blob>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/blobs'
-'/${SdkUtils.pathSegment('file_sha', fileSha)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/blobs'
+              '/${SdkUtils.pathSegment('file_sha', fileSha)}',
           config: config,
           operationId: 'gitGetBlob',
           fromJsonRaw: (value) => Blob.fromJson(value as Map<String, dynamic>),
@@ -73,7 +72,6 @@ Future<Blob> gitGetBlob(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a new Git [commit object](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects). **Signature
 /// verification object** The response will include a `verification` object that describes the result of verifying the
@@ -131,7 +129,7 @@ Future<GitCommit> gitCreateCommit(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GitCommit>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/commits',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/commits',
           config: config,
           body: {
             'message': message,
@@ -151,7 +149,6 @@ Future<GitCommit> gitCreateCommit(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Gets a Git [commit object](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects). To get the contents of a
 /// commit, see "Get a commit." **Signature verification object** The response will include a `verification` object that
@@ -183,8 +180,8 @@ Future<GitCommit> gitGetCommit(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GitCommit>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/commits'
-'/${SdkUtils.pathSegment('commit_sha', commitSha)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/commits'
+              '/${SdkUtils.pathSegment('commit_sha', commitSha)}',
           config: config,
           operationId: 'gitGetCommit',
           fromJsonRaw: (value) => GitCommit.fromJson(value as Map<String, dynamic>),
@@ -195,7 +192,6 @@ Future<GitCommit> gitGetCommit(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns an array of references from your Git database that match the supplied name. The `:ref` in the URL must be
 /// formatted as `heads/&lt;branch name&gt;` for branches and `tags/&lt;tag name&gt;` for tags. If the `:ref` doesn't
@@ -222,8 +218,8 @@ Future<List<GitRef>> gitListMatchingRefs(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<GitRef>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/matching-refs'
-'/${SdkUtils.pathSegment('ref', ref)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/matching-refs'
+              '/${SdkUtils.pathSegment('ref', ref)}',
           config: config,
           operationId: 'gitListMatchingRefs',
           fromJsonRaw: (value) => (value as List).map((item) => GitRef.fromJson(item as Map<String, dynamic>)).toList(),
@@ -231,7 +227,6 @@ Future<List<GitRef>> gitListMatchingRefs(ClientConfig config,
           errors: {'409': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Returns a single reference from your Git database. The `:ref` in the URL must be formatted as `heads/&lt;branch
 /// name&gt;` for branches and `tags/&lt;tag name&gt;` for tags. If the `:ref` doesn't match an existing ref, a `404` is
@@ -253,8 +248,8 @@ Future<GitRef> gitGetRef(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GitRef>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/ref'
-'/${SdkUtils.pathSegment('ref', ref)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/ref'
+              '/${SdkUtils.pathSegment('ref', ref)}',
           config: config,
           operationId: 'gitGetRef',
           fromJsonRaw: (value) => GitRef.fromJson(value as Map<String, dynamic>),
@@ -265,7 +260,6 @@ Future<GitRef> gitGetRef(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a reference for your repository. You are unable to create new references for empty repositories, even if the
 /// commit SHA-1 hash used exists. Empty repositories are repositories without branches.
@@ -285,7 +279,7 @@ Future<GitRef> gitCreateRef(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GitRef>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/refs',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/refs',
           config: config,
           body: {'ref': ref, 'sha': sha},
           operationId: 'gitCreateRef',
@@ -297,7 +291,6 @@ Future<GitRef> gitCreateRef(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates the provided reference to point to a new SHA. For more information, see "[Git
 /// References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.
@@ -321,8 +314,8 @@ Future<GitRef> gitUpdateRef(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GitRef>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/refs'
-'/${SdkUtils.pathSegment('ref', ref)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/refs'
+              '/${SdkUtils.pathSegment('ref', ref)}',
           config: config,
           body: {'sha': sha, 'force': SdkUtils.optional(force)},
           operationId: 'gitUpdateRef',
@@ -334,7 +327,6 @@ Future<GitRef> gitUpdateRef(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Deletes a Git reference from a repository. Use `owner` and `repo` to identify the repository and `ref` to select the
 /// reference to remove. The default branch cannot be deleted.
@@ -354,8 +346,8 @@ Future<void> gitDeleteRef(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/refs'
-'/${SdkUtils.pathSegment('ref', ref)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/refs'
+              '/${SdkUtils.pathSegment('ref', ref)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'gitDeleteRef',
@@ -363,7 +355,6 @@ Future<void> gitDeleteRef(ClientConfig config,
           errors: {'409': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Note that creating a tag object does not create the reference that makes a tag in Git. If you want to create an
 /// annotated tag in Git, you have to do this call to create the tag object, and then
@@ -404,7 +395,7 @@ Future<GitTag> gitCreateTag(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GitTag>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/tags',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/tags',
           config: config,
           body: {
             'tag': tag,
@@ -422,7 +413,6 @@ Future<GitTag> gitCreateTag(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieves metadata for a Git tag in a repository, including its target object and signature-verification result. Use
 /// `tag_sha` to identify the tag and inspect `verification.reason` to understand why GitHub considers its signature
@@ -457,8 +447,8 @@ Future<GitTag> gitGetTag(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GitTag>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/tags'
-'/${SdkUtils.pathSegment('tag_sha', tagSha)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/tags'
+              '/${SdkUtils.pathSegment('tag_sha', tagSha)}',
           config: config,
           operationId: 'gitGetTag',
           fromJsonRaw: (value) => GitTag.fromJson(value as Map<String, dynamic>),
@@ -469,7 +459,6 @@ Future<GitTag> gitGetTag(ClientConfig config,
           }))
       .data;
 }
-
 
 /// The tree creation API accepts nested entries. If you specify both a tree and a nested path modifying that tree, this
 /// endpoint will overwrite the contents of the tree with the new path contents, and create a new tree structure. If you
@@ -504,7 +493,7 @@ Future<GitTree> gitCreateTree(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GitTree>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/trees',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/trees',
           config: config,
           body: {'tree': tree, 'base_tree': SdkUtils.optional(baseTree)},
           operationId: 'gitCreateTree',
@@ -518,7 +507,6 @@ Future<GitTree> gitCreateTree(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns a single tree using the SHA1 value or ref name for that tree. If `truncated` is `true` in the response then
 /// the number of items in the `tree` array exceeded our maximum limit. If you need to fetch more items, use the
@@ -542,8 +530,8 @@ Future<GitTree> gitGetTree(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GitTree>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/git/trees'
-'/${SdkUtils.pathSegment('tree_sha', treeSha)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/git/trees'
+              '/${SdkUtils.pathSegment('tree_sha', treeSha)}',
           config: config,
           query: {'recursive': recursive},
           operationId: 'gitGetTree',

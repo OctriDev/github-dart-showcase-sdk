@@ -3,7 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
 /// Indicates the alert type of a campaign
 final class CampaignAlertType {
 

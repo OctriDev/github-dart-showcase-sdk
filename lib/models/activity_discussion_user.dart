@@ -3,52 +3,28 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Required object value serialized in the `user` wire field.
 class DiscussionUser implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final DiscussionUserType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const DiscussionUser({
@@ -212,37 +188,22 @@ class DiscussionUser implements SdkJsonModel {
 
 /// A Discussion in a repository.
 class Discussion implements SdkJsonModel {
-  /// Required `string` value serialized in the `active_lock_reason` wire field.
   final String? activeLockReason;
-  /// Required `string` value serialized in the `answer_chosen_at` wire field.
   final String? answerChosenAt;
-  /// Required object value serialized in the `answer_chosen_by` wire field.
   final DiscussionAnswerChosenBy? answerChosenBy;
-  /// Required `string` value serialized in the `answer_html_url` wire field.
   final String? answerHtmlUrl;
   /// How the author is associated with the repository.
   final DiscussionAuthorAssociation? authorAssociation;
-  /// Required `string` value serialized in the `body` wire field.
   final String body;
-  /// Required object value serialized in the `category` wire field.
   final DiscussionCategory category;
-  /// Required `integer` value serialized in the `comments` wire field.
   final int comments;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `boolean` value serialized in the `locked` wire field.
   final bool locked;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
-  /// Optional object value serialized in the `reactions` wire field.
   final DiscussionReactions? reactions;
-  /// Required `string` value serialized in the `repository_url` wire field.
   final String repositoryUrl;
   /// The current state of the discussion.
   /// `converting` means that the discussion is being converted from an issue.
@@ -250,15 +211,10 @@ class Discussion implements SdkJsonModel {
   final DiscussionState state;
   /// The reason for the current state
   final DiscussionStateReason? stateReason;
-  /// Optional `string` value serialized in the `timeline_url` wire field.
   final String? timelineUrl;
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required object value serialized in the `user` wire field.
   final DiscussionUser? user;
-  /// Optional array value serialized in the `labels` wire field.
   final List<Label>? labels;
 
   const Discussion({

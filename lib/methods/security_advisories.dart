@@ -38,18 +38,15 @@ import '../types.dart';
 /// [published] If specified, only return advisories that were published on a
 ///   date or date range. For more information on the syntax of the date range,
 ///   see "[Understanding the search
-///   syntax](https://docs.github.com/search-github/getting-started-with-searching
-///   -on-github/understanding-the-search-syntax#query-for-dates)."
+///   syntax](https://docs.github.com/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax#query-for-dates)."
 /// [updated] If specified, only return advisories that were updated on a date
 ///   or date range. For more information on the syntax of the date range, see
 ///   "[Understanding the search
-///   syntax](https://docs.github.com/search-github/getting-started-with-searching
-///   -on-github/understanding-the-search-syntax#query-for-dates)."
+///   syntax](https://docs.github.com/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax#query-for-dates)."
 /// [modified] If specified, only show advisories that were updated or published
 ///   on a date or date range. For more information on the syntax of the date
 ///   range, see "[Understanding the search
-///   syntax](https://docs.github.com/search-github/getting-started-with-searching
-///   -on-github/understanding-the-search-syntax#query-for-dates)."
+///   syntax](https://docs.github.com/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax#query-for-dates)."
 /// [epssPercentage] If specified, only return advisories that have an EPSS
 ///   percentage score that matches the provided value. The EPSS percentage
 ///   represents the likelihood of a CVE being exploited.
@@ -58,22 +55,19 @@ import '../types.dart';
 ///   represents the relative rank of the CVE's likelihood of being exploited
 ///   compared to other CVEs.
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [direction] The direction to sort the results by.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [sort] The property to sort the results by.
 Future<List<GlobalAdvisory>>
     securityAdvisoriesListGlobalAdvisories(ClientConfig config,
@@ -134,7 +128,6 @@ Future<List<GlobalAdvisory>>
       .data;
 }
 
-
 /// Gets a global security advisory using its GitHub Security Advisory (GHSA) identifier.
 ///
 /// [ghsaId] The GHSA (GitHub Security Advisory) identifier of the advisory.
@@ -150,7 +143,6 @@ Future<GlobalAdvisory> securityAdvisoriesGetGlobalAdvisory(ClientConfig config,
       .data;
 }
 
-
 /// Lists repository security advisories for an organization. The authenticated user must be an owner or security
 /// manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
 /// `repo` or `repository_advisories:write` scope to use this endpoint.
@@ -159,21 +151,18 @@ Future<GlobalAdvisory> securityAdvisoriesGetGlobalAdvisory(ClientConfig config,
 /// [direction] The direction to sort the results by.
 /// [sort] The property to sort the results by.
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of advisories to return per page. For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [state] Filter by the state of the repository advisories. Only advisories of
 ///   this state will be returned.
 Future<List<RepositoryAdvisory>>
@@ -213,7 +202,6 @@ Future<List<RepositoryAdvisory>>
       .data;
 }
 
-
 /// Lists security advisories in a repository. The authenticated user can access unpublished security advisories from a
 /// repository if they are a security manager or administrator of that repository, or if they are a collaborator on any
 /// security advisory. OAuth app tokens and personal access tokens (classic) need the `repo` or
@@ -226,21 +214,18 @@ Future<List<RepositoryAdvisory>>
 /// [direction] The direction to sort the results by.
 /// [sort] The property to sort the results by.
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of advisories to return per page. For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [state] Filter by state of the repository advisories. Only advisories of
 ///   this state will be returned.
 Future<List<RepositoryAdvisory>>
@@ -260,7 +245,7 @@ Future<List<RepositoryAdvisory>>
 
   return (await sdkRequest<List<RepositoryAdvisory>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/security-advisories',
+              '/${SdkUtils.pathSegment('repo', repo)}/security-advisories',
           config: config,
           query: {
             'direction': direction,
@@ -281,7 +266,6 @@ Future<List<RepositoryAdvisory>>
           }))
       .data;
 }
-
 
 /// Creates a new repository security advisory. In order to create a draft repository security advisory, the
 /// authenticated user must be a security manager or administrator of that repository. OAuth app tokens and personal
@@ -323,7 +307,7 @@ Future<RepositoryAdvisory>
 
   return (await sdkRequest<RepositoryAdvisory>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/security-advisories',
+              '/${SdkUtils.pathSegment('repo', repo)}/security-advisories',
           config: config,
           body: {
             'summary': summary,
@@ -346,7 +330,6 @@ Future<RepositoryAdvisory>
           }))
       .data;
 }
-
 
 /// Report a security vulnerability to the maintainers of the repository. See "[Privately reporting a security
 /// vulnerability](https://docs.github.com/code-security/security-advisories/guidance-on-reporting-and-writing/privately-reporting-a-security-vulnerability)"
@@ -385,7 +368,7 @@ Future<RepositoryAdvisory>
 
   return (await sdkRequest<RepositoryAdvisory>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/security-advisories/reports',
+              '/${SdkUtils.pathSegment('repo', repo)}/security-advisories/reports',
           config: config,
           body: {
             'summary': summary,
@@ -407,7 +390,6 @@ Future<RepositoryAdvisory>
       .data;
 }
 
-
 /// Get a repository security advisory using its GitHub Security Advisory (GHSA) identifier. Anyone can access any
 /// published security advisory on a public repository. The authenticated user can access an unpublished security
 /// advisory from a repository if they are a security manager or administrator of that repository, or if they are a
@@ -427,8 +409,8 @@ Future<RepositoryAdvisory>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<RepositoryAdvisory>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/security-advisories'
-'/${SdkUtils.pathSegment('ghsa_id', ghsaId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/security-advisories'
+              '/${SdkUtils.pathSegment('ghsa_id', ghsaId)}',
           config: config,
           operationId: 'securityAdvisoriesGetRepositoryAdvisory',
           fromJsonRaw: (value) => RepositoryAdvisory.fromJson(value as Map<String, dynamic>),
@@ -439,7 +421,6 @@ Future<RepositoryAdvisory>
           }))
       .data;
 }
-
 
 /// Update a repository security advisory using its GitHub Security Advisory (GHSA) identifier. In order to update any
 /// security advisory, the authenticated user must be a security manager or administrator of that repository, or a
@@ -493,8 +474,8 @@ Future<RepositoryAdvisory>
 
   return (await sdkRequest<RepositoryAdvisory>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/security-advisories'
-'/${SdkUtils.pathSegment('ghsa_id', ghsaId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/security-advisories'
+              '/${SdkUtils.pathSegment('ghsa_id', ghsaId)}',
           config: config,
           body: {
             'summary': SdkUtils.optional(summary),
@@ -520,7 +501,6 @@ Future<RepositoryAdvisory>
       .data;
 }
 
-
 /// If you want a CVE identification number for the security vulnerability in your project, and don't already have one,
 /// you can request a CVE identification number from GitHub. For more information see "[Requesting a CVE identification
 /// number](https://docs.github.com/code-security/security-advisories/repository-security-advisories/publishing-a-repository-security-advisory#requesting-a-cve-identification-number-optional)."
@@ -541,8 +521,8 @@ Future<Map<String, dynamic>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/security-advisories'
-'/${SdkUtils.pathSegment('ghsa_id', ghsaId)}/cve',
+              '/${SdkUtils.pathSegment('repo', repo)}/security-advisories'
+              '/${SdkUtils.pathSegment('ghsa_id', ghsaId)}/cve',
           config: config,
           operationId: 'securityAdvisoriesCreateRepositoryAdvisoryCveRequest',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
@@ -555,7 +535,6 @@ Future<Map<String, dynamic>>
           }))
       .data;
 }
-
 
 /// Create a temporary private fork to collaborate on fixing a security vulnerability in a repository. Repository
 /// administrators, organization owners, and security managers can create a temporary private fork. The original
@@ -574,8 +553,8 @@ Future<FullRepository> securityAdvisoriesCreateFork(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<FullRepository>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/security-advisories'
-'/${SdkUtils.pathSegment('ghsa_id', ghsaId)}/forks',
+              '/${SdkUtils.pathSegment('repo', repo)}/security-advisories'
+              '/${SdkUtils.pathSegment('ghsa_id', ghsaId)}/forks',
           config: config,
           operationId: 'securityAdvisoriesCreateFork',
           fromJsonRaw: (value) => FullRepository.fromJson(value as Map<String, dynamic>),

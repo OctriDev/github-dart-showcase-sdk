@@ -3,16 +3,11 @@
 
 part of 'pulls.dart';
 
-// pulls domain models
-/// Required object value serialized in the `head` wire field.
 class PullRequestHead implements SdkJsonModel {
-  /// Required `string` value serialized in the `label` wire field.
   final String label;
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
   /// A repository on GitHub.
   final Repository repo;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
   /// A GitHub user.
   final SimpleUser user;
@@ -71,15 +66,11 @@ class PullRequestHead implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `base` wire field.
 class PullRequestBase implements SdkJsonModel {
-  /// Required `string` value serialized in the `label` wire field.
   final String label;
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
   /// A repository on GitHub.
   final Repository repo;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
   /// A GitHub user.
   final SimpleUser user;
@@ -138,7 +129,6 @@ class PullRequestBase implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class PullRequestLinks implements SdkJsonModel {
   /// Hypermedia Link
   final Link comments;
@@ -241,21 +231,13 @@ class PullRequestLinks implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `labels[]` wire field.
 class PullRequestLabelsItem implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `string` value serialized in the `color` wire field.
   final String color;
-  /// Required `boolean` value serialized in the `default` wire field.
   final bool default_;
   /// The user who archived the label, or `null` if it has not been archived.
   final SimpleUser? archivedBy;

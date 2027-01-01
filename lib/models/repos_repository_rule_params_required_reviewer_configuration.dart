@@ -3,7 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// A reviewing team, and file patterns describing which files they must approve changes to.
 class RepositoryRuleParamsRequiredReviewerConfiguration implements SdkJsonModel {
   /// Array of file patterns. Pull requests which change matching files must be approved by the specified team. File

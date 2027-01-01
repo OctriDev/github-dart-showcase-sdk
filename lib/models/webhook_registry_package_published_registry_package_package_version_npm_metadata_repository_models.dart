@@ -3,7 +3,6 @@
 
 part of 'webhook_registry_package_published_registry_package_package_version_npm_metadata_repository.dart';
 
-// webhook_registry_package_published_registry_package_package_version_npm_metadata_repository domain models
 sealed class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository extends SdkUnion {
   const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository();
   factory WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataRepository.fromJson(Object? json) {

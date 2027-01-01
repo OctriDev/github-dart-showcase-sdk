@@ -3,18 +3,13 @@
 
 part of 'actions_pending.dart';
 
-// actions_pending domain models
-/// Required object value serialized in the `environment` wire field.
 class PendingDeploymentEnvironment implements SdkJsonModel {
   /// The id of the environment.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
   /// The name of the environment.
   final String? name;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
 
   const PendingDeploymentEnvironment({this.id, this.nodeId, this.name, this.url, this.htmlUrl});
@@ -60,11 +55,9 @@ class PendingDeploymentEnvironment implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `reviewers[]` wire field.
 class PendingDeploymentReviewersItem implements SdkJsonModel {
   /// The type of reviewer.
   final DeploymentReviewerType? type;
-  /// Optional API value serialized in the `reviewer` wire field.
   final PendingDeploymentReviewersItemReviewer? reviewer;
 
   const PendingDeploymentReviewersItem({this.type, this.reviewer});
@@ -100,7 +93,6 @@ class PendingDeploymentReviewersItem implements SdkJsonModel {
 
 /// Details of a deployment that is waiting for protection rules to pass
 class PendingDeployment implements SdkJsonModel {
-  /// Required object value serialized in the `environment` wire field.
   final PendingDeploymentEnvironment environment;
   /// The set duration of the wait timer
   final int waitTimer;
@@ -187,19 +179,12 @@ sealed class PendingDeploymentReviewersItemReviewer extends SdkUnion {
   const PendingDeploymentReviewersItemReviewer();
   factory PendingDeploymentReviewersItemReviewer.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = SimpleUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PendingDeploymentReviewersItemReviewerSimpleUser(value); }
-      } catch (_) {}
-      try {
-        final value = Team.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PendingDeploymentReviewersItemReviewerTeam(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<PendingDeploymentReviewersItemReviewer>(json, [
+        () => PendingDeploymentReviewersItemReviewerSimpleUser(SimpleUser.fromJson(json)),
+        () => PendingDeploymentReviewersItemReviewerTeam(Team.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return PendingDeploymentReviewersItemReviewerSimpleUser(SimpleUser.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return PendingDeploymentReviewersItemReviewerTeam(Team.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     throw FormatException("No variant matched for PendingDeploymentReviewersItemReviewer");
   }
 }

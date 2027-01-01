@@ -3,8 +3,6 @@
 
 part of 'shared_repository.dart';
 
-// shared_repository domain models
-/// Required object value serialized in the `repository_name` wire field.
 class RepositoryRulesetConditionsRepositoryNameTargetRepositoryName implements SdkJsonModel {
   /// Array of repository names or patterns to include. One of these patterns must match for the condition to pass. Also
   /// accepts `~ALL` to include all repositories.
@@ -49,7 +47,6 @@ class RepositoryRulesetConditionsRepositoryNameTargetRepositoryName implements S
 
 /// Parameters for a repository name condition
 class RepositoryRulesetConditionsRepositoryNameTarget implements SdkJsonModel {
-  /// Required object value serialized in the `repository_name` wire field.
   final RepositoryRulesetConditionsRepositoryNameTargetRepositoryName repositoryName;
 
   const RepositoryRulesetConditionsRepositoryNameTarget({required this.repositoryName});

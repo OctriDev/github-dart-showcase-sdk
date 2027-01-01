@@ -3,10 +3,7 @@
 
 part of 'webhook_repository_ruleset_edited.dart';
 
-// webhook_repository_ruleset_edited domain models
-/// Optional object value serialized in the `name` wire field.
 class WebhookRepositoryRulesetEditedChangesName implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
 
   const WebhookRepositoryRulesetEditedChangesName({this.from});
@@ -30,9 +27,7 @@ class WebhookRepositoryRulesetEditedChangesName implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `enforcement` wire field.
 class WebhookRepositoryRulesetEditedChangesEnforcement implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
 
   const WebhookRepositoryRulesetEditedChangesEnforcement({this.from});
@@ -56,9 +51,7 @@ class WebhookRepositoryRulesetEditedChangesEnforcement implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `condition_type` wire field.
 class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
 
   const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType({this.from});
@@ -84,9 +77,7 @@ class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesCondition
   };
 }
 
-/// Optional object value serialized in the `target` wire field.
 class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
 
   const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget({this.from});
@@ -112,9 +103,7 @@ class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget im
   };
 }
 
-/// Optional object value serialized in the `include` wire field.
 class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude implements SdkJsonModel {
-  /// Optional array value serialized in the `from` wire field.
   final List<String>? from;
 
   const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude({this.from});
@@ -140,9 +129,7 @@ class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude i
   };
 }
 
-/// Optional object value serialized in the `exclude` wire field.
 class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude implements SdkJsonModel {
-  /// Optional array value serialized in the `from` wire field.
   final List<String>? from;
 
   const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude({this.from});
@@ -168,15 +155,10 @@ class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude i
   };
 }
 
-/// Optional object value serialized in the `changes` wire field.
 class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `condition_type` wire field.
   final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType? conditionType;
-  /// Optional object value serialized in the `target` wire field.
   final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget? target;
-  /// Optional object value serialized in the `include` wire field.
   final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude? include;
-  /// Optional object value serialized in the `exclude` wire field.
   final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude? exclude;
 
   const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges({
@@ -245,11 +227,9 @@ class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges implemen
   };
 }
 
-/// Required object value serialized in the `updated[]` wire field.
 class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem implements SdkJsonModel {
   /// Parameters for a repository ruleset ref name condition
   final RepositoryRulesetConditions? condition;
-  /// Optional object value serialized in the `changes` wire field.
   final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges? changes;
 
   const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem({this.condition, this.changes});
@@ -287,13 +267,9 @@ class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem implements SdkJ
   };
 }
 
-/// Optional object value serialized in the `conditions` wire field.
 class WebhookRepositoryRulesetEditedChangesConditions implements SdkJsonModel {
-  /// Optional array value serialized in the `added` wire field.
   final List<RepositoryRulesetConditions>? added;
-  /// Optional array value serialized in the `deleted` wire field.
   final List<RepositoryRulesetConditions>? deleted;
-  /// Optional array value serialized in the `updated` wire field.
   final List<WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem>? updated;
 
   const WebhookRepositoryRulesetEditedChangesConditions({this.added, this.deleted, this.updated});
@@ -338,9 +314,7 @@ class WebhookRepositoryRulesetEditedChangesConditions implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `configuration` wire field.
 class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
 
   const WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration({this.from});
@@ -366,9 +340,7 @@ class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration 
   };
 }
 
-/// Optional object value serialized in the `rule_type` wire field.
 class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
 
   const WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType({this.from});
@@ -385,6 +357,32 @@ class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType imple
 
   factory WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType.fromJson(Map<String, dynamic> json) =>
     sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType(
+    from: json['from'] as String?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (from case final value?) 'from': value,
+  };
+}
+
+class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern implements SdkJsonModel {
+  final String? from;
+
+  const WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern({this.from});
+
+  WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern Function(
+    {String? from}
+  ) get copyWith => _copyWith;
+
+  WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern _copyWith(
+    {Object? from = sdkOmittedValue}
+  ) => WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern(
+    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+  );
+
+  factory WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern(
     from: json['from'] as String?,
   ), json);
 

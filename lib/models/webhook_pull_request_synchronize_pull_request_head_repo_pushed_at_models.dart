@@ -3,7 +3,6 @@
 
 part of 'webhook_pull_request_synchronize_pull_request_head_repo_pushed_at.dart';
 
-// webhook_pull_request_synchronize_pull_request_head_repo_pushed_at domain models
 sealed class WebhookPullRequestSynchronizePullRequestHeadRepoPushedAt extends SdkUnion {
   const WebhookPullRequestSynchronizePullRequestHeadRepoPushedAt();
   factory WebhookPullRequestSynchronizePullRequestHeadRepoPushedAt.fromJson(Object? json) {

@@ -3,14 +3,9 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `ServiceUnavailable` API schema.
 class ServiceUnavailable implements SdkJsonModel {
-  /// Optional `string` value serialized in the `code` wire field.
   final String? code;
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Optional `string` value serialized in the `documentation_url` wire field.
   final String? documentationUrl;
 
   const ServiceUnavailable({this.code, this.message, this.documentationUrl});

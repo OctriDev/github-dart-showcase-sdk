@@ -3,16 +3,11 @@
 
 part of 'repos_pages.dart';
 
-// repos_pages domain models
-/// Typed representation of the `PagesHttpsCertificate` API schema.
 class PagesHttpsCertificate implements SdkJsonModel {
-  /// Required enumerated value serialized in the `state` wire field.
   final PagesHttpsCertificateState state;
-  /// Required `string` value serialized in the `description` wire field.
   final String description;
   /// Array of the domain set and its alternate name (if it is configured)
   final List<String> domains;
-  /// Optional `date`-formatted value serialized in the `expires_at` wire field.
   final String? expiresAt;
 
   const PagesHttpsCertificate({required this.state, required this.description, required this.domains, this.expiresAt});
@@ -55,11 +50,8 @@ class PagesHttpsCertificate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PagesSourceHash` API schema.
 class PagesSourceHash implements SdkJsonModel {
-  /// Required `string` value serialized in the `branch` wire field.
   final String branch;
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
 
   const PagesSourceHash({required this.branch, required this.path});

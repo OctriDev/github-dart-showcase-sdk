@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleRequiredDeploymentsParameters implements SdkJsonModel {
   /// The environments that must be successfully deployed to before branches can be merged.
   final List<String> requiredDeploymentEnvironments;
@@ -41,9 +39,7 @@ class RepositoryRuleRequiredDeploymentsParameters implements SdkJsonModel {
 /// Choose which environments must be successfully deployed to before refs can be pushed into a ref that matches this
 /// rule.
 class RepositoryRuleRequiredDeployments implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleRequiredDeploymentsType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleRequiredDeploymentsParameters? parameters;
 
   const RepositoryRuleRequiredDeployments({required this.type, this.parameters});

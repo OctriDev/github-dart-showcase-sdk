@@ -3,7 +3,6 @@
 
 part of 'agent_tasks.dart';
 
-// agent_tasks domain models
 /// A GitHub resource (pull request, issue, etc.)
 class AgentTasksGetTaskByIdResponseArtifactsItemDataWithId implements SdkJsonModel {
   /// GitHub resource ID
@@ -75,29 +74,16 @@ sealed class AgentTasksGetTaskByIdResponseArtifactsItemData extends SdkUnion {
   const AgentTasksGetTaskByIdResponseArtifactsItemData();
   factory AgentTasksGetTaskByIdResponseArtifactsItemData.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = AgentTasksGetTaskByIdResponseArtifactsItemDataWithId.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return AgentTasksGetTaskByIdResponseArtifactsItemDataWith(value);
-        }
-      } catch (_) {}
-      try {
-        final value = AgentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return AgentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRefModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<AgentTasksGetTaskByIdResponseArtifactsItemData>(json, [
+        () => AgentTasksGetTaskByIdResponseArtifactsItemDataWith(
+          AgentTasksGetTaskByIdResponseArtifactsItemDataWithId.fromJson(json)
+        ),
+        () => AgentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRefModel(
+          AgentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return AgentTasksGetTaskByIdResponseArtifactsItemDataWith(
-        AgentTasksGetTaskByIdResponseArtifactsItemDataWithId.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return AgentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRefModel(
-        AgentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for AgentTasksGetTaskByIdResponseArtifactsItemData");
   }
 }

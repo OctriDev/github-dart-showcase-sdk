@@ -3,7 +3,6 @@
 
 part of 'security_advisories.dart';
 
-// security_advisories domain models
 /// A credit given to a user for a repository security advisory.
 class RepositoryAdvisoryCredit implements SdkJsonModel {
   /// A GitHub user.

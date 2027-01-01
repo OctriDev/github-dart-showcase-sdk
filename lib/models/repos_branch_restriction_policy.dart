@@ -3,46 +3,25 @@
 
 part of 'repos_branch.dart';
 
-// repos_branch domain models
-/// Required object value serialized in the `users[]` wire field.
 class BranchRestrictionPolicyUsersItem implements SdkJsonModel {
-  /// Optional `string` value serialized in the `login` wire field.
   final String? login;
-  /// Optional `int64`-formatted value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `string` value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `string` value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `string` value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `string` value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `string` value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional `string` value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `string` value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `string` value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `string` value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `string` value serialized in the `type` wire field.
   final String? type;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const BranchRestrictionPolicyUsersItem({
@@ -187,55 +166,30 @@ class BranchRestrictionPolicyUsersItem implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `owner` wire field.
 class BranchRestrictionPolicyAppsItemOwner implements SdkJsonModel {
-  /// Optional `string` value serialized in the `login` wire field.
   final String? login;
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `string` value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `string` value serialized in the `hooks_url` wire field.
   final String? hooksUrl;
-  /// Optional `string` value serialized in the `issues_url` wire field.
   final String? issuesUrl;
-  /// Optional `string` value serialized in the `members_url` wire field.
   final String? membersUrl;
-  /// Optional `string` value serialized in the `public_members_url` wire field.
   final String? publicMembersUrl;
-  /// Optional `string` value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `string` value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `string` value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `string` value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `string` value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional `string` value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `string` value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `string` value serialized in the `type` wire field.
   final String? type;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const BranchRestrictionPolicyAppsItemOwner({
@@ -413,15 +367,10 @@ class BranchRestrictionPolicyAppsItemOwner implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `permissions` wire field.
 class BranchRestrictionPolicyAppsItemPermissions implements SdkJsonModel {
-  /// Optional `string` value serialized in the `metadata` wire field.
   final String? metadata;
-  /// Optional `string` value serialized in the `contents` wire field.
   final String? contents;
-  /// Optional `string` value serialized in the `issues` wire field.
   final String? issues;
-  /// Optional `string` value serialized in the `single_file` wire field.
   final String? singleFile;
 
   const BranchRestrictionPolicyAppsItemPermissions({this.metadata, this.contents, this.issues, this.singleFile});

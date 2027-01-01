@@ -3,8 +3,6 @@
 
 part of 'webhook_delete.dart';
 
-// webhook_delete domain models
-/// Typed representation of the `WebhookDelete` API schema.
 class WebhookDelete implements SdkJsonModel {
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

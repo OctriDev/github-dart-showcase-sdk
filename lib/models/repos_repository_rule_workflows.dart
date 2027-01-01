@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleWorkflowsParameters implements SdkJsonModel {
   /// Allow repositories and branches to be created if a check would otherwise prohibit it.
   final bool? doNotEnforceOnCreate;
@@ -52,9 +50,7 @@ class RepositoryRuleWorkflowsParameters implements SdkJsonModel {
 
 /// Require all changes made to a targeted branch to pass the specified workflows before they can be merged.
 class RepositoryRuleWorkflows implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleWorkflowsType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleWorkflowsParameters? parameters;
 
   const RepositoryRuleWorkflows({required this.type, this.parameters});

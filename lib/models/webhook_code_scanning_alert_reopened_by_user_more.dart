@@ -3,10 +3,7 @@
 
 part of 'webhook_code_scanning_alert_reopened_by_user.dart';
 
-// webhook_code_scanning_alert_reopened_by_user domain models
-/// Typed representation of the `WebhookCodeScanningAlertReopenedByUser` API schema.
 class WebhookCodeScanningAlertReopenedByUser implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookCodeScanningAlertReopenedByUserAction action;
   /// The code scanning alert involved in the event.
   final WebhookCodeScanningAlertReopenedByUserAlert alert;

@@ -3,12 +3,9 @@
 
 part of 'shared_repository.dart';
 
-// shared_repository domain models
-/// Required object value serialized in the `bypass_placeholders[]` wire field.
 class RepositoryRuleViolationErrorMetadataSecretScanningBypassPlaceholdersItem implements SdkJsonModel {
   /// The ID of the push protection bypass placeholder. This value is returned on any push protected routes.
   final String? placeholderId;
-  /// Optional `string` value serialized in the `token_type` wire field.
   final String? tokenType;
 
   const RepositoryRuleViolationErrorMetadataSecretScanningBypassPlaceholdersItem({this.placeholderId, this.tokenType});
@@ -39,9 +36,7 @@ class RepositoryRuleViolationErrorMetadataSecretScanningBypassPlaceholdersItem i
   };
 }
 
-/// Optional object value serialized in the `secret_scanning` wire field.
 class RepositoryRuleViolationErrorMetadataSecretScanning implements SdkJsonModel {
-  /// Optional array value serialized in the `bypass_placeholders` wire field.
   final List<RepositoryRuleViolationErrorMetadataSecretScanningBypassPlaceholdersItem>? bypassPlaceholders;
 
   const RepositoryRuleViolationErrorMetadataSecretScanning({this.bypassPlaceholders});
@@ -74,9 +69,7 @@ class RepositoryRuleViolationErrorMetadataSecretScanning implements SdkJsonModel
   };
 }
 
-/// Optional object value serialized in the `metadata` wire field.
 class RepositoryRuleViolationErrorMetadata implements SdkJsonModel {
-  /// Optional object value serialized in the `secret_scanning` wire field.
   final RepositoryRuleViolationErrorMetadataSecretScanning? secretScanning;
 
   const RepositoryRuleViolationErrorMetadata({this.secretScanning});
@@ -109,13 +102,9 @@ class RepositoryRuleViolationErrorMetadata implements SdkJsonModel {
 
 /// Repository rule violation was detected
 class RepositoryRuleViolationError implements SdkJsonModel {
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Optional `string` value serialized in the `documentation_url` wire field.
   final String? documentationUrl;
-  /// Optional `string` value serialized in the `status` wire field.
   final String? status;
-  /// Optional object value serialized in the `metadata` wire field.
   final RepositoryRuleViolationErrorMetadata? metadata;
 
   const RepositoryRuleViolationError({this.message, this.documentationUrl, this.status, this.metadata});

@@ -3,78 +3,44 @@
 
 part of 'webhook_issues_closed.dart';
 
-// webhook_issues_closed domain models
 /// The [issue](https://docs.github.com/rest/issues/issues#get-an-issue) itself.
 class WebhookIssuesClosedIssue implements SdkJsonModel {
-  /// Required `string` value serialized in the `active_lock_reason` wire field.
   final String? activeLockReason;
-  /// Optional object value serialized in the `assignee` wire field.
   final Map<String, dynamic>? assignee;
-  /// Required array value serialized in the `assignees` wire field.
   final List<Map<String, dynamic>?> assignees;
-  /// Required `string` value serialized in the `author_association` wire field.
   final String authorAssociation;
-  /// Required `string` value serialized in the `body` wire field.
   final String? body;
-  /// Required `string` value serialized in the `closed_at` wire field.
   final String? closedAt;
-  /// Required `integer` value serialized in the `comments` wire field.
   final int comments;
-  /// Required `string` value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Optional `boolean` value serialized in the `draft` wire field.
   final bool? draft;
-  /// Required `string` value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Optional array value serialized in the `labels` wire field.
   final List<Map<String, dynamic>?>? labels;
-  /// Required `string` value serialized in the `labels_url` wire field.
   final String labelsUrl;
-  /// Optional `boolean` value serialized in the `locked` wire field.
   final bool? locked;
-  /// Required object value serialized in the `milestone` wire field.
   final Map<String, dynamic>? milestone;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
-  /// Optional object value serialized in the `performed_via_github_app` wire field.
   final Map<String, dynamic>? performedViaGithubApp;
-  /// Optional object value serialized in the `pull_request` wire field.
   final WebhookIssuesClosedIssuePullRequest? pullRequest;
-  /// Required object value serialized in the `reactions` wire field.
   final WebhookIssuesClosedIssueReactions reactions;
-  /// Required `string` value serialized in the `repository_url` wire field.
   final String repositoryUrl;
   /// Comments provide a way for people to collaborate on an issue.
   final NullableIssueComment? pinnedComment;
-  /// Optional object value serialized in the `sub_issues_summary` wire field.
   final SubIssuesSummary? subIssuesSummary;
-  /// Optional object value serialized in the `issue_dependencies_summary` wire field.
   final IssueDependenciesSummary? issueDependenciesSummary;
-  /// Optional array value serialized in the `issue_field_values` wire field.
   final List<IssueFieldValue>? issueFieldValues;
-  /// Required enumerated value serialized in the `state` wire field.
   final WebhookIssuesClosedIssueState state;
-  /// Optional `string` value serialized in the `state_reason` wire field.
   final String? stateReason;
-  /// Optional `string` value serialized in the `timeline_url` wire field.
   final String? timelineUrl;
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
   /// The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
   final IssueType? type;
-  /// Required `string` value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required object value serialized in the `user` wire field.
   final WebhookIssuesClosedIssueUser user;
 
   const WebhookIssuesClosedIssue({
@@ -355,7 +321,6 @@ class WebhookIssuesClosedIssue implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookIssuesClosed` API schema.
 class WebhookIssuesClosed implements SdkJsonModel {
   /// The action that was performed.
   final WebhookIssuesClosedAction action;

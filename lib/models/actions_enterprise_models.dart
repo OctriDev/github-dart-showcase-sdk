@@ -3,8 +3,6 @@
 
 part of 'actions_enterprise.dart';
 
-// actions_enterprise domain models
-/// Required object value serialized in the `organization_id` wire field.
 class EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId implements SdkJsonModel {
   /// The organization IDs that the ruleset applies to. One of these IDs must match for the condition to pass.
   final List<int>? organizationIds;
@@ -34,7 +32,6 @@ class EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId implements S
 
 /// Parameters for an organization ID condition
 class EnterpriseRulesetConditionsOrganizationIdTarget implements SdkJsonModel {
-  /// Required object value serialized in the `organization_id` wire field.
   final EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId organizationId;
 
   const EnterpriseRulesetConditionsOrganizationIdTarget({required this.organizationId});
@@ -68,7 +65,6 @@ class EnterpriseRulesetConditionsOrganizationIdTarget implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `organization_name` wire field.
 class EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName implements SdkJsonModel {
   /// Array of organization names or patterns to include. One of these patterns must match for the condition to pass.
   /// Also accepts `~ALL` to include all organizations and ~EMUS to target all enterprise managed user accounts.
@@ -106,7 +102,6 @@ class EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName implemen
 
 /// Parameters for an organization name condition
 class EnterpriseRulesetConditionsOrganizationNameTarget implements SdkJsonModel {
-  /// Required object value serialized in the `organization_name` wire field.
   final EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName organizationName;
 
   const EnterpriseRulesetConditionsOrganizationNameTarget({required this.organizationName});
@@ -178,7 +173,6 @@ class EnterpriseRulesetConditionsOrganizationPropertySpec implements SdkJsonMode
   };
 }
 
-/// Required object value serialized in the `organization_property` wire field.
 class EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty implements SdkJsonModel {
   /// The organization properties and values to include. All of these properties must match for the condition to pass.
   final List<EnterpriseRulesetConditionsOrganizationPropertySpec>? include;
@@ -225,7 +219,6 @@ class EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty 
 
 /// Parameters for a organization property condition
 class EnterpriseRulesetConditionsOrganizationPropertyTarget implements SdkJsonModel {
-  /// Required object value serialized in the `organization_property` wire field.
   final EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty organizationProperty;
 
   const EnterpriseRulesetConditionsOrganizationPropertyTarget({required this.organizationProperty});

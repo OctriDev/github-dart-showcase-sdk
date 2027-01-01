@@ -3,16 +3,10 @@
 
 part of 'orgs_org.dart';
 
-// orgs_org domain models
-/// Required object value serialized in the `config` wire field.
 class OrgHookConfig implements SdkJsonModel {
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `insecure_ssl` wire field.
   final String? insecureSsl;
-  /// Optional `string` value serialized in the `content_type` wire field.
   final String? contentType;
-  /// Optional `string` value serialized in the `secret` wire field.
   final String? secret;
 
   const OrgHookConfig({this.url, this.insecureSsl, this.contentType, this.secret});
@@ -54,27 +48,16 @@ class OrgHookConfig implements SdkJsonModel {
 
 /// Org Hook
 class OrgHook implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `ping_url` wire field.
   final String pingUrl;
-  /// Optional `uri`-formatted value serialized in the `deliveries_url` wire field.
   final String? deliveriesUrl;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required array value serialized in the `events` wire field.
   final List<String> events;
-  /// Required `boolean` value serialized in the `active` wire field.
   final bool active;
-  /// Required object value serialized in the `config` wire field.
   final OrgHookConfig config;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
 
   const OrgHook({
@@ -164,9 +147,7 @@ class OrgHook implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `permissions` wire field.
 class OrgMembershipPermissions implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `can_create_repository` wire field.
   final bool canCreateRepository;
 
   const OrgMembershipPermissions({required this.canCreateRepository});
@@ -192,7 +173,6 @@ class OrgMembershipPermissions implements SdkJsonModel {
 
 /// Org Membership
 class OrgMembership implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
   /// The state of the member in the organization. The `pending` state indicates the user has not yet accepted an
   /// invitation.
@@ -204,13 +184,11 @@ class OrgMembership implements SdkJsonModel {
   /// The slugs of the enterprise teams providing the user with indirect membership in the organization.
   /// A limit of 100 enterprise team slugs is returned.
   final List<String>? enterpriseTeamsProvidingIndirectMembership;
-  /// Required `uri`-formatted value serialized in the `organization_url` wire field.
   final String organizationUrl;
   /// A GitHub organization.
   final OrganizationSimple organization;
   /// A GitHub user.
   final NullableSimpleUser? user;
-  /// Optional object value serialized in the `permissions` wire field.
   final OrgMembershipPermissions? permissions;
 
   const OrgMembership({
@@ -305,11 +283,8 @@ class OrgMembership implements SdkJsonModel {
 
 /// List of custom property values for a repository
 class OrgRepoCustomPropertyValues implements SdkJsonModel {
-  /// Required `integer` value serialized in the `repository_id` wire field.
   final int repositoryId;
-  /// Required `string` value serialized in the `repository_name` wire field.
   final String repositoryName;
-  /// Required `string` value serialized in the `repository_full_name` wire field.
   final String repositoryFullName;
   /// List of custom property names and associated values
   final List<CustomPropertyValue> properties;

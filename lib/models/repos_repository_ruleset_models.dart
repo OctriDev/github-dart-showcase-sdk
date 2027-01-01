@@ -3,8 +3,6 @@
 
 part of 'repos_repository_ruleset.dart';
 
-// repos_repository_ruleset domain models
-/// Optional object value serialized in the `self` wire field.
 class RepositoryRulesetLinksSelf implements SdkJsonModel {
   /// The URL of the ruleset
   final String? href;
@@ -27,7 +25,6 @@ class RepositoryRulesetLinksSelf implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `html` wire field.
 class RepositoryRulesetLinksHtml implements SdkJsonModel {
   /// The html URL of the ruleset
   final String? href;
@@ -50,11 +47,8 @@ class RepositoryRulesetLinksHtml implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `_links` wire field.
 class RepositoryRulesetLinks implements SdkJsonModel {
-  /// Optional object value serialized in the `self` wire field.
   final RepositoryRulesetLinksSelf? self;
-  /// Optional object value serialized in the `html` wire field.
   final RepositoryRulesetLinksHtml? html;
 
   const RepositoryRulesetLinks({this.self, this.html});
@@ -104,17 +98,11 @@ class RepositoryRuleset implements SdkJsonModel {
   /// The bypass type of the user making the API request for this ruleset. This field is only returned when
   /// querying the repository-level endpoint.
   final RepositoryRulesetCurrentUserCanBypass? currentUserCanBypass;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional object value serialized in the `_links` wire field.
   final RepositoryRulesetLinks? links;
-  /// Optional API value serialized in the `conditions` wire field.
   final RepositoryRulesetConditionsValue? conditions;
-  /// Optional array value serialized in the `rules` wire field.
   final List<RepositoryRule>? rules;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const RepositoryRuleset({
@@ -299,7 +287,6 @@ class RepositoryRulesetBypassActor implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `ref_name` wire field.
 class RepositoryRulesetConditionsRefName implements SdkJsonModel {
   /// Array of ref names or patterns to include. One of these patterns must match for the condition to pass. Also
   /// accepts `~DEFAULT_BRANCH` to include the default branch or `~ALL` to include all branches.
@@ -334,7 +321,6 @@ class RepositoryRulesetConditionsRefName implements SdkJsonModel {
 
 /// Parameters for a repository ruleset ref name condition
 class RepositoryRulesetConditions implements SdkJsonModel {
-  /// Optional object value serialized in the `ref_name` wire field.
   final RepositoryRulesetConditionsRefName? refName;
 
   const RepositoryRulesetConditions({this.refName});
@@ -360,11 +346,13 @@ class RepositoryRulesetConditions implements SdkJsonModel {
 sealed class RepositoryRulesetConditionsValue extends SdkUnion {
   const RepositoryRulesetConditionsValue();
   factory RepositoryRulesetConditionsValue.fromJson(Object? json) {
-    try {
-      return RepositoryRulesetConditionsValueRepositoryRulesetConditions(
-        RepositoryRulesetConditions.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
+    if (json is Map<String, dynamic>) {
+      final closest = sdkClosestMember<RepositoryRulesetConditionsValue>(json, [
+        () => RepositoryRulesetConditionsValueRepositoryRulesetConditions(RepositoryRulesetConditions.fromJson(json)),
+        () => RepositoryRulesetConditionsValueOrg(OrgRulesetConditions.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
+    }
     try { return RepositoryRulesetConditionsValueOrg(OrgRulesetConditions.fromJson(json)); } catch (_) {}
     throw FormatException("No variant matched for RepositoryRulesetConditionsValue");
   }

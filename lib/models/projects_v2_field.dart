@@ -3,14 +3,12 @@
 
 part of 'projects.dart';
 
-// projects domain models
 /// Configuration for iteration fields.
 class ProjectsV2FieldConfiguration implements SdkJsonModel {
   /// The day of the week when the iteration starts.
   final int? startDay;
   /// The duration of the iteration in days.
   final int? duration;
-  /// Optional array value serialized in the `iterations` wire field.
   final List<ProjectsV2IterationSettings>? iterations;
 
   const ProjectsV2FieldConfiguration({this.startDay, this.duration, this.iterations});

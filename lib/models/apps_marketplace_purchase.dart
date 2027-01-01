@@ -3,16 +3,10 @@
 
 part of 'apps.dart';
 
-// apps domain models
-/// Optional object value serialized in the `marketplace_pending_change` wire field.
 class MarketplacePurchaseMarketplacePendingChange implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `is_installed` wire field.
   final bool? isInstalled;
-  /// Optional `string` value serialized in the `effective_date` wire field.
   final String? effectiveDate;
-  /// Optional `integer` value serialized in the `unit_count` wire field.
   final int? unitCount;
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
   /// Marketplace Listing Plan
   final MarketplaceListingPlan? plan;
@@ -66,21 +60,13 @@ class MarketplacePurchaseMarketplacePendingChange implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `marketplace_purchase` wire field.
 class MarketplacePurchaseMarketplacePurchase implements SdkJsonModel {
-  /// Optional `string` value serialized in the `billing_cycle` wire field.
   final String? billingCycle;
-  /// Optional `string` value serialized in the `next_billing_date` wire field.
   final String? nextBillingDate;
-  /// Optional `boolean` value serialized in the `is_installed` wire field.
   final bool? isInstalled;
-  /// Optional `integer` value serialized in the `unit_count` wire field.
   final int? unitCount;
-  /// Optional `boolean` value serialized in the `on_free_trial` wire field.
   final bool? onFreeTrial;
-  /// Optional `string` value serialized in the `free_trial_ends_on` wire field.
   final String? freeTrialEndsOn;
-  /// Optional `string` value serialized in the `updated_at` wire field.
   final String? updatedAt;
   /// Marketplace Listing Plan
   final MarketplaceListingPlan? plan;
@@ -154,21 +140,13 @@ class MarketplacePurchaseMarketplacePurchase implements SdkJsonModel {
 
 /// Marketplace Purchase
 class MarketplacePurchase implements SdkJsonModel {
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `organization_billing_email` wire field.
   final String? organizationBillingEmail;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional object value serialized in the `marketplace_pending_change` wire field.
   final MarketplacePurchaseMarketplacePendingChange? marketplacePendingChange;
-  /// Required object value serialized in the `marketplace_purchase` wire field.
   final MarketplacePurchaseMarketplacePurchase marketplacePurchase;
 
   const MarketplacePurchase({

@@ -3,7 +3,6 @@
 
 part of 'orgs_custom.dart';
 
-// orgs_custom domain models
 /// Custom property defined on an organization
 class CustomProperty implements SdkJsonModel {
   /// The name of the property

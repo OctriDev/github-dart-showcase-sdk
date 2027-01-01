@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 sealed class ProjectsUpdateItemForUserBodyFieldsItemValue extends SdkUnion {
   const ProjectsUpdateItemForUserBodyFieldsItemValue();
   factory ProjectsUpdateItemForUserBodyFieldsItemValue.fromJson(Object? json) {

@@ -3,7 +3,6 @@
 
 part of 'agent_automations.dart';
 
-// agent_automations domain models
 class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString implements SdkJsonModel {
   final AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringType type;
   /// The minimum accepted string length.
@@ -205,40 +204,21 @@ sealed class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsIt
   const AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema();
   factory AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema>(
+        json,
+        [
+          () => AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringModel(
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString.fromJson(json)
+          ),
+          () => AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayModel(
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray.fromJson(json)
+          ),
+          () => AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerModel(
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger.fromJson(json)
+          ),
+        ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringModel(
-        AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayModel(
-        AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerModel(
-        AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException(
       "No variant matched for AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema"
     );

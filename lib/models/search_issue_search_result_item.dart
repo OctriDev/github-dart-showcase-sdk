@@ -3,80 +3,190 @@
 
 part of 'search.dart';
 
-// search domain models
+class IssueSearchResultItemPullRequest implements SdkJsonModel {
+  final String? mergedAt;
+  final String? diffUrl;
+  final String? htmlUrl;
+  final String? patchUrl;
+  final String? url;
+
+  const IssueSearchResultItemPullRequest({
+    this.mergedAt,
+    required this.diffUrl,
+    required this.htmlUrl,
+    required this.patchUrl,
+    required this.url,
+  });
+
+  IssueSearchResultItemPullRequest Function({
+    String? mergedAt,
+    String? diffUrl,
+    String? htmlUrl,
+    String? patchUrl,
+    String? url,
+  }) get copyWith => _copyWith;
+
+  IssueSearchResultItemPullRequest _copyWith({
+    Object? mergedAt = sdkOmittedValue,
+    Object? diffUrl = sdkOmittedValue,
+    Object? htmlUrl = sdkOmittedValue,
+    Object? patchUrl = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+  }) => IssueSearchResultItemPullRequest(
+    mergedAt: identical(mergedAt, sdkOmittedValue) ? this.mergedAt : mergedAt as String?,
+    diffUrl: identical(diffUrl, sdkOmittedValue) ? this.diffUrl : diffUrl as String?,
+    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
+    patchUrl: identical(patchUrl, sdkOmittedValue) ? this.patchUrl : patchUrl as String?,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+  );
+
+  factory IssueSearchResultItemPullRequest.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(IssueSearchResultItemPullRequest(
+    mergedAt: json['merged_at'] as String?,
+    diffUrl: json['diff_url'] as String?,
+    htmlUrl: json['html_url'] as String?,
+    patchUrl: json['patch_url'] as String?,
+    url: json['url'] as String?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (mergedAt case final value?) 'merged_at': value,
+    'diff_url': diffUrl,
+    'html_url': htmlUrl,
+    'patch_url': patchUrl,
+    'url': url,
+  };
+}
+
+class IssueSearchResultItemLabelsItem implements SdkJsonModel {
+  final int? id;
+  final String? nodeId;
+  final String? url;
+  final String? name;
+  final String? color;
+  final bool? default_;
+  final String? description;
+  /// Timestamp indicating when the label was archived, or `null` if it has not been archived.
+  final String? archivedAt;
+  /// The user who archived the label, or `null` if it has not been archived.
+  final SimpleUser? archivedBy;
+
+  const IssueSearchResultItemLabelsItem({
+    this.id,
+    this.nodeId,
+    this.url,
+    this.name,
+    this.color,
+    this.default_,
+    this.description,
+    this.archivedAt,
+    this.archivedBy,
+  });
+
+  IssueSearchResultItemLabelsItem Function({
+    int? id,
+    String? nodeId,
+    String? url,
+    String? name,
+    String? color,
+    bool? default_,
+    String? description,
+    String? archivedAt,
+    SimpleUser? archivedBy,
+  }) get copyWith => _copyWith;
+
+  IssueSearchResultItemLabelsItem _copyWith({
+    Object? id = sdkOmittedValue,
+    Object? nodeId = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+    Object? name = sdkOmittedValue,
+    Object? color = sdkOmittedValue,
+    Object? default_ = sdkOmittedValue,
+    Object? description = sdkOmittedValue,
+    Object? archivedAt = sdkOmittedValue,
+    Object? archivedBy = sdkOmittedValue,
+  }) => IssueSearchResultItemLabelsItem(
+    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+    color: identical(color, sdkOmittedValue) ? this.color : color as String?,
+    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool?,
+    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
+    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
+    archivedBy: identical(archivedBy, sdkOmittedValue) ? this.archivedBy : archivedBy as SimpleUser?,
+  );
+
+  factory IssueSearchResultItemLabelsItem.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(IssueSearchResultItemLabelsItem(
+    id: (json['id'] as num?)?.toInt(),
+    nodeId: json['node_id'] as String?,
+    url: json['url'] as String?,
+    name: json['name'] as String?,
+    color: json['color'] as String?,
+    default_: json['default'] as bool?,
+    description: json['description'] as String?,
+    archivedAt: json['archived_at'] as String?,
+    archivedBy: json['archived_by'] != null ? SimpleUser.fromJson(json['archived_by'] as Map<String, dynamic>) : null,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (id case final value?) 'id': value,
+    if (nodeId case final value?) 'node_id': value,
+    if (url case final value?) 'url': value,
+    if (name case final value?) 'name': value,
+    if (color case final value?) 'color': value,
+    if (default_ case final value?) 'default': value,
+    if (description case final value?) 'description': value,
+    if (archivedAt case final value?) 'archived_at': value,
+    if (archivedBy case final value?) 'archived_by': value.toJson(),
+  };
+}
+
 /// Issue Search Result Item
 class IssueSearchResultItem implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `repository_url` wire field.
   final String repositoryUrl;
-  /// Required `string` value serialized in the `labels_url` wire field.
   final String labelsUrl;
-  /// Required `uri`-formatted value serialized in the `comments_url` wire field.
   final String commentsUrl;
-  /// Required `uri`-formatted value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
-  /// Required `boolean` value serialized in the `locked` wire field.
   final bool locked;
-  /// Optional `string` value serialized in the `active_lock_reason` wire field.
   final String? activeLockReason;
-  /// Optional array value serialized in the `assignees` wire field.
   final List<SimpleUser>? assignees;
   /// A GitHub user.
   final NullableSimpleUser? user;
-  /// Required array value serialized in the `labels` wire field.
   final List<IssueSearchResultItemLabelsItem> labels;
-  /// Optional object value serialized in the `sub_issues_summary` wire field.
   final SubIssuesSummary? subIssuesSummary;
-  /// Optional object value serialized in the `issue_dependencies_summary` wire field.
   final IssueDependenciesSummary? issueDependenciesSummary;
-  /// Optional array value serialized in the `issue_field_values` wire field.
   final List<IssueFieldValue>? issueFieldValues;
-  /// Required `string` value serialized in the `state` wire field.
   final String state;
-  /// Optional `string` value serialized in the `state_reason` wire field.
   final String? stateReason;
   /// A GitHub user.
   final NullableSimpleUser? assignee;
   /// A collection of related issues and pull requests.
   final NullableMilestone? milestone;
-  /// Required `integer` value serialized in the `comments` wire field.
   final int comments;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
   final String? closedAt;
-  /// Optional array value serialized in the `text_matches` wire field.
   final List<SearchResultTextMatchesItem>? textMatches;
-  /// Optional object value serialized in the `pull_request` wire field.
   final IssueSearchResultItemPullRequest? pullRequest;
-  /// Optional `string` value serialized in the `body` wire field.
   final String? body;
-  /// Required `number` value serialized in the `score` wire field.
   final double score;
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;
-  /// Optional `boolean` value serialized in the `draft` wire field.
   final bool? draft;
   /// A repository on GitHub.
   final Repository? repository;
-  /// Optional `string` value serialized in the `body_html` wire field.
   final String? bodyHtml;
-  /// Optional `string` value serialized in the `body_text` wire field.
   final String? bodyText;
-  /// Optional `uri`-formatted value serialized in the `timeline_url` wire field.
   final String? timelineUrl;
   /// The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
   final IssueType? type;
@@ -86,7 +196,6 @@ class IssueSearchResultItem implements SdkJsonModel {
   final NullableIntegration? performedViaGithubApp;
   /// Comments provide a way for people to collaborate on an issue.
   final NullableIssueComment? pinnedComment;
-  /// Optional object value serialized in the `reactions` wire field.
   final ReactionRollup? reactions;
 
   const IssueSearchResultItem({

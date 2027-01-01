@@ -3,12 +3,9 @@
 
 part of 'pulls.dart';
 
-// pulls domain models
 /// Pull Request Review Request
 class PullRequestReviewRequest implements SdkJsonModel {
-  /// Required array value serialized in the `users` wire field.
   final List<SimpleUser> users;
-  /// Required array value serialized in the `teams` wire field.
   final List<Team> teams;
 
   const PullRequestReviewRequest({required this.users, required this.teams});

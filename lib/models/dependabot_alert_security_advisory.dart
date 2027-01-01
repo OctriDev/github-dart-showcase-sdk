@@ -3,7 +3,6 @@
 
 part of 'dependabot.dart';
 
-// dependabot domain models
 /// Details for the advisory pertaining to the Common Vulnerability Scoring System.
 class DependabotAlertSecurityAdvisoryCvss implements SdkJsonModel {
   /// The overall CVSS score of the advisory.
@@ -150,7 +149,6 @@ class DependabotAlertSecurityAdvisory implements SdkJsonModel {
   final DependabotAlertSecurityAdvisoryClassification? classification;
   /// Details for the advisory pertaining to the Common Vulnerability Scoring System.
   final DependabotAlertSecurityAdvisoryCvss cvss;
-  /// Optional object value serialized in the `cvss_severities` wire field.
   final CvssSeverities? cvssSeverities;
   /// The EPSS scores as calculated by the [Exploit Prediction Scoring System](https://www.first.org/epss).
   final SecurityAdvisoryEpss? epss;

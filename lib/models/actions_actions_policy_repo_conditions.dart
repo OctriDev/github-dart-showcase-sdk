@@ -3,8 +3,6 @@
 
 part of 'actions_actions_policy.dart';
 
-// actions_actions_policy domain models
-/// Optional object value serialized in the `workflow_path` wire field.
 class ActionsPolicyRepoConditionsObjectWorkflowPath implements SdkJsonModel {
   /// Array of workflow file paths or glob patterns to include. An empty array includes all
   /// workflows not matched by an excluded pattern. Use `~ALL` by itself to include all workflows.
@@ -42,9 +40,7 @@ class ActionsPolicyRepoConditionsObjectWorkflowPath implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `conditions` wire field.
 class ActionsPolicyRepoConditionsObject implements SdkJsonModel {
-  /// Optional object value serialized in the `workflow_path` wire field.
   final ActionsPolicyRepoConditionsObjectWorkflowPath workflowPath;
 
   const ActionsPolicyRepoConditionsObject({required this.workflowPath});

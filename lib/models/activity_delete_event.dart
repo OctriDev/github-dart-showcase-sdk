@@ -3,16 +3,10 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Typed representation of the `DeleteEvent` API schema.
 class DeleteEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
-  /// Required `string` value serialized in the `ref_type` wire field.
   final String refType;
-  /// Required `string` value serialized in the `full_ref` wire field.
   final String fullRef;
-  /// Required `string` value serialized in the `pusher_type` wire field.
   final String pusherType;
 
   const DeleteEvent({required this.ref, required this.refType, required this.fullRef, required this.pusherType});

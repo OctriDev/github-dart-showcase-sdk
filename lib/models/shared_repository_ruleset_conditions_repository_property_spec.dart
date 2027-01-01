@@ -3,7 +3,6 @@
 
 part of 'shared_repository.dart';
 
-// shared_repository domain models
 /// Parameters for a targeting a repository property
 class RepositoryRulesetConditionsRepositoryPropertySpec implements SdkJsonModel {
   /// The name of the repository property to target

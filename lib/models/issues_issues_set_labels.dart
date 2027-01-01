@@ -3,7 +3,6 @@
 
 part of 'issues_issues.dart';
 
-// issues_issues domain models
 class IssuesSetLabelsBodyWithStringListLabels implements SdkJsonModel {
   /// The names of the labels to set for the issue. The labels you set replace any existing labels. You can pass an
   /// empty array to remove all labels. Alternatively, you can pass a single label as a `string` or an `array` of labels
@@ -123,25 +122,12 @@ sealed class IssuesSetLabelsBody extends SdkUnion {
       } catch (_) {}
     }
     if (json is Map<String, dynamic>) {
-      try {
-        final value = IssuesSetLabelsBodyWithStringListLabels.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssuesSetLabelsBodyWithStringList(value); }
-      } catch (_) {}
-      try {
-        final value = IssuesSetLabelsBodyWithObjectListLabels.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IssuesSetLabelsBodyWithObjectList(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<IssuesSetLabelsBody>(json, [
+        () => IssuesSetLabelsBodyWithStringList(IssuesSetLabelsBodyWithStringListLabels.fromJson(json)),
+        () => IssuesSetLabelsBodyWithObjectList(IssuesSetLabelsBodyWithObjectListLabels.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return IssuesSetLabelsBodyWithStringList(
-        IssuesSetLabelsBodyWithStringListLabels.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return IssuesSetLabelsBodyWithObjectList(
-        IssuesSetLabelsBodyWithObjectListLabels.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for IssuesSetLabelsBody");
   }
 }

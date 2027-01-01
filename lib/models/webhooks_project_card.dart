@@ -3,52 +3,28 @@
 
 part of 'webhooks_project.dart';
 
-// webhooks_project domain models
-/// Required object value serialized in the `creator` wire field.
 class WebhooksProjectCardCreator implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhooksProjectCardCreatorType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhooksProjectCardCreator({
@@ -210,33 +186,21 @@ class WebhooksProjectCardCreator implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhooksProjectCard` API schema.
 class WebhooksProjectCard implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `after_id` wire field.
   final int? afterId;
   /// Whether or not the card is archived
   final bool archived;
-  /// Required `integer` value serialized in the `column_id` wire field.
   final int columnId;
-  /// Required `uri`-formatted value serialized in the `column_url` wire field.
   final String columnUrl;
-  /// Optional `uri`-formatted value serialized in the `content_url` wire field.
   final String? contentUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required object value serialized in the `creator` wire field.
   final WebhooksProjectCardCreator? creator;
   /// The project card's ID
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `note` wire field.
   final String? note;
-  /// Required `uri`-formatted value serialized in the `project_url` wire field.
   final String projectUrl;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhooksProjectCard({

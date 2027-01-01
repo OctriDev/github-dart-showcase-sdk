@@ -48,8 +48,7 @@ import '../types.dart';
 ///   app. Each action includes a `label`, `identifier` and `description`. A
 ///   maximum of three actions are accepted. To learn more about check runs and
 ///   requested actions, see "[Check runs and requested
-///   actions](https://docs.github.com/rest/guides/using-the-rest-api-to-interact-
-///   with-checks#check-runs-and-requested-actions)."
+///   actions](https://docs.github.com/rest/guides/using-the-rest-api-to-interact-with-checks#check-runs-and-requested-actions)."
 Future<CheckRun> checksCreate(ClientConfig config,
     {required String owner,
     required String repo,
@@ -76,7 +75,7 @@ Future<CheckRun> checksCreate(ClientConfig config,
 
   return (await sdkRequest<CheckRun>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/check-runs',
+              '/${SdkUtils.pathSegment('repo', repo)}/check-runs',
           config: config,
           body: {
             'name': name,
@@ -96,7 +95,6 @@ Future<CheckRun> checksCreate(ClientConfig config,
       .data;
 }
 
-
 /// Gets a single check run using its `id`. &gt; [!NOTE] &gt; The Checks API only looks for pushes in the repository
 /// where the check suite or check run were created. Pushes to a branch in a forked repository are not detected and
 /// return an empty `pull_requests` array. OAuth app tokens and personal access tokens (classic) need the `repo` scope
@@ -113,15 +111,14 @@ Future<CheckRun> checksGet(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CheckRun>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/check-runs'
-'/${SdkUtils.pathSegment('check_run_id', checkRunId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/check-runs'
+              '/${SdkUtils.pathSegment('check_run_id', checkRunId)}',
           config: config,
           operationId: 'checksGet',
           fromJsonRaw: (value) => CheckRun.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Updates a check run for a specific commit in a repository. &gt; [!NOTE] &gt; The endpoints to manage checks only
 /// look for pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked
@@ -140,8 +137,8 @@ Future<CheckRun> checksUpdate(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CheckRun>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/check-runs'
-'/${SdkUtils.pathSegment('check_run_id', checkRunId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/check-runs'
+              '/${SdkUtils.pathSegment('check_run_id', checkRunId)}',
           config: config,
           body: body,
           operationId: 'checksUpdate',
@@ -149,7 +146,6 @@ Future<CheckRun> checksUpdate(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Lists annotations for a check run using the annotation `id`. OAuth app tokens and personal access tokens (classic)
 /// need the `repo` scope to use this endpoint on a private repository.
@@ -160,12 +156,10 @@ Future<CheckRun> checksUpdate(ClientConfig config,
 /// [checkRunId] The unique identifier of the check run.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<CheckAnnotation>> checksListAnnotations(ClientConfig config,
     {required String owner,
     required String repo,
@@ -175,8 +169,8 @@ Future<List<CheckAnnotation>> checksListAnnotations(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<CheckAnnotation>>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/check-runs'
-'/${SdkUtils.pathSegment('check_run_id', checkRunId)}/annotations',
+              '/${SdkUtils.pathSegment('repo', repo)}/check-runs'
+              '/${SdkUtils.pathSegment('check_run_id', checkRunId)}/annotations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'checksListAnnotations',
@@ -186,7 +180,6 @@ Future<List<CheckAnnotation>> checksListAnnotations(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Triggers GitHub to rerequest an existing check run, without pushing new code to a repository. This endpoint will
 /// trigger the [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) event with the action
@@ -209,8 +202,8 @@ Future<Map<String, dynamic>> checksRerequestRun(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/check-runs'
-'/${SdkUtils.pathSegment('check_run_id', checkRunId)}/rerequest',
+              '/${SdkUtils.pathSegment('repo', repo)}/check-runs'
+              '/${SdkUtils.pathSegment('check_run_id', checkRunId)}/rerequest',
           config: config,
           operationId: 'checksRerequestRun',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
@@ -222,7 +215,6 @@ Future<Map<String, dynamic>> checksRerequestRun(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a check suite manually. By default, check suites are automatically created when you create a [check
 /// run](https://docs.github.com/rest/checks/runs). You only need to use this endpoint for manually creating check
@@ -243,7 +235,7 @@ Future<CheckSuite> checksCreateSuite(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CheckSuite>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/check-suites',
+              '/${SdkUtils.pathSegment('repo', repo)}/check-suites',
           config: config,
           body: {'head_sha': headSha},
           operationId: 'checksCreateSuite',
@@ -251,7 +243,6 @@ Future<CheckSuite> checksCreateSuite(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Changes the default automatic flow when creating check suites. By default, a check suite is automatically created
 /// each time code is pushed to a repository. When you disable the automatic creation of check suites, you can manually
@@ -270,7 +261,7 @@ Future<CheckSuitePreference> checksSetSuitesPreferences(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CheckSuitePreference>('PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/check-suites/preferences',
+              '/${SdkUtils.pathSegment('repo', repo)}/check-suites/preferences',
           config: config,
           body: {'auto_trigger_checks': SdkUtils.optional(autoTriggerChecks)},
           operationId: 'checksSetSuitesPreferences',
@@ -278,7 +269,6 @@ Future<CheckSuitePreference> checksSetSuitesPreferences(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a single check suite using its `id`. &gt; [!NOTE] &gt; The Checks API only looks for pushes in the repository
 /// where the check suite or check run were created. Pushes to a branch in a forked repository are not detected and
@@ -296,15 +286,14 @@ Future<CheckSuite> checksGetSuite(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CheckSuite>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/check-suites'
-'/${SdkUtils.pathSegment('check_suite_id', checkSuiteId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/check-suites'
+              '/${SdkUtils.pathSegment('check_suite_id', checkSuiteId)}',
           config: config,
           operationId: 'checksGetSuite',
           fromJsonRaw: (value) => CheckSuite.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Lists check runs for a check suite using its `id`. &gt; [!NOTE] &gt; The endpoints to manage checks only look for
 /// pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked repository
@@ -321,12 +310,10 @@ Future<CheckSuite> checksGetSuite(ClientConfig config,
 ///   returns the most recent check runs.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ChecksListForSuiteResponse> checksListForSuite(ClientConfig config,
     {required String owner,
     required String repo,
@@ -339,8 +326,8 @@ Future<ChecksListForSuiteResponse> checksListForSuite(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ChecksListForSuiteResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/check-suites'
-'/${SdkUtils.pathSegment('check_suite_id', checkSuiteId)}/check-runs',
+              '/${SdkUtils.pathSegment('repo', repo)}/check-suites'
+              '/${SdkUtils.pathSegment('check_suite_id', checkSuiteId)}/check-runs',
           config: config,
           query: {
             'check_name': checkName,
@@ -354,7 +341,6 @@ Future<ChecksListForSuiteResponse> checksListForSuite(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Triggers GitHub to rerequest an existing check suite, without pushing new code to a repository. This endpoint will
 /// trigger the [`check_suite` webhook](https://docs.github.com/webhooks/event-payloads/#check_suite) event with the
@@ -372,15 +358,14 @@ Future<Map<String, dynamic>> checksRerequestSuite(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/check-suites'
-'/${SdkUtils.pathSegment('check_suite_id', checkSuiteId)}/rerequest',
+              '/${SdkUtils.pathSegment('repo', repo)}/check-suites'
+              '/${SdkUtils.pathSegment('check_suite_id', checkSuiteId)}/rerequest',
           config: config,
           operationId: 'checksRerequestSuite',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions))
       .data;
 }
-
 
 /// Lists check runs for a Git reference in a repository. Set `ref` to a commit SHA, branch name, or tag name, and use
 /// `check_name`, `status`, `filter`, or `app_id` to narrow the results; use `page` and `per_page` to paginate the
@@ -411,12 +396,10 @@ Future<Map<String, dynamic>> checksRerequestSuite(ClientConfig config,
 ///   returns the most recent check runs.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ChecksListForRefResponse> checksListForRef(ClientConfig config,
     {required String owner,
     required String repo,
@@ -430,8 +413,8 @@ Future<ChecksListForRefResponse> checksListForRef(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ChecksListForRefResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/commits'
-'/${SdkUtils.pathSegment('ref', ref)}/check-runs',
+              '/${SdkUtils.pathSegment('repo', repo)}/commits'
+              '/${SdkUtils.pathSegment('ref', ref)}/check-runs',
           config: config,
           query: {
             'check_name': checkName,
@@ -446,7 +429,6 @@ Future<ChecksListForRefResponse> checksListForRef(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Lists check suites for a commit `ref`. The `ref` can be a SHA, branch name, or a tag name. &gt; [!NOTE] &gt; The
 /// endpoints to manage checks only look for pushes in the repository where the check suite or check run were created.
@@ -466,12 +448,10 @@ Future<ChecksListForRefResponse> checksListForRef(ClientConfig config,
 /// [checkName] Returns check runs with the specified `name`.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ChecksListSuitesForRefResponse>
     checksListSuitesForRef(ClientConfig config,
         {required String owner,
@@ -484,8 +464,8 @@ Future<ChecksListSuitesForRefResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ChecksListSuitesForRefResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/commits'
-'/${SdkUtils.pathSegment('ref', ref)}/check-suites',
+              '/${SdkUtils.pathSegment('repo', repo)}/commits'
+              '/${SdkUtils.pathSegment('ref', ref)}/check-suites',
           config: config,
           query: {
             'app_id': appId,

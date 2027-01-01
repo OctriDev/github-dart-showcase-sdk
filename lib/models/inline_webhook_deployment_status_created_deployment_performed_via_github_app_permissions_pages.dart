@@ -4,7 +4,30 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Optional enumerated value serialized in the `pages` wire field.
+final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages {
+
+  final String value;
+
+  const WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages._(this.value);
+
+  factory WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages.fromJson(String value) =>
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages._(value);
+
+  static const read = WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages._('read');
+  static const write = WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages._('write');
+
+  String toJson() => value;
+
+  @override String toString() => value.toString();
+
+  @override
+  bool operator ==(Object other) =>
+    other is WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages && other.value == value;
+
+  @override int get hashCode => value.hashCode;
+
+}
+
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPages {
 
   final String value;
@@ -29,7 +52,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `pull_requests` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests {
 
   final String value;
@@ -55,7 +77,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `repository_hooks` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks {
 
   final String value;
@@ -81,7 +102,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `repository_projects` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects {
 
   final String value;
@@ -107,7 +127,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `secret_scanning_alerts` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecretScanningAlerts {
 
   final String value;
@@ -133,7 +152,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `secrets` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecrets {
 
   final String value;
@@ -158,7 +176,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `security_events` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityEvents {
 
   final String value;
@@ -184,7 +201,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `security_scanning_alert` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityScanningAlert {
 
   final String value;
@@ -210,7 +226,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `single_file` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSingleFile {
 
   final String value;
@@ -235,7 +250,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `statuses` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsStatuses {
 
   final String value;
@@ -260,7 +274,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `vulnerability_alerts` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsVulnerabilityAlerts {
 
   final String value;
@@ -286,7 +299,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
 
 }
 
-/// Optional enumerated value serialized in the `workflows` wire field.
 final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows {
 
   final String value;
@@ -306,31 +318,6 @@ final class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermiss
   @override
   bool operator ==(Object other) =>
     other is WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows && other.value == value;
-
-  @override int get hashCode => value.hashCode;
-
-}
-
-/// Optional enumerated value serialized in the `type` wire field.
-final class WebhookDeploymentStatusCreatedWorkflowRunActorType {
-
-  final String value;
-
-  const WebhookDeploymentStatusCreatedWorkflowRunActorType._(this.value);
-
-  factory WebhookDeploymentStatusCreatedWorkflowRunActorType.fromJson(String value) =>
-    WebhookDeploymentStatusCreatedWorkflowRunActorType._(value);
-
-  static const bot = WebhookDeploymentStatusCreatedWorkflowRunActorType._('Bot');
-  static const user = WebhookDeploymentStatusCreatedWorkflowRunActorType._('User');
-  static const organization = WebhookDeploymentStatusCreatedWorkflowRunActorType._('Organization');
-
-  String toJson() => value;
-
-  @override String toString() => value.toString();
-
-  @override
-  bool operator ==(Object other) => other is WebhookDeploymentStatusCreatedWorkflowRunActorType && other.value == value;
 
   @override int get hashCode => value.hashCode;
 

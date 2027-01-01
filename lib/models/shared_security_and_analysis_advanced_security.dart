@@ -3,11 +3,9 @@
 
 part of 'shared_security.dart';
 
-// shared_security domain models
 /// Enable or disable GitHub Advanced Security for the repository.
 /// For standalone Code Scanning or Secret Protection products, this parameter cannot be used.
 class SecurityAndAnalysisAdvancedSecurity implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `status` wire field.
   final SecurityAndAnalysisAdvancedSecurityStatus? status;
 
   const SecurityAndAnalysisAdvancedSecurity({this.status});
@@ -35,9 +33,7 @@ class SecurityAndAnalysisAdvancedSecurity implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `code_security` wire field.
 class SecurityAndAnalysisCodeSecurity implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `status` wire field.
   final SecurityAndAnalysisCodeSecurityStatus? status;
 
   const SecurityAndAnalysisCodeSecurity({this.status});
@@ -92,9 +88,7 @@ class SecurityAndAnalysisDependabotSecurityUpdates implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `secret_scanning` wire field.
 class SecurityAndAnalysisSecretScanning implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `status` wire field.
   final SecurityAndAnalysisSecretScanningStatus? status;
 
   const SecurityAndAnalysisSecretScanning({this.status});
@@ -118,9 +112,7 @@ class SecurityAndAnalysisSecretScanning implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `secret_scanning_push_protection` wire field.
 class SecurityAndAnalysisSecretScanningPushProtection implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `status` wire field.
   final SecurityAndAnalysisSecretScanningPushProtectionStatus? status;
 
   const SecurityAndAnalysisSecretScanningPushProtection({this.status});
@@ -151,9 +143,7 @@ class SecurityAndAnalysisSecretScanningPushProtection implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `secret_scanning_non_provider_patterns` wire field.
 class SecurityAndAnalysisSecretScanningNonProviderPatterns implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `status` wire field.
   final SecurityAndAnalysisSecretScanningNonProviderPatternsStatus? status;
 
   const SecurityAndAnalysisSecretScanningNonProviderPatterns({this.status});
@@ -184,9 +174,7 @@ class SecurityAndAnalysisSecretScanningNonProviderPatterns implements SdkJsonMod
   };
 }
 
-/// Optional object value serialized in the `secret_scanning_ai_detection` wire field.
 class SecurityAndAnalysisSecretScanningAiDetection implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `status` wire field.
   final SecurityAndAnalysisSecretScanningAiDetectionStatus? status;
 
   const SecurityAndAnalysisSecretScanningAiDetection({this.status});
@@ -217,9 +205,7 @@ class SecurityAndAnalysisSecretScanningAiDetection implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `secret_scanning_delegated_alert_dismissal` wire field.
 class SecurityAndAnalysisSecretScanningDelegatedAlertDismissal implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `status` wire field.
   final SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus? status;
 
   const SecurityAndAnalysisSecretScanningDelegatedAlertDismissal({this.status});
@@ -250,9 +236,7 @@ class SecurityAndAnalysisSecretScanningDelegatedAlertDismissal implements SdkJso
   };
 }
 
-/// Optional object value serialized in the `secret_scanning_delegated_bypass` wire field.
 class SecurityAndAnalysisSecretScanningDelegatedBypass implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `status` wire field.
   final SecurityAndAnalysisSecretScanningDelegatedBypassStatus? status;
 
   const SecurityAndAnalysisSecretScanningDelegatedBypass({this.status});
@@ -283,7 +267,6 @@ class SecurityAndAnalysisSecretScanningDelegatedBypass implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `reviewers[]` wire field.
 class SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem implements SdkJsonModel {
   /// The ID of the team or role selected as a bypass reviewer
   final int reviewerId;
@@ -344,7 +327,6 @@ class SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem imple
   };
 }
 
-/// Optional object value serialized in the `secret_scanning_delegated_bypass_options` wire field.
 class SecurityAndAnalysisSecretScanningDelegatedBypassOptions implements SdkJsonModel {
   /// The bypass reviewers for secret scanning delegated bypass
   final List<SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>? reviewers;

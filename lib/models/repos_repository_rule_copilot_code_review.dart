@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleCopilotCodeReviewParameters implements SdkJsonModel {
   /// Copilot automatically reviews draft pull requests before they are marked as ready for review.
   final bool? reviewDraftPullRequests;
@@ -45,9 +43,7 @@ class RepositoryRuleCopilotCodeReviewParameters implements SdkJsonModel {
 /// Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and
 /// AI credits.
 class RepositoryRuleCopilotCodeReview implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleCopilotCodeReviewType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleCopilotCodeReviewParameters? parameters;
 
   const RepositoryRuleCopilotCodeReview({required this.type, this.parameters});

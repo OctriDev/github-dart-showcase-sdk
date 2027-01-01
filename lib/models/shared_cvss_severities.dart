@@ -3,8 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Optional object value serialized in the `cvss_v3` wire field.
 class CvssSeveritiesCvssV3 implements SdkJsonModel {
   /// The CVSS 3 vector string.
   final String? vectorString;
@@ -35,7 +33,6 @@ class CvssSeveritiesCvssV3 implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `cvss_v4` wire field.
 class CvssSeveritiesCvssV4 implements SdkJsonModel {
   /// The CVSS 4 vector string.
   final String? vectorString;
@@ -66,11 +63,8 @@ class CvssSeveritiesCvssV4 implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CvssSeverities` API schema.
 class CvssSeverities implements SdkJsonModel {
-  /// Optional object value serialized in the `cvss_v3` wire field.
   final CvssSeveritiesCvssV3? cvssV3;
-  /// Optional object value serialized in the `cvss_v4` wire field.
   final CvssSeveritiesCvssV4? cvssV4;
 
   const CvssSeverities({this.cvssV3, this.cvssV4});

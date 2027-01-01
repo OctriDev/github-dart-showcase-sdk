@@ -151,7 +151,6 @@ final class ActionsRuleParamsActorType {
 
 }
 
-/// Required enumerated value serialized in the `allowed_events[]` wire field.
 final class ActionsRuleRestrictActionEventsParametersAllowedEventsItem {
 
   final String value;
@@ -212,7 +211,6 @@ final class ActionsRuleRestrictActionEventsParametersAllowedEventsItem {
 
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum ActionsRuleRestrictActionEventsType {
   restrictActionEvents;
 
@@ -233,7 +231,6 @@ enum ActionsRuleRestrictActionEventsType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum ActionsRuleRestrictActionsActorsType {
   restrictActionsActors;
 
@@ -278,6 +275,32 @@ final class ActionsWorkflowAccessToRepositoryAccessLevel {
 
   @override
   bool operator ==(Object other) => other is ActionsWorkflowAccessToRepositoryAccessLevel && other.value == value;
+
+  @override int get hashCode => value.hashCode;
+
+}
+
+/// The type of the activity that was performed.
+final class ActivityActivityType {
+
+  final String value;
+
+  const ActivityActivityType._(this.value);
+
+  factory ActivityActivityType.fromJson(String value) => ActivityActivityType._(value);
+
+  static const push = ActivityActivityType._('push');
+  static const forcePush = ActivityActivityType._('force_push');
+  static const branchDeletion = ActivityActivityType._('branch_deletion');
+  static const branchCreation = ActivityActivityType._('branch_creation');
+  static const prMerge = ActivityActivityType._('pr_merge');
+  static const mergeQueueMerge = ActivityActivityType._('merge_queue_merge');
+
+  String toJson() => value;
+
+  @override String toString() => value.toString();
+
+  @override bool operator ==(Object other) => other is ActivityActivityType && other.value == value;
 
   @override int get hashCode => value.hashCode;
 

@@ -3,30 +3,21 @@
 
 part of 'checks.dart';
 
-// checks domain models
 /// A deployment created as the result of an Actions check run from a workflow that references an environment
 class DeploymentSimple implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
   /// Unique identifier of the deployment
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// Parameter to specify a task to execute
   final String task;
-  /// Optional `string` value serialized in the `original_environment` wire field.
   final String? originalEnvironment;
   /// Name for the target deployment environment.
   final String environment;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
   final String statusesUrl;
-  /// Required `uri`-formatted value serialized in the `repository_url` wire field.
   final String repositoryUrl;
   /// Specifies if the given environment is will no longer exist at some point in the future. Default: false.
   final bool? transientEnvironment;

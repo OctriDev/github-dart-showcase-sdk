@@ -3,10 +3,7 @@
 
 part of 'webhook_organization_renamed.dart';
 
-// webhook_organization_renamed domain models
-/// Optional object value serialized in the `login` wire field.
 class WebhookOrganizationRenamedChangesLogin implements SdkJsonModel {
-  /// Optional `string` value serialized in the `from` wire field.
   final String? from;
 
   const WebhookOrganizationRenamedChangesLogin({this.from});
@@ -30,9 +27,7 @@ class WebhookOrganizationRenamedChangesLogin implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `changes` wire field.
 class WebhookOrganizationRenamedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `login` wire field.
   final WebhookOrganizationRenamedChangesLogin? login;
 
   const WebhookOrganizationRenamedChanges({this.login});
@@ -56,11 +51,8 @@ class WebhookOrganizationRenamedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookOrganizationRenamed` API schema.
 class WebhookOrganizationRenamed implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookOrganizationRenamedAction action;
-  /// Optional object value serialized in the `changes` wire field.
   final WebhookOrganizationRenamedChanges? changes;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

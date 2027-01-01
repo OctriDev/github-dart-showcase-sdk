@@ -3,7 +3,6 @@
 
 part of 'issues_issue.dart';
 
-// issues_issue domain models
 /// An agent-proposed change to an issue that a maintainer can approve or dismiss.
 class IssueSuggestion implements SdkJsonModel {
   /// The unique identifier of the suggestion.

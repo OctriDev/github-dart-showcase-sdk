@@ -3,5 +3,4 @@
 
 part of 'shared.dart';
 
-// shared domain models
 // SecretScanningPushProtectionBypassPlaceholderId = String

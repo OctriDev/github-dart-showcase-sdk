@@ -3,52 +3,28 @@
 
 part of 'webhook_issue_comment_edited.dart';
 
-// webhook_issue_comment_edited domain models
-/// Required object value serialized in the `assignee` wire field.
 class WebhookIssueCommentEditedIssueAssignee implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookIssueCommentEditedIssueAssigneeType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookIssueCommentEditedIssueAssignee({
@@ -211,17 +187,11 @@ class WebhookIssueCommentEditedIssueAssignee implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `pull_request` wire field.
 class WebhookIssueCommentEditedIssuePullRequest implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `diff_url` wire field.
   final String? diffUrl;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `date-time`-formatted value serialized in the `merged_at` wire field.
   final String? mergedAt;
-  /// Optional `uri`-formatted value serialized in the `patch_url` wire field.
   final String? patchUrl;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
   const WebhookIssueCommentEditedIssuePullRequest({this.diffUrl, this.htmlUrl, this.mergedAt, this.patchUrl, this.url});
@@ -267,27 +237,16 @@ class WebhookIssueCommentEditedIssuePullRequest implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `reactions` wire field.
 class WebhookIssueCommentEditedIssueReactions implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `+1` wire field.
   final int? plus1;
-  /// Optional `integer` value serialized in the `-1` wire field.
   final int? minus1;
-  /// Optional `integer` value serialized in the `confused` wire field.
   final int? confused;
-  /// Optional `integer` value serialized in the `eyes` wire field.
   final int? eyes;
-  /// Optional `integer` value serialized in the `heart` wire field.
   final int? heart;
-  /// Optional `integer` value serialized in the `hooray` wire field.
   final int? hooray;
-  /// Optional `integer` value serialized in the `laugh` wire field.
   final int? laugh;
-  /// Optional `integer` value serialized in the `rocket` wire field.
   final int? rocket;
-  /// Optional `integer` value serialized in the `total_count` wire field.
   final int? totalCount;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
 
   const WebhookIssueCommentEditedIssueReactions({
@@ -365,6 +324,162 @@ class WebhookIssueCommentEditedIssueReactions implements SdkJsonModel {
     if (laugh case final value?) 'laugh': value,
     if (rocket case final value?) 'rocket': value,
     if (totalCount case final value?) 'total_count': value,
+    if (url case final value?) 'url': value,
+  };
+}
+
+class WebhookIssueCommentEditedIssueUser implements SdkJsonModel {
+  final String? avatarUrl;
+  final String? eventsUrl;
+  final String? followersUrl;
+  final String? followingUrl;
+  final String? gistsUrl;
+  final String? gravatarId;
+  final String? htmlUrl;
+  final int? id;
+  final String? login;
+  final String? nodeId;
+  final String? organizationsUrl;
+  final String? receivedEventsUrl;
+  final String? reposUrl;
+  final bool? siteAdmin;
+  final String? starredUrl;
+  final String? subscriptionsUrl;
+  final String? type;
+  final String? url;
+
+  const WebhookIssueCommentEditedIssueUser({
+    this.avatarUrl,
+    this.eventsUrl,
+    this.followersUrl,
+    this.followingUrl,
+    this.gistsUrl,
+    this.gravatarId,
+    this.htmlUrl,
+    this.id,
+    this.login,
+    this.nodeId,
+    this.organizationsUrl,
+    this.receivedEventsUrl,
+    this.reposUrl,
+    this.siteAdmin,
+    this.starredUrl,
+    this.subscriptionsUrl,
+    this.type,
+    this.url,
+  });
+
+  WebhookIssueCommentEditedIssueUser Function({
+    String? avatarUrl,
+    String? eventsUrl,
+    String? followersUrl,
+    String? followingUrl,
+    String? gistsUrl,
+    String? gravatarId,
+    String? htmlUrl,
+    int? id,
+    String? login,
+    String? nodeId,
+    String? organizationsUrl,
+    String? receivedEventsUrl,
+    String? reposUrl,
+    bool? siteAdmin,
+    String? starredUrl,
+    String? subscriptionsUrl,
+    String? type,
+    String? url,
+  }) get copyWith => _copyWith;
+
+  WebhookIssueCommentEditedIssueUser _copyWith({
+    Object? avatarUrl = sdkOmittedValue,
+    Object? eventsUrl = sdkOmittedValue,
+    Object? followersUrl = sdkOmittedValue,
+    Object? followingUrl = sdkOmittedValue,
+    Object? gistsUrl = sdkOmittedValue,
+    Object? gravatarId = sdkOmittedValue,
+    Object? htmlUrl = sdkOmittedValue,
+    Object? id = sdkOmittedValue,
+    Object? login = sdkOmittedValue,
+    Object? nodeId = sdkOmittedValue,
+    Object? organizationsUrl = sdkOmittedValue,
+    Object? receivedEventsUrl = sdkOmittedValue,
+    Object? reposUrl = sdkOmittedValue,
+    Object? siteAdmin = sdkOmittedValue,
+    Object? starredUrl = sdkOmittedValue,
+    Object? subscriptionsUrl = sdkOmittedValue,
+    Object? type = sdkOmittedValue,
+    Object? url = sdkOmittedValue,
+  }) => WebhookIssueCommentEditedIssueUser(
+    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
+    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
+    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
+    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
+    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
+    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
+    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
+    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
+    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
+    organizationsUrl: identical(
+      organizationsUrl,
+      sdkOmittedValue,
+    ) ? this.organizationsUrl : organizationsUrl as String?,
+    receivedEventsUrl: identical(
+      receivedEventsUrl,
+      sdkOmittedValue,
+    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
+    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
+    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
+    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
+    subscriptionsUrl: identical(
+      subscriptionsUrl,
+      sdkOmittedValue,
+    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
+    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+  );
+
+  factory WebhookIssueCommentEditedIssueUser.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookIssueCommentEditedIssueUser(
+    avatarUrl: json['avatar_url'] as String?,
+    eventsUrl: json['events_url'] as String?,
+    followersUrl: json['followers_url'] as String?,
+    followingUrl: json['following_url'] as String?,
+    gistsUrl: json['gists_url'] as String?,
+    gravatarId: json['gravatar_id'] as String?,
+    htmlUrl: json['html_url'] as String?,
+    id: (json['id'] as num?)?.toInt(),
+    login: json['login'] as String?,
+    nodeId: json['node_id'] as String?,
+    organizationsUrl: json['organizations_url'] as String?,
+    receivedEventsUrl: json['received_events_url'] as String?,
+    reposUrl: json['repos_url'] as String?,
+    siteAdmin: json['site_admin'] as bool?,
+    starredUrl: json['starred_url'] as String?,
+    subscriptionsUrl: json['subscriptions_url'] as String?,
+    type: json['type'] as String?,
+    url: json['url'] as String?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (avatarUrl case final value?) 'avatar_url': value,
+    if (eventsUrl case final value?) 'events_url': value,
+    if (followersUrl case final value?) 'followers_url': value,
+    if (followingUrl case final value?) 'following_url': value,
+    if (gistsUrl case final value?) 'gists_url': value,
+    if (gravatarId case final value?) 'gravatar_id': value,
+    if (htmlUrl case final value?) 'html_url': value,
+    if (id case final value?) 'id': value,
+    if (login case final value?) 'login': value,
+    if (nodeId case final value?) 'node_id': value,
+    if (organizationsUrl case final value?) 'organizations_url': value,
+    if (receivedEventsUrl case final value?) 'received_events_url': value,
+    if (reposUrl case final value?) 'repos_url': value,
+    if (siteAdmin case final value?) 'site_admin': value,
+    if (starredUrl case final value?) 'starred_url': value,
+    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+    if (type case final value?) 'type': value,
     if (url case final value?) 'url': value,
   };
 }

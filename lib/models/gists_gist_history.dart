@@ -3,14 +3,9 @@
 
 part of 'gists.dart';
 
-// gists domain models
-/// Optional object value serialized in the `change_status` wire field.
 class GistHistoryChangeStatus implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `total` wire field.
   final int? total;
-  /// Optional `integer` value serialized in the `additions` wire field.
   final int? additions;
-  /// Optional `integer` value serialized in the `deletions` wire field.
   final int? deletions;
 
   const GistHistoryChangeStatus({this.total, this.additions, this.deletions});
@@ -45,13 +40,9 @@ class GistHistoryChangeStatus implements SdkJsonModel {
 class GistHistory implements SdkJsonModel {
   /// A GitHub user.
   final NullableSimpleUser? user;
-  /// Optional `string` value serialized in the `version` wire field.
   final String? version;
-  /// Optional `date-time`-formatted value serialized in the `committed_at` wire field.
   final String? committedAt;
-  /// Optional object value serialized in the `change_status` wire field.
   final GistHistoryChangeStatus? changeStatus;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
   const GistHistory({this.user, this.version, this.committedAt, this.changeStatus, this.url});

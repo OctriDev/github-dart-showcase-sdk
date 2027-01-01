@@ -3,8 +3,6 @@
 
 part of 'webhook_milestone_edited.dart';
 
-// webhook_milestone_edited domain models
-/// Optional object value serialized in the `description` wire field.
 class WebhookMilestoneEditedChangesDescription implements SdkJsonModel {
   /// The previous version of the description if the action was `edited`.
   final String from;
@@ -30,7 +28,6 @@ class WebhookMilestoneEditedChangesDescription implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `due_on` wire field.
 class WebhookMilestoneEditedChangesDueOn implements SdkJsonModel {
   /// The previous version of the due date if the action was `edited`.
   final String from;
@@ -54,7 +51,6 @@ class WebhookMilestoneEditedChangesDueOn implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `title` wire field.
 class WebhookMilestoneEditedChangesTitle implements SdkJsonModel {
   /// The previous version of the title if the action was `edited`.
   final String from;
@@ -80,11 +76,8 @@ class WebhookMilestoneEditedChangesTitle implements SdkJsonModel {
 
 /// The changes to the milestone if the action was `edited`.
 class WebhookMilestoneEditedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `description` wire field.
   final WebhookMilestoneEditedChangesDescription? description;
-  /// Optional object value serialized in the `due_on` wire field.
   final WebhookMilestoneEditedChangesDueOn? dueOn;
-  /// Optional object value serialized in the `title` wire field.
   final WebhookMilestoneEditedChangesTitle? title;
 
   const WebhookMilestoneEditedChanges({this.description, this.dueOn, this.title});
@@ -129,9 +122,7 @@ class WebhookMilestoneEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookMilestoneEdited` API schema.
 class WebhookMilestoneEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookMilestoneEditedAction action;
   /// The changes to the milestone if the action was `edited`.
   final WebhookMilestoneEditedChanges changes;

@@ -3,22 +3,14 @@
 
 part of 'git.dart';
 
-// git domain models
 /// Blob
 class Blob implements SdkJsonModel {
-  /// Required `string` value serialized in the `content` wire field.
   final String content;
-  /// Required `string` value serialized in the `encoding` wire field.
   final String encoding;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `integer` value serialized in the `size` wire field.
   final int? size;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Optional `string` value serialized in the `highlighted_content` wire field.
   final String? highlightedContent;
 
   const Blob({

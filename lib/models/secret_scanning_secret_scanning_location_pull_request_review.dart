@@ -3,7 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_location.dart';
 
-// secret_scanning_secret_scanning_location domain models
 /// Represents a 'pull_request_review' secret scanning location type. This location type shows that a secret was
 /// detected in a review on a pull request.
 class SecretScanningLocationPullRequestReview implements SdkJsonModel {

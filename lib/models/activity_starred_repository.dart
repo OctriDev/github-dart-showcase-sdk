@@ -3,10 +3,8 @@
 
 part of 'activity.dart';
 
-// activity domain models
 /// Starred Repository
 class StarredRepository implements SdkJsonModel {
-  /// Required `date-time`-formatted value serialized in the `starred_at` wire field.
   final String starredAt;
   /// A repository on GitHub.
   final Repository repo;

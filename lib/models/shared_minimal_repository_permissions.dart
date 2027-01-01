@@ -3,18 +3,11 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Optional object value serialized in the `permissions` wire field.
 class MinimalRepositoryPermissions implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `admin` wire field.
   final bool? admin;
-  /// Optional `boolean` value serialized in the `maintain` wire field.
   final bool? maintain;
-  /// Optional `boolean` value serialized in the `push` wire field.
   final bool? push;
-  /// Optional `boolean` value serialized in the `triage` wire field.
   final bool? triage;
-  /// Optional `boolean` value serialized in the `pull` wire field.
   final bool? pull;
 
   const MinimalRepositoryPermissions({this.admin, this.maintain, this.push, this.triage, this.pull});
@@ -60,17 +53,11 @@ class MinimalRepositoryPermissions implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `license` wire field.
 class MinimalRepositoryLicense implements SdkJsonModel {
-  /// Optional `string` value serialized in the `key` wire field.
   final String? key;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `spdx_id` wire field.
   final String? spdxId;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
 
   const MinimalRepositoryLicense({this.key, this.name, this.spdxId, this.url, this.nodeId});

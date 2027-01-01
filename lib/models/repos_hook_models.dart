@@ -3,10 +3,8 @@
 
 part of 'repos_hook.dart';
 
-// repos_hook domain models
 /// Webhooks for repositories.
 class Hook implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
   /// Unique identifier of the webhook.
   final int id;
@@ -18,19 +16,12 @@ class Hook implements SdkJsonModel {
   final List<String> events;
   /// Configuration object of the webhook
   final WebhookConfig config;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `test_url` wire field.
   final String testUrl;
-  /// Required `uri`-formatted value serialized in the `ping_url` wire field.
   final String pingUrl;
-  /// Optional `uri`-formatted value serialized in the `deliveries_url` wire field.
   final String? deliveriesUrl;
-  /// Required object value serialized in the `last_response` wire field.
   final HookResponse lastResponse;
 
   const Hook({
@@ -135,13 +126,9 @@ class Hook implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `HookResponse` API schema.
 class HookResponse implements SdkJsonModel {
-  /// Required `integer` value serialized in the `code` wire field.
   final int? code;
-  /// Required `string` value serialized in the `status` wire field.
   final String? status;
-  /// Required `string` value serialized in the `message` wire field.
   final String? message;
 
   const HookResponse({required this.code, required this.status, required this.message});

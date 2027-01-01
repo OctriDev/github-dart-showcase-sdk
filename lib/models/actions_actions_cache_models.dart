@@ -3,22 +3,13 @@
 
 part of 'actions_actions_cache.dart';
 
-// actions_actions_cache domain models
-/// Required object value serialized in the `actions_caches[]` wire field.
 class ActionsCacheListActionsCachesItem implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `ref` wire field.
   final String? ref;
-  /// Optional `string` value serialized in the `key` wire field.
   final String? key;
-  /// Optional `string` value serialized in the `version` wire field.
   final String? version;
-  /// Optional `date-time`-formatted value serialized in the `last_accessed_at` wire field.
   final String? lastAccessedAt;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `integer` value serialized in the `size_in_bytes` wire field.
   final int? sizeInBytes;
 
   const ActionsCacheListActionsCachesItem({
@@ -348,7 +339,6 @@ class ActionsCacheUsageByRepository implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ActionsCacheUsageOrgEnterprise` API schema.
 class ActionsCacheUsageOrgEnterprise implements SdkJsonModel {
   /// The count of active caches across all repositories of an enterprise or an organization.
   final int totalActiveCachesCount;

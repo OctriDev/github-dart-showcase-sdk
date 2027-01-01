@@ -3,7 +3,6 @@
 
 part of 'code_security.dart';
 
-// code_security domain models
 /// Security Configuration feature options for code scanning
 class CodeScanningOptions implements SdkJsonModel {
   /// Whether to allow repos which use advanced setup

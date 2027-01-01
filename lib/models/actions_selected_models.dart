@@ -3,8 +3,6 @@
 
 part of 'actions_selected.dart';
 
-// actions_selected domain models
-/// Typed representation of the `SelectedActions` API schema.
 class SelectedActions implements SdkJsonModel {
   /// Whether GitHub-owned actions are allowed. For example, this includes the actions in the `actions` organization.
   final bool? githubOwnedAllowed;

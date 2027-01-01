@@ -3,10 +3,8 @@
 
 part of 'shared_nullable.dart';
 
-// shared_nullable domain models
 /// Context around who pinned an issue comment and when it was pinned.
 class NullablePinnedIssueComment implements SdkJsonModel {
-  /// Required `date-time`-formatted value serialized in the `pinned_at` wire field.
   final String pinnedAt;
   /// A GitHub user.
   final NullableSimpleUser? pinnedBy;

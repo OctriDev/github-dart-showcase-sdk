@@ -3,7 +3,6 @@
 
 part of 'secret_scanning_secret_scanning_scan.dart';
 
-// secret_scanning_secret_scanning_scan domain models
 /// Information on a single scan performed by secret scanning on the repository
 class SecretScanningScan implements SdkJsonModel {
   /// The type of scan
@@ -55,7 +54,6 @@ class SecretScanningScan implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `custom_pattern_backfill_scans[]` wire field.
 class SecretScanningScanHistoryCustomPatternBackfillScansItem implements SdkJsonModel {
   /// The type of scan
   final String? type;
@@ -128,17 +126,11 @@ class SecretScanningScanHistoryCustomPatternBackfillScansItem implements SdkJson
   };
 }
 
-/// Typed representation of the `SecretScanningScanHistory` API schema.
 class SecretScanningScanHistory implements SdkJsonModel {
-  /// Optional array value serialized in the `incremental_scans` wire field.
   final List<SecretScanningScan>? incrementalScans;
-  /// Optional array value serialized in the `pattern_update_scans` wire field.
   final List<SecretScanningScan>? patternUpdateScans;
-  /// Optional array value serialized in the `backfill_scans` wire field.
   final List<SecretScanningScan>? backfillScans;
-  /// Optional array value serialized in the `custom_pattern_backfill_scans` wire field.
   final List<SecretScanningScanHistoryCustomPatternBackfillScansItem>? customPatternBackfillScans;
-  /// Optional array value serialized in the `generic_secrets_backfill_scans` wire field.
   final List<SecretScanningScan>? genericSecretsBackfillScans;
 
   const SecretScanningScanHistory({

@@ -3,10 +3,7 @@
 
 part of 'webhook_projects_v2_item_edited.dart';
 
-// webhook_projects_v2_item_edited domain models
-/// Typed representation of the `WebhookProjectsV2ItemEdited` API schema.
 class WebhookProjectsV2ItemEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectsV2ItemEditedAction action;
   /// The changes made to the item may involve modifications in the item's fields and draft issue body.
   /// It includes altered values for text, number, date, single select, and iteration fields, along with the GraphQL

@@ -3,14 +3,10 @@
 
 part of 'shared_nullable.dart';
 
-// shared_nullable domain models
 /// Metaproperties for Git author/committer information.
 class NullableGitUser implements SdkJsonModel {
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `date-time`-formatted value serialized in the `date` wire field.
   final String? date;
 
   const NullableGitUser({this.name, this.email, this.date});

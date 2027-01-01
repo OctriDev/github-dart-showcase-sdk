@@ -3,7 +3,6 @@
 
 part of 'webhook_issues_transferred_changes_new_repository_pushed_at.dart';
 
-// webhook_issues_transferred_changes_new_repository_pushed_at domain models
 sealed class WebhookIssuesTransferredChangesNewRepositoryPushedAt extends SdkUnion {
   const WebhookIssuesTransferredChangesNewRepositoryPushedAt();
   factory WebhookIssuesTransferredChangesNewRepositoryPushedAt.fromJson(Object? json) {

@@ -3,7 +3,6 @@
 
 part of 'actions_runner.dart';
 
-// actions_runner domain models
 /// A self hosted runner
 class Runner implements SdkJsonModel {
   /// The ID of the runner.
@@ -16,11 +15,8 @@ class Runner implements SdkJsonModel {
   final String os;
   /// The status of the runner.
   final String status;
-  /// Required `boolean` value serialized in the `busy` wire field.
   final bool busy;
-  /// Required array value serialized in the `labels` wire field.
   final List<RunnerLabel> labels;
-  /// Optional `boolean` value serialized in the `ephemeral` wire field.
   final bool? ephemeral;
   /// The version of the GitHub Actions Runner software. This is only set if the runner has connected to the service at
   /// least once.
@@ -103,17 +99,12 @@ class Runner implements SdkJsonModel {
 
 /// Runner Application
 class RunnerApplication implements SdkJsonModel {
-  /// Required `string` value serialized in the `os` wire field.
   final String os;
-  /// Required `string` value serialized in the `architecture` wire field.
   final String architecture;
-  /// Required `string` value serialized in the `download_url` wire field.
   final String downloadUrl;
-  /// Required `string` value serialized in the `filename` wire field.
   final String filename;
   /// A short lived bearer token used to download the runner, if needed.
   final String? tempDownloadToken;
-  /// Optional `string` value serialized in the `sha256_checksum` wire field.
   final String? sha256Checksum;
 
   const RunnerApplication({
@@ -173,30 +164,20 @@ class RunnerApplication implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RunnerGroupsOrg` API schema.
 class RunnerGroupsOrg implements SdkJsonModel {
-  /// Required `number` value serialized in the `id` wire field.
   final double id;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `visibility` wire field.
   final String visibility;
-  /// Required `boolean` value serialized in the `default` wire field.
   final bool default_;
   /// Link to the selected repositories resource for this runner group. Not present unless visibility was set to
   /// `selected`
   final String? selectedRepositoriesUrl;
-  /// Required `string` value serialized in the `runners_url` wire field.
   final String runnersUrl;
-  /// Optional `string` value serialized in the `hosted_runners_url` wire field.
   final String? hostedRunnersUrl;
   /// The identifier of a hosted compute network configuration.
   final String? networkConfigurationId;
-  /// Required `boolean` value serialized in the `inherited` wire field.
   final bool inherited;
-  /// Optional `boolean` value serialized in the `inherited_allows_public_repositories` wire field.
   final bool? inheritedAllowsPublicRepositories;
-  /// Required `boolean` value serialized in the `allows_public_repositories` wire field.
   final bool allowsPublicRepositories;
   /// If `true`, the `restricted_to_workflows` and `selected_workflows` fields cannot be modified.
   final bool? workflowRestrictionsReadOnly;

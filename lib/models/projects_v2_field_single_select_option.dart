@@ -3,8 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
-/// Typed representation of the `ProjectsV2FieldSingleSelectOption` API schema.
 class ProjectsV2FieldSingleSelectOption implements SdkJsonModel {
   /// The display name of the option.
   final String? name;

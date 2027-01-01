@@ -3,10 +3,7 @@
 
 part of 'webhook_security_and_analysis.dart';
 
-// webhook_security_and_analysis domain models
-/// Optional object value serialized in the `from` wire field.
 class WebhookSecurityAndAnalysisChangesFrom implements SdkJsonModel {
-  /// Optional object value serialized in the `security_and_analysis` wire field.
   final SecurityAndAnalysis? securityAndAnalysis;
 
   const WebhookSecurityAndAnalysisChangesFrom({this.securityAndAnalysis});
@@ -35,9 +32,7 @@ class WebhookSecurityAndAnalysisChangesFrom implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `changes` wire field.
 class WebhookSecurityAndAnalysisChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `from` wire field.
   final WebhookSecurityAndAnalysisChangesFrom? from;
 
   const WebhookSecurityAndAnalysisChanges({this.from});
@@ -61,9 +56,7 @@ class WebhookSecurityAndAnalysisChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookSecurityAndAnalysis` API schema.
 class WebhookSecurityAndAnalysis implements SdkJsonModel {
-  /// Required object value serialized in the `changes` wire field.
   final WebhookSecurityAndAnalysisChanges changes;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

@@ -3,8 +3,6 @@
 
 part of 'orgs_organization.dart';
 
-// orgs_organization domain models
-/// Typed representation of the `OrganizationCreateIssueType` API schema.
 class OrganizationCreateIssueType implements SdkJsonModel {
   /// Name of the issue type.
   final String name;

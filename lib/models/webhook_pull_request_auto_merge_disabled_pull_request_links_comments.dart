@@ -3,10 +3,7 @@
 
 part of 'webhook_pull_request_auto_merge_disabled.dart';
 
-// webhook_pull_request_auto_merge_disabled domain models
-/// Required object value serialized in the `comments` wire field.
 class WebhookPullRequestAutoMergeDisabledPullRequestLinksComments implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestAutoMergeDisabledPullRequestLinksComments({required this.href});
@@ -30,9 +27,7 @@ class WebhookPullRequestAutoMergeDisabledPullRequestLinksComments implements Sdk
   };
 }
 
-/// Required object value serialized in the `commits` wire field.
 class WebhookPullRequestAutoMergeDisabledPullRequestLinksCommits implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestAutoMergeDisabledPullRequestLinksCommits({required this.href});
@@ -56,9 +51,7 @@ class WebhookPullRequestAutoMergeDisabledPullRequestLinksCommits implements SdkJ
   };
 }
 
-/// Required object value serialized in the `html` wire field.
 class WebhookPullRequestAutoMergeDisabledPullRequestLinksHtml implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestAutoMergeDisabledPullRequestLinksHtml({required this.href});
@@ -82,9 +75,7 @@ class WebhookPullRequestAutoMergeDisabledPullRequestLinksHtml implements SdkJson
   };
 }
 
-/// Required object value serialized in the `issue` wire field.
 class WebhookPullRequestAutoMergeDisabledPullRequestLinksIssue implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestAutoMergeDisabledPullRequestLinksIssue({required this.href});
@@ -108,9 +99,7 @@ class WebhookPullRequestAutoMergeDisabledPullRequestLinksIssue implements SdkJso
   };
 }
 
-/// Required object value serialized in the `review_comment` wire field.
 class WebhookPullRequestAutoMergeDisabledPullRequestLinksReviewComment implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestAutoMergeDisabledPullRequestLinksReviewComment({required this.href});
@@ -134,9 +123,7 @@ class WebhookPullRequestAutoMergeDisabledPullRequestLinksReviewComment implement
   };
 }
 
-/// Required object value serialized in the `review_comments` wire field.
 class WebhookPullRequestAutoMergeDisabledPullRequestLinksReviewComments implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestAutoMergeDisabledPullRequestLinksReviewComments({required this.href});
@@ -160,9 +147,7 @@ class WebhookPullRequestAutoMergeDisabledPullRequestLinksReviewComments implemen
   };
 }
 
-/// Required object value serialized in the `self` wire field.
 class WebhookPullRequestAutoMergeDisabledPullRequestLinksSelf implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestAutoMergeDisabledPullRequestLinksSelf({required this.href});
@@ -186,9 +171,7 @@ class WebhookPullRequestAutoMergeDisabledPullRequestLinksSelf implements SdkJson
   };
 }
 
-/// Required object value serialized in the `statuses` wire field.
 class WebhookPullRequestAutoMergeDisabledPullRequestLinksStatuses implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestAutoMergeDisabledPullRequestLinksStatuses({required this.href});
@@ -212,23 +195,14 @@ class WebhookPullRequestAutoMergeDisabledPullRequestLinksStatuses implements Sdk
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class WebhookPullRequestAutoMergeDisabledPullRequestLinks implements SdkJsonModel {
-  /// Required object value serialized in the `comments` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestLinksComments comments;
-  /// Required object value serialized in the `commits` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestLinksCommits commits;
-  /// Required object value serialized in the `html` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestLinksHtml html;
-  /// Required object value serialized in the `issue` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestLinksIssue issue;
-  /// Required object value serialized in the `review_comment` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestLinksReviewComment reviewComment;
-  /// Required object value serialized in the `review_comments` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestLinksReviewComments reviewComments;
-  /// Required object value serialized in the `self` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestLinksSelf self;
-  /// Required object value serialized in the `statuses` wire field.
   final WebhookPullRequestAutoMergeDisabledPullRequestLinksStatuses statuses;
 
   const WebhookPullRequestAutoMergeDisabledPullRequestLinks({

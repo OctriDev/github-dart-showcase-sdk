@@ -3,12 +3,8 @@
 
 part of 'actions_workflow.dart';
 
-// actions_workflow domain models
-/// Required object value serialized in the `job_runs[]` wire field.
 class WorkflowRunUsageBillableUBUNTUJobRunsItem implements SdkJsonModel {
-  /// Required `integer` value serialized in the `job_id` wire field.
   final int jobId;
-  /// Required `integer` value serialized in the `duration_ms` wire field.
   final int durationMs;
 
   const WorkflowRunUsageBillableUBUNTUJobRunsItem({required this.jobId, required this.durationMs});
@@ -36,13 +32,9 @@ class WorkflowRunUsageBillableUBUNTUJobRunsItem implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `UBUNTU` wire field.
 class WorkflowRunUsageBillableUBUNTU implements SdkJsonModel {
-  /// Required `integer` value serialized in the `total_ms` wire field.
   final int totalMs;
-  /// Required `integer` value serialized in the `jobs` wire field.
   final int jobs;
-  /// Optional array value serialized in the `job_runs` wire field.
   final List<WorkflowRunUsageBillableUBUNTUJobRunsItem>? jobRuns;
 
   const WorkflowRunUsageBillableUBUNTU({required this.totalMs, required this.jobs, this.jobRuns});
@@ -83,11 +75,8 @@ class WorkflowRunUsageBillableUBUNTU implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `job_runs[]` wire field.
 class WorkflowRunUsageBillableMACOSJobRunsItem implements SdkJsonModel {
-  /// Required `integer` value serialized in the `job_id` wire field.
   final int jobId;
-  /// Required `integer` value serialized in the `duration_ms` wire field.
   final int durationMs;
 
   const WorkflowRunUsageBillableMACOSJobRunsItem({required this.jobId, required this.durationMs});
@@ -115,13 +104,9 @@ class WorkflowRunUsageBillableMACOSJobRunsItem implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `MACOS` wire field.
 class WorkflowRunUsageBillableMACOS implements SdkJsonModel {
-  /// Required `integer` value serialized in the `total_ms` wire field.
   final int totalMs;
-  /// Required `integer` value serialized in the `jobs` wire field.
   final int jobs;
-  /// Optional array value serialized in the `job_runs` wire field.
   final List<WorkflowRunUsageBillableMACOSJobRunsItem>? jobRuns;
 
   const WorkflowRunUsageBillableMACOS({required this.totalMs, required this.jobs, this.jobRuns});
@@ -162,11 +147,8 @@ class WorkflowRunUsageBillableMACOS implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `job_runs[]` wire field.
 class WorkflowRunUsageBillableWINDOWSJobRunsItem implements SdkJsonModel {
-  /// Required `integer` value serialized in the `job_id` wire field.
   final int jobId;
-  /// Required `integer` value serialized in the `duration_ms` wire field.
   final int durationMs;
 
   const WorkflowRunUsageBillableWINDOWSJobRunsItem({required this.jobId, required this.durationMs});
@@ -194,13 +176,9 @@ class WorkflowRunUsageBillableWINDOWSJobRunsItem implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `WINDOWS` wire field.
 class WorkflowRunUsageBillableWINDOWS implements SdkJsonModel {
-  /// Required `integer` value serialized in the `total_ms` wire field.
   final int totalMs;
-  /// Required `integer` value serialized in the `jobs` wire field.
   final int jobs;
-  /// Optional array value serialized in the `job_runs` wire field.
   final List<WorkflowRunUsageBillableWINDOWSJobRunsItem>? jobRuns;
 
   const WorkflowRunUsageBillableWINDOWS({required this.totalMs, required this.jobs, this.jobRuns});
@@ -241,13 +219,9 @@ class WorkflowRunUsageBillableWINDOWS implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `billable` wire field.
 class WorkflowRunUsageBillable implements SdkJsonModel {
-  /// Optional object value serialized in the `UBUNTU` wire field.
   final WorkflowRunUsageBillableUBUNTU? ubuntu;
-  /// Optional object value serialized in the `MACOS` wire field.
   final WorkflowRunUsageBillableMACOS? macos;
-  /// Optional object value serialized in the `WINDOWS` wire field.
   final WorkflowRunUsageBillableWINDOWS? windows;
 
   const WorkflowRunUsageBillable({this.ubuntu, this.macos, this.windows});
@@ -288,9 +262,7 @@ class WorkflowRunUsageBillable implements SdkJsonModel {
 
 /// Workflow Run Usage
 class WorkflowRunUsage implements SdkJsonModel {
-  /// Required object value serialized in the `billable` wire field.
   final WorkflowRunUsageBillable billable;
-  /// Optional `integer` value serialized in the `run_duration_ms` wire field.
   final int? runDurationMs;
 
   const WorkflowRunUsage({required this.billable, this.runDurationMs});

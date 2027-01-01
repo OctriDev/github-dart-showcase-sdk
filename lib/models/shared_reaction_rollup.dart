@@ -3,28 +3,16 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `ReactionRollup` API schema.
 class ReactionRollup implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `integer` value serialized in the `total_count` wire field.
   final int totalCount;
-  /// Required `integer` value serialized in the `+1` wire field.
   final int plus1;
-  /// Required `integer` value serialized in the `-1` wire field.
   final int minus1;
-  /// Required `integer` value serialized in the `laugh` wire field.
   final int laugh;
-  /// Required `integer` value serialized in the `confused` wire field.
   final int confused;
-  /// Required `integer` value serialized in the `heart` wire field.
   final int heart;
-  /// Required `integer` value serialized in the `hooray` wire field.
   final int hooray;
-  /// Required `integer` value serialized in the `eyes` wire field.
   final int eyes;
-  /// Required `integer` value serialized in the `rocket` wire field.
   final int rocket;
 
   const ReactionRollup({

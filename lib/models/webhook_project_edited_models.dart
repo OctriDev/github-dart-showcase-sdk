@@ -3,8 +3,6 @@
 
 part of 'webhook_project_edited.dart';
 
-// webhook_project_edited domain models
-/// Optional object value serialized in the `body` wire field.
 class WebhookProjectEditedChangesBody implements SdkJsonModel {
   /// The previous version of the body if the action was `edited`.
   final String from;
@@ -28,7 +26,6 @@ class WebhookProjectEditedChangesBody implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `name` wire field.
 class WebhookProjectEditedChangesName implements SdkJsonModel {
   /// The changes to the project if the action was `edited`.
   final String from;
@@ -54,9 +51,7 @@ class WebhookProjectEditedChangesName implements SdkJsonModel {
 
 /// The changes to the project if the action was `edited`.
 class WebhookProjectEditedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `body` wire field.
   final WebhookProjectEditedChangesBody? body;
-  /// Optional object value serialized in the `name` wire field.
   final WebhookProjectEditedChangesName? name;
 
   const WebhookProjectEditedChanges({this.body, this.name});
@@ -86,9 +81,7 @@ class WebhookProjectEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookProjectEdited` API schema.
 class WebhookProjectEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectEditedAction action;
   /// The changes to the project if the action was `edited`.
   final WebhookProjectEditedChanges? changes;
@@ -104,7 +97,6 @@ class WebhookProjectEdited implements SdkJsonModel {
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
-  /// Required object value serialized in the `project` wire field.
   final WebhooksProject project;
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.

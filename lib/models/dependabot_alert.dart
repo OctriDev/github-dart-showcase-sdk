@@ -3,7 +3,6 @@
 
 part of 'dependabot.dart';
 
-// dependabot domain models
 /// Details for the vulnerable dependency.
 class DependabotAlertDependency implements SdkJsonModel {
   /// Details for the vulnerable package.

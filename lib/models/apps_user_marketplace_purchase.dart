@@ -3,22 +3,14 @@
 
 part of 'apps.dart';
 
-// apps domain models
 /// User Marketplace Purchase
 class UserMarketplacePurchase implements SdkJsonModel {
-  /// Required `string` value serialized in the `billing_cycle` wire field.
   final String billingCycle;
-  /// Required `date-time`-formatted value serialized in the `next_billing_date` wire field.
   final String? nextBillingDate;
-  /// Required `integer` value serialized in the `unit_count` wire field.
   final int? unitCount;
-  /// Required `boolean` value serialized in the `on_free_trial` wire field.
   final bool onFreeTrial;
-  /// Required `date-time`-formatted value serialized in the `free_trial_ends_on` wire field.
   final String? freeTrialEndsOn;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Required object value serialized in the `account` wire field.
   final MarketplaceAccount account;
   /// Marketplace Listing Plan
   final MarketplaceListingPlan plan;

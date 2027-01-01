@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 /// A draft issue in a project
 class ProjectsV2DraftIssue implements SdkJsonModel {
   /// The ID of the draft issue

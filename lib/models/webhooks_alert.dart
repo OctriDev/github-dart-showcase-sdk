@@ -3,50 +3,27 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
-/// Optional object value serialized in the `dismisser` wire field.
 class WebhooksAlertDismisser implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhooksAlertDismisserType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
 
   const WebhooksAlertDismisser({
@@ -204,39 +181,22 @@ class WebhooksAlertDismisser implements SdkJsonModel {
 
 /// The security alert of the vulnerable dependency.
 class WebhooksAlert implements SdkJsonModel {
-  /// Required `string` value serialized in the `affected_package_name` wire field.
   final String affectedPackageName;
-  /// Required `string` value serialized in the `affected_range` wire field.
   final String affectedRange;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Optional `string` value serialized in the `dismiss_reason` wire field.
   final String? dismissReason;
-  /// Optional `string` value serialized in the `dismissed_at` wire field.
   final String? dismissedAt;
-  /// Optional object value serialized in the `dismisser` wire field.
   final WebhooksAlertDismisser? dismisser;
-  /// Required `string` value serialized in the `external_identifier` wire field.
   final String externalIdentifier;
-  /// Required `uri`-formatted value serialized in the `external_reference` wire field.
   final String? externalReference;
-  /// Optional `string` value serialized in the `fix_reason` wire field.
   final String? fixReason;
-  /// Optional `date-time`-formatted value serialized in the `fixed_at` wire field.
   final String? fixedAt;
-  /// Optional `string` value serialized in the `fixed_in` wire field.
   final String? fixedIn;
-  /// Required `string` value serialized in the `ghsa_id` wire field.
   final String ghsaId;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
-  /// Required `string` value serialized in the `severity` wire field.
   final String severity;
-  /// Required enumerated value serialized in the `state` wire field.
   final WebhooksAlertState state;
 
   const WebhooksAlert({

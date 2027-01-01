@@ -3,7 +3,6 @@
 
 part of 'repos_repos.dart';
 
-// repos_repos domain models
 sealed class ReposGetContentResponse extends SdkUnion {
   const ReposGetContentResponse();
   factory ReposGetContentResponse.fromJson(Object? json) {
@@ -13,24 +12,13 @@ sealed class ReposGetContentResponse extends SdkUnion {
       );
     }
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ContentFile.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReposGetContentResponseFile(value); }
-      } catch (_) {}
-      try {
-        final value = ContentSymlink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReposGetContentResponseSymlink(value); }
-      } catch (_) {}
-      try {
-        final value = ContentSubmodule.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReposGetContentResponseSubmodule(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ReposGetContentResponse>(json, [
+        () => ReposGetContentResponseFile(ContentFile.fromJson(json)),
+        () => ReposGetContentResponseSymlink(ContentSymlink.fromJson(json)),
+        () => ReposGetContentResponseSubmodule(ContentSubmodule.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return ReposGetContentResponseFile(ContentFile.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ReposGetContentResponseSymlink(ContentSymlink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return ReposGetContentResponseSubmodule(ContentSubmodule.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "array",

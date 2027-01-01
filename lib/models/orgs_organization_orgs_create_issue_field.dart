@@ -3,8 +3,6 @@
 
 part of 'orgs_organization.dart';
 
-// orgs_organization domain models
-/// Required object value serialized in the `options[]` wire field.
 class OrganizationCreateIssueFieldOptionsItem implements SdkJsonModel {
   /// Name of the option.
   final String name;
@@ -66,7 +64,6 @@ class OrganizationCreateIssueFieldOptionsItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `OrganizationCreateIssueField` API schema.
 class OrganizationCreateIssueField implements SdkJsonModel {
   /// Name of the issue field.
   final String name;

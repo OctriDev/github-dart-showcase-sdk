@@ -14,12 +14,10 @@ import '../types.dart';
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<LicenseSimple>> licensesGetAllCommonlyUsed(ClientConfig config,
     {bool? featured,
     int? perPage,
@@ -35,7 +33,6 @@ Future<List<LicenseSimple>> licensesGetAllCommonlyUsed(ClientConfig config,
           options: requestOptions))
       .data;
 }
-
 
 /// Retrieves information about a specific license. Use `license` to identify the license whose details you need,
 /// including its permissions, conditions, limitations, and license text.
@@ -56,7 +53,6 @@ Future<License> licensesGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// This method returns the contents of the repository's license file, if one is detected. This endpoint supports the
 /// following custom media types. For more information, see "[Media
@@ -79,7 +75,7 @@ Future<LicenseContent> licensesGetForRepo(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<LicenseContent>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/license',
+              '/${SdkUtils.pathSegment('repo', repo)}/license',
           config: config,
           query: {'ref': ref},
           operationId: 'licensesGetForRepo',

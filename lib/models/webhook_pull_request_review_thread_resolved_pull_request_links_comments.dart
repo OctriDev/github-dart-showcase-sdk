@@ -3,10 +3,7 @@
 
 part of 'webhook_pull_request_review_thread_resolved.dart';
 
-// webhook_pull_request_review_thread_resolved domain models
-/// Required object value serialized in the `comments` wire field.
 class WebhookPullRequestReviewThreadResolvedPullRequestLinksComments implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestReviewThreadResolvedPullRequestLinksComments({required this.href});
@@ -30,9 +27,7 @@ class WebhookPullRequestReviewThreadResolvedPullRequestLinksComments implements 
   };
 }
 
-/// Required object value serialized in the `commits` wire field.
 class WebhookPullRequestReviewThreadResolvedPullRequestLinksCommits implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestReviewThreadResolvedPullRequestLinksCommits({required this.href});
@@ -56,9 +51,7 @@ class WebhookPullRequestReviewThreadResolvedPullRequestLinksCommits implements S
   };
 }
 
-/// Required object value serialized in the `html` wire field.
 class WebhookPullRequestReviewThreadResolvedPullRequestLinksHtml implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestReviewThreadResolvedPullRequestLinksHtml({required this.href});
@@ -82,9 +75,7 @@ class WebhookPullRequestReviewThreadResolvedPullRequestLinksHtml implements SdkJ
   };
 }
 
-/// Required object value serialized in the `issue` wire field.
 class WebhookPullRequestReviewThreadResolvedPullRequestLinksIssue implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestReviewThreadResolvedPullRequestLinksIssue({required this.href});
@@ -108,9 +99,7 @@ class WebhookPullRequestReviewThreadResolvedPullRequestLinksIssue implements Sdk
   };
 }
 
-/// Required object value serialized in the `review_comment` wire field.
 class WebhookPullRequestReviewThreadResolvedPullRequestLinksReviewComment implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestReviewThreadResolvedPullRequestLinksReviewComment({required this.href});
@@ -134,9 +123,7 @@ class WebhookPullRequestReviewThreadResolvedPullRequestLinksReviewComment implem
   };
 }
 
-/// Required object value serialized in the `review_comments` wire field.
 class WebhookPullRequestReviewThreadResolvedPullRequestLinksReviewComments implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestReviewThreadResolvedPullRequestLinksReviewComments({required this.href});
@@ -162,9 +149,7 @@ class WebhookPullRequestReviewThreadResolvedPullRequestLinksReviewComments imple
   };
 }
 
-/// Required object value serialized in the `self` wire field.
 class WebhookPullRequestReviewThreadResolvedPullRequestLinksSelf implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestReviewThreadResolvedPullRequestLinksSelf({required this.href});
@@ -188,9 +173,7 @@ class WebhookPullRequestReviewThreadResolvedPullRequestLinksSelf implements SdkJ
   };
 }
 
-/// Required object value serialized in the `statuses` wire field.
 class WebhookPullRequestReviewThreadResolvedPullRequestLinksStatuses implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhookPullRequestReviewThreadResolvedPullRequestLinksStatuses({required this.href});
@@ -214,23 +197,14 @@ class WebhookPullRequestReviewThreadResolvedPullRequestLinksStatuses implements 
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class WebhookPullRequestReviewThreadResolvedPullRequestLinks implements SdkJsonModel {
-  /// Required object value serialized in the `comments` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestLinksComments comments;
-  /// Required object value serialized in the `commits` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestLinksCommits commits;
-  /// Required object value serialized in the `html` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestLinksHtml html;
-  /// Required object value serialized in the `issue` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestLinksIssue issue;
-  /// Required object value serialized in the `review_comment` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestLinksReviewComment reviewComment;
-  /// Required object value serialized in the `review_comments` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestLinksReviewComments reviewComments;
-  /// Required object value serialized in the `self` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestLinksSelf self;
-  /// Required object value serialized in the `statuses` wire field.
   final WebhookPullRequestReviewThreadResolvedPullRequestLinksStatuses statuses;
 
   const WebhookPullRequestReviewThreadResolvedPullRequestLinks({

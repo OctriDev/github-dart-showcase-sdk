@@ -3,7 +3,6 @@
 
 part of 'teams.dart';
 
-// teams domain models
 final class TeamsListMembersLegacyRole {
 
   final String value;

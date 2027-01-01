@@ -3,7 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
 /// A group of pull requests that the merge queue has grouped together to be merged.
 class MergeGroup implements SdkJsonModel {
   /// The SHA of the merge group.

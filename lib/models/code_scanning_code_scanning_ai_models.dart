@@ -3,7 +3,6 @@
 
 part of 'code_scanning_code_scanning_ai.dart';
 
-// code_scanning_code_scanning_ai domain models
 /// AI Scan enablement for a repository.
 class CodeScanningAiScanEnablement implements SdkJsonModel {
   /// Whether AI Scan is enabled for the repository.

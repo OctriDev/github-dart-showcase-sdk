@@ -3,14 +3,10 @@
 
 part of 'repos_commit.dart';
 
-// repos_commit domain models
 /// Commit Activity
 class CommitActivity implements SdkJsonModel {
-  /// Required array value serialized in the `days` wire field.
   final List<int> days;
-  /// Required `integer` value serialized in the `total` wire field.
   final int total;
-  /// Required `integer` value serialized in the `week` wire field.
   final int week;
 
   const CommitActivity({required this.days, required this.total, required this.week});
@@ -43,31 +39,20 @@ class CommitActivity implements SdkJsonModel {
 
 /// Commit Comparison
 class CommitComparison implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `permalink_url` wire field.
   final String permalinkUrl;
-  /// Required `uri`-formatted value serialized in the `diff_url` wire field.
   final String diffUrl;
-  /// Required `uri`-formatted value serialized in the `patch_url` wire field.
   final String patchUrl;
   /// Commit
   final Commit baseCommit;
   /// Commit
   final Commit mergeBaseCommit;
-  /// Required enumerated value serialized in the `status` wire field.
   final CommitComparisonStatus status;
-  /// Required `integer` value serialized in the `ahead_by` wire field.
   final int aheadBy;
-  /// Required `integer` value serialized in the `behind_by` wire field.
   final int behindBy;
-  /// Required `integer` value serialized in the `total_commits` wire field.
   final int totalCommits;
-  /// Required array value serialized in the `commits` wire field.
   final List<Commit> commits;
-  /// Optional array value serialized in the `files` wire field.
   final List<DiffEntry>? files;
 
   const CommitComparison({

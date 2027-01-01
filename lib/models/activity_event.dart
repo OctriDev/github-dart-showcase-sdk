@@ -3,14 +3,9 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Required object value serialized in the `repo` wire field.
 class EventRepo implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const EventRepo({required this.id, required this.name, required this.url});
@@ -43,21 +38,15 @@ class EventRepo implements SdkJsonModel {
 
 /// Event
 class Event implements SdkJsonModel {
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required `string` value serialized in the `type` wire field.
   final String? type;
   /// Actor
   final Actor actor;
-  /// Required object value serialized in the `repo` wire field.
   final EventRepo repo;
   /// Actor
   final Actor? org;
-  /// Required API value serialized in the `payload` wire field.
   final EventPayload payload;
-  /// Required `boolean` value serialized in the `public` wire field.
   final bool public;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
 
   const Event({

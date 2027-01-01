@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Required enumerated value serialized in the `privacy` wire field.
 final class WebhookPullRequestAutoMergeDisabledPullRequestRequestedReviewersItemTeamPrivacy {
 
   final String value;
@@ -30,7 +29,6 @@ final class WebhookPullRequestAutoMergeDisabledPullRequestRequestedReviewersItem
 
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 final class WebhookPullRequestAutoMergeEnabledAction {
 
   final String value;
@@ -52,7 +50,6 @@ final class WebhookPullRequestAutoMergeEnabledAction {
 
 }
 
-/// Required enumerated value serialized in the `active_lock_reason` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason {
 
   final String value;
@@ -79,7 +76,6 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestAssigneeType {
 
   final String value;
@@ -105,7 +101,6 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestAssigneeType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestAssigneesItemType {
 
   final String value;
@@ -163,7 +158,6 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestAuthorAssociation {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestAutoMergeEnabledByType {
 
   final String value;
@@ -272,7 +266,6 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoMergeCommitTitl
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoOwnerType {
 
   final String value;

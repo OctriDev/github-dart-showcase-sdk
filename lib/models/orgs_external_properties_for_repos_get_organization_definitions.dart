@@ -3,7 +3,6 @@
 
 part of 'orgs.dart';
 
-// orgs domain models
 /// External custom property defined for a GitHub App installation
 class ExternalProperty implements SdkJsonModel {
   /// The name of the external property

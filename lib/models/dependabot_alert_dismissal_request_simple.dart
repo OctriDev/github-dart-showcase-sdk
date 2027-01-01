@@ -3,7 +3,6 @@
 
 part of 'dependabot.dart';
 
-// dependabot domain models
 /// The user who requested the dismissal.
 class DependabotAlertDismissalRequestSimpleRequester implements SdkJsonModel {
   /// The unique identifier of the user.

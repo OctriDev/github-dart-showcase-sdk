@@ -3,7 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// Required status check
 class RepositoryRuleParamsStatusCheckConfiguration implements SdkJsonModel {
   /// The status check context name that must be present on the commit.

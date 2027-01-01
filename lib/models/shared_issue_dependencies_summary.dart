@@ -3,16 +3,10 @@
 
 part of 'shared_issue.dart';
 
-// shared_issue domain models
-/// Typed representation of the `IssueDependenciesSummary` API schema.
 class IssueDependenciesSummary implements SdkJsonModel {
-  /// Required `integer` value serialized in the `blocked_by` wire field.
   final int blockedBy;
-  /// Required `integer` value serialized in the `blocking` wire field.
   final int blocking;
-  /// Required `integer` value serialized in the `total_blocked_by` wire field.
   final int totalBlockedBy;
-  /// Required `integer` value serialized in the `total_blocking` wire field.
   final int totalBlocking;
 
   const IssueDependenciesSummary({

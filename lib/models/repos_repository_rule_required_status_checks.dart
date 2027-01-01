@@ -3,8 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
-/// Optional object value serialized in the `parameters` wire field.
 class RepositoryRuleRequiredStatusChecksParameters implements SdkJsonModel {
   /// Allow repositories and branches to be created if a check would otherwise prohibit it.
   final bool? doNotEnforceOnCreate;
@@ -71,9 +69,7 @@ class RepositoryRuleRequiredStatusChecksParameters implements SdkJsonModel {
 /// Choose which status checks must pass before the ref is updated. When enabled, commits must first be pushed to
 /// another ref where the checks pass.
 class RepositoryRuleRequiredStatusChecks implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final RepositoryRuleRequiredStatusChecksType type;
-  /// Optional object value serialized in the `parameters` wire field.
   final RepositoryRuleRequiredStatusChecksParameters? parameters;
 
   const RepositoryRuleRequiredStatusChecks({required this.type, this.parameters});

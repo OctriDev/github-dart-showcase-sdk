@@ -3,7 +3,6 @@
 
 part of 'copilot_spaces.dart';
 
-// copilot_spaces domain models
 /// Metadata specific to the resource type.
 class CopilotSpaceResourcesAttributesItemMetadata implements SdkJsonModel {
   /// Repository ID for repository or file resources.
@@ -109,7 +108,6 @@ class CopilotSpaceResourcesAttributesItemMetadata implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `resources_attributes[]` wire field.
 class CopilotSpaceResourcesAttributesItem implements SdkJsonModel {
   /// The unique identifier of the resource.
   final int? id;

@@ -3,7 +3,6 @@
 
 part of 'pulls.dart';
 
-// pulls domain models
 final class PullsListDirection {
 
   final String value;

@@ -3,52 +3,28 @@
 
 part of 'webhook_check_suite_rerequested.dart';
 
-// webhook_check_suite_rerequested domain models
-/// Required object value serialized in the `owner` wire field.
 class WebhookCheckSuiteRerequestedCheckSuiteAppOwner implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookCheckSuiteRerequestedCheckSuiteAppOwnerType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookCheckSuiteRerequestedCheckSuiteAppOwner({
@@ -210,5 +186,547 @@ class WebhookCheckSuiteRerequestedCheckSuiteAppOwner implements SdkJsonModel {
     if (type case final value?) 'type': value.toJson(),
     if (url case final value?) 'url': value,
     if (userViewType case final value?) 'user_view_type': value,
+  };
+}
+
+/// The set of permissions for the GitHub app
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissions implements SdkJsonModel {
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsActions? actions;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsAdministration? administration;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsArtifactMetadata? artifactMetadata;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsAttestations? attestations;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsChecks? checks;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsCodeQuality? codeQuality;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsContentReferences? contentReferences;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsContents? contents;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsCopilotRequests? copilotRequests;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsDeployments? deployments;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsDiscussions? discussions;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsDrives? drives;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsEmails? emails;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsEnvironments? environments;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsIssues? issues;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsKeys? keys;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsMembers? members;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsMergeQueues? mergeQueues;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsMetadata? metadata;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsModels? models;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationAdministration? organizationAdministration;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationHooks? organizationHooks;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationPackages? organizationPackages;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationPlan? organizationPlan;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationProjects? organizationProjects;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationSecrets? organizationSecrets;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationSelfHostedRunners? organizationSelfHostedRunners;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationUserBlocking? organizationUserBlocking;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPackages? packages;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPages? pages;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequests? pullRequests;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooks? repositoryHooks;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjects? repositoryProjects;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlerts? secretScanningAlerts;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecrets? secrets;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEvents? securityEvents;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlert? securityScanningAlert;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFile? singleFile;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatuses? statuses;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlerts? vulnerabilityAlerts;
+  final WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflows? workflows;
+
+  const WebhookCheckSuiteRerequestedCheckSuiteAppPermissions({
+    this.actions,
+    this.administration,
+    this.artifactMetadata,
+    this.attestations,
+    this.checks,
+    this.codeQuality,
+    this.contentReferences,
+    this.contents,
+    this.copilotRequests,
+    this.deployments,
+    this.discussions,
+    this.drives,
+    this.emails,
+    this.environments,
+    this.issues,
+    this.keys,
+    this.members,
+    this.mergeQueues,
+    this.metadata,
+    this.models,
+    this.organizationAdministration,
+    this.organizationHooks,
+    this.organizationPackages,
+    this.organizationPlan,
+    this.organizationProjects,
+    this.organizationSecrets,
+    this.organizationSelfHostedRunners,
+    this.organizationUserBlocking,
+    this.packages,
+    this.pages,
+    this.pullRequests,
+    this.repositoryHooks,
+    this.repositoryProjects,
+    this.secretScanningAlerts,
+    this.secrets,
+    this.securityEvents,
+    this.securityScanningAlert,
+    this.singleFile,
+    this.statuses,
+    this.vulnerabilityAlerts,
+    this.workflows,
+  });
+
+  WebhookCheckSuiteRerequestedCheckSuiteAppPermissions Function({
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsActions? actions,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsAdministration? administration,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsArtifactMetadata? artifactMetadata,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsAttestations? attestations,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsChecks? checks,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsCodeQuality? codeQuality,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsContentReferences? contentReferences,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsContents? contents,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsCopilotRequests? copilotRequests,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsDeployments? deployments,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsDiscussions? discussions,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsDrives? drives,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsEmails? emails,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsEnvironments? environments,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsIssues? issues,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsKeys? keys,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsMembers? members,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsMergeQueues? mergeQueues,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsMetadata? metadata,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsModels? models,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationAdministration? organizationAdministration,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationHooks? organizationHooks,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationPackages? organizationPackages,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationPlan? organizationPlan,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationProjects? organizationProjects,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationSecrets? organizationSecrets,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationSelfHostedRunners? organizationSelfHostedRunners,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationUserBlocking? organizationUserBlocking,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPackages? packages,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPages? pages,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequests? pullRequests,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooks? repositoryHooks,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjects? repositoryProjects,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlerts? secretScanningAlerts,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecrets? secrets,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEvents? securityEvents,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlert? securityScanningAlert,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFile? singleFile,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatuses? statuses,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlerts? vulnerabilityAlerts,
+    WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflows? workflows,
+  }) get copyWith => _copyWith;
+
+  WebhookCheckSuiteRerequestedCheckSuiteAppPermissions _copyWith({
+    Object? actions = sdkOmittedValue,
+    Object? administration = sdkOmittedValue,
+    Object? artifactMetadata = sdkOmittedValue,
+    Object? attestations = sdkOmittedValue,
+    Object? checks = sdkOmittedValue,
+    Object? codeQuality = sdkOmittedValue,
+    Object? contentReferences = sdkOmittedValue,
+    Object? contents = sdkOmittedValue,
+    Object? copilotRequests = sdkOmittedValue,
+    Object? deployments = sdkOmittedValue,
+    Object? discussions = sdkOmittedValue,
+    Object? drives = sdkOmittedValue,
+    Object? emails = sdkOmittedValue,
+    Object? environments = sdkOmittedValue,
+    Object? issues = sdkOmittedValue,
+    Object? keys = sdkOmittedValue,
+    Object? members = sdkOmittedValue,
+    Object? mergeQueues = sdkOmittedValue,
+    Object? metadata = sdkOmittedValue,
+    Object? models = sdkOmittedValue,
+    Object? organizationAdministration = sdkOmittedValue,
+    Object? organizationHooks = sdkOmittedValue,
+    Object? organizationPackages = sdkOmittedValue,
+    Object? organizationPlan = sdkOmittedValue,
+    Object? organizationProjects = sdkOmittedValue,
+    Object? organizationSecrets = sdkOmittedValue,
+    Object? organizationSelfHostedRunners = sdkOmittedValue,
+    Object? organizationUserBlocking = sdkOmittedValue,
+    Object? packages = sdkOmittedValue,
+    Object? pages = sdkOmittedValue,
+    Object? pullRequests = sdkOmittedValue,
+    Object? repositoryHooks = sdkOmittedValue,
+    Object? repositoryProjects = sdkOmittedValue,
+    Object? secretScanningAlerts = sdkOmittedValue,
+    Object? secrets = sdkOmittedValue,
+    Object? securityEvents = sdkOmittedValue,
+    Object? securityScanningAlert = sdkOmittedValue,
+    Object? singleFile = sdkOmittedValue,
+    Object? statuses = sdkOmittedValue,
+    Object? vulnerabilityAlerts = sdkOmittedValue,
+    Object? workflows = sdkOmittedValue,
+  }) => WebhookCheckSuiteRerequestedCheckSuiteAppPermissions(
+    actions: identical(
+      actions,
+      sdkOmittedValue,
+    ) ? this.actions : actions as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsActions?,
+    administration: identical(
+      administration,
+      sdkOmittedValue,
+    ) ? this.administration : administration as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsAdministration?,
+    artifactMetadata: identical(
+      artifactMetadata,
+      sdkOmittedValue,
+    )
+      ? this.artifactMetadata
+      : artifactMetadata as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsArtifactMetadata?,
+    attestations: identical(
+      attestations,
+      sdkOmittedValue,
+    ) ? this.attestations : attestations as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsAttestations?,
+    checks: identical(
+      checks,
+      sdkOmittedValue,
+    ) ? this.checks : checks as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsChecks?,
+    codeQuality: identical(
+      codeQuality,
+      sdkOmittedValue,
+    ) ? this.codeQuality : codeQuality as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsCodeQuality?,
+    contentReferences: identical(
+      contentReferences,
+      sdkOmittedValue,
+    )
+      ? this.contentReferences
+      : contentReferences as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsContentReferences?,
+    contents: identical(
+      contents,
+      sdkOmittedValue,
+    ) ? this.contents : contents as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsContents?,
+    copilotRequests: identical(
+      copilotRequests,
+      sdkOmittedValue,
+    ) ? this.copilotRequests : copilotRequests as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsCopilotRequests?,
+    deployments: identical(
+      deployments,
+      sdkOmittedValue,
+    ) ? this.deployments : deployments as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsDeployments?,
+    discussions: identical(
+      discussions,
+      sdkOmittedValue,
+    ) ? this.discussions : discussions as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsDiscussions?,
+    drives: identical(
+      drives,
+      sdkOmittedValue,
+    ) ? this.drives : drives as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsDrives?,
+    emails: identical(
+      emails,
+      sdkOmittedValue,
+    ) ? this.emails : emails as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsEmails?,
+    environments: identical(
+      environments,
+      sdkOmittedValue,
+    ) ? this.environments : environments as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsEnvironments?,
+    issues: identical(
+      issues,
+      sdkOmittedValue,
+    ) ? this.issues : issues as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsIssues?,
+    keys: identical(
+      keys,
+      sdkOmittedValue,
+    ) ? this.keys : keys as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsKeys?,
+    members: identical(
+      members,
+      sdkOmittedValue,
+    ) ? this.members : members as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsMembers?,
+    mergeQueues: identical(
+      mergeQueues,
+      sdkOmittedValue,
+    ) ? this.mergeQueues : mergeQueues as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsMergeQueues?,
+    metadata: identical(
+      metadata,
+      sdkOmittedValue,
+    ) ? this.metadata : metadata as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsMetadata?,
+    models: identical(
+      models,
+      sdkOmittedValue,
+    ) ? this.models : models as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsModels?,
+    organizationAdministration: identical(
+      organizationAdministration,
+      sdkOmittedValue,
+    )
+      ? this.organizationAdministration
+      : organizationAdministration as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationAdministration?,
+    organizationHooks: identical(
+      organizationHooks,
+      sdkOmittedValue,
+    )
+      ? this.organizationHooks
+      : organizationHooks as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationHooks?,
+    organizationPackages: identical(
+      organizationPackages,
+      sdkOmittedValue,
+    )
+      ? this.organizationPackages
+      : organizationPackages as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationPackages?,
+    organizationPlan: identical(
+      organizationPlan,
+      sdkOmittedValue,
+    )
+      ? this.organizationPlan
+      : organizationPlan as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationPlan?,
+    organizationProjects: identical(
+      organizationProjects,
+      sdkOmittedValue,
+    )
+      ? this.organizationProjects
+      : organizationProjects as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationProjects?,
+    organizationSecrets: identical(
+      organizationSecrets,
+      sdkOmittedValue,
+    )
+      ? this.organizationSecrets
+      : organizationSecrets as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationSecrets?,
+    organizationSelfHostedRunners: identical(
+      organizationSelfHostedRunners,
+      sdkOmittedValue,
+    )
+      ? this.organizationSelfHostedRunners
+      : organizationSelfHostedRunners as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationSelfHostedRunners?,
+    organizationUserBlocking: identical(
+      organizationUserBlocking,
+      sdkOmittedValue,
+    )
+      ? this.organizationUserBlocking
+      : organizationUserBlocking as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationUserBlocking?,
+    packages: identical(packages, sdkOmittedValue) ? this.packages : packages as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPackages?,
+    pages: identical(
+      pages,
+      sdkOmittedValue,
+    ) ? this.pages : pages as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPages?,
+    pullRequests: identical(
+      pullRequests,
+      sdkOmittedValue,
+    ) ? this.pullRequests : pullRequests as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequests?,
+    repositoryHooks: identical(
+      repositoryHooks,
+      sdkOmittedValue,
+    ) ? this.repositoryHooks : repositoryHooks as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooks?,
+    repositoryProjects: identical(
+      repositoryProjects,
+      sdkOmittedValue,
+    )
+      ? this.repositoryProjects
+      : repositoryProjects as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjects?,
+    secretScanningAlerts: identical(
+      secretScanningAlerts,
+      sdkOmittedValue,
+    )
+      ? this.secretScanningAlerts
+      : secretScanningAlerts as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlerts?,
+    secrets: identical(
+      secrets,
+      sdkOmittedValue,
+    ) ? this.secrets : secrets as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecrets?,
+    securityEvents: identical(
+      securityEvents,
+      sdkOmittedValue,
+    ) ? this.securityEvents : securityEvents as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEvents?,
+    securityScanningAlert: identical(
+      securityScanningAlert,
+      sdkOmittedValue,
+    )
+      ? this.securityScanningAlert
+      : securityScanningAlert as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlert?,
+    singleFile: identical(
+      singleFile,
+      sdkOmittedValue,
+    ) ? this.singleFile : singleFile as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFile?,
+    statuses: identical(
+      statuses,
+      sdkOmittedValue,
+    ) ? this.statuses : statuses as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatuses?,
+    vulnerabilityAlerts: identical(
+      vulnerabilityAlerts,
+      sdkOmittedValue,
+    )
+      ? this.vulnerabilityAlerts
+      : vulnerabilityAlerts as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlerts?,
+    workflows: identical(
+      workflows,
+      sdkOmittedValue,
+    ) ? this.workflows : workflows as WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflows?,
+  );
+
+  factory WebhookCheckSuiteRerequestedCheckSuiteAppPermissions.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookCheckSuiteRerequestedCheckSuiteAppPermissions(
+    actions: json['actions'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsActions.fromJson(json['actions'] as String)
+      : null,
+    administration: json['administration'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsAdministration.fromJson(json['administration'] as String)
+      : null,
+    artifactMetadata: json['artifact_metadata'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsArtifactMetadata.fromJson(json['artifact_metadata'] as String)
+      : null,
+    attestations: json['attestations'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsAttestations.fromJson(json['attestations'] as String)
+      : null,
+    checks: json['checks'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsChecks.fromJson(json['checks'] as String)
+      : null,
+    codeQuality: json['code_quality'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsCodeQuality.fromJson(json['code_quality'] as String)
+      : null,
+    contentReferences: json['content_references'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsContentReferences.fromJson(json['content_references'] as String)
+      : null,
+    contents: json['contents'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsContents.fromJson(json['contents'] as String)
+      : null,
+    copilotRequests: json['copilot_requests'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsCopilotRequests.fromJson(json['copilot_requests'] as String)
+      : null,
+    deployments: json['deployments'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsDeployments.fromJson(json['deployments'] as String)
+      : null,
+    discussions: json['discussions'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsDiscussions.fromJson(json['discussions'] as String)
+      : null,
+    drives: json['drives'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsDrives.fromJson(json['drives'] as String)
+      : null,
+    emails: json['emails'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsEmails.fromJson(json['emails'] as String)
+      : null,
+    environments: json['environments'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsEnvironments.fromJson(json['environments'] as String)
+      : null,
+    issues: json['issues'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsIssues.fromJson(json['issues'] as String)
+      : null,
+    keys: json['keys'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsKeys.fromJson(json['keys'] as String)
+      : null,
+    members: json['members'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsMembers.fromJson(json['members'] as String)
+      : null,
+    mergeQueues: json['merge_queues'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsMergeQueues.fromJson(json['merge_queues'] as String)
+      : null,
+    metadata: json['metadata'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsMetadata.fromJson(json['metadata'] as String)
+      : null,
+    models: json['models'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsModels.fromJson(json['models'] as String)
+      : null,
+    organizationAdministration: json['organization_administration'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationAdministration.fromJson(
+      json['organization_administration'] as String
+    ) : null,
+    organizationHooks: json['organization_hooks'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationHooks.fromJson(json['organization_hooks'] as String)
+      : null,
+    organizationPackages: json['organization_packages'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationPackages.fromJson(json['organization_packages'] as String)
+      : null,
+    organizationPlan: json['organization_plan'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationPlan.fromJson(json['organization_plan'] as String)
+      : null,
+    organizationProjects: json['organization_projects'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationProjects.fromJson(json['organization_projects'] as String)
+      : null,
+    organizationSecrets: json['organization_secrets'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationSecrets.fromJson(json['organization_secrets'] as String)
+      : null,
+    organizationSelfHostedRunners: json['organization_self_hosted_runners'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationSelfHostedRunners.fromJson(
+      json['organization_self_hosted_runners'] as String
+    ) : null,
+    organizationUserBlocking: json['organization_user_blocking'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsOrganizationUserBlocking.fromJson(
+      json['organization_user_blocking'] as String
+    ) : null,
+    packages: json['packages'] != null ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPackages.fromJson(json['packages'] as String) : null,
+    pages: json['pages'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPages.fromJson(json['pages'] as String)
+      : null,
+    pullRequests: json['pull_requests'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequests.fromJson(json['pull_requests'] as String)
+      : null,
+    repositoryHooks: json['repository_hooks'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooks.fromJson(json['repository_hooks'] as String)
+      : null,
+    repositoryProjects: json['repository_projects'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjects.fromJson(json['repository_projects'] as String)
+      : null,
+    secretScanningAlerts: json['secret_scanning_alerts'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlerts.fromJson(
+      json['secret_scanning_alerts'] as String
+    ) : null,
+    secrets: json['secrets'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecrets.fromJson(json['secrets'] as String)
+      : null,
+    securityEvents: json['security_events'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEvents.fromJson(json['security_events'] as String)
+      : null,
+    securityScanningAlert: json['security_scanning_alert'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlert.fromJson(
+      json['security_scanning_alert'] as String
+    ) : null,
+    singleFile: json['single_file'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFile.fromJson(json['single_file'] as String)
+      : null,
+    statuses: json['statuses'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatuses.fromJson(json['statuses'] as String)
+      : null,
+    vulnerabilityAlerts: json['vulnerability_alerts'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlerts.fromJson(json['vulnerability_alerts'] as String)
+      : null,
+    workflows: json['workflows'] != null
+      ? WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflows.fromJson(json['workflows'] as String)
+      : null,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (actions case final value?) 'actions': value.toJson(),
+    if (administration case final value?) 'administration': value.toJson(),
+    if (artifactMetadata case final value?) 'artifact_metadata': value.toJson(),
+    if (attestations case final value?) 'attestations': value.toJson(),
+    if (checks case final value?) 'checks': value.toJson(),
+    if (codeQuality case final value?) 'code_quality': value.toJson(),
+    if (contentReferences case final value?) 'content_references': value.toJson(),
+    if (contents case final value?) 'contents': value.toJson(),
+    if (copilotRequests case final value?) 'copilot_requests': value.toJson(),
+    if (deployments case final value?) 'deployments': value.toJson(),
+    if (discussions case final value?) 'discussions': value.toJson(),
+    if (drives case final value?) 'drives': value.toJson(),
+    if (emails case final value?) 'emails': value.toJson(),
+    if (environments case final value?) 'environments': value.toJson(),
+    if (issues case final value?) 'issues': value.toJson(),
+    if (keys case final value?) 'keys': value.toJson(),
+    if (members case final value?) 'members': value.toJson(),
+    if (mergeQueues case final value?) 'merge_queues': value.toJson(),
+    if (metadata case final value?) 'metadata': value.toJson(),
+    if (models case final value?) 'models': value.toJson(),
+    if (organizationAdministration case final value?) 'organization_administration': value.toJson(),
+    if (organizationHooks case final value?) 'organization_hooks': value.toJson(),
+    if (organizationPackages case final value?) 'organization_packages': value.toJson(),
+    if (organizationPlan case final value?) 'organization_plan': value.toJson(),
+    if (organizationProjects case final value?) 'organization_projects': value.toJson(),
+    if (organizationSecrets case final value?) 'organization_secrets': value.toJson(),
+    if (organizationSelfHostedRunners case final value?) 'organization_self_hosted_runners': value.toJson(),
+    if (organizationUserBlocking case final value?) 'organization_user_blocking': value.toJson(),
+    if (packages case final value?) 'packages': value.toJson(),
+    if (pages case final value?) 'pages': value.toJson(),
+    if (pullRequests case final value?) 'pull_requests': value.toJson(),
+    if (repositoryHooks case final value?) 'repository_hooks': value.toJson(),
+    if (repositoryProjects case final value?) 'repository_projects': value.toJson(),
+    if (secretScanningAlerts case final value?) 'secret_scanning_alerts': value.toJson(),
+    if (secrets case final value?) 'secrets': value.toJson(),
+    if (securityEvents case final value?) 'security_events': value.toJson(),
+    if (securityScanningAlert case final value?) 'security_scanning_alert': value.toJson(),
+    if (singleFile case final value?) 'single_file': value.toJson(),
+    if (statuses case final value?) 'statuses': value.toJson(),
+    if (vulnerabilityAlerts case final value?) 'vulnerability_alerts': value.toJson(),
+    if (workflows case final value?) 'workflows': value.toJson(),
   };
 }

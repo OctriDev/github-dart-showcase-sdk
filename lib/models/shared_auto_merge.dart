@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// The status of auto merging a pull request.
 class AutoMerge implements SdkJsonModel {
   /// A GitHub user.

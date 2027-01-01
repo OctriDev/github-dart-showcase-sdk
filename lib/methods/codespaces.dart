@@ -13,12 +13,10 @@ import '../types.dart';
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<CodespacesListInOrganizationResponse>
     codespacesListInOrganization(ClientConfig config,
         {required String org,
@@ -41,7 +39,6 @@ Future<CodespacesListInOrganizationResponse>
       .data;
 }
 
-
 /// Sets which users can access codespaces in an organization. This is synonymous with granting or revoking codespaces
 /// access permissions for users according to the visibility. OAuth app tokens and personal access tokens (classic) need
 /// the `admin:org` scope to use this endpoint.
@@ -55,6 +52,7 @@ Future<CodespacesListInOrganizationResponse>
 ///   value.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> codespacesSetCodespacesAccess(ClientConfig config,
     {required String org,
     required CodespacesSetCodespacesAccessRequestBodyVisibility visibility,
@@ -82,7 +80,6 @@ Future<void> codespacesSetCodespacesAccess(ClientConfig config,
       .data;
 }
 
-
 /// Codespaces for the specified users will be billed to the organization. To use this endpoint, the access settings for
 /// the organization must be set to `selected_members`. For information on how to change this setting, see "[Manage
 /// access control for organization
@@ -94,6 +91,7 @@ Future<void> codespacesSetCodespacesAccess(ClientConfig config,
 ///   collaborators whose codespaces should be billed to the organization.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> codespacesSetCodespacesAccessUsers(ClientConfig config,
     {required String org,
     required List<String> selectedUsernames,
@@ -102,7 +100,7 @@ Future<void> codespacesSetCodespacesAccessUsers(ClientConfig config,
 
   return (await sdkRequest<void>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/access'
-'/selected_users',
+              '/selected_users',
           config: config,
           body: {'selected_usernames': selectedUsernames},
           decoder: SdkResponseDecoder.empty,
@@ -116,7 +114,6 @@ Future<void> codespacesSetCodespacesAccessUsers(ClientConfig config,
       .data;
 }
 
-
 /// Codespaces for the specified users will no longer be billed to the organization. To use this endpoint, the access
 /// settings for the organization must be set to `selected_members`. For information on how to change this setting, see
 /// "[Manage access control for organization
@@ -128,6 +125,7 @@ Future<void> codespacesSetCodespacesAccessUsers(ClientConfig config,
 ///   collaborators whose codespaces should not be billed to the organization.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> codespacesDeleteCodespacesAccessUsers(ClientConfig config,
     {required String org,
     required List<String> selectedUsernames,
@@ -136,7 +134,7 @@ Future<void> codespacesDeleteCodespacesAccessUsers(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/access'
-'/selected_users',
+              '/selected_users',
           config: config,
           body: {'selected_usernames': selectedUsernames},
           decoder: SdkResponseDecoder.empty,
@@ -150,7 +148,6 @@ Future<void> codespacesDeleteCodespacesAccessUsers(ClientConfig config,
       .data;
 }
 
-
 /// Lists all Codespaces development environment secrets available at the organization-level without revealing their
 /// encrypted values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
 /// endpoint.
@@ -158,12 +155,10 @@ Future<void> codespacesDeleteCodespacesAccessUsers(ClientConfig config,
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<CodespacesListOrgSecretsResponse>
     codespacesListOrgSecrets(ClientConfig config,
         {required String org,
@@ -180,7 +175,6 @@ Future<CodespacesListOrgSecretsResponse>
       .data;
 }
 
-
 /// Gets a public key for an organization, which is required in order to encrypt secrets. You need to encrypt the value
 /// of a secret before you can create or update secrets. OAuth app tokens and personal access tokens (classic) need the
 /// `admin:org` scope to use this endpoint.
@@ -190,14 +184,13 @@ Future<CodespacesPublicKey> codespacesGetOrgPublicKey(ClientConfig config,
     {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesPublicKey>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
-'/public-key',
+              '/public-key',
           config: config,
           operationId: 'codespacesGetOrgPublicKey',
           fromJsonRaw: (value) => CodespacesPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets an organization development environment secret without revealing its encrypted value. OAuth app tokens and
 /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -210,14 +203,13 @@ Future<CodespacesOrgSecret> codespacesGetOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesOrgSecret>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'codespacesGetOrgSecret',
           fromJsonRaw: (value) => CodespacesOrgSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates or updates an organization development environment secret with an encrypted value. Encrypt your secret using
 /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "[Encrypting
@@ -232,21 +224,19 @@ Future<CodespacesOrgSecret> codespacesGetOrgSecret(ClientConfig config,
 /// [encryptedValue] The value for your secret, encrypted with
 ///   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
 ///   using the public key retrieved from the [Get an organization public
-///   key](https://docs.github.com/rest/codespaces/organization-secrets#get-an-org
-///   anization-public-key) endpoint.
+///   key](https://docs.github.com/rest/codespaces/organization-secrets#get-an-organization-public-key)
+///   endpoint.
 /// [keyId] The ID of the key you used to encrypt the secret.
 /// [selectedRepositoryIds] An array of repository IDs that can access the
 ///   organization secret. You can only provide a list of repository IDs when the
 ///   `visibility` is set to `selected`. You can manage the list of selected
 ///   repositories using the [List selected repositories for an organization
-///   secret](https://docs.github.com/rest/codespaces/organization-secrets#list-se
-///   lected-repositories-for-an-organization-secret), [Set selected repositories
-///   for an organization
-///   secret](https://docs.github.com/rest/codespaces/organization-secrets#set-sel
-///   ected-repositories-for-an-organization-secret), and [Remove selected
-///   repository from an organization
-///   secret](https://docs.github.com/rest/codespaces/organization-secrets#remove-
-///   selected-repository-from-an-organization-secret) endpoints.
+///   secret](https://docs.github.com/rest/codespaces/organization-secrets#list-selected-repositories-for-an-organization-secret),
+///   [Set selected repositories for an organization
+///   secret](https://docs.github.com/rest/codespaces/organization-secrets#set-selected-repositories-for-an-organization-secret),
+///   and [Remove selected repository from an organization
+///   secret](https://docs.github.com/rest/codespaces/organization-secrets#remove-selected-repository-from-an-organization-secret)
+///   endpoints.
 Future<Map<String, dynamic>>
     codespacesCreateOrUpdateOrgSecret(ClientConfig config,
         {required String org,
@@ -266,7 +256,7 @@ Future<Map<String, dynamic>>
 
   return (await sdkRequest<Map<String, dynamic>>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           body: {
             'visibility': visibility,
@@ -284,7 +274,6 @@ Future<Map<String, dynamic>>
       .data;
 }
 
-
 /// Deletes an organization development environment secret using the secret name. OAuth app tokens and personal access
 /// tokens (classic) need the `admin:org` scope to use this endpoint.
 ///
@@ -296,7 +285,7 @@ Future<void> codespacesDeleteOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codespacesDeleteOrgSecret',
@@ -305,7 +294,6 @@ Future<void> codespacesDeleteOrgSecret(ClientConfig config,
       .data;
 }
 
-
 /// Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
 /// `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
 ///
@@ -313,12 +301,10 @@ Future<void> codespacesDeleteOrgSecret(ClientConfig config,
 /// [secretName] The name of the secret.
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<CodespacesListSelectedReposForOrgSecretResponse>
     codespacesListSelectedReposForOrgSecret(ClientConfig config,
         {required String org,
@@ -328,7 +314,7 @@ Future<CodespacesListSelectedReposForOrgSecretResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesListSelectedReposForOrgSecretResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'codespacesListSelectedReposForOrgSecret',
@@ -337,7 +323,6 @@ Future<CodespacesListSelectedReposForOrgSecretResponse>
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Replaces all repositories for an organization development environment secret when the `visibility` for repository
 /// access is set to `selected`. The visibility is set when you [Create or update an organization
@@ -350,11 +335,10 @@ Future<CodespacesListSelectedReposForOrgSecretResponse>
 ///   organization secret. You can only provide a list of repository ids when the
 ///   `visibility` is set to `selected`. You can add and remove individual
 ///   repositories using the [Set selected repositories for an organization
-///   secret](https://docs.github.com/rest/codespaces/organization-secrets#set-sel
-///   ected-repositories-for-an-organization-secret) and [Remove selected
-///   repository from an organization
-///   secret](https://docs.github.com/rest/codespaces/organization-secrets#remove-
-///   selected-repository-from-an-organization-secret) endpoints.
+///   secret](https://docs.github.com/rest/codespaces/organization-secrets#set-selected-repositories-for-an-organization-secret)
+///   and [Remove selected repository from an organization
+///   secret](https://docs.github.com/rest/codespaces/organization-secrets#remove-selected-repository-from-an-organization-secret)
+///   endpoints.
 Future<void> codespacesSetSelectedReposForOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
@@ -362,7 +346,7 @@ Future<void> codespacesSetSelectedReposForOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -371,7 +355,6 @@ Future<void> codespacesSetSelectedReposForOrgSecret(ClientConfig config,
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// Adds a repository to an organization development environment secret's selected repository access list. Use this
 /// operation only when the secret's `visibility` is set to `selected`; OAuth app tokens and personal access tokens
@@ -391,8 +374,8 @@ Future<void> codespacesAddSelectedRepoToOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codespacesAddSelectedRepoToOrgSecret',
@@ -403,7 +386,6 @@ Future<void> codespacesAddSelectedRepoToOrgSecret(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Removes a repository from an organization development environment secret's selected repository access list. Use this
 /// operation only when the secret's `visibility` is set to `selected`; OAuth app tokens and personal access tokens
@@ -423,8 +405,8 @@ Future<void> codespacesRemoveSelectedRepoFromOrgSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codespacesRemoveSelectedRepoFromOrgSecret',
@@ -436,7 +418,6 @@ Future<void> codespacesRemoveSelectedRepoFromOrgSecret(ClientConfig config,
       .data;
 }
 
-
 /// Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app tokens
 /// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
 ///
@@ -444,12 +425,10 @@ Future<void> codespacesRemoveSelectedRepoFromOrgSecret(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<CodespacesGetCodespacesForUserInOrgResponse>
     codespacesGetCodespacesForUserInOrg(ClientConfig config,
         {required String org,
@@ -459,7 +438,7 @@ Future<CodespacesGetCodespacesForUserInOrgResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesGetCodespacesForUserInOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/members'
-'/${SdkUtils.pathSegment('username', username)}/codespaces',
+              '/${SdkUtils.pathSegment('username', username)}/codespaces',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'codespacesGetCodespacesForUserInOrg',
@@ -473,7 +452,6 @@ Future<CodespacesGetCodespacesForUserInOrgResponse>
           }))
       .data;
 }
-
 
 /// Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
 /// this endpoint.
@@ -489,8 +467,8 @@ Future<Map<String, dynamic>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/members'
-'/${SdkUtils.pathSegment('username', username)}/codespaces'
-'/${SdkUtils.pathSegment('codespace_name', codespaceName)}',
+              '/${SdkUtils.pathSegment('username', username)}/codespaces'
+              '/${SdkUtils.pathSegment('codespace_name', codespaceName)}',
           config: config,
           operationId: 'codespacesDeleteFromOrganization',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
@@ -503,7 +481,6 @@ Future<Map<String, dynamic>>
           }))
       .data;
 }
-
 
 /// Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
 /// this endpoint.
@@ -518,8 +495,8 @@ Future<Codespace> codespacesStopInOrganization(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Codespace>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/members'
-'/${SdkUtils.pathSegment('username', username)}/codespaces'
-'/${SdkUtils.pathSegment('codespace_name', codespaceName)}/stop',
+              '/${SdkUtils.pathSegment('username', username)}/codespaces'
+              '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/stop',
           config: config,
           operationId: 'codespacesStopInOrganization',
           fromJsonRaw: (value) => Codespace.fromJson(value as Map<String, dynamic>),
@@ -533,7 +510,6 @@ Future<Codespace> codespacesStopInOrganization(ClientConfig config,
       .data;
 }
 
-
 /// Lists the codespaces associated to a specified repository and the authenticated user. OAuth app tokens and personal
 /// access tokens (classic) need the `codespace` scope to use this endpoint.
 ///
@@ -542,12 +518,10 @@ Future<Codespace> codespacesStopInOrganization(ClientConfig config,
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<CodespacesListInRepositoryForAuthenticatedUserResponse>
     codespacesListInRepositoryForAuthenticatedUser(ClientConfig config,
         {required String owner,
@@ -557,7 +531,7 @@ Future<CodespacesListInRepositoryForAuthenticatedUserResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesListInRepositoryForAuthenticatedUserResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/codespaces',
+              '/${SdkUtils.pathSegment('repo', repo)}/codespaces',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'codespacesListInRepositoryForAuthenticatedUser',
@@ -571,7 +545,6 @@ Future<CodespacesListInRepositoryForAuthenticatedUserResponse>
           }))
       .data;
 }
-
 
 /// Creates a codespace owned by the authenticated user in the specified repository. OAuth app tokens and personal
 /// access tokens (classic) need the `codespace` scope to use this endpoint.
@@ -614,7 +587,7 @@ Future<Codespace>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<Codespace>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/codespaces',
+              '/${SdkUtils.pathSegment('repo', repo)}/codespaces',
           config: config,
           body: {
             'ref': SdkUtils.optional(ref),
@@ -642,7 +615,6 @@ Future<Codespace>
       .data;
 }
 
-
 /// Lists the devcontainer.json files associated with a specified repository and the authenticated user. These files
 /// specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and personal
 /// access tokens (classic) need the `codespace` scope to use this endpoint.
@@ -652,12 +624,10 @@ Future<Codespace>
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse>
     codespacesListDevcontainersInRepositoryForAuthenticatedUser(ClientConfig config,
         {required String owner,
@@ -667,7 +637,7 @@ Future<CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/codespaces/devcontainers',
+              '/${SdkUtils.pathSegment('repo', repo)}/codespaces/devcontainers',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'codespacesListDevcontainersInRepositoryForAuthenticatedUser',
@@ -682,7 +652,6 @@ Future<CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse>
           }))
       .data;
 }
-
 
 /// List the machine types available for a given repository based on its configuration. OAuth app tokens and personal
 /// access tokens (classic) need the `codespace` scope to use this endpoint.
@@ -705,7 +674,7 @@ Future<CodespacesRepoMachinesForAuthenticatedUserResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesRepoMachinesForAuthenticatedUserResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/codespaces/machines',
+              '/${SdkUtils.pathSegment('repo', repo)}/codespaces/machines',
           config: config,
           query: {'location': location, 'client_ip': clientIp, 'ref': ref},
           operationId: 'codespacesRepoMachinesForAuthenticatedUser',
@@ -719,7 +688,6 @@ Future<CodespacesRepoMachinesForAuthenticatedUserResponse>
           }))
       .data;
 }
-
 
 /// Gets the default attributes for codespaces created by the user with the repository. OAuth app tokens and personal
 /// access tokens (classic) need the `codespace` scope to use this endpoint.
@@ -740,7 +708,7 @@ Future<CodespacesPreFlightWithRepoForAuthenticatedUserResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesPreFlightWithRepoForAuthenticatedUserResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/codespaces/new',
+              '/${SdkUtils.pathSegment('repo', repo)}/codespaces/new',
           config: config,
           query: {'ref': ref, 'client_ip': clientIp},
           operationId: 'codespacesPreFlightWithRepoForAuthenticatedUser',
@@ -753,7 +721,6 @@ Future<CodespacesPreFlightWithRepoForAuthenticatedUserResponse>
           }))
       .data;
 }
-
 
 /// Checks whether the permissions defined by a given devcontainer configuration have been accepted by the authenticated
 /// user. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
@@ -778,7 +745,7 @@ Future<CodespacesPermissionsCheckForDevcontainer>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesPermissionsCheckForDevcontainer>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/codespaces/permissions_check',
+              '/${SdkUtils.pathSegment('repo', repo)}/codespaces/permissions_check',
           config: config,
           query: {'ref': ref, 'devcontainer_path': devcontainerPath},
           operationId: 'codespacesCheckPermissionsForDevcontainer',
@@ -794,7 +761,6 @@ Future<CodespacesPermissionsCheckForDevcontainer>
       .data;
 }
 
-
 /// Lists all development environment secrets available in a repository without revealing their encrypted values. OAuth
 /// app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
 ///
@@ -803,12 +769,10 @@ Future<CodespacesPermissionsCheckForDevcontainer>
 ///   not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<CodespacesListRepoSecretsResponse>
     codespacesListRepoSecrets(ClientConfig config,
         {required String owner,
@@ -818,7 +782,7 @@ Future<CodespacesListRepoSecretsResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesListRepoSecretsResponse>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets',
+              '/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'codespacesListRepoSecrets',
@@ -826,7 +790,6 @@ Future<CodespacesListRepoSecretsResponse>
           options: requestOptions))
       .data;
 }
-
 
 /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
 /// update secrets. If the repository is private, OAuth app tokens and personal access tokens (classic) need the `repo`
@@ -841,14 +804,13 @@ Future<CodespacesPublicKey> codespacesGetRepoPublicKey(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesPublicKey>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets/public-key',
+              '/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets/public-key',
           config: config,
           operationId: 'codespacesGetRepoPublicKey',
           fromJsonRaw: (value) => CodespacesPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Gets a single repository development environment secret without revealing its encrypted value. OAuth app tokens and
 /// personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -864,15 +826,14 @@ Future<RepoCodespacesSecret> codespacesGetRepoSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<RepoCodespacesSecret>('GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'codespacesGetRepoSecret',
           fromJsonRaw: (value) => RepoCodespacesSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates or updates a repository development environment secret with an encrypted value. Encrypt your secret using
 /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "[Encrypting
@@ -887,8 +848,8 @@ Future<RepoCodespacesSecret> codespacesGetRepoSecret(ClientConfig config,
 /// [encryptedValue] Value for your secret, encrypted with
 ///   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
 ///   using the public key retrieved from the [Get a repository public
-///   key](https://docs.github.com/rest/codespaces/repository-secrets#get-a-reposi
-///   tory-public-key) endpoint.
+///   key](https://docs.github.com/rest/codespaces/repository-secrets#get-a-repository-public-key)
+///   endpoint.
 /// [keyId] ID of the key you used to encrypt the secret.
 Future<Map<String, dynamic>>
     codespacesCreateOrUpdateRepoSecret(ClientConfig config,
@@ -908,8 +869,8 @@ Future<Map<String, dynamic>>
 
   return (await sdkRequest<Map<String, dynamic>>('PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           body: {
             'encrypted_value': SdkUtils.optional(encryptedValue),
@@ -920,7 +881,6 @@ Future<Map<String, dynamic>>
           options: requestOptions))
       .data;
 }
-
 
 /// Deletes a development environment secret in a repository using the secret name. OAuth app tokens and personal access
 /// tokens (classic) need the `repo` scope to use this endpoint. The associated user must be a repository admin.
@@ -936,15 +896,14 @@ Future<void> codespacesDeleteRepoSecret(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codespacesDeleteRepoSecret',
           options: requestOptions))
       .data;
 }
-
 
 /// Creates a codespace owned by the authenticated user for the specified pull request. OAuth app tokens and personal
 /// access tokens (classic) need the `codespace` scope to use this endpoint.
@@ -987,8 +946,8 @@ Future<Codespace>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<Codespace>('POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/pulls'
-'/${SdkUtils.pathSegment('pull_number', pullNumber)}/codespaces',
+              '/${SdkUtils.pathSegment('repo', repo)}/pulls'
+              '/${SdkUtils.pathSegment('pull_number', pullNumber)}/codespaces',
           config: config,
           body: {
             'location': SdkUtils.optional(location),
@@ -1014,18 +973,15 @@ Future<Codespace>
       .data;
 }
 
-
 /// Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
 /// `codespace` scope to use this endpoint.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [repositoryId] ID of the Repository to filter on
 Future<CodespacesListForAuthenticatedUserResponse>
     codespacesListForAuthenticatedUser(ClientConfig config,
@@ -1053,7 +1009,6 @@ Future<CodespacesListForAuthenticatedUserResponse>
       .data;
 }
 
-
 /// Creates a codespace owned by the authenticated user for a repository or pull request. Provide either `repository_id`
 /// or `pull_request`, but not both, and use `geo` to select a region when needed. A 202 response indicates that
 /// creation partially failed and is being retried in the background.
@@ -1079,19 +1034,16 @@ Future<Codespace> codespacesCreateForAuthenticatedUser(ClientConfig config,
       .data;
 }
 
-
 /// Lists all development environment secrets available for a user's codespaces without revealing their encrypted
 /// values. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal
 /// access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
 ///
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<CodespacesListSecretsForAuthenticatedUserResponse> codespacesListSecretsForAuthenticatedUser(ClientConfig config,
     {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesListSecretsForAuthenticatedUserResponse>(
@@ -1103,7 +1055,6 @@ Future<CodespacesListSecretsForAuthenticatedUserResponse> codespacesListSecretsF
           options: requestOptions))
       .data;
 }
-
 
 /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
 /// update secrets. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
@@ -1119,7 +1070,6 @@ Future<CodespacesUserPublicKey> codespacesGetPublicKeyForAuthenticatedUser(Clien
       .data;
 }
 
-
 /// Gets a development environment secret available to a user's codespaces without revealing its encrypted value. The
 /// authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens
 /// (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
@@ -1129,14 +1079,13 @@ Future<CodespacesSecret> codespacesGetSecretForAuthenticatedUser(ClientConfig co
     {required String secretName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesSecret>('GET',
           '/user/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'codespacesGetSecretForAuthenticatedUser',
           fromJsonRaw: (value) => CodespacesSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Creates or updates a development environment secret for a user's codespace with an encrypted value. Encrypt your
 /// secret using [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see
@@ -1150,17 +1099,17 @@ Future<CodespacesSecret> codespacesGetSecretForAuthenticatedUser(ClientConfig co
 ///   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
 ///   using the public key retrieved from the [Get the public key for the
 ///   authenticated
-///   user](https://docs.github.com/rest/codespaces/secrets#get-public-key-for-the
-///   -authenticated-user) endpoint.
+///   user](https://docs.github.com/rest/codespaces/secrets#get-public-key-for-the-authenticated-user)
+///   endpoint.
 /// [selectedRepositoryIds] An array of repository ids that can access the user
 ///   secret. You can manage the list of selected repositories using the [List
 ///   selected repositories for a user
-///   secret](https://docs.github.com/rest/codespaces/secrets#list-selected-reposi
-///   tories-for-a-user-secret), [Set selected repositories for a user
-///   secret](https://docs.github.com/rest/codespaces/secrets#set-selected-reposit
-///   ories-for-a-user-secret), and [Remove a selected repository from a user
-///   secret](https://docs.github.com/rest/codespaces/secrets#remove-a-selected-re
-///   pository-from-a-user-secret) endpoints.
+///   secret](https://docs.github.com/rest/codespaces/secrets#list-selected-repositories-for-a-user-secret),
+///   [Set selected repositories for a user
+///   secret](https://docs.github.com/rest/codespaces/secrets#set-selected-repositories-for-a-user-secret),
+///   and [Remove a selected repository from a user
+///   secret](https://docs.github.com/rest/codespaces/secrets#remove-a-selected-repository-from-a-user-secret)
+///   endpoints.
 Future<Map<String, dynamic>>
     codespacesCreateOrUpdateSecretForAuthenticatedUser(ClientConfig config,
         {required String secretName,
@@ -1178,7 +1127,7 @@ Future<Map<String, dynamic>>
 
   return (await sdkRequest<Map<String, dynamic>>('PUT',
           '/user/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           body: {
             'key_id': keyId,
@@ -1195,7 +1144,6 @@ Future<Map<String, dynamic>>
       .data;
 }
 
-
 /// Deletes a development environment secret from a user's codespaces using the secret name. Deleting the secret will
 /// remove access from all codespaces that were allowed to access the secret. The authenticated user must have
 /// Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace`
@@ -1206,14 +1154,13 @@ Future<void> codespacesDeleteSecretForAuthenticatedUser(ClientConfig config,
     {required String secretName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/user/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codespacesDeleteSecretForAuthenticatedUser',
           options: requestOptions))
       .data;
 }
-
 
 /// List the repositories that have been granted the ability to use a user's development environment secret. The
 /// authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens
@@ -1225,7 +1172,7 @@ Future<CodespacesListRepositoriesForSecretForAuthenticatedUserResponse> codespac
       {required String secretName, RequestOptions? requestOptions}) async {
     return (await sdkRequest<CodespacesListRepositoriesForSecretForAuthenticatedUserResponse>('GET',
             '/user/codespaces/secrets'
-  '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
+                '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
             config: config,
             operationId: 'codespacesListRepositoriesForSecretForAuthenticatedUser',
             fromJsonRaw: (value) => CodespacesListRepositoriesForSecretForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
@@ -1239,7 +1186,6 @@ Future<CodespacesListRepositoriesForSecretForAuthenticatedUserResponse> codespac
         .data;
   }
 
-
 /// Select the repositories that will use a user's development environment secret. The authenticated user must have
 /// Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace`
 /// or `codespace:secrets` scope to use this endpoint.
@@ -1248,12 +1194,12 @@ Future<CodespacesListRepositoriesForSecretForAuthenticatedUserResponse> codespac
 /// [selectedRepositoryIds] An array of repository ids for which a codespace can
 ///   access the secret. You can manage the list of selected repositories using
 ///   the [List selected repositories for a user
-///   secret](https://docs.github.com/rest/codespaces/secrets#list-selected-reposi
-///   tories-for-a-user-secret), [Add a selected repository to a user
-///   secret](https://docs.github.com/rest/codespaces/secrets#add-a-selected-repos
-///   itory-to-a-user-secret), and [Remove a selected repository from a user
-///   secret](https://docs.github.com/rest/codespaces/secrets#remove-a-selected-re
-///   pository-from-a-user-secret) endpoints.
+///   secret](https://docs.github.com/rest/codespaces/secrets#list-selected-repositories-for-a-user-secret),
+///   [Add a selected repository to a user
+///   secret](https://docs.github.com/rest/codespaces/secrets#add-a-selected-repository-to-a-user-secret),
+///   and [Remove a selected repository from a user
+///   secret](https://docs.github.com/rest/codespaces/secrets#remove-a-selected-repository-from-a-user-secret)
+///   endpoints.
 Future<void>
     codespacesSetRepositoriesForSecretForAuthenticatedUser(ClientConfig config,
         {required String secretName,
@@ -1261,7 +1207,7 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/user/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
@@ -1275,7 +1221,6 @@ Future<void>
           }))
       .data;
 }
-
 
 /// Adds a repository to the selected repositories for an authenticated user's Codespaces secret. Use this operation to
 /// grant the secret access to a specific repository. The authenticated user must have Codespaces access, and OAuth app
@@ -1293,8 +1238,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('PUT',
           '/user/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codespacesAddRepositoryForSecretForAuthenticatedUser',
@@ -1307,7 +1252,6 @@ Future<void>
           }))
       .data;
 }
-
 
 /// Removes a repository from the selected repositories for an authenticated user's Codespaces secret. Use this
 /// operation to revoke the secret's access to a specific repository. The authenticated user must have Codespaces
@@ -1326,8 +1270,8 @@ Future<void>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/user/codespaces/secrets'
-'/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
-'/${SdkUtils.pathSegment('repository_id', repositoryId)}',
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codespacesRemoveRepositoryForSecretForAuthenticatedUser',
@@ -1341,7 +1285,6 @@ Future<void>
       .data;
 }
 
-
 /// Gets information about a user's codespace. OAuth app tokens and personal access tokens (classic) need the
 /// `codespace` scope to use this endpoint.
 ///
@@ -1350,7 +1293,7 @@ Future<Codespace> codespacesGetForAuthenticatedUser(ClientConfig config,
     {required String codespaceName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<Codespace>('GET',
           '/user/codespaces'
-'/${SdkUtils.pathSegment('codespace_name', codespaceName)}',
+              '/${SdkUtils.pathSegment('codespace_name', codespaceName)}',
           config: config,
           operationId: 'codespacesGetForAuthenticatedUser',
           fromJsonRaw: (value) => Codespace.fromJson(value as Map<String, dynamic>),
@@ -1363,7 +1306,6 @@ Future<Codespace> codespacesGetForAuthenticatedUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates a codespace owned by the authenticated user. Currently only the codespace's machine type and recent folders
 /// can be modified using this endpoint. If you specify a new machine type it will be applied the next time your
@@ -1384,7 +1326,7 @@ Future<Codespace> codespacesUpdateForAuthenticatedUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Codespace>('PATCH',
           '/user/codespaces'
-'/${SdkUtils.pathSegment('codespace_name', codespaceName)}',
+              '/${SdkUtils.pathSegment('codespace_name', codespaceName)}',
           config: config,
           body: {
             'machine': SdkUtils.optional(machine),
@@ -1402,7 +1344,6 @@ Future<Codespace> codespacesUpdateForAuthenticatedUser(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use
 /// this endpoint.
 ///
@@ -1411,7 +1352,7 @@ Future<Map<String, dynamic>> codespacesDeleteForAuthenticatedUser(ClientConfig c
     {required String codespaceName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('DELETE',
           '/user/codespaces'
-'/${SdkUtils.pathSegment('codespace_name', codespaceName)}',
+              '/${SdkUtils.pathSegment('codespace_name', codespaceName)}',
           config: config,
           operationId: 'codespacesDeleteForAuthenticatedUser',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
@@ -1425,7 +1366,6 @@ Future<Map<String, dynamic>> codespacesDeleteForAuthenticatedUser(ClientConfig c
       .data;
 }
 
-
 /// Triggers an export of the specified codespace and returns a URL and ID where the status of the export can be
 /// monitored. If changes cannot be pushed to the codespace's repository, they will be pushed to a new or
 /// previously-existing fork instead. OAuth app tokens and personal access tokens (classic) need the `codespace` scope
@@ -1436,7 +1376,7 @@ Future<CodespaceExportDetails> codespacesExportForAuthenticatedUser(ClientConfig
     {required String codespaceName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespaceExportDetails>('POST',
           '/user/codespaces'
-'/${SdkUtils.pathSegment('codespace_name', codespaceName)}/exports',
+              '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/exports',
           config: config,
           operationId: 'codespacesExportForAuthenticatedUser',
           fromJsonRaw: (value) => CodespaceExportDetails.fromJson(value as Map<String, dynamic>),
@@ -1451,7 +1391,6 @@ Future<CodespaceExportDetails> codespacesExportForAuthenticatedUser(ClientConfig
       .data;
 }
 
-
 /// Gets information about an export of a codespace. OAuth app tokens and personal access tokens (classic) need the
 /// `codespace` scope to use this endpoint.
 ///
@@ -1465,8 +1404,8 @@ Future<CodespaceExportDetails>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespaceExportDetails>('GET',
           '/user/codespaces'
-'/${SdkUtils.pathSegment('codespace_name', codespaceName)}/exports'
-'/${SdkUtils.pathSegment('export_id', exportId)}',
+              '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/exports'
+              '/${SdkUtils.pathSegment('export_id', exportId)}',
           config: config,
           operationId: 'codespacesGetExportDetailsForAuthenticatedUser',
           fromJsonRaw: (value) => CodespaceExportDetails.fromJson(value as Map<String, dynamic>),
@@ -1474,7 +1413,6 @@ Future<CodespaceExportDetails>
           errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
       .data;
 }
-
 
 /// List the machine types a codespace can transition to use. OAuth app tokens and personal access tokens (classic) need
 /// the `codespace` scope to use this endpoint.
@@ -1485,7 +1423,7 @@ Future<CodespacesCodespaceMachinesForAuthenticatedUserResponse> codespacesCodesp
       {required String codespaceName, RequestOptions? requestOptions}) async {
     return (await sdkRequest<CodespacesCodespaceMachinesForAuthenticatedUserResponse>('GET',
             '/user/codespaces'
-  '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/machines',
+                '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/machines',
             config: config,
             operationId: 'codespacesCodespaceMachinesForAuthenticatedUser',
             fromJsonRaw: (value) => CodespacesCodespaceMachinesForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
@@ -1498,7 +1436,6 @@ Future<CodespacesCodespaceMachinesForAuthenticatedUserResponse> codespacesCodesp
             }))
         .data;
   }
-
 
 /// Publishes an unpublished codespace, creating a new repository and assigning it to the codespace. The codespace's
 /// token is granted write permissions to the repository, allowing the user to push their changes. This will fail for a
@@ -1516,7 +1453,7 @@ Future<CodespaceWithFullRepository>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespaceWithFullRepository>('POST',
           '/user/codespaces'
-'/${SdkUtils.pathSegment('codespace_name', codespaceName)}/publish',
+              '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/publish',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -1534,7 +1471,6 @@ Future<CodespaceWithFullRepository>
       .data;
 }
 
-
 /// Starts a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use
 /// this endpoint.
 ///
@@ -1543,7 +1479,7 @@ Future<Codespace> codespacesStartForAuthenticatedUser(ClientConfig config,
     {required String codespaceName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<Codespace>('POST',
           '/user/codespaces'
-'/${SdkUtils.pathSegment('codespace_name', codespaceName)}/start',
+              '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/start',
           config: config,
           operationId: 'codespacesStartForAuthenticatedUser',
           fromJsonRaw: (value) => Codespace.fromJson(value as Map<String, dynamic>),
@@ -1560,7 +1496,6 @@ Future<Codespace> codespacesStartForAuthenticatedUser(ClientConfig config,
       .data;
 }
 
-
 /// Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use
 /// this endpoint.
 ///
@@ -1569,7 +1504,7 @@ Future<Codespace> codespacesStopForAuthenticatedUser(ClientConfig config,
     {required String codespaceName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<Codespace>('POST',
           '/user/codespaces'
-'/${SdkUtils.pathSegment('codespace_name', codespaceName)}/stop',
+              '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/stop',
           config: config,
           operationId: 'codespacesStopForAuthenticatedUser',
           fromJsonRaw: (value) => Codespace.fromJson(value as Map<String, dynamic>),

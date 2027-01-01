@@ -3,12 +3,8 @@
 
 part of 'webhook_projects_v2_item_restored.dart';
 
-// webhook_projects_v2_item_restored domain models
-/// Typed representation of the `WebhookProjectsV2ItemRestored` API schema.
 class WebhookProjectsV2ItemRestored implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectsV2ItemRestoredAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhooksProjectChanges changes;
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,

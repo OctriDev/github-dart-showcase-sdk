@@ -3,7 +3,6 @@
 
 part of 'webhook_check_run_requested_action_form_encoded.dart';
 
-// webhook_check_run_requested_action_form_encoded domain models
 /// The check_run.requested_action webhook encoded with URL encoding
 class WebhookCheckRunRequestedActionFormEncoded implements SdkJsonModel {
   /// A URL-encoded string of the check_run.requested_action JSON payload. The decoded payload is a JSON object.

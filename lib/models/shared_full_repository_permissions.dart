@@ -3,18 +3,11 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Optional object value serialized in the `permissions` wire field.
 class FullRepositoryPermissions implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `admin` wire field.
   final bool admin;
-  /// Optional `boolean` value serialized in the `maintain` wire field.
   final bool? maintain;
-  /// Required `boolean` value serialized in the `push` wire field.
   final bool push;
-  /// Optional `boolean` value serialized in the `triage` wire field.
   final bool? triage;
-  /// Required `boolean` value serialized in the `pull` wire field.
   final bool pull;
 
   const FullRepositoryPermissions({

@@ -3,10 +3,7 @@
 
 part of 'webhooks_review.dart';
 
-// webhooks_review domain models
-/// Required object value serialized in the `html` wire field.
 class WebhooksReviewLinksHtml implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhooksReviewLinksHtml({required this.href});
@@ -27,9 +24,7 @@ class WebhooksReviewLinksHtml implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `pull_request` wire field.
 class WebhooksReviewLinksPullRequest implements SdkJsonModel {
-  /// Required `uri-template`-formatted value serialized in the `href` wire field.
   final String href;
 
   const WebhooksReviewLinksPullRequest({required this.href});
@@ -51,11 +46,8 @@ class WebhooksReviewLinksPullRequest implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `_links` wire field.
 class WebhooksReviewLinks implements SdkJsonModel {
-  /// Required object value serialized in the `html` wire field.
   final WebhooksReviewLinksHtml html;
-  /// Required object value serialized in the `pull_request` wire field.
   final WebhooksReviewLinksPullRequest pullRequest;
 
   const WebhooksReviewLinks({required this.html, required this.pullRequest});
@@ -96,51 +88,28 @@ class WebhooksReviewLinks implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `user` wire field.
 class WebhooksReviewUser implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhooksReviewUserType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhooksReviewUser({
@@ -304,7 +273,6 @@ class WebhooksReviewUser implements SdkJsonModel {
 
 /// The review that was affected.
 class WebhooksReview implements SdkJsonModel {
-  /// Required object value serialized in the `_links` wire field.
   final WebhooksReviewLinks links;
   /// How the author is associated with the repository.
   final WebhooksReviewAuthorAssociation authorAssociation;
@@ -312,21 +280,14 @@ class WebhooksReview implements SdkJsonModel {
   final String? body;
   /// A commit SHA for the review.
   final String commitId;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
   /// Unique identifier of the review
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `pull_request_url` wire field.
   final String pullRequestUrl;
-  /// Required `string` value serialized in the `state` wire field.
   final String state;
-  /// Required `date-time`-formatted value serialized in the `submitted_at` wire field.
   final String? submittedAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Required object value serialized in the `user` wire field.
   final WebhooksReviewUser? user;
 
   const WebhooksReview({

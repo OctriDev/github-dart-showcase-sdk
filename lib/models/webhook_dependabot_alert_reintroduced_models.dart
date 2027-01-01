@@ -3,10 +3,7 @@
 
 part of 'webhook_dependabot_alert_reintroduced.dart';
 
-// webhook_dependabot_alert_reintroduced domain models
-/// Typed representation of the `WebhookDependabotAlertReintroduced` API schema.
 class WebhookDependabotAlertReintroduced implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDependabotAlertReintroducedAction action;
   /// A Dependabot alert.
   final DependabotAlert alert;

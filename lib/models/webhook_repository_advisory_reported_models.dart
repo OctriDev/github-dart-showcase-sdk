@@ -3,10 +3,7 @@
 
 part of 'webhook_repository_advisory_reported.dart';
 
-// webhook_repository_advisory_reported domain models
-/// Typed representation of the `WebhookRepositoryAdvisoryReported` API schema.
 class WebhookRepositoryAdvisoryReported implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookRepositoryAdvisoryReportedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

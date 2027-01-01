@@ -3,5 +3,4 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
 // WebhooksRef0 = String

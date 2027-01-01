@@ -3,7 +3,6 @@
 
 part of 'webhook_pull_request_review_request_removed_with_requested_team_pull_request_requested_reviewers_item.dart';
 
-// webhook_pull_request_review_request_removed_with_requested_team_pull_request_requested_reviewers_item domain models
 class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser
   implements SdkJsonModel {
   final String? avatarUrl;
@@ -450,29 +449,18 @@ sealed class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestR
   const WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItem();
   factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUserModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemWebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItem>(
+        json,
+        [
+          () => WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUserModel(
+            WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser.fromJson(json)
+          ),
+          () => WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemWebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam(
+            WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam.fromJson(json)
+          ),
+        ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUserModel(
-        WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemWebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam(
-        WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException(
       "No variant matched for WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItem"
     );

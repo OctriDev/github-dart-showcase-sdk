@@ -3,10 +3,7 @@
 
 part of 'webhook_issues_unlabeled.dart';
 
-// webhook_issues_unlabeled domain models
-/// Typed representation of the `WebhookIssuesUnlabeled` API schema.
 class WebhookIssuesUnlabeled implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookIssuesUnlabeledAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -19,7 +16,6 @@ class WebhookIssuesUnlabeled implements SdkJsonModel {
   final SimpleInstallation? installation;
   /// The [issue](https://docs.github.com/rest/issues/issues#get-an-issue) itself.
   final WebhooksIssue issue;
-  /// Optional object value serialized in the `label` wire field.
   final WebhooksLabel? label;
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.

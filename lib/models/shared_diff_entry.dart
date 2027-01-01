@@ -3,30 +3,18 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// Diff Entry
 class DiffEntry implements SdkJsonModel {
-  /// Required `string` value serialized in the `sha` wire field.
   final String? sha;
-  /// Required `string` value serialized in the `filename` wire field.
   final String filename;
-  /// Required enumerated value serialized in the `status` wire field.
   final DiffEntryStatus status;
-  /// Required `integer` value serialized in the `additions` wire field.
   final int additions;
-  /// Required `integer` value serialized in the `deletions` wire field.
   final int deletions;
-  /// Required `integer` value serialized in the `changes` wire field.
   final int changes;
-  /// Required `uri`-formatted value serialized in the `blob_url` wire field.
   final String blobUrl;
-  /// Required `uri`-formatted value serialized in the `raw_url` wire field.
   final String rawUrl;
-  /// Required `uri`-formatted value serialized in the `contents_url` wire field.
   final String contentsUrl;
-  /// Optional `string` value serialized in the `patch` wire field.
   final String? patch;
-  /// Optional `string` value serialized in the `previous_filename` wire field.
   final String? previousFilename;
 
   const DiffEntry({

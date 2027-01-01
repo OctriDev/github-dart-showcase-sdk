@@ -3,18 +3,14 @@
 
 part of 'apps.dart';
 
-// apps domain models
 /// Request to install an integration on a target
 class IntegrationInstallationRequest implements SdkJsonModel {
   /// Unique identifier of the request installation.
   final int id;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Required API value serialized in the `account` wire field.
   final IntegrationInstallationRequestAccount account;
   /// A GitHub user.
   final SimpleUser requester;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
 
   const IntegrationInstallationRequest({
@@ -76,21 +72,12 @@ sealed class IntegrationInstallationRequestAccount extends SdkUnion {
   const IntegrationInstallationRequestAccount();
   factory IntegrationInstallationRequestAccount.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = SimpleUser.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IntegrationInstallationRequestAccountSimpleUser(value); }
-      } catch (_) {}
-      try {
-        final value = Enterprise.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return IntegrationInstallationRequestAccountEnterprise(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<IntegrationInstallationRequestAccount>(json, [
+        () => IntegrationInstallationRequestAccountSimpleUser(SimpleUser.fromJson(json)),
+        () => IntegrationInstallationRequestAccountEnterprise(Enterprise.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return IntegrationInstallationRequestAccountSimpleUser(SimpleUser.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return IntegrationInstallationRequestAccountEnterprise(Enterprise.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for IntegrationInstallationRequestAccount");
   }
 }

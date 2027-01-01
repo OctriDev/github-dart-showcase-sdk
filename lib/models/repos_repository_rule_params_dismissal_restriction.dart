@@ -3,7 +3,6 @@
 
 part of 'repos_repository_rule.dart';
 
-// repos_repository_rule domain models
 /// Specify people, teams, or apps allowed to dismiss pull request reviews.
 class RepositoryRuleParamsDismissalRestriction implements SdkJsonModel {
   /// Specify people, teams, or apps allowed to dismiss pull request reviews.

@@ -3,7 +3,6 @@
 
 part of 'webhook_check_run_requested_action.dart';
 
-// webhook_check_run_requested_action domain models
 /// The action requested by the user.
 class WebhookCheckRunRequestedActionRequestedAction implements SdkJsonModel {
   /// The integrator reference of the action requested by the user.
@@ -30,9 +29,7 @@ class WebhookCheckRunRequestedActionRequestedAction implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookCheckRunRequestedAction` API schema.
 class WebhookCheckRunRequestedAction implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookCheckRunRequestedActionAction action;
   /// A check performed on the code of a given code change
   final CheckRunWithSimpleCheckSuite checkRun;

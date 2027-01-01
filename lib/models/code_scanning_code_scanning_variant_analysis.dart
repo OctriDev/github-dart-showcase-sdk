@@ -3,8 +3,6 @@
 
 part of 'code_scanning_code_scanning_variant.dart';
 
-// code_scanning_code_scanning_variant domain models
-/// Required object value serialized in the `not_found_repos` wire field.
 class CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos implements SdkJsonModel {
   /// The total number of repositories that were skipped for this reason.
   final int repositoryCount;
@@ -51,13 +49,9 @@ class CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos implements Sdk
 /// Information about repositories that were skipped from processing. This information is only available to the user
 /// that initiated the variant analysis.
 class CodeScanningVariantAnalysisSkippedRepositories implements SdkJsonModel {
-  /// Required object value serialized in the `access_mismatch_repos` wire field.
   final CodeScanningVariantAnalysisSkippedRepoGroup accessMismatchRepos;
-  /// Required object value serialized in the `not_found_repos` wire field.
   final CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos notFoundRepos;
-  /// Required object value serialized in the `no_codeql_db_repos` wire field.
   final CodeScanningVariantAnalysisSkippedRepoGroup noCodeqlDbRepos;
-  /// Required object value serialized in the `over_limit_repos` wire field.
   final CodeScanningVariantAnalysisSkippedRepoGroup overLimitRepos;
 
   const CodeScanningVariantAnalysisSkippedRepositories({
@@ -135,7 +129,6 @@ class CodeScanningVariantAnalysisSkippedRepositories implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `scanned_repositories[]` wire field.
 class CodeScanningVariantAnalysisScannedRepositoriesItem implements SdkJsonModel {
   /// Repository Identifier
   final CodeScanningVariantAnalysisRepository repository;
@@ -235,14 +228,12 @@ class CodeScanningVariantAnalysis implements SdkJsonModel {
   /// The date and time at which the variant analysis was completed, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. Will be
   /// null if the variant analysis has not yet completed or this information is not available.
   final String? completedAt;
-  /// Required enumerated value serialized in the `status` wire field.
   final CodeScanningVariantAnalysisStatusType status;
   /// The GitHub Actions workflow run used to execute this variant analysis. This is only available if the workflow run
   /// has started.
   final int? actionsWorkflowRunId;
   /// The reason for a failure of the variant analysis. This is only available if the variant analysis has failed.
   final CodeScanningVariantAnalysisFailureReason? failureReason;
-  /// Optional array value serialized in the `scanned_repositories` wire field.
   final List<CodeScanningVariantAnalysisScannedRepositoriesItem>? scannedRepositories;
   /// Information about repositories that were skipped from processing. This information is only available to the user
   /// that initiated the variant analysis.

@@ -3,7 +3,6 @@
 
 part of 'repos_content.dart';
 
-// repos_content domain models
 class ContentDirectoryItemLinks implements SdkJsonModel {
   final String? git;
   final String? html;

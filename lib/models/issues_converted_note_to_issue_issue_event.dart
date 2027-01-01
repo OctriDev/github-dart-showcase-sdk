@@ -3,20 +3,12 @@
 
 part of 'issues.dart';
 
-// issues domain models
-/// Optional object value serialized in the `project_card` wire field.
 class ConvertedNoteToIssueIssueEventProjectCard implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `integer` value serialized in the `project_id` wire field.
   final int projectId;
-  /// Required `uri`-formatted value serialized in the `project_url` wire field.
   final String projectUrl;
-  /// Required `string` value serialized in the `column_name` wire field.
   final String columnName;
-  /// Optional `string` value serialized in the `previous_column_name` wire field.
   final String? previousColumnName;
 
   const ConvertedNoteToIssueIssueEventProjectCard({
@@ -79,27 +71,19 @@ class ConvertedNoteToIssueIssueEventProjectCard implements SdkJsonModel {
 
 /// Converted Note to Issue Issue Event
 class ConvertedNoteToIssueIssueEvent implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
   /// A GitHub user.
   final SimpleUser actor;
-  /// Required `string` value serialized in the `event` wire field.
   final String event;
-  /// Required `string` value serialized in the `commit_id` wire field.
   final String? commitId;
-  /// Required `string` value serialized in the `commit_url` wire field.
   final String? commitUrl;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final Integration? performedViaGithubApp;
-  /// Optional object value serialized in the `project_card` wire field.
   final ConvertedNoteToIssueIssueEventProjectCard? projectCard;
 
   const ConvertedNoteToIssueIssueEvent({

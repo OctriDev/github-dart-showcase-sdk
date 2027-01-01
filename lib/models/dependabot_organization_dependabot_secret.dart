@@ -3,18 +3,14 @@
 
 part of 'dependabot.dart';
 
-// dependabot domain models
 /// Secrets for GitHub Dependabot for an organization.
 class OrganizationDependabotSecret implements SdkJsonModel {
   /// The name of the secret.
   final String name;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// Visibility of a secret
   final OrganizationDependabotSecretVisibility visibility;
-  /// Optional `uri`-formatted value serialized in the `selected_repositories_url` wire field.
   final String? selectedRepositoriesUrl;
 
   const OrganizationDependabotSecret({

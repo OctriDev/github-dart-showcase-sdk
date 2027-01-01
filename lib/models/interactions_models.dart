@@ -3,7 +3,6 @@
 
 part of 'interactions.dart';
 
-// interactions domain models
 /// The duration of the interaction restriction. Default: `one_day`.
 final class InteractionExpiry {
 
@@ -116,9 +115,7 @@ class InteractionLimitResponse implements SdkJsonModel {
   /// The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in
   /// effect.
   final InteractionGroup limit;
-  /// Required `string` value serialized in the `origin` wire field.
   final String origin;
-  /// Required `date-time`-formatted value serialized in the `expires_at` wire field.
   final String expiresAt;
 
   const InteractionLimitResponse({required this.limit, required this.origin, required this.expiresAt});

@@ -3,10 +3,7 @@
 
 part of 'pulls.dart';
 
-// pulls domain models
-/// Required object value serialized in the `base` wire field.
 class PullRequestStackMinimalBase implements SdkJsonModel {
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
 
   const PullRequestStackMinimalBase({required this.ref});
@@ -27,11 +24,8 @@ class PullRequestStackMinimalBase implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `head` wire field.
 class PullRequestStackMinimalPullRequestsItemHead implements SdkJsonModel {
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
 
   const PullRequestStackMinimalPullRequestsItemHead({required this.ref, required this.sha});
@@ -59,17 +53,11 @@ class PullRequestStackMinimalPullRequestsItemHead implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `pull_requests[]` wire field.
 class PullRequestStackMinimalPullRequestsItem implements SdkJsonModel {
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
-  /// Required enumerated value serialized in the `state` wire field.
   final PullRequestStackMinimalPullRequestsItemState state;
-  /// Required `boolean` value serialized in the `draft` wire field.
   final bool draft;
-  /// Required `date-time`-formatted value serialized in the `merged_at` wire field.
   final String? mergedAt;
-  /// Required object value serialized in the `head` wire field.
   final PullRequestStackMinimalPullRequestsItemHead head;
 
   const PullRequestStackMinimalPullRequestsItem({
@@ -129,23 +117,15 @@ class PullRequestStackMinimalPullRequestsItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PullRequestStackMinimal` API schema.
 class PullRequestStackMinimal implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required object value serialized in the `base` wire field.
   final PullRequestStackMinimalBase base;
   /// Whether the stack has any open pull request. False when all pull requests are merged or closed.
   final bool open;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required array value serialized in the `pull_requests` wire field.
   final List<PullRequestStackMinimalPullRequestsItem> pullRequests;
 
   const PullRequestStackMinimal({

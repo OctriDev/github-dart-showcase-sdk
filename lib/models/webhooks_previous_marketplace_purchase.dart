@@ -3,18 +3,11 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
-/// Required object value serialized in the `account` wire field.
 class WebhooksPreviousMarketplacePurchaseAccount implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `organization_billing_email` wire field.
   final String? organizationBillingEmail;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
 
   const WebhooksPreviousMarketplacePurchaseAccount({
@@ -69,25 +62,15 @@ class WebhooksPreviousMarketplacePurchaseAccount implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `plan` wire field.
 class WebhooksPreviousMarketplacePurchasePlan implements SdkJsonModel {
-  /// Required array value serialized in the `bullets` wire field.
   final List<String> bullets;
-  /// Required `string` value serialized in the `description` wire field.
   final String description;
-  /// Required `boolean` value serialized in the `has_free_trial` wire field.
   final bool hasFreeTrial;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `integer` value serialized in the `monthly_price_in_cents` wire field.
   final int monthlyPriceInCents;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required enumerated value serialized in the `price_model` wire field.
   final WebhooksPreviousMarketplacePurchasePlanPriceModel priceModel;
-  /// Required `string` value serialized in the `unit_name` wire field.
   final String? unitName;
-  /// Required `integer` value serialized in the `yearly_price_in_cents` wire field.
   final int yearlyPriceInCents;
 
   const WebhooksPreviousMarketplacePurchasePlan({
@@ -177,21 +160,13 @@ class WebhooksPreviousMarketplacePurchasePlan implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhooksPreviousMarketplacePurchase` API schema.
 class WebhooksPreviousMarketplacePurchase implements SdkJsonModel {
-  /// Required object value serialized in the `account` wire field.
   final WebhooksPreviousMarketplacePurchaseAccount account;
-  /// Required `string` value serialized in the `billing_cycle` wire field.
   final String billingCycle;
-  /// Required API value serialized in the `free_trial_ends_on` wire field.
   final dynamic freeTrialEndsOn;
-  /// Optional `string` value serialized in the `next_billing_date` wire field.
   final String? nextBillingDate;
-  /// Required `boolean` value serialized in the `on_free_trial` wire field.
   final bool onFreeTrial;
-  /// Required object value serialized in the `plan` wire field.
   final WebhooksPreviousMarketplacePurchasePlan plan;
-  /// Required `integer` value serialized in the `unit_count` wire field.
   final int unitCount;
 
   const WebhooksPreviousMarketplacePurchase({

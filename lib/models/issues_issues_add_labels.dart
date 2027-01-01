@@ -3,7 +3,6 @@
 
 part of 'issues_issues.dart';
 
-// issues_issues domain models
 class IssuesAddLabelsBodyObject implements SdkJsonModel {
   /// The labels to add to the issue's existing labels. You can also pass an `array` of labels directly, but GitHub
   /// recommends passing an object with the `labels` key. To replace all of the labels for an issue, use "[Set labels

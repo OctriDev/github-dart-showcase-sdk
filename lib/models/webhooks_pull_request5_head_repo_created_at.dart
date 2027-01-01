@@ -3,7 +3,6 @@
 
 part of 'webhooks_pull_request5.dart';
 
-// webhooks_pull_request5 domain models
 sealed class WebhooksPullRequest5HeadRepoCreatedAt extends SdkUnion {
   const WebhooksPullRequest5HeadRepoCreatedAt();
   factory WebhooksPullRequest5HeadRepoCreatedAt.fromJson(Object? json) {

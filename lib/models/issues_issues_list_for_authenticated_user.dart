@@ -3,7 +3,6 @@
 
 part of 'issues_issues.dart';
 
-// issues_issues domain models
 final class IssuesListForAuthenticatedUserFilter {
 
   final String value;

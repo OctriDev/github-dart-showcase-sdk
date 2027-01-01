@@ -3,10 +3,7 @@
 
 part of 'webhook_discussion_unpinned.dart';
 
-// webhook_discussion_unpinned domain models
-/// Typed representation of the `WebhookDiscussionUnpinned` API schema.
 class WebhookDiscussionUnpinned implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookDiscussionUnpinnedAction action;
   /// A Discussion in a repository.
   final Discussion discussion;

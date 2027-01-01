@@ -3,7 +3,6 @@
 
 part of 'hosted_compute.dart';
 
-// hosted_compute domain models
 /// A hosted compute network configuration.
 class NetworkConfiguration implements SdkJsonModel {
   /// The unique identifier of the network configuration.

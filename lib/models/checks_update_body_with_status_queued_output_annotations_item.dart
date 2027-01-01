@@ -3,7 +3,6 @@
 
 part of 'checks.dart';
 
-// checks domain models
 class ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem implements SdkJsonModel {
   /// The path of the file to add an annotation to. For example, `assets/css/main.css`.
   final String path;
@@ -405,23 +404,15 @@ sealed class ChecksUpdateBody extends SdkUnion {
   const ChecksUpdateBody();
   factory ChecksUpdateBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ChecksUpdateBodyCompleted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChecksUpdateBodyCompletedModel(value); }
-      } catch (_) {}
-      try {
-        final value = ChecksUpdateBodyWithStatusQueued.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChecksUpdateBodyWithStatusQueuedModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ChecksUpdateBody>(json, [
+        () => ChecksUpdateBodyCompletedModel(ChecksUpdateBodyCompleted.fromJson(json)),
+        () => ChecksUpdateBodyWithStatusQueuedModel(ChecksUpdateBodyWithStatusQueued.fromJson(json)),
+      ], undeclared: (member) => switch (member) {
+        ChecksUpdateBodyCompletedModel(:final value) => value.additionalProperties,
+        ChecksUpdateBodyWithStatusQueuedModel(:final value) => value.additionalProperties,
+      });
+      if (closest != null) { return closest; }
     }
-    try {
-      return ChecksUpdateBodyCompletedModel(ChecksUpdateBodyCompleted.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ChecksUpdateBodyWithStatusQueuedModel(
-        ChecksUpdateBodyWithStatusQueued.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for ChecksUpdateBody");
   }
 }

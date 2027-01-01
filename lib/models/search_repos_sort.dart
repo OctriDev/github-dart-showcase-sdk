@@ -3,7 +3,6 @@
 
 part of 'search.dart';
 
-// search domain models
 final class SearchReposSort {
 
   final String value;

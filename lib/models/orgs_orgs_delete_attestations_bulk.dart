@@ -3,7 +3,6 @@
 
 part of 'orgs_orgs.dart';
 
-// orgs_orgs domain models
 class OrgsDeleteAttestationsBulkBodyWithSubjectDigests implements SdkJsonModel {
   /// List of subject digests associated with the artifact attestations to delete.
   final List<String> subjectDigests;
@@ -64,29 +63,16 @@ sealed class OrgsDeleteAttestationsBulkBody extends SdkUnion {
   const OrgsDeleteAttestationsBulkBody();
   factory OrgsDeleteAttestationsBulkBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = OrgsDeleteAttestationsBulkBodyWithSubjectDigests.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return OrgsDeleteAttestationsBulkBodyWithSubjectDigestsModel(value);
-        }
-      } catch (_) {}
-      try {
-        final value = OrgsDeleteAttestationsBulkBodyWithAttestationIds.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return OrgsDeleteAttestationsBulkBodyWithAttestationIdsModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<OrgsDeleteAttestationsBulkBody>(json, [
+        () => OrgsDeleteAttestationsBulkBodyWithSubjectDigestsModel(
+          OrgsDeleteAttestationsBulkBodyWithSubjectDigests.fromJson(json)
+        ),
+        () => OrgsDeleteAttestationsBulkBodyWithAttestationIdsModel(
+          OrgsDeleteAttestationsBulkBodyWithAttestationIds.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return OrgsDeleteAttestationsBulkBodyWithSubjectDigestsModel(
-        OrgsDeleteAttestationsBulkBodyWithSubjectDigests.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return OrgsDeleteAttestationsBulkBodyWithAttestationIdsModel(
-        OrgsDeleteAttestationsBulkBodyWithAttestationIds.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for OrgsDeleteAttestationsBulkBody");
   }
 }

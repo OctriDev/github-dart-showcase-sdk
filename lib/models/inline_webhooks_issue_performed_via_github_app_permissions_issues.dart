@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Optional enumerated value serialized in the `issues` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsIssues {
 
   final String value;
@@ -29,7 +28,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsIssues {
 
 }
 
-/// Optional enumerated value serialized in the `keys` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsKeys {
 
   final String value;
@@ -53,7 +51,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsKeys {
 
 }
 
-/// Optional enumerated value serialized in the `members` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsMembers {
 
   final String value;
@@ -78,7 +75,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsMembers {
 
 }
 
-/// Optional enumerated value serialized in the `metadata` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsMetadata {
 
   final String value;
@@ -103,7 +99,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsMetadata {
 
 }
 
-/// Optional enumerated value serialized in the `organization_administration` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationAdministration {
 
   final String value;
@@ -128,7 +123,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationAdministrat
 
 }
 
-/// Optional enumerated value serialized in the `organization_hooks` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationHooks {
 
   final String value;
@@ -153,7 +147,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationHooks {
 
 }
 
-/// Optional enumerated value serialized in the `organization_packages` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationPackages {
 
   final String value;
@@ -178,7 +171,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationPackages {
 
 }
 
-/// Optional enumerated value serialized in the `organization_plan` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationPlan {
 
   final String value;
@@ -203,7 +195,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationPlan {
 
 }
 
-/// Optional enumerated value serialized in the `organization_projects` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationProjects {
 
   final String value;
@@ -229,7 +220,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationProjects {
 
 }
 
-/// Optional enumerated value serialized in the `organization_secrets` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationSecrets {
 
   final String value;
@@ -254,7 +244,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationSecrets {
 
 }
 
-/// Optional enumerated value serialized in the `organization_self_hosted_runners` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunners {
 
   final String value;
@@ -279,7 +268,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedR
 
 }
 
-/// Optional enumerated value serialized in the `organization_user_blocking` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationUserBlocking {
 
   final String value;
@@ -304,7 +292,6 @@ final class WebhooksIssuePerformedViaGithubAppPermissionsOrganizationUserBlockin
 
 }
 
-/// Optional enumerated value serialized in the `packages` wire field.
 final class WebhooksIssuePerformedViaGithubAppPermissionsPackages {
 
   final String value;

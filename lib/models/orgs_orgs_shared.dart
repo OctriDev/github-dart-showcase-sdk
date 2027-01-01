@@ -3,7 +3,6 @@
 
 part of 'orgs_orgs.dart';
 
-// orgs_orgs domain models
 final class OrgsListPatGrantRequestsSort {
 
   final String value;

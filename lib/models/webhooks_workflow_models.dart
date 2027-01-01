@@ -3,28 +3,16 @@
 
 part of 'webhooks_workflow.dart';
 
-// webhooks_workflow domain models
-/// Typed representation of the `WebhooksWorkflow` API schema.
 class WebhooksWorkflow implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `badge_url` wire field.
   final String badgeUrl;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `string` value serialized in the `path` wire field.
   final String path;
-  /// Required `string` value serialized in the `state` wire field.
   final String state;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhooksWorkflow({
@@ -105,23 +93,14 @@ class WebhooksWorkflow implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhooksWorkflowJobRun` API schema.
 class WebhooksWorkflowJobRun implements SdkJsonModel {
-  /// Required API value serialized in the `conclusion` wire field.
   final dynamic conclusion;
-  /// Required `string` value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `environment` wire field.
   final String environment;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required API value serialized in the `name` wire field.
   final dynamic name;
-  /// Required `string` value serialized in the `status` wire field.
   final String status;
-  /// Required `string` value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const WebhooksWorkflowJobRun({

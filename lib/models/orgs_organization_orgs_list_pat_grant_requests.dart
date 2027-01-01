@@ -3,14 +3,10 @@
 
 part of 'orgs_organization.dart';
 
-// orgs_organization domain models
 /// Permissions requested, categorized by type of permission.
 class OrganizationProgrammaticAccessGrantRequestPermissions implements SdkJsonModel {
-  /// Optional object value serialized in the `organization` wire field.
   final Map<String, String>? organization;
-  /// Optional object value serialized in the `repository` wire field.
   final Map<String, String>? repository;
-  /// Optional object value serialized in the `other` wire field.
   final Map<String, String>? other;
 
   const OrganizationProgrammaticAccessGrantRequestPermissions({this.organization, this.repository, this.other});

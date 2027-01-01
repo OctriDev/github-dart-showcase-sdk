@@ -3,7 +3,6 @@
 
 part of 'security_advisories.dart';
 
-// security_advisories domain models
 sealed class SecurityAdvisoriesListGlobalAdvisoriesAffects extends SdkUnion {
   const SecurityAdvisoriesListGlobalAdvisoriesAffects();
   factory SecurityAdvisoriesListGlobalAdvisoriesAffects.fromJson(Object? json) {

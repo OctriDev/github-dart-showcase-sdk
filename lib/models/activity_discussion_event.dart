@@ -3,10 +3,7 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Typed representation of the `DiscussionEvent` API schema.
 class DiscussionEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `action` wire field.
   final String action;
   /// A Discussion in a repository.
   final Discussion discussion;

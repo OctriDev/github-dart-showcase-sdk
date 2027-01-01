@@ -3,28 +3,16 @@
 
 part of 'webhooks.dart';
 
-// webhooks domain models
-/// Optional object value serialized in the `reactions` wire field.
 class WebhooksAnswerReactions implements SdkJsonModel {
-  /// Required `integer` value serialized in the `+1` wire field.
   final int plus1;
-  /// Required `integer` value serialized in the `-1` wire field.
   final int minus1;
-  /// Required `integer` value serialized in the `confused` wire field.
   final int confused;
-  /// Required `integer` value serialized in the `eyes` wire field.
   final int eyes;
-  /// Required `integer` value serialized in the `heart` wire field.
   final int heart;
-  /// Required `integer` value serialized in the `hooray` wire field.
   final int hooray;
-  /// Required `integer` value serialized in the `laugh` wire field.
   final int laugh;
-  /// Required `integer` value serialized in the `rocket` wire field.
   final int rocket;
-  /// Required `integer` value serialized in the `total_count` wire field.
   final int totalCount;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
 
   const WebhooksAnswerReactions({
@@ -105,51 +93,28 @@ class WebhooksAnswerReactions implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `user` wire field.
 class WebhooksAnswerUser implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhooksAnswerUserType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhooksAnswerUser({
@@ -311,33 +276,20 @@ class WebhooksAnswerUser implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhooksAnswer` API schema.
 class WebhooksAnswer implements SdkJsonModel {
   /// How the author is associated with the repository.
   final WebhooksAnswerAuthorAssociation authorAssociation;
-  /// Required `string` value serialized in the `body` wire field.
   final String body;
-  /// Required `integer` value serialized in the `child_comment_count` wire field.
   final int childCommentCount;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `integer` value serialized in the `discussion_id` wire field.
   final int discussionId;
-  /// Required `string` value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required API value serialized in the `parent_id` wire field.
   final dynamic parentId;
-  /// Optional object value serialized in the `reactions` wire field.
   final WebhooksAnswerReactions? reactions;
-  /// Required `string` value serialized in the `repository_url` wire field.
   final String repositoryUrl;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Required object value serialized in the `user` wire field.
   final WebhooksAnswerUser? user;
 
   const WebhooksAnswer({

@@ -3,14 +3,10 @@
 
 part of 'repos.dart';
 
-// repos domain models
 /// Referrer Traffic
 class ReferrerTraffic implements SdkJsonModel {
-  /// Required `string` value serialized in the `referrer` wire field.
   final String referrer;
-  /// Required `integer` value serialized in the `count` wire field.
   final int count;
-  /// Required `integer` value serialized in the `uniques` wire field.
   final int uniques;
 
   const ReferrerTraffic({required this.referrer, required this.count, required this.uniques});

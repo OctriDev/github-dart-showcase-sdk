@@ -3,7 +3,6 @@
 
 part of 'webhook_package_published_package_package_version_nuget_metadata_item_id.dart';
 
-// webhook_package_published_package_package_version_nuget_metadata_item_id domain models
 sealed class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId extends SdkUnion {
   const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId();
   factory WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId.fromJson(Object? json) {

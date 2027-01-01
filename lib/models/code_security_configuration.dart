@@ -3,7 +3,6 @@
 
 part of 'code_security.dart';
 
-// code_security domain models
 /// A code security configuration
 class CodeSecurityConfiguration implements SdkJsonModel {
   /// The ID of the code security configuration
@@ -62,9 +61,7 @@ class CodeSecurityConfiguration implements SdkJsonModel {
   final String? url;
   /// The URL of the configuration
   final String? htmlUrl;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const CodeSecurityConfiguration({

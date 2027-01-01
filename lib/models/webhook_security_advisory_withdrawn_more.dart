@@ -3,10 +3,7 @@
 
 part of 'webhook_security_advisory_withdrawn.dart';
 
-// webhook_security_advisory_withdrawn domain models
-/// Typed representation of the `WebhookSecurityAdvisoryWithdrawn` API schema.
 class WebhookSecurityAdvisoryWithdrawn implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookSecurityAdvisoryWithdrawnAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,

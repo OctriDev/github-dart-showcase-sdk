@@ -3,10 +3,7 @@
 
 part of 'webhook_projects_v2_project_reopened.dart';
 
-// webhook_projects_v2_project_reopened domain models
-/// Typed representation of the `WebhookProjectsV2ProjectReopened` API schema.
 class WebhookProjectsV2ProjectReopened implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookProjectsV2ProjectReopenedAction action;
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,

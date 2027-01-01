@@ -3,8 +3,6 @@
 
 part of 'activity.dart';
 
-// activity domain models
-/// Typed representation of the `PublicEvent` API schema.
 class PublicEvent implements SdkJsonModel {
   final Map<String, dynamic> additionalProperties;
 

@@ -3,8 +3,6 @@
 
 part of 'dependency_graph.dart';
 
-// dependency_graph domain models
-/// Typed representation of the `Dependency` API schema.
 class Dependency implements SdkJsonModel {
   /// Package-url (PURL) of dependency. See https://github.com/package-url/purl-spec for more details.
   final String? packageUrl;
@@ -64,7 +62,6 @@ class Dependency implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `file` wire field.
 class ManifestFile implements SdkJsonModel {
   /// The path of the manifest file relative to the root of the Git repository.
   final String? sourceLocation;
@@ -87,11 +84,9 @@ class ManifestFile implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Manifest` API schema.
 class Manifest implements SdkJsonModel {
   /// The name of the manifest.
   final String name;
-  /// Optional object value serialized in the `file` wire field.
   final ManifestFile? file;
   /// User-defined metadata to store domain-specific information limited to 8 keys with scalar values.
   final Map<String, dynamic>? metadata;
@@ -183,7 +178,6 @@ final class MetadataValueBool extends MetadataValue {
   @override Object? toJson() => value;
 }
 
-/// Required object value serialized in the `job` wire field.
 class SnapshotJob implements SdkJsonModel {
   /// The external ID of the job.
   final String id;
@@ -266,7 +260,6 @@ class SnapshotDetector implements SdkJsonModel {
 class Snapshot implements SdkJsonModel {
   /// The version of the repository snapshot submission.
   final int version;
-  /// Required object value serialized in the `job` wire field.
   final SnapshotJob job;
   /// The commit SHA associated with this dependency snapshot. Maximum length: 64 characters.
   final String sha;

@@ -3,14 +3,11 @@
 
 part of 'dependabot.dart';
 
-// dependabot domain models
 /// Set secrets for Dependabot.
 class DependabotSecret implements SdkJsonModel {
   /// The name of the secret.
   final String name;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const DependabotSecret({required this.name, required this.createdAt, required this.updatedAt});

@@ -3,7 +3,6 @@
 
 part of 'actions.dart';
 
-// actions domain models
 /// The policy that controls the repositories in the organization that are allowed to run GitHub Actions.
 final class EnabledRepositories {
 

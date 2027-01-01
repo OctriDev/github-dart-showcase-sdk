@@ -12,21 +12,18 @@ import '../types.dart';
 /// [org] The organization name. The name is not case sensitive.
 /// [q] Limit results to projects of the specified type.
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<ProjectsV2>> projectsListForOrg(ClientConfig config,
     {required String org,
     String? q,
@@ -55,7 +52,6 @@ Future<List<ProjectsV2>> projectsListForOrg(ClientConfig config,
       .data;
 }
 
-
 /// Retrieves a specific project owned by an organization. Use `org` and `project_number` to identify the organization
 /// and project. The response includes project details such as its title, owner, visibility, and state.
 ///
@@ -69,7 +65,7 @@ Future<ProjectsV2> projectsGetForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}',
           config: config,
           operationId: 'projectsGetForOrg',
           fromJsonRaw: (value) => ProjectsV2.fromJson(value as Map<String, dynamic>),
@@ -80,7 +76,6 @@ Future<ProjectsV2> projectsGetForOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Create draft issue item for the specified organization owned project.
 ///
@@ -96,7 +91,7 @@ Future<ProjectsV2ItemSimple> projectsCreateDraftItemForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2ItemSimple>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/drafts',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/drafts',
           config: config,
           body: {'title': title, 'body': SdkUtils.optional(body)},
           operationId: 'projectsCreateDraftItemForOrg',
@@ -109,27 +104,23 @@ Future<ProjectsV2ItemSimple> projectsCreateDraftItemForOrg(ClientConfig config,
       .data;
 }
 
-
 /// List all fields for a specific organization-owned project.
 ///
 /// [projectNumber] The project's number.
 /// [org] The organization name. The name is not case sensitive.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<ProjectsV2Field>> projectsListFieldsForOrg(ClientConfig config,
     {required int projectNumber,
     required String org,
@@ -139,7 +130,7 @@ Future<List<ProjectsV2Field>> projectsListFieldsForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<ProjectsV2Field>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
           config: config,
           query: {'per_page': perPage, 'before': before, 'after': after},
           operationId: 'projectsListFieldsForOrg',
@@ -153,7 +144,6 @@ Future<List<ProjectsV2Field>> projectsListFieldsForOrg(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a field in an organization-owned project. Supply a request body matching a supported field configuration,
 /// such as an issue field reference or a named field with its data type. A single-select field configuration includes
@@ -170,7 +160,7 @@ Future<ProjectsV2Field> projectsAddFieldForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2Field>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
           config: config,
           body: body,
           operationId: 'projectsAddFieldForOrg',
@@ -184,7 +174,6 @@ Future<ProjectsV2Field> projectsAddFieldForOrg(ClientConfig config,
       .data;
 }
 
-
 /// Get a specific field for an organization-owned project.
 ///
 /// [projectNumber] The project's number.
@@ -197,8 +186,8 @@ Future<ProjectsV2Field> projectsGetFieldForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2Field>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/fields'
-'/${SdkUtils.pathSegment('field_id', fieldId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/fields'
+              '/${SdkUtils.pathSegment('field_id', fieldId)}',
           config: config,
           operationId: 'projectsGetFieldForOrg',
           fromJsonRaw: (value) => ProjectsV2Field.fromJson(value as Map<String, dynamic>),
@@ -210,33 +199,29 @@ Future<ProjectsV2Field> projectsGetFieldForOrg(ClientConfig config,
       .data;
 }
 
-
 /// List all items for a specific organization-owned project accessible by the authenticated user.
 ///
 /// [projectNumber] The project's number.
 /// [org] The organization name. The name is not case sensitive.
 /// [q] Search query to filter items, see [Filtering
-///   projects](https://docs.github.com/issues/planning-and-tracking-with-projects
-///   /customizing-views-in-your-project/filtering-projects) for more information.
+///   projects](https://docs.github.com/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects)
+///   for more information.
 /// [fields] Limit results to specific fields, by their IDs. If not specified,
 ///   the title field will be returned. Example:
 ///   `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<ProjectsV2ItemWithContent>>
     projectsListItemsForOrg(ClientConfig config,
         {required int projectNumber,
@@ -249,7 +234,7 @@ Future<List<ProjectsV2ItemWithContent>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<ProjectsV2ItemWithContent>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
           config: config,
           query: {
             'q': q,
@@ -269,7 +254,6 @@ Future<List<ProjectsV2ItemWithContent>>
           }))
       .data;
 }
-
 
 /// Add an issue or pull request item to the specified organization owned project.
 ///
@@ -293,7 +277,7 @@ Future<ProjectsV2ItemSimple> projectsAddItemForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2ItemSimple>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
           config: config,
           body: {
             'type': type,
@@ -312,7 +296,6 @@ Future<ProjectsV2ItemSimple> projectsAddItemForOrg(ClientConfig config,
       .data;
 }
 
-
 /// Get a specific item from an organization-owned project.
 ///
 /// [projectNumber] The project's number.
@@ -329,8 +312,8 @@ Future<ProjectsV2ItemWithContent> projectsGetOrgItem(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2ItemWithContent>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           query: {'fields': fields},
           operationId: 'projectsGetOrgItem',
@@ -342,7 +325,6 @@ Future<ProjectsV2ItemWithContent> projectsGetOrgItem(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Update a specific item in an organization-owned project.
 ///
@@ -358,8 +340,8 @@ Future<ProjectsV2ItemWithContent> projectsUpdateItemForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2ItemWithContent>('PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           body: {'fields': fields},
           operationId: 'projectsUpdateItemForOrg',
@@ -374,7 +356,6 @@ Future<ProjectsV2ItemWithContent> projectsUpdateItemForOrg(ClientConfig config,
       .data;
 }
 
-
 /// Delete a specific item from an organization-owned project.
 ///
 /// [projectNumber] The project's number.
@@ -387,8 +368,8 @@ Future<void> projectsDeleteItemForOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'projectsDeleteItemForOrg',
@@ -400,7 +381,6 @@ Future<void> projectsDeleteItemForOrg(ClientConfig config,
       .data;
 }
 
-
 /// Create a new view in an organization-owned project. Views allow you to customize how items in a project are
 /// displayed and filtered.
 ///
@@ -409,8 +389,8 @@ Future<void> projectsDeleteItemForOrg(ClientConfig config,
 /// [name] The name of the view.
 /// [layout] The layout of the view.
 /// [filter] The filter query for the view. See [Filtering
-///   projects](https://docs.github.com/issues/planning-and-tracking-with-projects
-///   /customizing-views-in-your-project/filtering-projects) for more information.
+///   projects](https://docs.github.com/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects)
+///   for more information.
 /// [visibleFields] `visible_fields` is not applicable to `roadmap` layout
 ///   views. For `table` and `board` layouts, this represents the field IDs that
 ///   should be visible in the view. If not provided, the default visible fields
@@ -446,7 +426,7 @@ Future<ProjectsV2View> projectsCreateViewForOrg(ClientConfig config,
 
   return (await sdkRequest<ProjectsV2View>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/views',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/views',
           config: config,
           body: {
             'name': name,
@@ -470,7 +450,6 @@ Future<ProjectsV2View> projectsCreateViewForOrg(ClientConfig config,
       .data;
 }
 
-
 /// List items in an organization project with the saved view's filter applied.
 ///
 /// [projectNumber] The project's number.
@@ -480,21 +459,18 @@ Future<ProjectsV2View> projectsCreateViewForOrg(ClientConfig config,
 ///   the title field will be returned. Example:
 ///   `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<ProjectsV2ItemWithContent>>
     projectsListViewItemsForOrg(ClientConfig config,
         {required int projectNumber,
@@ -507,8 +483,8 @@ Future<List<ProjectsV2ItemWithContent>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<ProjectsV2ItemWithContent>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/views'
-'/${SdkUtils.pathSegment('view_number', viewNumber)}/items',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/views'
+              '/${SdkUtils.pathSegment('view_number', viewNumber)}/items',
           config: config,
           query: {
             'fields': fields,
@@ -529,7 +505,6 @@ Future<List<ProjectsV2ItemWithContent>>
       .data;
 }
 
-
 /// Create draft issue item for the specified user owned project.
 ///
 /// [userId] The unique identifier of the user.
@@ -545,7 +520,7 @@ Future<ProjectsV2ItemSimple>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2ItemSimple>('POST',
           '/user/${SdkUtils.pathSegment('user_id', userId)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/drafts',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/drafts',
           config: config,
           body: {'title': title, 'body': SdkUtils.optional(body)},
           operationId: 'projectsCreateDraftItemForAuthenticatedUser',
@@ -558,7 +533,6 @@ Future<ProjectsV2ItemSimple>
       .data;
 }
 
-
 /// Create a new view in a user-owned project. Views allow you to customize how items in a project are displayed and
 /// filtered.
 ///
@@ -567,8 +541,8 @@ Future<ProjectsV2ItemSimple>
 /// [name] The name of the view.
 /// [layout] The layout of the view.
 /// [filter] The filter query for the view. See [Filtering
-///   projects](https://docs.github.com/issues/planning-and-tracking-with-projects
-///   /customizing-views-in-your-project/filtering-projects) for more information.
+///   projects](https://docs.github.com/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects)
+///   for more information.
 /// [visibleFields] `visible_fields` is not applicable to `roadmap` layout
 ///   views. For `table` and `board` layouts, this represents the field IDs that
 ///   should be visible in the view. If not provided, the default visible fields
@@ -604,7 +578,7 @@ Future<ProjectsV2View> projectsCreateViewForUser(ClientConfig config,
 
   return (await sdkRequest<ProjectsV2View>('POST',
           '/users/${SdkUtils.pathSegment('user_id', userId)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/views',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/views',
           config: config,
           body: {
             'name': name,
@@ -628,27 +602,23 @@ Future<ProjectsV2View> projectsCreateViewForUser(ClientConfig config,
       .data;
 }
 
-
 /// List all projects owned by a specific user accessible by the authenticated user.
 ///
 /// [username] The handle for the GitHub user account.
 /// [q] Limit results to projects of the specified type.
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<ProjectsV2>> projectsListForUser(ClientConfig config,
     {required String username,
     String? q,
@@ -677,7 +647,6 @@ Future<List<ProjectsV2>> projectsListForUser(ClientConfig config,
       .data;
 }
 
-
 /// Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and `project_number` to identify
 /// the user and project; the response includes project metadata and ownership details.
 ///
@@ -691,7 +660,7 @@ Future<ProjectsV2> projectsGetForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}',
           config: config,
           operationId: 'projectsGetForUser',
           fromJsonRaw: (value) => ProjectsV2.fromJson(value as Map<String, dynamic>),
@@ -703,27 +672,23 @@ Future<ProjectsV2> projectsGetForUser(ClientConfig config,
       .data;
 }
 
-
 /// List all fields for a specific user-owned project.
 ///
 /// [projectNumber] The project's number.
 /// [username] The handle for the GitHub user account.
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<ProjectsV2Field>> projectsListFieldsForUser(ClientConfig config,
     {required int projectNumber,
     required String username,
@@ -733,7 +698,7 @@ Future<List<ProjectsV2Field>> projectsListFieldsForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<ProjectsV2Field>>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
           config: config,
           query: {'per_page': perPage, 'before': before, 'after': after},
           operationId: 'projectsListFieldsForUser',
@@ -747,7 +712,6 @@ Future<List<ProjectsV2Field>> projectsListFieldsForUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a field in a project owned by the specified user. Choose a `data_type` of text, number, date, single_select,
 /// or iteration and provide the configuration required for that type. A 201 response returns the created field,
@@ -764,7 +728,7 @@ Future<ProjectsV2Field> projectsAddFieldForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2Field>('POST',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/fields',
           config: config,
           body: body,
           operationId: 'projectsAddFieldForUser',
@@ -777,7 +741,6 @@ Future<ProjectsV2Field> projectsAddFieldForUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieves a specific field from a project owned by the specified user. Use the project number and field identifier
 /// to select the field to inspect. The response includes the field's name, data type, project URL, and any field
@@ -795,8 +758,8 @@ Future<ProjectsV2Field> projectsGetFieldForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2Field>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/fields'
-'/${SdkUtils.pathSegment('field_id', fieldId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/fields'
+              '/${SdkUtils.pathSegment('field_id', fieldId)}',
           config: config,
           operationId: 'projectsGetFieldForUser',
           fromJsonRaw: (value) => ProjectsV2Field.fromJson(value as Map<String, dynamic>),
@@ -808,30 +771,26 @@ Future<ProjectsV2Field> projectsGetFieldForUser(ClientConfig config,
       .data;
 }
 
-
 /// List all items for a specific user-owned project accessible by the authenticated user.
 ///
 /// [projectNumber] The project's number.
 /// [username] The handle for the GitHub user account.
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [q] Search query to filter items, see [Filtering
-///   projects](https://docs.github.com/issues/planning-and-tracking-with-projects
-///   /customizing-views-in-your-project/filtering-projects) for more information.
+///   projects](https://docs.github.com/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects)
+///   for more information.
 /// [fields] Limit results to specific fields, by their IDs. If not specified,
 ///   the title field will be returned. Example:
 ///   `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
@@ -847,7 +806,7 @@ Future<List<ProjectsV2ItemWithContent>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<ProjectsV2ItemWithContent>>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
           config: config,
           query: {
             'before': before,
@@ -867,7 +826,6 @@ Future<List<ProjectsV2ItemWithContent>>
           }))
       .data;
 }
-
 
 /// Add an issue or pull request item to the specified user owned project.
 ///
@@ -891,7 +849,7 @@ Future<ProjectsV2ItemSimple> projectsAddItemForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2ItemSimple>('POST',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items',
           config: config,
           body: {
             'type': type,
@@ -909,7 +867,6 @@ Future<ProjectsV2ItemSimple> projectsAddItemForUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieves a specific item from a project owned by the specified user. Use `fields` to limit the returned field
 /// values; when omitted, the response includes the title field. The item response also identifies its content type and
@@ -931,8 +888,8 @@ Future<ProjectsV2ItemWithContent> projectsGetUserItem(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2ItemWithContent>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           query: {'fields': fields},
           operationId: 'projectsGetUserItem',
@@ -944,7 +901,6 @@ Future<ProjectsV2ItemWithContent> projectsGetUserItem(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates field values on a specific item in a project owned by the specified user. Supply the field IDs and new
 /// values in `fields`; only text, number, date, single-select, and iteration fields are supported. A 200 response
@@ -964,8 +920,8 @@ Future<ProjectsV2ItemWithContent> projectsUpdateItemForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ProjectsV2ItemWithContent>('PATCH',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           body: {'fields': fields},
           operationId: 'projectsUpdateItemForUser',
@@ -979,7 +935,6 @@ Future<ProjectsV2ItemWithContent> projectsUpdateItemForUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Deletes a specific item from a project owned by the specified user. Provide the project number, user handle, and
 /// item identifier to select the item to remove. A 204 response confirms the deletion and contains no response body.
@@ -996,8 +951,8 @@ Future<void> projectsDeleteItemForUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'projectsDeleteItemForUser',
@@ -1009,7 +964,6 @@ Future<void> projectsDeleteItemForUser(ClientConfig config,
       .data;
 }
 
-
 /// List items in a user project with the saved view's filter applied.
 ///
 /// [projectNumber] The project's number.
@@ -1019,21 +973,18 @@ Future<void> projectsDeleteItemForUser(ClientConfig config,
 ///   the title field will be returned. Example:
 ///   `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
 /// [before] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   before this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results before this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [after] A cursor, as given in the [Link
-///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api
-///   #using-link-headers). If specified, the query only searches for results
-///   after this cursor. For more information, see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+///   If specified, the query only searches for results after this cursor. For
+///   more information, see "[Using pagination in the REST
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
-///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the
-///   -rest-api)."
+///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<List<ProjectsV2ItemWithContent>>
     projectsListViewItemsForUser(ClientConfig config,
         {required int projectNumber,
@@ -1046,8 +997,8 @@ Future<List<ProjectsV2ItemWithContent>>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<ProjectsV2ItemWithContent>>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/projectsV2'
-'/${SdkUtils.pathSegment('project_number', projectNumber)}/views'
-'/${SdkUtils.pathSegment('view_number', viewNumber)}/items',
+              '/${SdkUtils.pathSegment('project_number', projectNumber)}/views'
+              '/${SdkUtils.pathSegment('view_number', viewNumber)}/items',
           config: config,
           query: {
             'fields': fields,

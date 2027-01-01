@@ -3,14 +3,11 @@
 
 part of 'webhook_workflow_dispatch.dart';
 
-// webhook_workflow_dispatch domain models
-/// Typed representation of the `WebhookWorkflowDispatch` API schema.
 class WebhookWorkflowDispatch implements SdkJsonModel {
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
-  /// Required object value serialized in the `inputs` wire field.
   final Map<String, Object?>? inputs;
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
@@ -20,14 +17,12 @@ class WebhookWorkflowDispatch implements SdkJsonModel {
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
-  /// Required `string` value serialized in the `ref` wire field.
   final String ref;
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
   /// A GitHub user.
   final SimpleUser sender;
-  /// Required `string` value serialized in the `workflow` wire field.
   final String workflow;
 
   const WebhookWorkflowDispatch({

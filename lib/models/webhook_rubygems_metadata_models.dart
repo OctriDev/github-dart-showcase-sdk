@@ -3,10 +3,7 @@
 
 part of 'webhook_rubygems_metadata.dart';
 
-// webhook_rubygems_metadata domain models
-/// Optional object value serialized in the `version_info` wire field.
 class WebhookRubygemsMetadataVersionInfo implements SdkJsonModel {
-  /// Optional `string` value serialized in the `version` wire field.
   final String? version;
 
   const WebhookRubygemsMetadataVersionInfo({this.version});
@@ -30,27 +27,16 @@ class WebhookRubygemsMetadataVersionInfo implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookRubygemsMetadata` API schema.
 class WebhookRubygemsMetadata implements SdkJsonModel {
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `readme` wire field.
   final String? readme;
-  /// Optional `string` value serialized in the `homepage` wire field.
   final String? homepage;
-  /// Optional object value serialized in the `version_info` wire field.
   final WebhookRubygemsMetadataVersionInfo? versionInfo;
-  /// Optional `string` value serialized in the `platform` wire field.
   final String? platform;
-  /// Optional object value serialized in the `metadata` wire field.
   final Map<String, String>? metadata;
-  /// Optional `string` value serialized in the `repo` wire field.
   final String? repo;
-  /// Optional array value serialized in the `dependencies` wire field.
   final List<Map<String, String>>? dependencies;
-  /// Optional `string` value serialized in the `commit_oid` wire field.
   final String? commitOid;
 
   const WebhookRubygemsMetadata({

@@ -3,10 +3,7 @@
 
 part of 'webhook_merge_group_destroyed.dart';
 
-// webhook_merge_group_destroyed domain models
-/// Typed representation of the `WebhookMergeGroupDestroyed` API schema.
 class WebhookMergeGroupDestroyed implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookMergeGroupDestroyedAction action;
   /// Explains why the merge group is being destroyed. The group could have been merged, removed from the queue
   /// (dequeued), or invalidated by an earlier queue entry being dequeued (invalidated).

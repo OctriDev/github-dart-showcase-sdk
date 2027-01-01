@@ -3,30 +3,18 @@
 
 part of 'webhook_branch_protection_rule_edited.dart';
 
-// webhook_branch_protection_rule_edited domain models
 /// If the action was `edited`, the changes to the rule.
 class WebhookBranchProtectionRuleEditedChanges implements SdkJsonModel {
-  /// Optional object value serialized in the `admin_enforced` wire field.
   final WebhookBranchProtectionRuleEditedChangesAdminEnforced? adminEnforced;
-  /// Optional object value serialized in the `authorized_actor_names` wire field.
   final WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames? authorizedActorNames;
-  /// Optional object value serialized in the `authorized_actors_only` wire field.
   final WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly? authorizedActorsOnly;
-  /// Optional object value serialized in the `authorized_dismissal_actors_only` wire field.
   final WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly? authorizedDismissalActorsOnly;
-  /// Optional object value serialized in the `linear_history_requirement_enforcement_level` wire field.
   final WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel? linearHistoryRequirementEnforcementLevel;
-  /// Optional object value serialized in the `lock_branch_enforcement_level` wire field.
   final WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel? lockBranchEnforcementLevel;
-  /// Optional object value serialized in the `lock_allows_fork_sync` wire field.
   final WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync? lockAllowsForkSync;
-  /// Optional object value serialized in the `pull_request_reviews_enforcement_level` wire field.
   final WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel? pullRequestReviewsEnforcementLevel;
-  /// Optional object value serialized in the `require_last_push_approval` wire field.
   final WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval? requireLastPushApproval;
-  /// Optional object value serialized in the `required_status_checks` wire field.
   final WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks? requiredStatusChecks;
-  /// Optional object value serialized in the `required_status_checks_enforcement_level` wire field.
   final WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel? requiredStatusChecksEnforcementLevel;
 
   const WebhookBranchProtectionRuleEditedChanges({
@@ -204,9 +192,7 @@ class WebhookBranchProtectionRuleEditedChanges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookBranchProtectionRuleEdited` API schema.
 class WebhookBranchProtectionRuleEdited implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookBranchProtectionRuleEditedAction action;
   /// If the action was `edited`, the changes to the rule.
   final WebhookBranchProtectionRuleEditedChanges? changes;

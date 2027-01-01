@@ -3,12 +3,9 @@
 
 part of 'repos_org.dart';
 
-// repos_org domain models
 /// Conditions to target repositories by name and refs by name
 class OrgRulesetConditionsRepositoryNameAndRefName implements SdkJsonModel {
-  /// Optional object value serialized in the `ref_name` wire field.
   final RepositoryRulesetConditionsRefName? refName;
-  /// Required object value serialized in the `repository_name` wire field.
   final RepositoryRulesetConditionsRepositoryNameTargetRepositoryName repositoryName;
 
   const OrgRulesetConditionsRepositoryNameAndRefName({this.refName, required this.repositoryName});
@@ -51,9 +48,7 @@ class OrgRulesetConditionsRepositoryNameAndRefName implements SdkJsonModel {
 
 /// Conditions to target repositories by id and refs by name
 class OrgRulesetConditionsRepositoryIdAndRefName implements SdkJsonModel {
-  /// Optional object value serialized in the `ref_name` wire field.
   final RepositoryRulesetConditionsRefName? refName;
-  /// Required object value serialized in the `repository_id` wire field.
   final RepositoryRulesetConditionsRepositoryIdTargetRepositoryId repositoryId;
 
   const OrgRulesetConditionsRepositoryIdAndRefName({this.refName, required this.repositoryId});
@@ -96,9 +91,7 @@ class OrgRulesetConditionsRepositoryIdAndRefName implements SdkJsonModel {
 
 /// Conditions to target repositories by property and refs by name
 class OrgRulesetConditionsRepositoryPropertyAndRefName implements SdkJsonModel {
-  /// Optional object value serialized in the `ref_name` wire field.
   final RepositoryRulesetConditionsRefName? refName;
-  /// Required object value serialized in the `repository_property` wire field.
   final RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty repositoryProperty;
 
   const OrgRulesetConditionsRepositoryPropertyAndRefName({this.refName, required this.repositoryProperty});
@@ -146,36 +139,19 @@ sealed class OrgRulesetConditions extends SdkUnion {
   const OrgRulesetConditions();
   factory OrgRulesetConditions.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = OrgRulesetConditionsRepositoryNameAndRefName.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return OrgRulesetConditionsRepositoryNameAndRefNameModel(value); }
-      } catch (_) {}
-      try {
-        final value = OrgRulesetConditionsRepositoryIdAndRefName.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return OrgRulesetConditionsRepositoryIdAndRefNameModel(value); }
-      } catch (_) {}
-      try {
-        final value = OrgRulesetConditionsRepositoryPropertyAndRefName.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return OrgRulesetConditionsRepositoryPropertyAndRefNameModel(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<OrgRulesetConditions>(json, [
+        () => OrgRulesetConditionsRepositoryNameAndRefNameModel(
+          OrgRulesetConditionsRepositoryNameAndRefName.fromJson(json)
+        ),
+        () => OrgRulesetConditionsRepositoryIdAndRefNameModel(
+          OrgRulesetConditionsRepositoryIdAndRefName.fromJson(json)
+        ),
+        () => OrgRulesetConditionsRepositoryPropertyAndRefNameModel(
+          OrgRulesetConditionsRepositoryPropertyAndRefName.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return OrgRulesetConditionsRepositoryNameAndRefNameModel(
-        OrgRulesetConditionsRepositoryNameAndRefName.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return OrgRulesetConditionsRepositoryIdAndRefNameModel(
-        OrgRulesetConditionsRepositoryIdAndRefName.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return OrgRulesetConditionsRepositoryPropertyAndRefNameModel(
-        OrgRulesetConditionsRepositoryPropertyAndRefName.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for OrgRulesetConditions");
   }
 }

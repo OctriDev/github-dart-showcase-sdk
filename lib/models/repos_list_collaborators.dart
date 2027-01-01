@@ -3,18 +3,11 @@
 
 part of 'repos.dart';
 
-// repos domain models
-/// Optional object value serialized in the `permissions` wire field.
 class CollaboratorPermissions implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `pull` wire field.
   final bool pull;
-  /// Optional `boolean` value serialized in the `triage` wire field.
   final bool? triage;
-  /// Required `boolean` value serialized in the `push` wire field.
   final bool push;
-  /// Optional `boolean` value serialized in the `maintain` wire field.
   final bool? maintain;
-  /// Required `boolean` value serialized in the `admin` wire field.
   final bool admin;
 
   const CollaboratorPermissions({
@@ -67,51 +60,28 @@ class CollaboratorPermissions implements SdkJsonModel {
 
 /// Collaborator
 class Collaborator implements SdkJsonModel {
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
-  /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
   final String avatarUrl;
-  /// Required `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `html_url` wire field.
   final String htmlUrl;
-  /// Required `uri`-formatted value serialized in the `followers_url` wire field.
   final String followersUrl;
-  /// Required `string` value serialized in the `following_url` wire field.
   final String followingUrl;
-  /// Required `string` value serialized in the `gists_url` wire field.
   final String gistsUrl;
-  /// Required `string` value serialized in the `starred_url` wire field.
   final String starredUrl;
-  /// Required `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String subscriptionsUrl;
-  /// Required `uri`-formatted value serialized in the `organizations_url` wire field.
   final String organizationsUrl;
-  /// Required `uri`-formatted value serialized in the `repos_url` wire field.
   final String reposUrl;
-  /// Required `string` value serialized in the `events_url` wire field.
   final String eventsUrl;
-  /// Required `uri`-formatted value serialized in the `received_events_url` wire field.
   final String receivedEventsUrl;
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `boolean` value serialized in the `site_admin` wire field.
   final bool siteAdmin;
-  /// Optional object value serialized in the `permissions` wire field.
   final CollaboratorPermissions? permissions;
-  /// Required `string` value serialized in the `role_name` wire field.
   final String roleName;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const Collaborator({

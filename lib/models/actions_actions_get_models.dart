@@ -3,7 +3,6 @@
 
 part of 'actions_actions_get.dart';
 
-// actions_actions_get domain models
 final class ActionsGetActionsCacheListSort {
 
   final String value;
@@ -26,7 +25,6 @@ final class ActionsGetActionsCacheListSort {
 
 }
 
-/// Typed representation of the `ActionsGetDefaultWorkflowPermissions` API schema.
 class ActionsGetDefaultWorkflowPermissions implements SdkJsonModel {
   /// The default workflow permissions granted to the GITHUB_TOKEN when running workflows.
   final ActionsDefaultWorkflowPermissions defaultWorkflowPermissions;

@@ -3,7 +3,6 @@
 
 part of 'shared_security.dart';
 
-// shared_security domain models
 final class SecurityAdvisoriesListGlobalAdvisoriesDirection {
 
   final String value;

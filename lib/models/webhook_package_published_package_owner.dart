@@ -3,52 +3,28 @@
 
 part of 'webhook_package_published.dart';
 
-// webhook_package_published domain models
-/// Required object value serialized in the `owner` wire field.
 class WebhookPackagePublishedPackageOwner implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookPackagePublishedPackageOwnerType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookPackagePublishedPackageOwner({
@@ -211,51 +187,28 @@ class WebhookPackagePublishedPackageOwner implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `author` wire field.
 class WebhookPackagePublishedPackagePackageVersionAuthor implements SdkJsonModel {
-  /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
   final String? avatarUrl;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
-  /// Optional `string` value serialized in the `email` wire field.
   final String? email;
-  /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
   final String? eventsUrl;
-  /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
   final String? followersUrl;
-  /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
   final String? followingUrl;
-  /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
   final String? gistsUrl;
-  /// Optional `string` value serialized in the `gravatar_id` wire field.
   final String? gravatarId;
-  /// Optional `uri`-formatted value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `login` wire field.
   final String login;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `node_id` wire field.
   final String? nodeId;
-  /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
   final String? organizationsUrl;
-  /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
   final String? receivedEventsUrl;
-  /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
   final String? reposUrl;
-  /// Optional `boolean` value serialized in the `site_admin` wire field.
   final bool? siteAdmin;
-  /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
   final String? starredUrl;
-  /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
   final String? subscriptionsUrl;
-  /// Optional enumerated value serialized in the `type` wire field.
   final WebhookPackagePublishedPackagePackageVersionAuthorType? type;
-  /// Optional `uri`-formatted value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `user_view_type` wire field.
   final String? userViewType;
 
   const WebhookPackagePublishedPackagePackageVersionAuthor({
@@ -423,11 +376,8 @@ class WebhookPackagePublishedPackagePackageVersionAuthor implements SdkJsonModel
   };
 }
 
-/// Optional object value serialized in the `tag` wire field.
 class WebhookPackagePublishedPackagePackageVersionContainerMetadataTag implements SdkJsonModel {
-  /// Optional `string` value serialized in the `digest` wire field.
   final String? digest;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
 
   const WebhookPackagePublishedPackagePackageVersionContainerMetadataTag({this.digest, this.name});
@@ -455,5 +405,48 @@ class WebhookPackagePublishedPackagePackageVersionContainerMetadataTag implement
   Map<String, dynamic> toJson() => {
     if (digest case final value?) 'digest': value,
     if (name case final value?) 'name': value,
+  };
+}
+
+class WebhookPackagePublishedPackagePackageVersionContainerMetadata implements SdkJsonModel {
+  final Map<String, dynamic>? labels;
+  final Map<String, dynamic>? manifest;
+  final WebhookPackagePublishedPackagePackageVersionContainerMetadataTag? tag;
+
+  const WebhookPackagePublishedPackagePackageVersionContainerMetadata({this.labels, this.manifest, this.tag});
+
+  WebhookPackagePublishedPackagePackageVersionContainerMetadata Function({
+    Map<String, dynamic>? labels,
+    Map<String, dynamic>? manifest,
+    WebhookPackagePublishedPackagePackageVersionContainerMetadataTag? tag,
+  }) get copyWith => _copyWith;
+
+  WebhookPackagePublishedPackagePackageVersionContainerMetadata _copyWith({
+    Object? labels = sdkOmittedValue,
+    Object? manifest = sdkOmittedValue,
+    Object? tag = sdkOmittedValue,
+  }) => WebhookPackagePublishedPackagePackageVersionContainerMetadata(
+    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as Map<String, dynamic>?,
+    manifest: identical(manifest, sdkOmittedValue) ? this.manifest : manifest as Map<String, dynamic>?,
+    tag: identical(
+      tag,
+      sdkOmittedValue,
+    ) ? this.tag : tag as WebhookPackagePublishedPackagePackageVersionContainerMetadataTag?,
+  );
+
+  factory WebhookPackagePublishedPackagePackageVersionContainerMetadata.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(WebhookPackagePublishedPackagePackageVersionContainerMetadata(
+    labels: json['labels'] == null ? null : json['labels'] as Map<String, dynamic>,
+    manifest: json['manifest'] == null ? null : json['manifest'] as Map<String, dynamic>,
+    tag: json['tag'] != null
+      ? WebhookPackagePublishedPackagePackageVersionContainerMetadataTag.fromJson(json['tag'] as Map<String, dynamic>)
+      : null,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (labels case final value?) 'labels': value,
+    if (manifest case final value?) 'manifest': value,
+    if (tag case final value?) 'tag': value.toJson(),
   };
 }

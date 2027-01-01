@@ -55,7 +55,7 @@ Future<AgentTasksListTasksForRepoResponse>
 
   return (await sdkRequest<AgentTasksListTasksForRepoResponse>('GET',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/tasks',
+              '/${SdkUtils.pathSegment('repo', repo)}/tasks',
           config: config,
           query: {
             'per_page': perPage,
@@ -79,7 +79,6 @@ Future<AgentTasksListTasksForRepoResponse>
           }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Starts a new Copilot cloud agent task
 /// for a repository. This endpoint is only available to users with a Copilot Business or Copilot Enterprise
@@ -121,7 +120,7 @@ Future<AgentTasksCreateTaskInRepoResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentTasksCreateTaskInRepoResponse>('POST',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/tasks',
+              '/${SdkUtils.pathSegment('repo', repo)}/tasks',
           config: config,
           body: {
             'prompt': prompt,
@@ -143,7 +142,6 @@ Future<AgentTasksCreateTaskInRepoResponse>
       .data;
 }
 
-
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Returns a task by ID scoped to an
 /// owner/repo path **Fine-grained access tokens for "Get a task by repo"** This endpoint works with the following
 /// fine-grained token types: * [GitHub App user access
@@ -164,8 +162,8 @@ Future<AgentTasksGetTaskByRepoAndIdResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentTasksGetTaskByRepoAndIdResponse>('GET',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/tasks'
-'/${SdkUtils.pathSegment('task_id', taskId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/tasks'
+              '/${SdkUtils.pathSegment('task_id', taskId)}',
           config: config,
           operationId: 'agentTasksGetTaskByRepoAndId',
           fromJsonRaw: (value) => AgentTasksGetTaskByRepoAndIdResponse.fromJson(value as Map<String, dynamic>),
@@ -179,7 +177,6 @@ Future<AgentTasksGetTaskByRepoAndIdResponse>
           }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Returns a list of tasks for the
 /// authenticated user **Fine-grained access tokens for "List tasks"** This endpoint works with the following
@@ -242,7 +239,6 @@ Future<AgentTasksListTasksResponse> agentTasksListTasks(ClientConfig config,
           }))
       .data;
 }
-
 
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Returns a task by ID with its
 /// associated sessions **Fine-grained access tokens for "Get a task by ID"** This endpoint works with the following

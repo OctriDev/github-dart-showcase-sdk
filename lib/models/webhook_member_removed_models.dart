@@ -3,10 +3,7 @@
 
 part of 'webhook_member_removed.dart';
 
-// webhook_member_removed domain models
-/// Typed representation of the `WebhookMemberRemoved` API schema.
 class WebhookMemberRemoved implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookMemberRemovedAction action;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -17,7 +14,6 @@ class WebhookMemberRemoved implements SdkJsonModel {
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
-  /// Required object value serialized in the `member` wire field.
   final WebhooksUser? member;
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.

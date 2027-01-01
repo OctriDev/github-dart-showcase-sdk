@@ -3,7 +3,6 @@
 
 part of 'repos_repos.dart';
 
-// repos_repos domain models
 sealed class ReposCreateDeploymentRequestPayload extends SdkUnion {
   const ReposCreateDeploymentRequestPayload();
   factory ReposCreateDeploymentRequestPayload.fromJson(Object? json) {

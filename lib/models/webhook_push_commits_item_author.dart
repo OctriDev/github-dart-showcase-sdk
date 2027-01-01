@@ -3,16 +3,12 @@
 
 part of 'webhook_push.dart';
 
-// webhook_push domain models
 /// Metaproperties for Git author/committer information.
 class WebhookPushCommitsItemAuthor implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `date` wire field.
   final String? date;
-  /// Required `email`-formatted value serialized in the `email` wire field.
   final String? email;
   /// The git author's name.
   final String name;
-  /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
   const WebhookPushCommitsItemAuthor({this.date, required this.email, required this.name, this.username});
@@ -55,13 +51,10 @@ class WebhookPushCommitsItemAuthor implements SdkJsonModel {
 
 /// Metaproperties for Git author/committer information.
 class WebhookPushCommitsItemCommitter implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `date` wire field.
   final String? date;
-  /// Required `email`-formatted value serialized in the `email` wire field.
   final String? email;
   /// The git author's name.
   final String name;
-  /// Optional `string` value serialized in the `username` wire field.
   final String? username;
 
   const WebhookPushCommitsItemCommitter({this.date, required this.email, required this.name, this.username});
@@ -102,7 +95,6 @@ class WebhookPushCommitsItemCommitter implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `commits[]` wire field.
 class WebhookPushCommitsItem implements SdkJsonModel {
   /// An array of files added in the commit. A maximum of 3000 changed files will be reported per commit.
   final List<String>? added;
@@ -112,7 +104,6 @@ class WebhookPushCommitsItem implements SdkJsonModel {
   final WebhookPushCommitsItemCommitter committer;
   /// Whether this commit is distinct from any that have been pushed before.
   final bool distinct;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
   /// The commit message.
   final String message;
@@ -122,7 +113,6 @@ class WebhookPushCommitsItem implements SdkJsonModel {
   final List<String>? removed;
   /// The ISO 8601 timestamp of the commit.
   final String timestamp;
-  /// Required `string` value serialized in the `tree_id` wire field.
   final String treeId;
   /// URL that points to the commit API resource.
   final String url;
@@ -219,11 +209,9 @@ class WebhookPushCommitsItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookPush` API schema.
 class WebhookPush implements SdkJsonModel {
   /// The SHA of the most recent commit on `ref` after the push.
   final String after;
-  /// Required `string` value serialized in the `base_ref` wire field.
   final String? baseRef;
   /// The SHA of the most recent commit on `ref` before the push.
   final String before;
@@ -245,7 +233,6 @@ class WebhookPush implements SdkJsonModel {
   final EnterpriseWebhooks? enterprise;
   /// Whether this push was a force push of the `ref`.
   final bool forced;
-  /// Required object value serialized in the `head_commit` wire field.
   final WebhookPushHeadCommit? headCommit;
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,

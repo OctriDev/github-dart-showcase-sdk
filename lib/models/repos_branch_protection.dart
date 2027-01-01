@@ -3,10 +3,7 @@
 
 part of 'repos_branch.dart';
 
-// repos_branch domain models
-/// Optional object value serialized in the `required_linear_history` wire field.
 class BranchProtectionRequiredLinearHistory implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const BranchProtectionRequiredLinearHistory({this.enabled});
@@ -30,9 +27,7 @@ class BranchProtectionRequiredLinearHistory implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `allow_force_pushes` wire field.
 class BranchProtectionAllowForcePushes implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const BranchProtectionAllowForcePushes({this.enabled});
@@ -54,9 +49,7 @@ class BranchProtectionAllowForcePushes implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `allow_deletions` wire field.
 class BranchProtectionAllowDeletions implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const BranchProtectionAllowDeletions({this.enabled});
@@ -78,9 +71,7 @@ class BranchProtectionAllowDeletions implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `block_creations` wire field.
 class BranchProtectionBlockCreations implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const BranchProtectionBlockCreations({this.enabled});
@@ -102,9 +93,7 @@ class BranchProtectionBlockCreations implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `required_conversation_resolution` wire field.
 class BranchProtectionRequiredConversationResolution implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const BranchProtectionRequiredConversationResolution({this.enabled});
@@ -128,11 +117,8 @@ class BranchProtectionRequiredConversationResolution implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `required_signatures` wire field.
 class BranchProtectionRequiredSignatures implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
 
   const BranchProtectionRequiredSignatures({required this.url, required this.enabled});
@@ -162,7 +148,6 @@ class BranchProtectionRequiredSignatures implements SdkJsonModel {
 
 /// Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
 class BranchProtectionLockBranch implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const BranchProtectionLockBranch({this.enabled});
@@ -186,7 +171,6 @@ class BranchProtectionLockBranch implements SdkJsonModel {
 /// Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow fork syncing. Set to
 /// `false` to prevent fork syncing.
 class BranchProtectionAllowForkSyncing implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const BranchProtectionAllowForkSyncing({this.enabled});
@@ -210,9 +194,7 @@ class BranchProtectionAllowForkSyncing implements SdkJsonModel {
 
 /// Branch Protection
 class BranchProtection implements SdkJsonModel {
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
   /// Protected Branch Required Status Check
   final ProtectedBranchRequiredStatusCheck? requiredStatusChecks;
@@ -222,21 +204,13 @@ class BranchProtection implements SdkJsonModel {
   final ProtectedBranchPullRequestReview? requiredPullRequestReviews;
   /// Branch Restriction Policy
   final BranchRestrictionPolicy? restrictions;
-  /// Optional object value serialized in the `required_linear_history` wire field.
   final BranchProtectionRequiredLinearHistory? requiredLinearHistory;
-  /// Optional object value serialized in the `allow_force_pushes` wire field.
   final BranchProtectionAllowForcePushes? allowForcePushes;
-  /// Optional object value serialized in the `allow_deletions` wire field.
   final BranchProtectionAllowDeletions? allowDeletions;
-  /// Optional object value serialized in the `block_creations` wire field.
   final BranchProtectionBlockCreations? blockCreations;
-  /// Optional object value serialized in the `required_conversation_resolution` wire field.
   final BranchProtectionRequiredConversationResolution? requiredConversationResolution;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `protection_url` wire field.
   final String? protectionUrl;
-  /// Optional object value serialized in the `required_signatures` wire field.
   final BranchProtectionRequiredSignatures? requiredSignatures;
   /// Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
   final BranchProtectionLockBranch? lockBranch;

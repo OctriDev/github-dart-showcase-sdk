@@ -3,34 +3,22 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// Data related to a release.
 class ReleaseAsset implements SdkJsonModel {
-  /// Required `uri`-formatted value serialized in the `url` wire field.
   final String url;
-  /// Required `uri`-formatted value serialized in the `browser_download_url` wire field.
   final String browserDownloadUrl;
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// The file name of the asset.
   final String name;
-  /// Required `string` value serialized in the `label` wire field.
   final String? label;
   /// State of the release asset.
   final ReleaseAssetState state;
-  /// Required `string` value serialized in the `content_type` wire field.
   final String contentType;
-  /// Required `integer` value serialized in the `size` wire field.
   final int size;
-  /// Required `string` value serialized in the `digest` wire field.
   final String? digest;
-  /// Required `integer` value serialized in the `download_count` wire field.
   final int downloadCount;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
   /// A GitHub user.
   final NullableSimpleUser? uploader;

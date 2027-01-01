@@ -3,7 +3,6 @@
 
 part of 'shared_nullable.dart';
 
-// shared_nullable domain models
 /// Details about why an issue comment was minimized.
 class NullableIssueCommentMinimized implements SdkJsonModel {
   /// The reason the comment was minimized.

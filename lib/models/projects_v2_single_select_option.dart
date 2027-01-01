@@ -3,7 +3,6 @@
 
 part of 'projects.dart';
 
-// projects domain models
 /// An option for a single select field
 class ProjectsV2SingleSelectOption implements SdkJsonModel {
   /// The unique identifier of the option.

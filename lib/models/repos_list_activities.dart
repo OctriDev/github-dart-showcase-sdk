@@ -3,12 +3,9 @@
 
 part of 'repos.dart';
 
-// repos domain models
 /// Activity
 class Activity implements SdkJsonModel {
-  /// Required `integer` value serialized in the `id` wire field.
   final int id;
-  /// Required `string` value serialized in the `node_id` wire field.
   final String nodeId;
   /// The SHA of the commit before the activity.
   final String before;

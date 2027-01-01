@@ -3,10 +3,7 @@
 
 part of 'webhook_personal_access_token_request_denied.dart';
 
-// webhook_personal_access_token_request_denied domain models
-/// Typed representation of the `WebhookPersonalAccessTokenRequestDenied` API schema.
 class WebhookPersonalAccessTokenRequestDenied implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookPersonalAccessTokenRequestDeniedAction action;
   /// Details of a Personal Access Token Request.
   final PersonalAccessTokenRequest personalAccessTokenRequest;

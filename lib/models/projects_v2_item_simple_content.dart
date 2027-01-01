@@ -3,31 +3,17 @@
 
 part of 'projects.dart';
 
-// projects domain models
 sealed class ProjectsV2ItemSimpleContent extends SdkUnion {
   const ProjectsV2ItemSimpleContent();
   factory ProjectsV2ItemSimpleContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = Issue.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsV2ItemSimpleContentIssue(value); }
-      } catch (_) {}
-      try {
-        final value = PullRequestSimple.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsV2ItemSimpleContentPullRequest(value); }
-      } catch (_) {}
-      try {
-        final value = ProjectsV2DraftIssue.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ProjectsV2ItemSimpleContentDraftIssue(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ProjectsV2ItemSimpleContent>(json, [
+        () => ProjectsV2ItemSimpleContentIssue(Issue.fromJson(json)),
+        () => ProjectsV2ItemSimpleContentPullRequest(PullRequestSimple.fromJson(json)),
+        () => ProjectsV2ItemSimpleContentDraftIssue(ProjectsV2DraftIssue.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return ProjectsV2ItemSimpleContentIssue(Issue.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return ProjectsV2ItemSimpleContentPullRequest(PullRequestSimple.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ProjectsV2ItemSimpleContentDraftIssue(ProjectsV2DraftIssue.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for ProjectsV2ItemSimpleContent");
   }
 }

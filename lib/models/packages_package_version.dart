@@ -3,10 +3,7 @@
 
 part of 'packages.dart';
 
-// packages domain models
-/// Optional object value serialized in the `container` wire field.
 class PackageVersionMetadataContainer implements SdkJsonModel {
-  /// Required array value serialized in the `tags` wire field.
   final List<String> tags;
 
   const PackageVersionMetadataContainer({required this.tags});
@@ -28,9 +25,7 @@ class PackageVersionMetadataContainer implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `docker` wire field.
 class PackageVersionMetadataDocker implements SdkJsonModel {
-  /// Optional array value serialized in the `tag` wire field.
   final List<String>? tag;
 
   const PackageVersionMetadataDocker({this.tag});
@@ -52,13 +47,9 @@ class PackageVersionMetadataDocker implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `metadata` wire field.
 class PackageVersionMetadata implements SdkJsonModel {
-  /// Required enumerated value serialized in the `package_type` wire field.
   final PackageVersionMetadataPackageType packageType;
-  /// Optional object value serialized in the `container` wire field.
   final PackageVersionMetadataContainer? container;
-  /// Optional object value serialized in the `docker` wire field.
   final PackageVersionMetadataDocker? docker;
 
   const PackageVersionMetadata({required this.packageType, this.container, this.docker});
@@ -103,23 +94,14 @@ class PackageVersion implements SdkJsonModel {
   final int id;
   /// The name of the package version.
   final String name;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `package_html_url` wire field.
   final String packageHtmlUrl;
-  /// Optional `string` value serialized in the `html_url` wire field.
   final String? htmlUrl;
-  /// Optional `string` value serialized in the `license` wire field.
   final String? license;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
-  /// Optional `date-time`-formatted value serialized in the `deleted_at` wire field.
   final String? deletedAt;
-  /// Optional object value serialized in the `metadata` wire field.
   final PackageVersionMetadata? metadata;
 
   const PackageVersion({

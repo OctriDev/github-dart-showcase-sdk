@@ -3,20 +3,15 @@
 
 part of 'shared_actions.dart';
 
-// shared_actions domain models
 /// The public key used for setting Actions Secrets.
 class ActionsPublicKey implements SdkJsonModel {
   /// The identifier for the key.
   final String keyId;
   /// The Base64 encoded public key.
   final String key;
-  /// Optional `integer` value serialized in the `id` wire field.
   final int? id;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `title` wire field.
   final String? title;
-  /// Optional `string` value serialized in the `created_at` wire field.
   final String? createdAt;
 
   const ActionsPublicKey({required this.keyId, required this.key, this.id, this.url, this.title, this.createdAt});
@@ -70,9 +65,7 @@ class ActionsPublicKey implements SdkJsonModel {
 class ActionsSecret implements SdkJsonModel {
   /// The name of the secret.
   final String name;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const ActionsSecret({required this.name, required this.createdAt, required this.updatedAt});
@@ -103,7 +96,6 @@ class ActionsSecret implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ActionsVariable` API schema.
 class ActionsVariable implements SdkJsonModel {
   /// The name of the variable.
   final String name;

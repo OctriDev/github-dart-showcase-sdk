@@ -3,7 +3,6 @@
 
 part of 'dependabot.dart';
 
-// dependabot domain models
 sealed class DependabotListAlertsForOrgHas extends SdkUnion {
   const DependabotListAlertsForOrgHas();
   factory DependabotListAlertsForOrgHas.fromJson(Object? json) {

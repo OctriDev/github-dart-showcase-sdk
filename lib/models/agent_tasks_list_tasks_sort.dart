@@ -3,7 +3,6 @@
 
 part of 'agent_tasks.dart';
 
-// agent_tasks domain models
 final class AgentTasksListTasksSort {
 
   final String value;

@@ -3,12 +3,8 @@
 
 part of 'orgs_orgs.dart';
 
-// orgs_orgs domain models
-/// Typed representation of the `OrgsRemoveOutsideCollaboratorUnprocessableEntityError` API schema.
 class OrgsRemoveOutsideCollaboratorUnprocessableEntityError implements SdkJsonModel {
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Optional `string` value serialized in the `documentation_url` wire field.
   final String? documentationUrl;
 
   const OrgsRemoveOutsideCollaboratorUnprocessableEntityError({this.message, this.documentationUrl});

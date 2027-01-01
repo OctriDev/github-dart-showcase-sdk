@@ -3,14 +3,10 @@
 
 part of 'pulls.dart';
 
-// pulls domain models
 /// Pull Request Merge Result
 class PullRequestMergeResult implements SdkJsonModel {
-  /// Required `string` value serialized in the `sha` wire field.
   final String sha;
-  /// Required `boolean` value serialized in the `merged` wire field.
   final bool merged;
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
 
   const PullRequestMergeResult({required this.sha, required this.merged, required this.message});
@@ -41,11 +37,8 @@ class PullRequestMergeResult implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PullsMergeConflictError` API schema.
 class PullsMergeConflictError implements SdkJsonModel {
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Optional `string` value serialized in the `documentation_url` wire field.
   final String? documentationUrl;
 
   const PullsMergeConflictError({this.message, this.documentationUrl});
@@ -75,11 +68,8 @@ class PullsMergeConflictError implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PullsMergeStatus405Error` API schema.
 class PullsMergeStatus405Error implements SdkJsonModel {
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Optional `string` value serialized in the `documentation_url` wire field.
   final String? documentationUrl;
 
   const PullsMergeStatus405Error({this.message, this.documentationUrl});

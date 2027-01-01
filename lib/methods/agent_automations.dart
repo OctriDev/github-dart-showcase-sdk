@@ -55,7 +55,6 @@ Future<List<AgentAutomationsListAutomationsResponseItem>>
       .data;
 }
 
-
 /// Returns the tools available to the authenticated caller for use when creating or updating an automation.
 /// **Fine-grained access tokens for "List available automation tools"** This endpoint works with the following
 /// fine-grained token types: * [GitHub App user access
@@ -80,7 +79,6 @@ Future<List<AgentAutomationsListAvailableAutomationToolsResponseItem>> agentAuto
             }))
         .data;
   }
-
 
 /// Returns the triggers available to the authenticated caller, including machine-readable schemas for their
 /// configurable fields. **Fine-grained access tokens for "List available automation triggers"** This endpoint works
@@ -107,7 +105,6 @@ Future<List<AgentAutomationsListAvailableAutomationTriggersResponseItem>> agentA
         .data;
   }
 
-
 /// Returns an automation by ID without requiring repository context when its `created_by` user is the authenticated
 /// caller and the caller can read its repository. This includes both user-owned and repository-owned automations
 /// created by the caller but excludes repository-owned automations created by someone else even if the caller has write
@@ -127,7 +124,7 @@ Future<AgentAutomationsGetAutomationResponse> agentAutomationsGetAutomation(Clie
     {required String automationId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentAutomationsGetAutomationResponse>('GET',
           '/agents/automations'
-'/${SdkUtils.pathSegment('automation_id', automationId)}',
+              '/${SdkUtils.pathSegment('automation_id', automationId)}',
           config: config,
           operationId: 'agentAutomationsGetAutomation',
           fromJsonRaw: (value) => AgentAutomationsGetAutomationResponse.fromJson(value as Map<String, dynamic>),
@@ -139,7 +136,6 @@ Future<AgentAutomationsGetAutomationResponse> agentAutomationsGetAutomation(Clie
           }))
       .data;
 }
-
 
 /// Returns a list of tasks triggered by the specified automation. User-owned automation history is available only to
 /// its creator, while repository-owned automation history is available to anyone with read access to the repository.
@@ -184,7 +180,7 @@ Future<AgentAutomationsListAutomationTasksResponse>
 
   return (await sdkRequest<AgentAutomationsListAutomationTasksResponse>('GET',
           '/agents/automations'
-'/${SdkUtils.pathSegment('automation_id', automationId)}/tasks',
+              '/${SdkUtils.pathSegment('automation_id', automationId)}/tasks',
           config: config,
           query: {
             'per_page': perPage,
@@ -204,7 +200,6 @@ Future<AgentAutomationsListAutomationTasksResponse>
           }))
       .data;
 }
-
 
 /// Returns a paginated list of the authenticated user's automations for a repository, together with every
 /// repository-owned automation in it. `total_count` is the number of caller-visible automations matching the supplied
@@ -244,7 +239,7 @@ Future<AgentAutomationsListRepoAutomationsResponse>
 
   return (await sdkRequest<AgentAutomationsListRepoAutomationsResponse>('GET',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/automations',
+              '/${SdkUtils.pathSegment('repo', repo)}/automations',
           config: config,
           query: {'page': page, 'per_page': perPage, 'owner_type': ownerType},
           operationId: 'agentAutomationsListRepoAutomations',
@@ -257,7 +252,6 @@ Future<AgentAutomationsListRepoAutomationsResponse>
           }))
       .data;
 }
-
 
 /// Creates a new automation in a repository. User-owned automations remain private to their creator. Repository-owned
 /// automations are visible to anyone with read access to the repository and manageable by anyone with write access to
@@ -322,7 +316,7 @@ Future<AgentAutomationsCreateRepoAutomationResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentAutomationsCreateRepoAutomationResponse>('POST',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/automations',
+              '/${SdkUtils.pathSegment('repo', repo)}/automations',
           config: config,
           body: {
             'name': name,
@@ -350,7 +344,6 @@ Future<AgentAutomationsCreateRepoAutomationResponse>
       .data;
 }
 
-
 /// Returns an automation by ID in a repository. User-owned automations are visible only to their creator.
 /// Repository-owned automations are visible to anyone with read access to the repository. The `created_by` field
 /// identifies the creator and is distinct from the automation's `owner_type`. **Fine-grained access tokens for "Get an
@@ -375,8 +368,8 @@ Future<AgentAutomationsGetRepoAutomationResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentAutomationsGetRepoAutomationResponse>('GET',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/automations'
-'/${SdkUtils.pathSegment('automation_id', automationId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/automations'
+              '/${SdkUtils.pathSegment('automation_id', automationId)}',
           config: config,
           operationId: 'agentAutomationsGetRepoAutomation',
           fromJsonRaw: (value) => AgentAutomationsGetRepoAutomationResponse.fromJson(value as Map<String, dynamic>),
@@ -388,7 +381,6 @@ Future<AgentAutomationsGetRepoAutomationResponse>
           }))
       .data;
 }
-
 
 /// Edits specified fields on an existing automation in a repository. Omitted fields are left unchanged. The
 /// automation's `owner_type` is immutable and cannot be changed by this operation. **Fine-grained access tokens for
@@ -450,8 +442,8 @@ Future<AgentAutomationsEditRepoAutomationResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentAutomationsEditRepoAutomationResponse>('PATCH',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/automations'
-'/${SdkUtils.pathSegment('automation_id', automationId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/automations'
+              '/${SdkUtils.pathSegment('automation_id', automationId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -477,7 +469,6 @@ Future<AgentAutomationsEditRepoAutomationResponse>
       .data;
 }
 
-
 /// Deletes an automation in a repository. **Fine-grained access tokens for "Delete an automation for a repository"**
 /// This endpoint works with the following fine-grained token types: * [GitHub App user access
 /// tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app) *
@@ -498,8 +489,8 @@ Future<void> agentAutomationsDeleteRepoAutomation(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
-'/${SdkUtils.pathSegment('repo', repo)}/automations'
-'/${SdkUtils.pathSegment('automation_id', automationId)}',
+              '/${SdkUtils.pathSegment('repo', repo)}/automations'
+              '/${SdkUtils.pathSegment('automation_id', automationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'agentAutomationsDeleteRepoAutomation',

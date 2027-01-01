@@ -3,8 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Required object value serialized in the `timePeriod` wire field.
 class BillingPremiumRequestUsageReportUserTimePeriod implements SdkJsonModel {
   /// The year for the usage report.
   final int year;
@@ -42,7 +40,6 @@ class BillingPremiumRequestUsageReportUserTimePeriod implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `usageItems[]` wire field.
 class BillingPremiumRequestUsageReportUserUsageItemsItem implements SdkJsonModel {
   /// Product name.
   final String product;
@@ -152,9 +149,7 @@ class BillingPremiumRequestUsageReportUserUsageItemsItem implements SdkJsonModel
   };
 }
 
-/// Typed representation of the `BillingPremiumRequestUsageReportUser` API schema.
 class BillingPremiumRequestUsageReportUser implements SdkJsonModel {
-  /// Required object value serialized in the `timePeriod` wire field.
   final BillingPremiumRequestUsageReportUserTimePeriod timePeriod;
   /// The unique identifier of the user.
   final String user;
@@ -162,7 +157,6 @@ class BillingPremiumRequestUsageReportUser implements SdkJsonModel {
   final String? product;
   /// The model for the usage report.
   final String? model;
-  /// Required array value serialized in the `usageItems` wire field.
   final List<BillingPremiumRequestUsageReportUserUsageItemsItem> usageItems;
 
   const BillingPremiumRequestUsageReportUser({

@@ -3,12 +3,8 @@
 
 part of 'webhook_sponsorship_tier_changed.dart';
 
-// webhook_sponsorship_tier_changed domain models
-/// Typed representation of the `WebhookSponsorshipTierChanged` API schema.
 class WebhookSponsorshipTierChanged implements SdkJsonModel {
-  /// Required enumerated value serialized in the `action` wire field.
   final WebhookSponsorshipTierChangedAction action;
-  /// Required object value serialized in the `changes` wire field.
   final WebhooksChanges8 changes;
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
@@ -27,7 +23,6 @@ class WebhookSponsorshipTierChanged implements SdkJsonModel {
   final RepositoryWebhooks? repository;
   /// A GitHub user.
   final SimpleUser sender;
-  /// Required object value serialized in the `sponsorship` wire field.
   final WebhooksSponsorship sponsorship;
 
   const WebhookSponsorshipTierChanged({

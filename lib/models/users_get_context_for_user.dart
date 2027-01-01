@@ -3,12 +3,8 @@
 
 part of 'users.dart';
 
-// users domain models
-/// Required object value serialized in the `contexts[]` wire field.
 class HovercardContextsItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `octicon` wire field.
   final String octicon;
 
   const HovercardContextsItem({required this.message, required this.octicon});
@@ -37,7 +33,6 @@ class HovercardContextsItem implements SdkJsonModel {
 
 /// Hovercard
 class Hovercard implements SdkJsonModel {
-  /// Required array value serialized in the `contexts` wire field.
   final List<HovercardContextsItem> contexts;
 
   const Hovercard({required this.contexts});

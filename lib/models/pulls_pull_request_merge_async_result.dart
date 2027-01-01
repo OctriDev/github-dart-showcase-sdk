@@ -3,12 +3,9 @@
 
 part of 'pulls.dart';
 
-// pulls domain models
 /// Pull Request Merge Async Result
 class PullRequestMergeAsyncResult implements SdkJsonModel {
-  /// Required enumerated value serialized in the `status` wire field.
   final PullRequestMergeAsyncResultStatus status;
-  /// Required API value serialized in the `details` wire field.
   final PullRequestMergeAsyncResultDetails details;
 
   const PullRequestMergeAsyncResult({required this.status, required this.details});

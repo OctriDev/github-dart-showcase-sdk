@@ -3,7 +3,6 @@
 
 part of 'code_scanning_code_scanning_variant.dart';
 
-// code_scanning_code_scanning_variant domain models
 /// The new status of the CodeQL variant analysis repository task.
 final class CodeScanningVariantAnalysisStatus {
 

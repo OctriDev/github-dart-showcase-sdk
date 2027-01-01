@@ -3,7 +3,6 @@
 
 part of 'code_security.dart';
 
-// code_security domain models
 class CodeSecurityDefaultConfigurationsItem implements SdkJsonModel {
   /// The visibility of newly created repositories for which the code security configuration will be applied to by
   /// default

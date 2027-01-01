@@ -3,7 +3,6 @@
 
 part of 'issues_issues.dart';
 
-// issues_issues domain models
 final class IssuesListForRepoSort {
 
   final String value;

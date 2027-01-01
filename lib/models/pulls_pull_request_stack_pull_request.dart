@@ -3,18 +3,11 @@
 
 part of 'pulls.dart';
 
-// pulls domain models
-/// Typed representation of the `PullRequestStackPullRequest` API schema.
 class PullRequestStackPullRequest implements SdkJsonModel {
-  /// Required `int64`-formatted value serialized in the `id` wire field.
   final int id;
-  /// Required `integer` value serialized in the `number` wire field.
   final int number;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required object value serialized in the `head` wire field.
   final PullRequestMinimalHead head;
-  /// Required object value serialized in the `base` wire field.
   final PullRequestMinimalBase base;
   final String nodeId;
   final String title;

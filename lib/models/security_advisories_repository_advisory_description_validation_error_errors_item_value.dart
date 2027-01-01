@@ -3,7 +3,6 @@
 
 part of 'security_advisories.dart';
 
-// security_advisories domain models
 sealed class RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue extends SdkUnion {
   const RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue();
   factory RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue.fromJson(Object? json) {
